@@ -1,93 +1,113 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5600A606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 11:11:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B147606A337
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 11:20:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=b3smZFQF
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=trfB31Ak
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfxiP-0005Ag-Rm; Tue, 22 Dec 2026 06:07:34 -0500
+	id 1xfxu6-0007co-3S; Tue, 22 Dec 2026 06:19:38 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxiI-0004tb-Po
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 06:07:28 -0500
-Received: from mail-dy1-x132d.google.com ([2607:f8b0:4864:20::132d])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxiG-0006BL-Va
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 06:07:26 -0500
-Received: by mail-dy1-x132d.google.com with SMTP id
- 5a478bee46e88-38abd922fc3so1131141eec.0
- for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 03:07:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797937643; x=1798542443; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=mojZwA/zP2Zv5G0+Bw9v7LSnB4/OVr6BU6rYFA4nD1E=;
- b=b3smZFQFYOM2/JJGnKkkVxwWOH0YGW5gR7muPufsizi4zdOVkddsXrZVxPSAhp1OX5
- WsN3/1Cbzvl7Rgwgd6GLqD5WILvHAIRLHR9bpGENNGabDiWlJOXo39AqRCMAig3xh/9b
- if2k+//Y6KXeTTzF7ajUDUVOP9OOQs3ThEz8uePG8bx3W3KZp3y3axMHHLXqQE3THpGR
- wnv5/IhmYHdwO2JBKQG0ZaN874VrKjTW3vVKHCWHUf5slEyLPeHgAfwiNRruSqBdxogM
- QAE+QkahOPiR5unjAZmQMl7r0e8PqP3+QndR93GsLwPwlNSHFbbo9XaKhgdWyZ7ULmFs
- 8b0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797937643; x=1798542443;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=mojZwA/zP2Zv5G0+Bw9v7LSnB4/OVr6BU6rYFA4nD1E=;
- b=Gt9SD4fm7nqOLmI0rU6J23FuyJrG+QT7Vnc6ycx0L7bxyJBTjURWf2bEmd6mC6KMrF
- HIGu3S+EJvJjCilma8RDvluF4eTKBHQFuyh81qndXWjgnWuFMJOYE9iY74vlecUE2xFG
- niWPQMbrCNqeL0r+fFG4fhRhMRS7ehz7jR66nUMloBATghAbzBI4B1Pr53co/fRfDxVd
- PVsQcJ7B7j4Mbpqw6mC+t3491k08ltLDfKA3XaRwq3uxH1cHFnjFhuycTy64OPLKkG1T
- Asvyv7HlgJuVmO6HTErzCcpx7fVloAdgIst/tuh0oL7WxgiwwzTbn6qEqJ9vYiUigo5b
- AoUw==
-X-Gm-Message-State: AB4q+uH/q3oZxDigX56bvmOTLYQfR1hb3qT5hqhWt0pO9eK8rBgDRAO9
- Wlm7QkM/pIxh1xuRFOzqsvg4UVqBJ5r/pj0jSYjjRBSg1jEwRMWPWrnP6DBKcz8hisZB3J6ksMo
- LZEHpTHY=
-X-Gm-Gg: AZFdTZe6l6v+UFNOgZWULb+3lxVDtZ0PgbrLvTSG1ubJvsm/39oqQTfk5hXxmfH0iK1
- KkElICQVxx+Auii//A5c8olnykrhfFBs37LB7zjtVnPZqmT2d4/rRnftGbF0TXN/mjixSwzMSMo
- qpaZeXAHogV2bpo+iR6Gk7ya5XlnuEtvpSJb8ZIZ6Oc6WnzXRHg3KWxNhY3C4CIaAbCxw8YYE8t
- 0NyVyecYSVfOQk6v0qzmGV+xmLS6r7evK3W1mjd59QVflpocBDLsAcA3ZjstvVMI2tW9QE6ofNt
- hsOWarZFu0vuxa/A9ccEuPrglg3mka30BolPrKQiwhftl7bR0O+twk6VAwXXrAJgwK7qDCM5uJo
- Dlqg8cNN1PAcJgvSG0E4zRAYaP0hL92/KjjcNx0QqWHuQxiis2/TnJkbwi+3Qz15OFYABvsQBP7
- 9+BfX5Q4cCI4RFA+pg7vGBe4VTo/DDviL7fGUBN9xQB/JQe1lqJZzUyM12GYauB437/8y5B6SHC
- v4PPN6YpvT+5XZ/VTHHWp5f+IcPwzjhnzsAZ49pdlN49pZGAIeaAHQekHL20khHhM9QWRnek0c9
- JoZqpUqg3iY4G8Xz0qE39j8NL2UVWSmoGRoHXOBYbNWAqEYgjn3jk3o=
-X-Received: by 2002:a05:7300:8c2c:b0:383:f646:9feb with SMTP id
- 5a478bee46e88-38b181e6c60mr2111980eec.2.1797937643353; 
- Tue, 22 Dec 2026 03:07:23 -0800 (PST)
-Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a36687fsm32552070eec.20.2026.12.22.03.07.20
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 03:07:23 -0800 (PST)
-From: Richard Henderson <richard.henderson@linaro.org>
-To: qemu-devel@nongnu.org
-Cc: qemu-arm@nongnu.org, qemu-ppc@nongnu.org, qemu-riscv@nongnu.org,
- qemu-s390x@nongnu.org, jcmvbkbc@gmail.com
-Subject: [PATCH v4 40/52] target/xtensa: Restrict xtensa_breakpoint_handler to
- system mode
-Date: Tue, 22 Dec 2026 22:01:23 +1100
-Message-ID: <20261222110135.3769238-41-richard.henderson@linaro.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222110135.3769238-1-richard.henderson@linaro.org>
-References: <20261222110135.3769238-1-richard.henderson@linaro.org>
+ (Exim 4.90_1) (envelope-from <nnmlinux@linux.ibm.com>)
+ id 1xfxu4-0007cX-Mu; Tue, 22 Dec 2026 06:19:36 -0500
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <nnmlinux@linux.ibm.com>)
+ id 1xfxu3-0007rK-4W; Tue, 22 Dec 2026 06:19:36 -0500
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BM9UO3L3011136; Tue, 22 Dec 2026 11:19:33 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+ :content-transfer-encoding:date:from:in-reply-to:message-id
+ :mime-version:references:subject:to; s=pp1; bh=mjUiipHa8jK7stSVl
+ IlzO/QAlezryTtMhVf3ww2UBgM=; b=trfB31AkJatF/fcb04rL9jM0K18Ld2+Rv
+ hm3+vo2tZlmgPGzWa5AxbEStjidMyRU8N1N6eTNfU67ShqEz6u1bFUEYIyQyTg+g
+ uGos7oQXn4YVuFHWK475hu31BqWMk4dlNmTb4TDiTL8HzkGHOHVkj1SOlKl0wfKf
+ xWFRztSJOjiqhiB9ViA5tn8UXqA1hOeK8/9r+dnmJLCOIfKTZR94zZLCEf1NBK+F
+ 9TtizbBFK0pi+7XkfkKdbwK0m9lYdlTyW99hynlKxkHOx5eGOt/8DplgPQvKCIJv
+ /ZGzaZy3WnWhmZdL+jzqGNVDJJUNRuFU+DkLY/LEfmfCRD81ZYr/g==
+Received: from ppma13.dal12v.mail.ibm.com
+ (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2sftrsc-1
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+ Tue, 22 Dec 2026 11:19:32 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+ by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BM9JQAY3624130; Tue, 22 Dec 2026 11:19:32 GMT
+Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
+ by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6fg0abd-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Tue, 22 Dec 2026 11:19:32 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com
+ [10.241.53.100])
+ by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 6BMBJVCV19399332
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Tue, 22 Dec 2026 11:19:31 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 294C958061;
+ Tue, 22 Dec 2026 11:19:31 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id DBEBB58059;
+ Tue, 22 Dec 2026 11:19:23 +0000 (GMT)
+Received: from Narayanas-MacBook-Pro.ibm.com (unknown [9.124.210.80])
+ by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+ Tue, 22 Dec 2026 11:19:23 +0000 (GMT)
+From: Narayana Murty N <nnmlinux@linux.ibm.com>
+To: qemu-devel@nongnu.org, qemu-ppc@nongnu.org, sbhat@linux.ibm.com,
+ mahesh@linux.ibm.com, sourabhjain@linux.ibm.com, adityag@linux.ibm.com,
+ npiggin@gmail.com, harshpb@linux.ibm.com, alex@shazbot.org, clg@redhat.com
+Cc: amachhiw@linux.ibm.com, hbathini@linux.ibm.com, shivangu@linux.ibm.com,
+ anushree.mathur@linux.ibm.com
+Subject: [PATCH v5 1/2] vfio: Export vfio_region_unmap() helper
+Date: Tue, 22 Dec 2026 16:48:39 +0530
+Message-ID: <20261222111852.22209-2-nnmlinux@linux.ibm.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261222111852.22209-1-nnmlinux@linux.ibm.com>
+References: <20261222111852.22209-1-nnmlinux@linux.ibm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::132d;
- envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x132d.google.com
-X-Spam_score_int: 4
-X-Spam_score: 0.4
-X-Spam_bar: /
-X-Spam_report: (0.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
- DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- SUSPICIOUS_RECIPS=2.51 autolearn=no autolearn_force=no
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: a43vk1e4xi3dnSsVrWjXP1EiBvyWro5q
+X-Proofpoint-GUID: -lE0m56p0d6i_v4SC03tAo76ODbUC_tX
+X-Authority-Analysis: v=2.4 cv=frBJ914f c=1 sm=1 tr=0 ts=6b2a5cc5 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8 a=CDwUi8YWqjW8soDm93IA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAyNyBTYWx0ZWRfX4SH9L38DFvHb
+ MXxxMyGfnQ7AbXAHePEkrvbJJDjzqrCl1UtsScfH4E4Vfs7sA0E65oaAN9XTjL65w+fZyoTbkYX
+ 7m628dj5Qd8Nmgr46NNU/ubYQHt4ddo=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAyNyBTYWx0ZWRfX1eFlKtvG6oBO
+ CvCLy/UjxaWlKhoqQx8/AI58RAVIZkX8O11sgpkA7EdijgdpX1uJYuags/D0yIDWhUmNDZPf+EP
+ 4YUttQu/hhrrcd51oIS2kqKaiOeufS6KNBQQXVMoY9EKr9eGme34qb+f6Hb/heft/+4ynT6mHDH
+ A5ZGRScp8u9Q5gfo0xvgRcJ/ZJ41d7awdGfT5Cnwy7orounJaCKdqhCLWHVG3gTnCypu2gq2tI2
+ aRk51FPdfUTOt4Zel3E1BVvS178CnIgvuC8z/9fqU/CWRwtzLL9CcatzLrN4bs0+ld3Q12EZUrU
+ c6wZh/LKx7lwhzORdk8u2k7+2zaVoRQUxNm8KYC/wwyftfxnUffdvgtcbV5iUwOt3BxxE61kLAP
+ ir7Nv2bwP/Gke0gXNT0xvclc48kupctiAbOA0kKhPoBTgmFbmxaWS9yV9J/mC1kEVRP4ugPwUO8
+ tyQ1xHocTlv5Nm3VJlg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-22_03,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
+ impostorscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612220027
+Received-SPF: pass client-ip=148.163.158.5;
+ envelope-from=nnmlinux@linux.ibm.com; helo=mx0b-001b2d01.pphosted.com
+X-Spam_score_int: -26
+X-Spam_score: -2.7
+X-Spam_bar: --
+X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -99,82 +119,66 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
----
- target/xtensa/cpu.h    | 2 +-
- target/xtensa/cpu.c    | 2 +-
- target/xtensa/helper.c | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+Some platform recovery workflows (such as sPAPR EEH) need to release
+mmap-backed MemoryRegions and their underlying host mappings when a
+device enters an error state or undergoes reset.
 
-diff --git a/target/xtensa/cpu.h b/target/xtensa/cpu.h
-index 7e1f10366d..5ed070657b 100644
---- a/target/xtensa/cpu.h
-+++ b/target/xtensa/cpu.h
-@@ -594,6 +594,7 @@ void xtensa_cpu_do_transaction_failed(CPUState *cs, hwaddr physaddr, vaddr addr,
-                                       MemTxResult response, uintptr_t retaddr);
- hwaddr xtensa_cpu_get_phys_addr_debug(CPUState *cpu, vaddr addr);
- bool xtensa_debug_check_breakpoint(CPUState *cs, CPUBreakpoint *bp);
-+void xtensa_breakpoint_handler(CPUState *cs, CPUBreakpoint *hit);
- #endif
- void xtensa_cpu_dump_state(CPUState *cpu, FILE *f, int flags);
- void xtensa_count_regs(const XtensaConfig *config,
-@@ -623,7 +624,6 @@ void xtensa_translate_init(void);
- void xtensa_translate_code(CPUState *cs, TranslationBlock *tb,
-                            int *max_insns, vaddr pc, void *host_pc);
- void **xtensa_get_regfile_by_name(const char *name, int entries, int bits);
--void xtensa_breakpoint_handler(CPUState *cs, CPUBreakpoint *hit);
- void xtensa_register_core(XtensaConfigList *node);
- void xtensa_sim_open_console(Chardev *chr);
- void check_interrupts(CPUXtensaState *s);
-diff --git a/target/xtensa/cpu.c b/target/xtensa/cpu.c
-index c193396928..ba8ed91e6d 100644
---- a/target/xtensa/cpu.c
-+++ b/target/xtensa/cpu.c
-@@ -339,7 +339,6 @@ static const TCGCPUOps xtensa_tcg_ops = {
- 
-     .initialize = xtensa_translate_init,
-     .translate_code = xtensa_translate_code,
--    .debug_excp_handler = xtensa_breakpoint_handler,
-     .get_tb_cpu_state = xtensa_get_tb_cpu_state,
-     .restore_state_to_opc = xtensa_restore_state_to_opc,
-     .mmu_index = xtensa_cpu_mmu_index,
-@@ -353,6 +352,7 @@ static const TCGCPUOps xtensa_tcg_ops = {
-     .do_transaction_failed = xtensa_cpu_do_transaction_failed,
-     .do_unaligned_access = xtensa_cpu_do_unaligned_access,
-     .debug_check_breakpoint = xtensa_debug_check_breakpoint,
-+    .debug_excp_handler = xtensa_breakpoint_handler,
- #endif /* !CONFIG_USER_ONLY */
- };
- 
-diff --git a/target/xtensa/helper.c b/target/xtensa/helper.c
-index 02627ada7c..aa012068de 100644
---- a/target/xtensa/helper.c
-+++ b/target/xtensa/helper.c
-@@ -206,6 +206,7 @@ void xtensa_register_core(XtensaConfigList *node)
-     g_free((gpointer)type.name);
+Add a reusable vfio_region_unmap() helper to tear down the mmap
+subregions of a VFIORegion and clear the mmap pointers, leaving the
+parent VFIO MemoryRegion available for slow-path read/write operations.
+
+Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
+---
+ hw/vfio/region.c      | 15 +++++++++++++++
+ hw/vfio/vfio-region.h |  1 +
+ 2 files changed, 16 insertions(+)
+
+diff --git a/hw/vfio/region.c b/hw/vfio/region.c
+index 8de26f3d9b..3832984668 100644
+--- a/hw/vfio/region.c
++++ b/hw/vfio/region.c
+@@ -536,6 +536,21 @@ void vfio_region_finalize(VFIORegion *region)
+     region->nr = 0;
  }
  
-+#ifndef CONFIG_USER_ONLY
- static uint32_t check_hw_breakpoints(CPUXtensaState *env)
++void vfio_region_unmap(VFIORegion *region)
++{
++    int i;
++
++    if (!region->mem) {
++        return;
++    }
++
++    for (i = 0; i < region->nr_mmaps; i++) {
++        if (region->mmaps[i].mmap) {
++            vfio_subregion_unmap(region, i);
++        }
++    }
++}
++
+ void vfio_region_mmaps_set_enabled(VFIORegion *region, bool enabled)
  {
-     unsigned i;
-@@ -249,7 +250,6 @@ void xtensa_breakpoint_handler(CPUState *cs, CPUBreakpoint *hit)
-     }
- }
- 
--#ifndef CONFIG_USER_ONLY
- void xtensa_cpu_do_unaligned_access(CPUState *cs,
-                                     vaddr addr, MMUAccessType access_type,
-                                     int mmu_idx, uintptr_t retaddr)
+     int i;
+diff --git a/hw/vfio/vfio-region.h b/hw/vfio/vfio-region.h
+index abcfbacfff..8705c41c68 100644
+--- a/hw/vfio/vfio-region.h
++++ b/hw/vfio/vfio-region.h
+@@ -42,6 +42,7 @@ uint64_t vfio_region_read(void *opaque,
+ int vfio_region_setup(Object *obj, VFIODevice *vbasedev, VFIORegion *region,
+                       int index, const char *name, Error **errp);
+ int vfio_region_mmap(VFIORegion *region);
++void vfio_region_unmap(VFIORegion *region);
+ void vfio_region_mmaps_set_enabled(VFIORegion *region, bool enabled);
+ void vfio_region_exit(VFIORegion *region);
+ void vfio_region_finalize(VFIORegion *region);
 -- 
-2.53.0
+2.54.0
 
 
