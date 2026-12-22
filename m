@@ -1,123 +1,75 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC456606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 13:51:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 181A4606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 14:22:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=T4M5ghC9;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=C3ZBHy8b
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KLKBBf6P
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xg0GR-0006In-GK; Tue, 22 Dec 2026 08:50:51 -0500
+	id 1xg0kb-00021Z-EY; Tue, 22 Dec 2026 09:22:01 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xg0GO-0006IO-Ht
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 08:50:48 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xg0kZ-00020j-UO
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 09:21:59 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xg0GM-0008It-7R
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 08:50:48 -0500
+ (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xg0kX-00040d-Qb
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 09:21:59 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797947443;
+ s=mimecast20190719; t=1797949316;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  in-reply-to:in-reply-to:references:references;
- bh=pTBtUo3h0klPHxm8kzZNuwDmTo4bBnhDWHoIAOuMoYE=;
- b=T4M5ghC96R2UV1V6ndZcHwD9V4WxfkQb12kHDBYwpkLGSDWCkQk/pU2MVkCv6swNvvUtKD
- P+L7o8lPltr+b8xGXn6/jZedUjWPk9vQva4VW2NB9OSvn/dcnHtmoJecjqZLvKDL6MInyF
- 4zchgRwvcGIwfHCeAS/UitMbevNmkRM=
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
- [209.85.222.198]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-173-LQ_0wGe0NdKFQV_zGBTLpA-1; Tue, 22 Dec 2026 13:50:41 +0000
-X-MC-Unique: LQ_0wGe0NdKFQV_zGBTLpA-1
-X-Mimecast-MFC-AGG-ID: LQ_0wGe0NdKFQV_zGBTLpA_1797947441
-Received: by mail-qk1-f198.google.com with SMTP id
- af79cd13be357-9541f7a9888so112373685a.1
- for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 05:50:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1797947441; x=1798552241; darn=nongnu.org;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=pTBtUo3h0klPHxm8kzZNuwDmTo4bBnhDWHoIAOuMoYE=;
- b=C3ZBHy8bQUtyL1A6zlXzZO/O0h0cQAbbNbpGGFXj8Ub+moQFYlf7soAB6YRk9DZA0j
- mV2Hs2/sYIEMnQqyEp30u3dJ4WaDrMwAqVIO3bMU5DaOSHA2JxdAnEl4EXiSpv0mcrI6
- PhGuLFXMoeHAYNeDbcMrb/2XmedirvW6zrUtGwMjdujpeGZ1ECnrJWm8/kAOitlWSSI0
- l1Xo8Mz5sEg8rCBM7hTbhMcxnLjalN9blVaiZj+UDHRcy+p5gGDYMyY5uFoYDdA/FIgl
- sBDAilgYcrsgUfr9/uOATfmG9872OQlYbDVQTq2rvfcq6w5h1qrKejvq6aG7RHvzB/3Q
- 33SA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797947441; x=1798552241;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=pTBtUo3h0klPHxm8kzZNuwDmTo4bBnhDWHoIAOuMoYE=;
- b=WYqLUbgLOZzV9OLxDiaR8N8vt6cvp5yHCrzxRzjkxmWSCl1sc80xymIjQ0PfuAQRSt
- G0m3VmDZe2LHojjZUcyHhFrImSze8popOMMO54ejG7YrCbMaxW+wiZaFPkIfxDQgtn6v
- eZIH4m8qVSTqJI6pyy9RCO5YgMDx/a5vUXTdCoBKtgSii1yhx6tp0E+iLNT9WEJUfwdn
- aKFAXKmhMoe5hBaNSJ5lIfk6G6LUskQup43Qxej0SIiFsLtRiAw8QaXsk5efJ2Wp/C2s
- IucALI6qkfOHFvtSWHXY2bgWHyXSExKMdqXqVWvklbZTGL797vXOgrYIDfWNGGOLPVt9
- R88w==
-X-Forwarded-Encrypted: i=1;
- AL+hErHROogA8WORMssoPPZVBAz1YsBhmKzyNs6SkTJUzfodP0i4oQZv4wDMmjvPVnt30LTjUFYGMCIjUR9h@nongnu.org
-X-Gm-Message-State: AB4q+uFZMYuHNQLhD+ioDHOgZPlwPU3HsjwNJVA3vGAQxT6aYDKfTAP4
- e3KMo0LMSPUvIr6wnonio4Xj/t+l19U32bFfNlf9b8tBrEDpIURmMP4lL5Sjm0dD72SOGuN8IBE
- 0YNqnmCkzZyh7Xqo3yRjCIuQ0zmS6DC4NXeW9GuyXjV7Lwzd6XD8MfaKN
-X-Gm-Gg: AZFdTZfW9x7JIK8LOWRp41e1ENbHq5ucgRzZWolU+4LPz96l1VbjOTZAsxzFq2En+Sh
- iY0yceAIG0fXNZidOCvrZ2yS5KEgI6XKwSpRCNd99j+JBsYHR/GWq64TogYt9onUtHdsmJ5IJVp
- mds8Ff8GHvAoKRXBQS7tKsWzOaREWcW6ghYc4hBzdB4mpZEvjCSgvO87RVCGq5C5ZT5pKhPj95A
- Qg/2/woC3p2Y/L4EFhK9kZioHx1u8QcHuRVUF7eMXGh3lXUG6ILEFQ42VKZakGOL/aM1r7r0I8P
- 0mP1SDX0XSRHxF1G0APkj6ti8VfjQ0feVeeEKU9I64ZWHbda0Q+1pzVkEdxRBkSzvCv7iqmfBJL
- 3+Wxysgau3XyQd1m9lfzJSbu1hLhx448yiv5vQscXd107z3JipT4NfJU=
-X-Received: by 2002:a05:620a:298d:b0:94e:6445:1840 with SMTP id
- af79cd13be357-9562d1849afmr302867785a.19.1797947440964; 
- Tue, 22 Dec 2026 05:50:40 -0800 (PST)
-X-Received: by 2002:a05:620a:298d:b0:94e:6445:1840 with SMTP id
- af79cd13be357-9562d1849afmr302862885a.19.1797947440306; 
- Tue, 22 Dec 2026 05:50:40 -0800 (PST)
-Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
- af79cd13be357-951e01cd18asm817860785a.41.2026.12.22.05.50.39
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 05:50:39 -0800 (PST)
-Date: Tue, 22 Dec 2026 08:50:38 -0500
-From: Peter Xu <peterx@redhat.com>
-To: Richard Henderson <richard.henderson@linaro.org>
-Cc: Peter Maydell <peter.maydell@linaro.org>,
- QEMU Developers <qemu-devel@nongnu.org>,
- Paolo Bonzini <pbonzini@redhat.com>,
- Philippe =?utf-8?Q?Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Michael Rolnik <mrolnik@gmail.com>,
- Stefan Berger <stefanb@linux.vnet.ibm.com>
-Subject: Re: memory_region_init_ram_ptr() handling of sizes that are less
- than a page
-Message-ID: <ayqALnHFS03PKk5O@zhexu-thinkpadt14gen5.rmtcaon.csb>
-References: <CAFEAcA-o9DoPL1D0-S3hpB1bT6iSNgy4zm1VZRSjcjxHkmUfiQ@mail.gmail.com>
- <awW88uEaJ2IKp-nY@zhexu-thinkpadt14gen5.rmtcaon.csb>
- <CAFEAcA-PB-tPvdXc6ZMMhanN0fPi9uvGQ=XtM0h2+uxt-JnrSg@mail.gmail.com>
- <awXafWB2p8VuG_Qh@zhexu-thinkpadt14gen5.rmtcaon.csb>
- <CAFEAcA8-UQPdJ4na2EXfFff+Nw547nYVDfQcK-pjLr6ykW=ThQ@mail.gmail.com>
- <0e0f553c-6741-4808-a138-bda1d327cba1@linaro.org>
- <awcFy1y-_KEvnMgn@zhexu-thinkpadt14gen5.rmtcaon.csb>
- <feef22ce-c7a0-446b-ad3f-622845bd69ac@linaro.org>
- <aymvhPhc1yZW6u1g@zhexu-thinkpadt14gen5.rmtcaon.csb>
- <43bbbfba-314a-433a-bbed-16754951e84f@linaro.org>
+ bh=83oL7sNnPLLCShK8B8TBalDxgFDXGmO47TTxsG1zG/o=;
+ b=KLKBBf6P23cu2AjoFgzZ83Im/2XiZ9ReM9a77j2JDMfV6DZnhsp7iohRljiPYf3cuBB/lG
+ YvZ9EPsOtpSAjyLtcj515PPdyH5obFJlpWL6LryZxxwkdjN9rlXSmqLT0c1ebgJL+a2+UW
+ ACZnxe6LFu/kR6xcTr5gUP9u69RlT1Q=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-16-VGlRok3rP-aKJXNndRJEmQ-1; Tue,
+ 22 Dec 2026 14:21:52 +0000
+X-MC-Unique: VGlRok3rP-aKJXNndRJEmQ-1
+X-Mimecast-MFC-AGG-ID: VGlRok3rP-aKJXNndRJEmQ_1797949311
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 41F951956096; Tue, 22 Dec 2026 14:21:51 +0000 (UTC)
+Received: from redhat.com (headnet03.pony-001.prod.rdu2.dc.redhat.com
+ [10.4.224.30])
+ by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id AFE6A1956086; Tue, 22 Dec 2026 14:21:49 +0000 (UTC)
+Date: Tue, 22 Dec 2026 08:21:47 -0600
+From: Eric Blake <eblake@redhat.com>
+To: Markus Armbruster <armbru@redhat.com>
+Cc: qemu-devel@nongnu.org, qemu-block@nongnu.org, kwolf@redhat.com, 
+ lukasstraub2@web.de
+Subject: Re: [PATCH RFC 03/23] block/monitor: Wean HMP off qmp_nbd_server_add()
+Message-ID: <ayqFy3f7BcJFINtR@redhat.com>
+References: <20261222070618.636228-1-armbru@redhat.com>
+ <20261222070618.636228-4-armbru@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <43bbbfba-314a-433a-bbed-16754951e84f@linaro.org>
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=peterx@redhat.com;
+In-Reply-To: <20261222070618.636228-4-armbru@redhat.com>
+User-Agent: NeoMutt/20260616
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=eblake@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -38
-X-Spam_score: -3.9
-X-Spam_bar: ---
-X-Spam_report: (-3.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.106,
+X-Spam_score_int: -5
+X-Spam_score: -0.6
+X-Spam_bar: /
+X-Spam_report: (-0.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.106,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -129,127 +81,197 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 22, 2026 at 10:33:57AM +1100, Richard Henderson wrote:
-> On 12/22/26 10:00, Peter Xu wrote:
-> > On Sat, Dec 12, 2026 at 09:35:42AM +1100, Richard Henderson wrote:
-> > > On 11/26/26 02:59, Peter Xu wrote:
-> > > > Hi, Richard, please see the other email I sent almost the same time of
-> > > > yours:
-> > > > 
-> > > > https://lore.kernel.org/all/awYEDAgvEbeVtrAW@zhexu-thinkpadt14gen5.rmtcaon.csb/
-> > > > 
-> > > > IIUC at least in current master, ram_device is not IO anymore.
-> > > > 
-> > > > Functional-wise, I don't yet see how the current code will change function
-> > > > if we switch to using memory_region_init_ram() for the region "sram-as-io"
-> > > > in for atmega_realize(), when mc->io_size < TARGET_PAGE_SIZE.
-> > > > 
-> > > > It should, afaiu, only set ram_device=true, but at least now it doesn't
-> > > > really mean it's IO.  I also didn't see TCG has special handling of
-> > > > ram_device=true.
-> > > 
-> > > IIRC it's the physmem subsystem and how it expects to handle stuff smaller
-> > > than a page.  RAM is supposed to be in page quantities; devices can get
-> > > packed into subpages.  So to have RAM on the same page as other I/O, you
-> > > have to have ram pretend to be a device.
-> > > 
-> > > Feel free to experiment with this and correct me if stuff has changed.
-> > 
-> > I applied this patch:
-> > 
-> > ====8<====
-> > diff --git a/hw/avr/atmega.c b/hw/avr/atmega.c
-> > index 280f613af3..45620a16a4 100644
-> > --- a/hw/avr/atmega.c
-> > +++ b/hw/avr/atmega.c
-> > @@ -258,13 +258,11 @@ static void atmega_realize(DeviceState *dev, Error **errp)
-> >                                       OFFSET_DATA + mc->io_size, &s->sram);
-> >       } else {
-> >           int sram_io_size = TARGET_PAGE_SIZE - mc->io_size;
-> > -        void *sram_io_mem = g_malloc0(sram_io_size);
-> > 
-> > -        memory_region_init_ram_device_ptr(&s->sram_io, OBJECT(dev), "sram-as-io",
-> > -                                          sram_io_size, sram_io_mem);
-> > +        memory_region_init_ram(&s->sram_io, OBJECT(dev), "sram-as-io",
-> > +                               sram_io_size, &error_abort);
-> >           memory_region_add_subregion(get_system_memory(),
-> >                                       OFFSET_DATA + mc->io_size, &s->sram_io);
-> > -        vmstate_register_ram(&s->sram_io, dev);
-> > 
-> >           memory_region_init_ram(&s->sram, OBJECT(dev), "sram",
-> >                                  mc->sram_size - sram_io_size, &error_abort);
-> > ====8<====
-> > 
-> > Then I kicked off a uno machine with:
-> > 
-> > $ ./qemu-system-avr -M uno -bios ~/images/avr-uno.elf -serial stdio
-> > VNC server running on ::1:5900
-> > Program started!
-> > LED Blink
-> > LED Blink
-> > LED Blink
-> > LED Blink
-> > LED Blink
-> > LED Blink
-> > 
-> > So I didn't hit any issue.  The image used here is fetched the same from
-> > test_uno.py in our functional test:
-> > 
-> > https://github.com/RahulRNandan/LED_Blink_AVR/raw/c6d602cbb974a193/build/main.elf
-> > 
-> > However I do not know how to reproduce the issue you were working with on
-> > commit 9f99, because I tried reverting 9f99 and it at least also runs..
-> Thanks for investigating.
+On Tue, Dec 22, 2026 at 08:05:58AM +0100, Markus Armbruster wrote:
+> QMP command nbd-server-add is deprecated.  Its handler
+> qmp_nbd_server_add() is still called by hmp_nbd_server_start() and
+> hmp_nbd_server_add().  qmp_nbd_server_add() wraps around
+> blk_exp_add(), the internal interface that is basically QMP
+> block-export-add.
 > 
-> It's possible that the thing I was trying to work around is older than that.
-> I've an idea that patch set sat around for a while before it managed to
-> land.
+> To prepare for qmp_nbd_server_add()'s removal, add a copy of it next
+> to its HMP users, and call that instead.  The copy is takes its
+> arguments normally instead of wrapped in a struct.  Adjust two
+> comments not to talk about nbd-server-add.
 > 
-> I'd be delighted if every reference to "ram device" disappeared, since it no
-> longer seems to be a thing.
+> The next commits will simplify this copy some.
+> 
+> Signed-off-by: Markus Armbruster <armbru@redhat.com>
+> ---
+>  block/monitor/block-hmp-cmds.c | 94 ++++++++++++++++++++++++++++------
+>  1 file changed, 77 insertions(+), 17 deletions(-)
+> 
+> diff --git a/block/monitor/block-hmp-cmds.c b/block/monitor/block-hmp-cmds.c
+> index 7bae4d425c6..8aadbcc0ab4 100644
+> --- a/block/monitor/block-hmp-cmds.c
+> +++ b/block/monitor/block-hmp-cmds.c
+> @@ -39,8 +39,10 @@
+>  #include "hw/core/boards.h"
+>  #include "system/block-backend.h"
+>  #include "system/blockdev.h"
+> +#include "qapi/clone-visitor.h"
+>  #include "qapi/qapi-commands-block.h"
+>  #include "qapi/qapi-commands-block-export.h"
+> +#include "qapi/qapi-visit-block-export.h"
+>  #include "qobject/qdict.h"
+>  #include "qapi/error.h"
+>  #include "qapi/qmp/qerror.h"
+> @@ -376,6 +378,79 @@ void hmp_snapshot_delete_blkdev_internal(MonitorHMP *hmp, const QDict *qdict)
+>      hmp_handle_error(hmp, err);
+>  }
+>  
+> +static void nbd_server_add(const char *device, const char *name,
+> +                           bool writable, Error **errp)
+> +{
+> +    NbdServerAddOptions options = {
+> +        .device         = (char *)device,
+> +        .name           = (char *)name,
 
-Looks like we'll still need some flag for RAMs that owned by real devices,
-or at least treated the same.  Comment of the API shows,
+Initially points to the caller's string...
 
-/**
- * memory_region_init_ram_device_ptr:  Initialize RAM device memory region from
- *                                     a user-provided pointer.
- *
- * A RAM device represents a mapping to a physical device, such as to a PCI
- * MMIO BAR of an vfio-pci assigned device.  The memory region may be mapped
- * into the VM address space and access to the region will modify memory
- * directly.  However, the memory region should not be included in a memory
- * dump (device may not be enabled/mapped at the time of the dump), and
- * operations incompatible with manipulating MMIO should be avoided.  Replaces
- * skip_dump flag.
- *
- * @mr: the #MemoryRegion to be initialized.
- * @owner: the object that tracks the region's reference count
- * @name: the name of the region.
- * @size: size of the region.
- * @ptr: memory to be mapped; must contain at least @size bytes.
- *
- * Note that this function does not do anything to cause the data in the
- * RAM memory region to be migrated; that is the responsibility of the caller.
- * (For RAM device memory regions, migrating the contents rarely makes sense.)
- */
+> +        .has_writable   = true,
+> +        .writable       = writable,
+> +    };
+> +    NbdServerAddOptions *arg = &options;
+> +    BlockExport *export;
+> +    BlockDriverState *bs;
+> +    BlockBackend *on_eject_blk;
+> +    BlockExportOptions *export_opts;
+> +
+> +    bs = bdrv_lookup_bs(arg->device, arg->device, errp);
+> +    if (!bs) {
+> +        return;
+> +    }
+> +
+> +    if (!arg->name) {
+> +        arg->name = g_strdup(arg->device);
 
-So at least the "skip dump" will still be needed.. and it also mentioned
-normally it shouldn't be migrated at all, which should be right thing to me
-at least from concept.  If we can fix the migration over-shoot issue here
-with the change back to normal RAM region, we also remove at least this use
-case to register savevm.  So I assume most (if not all..) ram_device MRs
-should not be migrated.
+...but if the caller passed in NULL, we now allocated something...
 
-Thanks,
+> +    }
+> +
+> +    export_opts = g_new(BlockExportOptions, 1);
+> +    *export_opts = (BlockExportOptions) {
+> +        .type                   = BLOCK_EXPORT_TYPE_NBD,
+> +        .id                     = g_strdup(arg->name),
+
+...then allocate again.  I see nothing that cleans up arg when it goes
+out of scope, nor should it (as blindly calling free(arg->name) would
+destroy the caller's input when non-NULL). Rather, I think arg->name
+should just be assigned to (char*)arg->device rather than a g_strdup()
+copy.
+
+> +        .node_name              = g_strdup(bdrv_get_node_name(bs)),
+> +        .has_writable           = arg->has_writable,
+> +        .writable               = arg->writable,
+> +    };
+> +    QAPI_CLONE_MEMBERS(BlockExportOptionsNbdBase, &export_opts->u.nbd,
+> +                       qapi_NbdServerAddOptions_base(arg));
+> +    if (arg->bitmap) {
+
+arg was set to &options, and options.bitmap was left NULL, so this
+looks like dead code.
+
+> +        BlockDirtyBitmapOrStr *el = g_new(BlockDirtyBitmapOrStr, 1);
+> +
+> +        *el = (BlockDirtyBitmapOrStr) {
+> +            .type = QTYPE_QSTRING,
+> +            .u.local = g_strdup(arg->bitmap),
+> +        };
+> +        export_opts->u.nbd.has_bitmaps = true;
+> +        QAPI_LIST_PREPEND(export_opts->u.nbd.bitmaps, el);
+> +    }
+> +
+> +    /*
+> +     * Unlike block-export-add, this doesn't complain when a read-only
+> +     * device should be exported as writable, but simply downgrades
+> +     * it.
+> +     */
+> +    if (bdrv_is_read_only(bs)) {
+> +        export_opts->has_writable = true;
+
+Isn't this assignment dead code, bcause we populated
+export_opts->has_writable from args.writable=true?
+
+> +        export_opts->writable = false;
+> +    }
+> +
+> +    export = blk_exp_add(export_opts, errp);
+> +    if (!export) {
+> +        goto fail;
+> +    }
+> +
+> +    /*
+> +     * Remove the export when the named BlockBackend used for @device
+> +     * goes away.
+> +     */
+> +    on_eject_blk = blk_by_name(arg->device);
+> +    if (on_eject_blk) {
+> +        nbd_export_set_on_eject_blk(export, on_eject_blk);
+> +    }
+> +
+> +fail:
+> +    qapi_free_BlockExportOptions(export_opts);
+> +}
+> +
+>  void hmp_nbd_server_start(MonitorHMP *hmp, const QDict *qdict)
+>  {
+>      const char *uri = qdict_get_str(qdict, "uri");
+> @@ -384,7 +459,6 @@ void hmp_nbd_server_start(MonitorHMP *hmp, const QDict *qdict)
+>      Error *local_err = NULL;
+>      BlockInfoList *block_list, *info;
+>      SocketAddress *addr;
+> -    NbdServerAddOptions export;
+>  
+>      if (writable && !all) {
+>          error_setg(&local_err, "-w only valid together with -a");
+> @@ -418,14 +492,7 @@ void hmp_nbd_server_start(MonitorHMP *hmp, const QDict *qdict)
+>              continue;
+>          }
+>  
+> -        export = (NbdServerAddOptions) {
+> -            .device         = info->value->device,
+> -            .has_writable   = true,
+> -            .writable       = writable,
+> -        };
+> -
+> -        qmp_nbd_server_add(&export, &local_err);
+> -
+> +        nbd_server_add(info->value->device, NULL, writable, &local_err);
+>          if (local_err != NULL) {
+>              qmp_nbd_server_stop(NULL);
+>              break;
+> @@ -445,14 +512,7 @@ void hmp_nbd_server_add(MonitorHMP *hmp, const QDict *qdict)
+>      bool writable = qdict_get_try_bool(qdict, "writable", false);
+>      Error *local_err = NULL;
+>  
+> -    NbdServerAddOptions export = {
+> -        .device         = (char *) device,
+> -        .name           = (char *) name,
+> -        .has_writable   = true,
+> -        .writable       = writable,
+> -    };
+> -
+> -    qmp_nbd_server_add(&export, &local_err);
+> +    nbd_server_add(device, name, writable, &local_err);
+>      hmp_handle_error(hmp, local_err);
+>  }
+>  
+> -- 
+> 2.56.1
+> 
+> 
 
 -- 
-Peter Xu
+Eric Blake, Principal Software Engineer
+Red Hat, Inc.
+Virtualization:  qemu.org | libguestfs.org
+
 
