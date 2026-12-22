@@ -1,39 +1,39 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A216606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 03:27:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEDF2606A333
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 03:28:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=b3HXrLjK
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=Tte741P6
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfqWK-0006EG-4J; Mon, 21 Dec 2026 22:26:36 -0500
+	id 1xfqYF-0006yO-OJ; Mon, 21 Dec 2026 22:28:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xfqWI-0006E4-3z
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 22:26:34 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xfqXk-0006wL-0w
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 22:28:07 -0500
 Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xfqWG-0000GR-JN
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 22:26:33 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xfqXi-0000g1-FJ
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 22:28:03 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1797909987; bh=Asf2+ROgA/7p5zB7sYGVYBza/MqrSHyaHdBAM80OkIU=;
+ t=1797910078; bh=ZUEa3oS9kLeTTY2aqpehG7PY+r72xuluSikLl50QhSQ=;
  h=X-EA-Auth:Message-ID:Date:MIME-Version:Subject:To:Cc:References:
  From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
- b=b3HXrLjKJrUhkqR3pxT3MRt4d/WvImDJBTPb3ZKdHT2H69boMwS+n0BVJq6lqpRqq
- M96PZv2mnnLXKkxF5oeY47haMJAweOMBkXOt3+Wh/QAZMsl8lpHcbfnCXo4WsXz3Ts
- QKFr4Qx17KnBYeu7kjlgGNTRYSOu0uX2X2qk/N+8=
-Received: by be1-1.in.mailobj.net [192.168.91.11] with ESMTP
+ b=Tte741P6NjWGoUkC4jFPRxVKlV4ya4t+frkmGDtnjoeyDHy4qk3vM88Zb7YxXIB36
+ 4zJ45Hke8dswxmWoMojZUXSFl/p8vJzePo7c9NhNnFjXtnuJbN6vQao+NG/mV1sKjZ
+ rrfgnrHeOJVDgn8AXmloCFio1wUeEfohlOZxXXMs=
+Received: by be1-7.in.mailobj.net [192.168.91.17] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 22 Dec 2026 04:26:26 +0100 (CET)
-X-EA-Auth: OZpWo2Fvkr4z0UQZUXbBQhkoB8tSysaOlkKWrhvUnhbkS9su3mCxTTmoNJTNAaQnt3w1aufKcBpn4yB3yZufIY165HAaunmD
-Message-ID: <158627e8-f719-4021-947f-52d418361eb8@mailo.com>
-Date: Tue, 22 Dec 2026 04:26:26 +0100
+ Tue, 22 Dec 2026 04:27:58 +0100 (CET)
+X-EA-Auth: tM18cRJNfkTM+b4ieldrbuB5DH7PA63lExxjXMrd3krzan9JBkDoVqNSBCjnzc++ldaK1MJrUpWNN8/fTdgj2ywkGpnTFBhz
+Message-ID: <f01dcfcc-05ca-4eef-b33a-8129bb07201a@mailo.com>
+Date: Tue, 22 Dec 2026 04:27:58 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 04/12] hw/char/qup-geni-uart: add PIO receive
+Subject: Re: [PATCH 05/12] hw/char/qup-geni-uart: add UART loopback
 Content-Language: en-US
 To: Brian Cain <brian.cain@oss.qualcomm.com>, qemu-devel@nongnu.org
 Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
@@ -41,9 +41,9 @@ Cc: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  =?UTF-8?Q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>,
  Fabiano Rosas <farosas@suse.de>
 References: <20261218022707.3571607-1-brian.cain@oss.qualcomm.com>
- <20261218022707.3571607-5-brian.cain@oss.qualcomm.com>
+ <20261218022707.3571607-6-brian.cain@oss.qualcomm.com>
 From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@mailo.com>
-In-Reply-To: <20261218022707.3571607-5-brian.cain@oss.qualcomm.com>
+In-Reply-To: <20261218022707.3571607-6-brian.cain@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 Received-SPF: pass client-ip=213.182.54.12; envelope-from=philmd@mailo.com;
@@ -74,68 +74,74 @@ X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Brian,
-
-On 18/12/26 03:26, Brian Cain wrote:
+On 18/12/26 03:27, Brian Cain wrote:
 > Signed-off-by: Brian Cain <brian.cain@oss.qualcomm.com>
 > ---
->   include/hw/misc/qup-geni-se-internal.h |  40 +++++++++
->   hw/char/qup-geni-uart.c                | 107 ++++++++++++++++++++++
->   hw/misc/qup-geni-se.c                  | 119 +++++++++++++++++++++++++
->   3 files changed, 266 insertions(+)
+>   include/hw/misc/qup-geni-se-internal.h |  1 +
+>   hw/char/qup-geni-uart.c                | 30 +++++++++++++++++++++++++-
+>   2 files changed, 30 insertions(+), 1 deletion(-)
 
 
-> +/*
-> + * RX_LAST_BYTE_VALID can describe only the last FIFO word, so fill a
-> + * partial word before appending another one.
-> + */
-> +bool qup_geni_se_rx_push_byte(QupGeniSeRegs *r, uint8_t byte)
-> +{
-> +    if (r->rx_last_byte_cnt > 0 && r->rx_fifo_len > 0) {
-> +        if (r->rx_tail_closed) {
-> +            return false;
-> +        }
-> +        r->rx_fifo[r->rx_fifo_len - 1] |= (uint32_t)byte
-> +                                          << (r->rx_last_byte_cnt * 8);
-> +        r->rx_last_byte_cnt = (r->rx_last_byte_cnt + 1) % BYTES_PER_FIFO_WORD;
-> +        return true;
-> +    }
-> +    if (r->rx_fifo_len >= QUP_GENI_SE_FIFO_DEPTH_WORDS) {
-> +        return false;
-> +    }
-> +    r->rx_fifo[r->rx_fifo_len++] = byte;
-> +    r->rx_last_byte_cnt = 1;
-> +    return true;
-> +}
+> diff --git a/hw/char/qup-geni-uart.c b/hw/char/qup-geni-uart.c
+> index 27dba71c3b1..da5ec1d93d2 100644
+> --- a/hw/char/qup-geni-uart.c
+> +++ b/hw/char/qup-geni-uart.c
+> @@ -12,6 +12,7 @@
+>   #include "hw/misc/qup-geni-se-internal.h"
+>   
+>   /* UART specific registers */
+> +#define SE_UART_LOOPBACK_CFG            0x22c
+>   #define SE_UART_IO_MACRO_CTRL           0x240
+>   #define SE_UART_TX_TRANS_CFG            0x25c
+>   #define SE_UART_TX_WORD_LEN             0x268
+
+Please define SE_UART_LOOPBACK_CFG bit 0 and use the definition.
+
+> @@ -332,7 +339,22 @@ static void qup_uart_tx_fifo_write(QupGeniSeState *s, uint32_t word)
+>   
+>       stl_le_p(tx_data, word);
+>       len = MIN(u->tx_remaining, BYTES_PER_FIFO_WORD);
+> -    qup_tx_send(s, tx_data, len);
+> +    if (u->loopback_cfg & 1) {
+> +        bool pushed = false;
 > +
-> +size_t qup_geni_se_rx_room(const QupGeniSeRegs *r)
-> +{
-> +    if (r->rx_tail_closed) {
+> +        for (uint32_t i = 0; i < len && u->rx_enabled; i++) {
+> +            if (!qup_geni_se_rx_push_byte(r, tx_data[i])) {
+> +                r->geni_s_irq_status |= S_RX_FIFO_WR_ERR;
+> +                break;
+> +            }
+> +            pushed = true;
+> +        }
+> +        if (pushed) {
+> +            qup_rx_data_pushed(r);
+> +        }
+> +    } else {
+> +        qup_tx_send(s, tx_data, len);
+> +    }
+>       u->tx_remaining -= len;
+>       qup_uart_latch_irqs(s);
+>       if (u->tx_remaining == 0) {
+> @@ -396,6 +418,9 @@ static int qup_can_receive(void *opaque)
+>       QupGeniSeState *s = opaque;
+>       QupGeniSeRegs *r = &s->regs;
+>   
+> +    if (s->uart.regs.loopback_cfg & 1) {
 > +        return 0;
 > +    }
-> +    return (QUP_GENI_SE_FIFO_DEPTH_WORDS - r->rx_fifo_len) *
-> +           BYTES_PER_FIFO_WORD +
-> +           (r->rx_last_byte_cnt > 0 ?
-> +            BYTES_PER_FIFO_WORD - r->rx_last_byte_cnt : 0);
-> +}
-> +
-> +/* Take the oldest word of a non-empty RX FIFO */
-> +static uint32_t qup_se_rx_pop(QupGeniSeRegs *r)
-> +{
-> +    uint32_t word = r->rx_fifo[0];
-> +
-> +    r->rx_fifo_len--;
-> +    memmove(&r->rx_fifo[0], &r->rx_fifo[1],
-> +            r->rx_fifo_len * sizeof(r->rx_fifo[0]));
-> +    if (r->rx_fifo_len == 0) {
-> +        r->rx_last_byte_cnt = 0;
-> +        r->rx_tail_closed = false;
+>       if (!s->uart.regs.rx_enabled) {
+>           return 0;
+>       }
+> @@ -412,6 +437,9 @@ static void qup_receive(void *opaque, const uint8_t *buf, int size)
+>       if (!s->uart.regs.rx_enabled) {
+>           return;
+>       }
+> +    if (s->uart.regs.loopback_cfg & 1) {
+> +        return;
 > +    }
-> +    return word;
-> +}
+>   
+>       for (int i = 0; i < size; i++) {
+>           if (!qup_geni_se_rx_push_byte(r, buf[i])) {
 
-Could you have a look whether "qemu/fifo32.h" API simplifies
-this model? Otherwise LGTM.
 
 
 
