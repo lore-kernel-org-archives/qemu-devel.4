@@ -1,74 +1,73 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C553A606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 07:10:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AE2D606A333
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 07:11:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LmYLFouf
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=X/QMSXId
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xftxs-0007Xm-VI; Tue, 22 Dec 2026 02:07:16 -0500
+	id 1xftxj-0007MB-Sz; Tue, 22 Dec 2026 02:07:07 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <armbru@redhat.com>) id 1xftxJ-0007BZ-1l
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 02:06:48 -0500
+ (Exim 4.90_1) (envelope-from <armbru@redhat.com>) id 1xftxA-000743-Ew
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 02:06:37 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <armbru@redhat.com>) id 1xftxA-0001Ok-Fo
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 02:06:39 -0500
+ (Exim 4.90_1) (envelope-from <armbru@redhat.com>) id 1xftx6-00014v-90
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 02:06:31 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797923191;
+ s=mimecast20190719; t=1797923186;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=Ksdo3BC7VnQu/8VLh+EuHL7QV3qYjF8gk7DISBFGtmA=;
- b=LmYLFoufMjzqmPk1GCFvvjHabRHf9VrcuiiEdq2ftRMVxiUG61nlbIgmdlQ2ujpFN5whQX
- 3ktKDmrTmc+MqsLDBeqPb05DPxBwA+ACa5weZ9ta9Z9fkOdapaMFfGozs87cqAuSGZcIa3
- 8BCnHFNa6xUMrBLuvkPJjviMiOxXDpA=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ bh=MAidrxc07Gvq5ujlIrVR9eCIE2UNKeO1MSfUNWVeYS8=;
+ b=X/QMSXIdlyrR4kgVLe9fP65jFzyrwlMR6M+TtvLmhQFjRHQGQix3LmVGV/LIUV6ywclT+d
+ B5oioRd3EngnetVIL6fqwIo1nY80G+KNntrPm+T8m66FxZ5i5pMGYp/tykM0bDEUs7/wVW
+ g+3C9BPhRWgESmKh/VWumv2qh7vk0jY=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-604-jS0N1HGIMqKkZu0PlQLEyQ-1; Tue,
- 22 Dec 2026 07:06:27 +0000
-X-MC-Unique: jS0N1HGIMqKkZu0PlQLEyQ-1
-X-Mimecast-MFC-AGG-ID: jS0N1HGIMqKkZu0PlQLEyQ_1797923186
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-576-N3JgjkGNP2q2H3iRhqPNgw-1; Tue,
+ 22 Dec 2026 07:06:24 +0000
+X-MC-Unique: N3JgjkGNP2q2H3iRhqPNgw-1
+X-Mimecast-MFC-AGG-ID: N3JgjkGNP2q2H3iRhqPNgw_1797923183
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 3CD3B1956094; Tue, 22 Dec 2026 07:06:26 +0000 (UTC)
+ by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 8F085180044F; Tue, 22 Dec 2026 07:06:23 +0000 (UTC)
 Received: from blackfin.pond.sub.org (unknown [10.44.22.2])
- by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id DDE7A1800545; Tue, 22 Dec 2026 07:06:25 +0000 (UTC)
+ by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 50F961956086; Tue, 22 Dec 2026 07:06:23 +0000 (UTC)
 Received: by blackfin.pond.sub.org (Postfix, from userid 1000)
- id 65010222B1CC; Tue, 22 Dec 2026 08:06:18 +0100 (CET)
+ id 563CE222B1C7; Tue, 22 Dec 2026 08:06:18 +0100 (CET)
 From: Markus Armbruster <armbru@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-block@nongnu.org, eblake@redhat.com, kwolf@redhat.com,
  lukasstraub2@web.de
-Subject: [PATCH RFC 15/23] qemu-iotests/299: Wean off nbd-server-add
-Date: Tue, 22 Dec 2026 08:06:10 +0100
-Message-ID: <20261222070618.636228-16-armbru@redhat.com>
+Subject: [PATCH RFC 10/23] qemu-iotests/182: Wean off nbd-server-add
+Date: Tue, 22 Dec 2026 08:06:05 +0100
+Message-ID: <20261222070618.636228-11-armbru@redhat.com>
 In-Reply-To: <20261222070618.636228-1-armbru@redhat.com>
 References: <20261222070618.636228-1-armbru@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 Received-SPF: pass client-ip=170.10.133.124; envelope-from=armbru@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -3
-X-Spam_score: -0.4
-X-Spam_bar: /
-X-Spam_report: (-0.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.9,
+X-Spam_score_int: -36
+X-Spam_score: -3.7
+X-Spam_bar: ---
+X-Spam_report: (-3.7 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.9,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -92,43 +91,46 @@ instead.
 
 Signed-off-by: Markus Armbruster <armbru@redhat.com>
 ---
- tests/qemu-iotests/299     | 8 +++++---
- tests/qemu-iotests/299.out | 2 +-
- 2 files changed, 6 insertions(+), 4 deletions(-)
+ tests/qemu-iotests/182     | 6 ++++--
+ tests/qemu-iotests/182.out | 6 ++++--
+ 2 files changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/tests/qemu-iotests/299 b/tests/qemu-iotests/299
-index d8c43994469..b34bc49b6b7 100755
---- a/tests/qemu-iotests/299
-+++ b/tests/qemu-iotests/299
-@@ -51,10 +51,12 @@ vm.qmp_log('nbd-server-start', **{
-     }
- }, filters=[iotests.filter_qmp_testfiles])
+diff --git a/tests/qemu-iotests/182 b/tests/qemu-iotests/182
+index ebfa76cd670..593c2a27830 100755
+--- a/tests/qemu-iotests/182
++++ b/tests/qemu-iotests/182
+@@ -134,9 +134,11 @@ success_or_failure=y _send_qemu_cmd $QEMU_HANDLE \
+ # reopening node0 unshared any (which it should not have), this will
+ # fail (but it should not).
+ success_or_failure=y _send_qemu_cmd $QEMU_HANDLE \
+-    "{'execute': 'nbd-server-add',
++    "{'execute': 'block-export-add',
+       'arguments': {
+-          'device': 'node1'
++          'type': 'nbd',
++          'id': 'node1',
++          'node-name': 'node1'
+       } }" \
+     'return' \
+     'error'
+diff --git a/tests/qemu-iotests/182.out b/tests/qemu-iotests/182.out
+index 83fc1a4797a..3cdc3cc6e63 100644
+--- a/tests/qemu-iotests/182.out
++++ b/tests/qemu-iotests/182.out
+@@ -42,9 +42,11 @@ Formatting 'TEST_DIR/t.qcow2.overlay', fmt=qcow2 cluster_size=65536 extended_l2=
+                   'path': 'SOCK_DIR/nbd.socket'
+               } } } }
+ {"return": {}}
+-{'execute': 'nbd-server-add',
++{'execute': 'block-export-add',
+       'arguments': {
+-          'device': 'node1'
++          'type': 'nbd',
++          'id': 'node1',
++          'node-name': 'node1'
+       } }
+ {"return": {}}
  
--vm.qmp_log('nbd-server-add', **{
--    'device': 'disk',
-+vm.qmp_log('block-export-add', **{
-+    'type': 'nbd',
-+    'id': 'disk',
-+    'node-name': 'disk',
-     'writable': True,
--    'bitmap': 'bitmap0'
-+    'bitmaps': ['bitmap0']
- })
- 
- p = iotests.QemuIoInteractive('-f', 'raw', nbd_uri)
-diff --git a/tests/qemu-iotests/299.out b/tests/qemu-iotests/299.out
-index bba4252923c..4157a5839a5 100644
---- a/tests/qemu-iotests/299.out
-+++ b/tests/qemu-iotests/299.out
-@@ -4,7 +4,7 @@
- {"return": {}}
- {"execute": "nbd-server-start", "arguments": {"addr": {"data": {"path": "SOCK_DIR/PID-nbd.sock"}, "type": "unix"}}}
- {"return": {}}
--{"execute": "nbd-server-add", "arguments": {"bitmap": "bitmap0", "device": "disk", "writable": true}}
-+{"execute": "block-export-add", "arguments": {"bitmaps": ["bitmap0"], "id": "disk", "node-name": "disk", "type": "nbd", "writable": true}}
- {"return": {}}
- read 512/512 bytes at offset 0
- 512 bytes, X ops; XX:XX:XX.X (XXX YYY/sec and XXX ops/sec)
 -- 
 2.56.1
 
