@@ -1,117 +1,112 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AE17606A333
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 07:00:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 330DC606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 07:04:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=tOpyHC2m
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EsWJp4RU
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xftr6-0005VV-KG; Tue, 22 Dec 2026 02:00:16 -0500
+	id 1xftvF-0006PI-HC; Tue, 22 Dec 2026 02:04:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <harshpb@linux.ibm.com>)
- id 1xftr1-0005Uw-21; Tue, 22 Dec 2026 02:00:14 -0500
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <harshpb@linux.ibm.com>)
- id 1xftqz-0002rQ-0V; Tue, 22 Dec 2026 02:00:10 -0500
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BM5UVxp2455860; Tue, 22 Dec 2026 07:00:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pp1; bh=r6Vw1r
- IUbDLW3bsjp/YFJjHsT/oIxUDLK0YYpfF4v2I=; b=tOpyHC2m+I1oHX4YDYdu8b
- cKQpDu4tGzOn+OpFq3883HdgFCjLUIBifeKp8QbZBVYxQ/uKxGK3zEHt+NrriUjd
- hq2lq0A4jrSYwYiCaTCvROmLuEUpv3DPpXt74f5iAnLkR3whT71Mw9hF/FFMV9T9
- oocW8KZt7VfZT03BMxEpe7ZHPQwDztbrVysmw+F59LVETVa8pCpalRyxsaIpIjIN
- awPnNGz1Q8tp4VAfd6wFy3gWq1Ow3VQOcNG751UThLXSmDIF1k4v5pgv2lGXhDKj
- TJHL1KtpJflocsy5MJe6A+H6w1pYKxwtDpxW51X/MexEynhqtx+kLF7npr5PPnUA
- ==
-Received: from ppma12.dal12v.mail.ibm.com
- (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2sfsx6g-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Tue, 22 Dec 2026 07:00:03 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
- by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BM5YKrq198860; Tue, 22 Dec 2026 07:00:03 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
- by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp48pyw13-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Tue, 22 Dec 2026 07:00:03 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com
- [10.241.53.101])
- by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6BM702CL12124694
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Tue, 22 Dec 2026 07:00:02 GMT
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 316A258071;
- Tue, 22 Dec 2026 07:00:02 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id E24A65805C;
- Tue, 22 Dec 2026 06:59:59 +0000 (GMT)
-Received: from [9.43.69.198] (unknown [9.43.69.198])
- by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
- Tue, 22 Dec 2026 06:59:59 +0000 (GMT)
-Message-ID: <c70127a2-1829-4cfb-9e84-128aa0d13f25@linux.ibm.com>
-Date: Tue, 22 Dec 2026 12:29:58 +0530
+ (Exim 4.90_1) (envelope-from <frgnd5433@gmail.com>)
+ id 1xftvC-0006P1-Oe
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 02:04:31 -0500
+Received: from mail-ot1-x333.google.com ([2607:f8b0:4864:20::333])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <frgnd5433@gmail.com>)
+ id 1xftvB-0007I4-85
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 02:04:30 -0500
+Received: by mail-ot1-x333.google.com with SMTP id
+ 46e09a7af769-866146dc791so633983a34.1
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 23:04:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797923066; cv=none;
+ d=google.com; s=arc-20260327;
+ b=FRB6SNPOKXukkN3X4hUYgtqEPGvyBYb3DroC8gz1BS6/XJS/R9lHTebpn5aseT9DRI
+ kezFYC2pZpUVbwoFmtopdkPtW0QWNwbET+P8qCXZZsIgLqwAOmWrxbySOPOuEyLub5RX
+ WfH75rrNcOBKCrj3ogu2aZArVEDc0HgSMAsa+VbKstjQ79fE/uPtitopaIE+bOpJfJ34
+ mPYtC5zaEL3rX3qAFFlIitjm8El3d4Xn9VaWUbZUNlNMCh1nVBfFolScGTdhQovE/wCS
+ 1kxDo16nWONh2Zv1tjjAu2GswQvw00r+SIkTUidhwyieGNC/mWESRkX15vzHi3U7uLuu
+ 9Pjg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=3hskxum9nf8EEzwKMiQ9VpMME0So3JS6F5ICtbi5CfY=;
+ fh=Aa2bKAtzcyV7SDcOJJhT0FuFKRkCKhBa2kI141gmFBw=;
+ b=h2QD3YG0q1kA090xrBvAAoS8QEiozHClo79rlONJONdW69jivwWfakVQWXBuzDfSm+
+ u1NG53sC/7Nrj9Qg9o6JmXLuiHNpwC3Qpqxn6gwqIh0+umAelfi7UyceKB+ek/hrCPKL
+ 60PdYhac9C/T8/qUp1TsKA5FkVPuGbThF9Umi0qv2iWhPV4QoEOB5fgCElhMn3c5XnJL
+ 7BxrK1/RAVSfQP6Qs2T2ostO4i2bqC6AgyT2OiRzAglSPgmktMSZ//vwAI0wCBFbVe39
+ aAATpp0GbEULAjSu48kvtRpyfkdMHcZJ6htW6NJnT1IO8MtEouOGHngQAOW89RHQu2AE
+ tlrQ==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797923066; x=1798527866; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=3hskxum9nf8EEzwKMiQ9VpMME0So3JS6F5ICtbi5CfY=;
+ b=EsWJp4RUDT57SkyerWB40uSeL2m49NPwwdk1YypA6WntPsbulWfKe8vQWD/vImCu81
+ rY/gtLLYm4qn01WL7LSMnRBfnPEGsajkUHrBOpWZgfL2ho2pWV5hDNNDMJNiTutb0WkS
+ bRWMrJgArpv+9wFCngu+3dT9GzHwloABzxiDGBPDzr1q9Tr9CNfjs0ga+HhcEoV0F9DV
+ vfrwguMReLeP6KvbGG0SZIEIz9b12UkVVwX2Cjl20bVRKwnt4OsiarbRAKS+IF71ZZ9Z
+ BeQn8S/rBMCjbH5+/XVf/DpC7aZfA+QadFxNJwsvZvktzNSdGQ0z/B2S03JuB3YSy0F2
+ CRcg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797923066; x=1798527866;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=3hskxum9nf8EEzwKMiQ9VpMME0So3JS6F5ICtbi5CfY=;
+ b=MgeE8YNnFd5B7M7Cu1knq61aNjWZoGAqMA4Kdk2EQO9OYtQDImjEwY3qk3EjosB+3z
+ nrjKKBPvPuSul6OBnPZ36z2Y6U1ev+nUAeFVqEg7s2KflgzyqdgqPyCBYeQelJaYMJqQ
+ ZMG6rPfZ0HoChGqMu3G4p5C3Ra9TM+VrCwv+40kJq8vUr6Onkft06s61m5hhNwKKrYct
+ V8QLVq8SKNrJLH5nCVnt5znb1FretkosafV2JMKYOOtaJmm5b2os990ZojUvxG993y1n
+ jeumQ84+SKr21QiEiAec+q04vUSP11YKW7VRnOyM2fyOSjnMIdTrxqXEz1zG/E4G6AXE
+ 1zzQ==
+X-Gm-Message-State: AB4q+uEb+wSGzJDa93EFJVExWDX9+k8JfqJ8wB5YEGZfB9B1Py+UJKVy
+ 7QCu7rX2v93qfwmEmOxJxbicnT47N3pnZ/+xLO9b2OKfeJKfNriH/vusODHqwvHGsb6R/srfN0j
+ rN2tTztDsop0uZEUZbaKuGtnOYsUTm3EJcGDd
+X-Gm-Gg: AZFdTZdePjjXRbGu+uDzQ7P+sYOM9Nx6xxOcNn4FWQpmf3yswz1V4bYEAdHif25ITpv
+ SAyhud7sNRJ8wkk6d5/xtwRw6rwb5fbRj8Przc9Yt41DVPvUyeZ0RECk6TP389f4ILQSYIh1LVC
+ +5B5ndnddcKRIR8d9DP4ExYnIGxynJM4KMWYHi7EJqhXintFYlgC6GsNRJDeO3o11BV9kTpecx+
+ YGz9suegalxpaoPLre9sVtFNA1s0SJG+4hN7VDgn/P0UtbNgd87QavFCzODt8MJrO5iQDE2ovTA
+ oaSDu3OmgEJ1fZRNfkL1WRN8XZEYzpLT2+AYozTfsF2EeZWlKsTAWsTmRDztQGPLQsUz8en38gV
+ U/a/7Ntb4vuyYFJ6apkxfEy7DAy4kIxPQ3plQZtghz/1pUVvy2MUQ72WeKCAp8RpIiF84LY1M/G
+ 3iNeQL5O59JO5fUuikWaNwQQvFsZ2tDJ2IViJaOLMh5zryqwRDER431CkVhR6/RyVrkX/e6moCf
+ emMdoY7a0cBD2d39jE=
+X-Received: by 2002:a05:6808:1903:b0:57f:dd4a:329a with SMTP id
+ 5614622812f47-5892d1904c9mr1791547b6e.24.1797923066024; Mon, 21 Dec 2026
+ 23:04:26 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/2] hw/intc: Reject XIVE TIMA accesses without a CPU
-To: Narayana Murty N <nnmlinux@linux.ibm.com>,
- Nicholas Piggin <npiggin@gmail.com>, Glenn Miles <milesg@linux.ibm.com>,
- Gautam Menghani <gautam@linux.ibm.com>
-Cc: Amit Machhiwal <amachhiw@linux.ibm.com>, qemu-ppc@nongnu.org,
- qemu-devel@nongnu.org
-References: <20261221132249.65662-1-nnmlinux@linux.ibm.com>
-Content-Language: en-GB
-From: Harsh Prateek Bora <harshpb@linux.ibm.com>
-In-Reply-To: <20261221132249.65662-1-nnmlinux@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: jgATnlNZvZTUNbiN3H5uWysFIsKdNRRS
-X-Proofpoint-GUID: i3dm9CDFv3FJlH5AoW7aqAm5Tp-BaXSj
-X-Authority-Analysis: v=2.4 cv=frBJ914f c=1 sm=1 tr=0 ts=6b2a1ff4 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=f7IdgyKtn90A:10
- a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22
- a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=7UWQ5TF_RQ6QoPicD1UA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAxNyBTYWx0ZWRfX1fIYVuPysMLk
- ZwhrDeiMw9pD4Aic2jq0qes8FzZK1NXE3cFGXN9PdTHMOb7TuFCQP946JODNBKXrtXYpwbyKU6g
- pqvkN+jnoMOg6Y4PIQ12+oknmvCQHGU=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAxNyBTYWx0ZWRfX1aaYej4dlPbs
- u0cmjw58eollOuAGKLVQMJf89TXtOVCuj6PFBmwDmdX6JcVwXvkMR5hRMkQ1/cLDpObUITzvFje
- DB/sfzn8DRFtUxptOM7JuBB14wTKUVU2fMbdqek30GxJiE9haGS2lTMhQZWMfjb+U6EZhw0GoQC
- R3RDke7y58KZtyjePevIkABH6fGCuMx/WmlnF+PLGVAlIEytGLj4NKgBH/BK2NoEHspjjqnZgpO
- ytsTtJslPyPsWILnjZyCxFwNSV95XhKBOU8mCOgVJw/TxqWGLcvb/Hl1xQydZzQxH1zFcFF96SP
- Om08+sEeXcIafBMMPfnSjt8sWak13SSuYC7D4QUufchZihLEYml4bI56HDZN2ZP6E6FYrCuOtCr
- jB3YcB1CyT0Wk12wkm5rggHe8AD3kLa3AraqLDdUWqiaHNwBU2sh4cDdZ23LDSfQmroa83VQW9K
- UkrefxsBms2jGpRQuJg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_02,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
- impostorscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612220017
-Received-SPF: pass client-ip=148.163.158.5; envelope-from=harshpb@linux.ibm.com;
- helo=mx0b-001b2d01.pphosted.com
-X-Spam_score_int: -26
-X-Spam_score: -2.7
-X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+References: <20261208145343.2677828-1-frgnd5433@gmail.com>
+In-Reply-To: <20261208145343.2677828-1-frgnd5433@gmail.com>
+From: =?UTF-8?B?5YqJ5a625oiQ?= <frgnd5433@gmail.com>
+Date: Tue, 22 Dec 2026 15:04:19 +0800
+X-Gm-Features: Aa3M54q9uDwLaP8EnO_u2z4_8cRDC2enV24haN7FRZuhuWCWLsF7Y5oG_f96TYs
+Message-ID: <CAE+thJmCC6NBHb8FKEcXKacLRjgEokia246K_hMgXy4Wj5Qefw@mail.gmail.com>
+Subject: Re: [PATCH] hw/i2c/pmbus: fix the STATUS_WORD bit set by
+ pmbus_cml_error()
+To: qemu-devel@nongnu.org
+Cc: Titus Rwantare <titusr@google.com>, Fabiano Rosas <farosas@suse.de>, 
+ Laurent Vivier <lvivier@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2607:f8b0:4864:20::333;
+ envelope-from=frgnd5433@gmail.com; helo=mail-ot1-x333.google.com
+X-Spam_score_int: -7
+X-Spam_score: -0.8
+X-Spam_bar: /
+X-Spam_report: (-0.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HK_RANDOM_ENVFROM=0.016,
+ HK_RANDOM_FROM=0.999, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -123,51 +118,39 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Ping
+Greetings, this patch is still open, and the bug affects the PMBus
+status. Please spare some time to look at it if available, thanks!
+
+https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg01878.html
 
 
-On 21/12/26 6:52 pm, Narayana Murty N wrote:
-> This series fixes NULL pointer dereferences caused by XIVE TIMA
-> accesses originating outside a CPU context.
-> 
-> Patch 1 fixes the issue in the pSeries XIVE implementation,
-> where TIMA is mapped into system memory at realize time.
-> 
-> Patch 2 extends the fix to PowerNV XIVE and XIVE2, where the
-> same issue can be triggered after configuring CQ_TM_BAR through
-> XSCOM.
-> 
-> Both fixes use MemoryRegionOps.valid.accepts to reject accesses
-> without a CPU context before invoking the TIMA handlers.
-> 
-> Change log:
-> v1 -> v2:
->    - Replace "vCPU" with "CPU" in the pSeries commit message and
->      code comment, as suggested by Gautam Menghani.
->    - Add a separate PowerNV XIVE/XIVE2 fix based on Amit Machhiwal's
->      review and reproducer.
->    - Retain the Reported-by,Reviewed-by and Tested-by tags received
->      for patch 1.
->    https://lore.kernel.org/qemu-devel/20261221045422.2688-1-nnmlinux@linux.ibm.com/
-> 
-> Amit Machhiwal (1):
->    hw/intc/pnv_xive: Reject TIMA accesses without a vCPU
-> 
-> Narayana Murty N (1):
->    hw/intc/spapr_xive: Reject TIMA accesses without a vCPU
-> 
->   hw/intc/pnv_xive.c   | 7 +++++++
->   hw/intc/pnv_xive2.c  | 7 +++++++
->   hw/intc/spapr_xive.c | 8 ++++++++
->   3 files changed, 22 insertions(+)
-> 
-
-Queued, thanks.
-
+ccoliu <frgnd5433@gmail.com> =E6=96=BC 2026=E5=B9=B412=E6=9C=888=E6=97=A5=
+=E9=80=B1=E4=BA=8C =E4=B8=8B=E5=8D=8810:53=E5=AF=AB=E9=81=93=EF=BC=9A
+>
+> pmbus_cml_error() ORs PMBUS_STATUS_CML into STATUS_WORD. However,
+> PMBUS_STATUS_CML is the command code of the STATUS_CML register
+> (0x7E), not the CML fault bit itself.
+>
+> With 0x7E in STATUS_WORD, the host may see errors that did not
+> happen, such as PB_STATUS_TEMPERATURE, PB_STATUS_VIN_UV and
+> PB_STATUS_IOUT_OC.
+>
+> To fix the issue, set the PB_STATUS_CML bit instead of
+> PMBUS_STATUS_CML in pmbus_cml_error(), and add a test to check that
+> only PB_STATUS_CML is set when the fault happens (writing an invalid
+> page).
+>
+> Fixes: 38870253f1d1 ("hw/i2c: pmbus: fix error returns and guard against =
+out of range accesses")
+> AI-used-for: code, tests
+> Signed-off-by: ccoliu <frgnd5433@gmail.com>
 
