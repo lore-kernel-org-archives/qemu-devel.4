@@ -1,97 +1,116 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D08606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:31:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0085B606A338
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 03:02:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fTte3mou
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w4NJAB2f
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfoiK-0003aR-6Y; Mon, 21 Dec 2026 20:30:52 -0500
+	id 1xfq7n-0002V5-5O; Mon, 21 Dec 2026 22:01:15 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xfoiE-0003aE-6B
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 20:30:46 -0500
-Received: from mail-pl1-x62d.google.com ([2607:f8b0:4864:20::62d])
+ (Exim 4.90_1) (envelope-from <fritchleybohrer@gmail.com>)
+ id 1xfq7Y-0002U8-VT
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 22:01:02 -0500
+Received: from mail-lr2-x0a.google.com ([2a00:1450:4864:38::a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xfoi9-0000oV-7V
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 20:30:43 -0500
-Received: by mail-pl1-x62d.google.com with SMTP id
- d9443c01a7336-2f5a03b2257so2176225ad.2
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 17:30:28 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <fritchleybohrer@gmail.com>)
+ id 1xfq7T-0007z8-Rk
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 22:01:00 -0500
+Received: by mail-lr2-x0a.google.com with SMTP id
+ 38308e7fff4ca-3bcb7d775f9so816851fa.1
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 19:00:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797908453; cv=none;
+ d=google.com; s=arc-20260327;
+ b=AOohmgQ9WHvIk0jqfnTuWhjBX8w7Z1N5CCeEMRlpZ6RZxVN8A4od2x/y+MbAht6wjE
+ WXyHEQQ+ZCx0hXt9aowBmQxkxVNJxD19yDM44mjQTLWw5dGXM7CYX4ZRUNHt+nKL44PS
+ KbwZZrr9p1+4Op1urWtGA8LCMfelRa3EPY6+CWGaQ+OMLmGV4dSTjWB2522SSpU7Swfw
+ FXBzaRSgNOiU3CUsvgOpWbUCsqGSlGMQl4l8Iwxon+KEcfipMxIp74mDprPco9n2ly04
+ CNzC6dZ2/PlduDUDXkaf8Ucq7BJ8Q1Ec3JcamzEjkZWRDTHEXdCrLhUnKLsyXjDmwqvB
+ gymg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=C2Nlb/ELmojP0TqwnN4sVIHXpvcFHxdSDVDIhvHa0PA=;
+ fh=XBaWBe3tgTR64TJMVrhXY2Xvuzmf91SAqZ43+cbZlvU=;
+ b=meDn10GPruuqj27KR+20oXaroQbp4yCBvWKtY6BSrMuELzMAf9zPKrIJ6CVPM0Wm23
+ E3QuHKviPsqMivSCJDkDIS+P0jur1VUQjNeWqf5zmUqXH1Nx/a+34OpMQypazpfaC9e1
+ UP6Y5wmRucuE/R5jfk+DZNLyKg7Dr+XcX87eOxG1JC/eShXnohj2J0iIYyHln7ivC5aY
+ RZDzWPF4MVc9VoDbsHIptkomQz39Z0JmJ4c9hXdEYe/TaHGCeDiOthpQ701Tpsjg6Z7x
+ EAI55v3RHcG27M01U3lRlJzwyv6M8Ww1m1XMx7lQblO2Her8Rj8OkYYdKz3TyYLOHgEI
+ 0C/w==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797903027; x=1798507827; darn=nongnu.org;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=wHs0UosCU96SsqVsIMX/WCXeWCY0kmSx5I3js8rXMMo=;
- b=fTte3mouLnZdMRcLKAnrSJKZb+0L+yg9LwoOaGTuoOT+I6igXX9ce81+zvm93N/Xub
- oqWJb+dKCIVOmFmu35odARCmjOdOaS84CgQaTa54lvSiaqyMNdBZhgnplg8WIrXh1nJg
- YFGs5ec3O8uat9fEOn5jZLZ7HlAQ3NPC5V8EaXyHaetV1dVsP7NozI/cZhNwQb0w6GA3
- vuspmr4yrY/a77YQpGCdSvoVfu8zUsOVoGuiGa0/CPLi6Yk1Nx9oVxPSYx7kroQbIpmJ
- 21T+TzMCEphppq6E+BfQG2UgajY46Mk6QRK4J2rMQLnmJWLwHpwRRhXtsQkWRLD1IVaA
- kBDA==
+ d=gmail.com; s=20260707; t=1797908453; x=1798513253; darn=nongnu.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=C2Nlb/ELmojP0TqwnN4sVIHXpvcFHxdSDVDIhvHa0PA=;
+ b=w4NJAB2fyCDsU+0yPeAgFb3ClWElgHpm1aSQ4e7x4V+lsRVMNWQH/Lw4MJJKSyoT+L
+ 1twx7I0F3dKfMVTb7RxsFFRyDLK74QYpnGQAePrLi4bdCJglVP+dsUaVb5CwKSiezKVi
+ LJSkLUs8FlBIvNd+4oUCr/bl10ulJ409Rq1pES8PA8Nk+9L5EXLWmSFpm27y/QZVg6D4
+ y0BKDQihhUze91NMEvqgzQW34UBAIrin9FPkety2rGTA/SLcHBE0aSv9h5Zgdw55+SEf
+ azNCAoxU/qSH+oaI8A8WTP3IlIYkLgE6dfxGiMWEZ/9jsRgR0b3kQD41xdVx22mZ6+hz
+ 7GZw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797903027; x=1798507827;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=wHs0UosCU96SsqVsIMX/WCXeWCY0kmSx5I3js8rXMMo=;
- b=1QIOpKPmR2R5TgqEdnZtsyKAY3RwlAukl3m/Om98Yx56OwasBeos2igcZh3CqfUKGg
- /FSAKDJL0BR5mf2+EcT43c9o3iqazCsEENLOMdHAlpG9Ddp3cTWA3RrDC/3fqZaViqwm
- +LZC0PYCAocezKkG/5tCvnDYihXj1C8GpDTG2BgxzwZ3qmjb8UcprZhHaSXw1TQHm9aS
- U2OG6e8X/bzmolvjBaoRDhUpZVtJo22k8jGs+sneM2XW42ei9yrnwFTEQfXA6tllfUZg
- js11wuwOsY7s1su9vGQsxwwwxwX/NqInpTkHeG4WysFEQ5sh0LChHDbw9J1iAJ9jkg15
- Ynpg==
-X-Gm-Message-State: AB4q+uHvDCsxdGEYYh51frZUx8LIYidaaYYhWqt2yXJqOi2ODntTWxSM
- bhjB24BNvY6xV232V/MemMIKrCViDdeROMii5nmEDFn0BiTL/L6Hw7mc
-X-Gm-Gg: AZFdTZf1IQBmK9cMRou2AMZL6JSvUzSF7HP1XouzsRx218T5hy3R4BuVzFtTpuQqeTV
- 6TTnPMMtmqfA6yUBn0Hj5+WnPTSGSWpNYCsstjEHTg+T1K5FMyx/EiCJfhy3d3r7guiXAbmHiir
- WD/AxHmiqJzRfU4pmXB/OZNyN9LDNDaBuxywEneqh+SJL3IFHKEXkrdYqNdcwTDVX7mGMlXhiwW
- lO1i66cZW4E+Ur7Ru7zuZW+k13gSHvfI3DJt5wORDB8Ivq0NkWrosP8FeUqhFJoHoNJAZQcvJZB
- P8KyAwIELdaMcJ32XsBbMxhE9IqYdjLDGrklX6j5qtLs8Wuy+usA2WZIoEJoT+t8eEKjluEtTTA
- mEbtVjLyxVDzGcBa/WPVVccJ6v1vVFn24C3qXVBVf2yp1t0DHz2wtpPwB1P6ws01mOYb8syDPRn
- hKzX3dUmR5hKE3xIHgCDxCRpH0fJpuTwEEyGre/6R3UWW72bmrAesNjDDfnp1PoO0nvymUJok8z
- B4rZAClBnO9t3N50y6Af2xVaz7akPjLkIj65X1hCq80zFw2zrGwG2bQo9fvLgeKktzXnc/+22hG
- AivzROdFfhuNrzNHGJiRCnPUfBGuBXtLRS97ae1DeRWgLuEzBeM2ZdN8GKvgAfz3UzansA/NpRf
- dgJvcxtjXXUIdi/67dD01sr+AzzMft3XN5tiyi07I2Zh6MZyTiKsr
-X-Received: by 2002:a17:903:3202:b0:2ed:3d74:b640 with SMTP id
- d9443c01a7336-2f7723a1673mr3340275ad.59.1797903027114; 
- Mon, 21 Dec 2026 17:30:27 -0800 (PST)
-Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
- [2605:bc80:3010:104:21e:67ff:fefd:7034])
- by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f756f6f561sm21352475ad.20.2026.12.21.17.30.26
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 17:30:26 -0800 (PST)
-From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Tue, 22 Dec 2026 01:30:17 +0000
-Subject: [PATCH] hw/i2c: pca954x: do not overwrite DeviceState::id in realize
+ d=1e100.net; s=20260707; t=1797908453; x=1798513253;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=C2Nlb/ELmojP0TqwnN4sVIHXpvcFHxdSDVDIhvHa0PA=;
+ b=j35a8+sfkdpd+vamxMiIW7aAro85tNztxnzSQ7R6GiE6L3anqyV0Mn83elpzB6ReNg
+ U++AbjJ80cuBoqdJP7lbaj4FfxBHmjFnJBkuFkgisitYb6Y4HqE6p+h479WMIDkRKzYw
+ KoyaH8taaEGk2K0CbjsANVdoqJvUOyBL45EaabyHrfTY/oneiiZiGF7kVrIuqy8wwLpK
+ xbE2KJ929yJZ59oD/Rf80niUu+7+CUsufvc/8uV+cpNhK26IZNdOVcWoPUMrVUspfuwb
+ 20hw76MjMgS0amtwO6QF21I6lI3Dgq6e9pRc4PujlBcHuRqRqngw4LXtb2/ifYiklyiv
+ ioDw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGpZiXY85Kfrb+h3e621Nd+3ZnkFQS8cn76fIHTgqvHQHXQgDMUKZoaqBY9ea3Um7CtR+uZBis0Rgc3@nongnu.org
+X-Gm-Message-State: AB4q+uECSDs4IATFNGvSUNvWkOm44+08OTH7dtMR5k8amBSM1bMVTz1v
+ EGE3i/HVYnSJ+BgkR+ZVmSKADvvj/iUq1fMZ6Nu4Z+mzDC1yEf8d+SZMOWr33zI2K/99wnvwWKX
+ W04EGhchfR3epTj+k39xDMHF5qO3MMDw=
+X-Gm-Gg: AZFdTZdt7pq1V+yUdoabTcqpmwmtxWWnqRp63vfEyEMEhPxjftz3uIW32SJqlyuW8pC
+ Djxu+oiG2xoRvlZipriL71YFgqIwmDIXip8TsWlM8sj9ZxBtnMj64xeMrl9tkJ8YQK98y/fFnQh
+ jz1bjZjKN3X+Lmis/gLvDwkdgECVH8U3t3C4zu/mdaSxEKK3JCchdFZyT8RgHV/msKxCIb/UZoz
+ w+YKLa2zHctKyw86SJC2ATg0XUHtZVQ4aFThza6PIyZWwMy59oz+yEVgN6Ct0YcE/uQiGjLtiRK
+ zl5UP8+k37X76g+9jhxXZq0/Rm87MWCepIjIxpKgu2P6YRuxHhnyWm3kfugR3+P2H9L8tAwzIRa
+ hxVTs5TGbv3DKrHzJTC/3IwKa07bjSUnwMrXNcKsdepMoLv/eRKNGSMnvf5E=
+X-Received: by 2002:a05:6512:ba7:b0:5c5:a122:a47d with SMTP id
+ 2adb3069b0e04-5c5a3d07df0mr117589e87.14.1797908452886; Mon, 21 Dec 2026
+ 19:00:52 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261222-pca954x-id-leak-v1-1-23a982a0e96b@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw5AMBCF4VeRWWvCuHsVsaiaMgjSIhLx7orld
- 5LzX2DJMFkovQsMHWx5mR1C3wPVy7kjwa0zYIBpiIhiVbJI4tPNYiI5iizVeSaTiAodgXuthjS
- fX7Gqf9u9GUhtbwbu+wFtuB8KcwAAAA==
-X-Change-ID: 20261222-pca954x-id-leak-76f87a53e9f3
-To: qemu-devel@nongnu.org
-Cc: Patrick Leis <venture@google.com>, emmanuel.blot@free.fr, 
- =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62d;
- envelope-from=aleszlucero@gmail.com; helo=mail-pl1-x62d.google.com
+References: <20261221034616.383731-1-fritchleybohrer@gmail.com>
+ <20261221034616.383731-3-fritchleybohrer@gmail.com>
+ <TYZPR04MB74910ACA0BCE06508BA8FDC3F3592@TYZPR04MB7491.apcprd04.prod.outlook.com>
+In-Reply-To: <TYZPR04MB74910ACA0BCE06508BA8FDC3F3592@TYZPR04MB7491.apcprd04.prod.outlook.com>
+From: Zephyr Li <fritchleybohrer@gmail.com>
+Date: Tue, 22 Dec 2026 11:00:40 +0800
+X-Gm-Features: Aa3M54rT9a9oJBFlNFHWXOymz4u0WGuFdU5THLeP8OoIU5IpCxB640GFqTROGXY
+Message-ID: <CAN4PorUEYTRZXJABiPDhJJC+ZUwCSnANWV+hdOW2BsDM0Mkrrg@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] hw/riscv/iommu: Fix MSI translation for debug
+ requests
+To: "Nutty.Liu" <nutty.liu@hotmail.com>
+Cc: Palmer Dabbelt <palmer@dabbelt.com>,
+ Alistair Francis <alistair.francis@wdc.com>, 
+ Weiwei Li <liwei1518@gmail.com>, 
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ LIU Zhiwei <zhiwei_liu@linux.alibaba.com>, 
+ Chao Liu <chao.liu@processmission.com>, Fabiano Rosas <farosas@suse.de>, 
+ Laurent Vivier <lvivier@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+ qemu-riscv@nongnu.org, qemu-devel@nongnu.org
+Content-Type: multipart/alternative; boundary="000000000000ac4cc40663302e51"
+Received-SPF: pass client-ip=2a00:1450:4864:38::a;
+ envelope-from=fritchleybohrer@gmail.com; helo=mail-lr2-x0a.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_FILL_THIS_FORM_SHORT=0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -103,89 +122,1478 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-DeviceState::id is owned by qdev_set_id() and freed in device_finalize().
-Overwriting d->id unconditionally in pca954x_realize() leaks the
-previously allocated ID string whenever the device is instantiated via
--device or device_add with an explicit id, and breaks QOM/qdev ID
-lookup.
+--000000000000ac4cc40663302e51
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Drop the manual d->id assignment along with the unused "name" property.
+Hi Nutty,
 
-Fixes: 065177eeceff ("hw/i2c: add pca954x i2c-mux switch")
-Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
----
- hw/i2c/i2c_mux_pca954x.c | 15 ---------------
- 1 file changed, 15 deletions(-)
+Good suggestion. I'll use a local variable for the duplicated condition in
+v3.
 
-diff --git a/hw/i2c/i2c_mux_pca954x.c b/hw/i2c/i2c_mux_pca954x.c
-index 597e57d99a..5c517a9ac8 100644
---- a/hw/i2c/i2c_mux_pca954x.c
-+++ b/hw/i2c/i2c_mux_pca954x.c
-@@ -27,7 +27,6 @@
- #include "hw/i2c/smbus_slave.h"
- #include "hw/core/irq.h"
- #include "hw/core/qdev.h"
--#include "hw/core/qdev-properties.h"
- #include "migration/vmstate.h"
- #include "qemu/log.h"
- #include "qemu/queue.h"
-@@ -56,8 +55,6 @@ typedef struct Pca954xState {
- 
-     bool enabled[PCA9548_CHANNEL_COUNT];
-     I2CBus *bus[PCA9548_CHANNEL_COUNT];
--
--    char *name;
- } Pca954xState;
- 
- /*
-@@ -240,12 +237,6 @@ static void pca954x_realize(DeviceState *dev, Error **errp)
- {
-     Pca954xState *s = PCA954X(dev);
-     Pca954xClass *c = PCA954X_GET_CLASS(dev);
--    DeviceState *d = DEVICE(s);
--    if (s->name) {
--        d->id = g_strdup(s->name);
--    } else {
--        d->id = g_strdup_printf("pca954x[%x]", s->parent.i2c.address);
--    }
- 
-     if (c->has_irq) {
-         /* One INTn input per channel, plus the shared INT output. */
-@@ -293,10 +284,6 @@ static const VMStateDescription vmstate_pca954x = {
-     },
- };
- 
--static const Property pca954x_props[] = {
--    DEFINE_PROP_STRING("name", Pca954xState, name),
--};
--
- static void pca954x_class_init(ObjectClass *klass, const void *data)
- {
-     I2CSlaveClass *sc = I2C_SLAVE_CLASS(klass);
-@@ -314,8 +301,6 @@ static void pca954x_class_init(ObjectClass *klass, const void *data)
- 
-     k->write_data = pca954x_write_data;
-     k->receive_byte = pca954x_read_byte;
--
--    device_class_set_props(dc, pca954x_props);
- }
- 
- static const TypeInfo pca954x_info[] = {
-
----
-base-commit: 34357643d9e3df619d5b087dad8220b785fc0eed
-change-id: 20261222-pca954x-id-leak-76f87a53e9f3
+Thanks for the review!
 
 Best regards,
---  
-Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+Zephyr
 
+On Mon, Dec 21, 2026 at 5:31=E2=80=AFPM Nutty.Liu <nutty.liu@hotmail.com> w=
+rote:
+
+>
+> On 12/21/2026 11:46 AM, Zephyr Li wrote:
+> > Register-based debug translation requests do not correctly handle
+> > addresses matching virtual interrupt files.
+> >
+> > According to the RISC-V IOMMU specification, debug translation must
+> > return the translated physical page number for valid Basic MSI PTEs
+> > and report transaction type disallowed (cause 260) for valid MRIF MSI
+> > PTEs.
+> >
+> > Reuse the MSI PTE fetching helper to resolve debug translations
+> > without delivering an interrupt. Bypass the IOTLB lookup for debug
+> > requests when MSI address translation is enabled, as cached DMA
+> > translations lack the GPA needed for MSI address matching.
+> >
+> > Add qtest coverage for G-stage-only and nested translation modes, both
+> > NW settings, and debug requests following DMA reads that populate the
+> > IOTLB. Verify that debug translation does not modify the MRIF or
+> > deliver an MSI.
+> >
+> > Fixes: a7aa525b93c3 ("hw/riscv/riscv-iommu: add DBG support")
+> > Resolves: https://gitlab.com/qemu-project/qemu/-/issues/3571
+> > Signed-off-by: Zephyr Li <fritchleybohrer@gmail.com>
+> > Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+> > ---
+> >   hw/riscv/riscv-iommu.c         |  79 +++++++----
+> >   tests/qtest/iommu-riscv-test.c | 233 ++++++++++++++++++++++++++++++--=
+-
+> >   2 files changed, 269 insertions(+), 43 deletions(-)
+> >
+> > diff --git a/hw/riscv/riscv-iommu.c b/hw/riscv/riscv-iommu.c
+> > index 7577041..e2cf890 100644
+> > --- a/hw/riscv/riscv-iommu.c
+> > +++ b/hw/riscv/riscv-iommu.c
+> > @@ -276,10 +276,11 @@ static hwaddr riscv_iommu_napot_page_mask(hwaddr
+> ppn, hwaddr addr, hwaddr *out)
+> >    * @s        : IOMMU Device State
+> >    * @ctx      : Translation context for device id and process address
+> space id.
+> >    * @iotlb    : translation data: physical address and access mode.
+> > + * @debug    : register-based debug translation request.
+> >    * @return   : success or fault cause code.
+> >    */
+> >   static int riscv_iommu_spa_fetch(RISCVIOMMUState *s, RISCVIOMMUContex=
+t
+> *ctx,
+> > -    IOMMUTLBEntry *iotlb)
+> > +    IOMMUTLBEntry *iotlb, bool debug)
+> >   {
+> >       IOMMUAccessFlags trans_perm =3D IOMMU_NONE;
+> >       dma_addr_t addr, base;
+> > @@ -314,17 +315,10 @@ static int riscv_iommu_spa_fetch(RISCVIOMMUState
+> *s, RISCVIOMMUContext *ctx,
+> >       en_g =3D gatp !=3D RISCV_IOMMU_DC_IOHGATP_MODE_BARE;
+> >
+> >       /*
+> > -     * Early check for MSI address match when IOVA =3D=3D GPA.
+> > -     * Note that the (!en_s) condition means that the MSI
+> > -     * page table may only be used when guest pages are
+> > -     * mapped using the g-stage page table, whether single-
+> > -     * or two-stage paging is enabled. It's unavoidable though,
+> > -     * because the spec mandates that we do a first-stage
+> > -     * translation before we check the MSI page table, which
+> > -     * means we can't do an early MSI check unless we have
+> > -     * strictly !en_s.
+> > +     * When first-stage translation is Bare, the IOVA is already the
+> GPA.
+> > +     * Otherwise check for an MSI match after the first-stage walk.
+> >        */
+> > -    if (!en_s && (req_perm & IOMMU_WO) &&
+> > +    if (!en_s && (debug || (req_perm & IOMMU_WO)) &&
+> >           riscv_iommu_msi_check(s, ctx, iotlb->iova)) {
+> >           iotlb->target_as =3D &s->trap_as;
+> >           iotlb->translated_addr =3D iotlb->iova;
+> > @@ -553,9 +547,9 @@ static int riscv_iommu_spa_fetch(RISCVIOMMUState *s=
+,
+> RISCVIOMMUContext *ctx,
+> >               iotlb->translated_addr =3D base;
+> >
+> >               /* Check MSI GPA address match */
+> > -            if (pass =3D=3D S_STAGE && (req_perm & IOMMU_WO) &&
+> > +            if (pass =3D=3D S_STAGE && (debug || (req_perm & IOMMU_WO)=
+) &&
+> Nit:
+> `debug || (req_perm & IOMMU_WO)` is duplicated.
+> Would it be better to add a local variable like below ?
+> +        bool allow_msi =3D debug || (req_perm & IOMMU_WO);
+>
+> And reuse the above variable in both places.
+>
+> Otherwise,
+> Reviewed-by: Nutty Liu <nutty.liu@hotmail.com>
+>
+> Thanks,
+> Nutty
+> >                   riscv_iommu_msi_check(s, ctx, base)) {
+> > -                /* Trap MSI writes and return GPA address. */
+> > +                /* Return the GPA for MSI writes and debug requests. *=
+/
+> >                   iotlb->target_as =3D &s->trap_as;
+> >                   iotlb->addr_mask =3D ~TARGET_PAGE_MASK;
+> >                   return 0;
+> > @@ -720,6 +714,30 @@ static MemTxResult
+> riscv_iommu_msi_pte_fetch(RISCVIOMMUState *s,
+> >       return MEMTX_OK;
+> >   }
+> >
+> > +/* Resolve a virtual interrupt file for a register-based debug request=
+.
+> */
+> > +static int riscv_iommu_msi_debug(RISCVIOMMUState *s,
+> > +                                 RISCVIOMMUContext *ctx, IOMMUTLBEntry
+> *iotlb)
+> > +{
+> > +    uint64_t gpa =3D iotlb->translated_addr;
+> > +    uint64_t pte[2];
+> > +    int cause;
+> > +
+> > +    if (riscv_iommu_msi_pte_fetch(s, ctx, gpa, pte, &cause) !=3D
+> MEMTX_OK) {
+> > +        return cause;
+> > +    }
+> > +
+> > +    if (get_field(pte[0], RISCV_IOMMU_MSI_PTE_M) =3D=3D
+> > +        RISCV_IOMMU_MSI_PTE_M_MRIF) {
+> > +        return RISCV_IOMMU_FQ_CAUSE_TTYPE_BLOCKED;
+> > +    }
+> > +
+> > +    iotlb->target_as =3D s->target_as;
+> > +    iotlb->translated_addr =3D
+> > +        PPN_PHYS(get_field(pte[0], RISCV_IOMMU_MSI_PTE_PPN)) |
+> > +        (gpa & ~TARGET_PAGE_MASK);
+> > +    return 0;
+> > +}
+> > +
+> >   /* Redirect MSI write for given GPA. */
+> >   static MemTxResult riscv_iommu_msi_write(RISCVIOMMUState *s,
+> >       RISCVIOMMUContext *ctx, uint64_t gpa, uint64_t data,
+> > @@ -1746,11 +1764,12 @@ static RISCVIOMMUTransTag
+> riscv_iommu_get_transtag(RISCVIOMMUContext *ctx)
+> >   }
+> >
+> >   static int riscv_iommu_translate(RISCVIOMMUState *s, RISCVIOMMUContex=
+t
+> *ctx,
+> > -    IOMMUTLBEntry *iotlb, bool enable_cache)
+> > +    IOMMUTLBEntry *iotlb, bool debug)
+> >   {
+> >       RISCVIOMMUTransTag transtag =3D riscv_iommu_get_transtag(ctx);
+> >       RISCVIOMMUEntry *iot;
+> >       IOMMUAccessFlags perm =3D IOMMU_NONE;
+> > +    bool enable_cache =3D !debug && s->iot_limit > 0;
+> >       bool enable_pid;
+> >       bool enable_pri;
+> >       hwaddr phys =3D 0;
+> > @@ -1773,13 +1792,20 @@ static int riscv_iommu_translate(RISCVIOMMUStat=
+e
+> *s, RISCVIOMMUContext *ctx,
+> >           }
+> >       }
+> >
+> > -    qemu_mutex_lock(&s->iot_lock);
+> > -    iot =3D riscv_iommu_iot_lookup(ctx, s->iot_cache, iotlb->iova,
+> transtag);
+> > -    if (iot) {
+> > -        perm =3D iot->perm;
+> > -        phys =3D iot->phys;
+> > +    /*
+> > +     * Cached DMA translations lack the GPA needed to identify a virtu=
+al
+> > +     * interrupt file. Walk again for debug requests with MSI
+> translation.
+> > +     */
+> > +    if (!debug || get_field(ctx->msiptp, RISCV_IOMMU_DC_MSIPTP_MODE) !=
+=3D
+> > +                  RISCV_IOMMU_DC_MSIPTP_MODE_FLAT) {
+> > +        qemu_mutex_lock(&s->iot_lock);
+> > +        iot =3D riscv_iommu_iot_lookup(ctx, s->iot_cache, iotlb->iova,
+> transtag);
+> > +        if (iot) {
+> > +            perm =3D iot->perm;
+> > +            phys =3D iot->phys;
+> > +        }
+> > +        qemu_mutex_unlock(&s->iot_lock);
+> >       }
+> > -    qemu_mutex_unlock(&s->iot_lock);
+> >       if (perm !=3D IOMMU_NONE) {
+> >           iotlb->translated_addr =3D PPN_PHYS(phys);
+> >           iotlb->addr_mask =3D ~TARGET_PAGE_MASK;
+> > @@ -1791,10 +1817,14 @@ static int riscv_iommu_translate(RISCVIOMMUStat=
+e
+> *s, RISCVIOMMUContext *ctx,
+> >       riscv_iommu_hpm_incr_ctr(s, ctx, RISCV_IOMMU_HPMEVENT_TLB_MISS);
+> >
+> >       /* Translate using device directory / page table information. */
+> > -    fault =3D riscv_iommu_spa_fetch(s, ctx, iotlb);
+> > +    fault =3D riscv_iommu_spa_fetch(s, ctx, iotlb, debug);
+> >
+> >       if (!fault && iotlb->target_as =3D=3D &s->trap_as) {
+> > -        /* Do not cache trapped MSI translations */
+> > +        /* Keep trapped MSI translations out of the IOTLB. */
+> > +        if (debug) {
+> > +            /* Resolve the MSI PTE without delivering an MSI. */
+> > +            fault =3D riscv_iommu_msi_debug(s, ctx, iotlb);
+> > +        }
+> >           goto done;
+> >       }
+> >
+> > @@ -2285,7 +2315,7 @@ static void
+> riscv_iommu_process_dbg(RISCVIOMMUState *s)
+> >               .addr_mask =3D ~0,
+> >               .target_as =3D NULL,
+> >           };
+> > -        int fault =3D riscv_iommu_translate(s, ctx, &iotlb, false);
+> > +        int fault =3D riscv_iommu_translate(s, ctx, &iotlb, true);
+> >           if (fault) {
+> >               iova =3D RISCV_IOMMU_TR_RESPONSE_FAULT | (((uint64_t) fau=
+lt)
+> << 10);
+> >           } else {
+> > @@ -2957,8 +2987,7 @@ static IOMMUTLBEntry
+> riscv_iommu_memory_region_translate(
+> >           /* Translation disabled or invalid. */
+> >           iotlb.addr_mask =3D 0;
+> >           iotlb.perm =3D IOMMU_NONE;
+> > -    } else if (riscv_iommu_translate(as->iommu, ctx, &iotlb,
+> > -                                     as->iommu->iot_limit > 0)) {
+> > +    } else if (riscv_iommu_translate(as->iommu, ctx, &iotlb, false)) {
+> >           /* Translation disabled or fault reported. */
+> >           iotlb.addr_mask =3D 0;
+> >           iotlb.perm =3D IOMMU_NONE;
+> > diff --git a/tests/qtest/iommu-riscv-test.c
+> b/tests/qtest/iommu-riscv-test.c
+> > index 0c05b3b..9989f44 100644
+> > --- a/tests/qtest/iommu-riscv-test.c
+> > +++ b/tests/qtest/iommu-riscv-test.c
+> > @@ -1,8 +1,8 @@
+> >   /*
+> > - * QTest testcase for RISC-V IOMMU with iommu-testdev
+> > + * QTest cases for the RISC-V IOMMU
+> >    *
+> > - * This QTest file is used to test the RISC-V IOMMU with iommu-testdev
+> so that
+> > - * we can test RISC-V IOMMU without any guest kernel or firmware.
+> > + * Use iommu-testdev and EDU to test translation without guest firmwar=
+e
+> or a
+> > + * guest kernel.
+> >    *
+> >    * Copyright (c) 2026 Chao Liu <chao.liu.zevorn@gmail.com>
+> >    *
+> > @@ -10,6 +10,7 @@
+> >    */
+> >
+> >   #include "qemu/osdep.h"
+> > +#include "qemu/timer.h"
+> >   #include "libqos/generic-pcihost.h"
+> >   #include "hw/pci/pci_regs.h"
+> >   #include "hw/misc/iommu-testdev.h"
+> > @@ -25,6 +26,16 @@
+> >   #define DBG_TRANSLATED_PA       0x90000000ull
+> >   #define DBG_NESTED_GPA          0x200000ull
+> >
+> > +/* EDU PCI identification and DMA registers. */
+> > +#define EDU_VENDOR_ID          0x1234
+> > +#define EDU_DEVICE_ID          0x11e8
+> > +#define EDU_DMA_SRC            0x80
+> > +#define EDU_DMA_DST            0x88
+> > +#define EDU_DMA_COUNT          0x90
+> > +#define EDU_DMA_CMD            0x98
+> > +#define EDU_DMA_START          1
+> > +#define EDU_DMA_BUFFER         0x40000
+> > +
+> >   #define RISCV_IOMMU_SYS_MSI_TARGET0  (QRIOMMU_SPACE_OFFS +
+> 0x03000000ull)
+> >   #define RISCV_IOMMU_SYS_MSI_TARGET1  (RISCV_IOMMU_SYS_MSI_TARGET0 + 4=
+)
+> >   #define RISCV_IOMMU_SYS_CQ_BASE      \
+> > @@ -179,15 +190,15 @@ static QPCIDevice
+> *find_riscv_iommu_pci(QGenericPCIBus *gbus,
+> >       return iommu_dev;
+> >   }
+> >
+> > -static QPCIDevice *find_iommu_testdev(QGenericPCIBus *gbus, QPCIBar
+> *bar)
+> > +static QPCIDevice *find_test_device(QGenericPCIBus *gbus, QPCIBar *bar=
+,
+> > +                                   uint16_t vendor, uint16_t device)
+> >   {
+> >       QPCIDevice *dev =3D NULL;
+> >
+> > -    g_test_message("Searching for iommu-testdev (vendor=3D0x%04x,
+> device=3D0x%04x)",
+> > -                   IOMMU_TESTDEV_VENDOR_ID, IOMMU_TESTDEV_DEVICE_ID);
+> > +    g_test_message("Searching for PCI device (vendor=3D0x%04x,
+> device=3D0x%04x)",
+> > +                   vendor, device);
+> >
+> > -    qpci_device_foreach(&gbus->bus, IOMMU_TESTDEV_VENDOR_ID,
+> > -                        IOMMU_TESTDEV_DEVICE_ID, save_fn, &dev);
+> > +    qpci_device_foreach(&gbus->bus, vendor, device, save_fn, &dev);
+> >       g_assert(dev);
+> >
+> >       qpci_device_enable(dev);
+> > @@ -197,17 +208,18 @@ static QPCIDevice
+> *find_iommu_testdev(QGenericPCIBus *gbus, QPCIBar *bar)
+> >       return dev;
+> >   }
+> >
+> > -static bool riscv_iommu_test_setup(RiscvIommuTestState *state)
+> > +static bool riscv_iommu_test_setup_device(RiscvIommuTestState *state,
+> > +                                        const char *device,
+> > +                                        uint16_t vendor, uint16_t devi=
+d)
+> >   {
+> >       if (!qtest_has_machine("virt")) {
+> >           g_test_skip("virt machine not available");
+> >           return false;
+> >       }
+> >
+> > -    state->qts =3D qtest_init("-machine virt,acpi=3Doff "
+> > -                            "-cpu max -smp 1 -m 512 -net none "
+> > -                            "-device riscv-iommu-pci "
+> > -                            "-device iommu-testdev");
+> > +    state->qts =3D qtest_initf("-machine virt,acpi=3Doff "
+> > +                             "-cpu max -smp 1 -m 512 -net none "
+> > +                             "-device riscv-iommu-pci -device %s",
+> device);
+> >
+> >       qpci_init_generic(&state->gbus, state->qts, NULL, false);
+> >       riscv_config_qpci_bus(&state->gbus);
+> > @@ -215,12 +227,20 @@ static bool
+> riscv_iommu_test_setup(RiscvIommuTestState *state)
+> >       state->iommu_dev =3D find_riscv_iommu_pci(&state->gbus,
+> &state->iommu_base);
+> >       g_assert(state->iommu_dev);
+> >
+> > -    state->testdev =3D find_iommu_testdev(&state->gbus,
+> &state->testdev_bar);
+> > +    state->testdev =3D find_test_device(&state->gbus, &state->testdev_=
+bar,
+> > +                                     vendor, devid);
+> >       g_assert(state->testdev);
+> >
+> >       return true;
+> >   }
+> >
+> > +static bool riscv_iommu_test_setup(RiscvIommuTestState *state)
+> > +{
+> > +    return riscv_iommu_test_setup_device(state, "iommu-testdev",
+> > +                                        IOMMU_TESTDEV_VENDOR_ID,
+> > +                                        IOMMU_TESTDEV_DEVICE_ID);
+> > +}
+> > +
+> >   static void riscv_iommu_test_teardown(RiscvIommuTestState *state)
+> >   {
+> >       g_free(state->iommu_dev);
+> > @@ -379,7 +399,7 @@ static void riscv_iommu_dbg_map_leaf(QTestState
+> *qts, uint64_t l1_pa,
+> >   }
+> >
+> >   static uint64_t riscv_iommu_dbg_translate(RiscvIommuTestState *state,
+> > -                                         uint64_t iova)
+> > +                                         uint64_t iova, bool nw)
+> >   {
+> >       uint64_t request;
+> >
+> > @@ -387,6 +407,9 @@ static uint64_t
+> riscv_iommu_dbg_translate(RiscvIommuTestState *state,
+> >                    state->iommu_base + RISCV_IOMMU_REG_TR_REQ_IOVA,
+> iova);
+> >       request =3D ((uint64_t)state->testdev->devfn << 40) |
+> >                 RISCV_IOMMU_TR_REQ_CTL_GO_BUSY;
+> > +    if (nw) {
+> > +        request |=3D RISCV_IOMMU_TR_REQ_CTL_NW;
+> > +    }
+> >       qtest_writeq(state->qts,
+> >                    state->iommu_base + RISCV_IOMMU_REG_TR_REQ_CTL,
+> request);
+> >
+> > @@ -457,22 +480,188 @@ static void test_riscv_iommu_dbg(gconstpointer
+> data)
+> >        * choice to report the effective range returned by an uncached
+> walk.
+> >        * No DMA precedes these requests, and debug requests do not fill
+> the IOTLB.
+> >        */
+> > -    response =3D riscv_iommu_dbg_translate(&state, iova);
+> > +    response =3D riscv_iommu_dbg_translate(&state, iova, false);
+> >       g_assert_cmphex(response, =3D=3D, cfg->expected_response);
+> >
+> >       if (page_size > DBG_PAGE_SIZE) {
+> >           /* Check both ends as well as the interior of the reported
+> range. */
+> >           iova &=3D ~(page_size - 1);
+> > -        response =3D riscv_iommu_dbg_translate(&state, iova);
+> > +        response =3D riscv_iommu_dbg_translate(&state, iova, false);
+> >           g_assert_cmphex(response, =3D=3D, cfg->expected_response);
+> >           response =3D riscv_iommu_dbg_translate(&state,
+> > -                                            iova + page_size -
+> DBG_PAGE_SIZE);
+> > +                                            iova + page_size -
+> DBG_PAGE_SIZE,
+> > +                                            false);
+> >           g_assert_cmphex(response, =3D=3D, cfg->expected_response);
+> >       }
+> >
+> >       riscv_iommu_test_teardown(&state);
+> >   }
+> >
+> > +static void riscv_iommu_warm_iotlb(RiscvIommuTestState *state, uint64_=
+t
+> iova)
+> > +{
+> > +    QPCIDevice *edu =3D state->testdev;
+> > +    QPCIBar bar =3D state->testdev_bar;
+> > +    QTestState *qts =3D state->qts;
+> > +    uint64_t base =3D state->iommu_base;
+> > +    uint64_t urq_counter =3D base + RISCV_IOMMU_REG_IOHPMCTR(0);
+> > +    uint64_t miss_counter =3D base + RISCV_IOMMU_REG_IOHPMCTR(1);
+> > +
+> > +    qtest_writeq(qts, base + RISCV_IOMMU_REG_IOHPMEVT(0),
+> > +                 RISCV_IOMMU_HPMEVENT_URQ);
+> > +    qtest_writeq(qts, base + RISCV_IOMMU_REG_IOHPMEVT(1),
+> > +                 RISCV_IOMMU_HPMEVENT_TLB_MISS);
+> > +    g_assert_cmpuint(qtest_readq(qts, urq_counter), =3D=3D, 0);
+> > +    g_assert_cmpuint(qtest_readq(qts, miss_counter), =3D=3D, 0);
+> > +    qpci_io_writeq(edu, bar, EDU_DMA_SRC, iova);
+> > +    qpci_io_writeq(edu, bar, EDU_DMA_DST, EDU_DMA_BUFFER);
+> > +    qpci_io_writeq(edu, bar, EDU_DMA_COUNT, DMA_LEN);
+> > +
+> > +    /* Both reads reach the IOMMU, and only the first misses the IOTLB=
+.
+> */
+> > +    for (unsigned i =3D 0; i < 2; i++) {
+> > +        qpci_io_writeq(edu, bar, EDU_DMA_CMD, EDU_DMA_START);
+> > +        qtest_clock_step(qts, 100 * SCALE_MS);
+> > +        g_assert_cmphex(qpci_io_readq(edu, bar, EDU_DMA_CMD), =3D=3D, =
+0);
+> > +        g_assert_cmpuint(qtest_readq(qts, urq_counter), =3D=3D, i + 1)=
+;
+> > +        g_assert_cmpuint(qtest_readq(qts, miss_counter), =3D=3D, 1);
+> > +    }
+> > +}
+> > +
+> > +static void riscv_iommu_dbg_msi_map(QTestState *qts, QRIOMMUTransMode
+> mode,
+> > +                                    uint64_t iova, uint64_t gpa)
+> > +{
+> > +    uint64_t g_root =3D QRIOMMU_SPACE_OFFS + QRIOMMU_G_IOHGATP;
+> > +    uint64_t g_l1 =3D g_root + 4 * DBG_PAGE_SIZE;
+> > +    uint64_t dma_spa =3D DBG_TRANSLATED_PA + DBG_SUPERPAGE_SIZE;
+> > +
+> > +    /* Keep the next-level table outside the 16 KiB Sv39x4 root. */
+> > +    qtest_memset(qts, g_root, 0, 4 * DBG_PAGE_SIZE);
+> > +    qtest_memset(qts, g_l1, 0, DBG_PAGE_SIZE);
+> > +    qtest_writeq(qts, g_root, ((g_l1 >> 12) << 10) | BIT_ULL(0));
+> > +
+> > +    /* Ordinary DMA reads can populate the IOTLB through the G-stage
+> leaf. */
+> > +    riscv_iommu_dbg_map_leaf(qts, g_l1, 0, gpa, dma_spa,
+> DBG_SUPERPAGE_SIZE);
+> > +
+> > +    if (mode =3D=3D QRIOMMU_TM_NESTED) {
+> > +        uint64_t s_root =3D QRIOMMU_SPACE_OFFS + QRIOMMU_IOHGATP;
+> > +        uint64_t s_l1 =3D QRIOMMU_SPACE_OFFS + QRIOMMU_L0_PTE_VAL;
+> > +        uint64_t s_pte =3D s_root + (((iova >> 30) & 0x1ff) *
+> sizeof(uint64_t));
+> > +
+> > +        /* Let the IOMMU fetch the S-stage tables through the G-stage.
+> */
+> > +        riscv_iommu_dbg_map_leaf(qts, g_l1, 0, 0, QRIOMMU_SPACE_OFFS,
+> > +                                 DBG_SUPERPAGE_SIZE);
+> > +        qtest_memset(qts, s_root, 0, DBG_PAGE_SIZE);
+> > +        qtest_memset(qts, s_l1, 0, DBG_PAGE_SIZE);
+> > +        qtest_writeq(qts, s_pte, ((QRIOMMU_L0_PTE_VAL >> 12) << 10) |
+> > +                     BIT_ULL(0));
+> > +        riscv_iommu_dbg_map_leaf(qts, s_l1, 0, iova, gpa,
+> > +                                 DBG_SUPERPAGE_SIZE);
+> > +    }
+> > +}
+> > +
+> > +static void run_riscv_iommu_dbg_msi(QRIOMMUTransMode mode, bool
+> warm_iotlb)
+> > +{
+> > +    RiscvIommuTestState state =3D { 0 };
+> > +    const uint64_t msi_pt =3D DBG_TRANSLATED_PA + DBG_PAGE_SIZE;
+> > +    const uint64_t mrif =3D msi_pt + DBG_PAGE_SIZE;
+> > +    const uint64_t notice =3D mrif + DBG_PAGE_SIZE;
+> > +    const uint64_t fq =3D QRIOMMU_SPACE_OFFS + QRIOMMU_FQ_BASE_ADDR;
+> > +    const uint64_t gpa =3D DBG_NESTED_GPA;
+> > +    const uint32_t basic_sentinel =3D 0x12345678;
+> > +    uint64_t iova =3D mode =3D=3D QRIOMMU_TM_G_STAGE_ONLY ?
+> > +                    gpa : QRIOMMU_IOVA & ~(DBG_SUPERPAGE_SIZE - 1);
+> > +    uint64_t dc, cap, msiptp, pte, fqt;
+> > +    uint8_t mrif_before[512] =3D { 0 };
+> > +    uint8_t mrif_after[sizeof(mrif_before)];
+> > +    QTestState *qts;
+> > +
+> > +    if (warm_iotlb) {
+> > +        if (!qtest_has_device("edu")) {
+> > +            g_test_skip("EDU device not available");
+> > +            return;
+> > +        }
+> > +        if (!riscv_iommu_test_setup_device(&state,
+> > +
+> "edu,dma_mask=3D0xffffffffffffffff",
+> > +                                          EDU_VENDOR_ID,
+> EDU_DEVICE_ID)) {
+> > +            return;
+> > +        }
+> > +    } else if (!riscv_iommu_test_setup(&state)) {
+> > +        return;
+> > +    }
+> > +
+> > +    qts =3D state.qts;
+> > +    fqt =3D state.iommu_base + RISCV_IOMMU_REG_FQT;
+> > +    cap =3D riscv_iommu_check(qts, state.iommu_base, mode);
+> > +    g_assert(cap & RISCV_IOMMU_CAP_MSI_MRIF);
+> > +    qriommu_build_translation(qts, mode, state.testdev->devfn);
+> > +    riscv_iommu_dbg_msi_map(qts, mode, iova, gpa);
+> > +
+> > +    /* GPA bit 12 selects either a Basic or an MRIF interrupt file. */
+> > +    dc =3D QRIOMMU_SPACE_OFFS + QRIOMMU_DC_BASE +
+> > +         state.testdev->devfn * sizeof(struct riscv_iommu_dc);
+> > +    msiptp =3D ((uint64_t)RISCV_IOMMU_DC_MSIPTP_MODE_FLAT << 60) |
+> > +             (msi_pt >> 12);
+> > +    qtest_writeq(qts, dc + offsetof(struct riscv_iommu_dc, msiptp),
+> msiptp);
+> > +    qtest_writeq(qts, dc + offsetof(struct riscv_iommu_dc,
+> msi_addr_mask), 1);
+> > +    qtest_writeq(qts, dc + offsetof(struct riscv_iommu_dc,
+> msi_addr_pattern),
+> > +                 gpa >> 12);
+> > +
+> > +    pte =3D ((DBG_TRANSLATED_PA >> 12) << 10) |
+> > +          (RISCV_IOMMU_MSI_PTE_M_BASIC << 1) | RISCV_IOMMU_MSI_PTE_V;
+> > +    qtest_writeq(qts, msi_pt, pte);
+> > +    pte =3D ((mrif >> 9) << 7) |
+> > +          (RISCV_IOMMU_MSI_PTE_M_MRIF << 1) | RISCV_IOMMU_MSI_PTE_V;
+> > +    qtest_writeq(qts, msi_pt + 16, pte);
+> > +    qtest_writeq(qts, msi_pt + 24, ((notice >> 12) << 10) | 1);
+> > +    qtest_memwrite(qts, mrif, mrif_before, sizeof(mrif_before));
+> > +    qtest_writel(qts, DBG_TRANSLATED_PA, basic_sentinel);
+> > +    qtest_writel(qts, notice, 0);
+> > +    qriommu_program_regs(qts, state.iommu_base);
+> > +
+> > +    if (warm_iotlb) {
+> > +        g_assert(cap & RISCV_IOMMU_CAP_HPM);
+> > +        riscv_iommu_warm_iotlb(&state, iova + DBG_PAGE_SIZE);
+> > +        g_assert_cmpuint(qtest_readl(qts, fqt), =3D=3D, 0);
+> > +    }
+> > +
+> > +    for (unsigned nw =3D 0; nw < 2; nw++) {
+> > +        struct riscv_iommu_fq_record record;
+> > +        uint64_t rec =3D fq + nw * QRIOMMU_FQ_ENTRY_SIZE;
+> > +        uint64_t response;
+> > +
+> > +        response =3D riscv_iommu_dbg_translate(&state, iova +
+> DBG_PAGE_SIZE, nw);
+> > +        g_assert(response & RISCV_IOMMU_TR_RESPONSE_FAULT);
+> > +        /* The PPN is unspecified on failure. Read CAUSE from the
+> queue. */
+> > +        g_assert_cmpuint(qtest_readl(qts, fqt), =3D=3D, nw + 1);
+> > +        /* The model currently writes fault records in host byte order=
+.
+> */
+> > +        qtest_memread(qts, rec, &record, sizeof(record));
+> > +        g_assert_cmpuint(record.hdr & RISCV_IOMMU_FQ_HDR_CAUSE, =3D=3D=
+,
+> > +                         RISCV_IOMMU_FQ_CAUSE_TTYPE_BLOCKED);
+> > +        g_assert_cmphex(record.hdr & RISCV_IOMMU_FQ_HDR_DID, =3D=3D,
+> > +                         (uint64_t)state.testdev->devfn << 40);
+> > +        g_assert_cmphex(record.iotval, =3D=3D, iova + DBG_PAGE_SIZE);
+> > +
+> > +        response =3D riscv_iommu_dbg_translate(&state, iova, nw);
+> > +        g_assert_cmphex(response, =3D=3D, (DBG_TRANSLATED_PA >> 12) <<=
+ 10);
+> > +        g_assert_cmpuint(qtest_readl(qts, fqt), =3D=3D, nw + 1);
+> > +    }
+> > +    qtest_memread(qts, mrif, mrif_after, sizeof(mrif_after));
+> > +    g_assert_cmpmem(mrif_after, sizeof(mrif_after),
+> > +                    mrif_before, sizeof(mrif_before));
+> > +    g_assert_cmphex(qtest_readl(qts, DBG_TRANSLATED_PA), =3D=3D,
+> basic_sentinel);
+> > +    g_assert_cmphex(qtest_readl(qts, notice), =3D=3D, 0);
+> > +    riscv_iommu_test_teardown(&state);
+> > +}
+> > +
+> > +static void test_riscv_iommu_dbg_msi(gconstpointer data)
+> > +{
+> > +    run_riscv_iommu_dbg_msi(GPOINTER_TO_UINT(data), false);
+> > +}
+> > +
+> > +static void test_riscv_iommu_dbg_msi_cached(void)
+> > +{
+> > +    run_riscv_iommu_dbg_msi(QRIOMMU_TM_NESTED, true);
+> > +}
+> > +
+> >   static void riscv_iommu_sys_set_wsi(QTestState *qts, bool wsi)
+> >   {
+> >       uint64_t base =3D VIRT_RISCV_IOMMU_BASE;
+> > @@ -910,6 +1099,14 @@ int main(int argc, char **argv)
+> >                      test_riscv_iommu_g_stage_only);
+> >       qtest_add_func("/iommu-testdev/translation/ns-nested",
+> >                      test_riscv_iommu_nested);
+> > +    qtest_add_data_func("/iommu-testdev/debug/msi-g-stage",
+> > +                        GUINT_TO_POINTER(QRIOMMU_TM_G_STAGE_ONLY),
+> > +                        test_riscv_iommu_dbg_msi);
+> > +    qtest_add_data_func("/iommu-testdev/debug/msi-nested",
+> > +                        GUINT_TO_POINTER(QRIOMMU_TM_NESTED),
+> > +                        test_riscv_iommu_dbg_msi);
+> > +    qtest_add_func("/edu/debug/msi-nested-cached",
+> > +                   test_riscv_iommu_dbg_msi_cached);
+> >       for (unsigned i =3D 0; i < G_N_ELEMENTS(debug_tests); i++) {
+> >           g_autofree char *path =3D
+> g_strdup_printf("/iommu-testdev/debug/%s",
+> >                                                  debug_tests[i].name);
+>
+
+--000000000000ac4cc40663302e51
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Hi Nutty,<br><br>Good suggestion. I&#39;ll use a local var=
+iable for the duplicated condition in v3.<br><br>Thanks for the review!<br>=
+<br>Best regards,<br>Zephyr</div><br><div class=3D"gmail_quote gmail_quote_=
+container"><div dir=3D"ltr" class=3D"gmail_attr">On Mon, Dec 21, 2026 at 5:=
+31=E2=80=AFPM Nutty.Liu &lt;<a href=3D"mailto:nutty.liu@hotmail.com">nutty.=
+liu@hotmail.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" s=
+tyle=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);pad=
+ding-left:1ex"><br>
+On 12/21/2026 11:46 AM, Zephyr Li wrote:<br>
+&gt; Register-based debug translation requests do not correctly handle<br>
+&gt; addresses matching virtual interrupt files.<br>
+&gt;<br>
+&gt; According to the RISC-V IOMMU specification, debug translation must<br=
+>
+&gt; return the translated physical page number for valid Basic MSI PTEs<br=
+>
+&gt; and report transaction type disallowed (cause 260) for valid MRIF MSI<=
+br>
+&gt; PTEs.<br>
+&gt;<br>
+&gt; Reuse the MSI PTE fetching helper to resolve debug translations<br>
+&gt; without delivering an interrupt. Bypass the IOTLB lookup for debug<br>
+&gt; requests when MSI address translation is enabled, as cached DMA<br>
+&gt; translations lack the GPA needed for MSI address matching.<br>
+&gt;<br>
+&gt; Add qtest coverage for G-stage-only and nested translation modes, both=
+<br>
+&gt; NW settings, and debug requests following DMA reads that populate the<=
+br>
+&gt; IOTLB. Verify that debug translation does not modify the MRIF or<br>
+&gt; deliver an MSI.<br>
+&gt;<br>
+&gt; Fixes: a7aa525b93c3 (&quot;hw/riscv/riscv-iommu: add DBG support&quot;=
+)<br>
+&gt; Resolves: <a href=3D"https://gitlab.com/qemu-project/qemu/-/issues/357=
+1" rel=3D"noreferrer" target=3D"_blank">https://gitlab.com/qemu-project/qem=
+u/-/issues/3571</a><br>
+&gt; Signed-off-by: Zephyr Li &lt;<a href=3D"mailto:fritchleybohrer@gmail.c=
+om" target=3D"_blank">fritchleybohrer@gmail.com</a>&gt;<br>
+&gt; Reviewed-by: Daniel Henrique Barboza &lt;<a href=3D"mailto:daniel.barb=
+oza@oss.qualcomm.com" target=3D"_blank">daniel.barboza@oss.qualcomm.com</a>=
+&gt;<br>
+&gt; ---<br>
+&gt;=C2=A0 =C2=A0hw/riscv/riscv-iommu.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0|=
+=C2=A0 79 +++++++----<br>
+&gt;=C2=A0 =C2=A0tests/qtest/iommu-riscv-test.c | 233 +++++++++++++++++++++=
++++++++++---<br>
+&gt;=C2=A0 =C2=A02 files changed, 269 insertions(+), 43 deletions(-)<br>
+&gt;<br>
+&gt; diff --git a/hw/riscv/riscv-iommu.c b/hw/riscv/riscv-iommu.c<br>
+&gt; index 7577041..e2cf890 100644<br>
+&gt; --- a/hw/riscv/riscv-iommu.c<br>
+&gt; +++ b/hw/riscv/riscv-iommu.c<br>
+&gt; @@ -276,10 +276,11 @@ static hwaddr riscv_iommu_napot_page_mask(hwaddr=
+ ppn, hwaddr addr, hwaddr *out)<br>
+&gt;=C2=A0 =C2=A0 * @s=C2=A0 =C2=A0 =C2=A0 =C2=A0 : IOMMU Device State<br>
+&gt;=C2=A0 =C2=A0 * @ctx=C2=A0 =C2=A0 =C2=A0 : Translation context for devi=
+ce id and process address space id.<br>
+&gt;=C2=A0 =C2=A0 * @iotlb=C2=A0 =C2=A0 : translation data: physical addres=
+s and access mode.<br>
+&gt; + * @debug=C2=A0 =C2=A0 : register-based debug translation request.<br=
+>
+&gt;=C2=A0 =C2=A0 * @return=C2=A0 =C2=A0: success or fault cause code.<br>
+&gt;=C2=A0 =C2=A0 */<br>
+&gt;=C2=A0 =C2=A0static int riscv_iommu_spa_fetch(RISCVIOMMUState *s, RISCV=
+IOMMUContext *ctx,<br>
+&gt; -=C2=A0 =C2=A0 IOMMUTLBEntry *iotlb)<br>
+&gt; +=C2=A0 =C2=A0 IOMMUTLBEntry *iotlb, bool debug)<br>
+&gt;=C2=A0 =C2=A0{<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0IOMMUAccessFlags trans_perm =3D IOMMU_NONE;<=
+br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0dma_addr_t addr, base;<br>
+&gt; @@ -314,17 +315,10 @@ static int riscv_iommu_spa_fetch(RISCVIOMMUState=
+ *s, RISCVIOMMUContext *ctx,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0en_g =3D gatp !=3D RISCV_IOMMU_DC_IOHGATP_MO=
+DE_BARE;<br>
+&gt;=C2=A0 =C2=A0<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0/*<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0* Early check for MSI address match when IOVA =3D=
+=3D GPA.<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0* Note that the (!en_s) condition means that the =
+MSI<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0* page table may only be used when guest pages ar=
+e<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0* mapped using the g-stage page table, whether si=
+ngle-<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0* or two-stage paging is enabled. It&#39;s unavoi=
+dable though,<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0* because the spec mandates that we do a first-st=
+age<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0* translation before we check the MSI page table,=
+ which<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0* means we can&#39;t do an early MSI check unless=
+ we have<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0* strictly !en_s.<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0* When first-stage translation is Bare, the IOVA =
+is already the GPA.<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0* Otherwise check for an MSI match after the firs=
+t-stage walk.<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 */<br>
+&gt; -=C2=A0 =C2=A0 if (!en_s &amp;&amp; (req_perm &amp; IOMMU_WO) &amp;&am=
+p;<br>
+&gt; +=C2=A0 =C2=A0 if (!en_s &amp;&amp; (debug || (req_perm &amp; IOMMU_WO=
+)) &amp;&amp;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0riscv_iommu_msi_check(s, ctx, =
+iotlb-&gt;iova)) {<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0iotlb-&gt;target_as =3D &amp;s=
+-&gt;trap_as;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0iotlb-&gt;translated_addr =3D =
+iotlb-&gt;iova;<br>
+&gt; @@ -553,9 +547,9 @@ static int riscv_iommu_spa_fetch(RISCVIOMMUState *=
+s, RISCVIOMMUContext *ctx,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0iotlb-&gt;transl=
+ated_addr =3D base;<br>
+&gt;=C2=A0 =C2=A0<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/* Check MSI GPA=
+ address match */<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (pass =3D=3D S_STAGE &am=
+p;&amp; (req_perm &amp; IOMMU_WO) &amp;&amp;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (pass =3D=3D S_STAGE &am=
+p;&amp; (debug || (req_perm &amp; IOMMU_WO)) &amp;&amp;<br>
+Nit:<br>
+`debug || (req_perm &amp; IOMMU_WO)` is duplicated.<br>
+Would it be better to add a local variable like below ?<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 bool allow_msi =3D debug || (req_perm &amp; IO=
+MMU_WO);<br>
+<br>
+And reuse the above variable in both places.<br>
+<br>
+Otherwise,<br>
+Reviewed-by: Nutty Liu &lt;<a href=3D"mailto:nutty.liu@hotmail.com" target=
+=3D"_blank">nutty.liu@hotmail.com</a>&gt;<br>
+<br>
+Thanks,<br>
+Nutty<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0ri=
+scv_iommu_msi_check(s, ctx, base)) {<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 /* Trap MSI w=
+rites and return GPA address. */<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 /* Return the=
+ GPA for MSI writes and debug requests. */<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0io=
+tlb-&gt;target_as =3D &amp;s-&gt;trap_as;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0io=
+tlb-&gt;addr_mask =3D ~TARGET_PAGE_MASK;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0re=
+turn 0;<br>
+&gt; @@ -720,6 +714,30 @@ static MemTxResult riscv_iommu_msi_pte_fetch(RISC=
+VIOMMUState *s,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0return MEMTX_OK;<br>
+&gt;=C2=A0 =C2=A0}<br>
+&gt;=C2=A0 =C2=A0<br>
+&gt; +/* Resolve a virtual interrupt file for a register-based debug reques=
+t. */<br>
+&gt; +static int riscv_iommu_msi_debug(RISCVIOMMUState *s,<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0RISCVIOMMUContext *ctx, IO=
+MMUTLBEntry *iotlb)<br>
+&gt; +{<br>
+&gt; +=C2=A0 =C2=A0 uint64_t gpa =3D iotlb-&gt;translated_addr;<br>
+&gt; +=C2=A0 =C2=A0 uint64_t pte[2];<br>
+&gt; +=C2=A0 =C2=A0 int cause;<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 if (riscv_iommu_msi_pte_fetch(s, ctx, gpa, pte, &amp;ca=
+use) !=3D MEMTX_OK) {<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 return cause;<br>
+&gt; +=C2=A0 =C2=A0 }<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 if (get_field(pte[0], RISCV_IOMMU_MSI_PTE_M) =3D=3D<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 RISCV_IOMMU_MSI_PTE_M_MRIF) {<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 return RISCV_IOMMU_FQ_CAUSE_TTYPE_BLOCKED=
+;<br>
+&gt; +=C2=A0 =C2=A0 }<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 iotlb-&gt;target_as =3D s-&gt;target_as;<br>
+&gt; +=C2=A0 =C2=A0 iotlb-&gt;translated_addr =3D<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 PPN_PHYS(get_field(pte[0], RISCV_IOMMU_MS=
+I_PTE_PPN)) |<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 (gpa &amp; ~TARGET_PAGE_MASK);<br>
+&gt; +=C2=A0 =C2=A0 return 0;<br>
+&gt; +}<br>
+&gt; +<br>
+&gt;=C2=A0 =C2=A0/* Redirect MSI write for given GPA. */<br>
+&gt;=C2=A0 =C2=A0static MemTxResult riscv_iommu_msi_write(RISCVIOMMUState *=
+s,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0RISCVIOMMUContext *ctx, uint64_t gpa, uint64=
+_t data,<br>
+&gt; @@ -1746,11 +1764,12 @@ static RISCVIOMMUTransTag riscv_iommu_get_tran=
+stag(RISCVIOMMUContext *ctx)<br>
+&gt;=C2=A0 =C2=A0}<br>
+&gt;=C2=A0 =C2=A0<br>
+&gt;=C2=A0 =C2=A0static int riscv_iommu_translate(RISCVIOMMUState *s, RISCV=
+IOMMUContext *ctx,<br>
+&gt; -=C2=A0 =C2=A0 IOMMUTLBEntry *iotlb, bool enable_cache)<br>
+&gt; +=C2=A0 =C2=A0 IOMMUTLBEntry *iotlb, bool debug)<br>
+&gt;=C2=A0 =C2=A0{<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0RISCVIOMMUTransTag transtag =3D riscv_iommu_=
+get_transtag(ctx);<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0RISCVIOMMUEntry *iot;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0IOMMUAccessFlags perm =3D IOMMU_NONE;<br>
+&gt; +=C2=A0 =C2=A0 bool enable_cache =3D !debug &amp;&amp; s-&gt;iot_limit=
+ &gt; 0;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0bool enable_pid;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0bool enable_pri;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0hwaddr phys =3D 0;<br>
+&gt; @@ -1773,13 +1792,20 @@ static int riscv_iommu_translate(RISCVIOMMUSta=
+te *s, RISCVIOMMUContext *ctx,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+&gt;=C2=A0 =C2=A0<br>
+&gt; -=C2=A0 =C2=A0 qemu_mutex_lock(&amp;s-&gt;iot_lock);<br>
+&gt; -=C2=A0 =C2=A0 iot =3D riscv_iommu_iot_lookup(ctx, s-&gt;iot_cache, io=
+tlb-&gt;iova, transtag);<br>
+&gt; -=C2=A0 =C2=A0 if (iot) {<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 perm =3D iot-&gt;perm;<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 phys =3D iot-&gt;phys;<br>
+&gt; +=C2=A0 =C2=A0 /*<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0* Cached DMA translations lack the GPA needed to =
+identify a virtual<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0* interrupt file. Walk again for debug requests w=
+ith MSI translation.<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0*/<br>
+&gt; +=C2=A0 =C2=A0 if (!debug || get_field(ctx-&gt;msiptp, RISCV_IOMMU_DC_=
+MSIPTP_MODE) !=3D<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 RISCV_=
+IOMMU_DC_MSIPTP_MODE_FLAT) {<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 qemu_mutex_lock(&amp;s-&gt;iot_lock);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 iot =3D riscv_iommu_iot_lookup(ctx, s-&gt=
+;iot_cache, iotlb-&gt;iova, transtag);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (iot) {<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 perm =3D iot-&gt;perm;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 phys =3D iot-&gt;phys;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 qemu_mutex_unlock(&amp;s-&gt;iot_lock);<b=
+r>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+&gt; -=C2=A0 =C2=A0 qemu_mutex_unlock(&amp;s-&gt;iot_lock);<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0if (perm !=3D IOMMU_NONE) {<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0iotlb-&gt;translated_addr =3D =
+PPN_PHYS(phys);<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0iotlb-&gt;addr_mask =3D ~TARGE=
+T_PAGE_MASK;<br>
+&gt; @@ -1791,10 +1817,14 @@ static int riscv_iommu_translate(RISCVIOMMUSta=
+te *s, RISCVIOMMUContext *ctx,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0riscv_iommu_hpm_incr_ctr(s, ctx, RISCV_IOMMU=
+_HPMEVENT_TLB_MISS);<br>
+&gt;=C2=A0 =C2=A0<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0/* Translate using device directory / page t=
+able information. */<br>
+&gt; -=C2=A0 =C2=A0 fault =3D riscv_iommu_spa_fetch(s, ctx, iotlb);<br>
+&gt; +=C2=A0 =C2=A0 fault =3D riscv_iommu_spa_fetch(s, ctx, iotlb, debug);<=
+br>
+&gt;=C2=A0 =C2=A0<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0if (!fault &amp;&amp; iotlb-&gt;target_as =
+=3D=3D &amp;s-&gt;trap_as) {<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 /* Do not cache trapped MSI translations =
+*/<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 /* Keep trapped MSI translations out of t=
+he IOTLB. */<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (debug) {<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 /* Resolve the MSI PTE with=
+out delivering an MSI. */<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 fault =3D riscv_iommu_msi_d=
+ebug(s, ctx, iotlb);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0goto done;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+&gt;=C2=A0 =C2=A0<br>
+&gt; @@ -2285,7 +2315,7 @@ static void riscv_iommu_process_dbg(RISCVIOMMUSt=
+ate *s)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0.addr_mask =3D ~=
+0,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0.target_as =3D N=
+ULL,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0};<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 int fault =3D riscv_iommu_translate(s, ct=
+x, &amp;iotlb, false);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 int fault =3D riscv_iommu_translate(s, ct=
+x, &amp;iotlb, true);<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (fault) {<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0iova =3D RISCV_I=
+OMMU_TR_RESPONSE_FAULT | (((uint64_t) fault) &lt;&lt; 10);<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0} else {<br>
+&gt; @@ -2957,8 +2987,7 @@ static IOMMUTLBEntry riscv_iommu_memory_region_t=
+ranslate(<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/* Translation disabled or inv=
+alid. */<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0iotlb.addr_mask =3D 0;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0iotlb.perm =3D IOMMU_NONE;<br>
+&gt; -=C2=A0 =C2=A0 } else if (riscv_iommu_translate(as-&gt;iommu, ctx, &am=
+p;iotlb,<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0as-&gt;iommu=
+-&gt;iot_limit &gt; 0)) {<br>
+&gt; +=C2=A0 =C2=A0 } else if (riscv_iommu_translate(as-&gt;iommu, ctx, &am=
+p;iotlb, false)) {<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/* Translation disabled or fau=
+lt reported. */<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0iotlb.addr_mask =3D 0;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0iotlb.perm =3D IOMMU_NONE;<br>
+&gt; diff --git a/tests/qtest/iommu-riscv-test.c b/tests/qtest/iommu-riscv-=
+test.c<br>
+&gt; index 0c05b3b..9989f44 100644<br>
+&gt; --- a/tests/qtest/iommu-riscv-test.c<br>
+&gt; +++ b/tests/qtest/iommu-riscv-test.c<br>
+&gt; @@ -1,8 +1,8 @@<br>
+&gt;=C2=A0 =C2=A0/*<br>
+&gt; - * QTest testcase for RISC-V IOMMU with iommu-testdev<br>
+&gt; + * QTest cases for the RISC-V IOMMU<br>
+&gt;=C2=A0 =C2=A0 *<br>
+&gt; - * This QTest file is used to test the RISC-V IOMMU with iommu-testde=
+v so that<br>
+&gt; - * we can test RISC-V IOMMU without any guest kernel or firmware.<br>
+&gt; + * Use iommu-testdev and EDU to test translation without guest firmwa=
+re or a<br>
+&gt; + * guest kernel.<br>
+&gt;=C2=A0 =C2=A0 *<br>
+&gt;=C2=A0 =C2=A0 * Copyright (c) 2026 Chao Liu &lt;<a href=3D"mailto:chao.=
+liu.zevorn@gmail.com" target=3D"_blank">chao.liu.zevorn@gmail.com</a>&gt;<b=
+r>
+&gt;=C2=A0 =C2=A0 *<br>
+&gt; @@ -10,6 +10,7 @@<br>
+&gt;=C2=A0 =C2=A0 */<br>
+&gt;=C2=A0 =C2=A0<br>
+&gt;=C2=A0 =C2=A0#include &quot;qemu/osdep.h&quot;<br>
+&gt; +#include &quot;qemu/timer.h&quot;<br>
+&gt;=C2=A0 =C2=A0#include &quot;libqos/generic-pcihost.h&quot;<br>
+&gt;=C2=A0 =C2=A0#include &quot;hw/pci/pci_regs.h&quot;<br>
+&gt;=C2=A0 =C2=A0#include &quot;hw/misc/iommu-testdev.h&quot;<br>
+&gt; @@ -25,6 +26,16 @@<br>
+&gt;=C2=A0 =C2=A0#define DBG_TRANSLATED_PA=C2=A0 =C2=A0 =C2=A0 =C2=A00x9000=
+0000ull<br>
+&gt;=C2=A0 =C2=A0#define DBG_NESTED_GPA=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 0=
+x200000ull<br>
+&gt;=C2=A0 =C2=A0<br>
+&gt; +/* EDU PCI identification and DMA registers. */<br>
+&gt; +#define EDU_VENDOR_ID=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 0x1234<br>
+&gt; +#define EDU_DEVICE_ID=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 0x11e8<br>
+&gt; +#define EDU_DMA_SRC=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 0x80<br>
+&gt; +#define EDU_DMA_DST=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 0x88<br>
+&gt; +#define EDU_DMA_COUNT=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 0x90<br>
+&gt; +#define EDU_DMA_CMD=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 0x98<br>
+&gt; +#define EDU_DMA_START=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 1<br>
+&gt; +#define EDU_DMA_BUFFER=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A00x40000<br>
+&gt; +<br>
+&gt;=C2=A0 =C2=A0#define RISCV_IOMMU_SYS_MSI_TARGET0=C2=A0 (QRIOMMU_SPACE_O=
+FFS + 0x03000000ull)<br>
+&gt;=C2=A0 =C2=A0#define RISCV_IOMMU_SYS_MSI_TARGET1=C2=A0 (RISCV_IOMMU_SYS=
+_MSI_TARGET0 + 4)<br>
+&gt;=C2=A0 =C2=A0#define RISCV_IOMMU_SYS_CQ_BASE=C2=A0 =C2=A0 =C2=A0 \<br>
+&gt; @@ -179,15 +190,15 @@ static QPCIDevice *find_riscv_iommu_pci(QGeneric=
+PCIBus *gbus,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0return iommu_dev;<br>
+&gt;=C2=A0 =C2=A0}<br>
+&gt;=C2=A0 =C2=A0<br>
+&gt; -static QPCIDevice *find_iommu_testdev(QGenericPCIBus *gbus, QPCIBar *=
+bar)<br>
+&gt; +static QPCIDevice *find_test_device(QGenericPCIBus *gbus, QPCIBar *ba=
+r,<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0uint16_t vendor, ui=
+nt16_t device)<br>
+&gt;=C2=A0 =C2=A0{<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0QPCIDevice *dev =3D NULL;<br>
+&gt;=C2=A0 =C2=A0<br>
+&gt; -=C2=A0 =C2=A0 g_test_message(&quot;Searching for iommu-testdev (vendo=
+r=3D0x%04x, device=3D0x%04x)&quot;,<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+IOMMU_TESTDEV_VENDOR_ID, IOMMU_TESTDEV_DEVICE_ID);<br>
+&gt; +=C2=A0 =C2=A0 g_test_message(&quot;Searching for PCI device (vendor=
+=3D0x%04x, device=3D0x%04x)&quot;,<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+vendor, device);<br>
+&gt;=C2=A0 =C2=A0<br>
+&gt; -=C2=A0 =C2=A0 qpci_device_foreach(&amp;gbus-&gt;bus, IOMMU_TESTDEV_VE=
+NDOR_ID,<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 IOMMU_TESTDEV_DEVICE_ID, save_fn, &amp;dev);<br>
+&gt; +=C2=A0 =C2=A0 qpci_device_foreach(&amp;gbus-&gt;bus, vendor, device, =
+save_fn, &amp;dev);<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0g_assert(dev);<br>
+&gt;=C2=A0 =C2=A0<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0qpci_device_enable(dev);<br>
+&gt; @@ -197,17 +208,18 @@ static QPCIDevice *find_iommu_testdev(QGenericPC=
+IBus *gbus, QPCIBar *bar)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0return dev;<br>
+&gt;=C2=A0 =C2=A0}<br>
+&gt;=C2=A0 =C2=A0<br>
+&gt; -static bool riscv_iommu_test_setup(RiscvIommuTestState *state)<br>
+&gt; +static bool riscv_iommu_test_setup_device(RiscvIommuTestState *state,=
+<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 cons=
+t char *device,<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 uint=
+16_t vendor, uint16_t devid)<br>
+&gt;=C2=A0 =C2=A0{<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0if (!qtest_has_machine(&quot;virt&quot;)) {<=
+br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0g_test_skip(&quot;virt machine=
+ not available&quot;);<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return false;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+&gt;=C2=A0 =C2=A0<br>
+&gt; -=C2=A0 =C2=A0 state-&gt;qts =3D qtest_init(&quot;-machine virt,acpi=
+=3Doff &quot;<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 &quot;-cpu max -smp 1 -m 512 -net none &quot;<=
+br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 &quot;-device riscv-iommu-pci &quot;<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 &quot;-device iommu-testdev&quot;);<br>
+&gt; +=C2=A0 =C2=A0 state-&gt;qts =3D qtest_initf(&quot;-machine virt,acpi=
+=3Doff &quot;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&quot;-cpu max -smp 1 -m 512 -net none &=
+quot;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&quot;-device riscv-iommu-pci -device %s=
+&quot;, device);<br>
+&gt;=C2=A0 =C2=A0<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0qpci_init_generic(&amp;state-&gt;gbus, state=
+-&gt;qts, NULL, false);<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0riscv_config_qpci_bus(&amp;state-&gt;gbus);<=
+br>
+&gt; @@ -215,12 +227,20 @@ static bool riscv_iommu_test_setup(RiscvIommuTes=
+tState *state)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0state-&gt;iommu_dev =3D find_riscv_iommu_pci=
+(&amp;state-&gt;gbus, &amp;state-&gt;iommu_base);<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0g_assert(state-&gt;iommu_dev);<br>
+&gt;=C2=A0 =C2=A0<br>
+&gt; -=C2=A0 =C2=A0 state-&gt;testdev =3D find_iommu_testdev(&amp;state-&gt=
+;gbus, &amp;state-&gt;testdev_bar);<br>
+&gt; +=C2=A0 =C2=A0 state-&gt;testdev =3D find_test_device(&amp;state-&gt;g=
+bus, &amp;state-&gt;testdev_bar,<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0vendor, devi=
+d);<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0g_assert(state-&gt;testdev);<br>
+&gt;=C2=A0 =C2=A0<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0return true;<br>
+&gt;=C2=A0 =C2=A0}<br>
+&gt;=C2=A0 =C2=A0<br>
+&gt; +static bool riscv_iommu_test_setup(RiscvIommuTestState *state)<br>
+&gt; +{<br>
+&gt; +=C2=A0 =C2=A0 return riscv_iommu_test_setup_device(state, &quot;iommu=
+-testdev&quot;,<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 IOMM=
+U_TESTDEV_VENDOR_ID,<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 IOMM=
+U_TESTDEV_DEVICE_ID);<br>
+&gt; +}<br>
+&gt; +<br>
+&gt;=C2=A0 =C2=A0static void riscv_iommu_test_teardown(RiscvIommuTestState =
+*state)<br>
+&gt;=C2=A0 =C2=A0{<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0g_free(state-&gt;iommu_dev);<br>
+&gt; @@ -379,7 +399,7 @@ static void riscv_iommu_dbg_map_leaf(QTestState *q=
+ts, uint64_t l1_pa,<br>
+&gt;=C2=A0 =C2=A0}<br>
+&gt;=C2=A0 =C2=A0<br>
+&gt;=C2=A0 =C2=A0static uint64_t riscv_iommu_dbg_translate(RiscvIommuTestSt=
+ate *state,<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0uint64_t iova)<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0uint64_t iova, bool nw)<br>
+&gt;=C2=A0 =C2=A0{<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0uint64_t request;<br>
+&gt;=C2=A0 =C2=A0<br>
+&gt; @@ -387,6 +407,9 @@ static uint64_t riscv_iommu_dbg_translate(RiscvIom=
+muTestState *state,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 s=
+tate-&gt;iommu_base + RISCV_IOMMU_REG_TR_REQ_IOVA, iova);<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0request =3D ((uint64_t)state-&gt;testdev-&gt=
+;devfn &lt;&lt; 40) |<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0RISCV_IOM=
+MU_TR_REQ_CTL_GO_BUSY;<br>
+&gt; +=C2=A0 =C2=A0 if (nw) {<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 request |=3D RISCV_IOMMU_TR_REQ_CTL_NW;<b=
+r>
+&gt; +=C2=A0 =C2=A0 }<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0qtest_writeq(state-&gt;qts,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 s=
+tate-&gt;iommu_base + RISCV_IOMMU_REG_TR_REQ_CTL, request);<br>
+&gt;=C2=A0 =C2=A0<br>
+&gt; @@ -457,22 +480,188 @@ static void test_riscv_iommu_dbg(gconstpointer =
+data)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 * choice to report the effective range retu=
+rned by an uncached walk.<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 * No DMA precedes these requests, and debug=
+ requests do not fill the IOTLB.<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 */<br>
+&gt; -=C2=A0 =C2=A0 response =3D riscv_iommu_dbg_translate(&amp;state, iova=
+);<br>
+&gt; +=C2=A0 =C2=A0 response =3D riscv_iommu_dbg_translate(&amp;state, iova=
+, false);<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0g_assert_cmphex(response, =3D=3D, cfg-&gt;ex=
+pected_response);<br>
+&gt;=C2=A0 =C2=A0<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0if (page_size &gt; DBG_PAGE_SIZE) {<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/* Check both ends as well as =
+the interior of the reported range. */<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0iova &amp;=3D ~(page_size - 1)=
+;<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 response =3D riscv_iommu_dbg_translate(&a=
+mp;state, iova);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 response =3D riscv_iommu_dbg_translate(&a=
+mp;state, iova, false);<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0g_assert_cmphex(response, =3D=
+=3D, cfg-&gt;expected_response);<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0response =3D riscv_iommu_dbg_t=
+ranslate(&amp;state,<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 iova + page_size - DBG_PAGE_SIZE);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 iova + page_size - DBG_PAGE_SIZE,<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 false);<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0g_assert_cmphex(response, =3D=
+=3D, cfg-&gt;expected_response);<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+&gt;=C2=A0 =C2=A0<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0riscv_iommu_test_teardown(&amp;state);<br>
+&gt;=C2=A0 =C2=A0}<br>
+&gt;=C2=A0 =C2=A0<br>
+&gt; +static void riscv_iommu_warm_iotlb(RiscvIommuTestState *state, uint64=
+_t iova)<br>
+&gt; +{<br>
+&gt; +=C2=A0 =C2=A0 QPCIDevice *edu =3D state-&gt;testdev;<br>
+&gt; +=C2=A0 =C2=A0 QPCIBar bar =3D state-&gt;testdev_bar;<br>
+&gt; +=C2=A0 =C2=A0 QTestState *qts =3D state-&gt;qts;<br>
+&gt; +=C2=A0 =C2=A0 uint64_t base =3D state-&gt;iommu_base;<br>
+&gt; +=C2=A0 =C2=A0 uint64_t urq_counter =3D base + RISCV_IOMMU_REG_IOHPMCT=
+R(0);<br>
+&gt; +=C2=A0 =C2=A0 uint64_t miss_counter =3D base + RISCV_IOMMU_REG_IOHPMC=
+TR(1);<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 qtest_writeq(qts, base + RISCV_IOMMU_REG_IOHPMEVT(0),<b=
+r>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0RISCV_I=
+OMMU_HPMEVENT_URQ);<br>
+&gt; +=C2=A0 =C2=A0 qtest_writeq(qts, base + RISCV_IOMMU_REG_IOHPMEVT(1),<b=
+r>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0RISCV_I=
+OMMU_HPMEVENT_TLB_MISS);<br>
+&gt; +=C2=A0 =C2=A0 g_assert_cmpuint(qtest_readq(qts, urq_counter), =3D=3D,=
+ 0);<br>
+&gt; +=C2=A0 =C2=A0 g_assert_cmpuint(qtest_readq(qts, miss_counter), =3D=3D=
+, 0);<br>
+&gt; +=C2=A0 =C2=A0 qpci_io_writeq(edu, bar, EDU_DMA_SRC, iova);<br>
+&gt; +=C2=A0 =C2=A0 qpci_io_writeq(edu, bar, EDU_DMA_DST, EDU_DMA_BUFFER);<=
+br>
+&gt; +=C2=A0 =C2=A0 qpci_io_writeq(edu, bar, EDU_DMA_COUNT, DMA_LEN);<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 /* Both reads reach the IOMMU, and only the first misse=
+s the IOTLB. */<br>
+&gt; +=C2=A0 =C2=A0 for (unsigned i =3D 0; i &lt; 2; i++) {<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 qpci_io_writeq(edu, bar, EDU_DMA_CMD, EDU=
+_DMA_START);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 qtest_clock_step(qts, 100 * SCALE_MS);<br=
+>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 g_assert_cmphex(qpci_io_readq(edu, bar, E=
+DU_DMA_CMD), =3D=3D, 0);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 g_assert_cmpuint(qtest_readq(qts, urq_cou=
+nter), =3D=3D, i + 1);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 g_assert_cmpuint(qtest_readq(qts, miss_co=
+unter), =3D=3D, 1);<br>
+&gt; +=C2=A0 =C2=A0 }<br>
+&gt; +}<br>
+&gt; +<br>
+&gt; +static void riscv_iommu_dbg_msi_map(QTestState *qts, QRIOMMUTransMode=
+ mode,<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 uint64_t iova, uin=
+t64_t gpa)<br>
+&gt; +{<br>
+&gt; +=C2=A0 =C2=A0 uint64_t g_root =3D QRIOMMU_SPACE_OFFS + QRIOMMU_G_IOHG=
+ATP;<br>
+&gt; +=C2=A0 =C2=A0 uint64_t g_l1 =3D g_root + 4 * DBG_PAGE_SIZE;<br>
+&gt; +=C2=A0 =C2=A0 uint64_t dma_spa =3D DBG_TRANSLATED_PA + DBG_SUPERPAGE_=
+SIZE;<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 /* Keep the next-level table outside the 16 KiB Sv39x4 =
+root. */<br>
+&gt; +=C2=A0 =C2=A0 qtest_memset(qts, g_root, 0, 4 * DBG_PAGE_SIZE);<br>
+&gt; +=C2=A0 =C2=A0 qtest_memset(qts, g_l1, 0, DBG_PAGE_SIZE);<br>
+&gt; +=C2=A0 =C2=A0 qtest_writeq(qts, g_root, ((g_l1 &gt;&gt; 12) &lt;&lt; =
+10) | BIT_ULL(0));<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 /* Ordinary DMA reads can populate the IOTLB through th=
+e G-stage leaf. */<br>
+&gt; +=C2=A0 =C2=A0 riscv_iommu_dbg_map_leaf(qts, g_l1, 0, gpa, dma_spa, DB=
+G_SUPERPAGE_SIZE);<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 if (mode =3D=3D QRIOMMU_TM_NESTED) {<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 uint64_t s_root =3D QRIOMMU_SPACE_OFFS + =
+QRIOMMU_IOHGATP;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 uint64_t s_l1 =3D QRIOMMU_SPACE_OFFS + QR=
+IOMMU_L0_PTE_VAL;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 uint64_t s_pte =3D s_root + (((iova &gt;&=
+gt; 30) &amp; 0x1ff) * sizeof(uint64_t));<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 /* Let the IOMMU fetch the S-stage tables=
+ through the G-stage. */<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 riscv_iommu_dbg_map_leaf(qts, g_l1, 0, 0,=
+ QRIOMMU_SPACE_OFFS,<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0DBG_SUPERPAGE_SIZE);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 qtest_memset(qts, s_root, 0, DBG_PAGE_SIZ=
+E);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 qtest_memset(qts, s_l1, 0, DBG_PAGE_SIZE)=
+;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 qtest_writeq(qts, s_pte, ((QRIOMMU_L0_PTE=
+_VAL &gt;&gt; 12) &lt;&lt; 10) |<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0BIT_ULL(0));<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 riscv_iommu_dbg_map_leaf(qts, s_l1, 0, io=
+va, gpa,<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0DBG_SUPERPAGE_SIZE);<br>
+&gt; +=C2=A0 =C2=A0 }<br>
+&gt; +}<br>
+&gt; +<br>
+&gt; +static void run_riscv_iommu_dbg_msi(QRIOMMUTransMode mode, bool warm_=
+iotlb)<br>
+&gt; +{<br>
+&gt; +=C2=A0 =C2=A0 RiscvIommuTestState state =3D { 0 };<br>
+&gt; +=C2=A0 =C2=A0 const uint64_t msi_pt =3D DBG_TRANSLATED_PA + DBG_PAGE_=
+SIZE;<br>
+&gt; +=C2=A0 =C2=A0 const uint64_t mrif =3D msi_pt + DBG_PAGE_SIZE;<br>
+&gt; +=C2=A0 =C2=A0 const uint64_t notice =3D mrif + DBG_PAGE_SIZE;<br>
+&gt; +=C2=A0 =C2=A0 const uint64_t fq =3D QRIOMMU_SPACE_OFFS + QRIOMMU_FQ_B=
+ASE_ADDR;<br>
+&gt; +=C2=A0 =C2=A0 const uint64_t gpa =3D DBG_NESTED_GPA;<br>
+&gt; +=C2=A0 =C2=A0 const uint32_t basic_sentinel =3D 0x12345678;<br>
+&gt; +=C2=A0 =C2=A0 uint64_t iova =3D mode =3D=3D QRIOMMU_TM_G_STAGE_ONLY ?=
+<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ gpa : QRIOMMU_IOVA &amp; ~(DBG_SUPERPAGE_SIZE - 1);<br>
+&gt; +=C2=A0 =C2=A0 uint64_t dc, cap, msiptp, pte, fqt;<br>
+&gt; +=C2=A0 =C2=A0 uint8_t mrif_before[512] =3D { 0 };<br>
+&gt; +=C2=A0 =C2=A0 uint8_t mrif_after[sizeof(mrif_before)];<br>
+&gt; +=C2=A0 =C2=A0 QTestState *qts;<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 if (warm_iotlb) {<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!qtest_has_device(&quot;edu&quot;)) {=
+<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 g_test_skip(&quot;EDU devic=
+e not available&quot;);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!riscv_iommu_test_setup_device(&amp;s=
+tate,<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 &quot;edu,dma_mask=3D0xffffffffffffffff&quot;,<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 EDU_VENDOR_ID, EDU_DEVICE_ID)) {<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
+&gt; +=C2=A0 =C2=A0 } else if (!riscv_iommu_test_setup(&amp;state)) {<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 return;<br>
+&gt; +=C2=A0 =C2=A0 }<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 qts =3D state.qts;<br>
+&gt; +=C2=A0 =C2=A0 fqt =3D state.iommu_base + RISCV_IOMMU_REG_FQT;<br>
+&gt; +=C2=A0 =C2=A0 cap =3D riscv_iommu_check(qts, state.iommu_base, mode);=
+<br>
+&gt; +=C2=A0 =C2=A0 g_assert(cap &amp; RISCV_IOMMU_CAP_MSI_MRIF);<br>
+&gt; +=C2=A0 =C2=A0 qriommu_build_translation(qts, mode, state.testdev-&gt;=
+devfn);<br>
+&gt; +=C2=A0 =C2=A0 riscv_iommu_dbg_msi_map(qts, mode, iova, gpa);<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 /* GPA bit 12 selects either a Basic or an MRIF interru=
+pt file. */<br>
+&gt; +=C2=A0 =C2=A0 dc =3D QRIOMMU_SPACE_OFFS + QRIOMMU_DC_BASE +<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0state.testdev-&gt;devfn * sizeof(st=
+ruct riscv_iommu_dc);<br>
+&gt; +=C2=A0 =C2=A0 msiptp =3D ((uint64_t)RISCV_IOMMU_DC_MSIPTP_MODE_FLAT &=
+lt;&lt; 60) |<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(msi_pt &gt;&gt; 12);=
+<br>
+&gt; +=C2=A0 =C2=A0 qtest_writeq(qts, dc + offsetof(struct riscv_iommu_dc, =
+msiptp), msiptp);<br>
+&gt; +=C2=A0 =C2=A0 qtest_writeq(qts, dc + offsetof(struct riscv_iommu_dc, =
+msi_addr_mask), 1);<br>
+&gt; +=C2=A0 =C2=A0 qtest_writeq(qts, dc + offsetof(struct riscv_iommu_dc, =
+msi_addr_pattern),<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0gpa &gt=
+;&gt; 12);<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 pte =3D ((DBG_TRANSLATED_PA &gt;&gt; 12) &lt;&lt; 10) |=
+<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 (RISCV_IOMMU_MSI_PTE_M_BASIC &lt;&=
+lt; 1) | RISCV_IOMMU_MSI_PTE_V;<br>
+&gt; +=C2=A0 =C2=A0 qtest_writeq(qts, msi_pt, pte);<br>
+&gt; +=C2=A0 =C2=A0 pte =3D ((mrif &gt;&gt; 9) &lt;&lt; 7) |<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 (RISCV_IOMMU_MSI_PTE_M_MRIF &lt;&l=
+t; 1) | RISCV_IOMMU_MSI_PTE_V;<br>
+&gt; +=C2=A0 =C2=A0 qtest_writeq(qts, msi_pt + 16, pte);<br>
+&gt; +=C2=A0 =C2=A0 qtest_writeq(qts, msi_pt + 24, ((notice &gt;&gt; 12) &l=
+t;&lt; 10) | 1);<br>
+&gt; +=C2=A0 =C2=A0 qtest_memwrite(qts, mrif, mrif_before, sizeof(mrif_befo=
+re));<br>
+&gt; +=C2=A0 =C2=A0 qtest_writel(qts, DBG_TRANSLATED_PA, basic_sentinel);<b=
+r>
+&gt; +=C2=A0 =C2=A0 qtest_writel(qts, notice, 0);<br>
+&gt; +=C2=A0 =C2=A0 qriommu_program_regs(qts, state.iommu_base);<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 if (warm_iotlb) {<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 g_assert(cap &amp; RISCV_IOMMU_CAP_HPM);<=
+br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 riscv_iommu_warm_iotlb(&amp;state, iova +=
+ DBG_PAGE_SIZE);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 g_assert_cmpuint(qtest_readl(qts, fqt), =
+=3D=3D, 0);<br>
+&gt; +=C2=A0 =C2=A0 }<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 for (unsigned nw =3D 0; nw &lt; 2; nw++) {<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 struct riscv_iommu_fq_record record;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 uint64_t rec =3D fq + nw * QRIOMMU_FQ_ENT=
+RY_SIZE;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 uint64_t response;<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 response =3D riscv_iommu_dbg_translate(&a=
+mp;state, iova + DBG_PAGE_SIZE, nw);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 g_assert(response &amp; RISCV_IOMMU_TR_RE=
+SPONSE_FAULT);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 /* The PPN is unspecified on failure. Rea=
+d CAUSE from the queue. */<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 g_assert_cmpuint(qtest_readl(qts, fqt), =
+=3D=3D, nw + 1);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 /* The model currently writes fault recor=
+ds in host byte order. */<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 qtest_memread(qts, rec, &amp;record, size=
+of(record));<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 g_assert_cmpuint(record.hdr &amp; RISCV_I=
+OMMU_FQ_HDR_CAUSE, =3D=3D,<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0RISCV_IOMMU_FQ_CAUSE_TTYPE_BLOCKED);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 g_assert_cmphex(record.hdr &amp; RISCV_IO=
+MMU_FQ_HDR_DID, =3D=3D,<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0(uint64_t)state.testdev-&gt;devfn &lt;&lt; 40);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 g_assert_cmphex(record.iotval, =3D=3D, io=
+va + DBG_PAGE_SIZE);<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 response =3D riscv_iommu_dbg_translate(&a=
+mp;state, iova, nw);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 g_assert_cmphex(response, =3D=3D, (DBG_TR=
+ANSLATED_PA &gt;&gt; 12) &lt;&lt; 10);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 g_assert_cmpuint(qtest_readl(qts, fqt), =
+=3D=3D, nw + 1);<br>
+&gt; +=C2=A0 =C2=A0 }<br>
+&gt; +=C2=A0 =C2=A0 qtest_memread(qts, mrif, mrif_after, sizeof(mrif_after)=
+);<br>
+&gt; +=C2=A0 =C2=A0 g_assert_cmpmem(mrif_after, sizeof(mrif_after),<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ mrif_before, sizeof(mrif_before));<br>
+&gt; +=C2=A0 =C2=A0 g_assert_cmphex(qtest_readl(qts, DBG_TRANSLATED_PA), =
+=3D=3D, basic_sentinel);<br>
+&gt; +=C2=A0 =C2=A0 g_assert_cmphex(qtest_readl(qts, notice), =3D=3D, 0);<b=
+r>
+&gt; +=C2=A0 =C2=A0 riscv_iommu_test_teardown(&amp;state);<br>
+&gt; +}<br>
+&gt; +<br>
+&gt; +static void test_riscv_iommu_dbg_msi(gconstpointer data)<br>
+&gt; +{<br>
+&gt; +=C2=A0 =C2=A0 run_riscv_iommu_dbg_msi(GPOINTER_TO_UINT(data), false);=
+<br>
+&gt; +}<br>
+&gt; +<br>
+&gt; +static void test_riscv_iommu_dbg_msi_cached(void)<br>
+&gt; +{<br>
+&gt; +=C2=A0 =C2=A0 run_riscv_iommu_dbg_msi(QRIOMMU_TM_NESTED, true);<br>
+&gt; +}<br>
+&gt; +<br>
+&gt;=C2=A0 =C2=A0static void riscv_iommu_sys_set_wsi(QTestState *qts, bool =
+wsi)<br>
+&gt;=C2=A0 =C2=A0{<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0uint64_t base =3D VIRT_RISCV_IOMMU_BASE;<br>
+&gt; @@ -910,6 +1099,14 @@ int main(int argc, char **argv)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 test_riscv_iommu_g_stage_only);<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0qtest_add_func(&quot;/iommu-testdev/translat=
+ion/ns-nested&quot;,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 test_riscv_iommu_nested);<br>
+&gt; +=C2=A0 =C2=A0 qtest_add_data_func(&quot;/iommu-testdev/debug/msi-g-st=
+age&quot;,<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 GUINT_TO_POINTER(QRIOMMU_TM_G_STAGE_ONLY),<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 test_riscv_iommu_dbg_msi);<br>
+&gt; +=C2=A0 =C2=A0 qtest_add_data_func(&quot;/iommu-testdev/debug/msi-nest=
+ed&quot;,<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 GUINT_TO_POINTER(QRIOMMU_TM_NESTED),<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 test_riscv_iommu_dbg_msi);<br>
+&gt; +=C2=A0 =C2=A0 qtest_add_func(&quot;/edu/debug/msi-nested-cached&quot;=
+,<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+test_riscv_iommu_dbg_msi_cached);<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0for (unsigned i =3D 0; i &lt; G_N_ELEMENTS(d=
+ebug_tests); i++) {<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0g_autofree char *path =3D g_st=
+rdup_printf(&quot;/iommu-testdev/debug/%s&quot;,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 debug_tests[i].name);<br>
+</blockquote></div>
+
+--000000000000ac4cc40663302e51--
 
