@@ -1,90 +1,89 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B389606A339
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 21:51:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C861606A683
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 21:55:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ao6XT5Qc
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rsUMRmo0
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xg7lb-0005ec-AE; Tue, 22 Dec 2026 16:51:31 -0500
+	id 1xg7od-0006iZ-AU; Tue, 22 Dec 2026 16:54:39 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xg7lM-0005ak-0F
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 16:51:20 -0500
-Received: from mail-dy1-x1330.google.com ([2607:f8b0:4864:20::1330])
+ id 1xg7ob-0006hq-5h
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 16:54:37 -0500
+Received: from mail-dy1-x1329.google.com ([2607:f8b0:4864:20::1329])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xg7lJ-0004lh-U9
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 16:51:15 -0500
-Received: by mail-dy1-x1330.google.com with SMTP id
- 5a478bee46e88-33fb4680717so2953641eec.1
- for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 13:51:13 -0800 (PST)
+ id 1xg7oZ-0005pL-Db
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 16:54:36 -0500
+Received: by mail-dy1-x1329.google.com with SMTP id
+ 5a478bee46e88-38adaf3b69aso1319929eec.0
+ for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 13:54:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797976272; x=1798581072; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797976473; x=1798581273; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:to:subject:user-agent:mime-version:date:message-id
- :from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=Wy+Dv1YH0apr84Az6EioGtuI9hEg2HtoImTleLQEiHk=;
- b=ao6XT5Qc53Ska5w0ZF5UYVnAMxWjowN6JHSsNDJaErXYflxJ0hm66J9/MA+dpFTD9M
- NzhyCcKt0GesUHChWmNf8YeSgobSB1sGhFpDZA/xUYGQeLJpQ1JuH2AaFM3dysgrhcN/
- FAQdMKS/fY3y9HCfVPH6SbU+OdNWZjBW7tM8Bne9vPYtyJQdPB9h+fXcOQufoAPcIqPm
- 3noSaN5PPPn9sCKFCaXflyDv1BoUpVen4TBVEIVbQXV33sg9SlVBepEkre6FR18+UrVR
- DZfIDHmsfQVp+SaGGRqf8Eo3sJzGfmPH7cPUKXb249M+8IqyM7UIV7I69Nvv1g8t6lC2
- IveQ==
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=OztSLwLIiHQ9bxHwQbQzONgAvpzUFEuBBDfW8coZoXQ=;
+ b=rsUMRmo0iI3h6ud9Jf8oKChC+oTDaa6deEbK1AyaMpfEVkgiWRAnj6OgMMQOZW9HIA
+ oI42s+ZFI9tH/wDMn1PnN1AbQan8POsb6RylWPI7kz5bOP0X9a4woN60LreYomtTQCsz
+ neicYb3lYcJ2+u0LN3TgjDAHFQtYr/EJ9qR35SbHaRJZUXZd2LpJG3WHXa0E+x3U7BJz
+ G97QPK5CWLmAhGmquqpvJc6KFpIRnpWZ1a1JByvqntNVpLr0ggEtJbMcqprFVPDfmdGp
+ W89auYlO7gefR0uI2ShDQxR9LfHKUO65NftrImIASoQLLgf4WeDFMEfM7+tvsLqrJyMM
+ 5eDw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797976272; x=1798581072;
+ d=1e100.net; s=20260707; t=1797976473; x=1798581273;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:to:subject:user-agent:mime-version:date:message-id
- :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=Wy+Dv1YH0apr84Az6EioGtuI9hEg2HtoImTleLQEiHk=;
- b=2wCKrVdLh/tvtWQxMaQylyLcc0Bri2W5bWmbV2f95XfGMxMVnfBcNpX/9MLGKJP5tG
- sVdTG9P12SuNY8L7nOyptA1gXkPVMEW1Rrymj1kJFyIh5qLlc0v5WeO0colPS46Cg7/g
- ReFIMBs18k3fn+VARZYg9mhuCgcZEAGdCovAMXGyQuckcSgeD8B5jt0Y6PczT3XYgdAb
- hovgJvf03KxpAT9Q/Ws3m9SQr5Zc5+oEdwaZp+EUliOAhSn2oW6OKddlhVDqFKtnNpfQ
- 8ZJehych+UmbUpaMWi9Lk+wZ60iXqkheTdxAHCDvREJzfH9DGM6kLfT9Bggd6/mTXomh
- Dc+w==
-X-Gm-Message-State: AB4q+uFbQDq9pj233iEx9XJMQ+8aMSjP8Q6hzY7xzjiG0cR4JKovNSrS
- qb+89rVzS/O9yr6Qjh+9plSdv+xn2gf2g1oIT7mtaSaaAxHKpazqgEMNYi/0Az03NSP1UTou7Qq
- i/oZQ31g=
-X-Gm-Gg: AZFdTZfYBRnC89BBBvNsMg0dWNnx7HEKxs+Pwat2ocbjPCwjtF/8zF0IJJzoRTUrwsl
- X9+MPduc36fyJrMfGBctzQw4gvc/5/tlrkCAUZqDfYuKXkMqo5fwbGPOxE3EEJtnbH3zVS0SfQW
- 9sJbdICWwucI3POpqlOYGlb00GGsTXpf3We7RkQ3+uzvzsmTr+rV6zHR0suOhHw0U/qHp5suJDe
- XGmSGUUy8llJOgEjx7D5zcQzqhejj9zpQw0w9ofGym6SySkhCTrFYpN5E+29dSLazJ+WJaAgQXM
- szEBwfd6WOvZkdcU6pbg7QRnysWfBFPIWzYq1z/tyEV+r6rlAJgxu6ZETZGA/H6A3ReJo4XID+v
- 6AeJEHJ/8JoghfSKmyq8RY9QZxTqsjFX8B7IdUyWmUfqtLcxqfnQwfO/0To3o9dwfkQa2/DTyRe
- BVH6tO4HBui5bOeveJZTiZsLEUzlfokp7A9iWUGPnGdQa0FVqFBnFaY2gTlrSTtzrHRdYNaTmrL
- Jn3/4N5jTNpsHBMcYyu7qSYQKDQV9C5RROAQv2YQ0/wkIhR7ZDNb7BnFHIFsMjXEwrXcb1Cavp1
- lHHm3xyDq1CDk2dxxvJi9PDkA4nFhleVGEkSbsht9KSKFbfQgcZwO973GiiG4XGKPsXA3Q==
-X-Received: by 2002:a05:7300:6c2b:b0:389:cbb7:257f with SMTP id
- 5a478bee46e88-38b27aa668cmr4761376eec.26.1797976272178; 
- Tue, 22 Dec 2026 13:51:12 -0800 (PST)
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=OztSLwLIiHQ9bxHwQbQzONgAvpzUFEuBBDfW8coZoXQ=;
+ b=rLT5ln+vNKOhOWi+NAAipzcoGUzmY6R975Cp9BBv8PnyWfoOGagRAlatARLrTnrjlh
+ rAW4ps08CEXmPCf/jpt74IteI/a4lQnCwtmjTfC7LCZ18yVSmQCzCpqlMtu5T/XxQxHW
+ Q9rKK8yvFESCA/igYPNTfwvHnpTkL1qI/9WYe5jmTdp83fizyA8alJTmjBaC+6sapo5r
+ g/egZQFo3fj4uiA2ZlpdqF0G4BD4+cHwnI4Ost1iiHfpz/R/3Sql77P41dOEzlZjOhPS
+ 5QfN7MSyJPWCaz9l/fbZ3rVuliOT8GYud7DCHmXVFkRcGprNs5ToUGOT1SMppks+pq1N
+ 98yg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErE2WCl7n3W+BD0gXySsLbS3Ws+vKEu+v+Yx2I+fq6m7jykjEVx985zqBy6GPQIKGkIxZ235SQo+ieb7@nongnu.org
+X-Gm-Message-State: AB4q+uEZIfIAE1IFOaU5wnW4FUrGyh3JCFGBcEZhKWbzUB2SRQqRJI7u
+ 4Tsf40H1sIMhk8PWcF8Jg382ktRMkNqBgTHaIjtxIiGwi7SpcklX9hhuHVjJgYLlXJA=
+X-Gm-Gg: AZFdTZdpHSWUtwqLjbLFOfk2i8Jt1XQmxs0KE7z+GMxINB7Sjr6h5eT/m3U1yvXkZcb
+ UpFS0bJ61Y92bK5e+N/DQOQvgxGFmSlJPQPIBJj2/6p8mB4qLOnvRer4BAlW3Jqdyg3wZrgR2Tk
+ 0weTduwEUMXz4vaKI4okbgXzgn0LdpP2ZRBJdTYMnEt/DoMqrZKqAiYhx8ese+1UbkKFrB0l+Kl
+ 6k0MxKzaGgjiF2HrQy+ywRoBSyVEJXrs5E8e3S0gU/tgwPOlGAdnkz0vzsGYAYuxgurgiSf7MA4
+ +UW/ZU5ziX3sAVEL99olyh3a5henz4dGfr43WTo0xyVsXMir0C0wJCmMpKEmdFAE2q7/1KG1rFj
+ 3xMuJTtpCy6itgkPGvQkK/OwDmf7p0oaSMRKV9Hpiuj6qJjSRDoej+r9TwQobd7wPJQGKi6p3/G
+ UPT1VCI2+ts6f50xR5PPSuUtUL9SRMxX9+C+0H4GqDoXqzxVrDJX9fVpOnFMl5chY27i0bqAMH8
+ mH9QzVzdt4xjmNcVet0wrKKJqxlTSG9Wh3S3EAb5YqddIxdR4Wm8yZVJkIFv9jM5G3fdaJmuZFV
+ yGI4G/px+5/kdTf8Z/IoC8qnPbOCjgIm5zcmeYpzKULo9/Wz+jG3t6ewlM3jlvq/YmOmU98=
+X-Received: by 2002:a05:7300:4351:b0:386:a70b:75dc with SMTP id
+ 5a478bee46e88-38b1822e6d3mr5178365eec.11.1797976473451; 
+ Tue, 22 Dec 2026 13:54:33 -0800 (PST)
 Received: from [192.168.10.140] ([180.233.125.199])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a337b35sm38927988eec.12.2026.12.22.13.51.10
- for <qemu-devel@nongnu.org>
+ 5a478bee46e88-38bfd67a38asm9102615eec.3.2026.12.22.13.54.31
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 22 Dec 2026 13:51:11 -0800 (PST)
-Message-ID: <a5480371-2427-4550-8ba3-d1cbc655e250@linaro.org>
-Date: Wed, 23 Dec 2026 08:51:07 +1100
+ Tue, 22 Dec 2026 13:54:33 -0800 (PST)
+Message-ID: <6d3e60e5-026b-40cf-92cc-daabf62f440b@linaro.org>
+Date: Wed, 23 Dec 2026 08:54:27 +1100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] target/sparc: Fix directed rounding in FNADD and
- FNHADD
-To: qemu-devel@nongnu.org
-References: <20261221094816.2005534-1-iush.wrk@gmail.com>
- <20261221094816.2005534-2-iush.wrk@gmail.com>
+Subject: Re: [PATCH] target/arm: cpu: purge HCR_EL2.MIOCNCE from QEMU
+To: Mohamed Mediouni <mohamed.mediouni@linaro.org>, qemu-devel@nongnu.org
+Cc: Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org
+References: <20261221095915.92719-1-mohamed.mediouni@linaro.org>
 From: Richard Henderson <richard.henderson@linaro.org>
 Content-Language: en-US
-In-Reply-To: <20261221094816.2005534-2-iush.wrk@gmail.com>
+In-Reply-To: <20261221095915.92719-1-mohamed.mediouni@linaro.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1330;
- envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1330.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1329;
+ envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1329.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -103,116 +102,33 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/21/26 20:48, ahhyoushh wrote:
-> FNADD negates the result after addition and rounding. FNHADD
-> exhibits the same behaviour following a change to SoftFloat's
-> float_muladd_negate_result semantics.
+On 12/21/26 20:59, Mohamed Mediouni wrote:
+> HCR_EL2.MIOCNCE is a broken feature described as:
 > 
-> Negate both operands before addition in FNADD, preserving NaN
-> propagation. For FNHADD, negate the product and addend before
-> the final rounding step.
+> Mismatched Inner/Outer Cacheable Non-Coherency Enable,
+> for the Non-secure EL1 and EL0 translation regime.
 > 
-> This follows section 8.5.2, Table 8-3 of the Oracle SPARC
-> Architecture 2015 specification:
-> https://www.oracle.com/technetwork/server-storage/sun-sparc-enterprise/documentation/sparc-architecture-2015-2868130.pdf#page=412
-
-I find it annoying that this table does not correspond to the 
-instruction description at #page=207 :
-
-    -(FS[rs1] +FS[rs2])
-
-
+> It's known for data corruption potential and has been
+> retrospectively removed from the Arm architecture.
+> The field has been re-defined as RES0.
 > 
-> The issue was discovered when i was testing SPARC instruction in Rizin:
-> https://github.com/rizinorg/rizin/pull/7507
+> As such, remove it from QEMU.
 > 
-> Fixes: 3d50b7287e3c ("target/sparc: Implement FHADD, FHSUB, FNHADD, FNADD, FNMUL")
-> Fixes: abbeb42c1762 ("fpu: Process float_muladd_negate_result after rounding")
-> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5232
-> 
-> Signed-off-by: ahhyoushh <iush.wrk@gmail.com>
+> Signed-off-by: Mohamed Mediouni<mohamed.mediouni@linaro.org>
 > ---
->   target/sparc/fop_helper.c | 28 ++++++++++++++++++----------
->   target/sparc/translate.c  |  6 +++---
->   2 files changed, 21 insertions(+), 13 deletions(-)
-> 
-> diff --git a/target/sparc/fop_helper.c b/target/sparc/fop_helper.c
-> index 90aa93f2..f2e54da0 100644
-> --- a/target/sparc/fop_helper.c
-> +++ b/target/sparc/fop_helper.c
-> @@ -360,15 +360,19 @@ float64 HELPER(fmaddd)(CPUSPARCState *env, float64 s1,
->   
->   float32 HELPER(fnadds)(CPUSPARCState *env, float32 src1, float32 src2)
->   {
-> -    float32 ret = float32_add(src1, src2, &env->fp_status);
-> +    float32 ret;
->   
->       /*
-> -     * NaN inputs or result do not get a sign change.
-> -     * Nor, apparently, does zero: on hardware, -(x + -x) yields +0.
-> +     * Negate both operands before addition so rounding uses the final
-> +     * result sign. Preserve NaN operands for normal propagation.
-> +     * Exact cancellation produces +0, except when rounding toward
-> +     * negative infinity.
->        */
-> -    if (!float32_is_any_nan(ret) && !float32_is_zero(ret)) {
-> -        ret = float32_chs(ret);
-> +    if (!float32_is_any_nan(src1) && !float32_is_any_nan(src2)) {
-> +        src1 = float32_chs(src1);
-> +        src2 = float32_chs(src2);
->       }
-> +    ret = float32_add(src1, src2, &env->fp_status);
->       check_ieee_exceptions(env, GETPC());
->       return ret;
->   }
+>   target/arm/cpu.h    | 2 +-
+>   target/arm/helper.c | 4 ++--
+>   2 files changed, 3 insertions(+), 3 deletions(-)
 
-It sounds like the hardware is re-using the fma logic.
-Perhaps we should as well.
-
-     gen_helper_fmaddd(d, tcg_env, fone, s1, s2, zero, op);
-
-etc.
-
-> diff --git a/target/sparc/translate.c b/target/sparc/translate.c
-> index 416625c6..a5ac8822 100644
-> --- a/target/sparc/translate.c
-> +++ b/target/sparc/translate.c
-> @@ -1460,12 +1460,12 @@ static void gen_op_fhsubd(TCGv_i64 d, TCGv_i64 s1, TCGv_i64 s2)
->       gen_helper_fmaddd(d, tcg_env, fone, s1, s2, mone, op);
->   }
->   
-> -/* Use muladd to compute -((1 * src1) + src2 / 2) with one rounding. */
-> +/* Use muladd to compute -((1 * src1) + src2) / 2 with one rounding. */
->   static void gen_op_fnhadds(TCGv_i32 d, TCGv_i32 s1, TCGv_i32 s2)
->   {
->       TCGv_i32 fone = tcg_constant_i32(float32_one);
->       TCGv_i32 mone = tcg_constant_i32(-1);
-> -    TCGv_i32 op = tcg_constant_i32(float_muladd_negate_result);
-> +    TCGv_i32 op = tcg_constant_i32(float_muladd_negate_product | float_muladd_negate_c);
->       gen_helper_fmadds(d, tcg_env, fone, s1, s2, mone, op);
->   }
->   
-> @@ -1473,7 +1473,7 @@ static void gen_op_fnhaddd(TCGv_i64 d, TCGv_i64 s1, TCGv_i64 s2)
->   {
->       TCGv_i64 fone = tcg_constant_i64(float64_one);
->       TCGv_i32 mone = tcg_constant_i32(-1);
-> -    TCGv_i32 op = tcg_constant_i32(float_muladd_negate_result);
-> +    TCGv_i32 op = tcg_constant_i32(float_muladd_negate_product | float_muladd_negate_c);
->       gen_helper_fmaddd(d, tcg_env, fone, s1, s2, mone, op);
->   }
->   
-
-This will very much want a comment, as the float_muladd_* constants do 
-not match the formula.
-
+Reviewed-by: Richard Henderson <richard.henderson@linaro.org>
 
 r~
 
