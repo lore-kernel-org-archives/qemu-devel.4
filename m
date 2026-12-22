@@ -1,76 +1,60 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57E07606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 18:34:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79FC4606A337
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 18:40:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ksygxbqw
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=BIepMwXS
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xg4gb-0000CY-2k; Tue, 22 Dec 2026 13:34:09 -0500
+	id 1xg4ma-0001kL-He; Tue, 22 Dec 2026 13:40:20 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xg4gV-000086-AD
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 13:34:04 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xg4gT-00056S-NI
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 13:34:02 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797964441;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=ubRV/0lnE+u3GlWbI0wH/MGdClervHig/BHwbjPtuSc=;
- b=Ksygxbqwug4rD+/yRoRUeFAspIjvb3AbUUu2KZ6JH+PFmhFVSVwxopIwJImKC/rgVHYbgN
- FhPc2M5ze1thxbDgCdJs+dTrmrXobc+opUa7blvsSg+m4jNFTQILWU76nI1iNO42474G6D
- T2bVm0Qi/33HfwQPpNe+SJ4peclcfEE=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-259-0ECyoHDOM-aj6UFskjh7vQ-1; Tue,
- 22 Dec 2026 18:33:56 +0000
-X-MC-Unique: 0ECyoHDOM-aj6UFskjh7vQ-1
-X-Mimecast-MFC-AGG-ID: 0ECyoHDOM-aj6UFskjh7vQ_1797964435
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 7BEF119560A2; Tue, 22 Dec 2026 18:33:55 +0000 (UTC)
-Received: from redhat.com (headnet03.pony-001.prod.rdu2.dc.redhat.com
- [10.4.224.30])
- by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id E20DC1956086; Tue, 22 Dec 2026 18:33:53 +0000 (UTC)
-Date: Tue, 22 Dec 2026 12:33:51 -0600
-From: Eric Blake <eblake@redhat.com>
-To: Markus Armbruster <armbru@redhat.com>
-Cc: qemu-devel@nongnu.org, qemu-block@nongnu.org, kwolf@redhat.com, 
- lukasstraub2@web.de
-Subject: Re: [PATCH RFC 18/23] qemu-iotests/nbd-in-qcow2-chain: Wean off
- nbd-server-add
-Message-ID: <ayrCaJ9k-ksfoNk2@redhat.com>
-References: <20261222070618.636228-1-armbru@redhat.com>
- <20261222070618.636228-19-armbru@redhat.com>
+ (Exim 4.90_1) (envelope-from <magnuskulke@linux.microsoft.com>)
+ id 1xg4mV-0001jn-9S
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 13:40:16 -0500
+Received: from linux.microsoft.com ([13.77.154.182])
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <magnuskulke@linux.microsoft.com>) id 1xg4mT-0001n1-5V
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 13:40:14 -0500
+Received: from example.com (ip-185-104-138-148.ptr.icomera.net
+ [185.104.138.148])
+ by linux.microsoft.com (Postfix) with ESMTPSA id B6DF020B7167;
+ Tue, 22 Dec 2026 10:40:05 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com B6DF020B7167
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+ s=default; t=1797964809;
+ bh=Cfoq2yOBWBl2ExIO6mEkSc1Ow0hgNoTue2BVZ7eNeMU=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+ b=BIepMwXSPvm1gNBLt2oHo0zi5BMoZKIZ/6qobfZ7lLfqiqoYREz+7I62xMYz2squG
+ ky6kNUrj3cg0q5IyVpmO6wmmqiTL/q5ucyRCtYMxG3/yGT7E6oYlegkTf3S8UxvOfK
+ iwpmM2eoWe7QF+N3R+BPwzi76dz7PwwccjEzwc5Y=
+Date: Tue, 22 Dec 2026 19:39:53 +0100
+From: Magnus Kulke <magnuskulke@linux.microsoft.com>
+To: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+Cc: Richard Henderson <richard.henderson@linaro.org>, 
+ qemu-devel@nongnu.org, Phil Dennis-Jordan <phil@philjordan.eu>, 
+ Roman Bolshakov <rbolshakov@ddn.com>, Wei Liu <wei.liu@kernel.org>
+Subject: Re: [PATCH v2] target/i386: emulate: fix translate_res_to_error_code
+Message-ID: <ayrDLvVKXum0HteA@example.com>
+References: <20261222074500.84259-1-mohamed.mediouni@linaro.org>
+ <9e18ab32-a785-477d-9a2f-77d87c8f9989@linaro.org>
+ <CANB4M1gb0fTmFZJUumUOOebAUn5NAWDecOjfuPZmNC=+BFx-Fw@mail.gmail.com>
+ <ayqy-zBMYCbKHO0H@example.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261222070618.636228-19-armbru@redhat.com>
-User-Agent: NeoMutt/20260616
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=eblake@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -5
-X-Spam_score: -0.6
-X-Spam_bar: /
-X-Spam_report: (-0.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.106,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+In-Reply-To: <ayqy-zBMYCbKHO0H@example.com>
+Received-SPF: pass client-ip=13.77.154.182;
+ envelope-from=magnuskulke@linux.microsoft.com; helo=linux.microsoft.com
+X-Spam_score_int: -42
+X-Spam_score: -4.3
+X-Spam_bar: ----
+X-Spam_report: (-4.3 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, RCVD_IN_DNSWL_MED=-2.3,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -82,29 +66,108 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 22, 2026 at 08:06:13AM +0100, Markus Armbruster wrote:
-> QMP command nbd-server-add is deprecated.  Use block-export-add
-> instead.
+On 22 Dec, Magnus Kulke wrote:
+> On 22 Dec, Mohamed Mediouni wrote:
+> > On Tue, 22 Dec 2026 at 09:08, Richard Henderson
+> > <richard.henderson@linaro.org> wrote:
+> > >
+> > > On 12/22/26 18:45, Mohamed Mediouni wrote:
+> > > > MMUTranslateResult is an enum of consecutive values, not a set
+> > > > of bitmasks.
+> > > > ---
+> > > >   target/i386/emulate/x86_mmu.c | 4 ++--
+> > > >   1 file changed, 2 insertions(+), 2 deletions(-)
+> > > >
+> > > > diff --git a/target/i386/emulate/x86_mmu.c b/target/i386/emulate/x86_mmu.c
+> > > > index 8d4371467f..26de056aee 100644
+> > > > --- a/target/i386/emulate/x86_mmu.c
+> > > > +++ b/target/i386/emulate/x86_mmu.c
+> > > > @@ -244,13 +244,13 @@ static int translate_res_to_error_code(MMUTranslateResult res, bool is_write, bo
+> > > >       if (is_user) {
+> > > >           error_code |= PG_ERROR_U_MASK;
+> > > >       }
+> > > > -    if (!(res & MMU_TRANSLATE_PAGE_NOT_MAPPED)) {
+> > > > +    if (res != MMU_TRANSLATE_PAGE_NOT_MAPPED) {
+> > > >           error_code |= PG_ERROR_P_MASK;
+> > > >       }
+> > > >       if (is_write) {
+> > > >           error_code |= PG_ERROR_W_MASK;
+> > > >       }
+> > > > -    if (res & MMU_TRANSLATE_INVALID_PT_FLAGS) {
+> > > > +    if (res == MMU_TRANSLATE_INVALID_PT_FLAGS) {
+> > > >           error_code |= PG_ERROR_RSVD_MASK;
+> > > >       }
+> > > >       return error_code;
+> > >
+> > > switch statement on the enum?
+> > > Is this really handling MMU_TRANSLATE_GPA_* correctly?
+> > 
+> > Hi,
+> > 
+> > MMU_TRANSLATE_GPA_* is only present (and returned) by
+> > x86_[read/write]_mem_ex. translate_res_to_error_code will never
+> > get it as input
+> > 
+> > That's because those are post-page table lookup errors, whereas the other
+> > ones are part of the translation flow, translate_res_to_error_code being used as
+> > part of the translation error flow to signal a lookup error.
+> > >
+> > >
+> > > r~
+> > 
 > 
-> Signed-off-by: Markus Armbruster <armbru@redhat.com>
-> ---
->  tests/qemu-iotests/tests/nbd-in-qcow2-chain     | 12 ++++++------
->  tests/qemu-iotests/tests/nbd-in-qcow2-chain.out | 12 ++++++------
->  2 files changed, 12 insertions(+), 12 deletions(-)
+> There is also the issue that mmu_gva_to_gpa() will truncate the enum to
+> a bool I think, (x86_mmu.c:225) We'll effectively only handle
+> MMU_TRANSLATE_PAGE_NOT_MAPPED. This might be worth fixing in this
+> context.
+> 
+> Also the error_code construction logic seems a bit broken, unless I
+> misunderstood somehing:
+> 
+> - MMU_TRANSLATE_PAGE_NOT_MAPPED should not set PG_ERROR_P_MASK
+> - We don't handle MMU_TRANSLATE_PRIV_VIOLATION, this one should set
+>   PG_ERROR_P_MASK
+> - We handle MMU_TRANSLATE_INVALID_PT_FLAGS but we do not set both
+>   PG_ERROR_P_MASK/RSVD_MASK (this result is never constructed, but it
+>   might be implemented eventually)
+> 
+> To address this we could indeed convert this to a switch statement:
+> 
+> (bailing out if we hit an unexpected result)
+> 
+> int error_code = 0;
+> 
+> if (is_user) {
+>     error_code |= PG_ERROR_U_MASK;
+> }
+> if (is_write) {
+>     error_code |= PG_ERROR_W_MASK;
+> }
+> 
+> switch (res) {
+> case MMU_TRANSLATE_PAGE_NOT_MAPPED:
+>     break;
+> case MMU_TRANSLATE_PRIV_VIOLATION:
+>     error_code |= PG_ERROR_P_MASK;
+>     break;
+> case MMU_TRANSLATE_INVALID_PT_FLAGS:
+>     error_code |= PG_ERROR_P_MASK | PG_ERROR_RSVD_MASK;
+>     break;
+> default:
+>     g_assert_not_reached();
+> }
+> 
+> return error_code;
+> 
 
-Reviewed-by: Eric Blake <eblake@redhat.com>
-
--- 
-Eric Blake, Principal Software Engineer
-Red Hat, Inc.
-Virtualization:  qemu.org | libguestfs.org
-
+oh, nevermind. I misread the original code: yeah, changing it to an
+equality check should also cover all cases, albeit maybe a bit harder to
+read. but we still need to change the bool to the enum, I guess?
 
