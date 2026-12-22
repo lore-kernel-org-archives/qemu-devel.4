@@ -1,59 +1,120 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 705AA606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 12:37:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06A66606A333
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 12:44:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=tIV3kLSW
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Sb+gGio0
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfz7O-00045r-Nr; Tue, 22 Dec 2026 07:37:27 -0500
+	id 1xfzDM-0005R2-81; Tue, 22 Dec 2026 07:43:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xfz7N-00044a-0n; Tue, 22 Dec 2026 07:37:25 -0500
-Received: from isrv.corpit.ru ([212.248.84.144])
+ (Exim 4.90_1) (envelope-from <rathc@linux.ibm.com>)
+ id 1xfzDJ-0005Q1-Q8; Tue, 22 Dec 2026 07:43:34 -0500
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xfz7K-0002xE-6s; Tue, 22 Dec 2026 07:37:24 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797943039; bh=AXxRiJNXLn1weipVFzJhf9Ium4+0w+EyOCExElWxoA0=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=tIV3kLSWqytXLl6zPJpsRYHNb9JTiBHgNy0KVwkU2i7vq0EX2Bxneh9kcsk2HDEJc
- xgzm0nSfryWiY01hZrPY1K1nAqT7w/qV0zx365wAFUAcy7xgmoMHFPzne3EcLYRU+S
- RoMfRTq3VcO6IPu/wN7XgyWm/4WBkBtJPwXSubNMNVOEsSLI2jvc4pkng/RAnaT55S
- pK96UuONLStBKFivbOFWExgwAIRRHFYMKNR3m0m/IssBE/WTBnafhYpXUUAlRhPmR4
- /Vtt4jH9RBX8A3UXKxFuX5boOFgp9LOx04DtIDCTLjWw+8sJOOn+IUHCIaG+EngbLY
- 5xrzSHpN6bSUA==
-Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 67AFA1F2625;
- Tue, 22 Dec 2026 15:37:19 +0300 (MSK)
-Received: from [192.168.177.130] (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 592D347E430;
- Tue, 22 Dec 2026 15:37:19 +0300 (MSK)
-Message-ID: <b4848d71-6d42-4a98-a6ec-f8503899ff85@tls.msk.ru>
-Date: Tue, 22 Dec 2026 15:37:19 +0300
+ (Exim 4.90_1) (envelope-from <rathc@linux.ibm.com>)
+ id 1xfzDH-0005JJ-LS; Tue, 22 Dec 2026 07:43:33 -0500
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BM9Ublj3011503; Tue, 22 Dec 2026 12:43:29 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+ :content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=pp1; bh=VVg+gT
+ tB3OyjLl8f0LIzjh800ttSqLDVoLfrvkuNS1M=; b=Sb+gGio0Ern/0bu80G7xV8
+ xSXjw9PXQknMRgVPFZUHLHGXSwDklfkq3ZaoFmjAGz8btuwTJgDn4FB8IQf4HnxG
+ 38TCRja5cFxfHHc25OVOX5xkG3GwKF7hppUM4okvt9ILaVI/XJkXU6oLcKgiGU5A
+ kerwMwNIw0eiwvcMz7+Ua8Z5cnEsoHSFvL6xiKnteJ6zCfOhcV5G7XU0xGQLgH/b
+ Mo2oCy0JZOT0nPYhzhsBZKkHxEXWdl0r6LILTUFAAPDiAYIcA586OHZq+ux5EQvE
+ Rihj4NzbGMHhJuz4yyOlw/VKLKb+f8MenRhlJBRO42asIQsXtAyqfeCbKIxVfAuw
+ ==
+Received: from ppma12.dal12v.mail.ibm.com
+ (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2sfu1wf-1
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+ Tue, 22 Dec 2026 12:43:29 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+ by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BMCZDHZ649554; Tue, 22 Dec 2026 12:43:28 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+ by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp48q0uxn-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Tue, 22 Dec 2026 12:43:28 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com
+ [10.241.53.100])
+ by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 6BMChRuE23790252
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Tue, 22 Dec 2026 12:43:27 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 50CAF5806E;
+ Tue, 22 Dec 2026 12:43:27 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 61A905806B;
+ Tue, 22 Dec 2026 12:43:24 +0000 (GMT)
+Received: from [9.87.138.187] (unknown [9.87.138.187])
+ by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+ Tue, 22 Dec 2026 12:43:24 +0000 (GMT)
+Message-ID: <f8bab460-3e68-4f52-b9ef-a5e3f1e9cc41@linux.ibm.com>
+Date: Tue, 22 Dec 2026 18:13:22 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PULL 00/91] riscv-to-apply queue
-To: alistair23@gmail.com, qemu-devel@nongnu.org
-Cc: Alistair Francis <alistair.francis@wdc.com>,
- QEMU Stable <qemu-stable@nongnu.org>
-References: <20261222005122.284896-1-alistair.francis@wdc.com>
-Content-Language: en-US, ru-RU
-From: Michael Tokarev <mjt@tls.msk.ru>
-In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
+Subject: Re: [PATCH v3 05/23] target/ppc: Correct cache line size for e6500
+To: Bin Meng <bin.meng@processmission.com>, QEMU <qemu-devel@nongnu.org>
+Cc: Bernhard Beschow <shentey@gmail.com>,
+ =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ qemu-stable@nongnu.org, Glenn Miles <milesg@linux.ibm.com>,
+ Harsh Prateek Bora <harshpb@linux.ibm.com>,
+ Nicholas Piggin <npiggin@gmail.com>, qemu-ppc@nongnu.org
+References: <20261108120034.1755008-1-bin.meng@processmission.com>
+ <20261108120034.1755008-6-bin.meng@processmission.com>
+Content-Language: en-US
+From: Chinmay Rath <rathc@linux.ibm.com>
+In-Reply-To: <20261108120034.1755008-6-bin.meng@processmission.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
- helo=isrv.corpit.ru
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: Q5OEJbIajuKrDYUBV4ujGtDgvd9A8Cfu
+X-Proofpoint-GUID: OxSVOxtCmJo07jq5pmHdWAA61XWvwLlj
+X-Authority-Analysis: v=2.4 cv=frBJ914f c=1 sm=1 tr=0 ts=6b2a7071 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=8AirrxEcAAAA:8
+ a=69wJf7TsAAAA:8 a=FRSEYCzRAAAA:8 a=VnNF1IyMAAAA:8 a=yvmcwkYDVX6zfrsoHKEA:9
+ a=QEXdDO2ut3YA:10 a=ST-jHhOKWsTCqRlWije3:22 a=Fg1AiH1G6rFz08G2ETeA:22
+ a=H4N_Y-AU75W7NKDNhZlT:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAzMyBTYWx0ZWRfXyFN9D4GJgr3R
+ TZIYX09yf1E+Mh0J1UR49edj8i835ynuJxar3KnApcBJ6PgKh8k/pVqYLTb5feNg0sdBRf8+616
+ 38IVO11okO7vJpx3Fdbcq6fIYWzbUuw=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAzMyBTYWx0ZWRfX37kBD7fhEVlk
+ Gh+SPVoHiT6lFi9fJwWmFf2KNASxstCWfJtsXt/8TGxb9v8Chyg3hKH2FE0+o8Gsrud/oMPCyEm
+ iJGp3FBKci4RGEI2ffiC1M/gSw1YPOK2zr8CsCeNxJP+Gw494siD9VR19lUQraeChI7AYFBAhEh
+ 79TE7xzx0cUQzLK97j4TDamZkhRplvqdOhe8q2KXZ69+a3d+vuww9f1l5TMVcSHCVkhokMdMLzC
+ iCoLe0mtOxH0iQ7uQqoctFKBTNtLUHGrtjFfRSRPbyQ9yDBnsrO0l6rfaWkFsDkkbgx3KJGl2Qj
+ DsoHFoLCdxc1XFch/UYz55KOh9pMVdl28VSyWg9ii4rmRLZXm4sQFgP3cSX21+z/5C4gz1Xsfn9
+ pP2FaoVV6tIvX8gFjqNfvpZ8c/jcdIMtXM7cPDehHiZDDyRn7pQzTXOy9Pl6Ax06h0iyLOoaVq/
+ QvH6vrRNH5kqwCgI1LA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-22_03,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
+ impostorscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612220033
+Received-SPF: pass client-ip=148.163.158.5; envelope-from=rathc@linux.ibm.com;
+ helo=mx0b-001b2d01.pphosted.com
+X-Spam_score_int: -26
+X-Spam_score: -2.7
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -66,192 +127,49 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/22/26 03:49, alistair23@gmail.com wrote:
 
-> RISC-V PR for 12
-> 
-> * Honor MSI vector masksin IOMMU
-> * Use improve performance of vsetivli exits
-> * Handle SBI console backend failures
-> * Fix Xilinx AXI DMA and Ethernet
-> * Add SBI STA register sync and migration support
-> * Describe only the PLIC contexts that exist
-> * Add in-kernel irqchips save and restore function support
-> * Boot the K230 from qemu-machine-images
-> * Translate MSI addresses through the IOMMU
-> * Save ELP in MPELP for NMIE=0 exceptions
-> * Apply pointer masking to SSPUSH/SSPOPCHK
-> * Report WRS.NTO opcode in tval on illegal instruction
-> * AIA mode is an uint32_t
-> * riscv-server-ref refinements
-> * Make mstatush.MPELP writable
-> * Change mstatus bits to read-only based on modes
-> * Fix hideleg write masks
-> * Raise access fault for Zicbom MMIO-like accesses
-> * Fix msicfgaddrH in split mode
-> * Keep cycle overflow deadlines in virtual nanoseconds
-> * A large collection of Gitlab issue fixes
-> * Add the RCPU to Tenstorrent Atlantis
-> * Limit SBI DBCN transfers to 4 KiB
-> * Only save vmstate_debug when TCG is enabled
-> * Preserve interrupt-pending state under qtest
-> * Add SiFive S7-AD CPU model
-> * Add K230 DWC SSI Standard PIO support
-> * Reject shadow-stack accesses in Bare mode
-> * Improve performance of vsetvli
-> * Generate access fault if sc comparison fails
-> * Fix WPRI handling in mhpmevent CSRs
-> * Fix exception handling for SIREG2-SIREG6 accesses
-
- From this large patch set, with a lot of fixes all over, only
-
-  88/91 target/riscv: Generate access fault if sc comparison fails
-
-is Cc'ed to qemu-stable.  Are the other fixes not worh picking up,
-or not needed, for the stable qemu series (10.0.x, 11.1.x, 11.2.x)?
-
-Thanks,
-
-/mjt
-
-> ----------------------------------------------------------------
-> Alistair Francis (2):
->        target/riscv: Generate access fault if sc comparison fails
->        tests/tcg/riscv64: Add a sc.w and lr.w test case
-> 
-> BillXiang (1):
->        hw/intc/aplic: Fix msicfgaddrH in split mode
-> 
-> Chao Liu (2):
->        tests/functional/riscv64: boot K230 from qemu-machine-images
->        docs/system/riscv: simplify the K230 U-Boot boot flow
-> 
-> Christian S. Lima (2):
->        target/riscv: change mstatus bits for read-only if S or U unsupported
->        target/riscv: make mstatus.SPELP read-only when S-mode is not present
-> 
-> Daniel Henrique Barboza (35):
->        hw/riscv: allow machines to set 'hpm-counters' for riscv-iommu-sys
->        hw/riscv: make UART FDT helper consider baud rate
->        hw/riscv/server_platform_ref: fix UART baud rate
->        hw/riscv/virt.c: fix base baud in serial_mm_init()
->        MAINTAINERS: add contact for the RISC-V server-ref machine
->        target/riscv: make mstatush.MPELP writable
->        target/riscv: fix hideleg write masks
->        target/riscv: make pmpcfg R=0|W=1 bit combo reserved
->        target/riscv/tcg/op_helper: avoid env_archcpu() to access cbom_blocksize
->        target/riscv: do not write SXL < UXL
->        target/riscv: avoid amocas.* x0 clobbering
->        target/riscv/tcg/csr: filter bits when r/w HVIP(H)
->        target/riscv: fix hedeleg writable mask
->        target/riscv: clear hgatp bits from write mask
->        target/riscv: allow hvip.VSTIP writes when (m|h)envcfg.STCE is set
->        target/riscv: allow zicbo insns to run without RVS
->        target/riscv: filter out reserved (m|h)envcfg.CBIE value
->        target/riscv: sanitize mnstatus.MNPP field
->        target/riscv: do not write RVG in misa CSR
->        target/riscv: do not clear mstatush after mstatus write
->        target/riscv: clear mstatus.MIE if mstatush.MDT is set
->        target/riscv/tcg/pmp.c: remove no-op in mseccfg_csr_write()
->        target/riscv/tcg: refactor mseccfg_csr_write()
->        target/riscv/tcg/csr.c: add mseccfgh CSR
->        target/riscv/csr.c: make htinst writable
->        target/riscv: do not write hstatus WPRI bits
->        target/riscv/pmp.c: move pmpaddr read masking to pmpaddr_csr_read()
->        target/riscv/tcg/pmp.c: mask WARL zero bits in pmpaddr_csr_write()
->        target/riscv: remove fault_pte_addr from get_physical_address()
->        target/riscv: check excp_cause before using env->guest_phys_fault_addr
->        target/riscv/tcg/cpu_helper.c: set write_gva for EXCP_BREAKPOINT
->        target/riscv/tcg: use 'write_gva' to write mstatus.GVA
->        target/riscv/tcg: do not change hstatus/htinval/htinst in VS-mode traps
->        target/riscv/tcg: check HENVCFG_(ADUE|PBMTE) for HLV and friends
->        target/riscv: accept zfh and zvfh for fli.h
-> 
-> Dmitry Kokorev (2):
->        target/riscv: fix WPRI handling in mhpmevent CSRs
->        target/riscv: fix exception handling for SIREG2-SIREG6 accesses
-> 
-> Gary Zancanelli (1):
->        target/riscv: Add SiFive S7-AD CPU model
-> 
-> Heinrich Schuchardt (1):
->        target/riscv/kvm: aia mode is an uint32_t
-> 
-> Jay Chang (6):
->        hw/dma/xilinx_axidma: Support 64-bit descriptor addressing in stream processing
->        hw/dma/xilinx_axidma: Add 64-bit MMIO access support
->        hw/dma/xilinx_axidma: Fix DMASR register handling
->        hw/dma/xilinx_axidma: Reset both channels on DMACR_RESET
->        hw/dma/xilinx_axidma: Don't start transfer on TAILDESC write when halted
->        hw/net/xilinx_axienet: Fix packet double-buffering issue
-> 
-> Kangjie Huang (3):
->        hw/ssi: Add Synopsys DWC SSI standard PIO controller
->        hw/riscv/k230: Instantiate DWC SSI controllers and route IRQs to PLIC
->        hw/riscv/k230: Attach a standard SPI NOR flash
-> 
-> Philippe Mathieu-Daudé (1):
->        target/riscv: Keep cycle overflow deadlines in virtual nanoseconds
-> 
-> Portia Stephens (8):
->        hw/riscv/atlantis: Update fdt functions to take generic parameters
->        hw/riscv/atlantis: Move Ascalon into cluster struct
->        hw/riscv/atlantis: Store Ascalon memory in cluster struct
->        hw/riscv/atlantis: Create CPU cluster for Atlantis cpus
->        target/riscv: Add Tenstorrent Real-time CPU
->        hw/riscv/atlantis: Add the RCPU to the Atlantis SoC
->        tests/functional/riscv64: Add RCPU to tt-atlantis tests
->        docs/atlantis: Update Atlantis documentation to include the RCPU
-> 
-> Ralf Ramsauer (4):
->        target/riscv: add riscv_cpu_has_supervisor_mode()
->        hw/riscv/virt: only describe PLIC contexts that exist
->        hw/riscv/sifive_u: derive PLIC contexts from the harts
->        hw/riscv: share the PLIC interrupt cells between boards
-> 
-> Rishab Pradeep (2):
->        target/riscv: Factor out pointer-masking address adjustment
->        target/riscv: Apply pointer masking to SSPUSH/SSPOPCHK addresses
-> 
-> Tan Chi (1):
->        target/riscv/kvm: Translate MSI addresses through the IOMMU
-> 
-> WX Chen (2):
->        target/riscv: Use gen_goto_tb() for vsetivli exits
->        target/riscv: use gen_goto_tb for vsetvli
-> 
-> Wang Yechao (6):
->        target/riscv/kvm: Detect SBI STA extension support
->        target/riscv/kvm: Sync SBI STA shmem registers with KVM
->        target/riscv: Add SBI STA state to vmstate
->        target/riscv: Fix incorrect MMU_USER_IDX value
->        include/qemu/bitops: Move BITS_TO_U64S to bitops.h
->        target/riscv: Only save vmstate_debug when TCG is enabled
-> 
-> Xuemei Liu (3):
->        target/riscv/kvm: create kvm_riscv_aia_access_reg
->        hw/intc/riscv_aplic: Add in-kernel aplic save and restore function
->        hw/intc/imsic: Add in-kernel imsic save and restore function
-> 
-> Zephyr Li (6):
->        hw/riscv/iommu-sys: honor MSI vector masks
->        target/riscv/kvm: Handle SBI console backend failures
->        target/riscv: save ELP in MPELP for NMIE=0 exceptions
->        target/riscv: report WRS.NTO opcode in tval on illegal instruction
->        target/riscv/kvm: Limit SBI DBCN transfers to 4 KiB
->        target/riscv: Reject shadow-stack accesses in Bare mode
-> 
-> ZhengXiang Qin (1):
->        target/riscv: raise access fault for Zicbom MMIO-like accesses
-> 
-> Zixin Wang (2):
->        target/riscv: preserve interrupt-pending state under qtest
->        tests/qtest: add a RISC-V mip regression test
+On 11/8/26 17:30, Bin Meng wrote:
+> The e6500 L1 instruction and data caches use 64-byte cache lines.
+> The cache configuration registers already describe this geometry,
+> but the translator used 32-byte lines for cache operations.
+>
+> Match the line sizes to the hardware so that guest cache management
+> and dcbz agree with the reported configuration.
+>
+> Fixes: 54a50dae93fa ("ppc64: introduce e6500")
+> Cc: qemu-stable@nongnu.org
+> Signed-off-by: Bin Meng <bin.meng@processmission.com>
+>
+> ---
+> Reference: E6500RM (Rev.0), section 2.11.4 and 2.11.5
+> https://www.nxp.com/docs/en/reference-manual/E6500RM.pdf
+>
+> (no changes since v1)
+>
+>   target/ppc/cpu_init.c | 4 ++--
+>   1 file changed, 2 insertions(+), 2 deletions(-)
+>
+> diff --git a/target/ppc/cpu_init.c b/target/ppc/cpu_init.c
+> index 5549728ec2..e2182720a3 100644
+> --- a/target/ppc/cpu_init.c
+> +++ b/target/ppc/cpu_init.c
+> @@ -2891,8 +2891,8 @@ static void init_proc_e500(CPUPPCState *env, int version)
+>           l1cfg1 |= 0x00B80000;
+>           break;
+>       case fsl_e6500:
+> -        env->dcache_line_size = 32;
+> -        env->icache_line_size = 32;
+> +        env->dcache_line_size = 64;
+> +        env->icache_line_size = 64;
+Reviewed-by: Chinmay Rath <rathc@linux.ibm.com>
+>           l1cfg0 |= 0x0F83820;
+>           l1cfg1 |= 0x0B83820;
+>           break;
 
