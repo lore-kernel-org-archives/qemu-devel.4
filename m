@@ -1,87 +1,86 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 669D7606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 11:08:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EE36606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 11:08:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dOfVjy14
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=mtUDkUms
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfxfc-0007yY-N7; Tue, 22 Dec 2026 06:04:40 -0500
+	id 1xfxdx-0002ui-GG; Tue, 22 Dec 2026 06:02:57 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxfD-0005bz-51
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 06:04:15 -0500
-Received: from mail-dy1-x1336.google.com ([2607:f8b0:4864:20::1336])
+ id 1xfxdr-0002eR-4P
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 06:02:51 -0500
+Received: from mail-dy1-x132a.google.com ([2607:f8b0:4864:20::132a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxfB-00022Z-L5
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 06:04:14 -0500
-Received: by mail-dy1-x1336.google.com with SMTP id
- 5a478bee46e88-386bd881d39so1330725eec.1
- for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 03:04:13 -0800 (PST)
+ id 1xfxdm-0008Ee-9M
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 06:02:50 -0500
+Received: by mail-dy1-x132a.google.com with SMTP id
+ 5a478bee46e88-3282db206d3so1408555eec.0
+ for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 03:02:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797937452; x=1798542252; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797937358; x=1798542158; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=kRzkXvNvnFV9RvM1EL2qrng7yj9m7YYnM6IkrXudX48=;
- b=dOfVjy14F0aa25Fk+JuCnWW2Z8FeAgyGxEc725sInq9fRoUb7ylElZ47O+3+grXcPK
- IyRJ3FfSwoAExZSmTsVwZkDu0VdihJ/WoGAiNOLqxpY5XG0v8iPiIYo5uLRKiASGmHd9
- s4EcQ/caGatrZ6jFScH8eecPdUARyzNU55BSIdwiBA6uXCNF61Sl9rtDqklSpoGs/ob8
- JnDeIpYxM7kXB6zxbrQl3Rk5YHKYJxvtfXlNNVVfk7pmTENet/uQkVIPlqaKXwbWSScH
- yC7hPjrj0Jy92gOoQqUyRbNKd8+oOlQGzUFcKF5WRuH9QTJlM0QOcnwe0Q/9YRJV1G1v
- 119w==
+ bh=QY85tGkDacnOcGhqkOKWHdDk/HWraw6Cq698VMIa4I4=;
+ b=mtUDkUmsU1TaHQp75l+a5uaKNRu/RMZ+QDu0yF3QPQ3uu0mtWWZd0LFXVtWO1pJP9/
+ H29udXFj6GTZhgF6240srrif6GZ1WIdKQT84+asmXBv3/DFQh7XGa+M7Ok7sDCSU708H
+ IJfyBGaW/AOezLlA///Wgs8/2zV+1jW0xuJDhd9yF8aBiEi49U8FzXm9sxmVc7Sh4b2D
+ ZqURuN3KagAct3LgT/lK6PdXTIJhxTCI2jNqDPUV7sqQcMXS65J7AChT+XK1hvtMTkWL
+ 9nQvWTNlAQYGMO3zE3LSX4FqQ19eGf730ZwIGP+WkhhzUoRDLNrXQfJy2AEO8Zw+KD6v
+ aIPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797937452; x=1798542252;
+ d=1e100.net; s=20260707; t=1797937358; x=1798542158;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=kRzkXvNvnFV9RvM1EL2qrng7yj9m7YYnM6IkrXudX48=;
- b=1V+ba49qqgXAshKd9ecBDpYzbZ0nCPKRqEM6OZVwNxAdvszVxCWJ5qjBzu5J5EV4k+
- 5eM0dy4F6QuXygQqPERow+cZi9lzUqD1+Ud0A3HAiIvAIbVdPAGIkq0SvxS1qOR1fLUu
- aWTJDQ4onIsbwqApfs5sMF7utgRjUnAq2PfRfb0CsGJLu7zc+uUyGP99+jXtipOEH/B5
- NDmQzfheBpwKe9P9l92K/BwNle2iTOYfFyIN/LPG2tRB4UV4Z8rnTOq5lR9zP0/HWseo
- kdzZKtkEhLdxw9KXhrNY6AgLz4FUKTQDb4iY7TLLLUDF6Gb4dDsAizt1ajnJAhFr89xr
- GFKQ==
-X-Gm-Message-State: AB4q+uGt4y/LbzQDeBnFiKeds5TXDvox/27Wg+tW4ykXf4oVtoR5HNMD
- eKpmJtMrRA+aq13ae9lzZNBi2aqwxNg2M5H9Ls4s+QFCEPeFg0GGwJ7VFrZgDk/792VGIbBpU5i
- WxrhmB+U=
-X-Gm-Gg: AZFdTZe5EnBOJ7wu1fmIWQenpsV4OSyPDRQ5lZ19lTTXSDW2fMQ8rDYLm12+x8pXHMJ
- HtHjarNGwoxJcpz3z+oo/aEoEqLjvAL95T4RGcJ666+8e3iFCl+YgOFZu6Ka8nDY00duTl1YGyW
- RiHd33sD2Iy/VZ4mmBHBmh+Pdg33VdvW+lCTZgoeUo+H/oQXRmL2YKG9DwoVWKqGSYEk8gxY26v
- QtJFPe0Pu4RBSb4/KN91sWPGuxxuPmRS3IgpMKGVaPehh6f1h/fk1Dq/l39c2T7X6+eAZATZLKf
- ekw5uiKRrYJwZ4FpOqzsu9dyLgR7ClpJpEUfYFkmDMRXSX7KIsfJs7uvsOQLWEbcorZDBssk7hN
- hJgrD5OrRwev2xms3q7jzPkwN7FPf+pHEbb00i2vYNq9ToExM/wcRa1biyHsTDiMk2kpfN7Qk54
- XR4G1Gmlr2DPgtPOBUmKgpWpFGG7NmU1B3MoveaP3805lztm1eylwcLdEFd6JiA+LLwukNatsFv
- 5gazNIwFYhq5ZwvTZboInR5sXsxpkBnIB2JHWHBll8vLBU8fYw25MSXGosgXbaAq90kWareFIIw
- zqLRceHsakjyRRF2aPDsqvppc9CJuKiwlzmIImyYc3HKN89tHGQM/nQNBapsNzOkDbs7mdonirE
- w
-X-Received: by 2002:a05:7300:4349:b0:387:5117:e0 with SMTP id
- 5a478bee46e88-38b2785a3c2mr2465447eec.7.1797937451969; 
- Tue, 22 Dec 2026 03:04:11 -0800 (PST)
+ bh=QY85tGkDacnOcGhqkOKWHdDk/HWraw6Cq698VMIa4I4=;
+ b=H925nfdgeKjmXRLdhzfc7iZ+SmtkexhrELpWdeQP1Kn/6VL9u8d15sE7ZslCYnsXL2
+ uPC8Af42twkGDajEj1SqN9PjCr65Nc2zxJUUk5UrdBQfkAlGx1m0pGHO8HDBVKecH1Gd
+ W1Qbx8yEyI1XvJ0PkJlnwjNAv0z7Y4qEQEoOuQs9sa4bgFZEj168EonIbnC+5DhrcJV0
+ e8Gp3tXDQqSN+eOoOr6HJRogz1Erlw59MZz8WEnIUaufhCEcsCxyEudsMlo1MvmkSen2
+ zO5iM6sAGehkoQw0cHNvz7ZYdvmsL4IMrNJdnwXYzCinaRgEVlOjNjT0Bv/EfXxL2+2S
+ 1fFg==
+X-Gm-Message-State: AB4q+uF2spKmljQmUHCDpAUB4E7HbPW5UB0i5tnzuUZbcmXKEgk3z0AS
+ oHrwYs+orAHDoEJEqZqwnhg7cLc3SYXm6reNHsayVu3PRYFNiz4b/jLemIs3P39gFzgWk+ci9ry
+ vRNiZ+EQ=
+X-Gm-Gg: AZFdTZeFVubsL77irIMXIMpO3QPsMN4AiMCfjoxotvPgkRWpHUaEsHVA9pcgSZemSqx
+ OqjexZ9LjaERDQDG/pb2NHmigyZS69xNpwhJs8iA3yzFA6t2EzAmsy/HJTHUP0rFSD1uNaO4I+s
+ coZCZxztOzluJlBWyl2T8aKsXeldAYVJiPG/7eeXf7TfXRefKUzKV1ldQLAfhnBxA1+RZMkx4pd
+ DzATeIVwUMLrfY0bYeD4XQQ1IxQBhmETYvmewDR3uoW5FyDOUUDEhowx5GlD9eDl+j64uXOghFl
+ lFmJ0/GcttFrun+8pVhTcY57NfPxLaoI1jntNIYY7795K3wIs/PZWRtHZvimNCu7ERB+5PVA/wx
+ 3LEMeCqSpZaIQTcEaLXhB8BGjYrGVVmq58+f1KqaYa0muDB1iDub2EJpl1aUbrJKU+/Wq++sOPc
+ izzAL8utivocDiNXSGN1UHgKwbH/5g8ULKovKQ7pk+oRLZo88oc8WEEmCf8lJwWV5V4rh2sNV/T
+ dXuIGs6Um9bhnnUxqjvPdZHV+TPXM4blsn1a8Vp7iQIPPJ4AkVh9x0IbY7Dd4ewTU4zU2Iei0kC
+ BUH8AFys+vMDtGCa4woSUnJhU4SBK5yr0/sT70360WjDeuiWLa4Ai4Y=
+X-Received: by 2002:a05:7300:2149:b0:38a:d71f:103f with SMTP id
+ 5a478bee46e88-38b181ea93dmr2524387eec.4.1797937357974; 
+ Tue, 22 Dec 2026 03:02:37 -0800 (PST)
 Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a3927a5sm31650139eec.22.2026.12.22.03.04.08
+ 5a478bee46e88-38a9a3927a5sm31650139eec.22.2026.12.22.03.02.34
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 03:04:11 -0800 (PST)
+ Tue, 22 Dec 2026 03:02:37 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, qemu-ppc@nongnu.org, qemu-riscv@nongnu.org,
  qemu-s390x@nongnu.org, jcmvbkbc@gmail.com
-Subject: [PATCH v4 38/52] target/riscv: Set badaddr in
- riscv_cpu_debug_excp_handler
-Date: Tue, 22 Dec 2026 22:01:21 +1100
-Message-ID: <20261222110135.3769238-39-richard.henderson@linaro.org>
+Subject: [PATCH v4 14/52] target/riscv: Use bp argument in
+ riscv_cpu_debug_check_watchpoint
+Date: Tue, 22 Dec 2026 22:00:57 +1100
+Message-ID: <20261222110135.3769238-15-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261222110135.3769238-1-richard.henderson@linaro.org>
 References: <20261222110135.3769238-1-richard.henderson@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1336;
- envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1336.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::132a;
+ envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x132a.google.com
 X-Spam_score_int: 4
 X-Spam_score: 0.4
 X-Spam_bar: /
@@ -108,58 +107,84 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Setting badaddr in riscv_cpu_debug_check_breakpoint was a minor
-buglet as that function should only be testing if the breakpoint
-should trigger.
+Use the ID of the watchpoint instead of a loop over all.
+
+This fixes a bug in which addr was compared against wp->vaddr,
+so that we never recognized watchpoints that didn't trigger at
+the start of the region.
 
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- target/riscv/tcg/cpu_helper.c | 4 ----
- target/riscv/tcg/debug.c      | 9 +++------
- 2 files changed, 3 insertions(+), 10 deletions(-)
+ target/riscv/tcg/debug.c | 55 +++-------------------------------------
+ 1 file changed, 3 insertions(+), 52 deletions(-)
 
-diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
-index 68dcc065d5..dff47a7d8e 100644
---- a/target/riscv/tcg/cpu_helper.c
-+++ b/target/riscv/tcg/cpu_helper.c
-@@ -2264,10 +2264,6 @@ void riscv_cpu_do_interrupt(CPUState *cs)
-             break;
-         case RISCV_EXCP_BREAKPOINT:
-             tval = env->badaddr;
--            if (cs->watchpoint_hit) {
--                tval = cs->watchpoint_hit->hitaddr;
--                cs->watchpoint_hit = NULL;
--            }
-             break;
-         case RISCV_EXCP_SW_CHECK:
-             tval = env->sw_check_code;
 diff --git a/target/riscv/tcg/debug.c b/target/riscv/tcg/debug.c
-index 4f29be571a..282478554d 100644
+index 501aad0f15..01fdfb230e 100644
 --- a/target/riscv/tcg/debug.c
 +++ b/target/riscv/tcg/debug.c
-@@ -1018,6 +1018,8 @@ void riscv_cpu_debug_excp_handler(CPUState *cs, CPUBreakpoint *hit)
+@@ -1059,59 +1059,10 @@ bool riscv_cpu_debug_check_watchpoint(CPUState *cs, CPUWatchpoint *wp)
+ {
      RISCVCPU *cpu = RISCV_CPU(cs);
      CPURISCVState *env = &cpu->env;
+-    target_ulong ctrl;
+-    target_ulong addr;
+-    int trigger_type;
+-    BreakpointFlags flags;
+-    int i;
++    int i = wp->id;
++    trigger_type_t trigger_type = get_trigger_type(env, i);
  
-+    env->badaddr = hit->hitaddr;
-+    cs->watchpoint_hit = NULL;
-     do_trigger_action(env, DBG_ACTION_BP);
- }
- 
-@@ -1028,12 +1030,7 @@ bool riscv_cpu_debug_check_breakpoint(CPUState *cs, CPUBreakpoint *bp)
-     int i = bp->id;
-     trigger_type_t trigger_type = get_trigger_type(env, i);
- 
--    if (trigger_common_match(env, trigger_type, i)) {
--        env->badaddr = env->tdata2[i];
--        return true;
+-    for (i = 0; i < env->num_triggers; i++) {
+-        trigger_type = get_trigger_type(env, i);
+-
+-        if (!trigger_common_match(env, trigger_type, i)) {
+-            continue;
+-        }
+-
+-        switch (trigger_type) {
+-        case TRIGGER_TYPE_AD_MATCH:
+-            ctrl = env->tdata1[i];
+-            addr = env->tdata2[i];
+-            flags = 0;
+-
+-            if (ctrl & TYPE2_LOAD) {
+-                flags |= BP_MEM_READ;
+-            }
+-            if (ctrl & TYPE2_STORE) {
+-                flags |= BP_MEM_WRITE;
+-            }
+-
+-            if ((wp->flags & flags) && (wp->vaddr == addr)) {
+-                return true;
+-            }
+-            break;
+-        case TRIGGER_TYPE_AD_MATCH6:
+-            ctrl = env->tdata1[i];
+-            addr = env->tdata2[i];
+-            flags = 0;
+-
+-            if (ctrl & TYPE6_LOAD) {
+-                flags |= BP_MEM_READ;
+-            }
+-            if (ctrl & TYPE6_STORE) {
+-                flags |= BP_MEM_WRITE;
+-            }
+-
+-            if ((wp->flags & flags) && (wp->vaddr == addr)) {
+-                return true;
+-            }
+-            break;
+-        default:
+-            /* other trigger types are not supported */
+-            break;
+-        }
 -    }
 -
 -    return false;
 +    return trigger_common_match(env, trigger_type, i);
  }
  
- bool riscv_cpu_debug_check_watchpoint(CPUState *cs, CPUBreakpoint *wp)
+ void riscv_trigger_realize(CPURISCVState *env)
 -- 
 2.53.0
 
