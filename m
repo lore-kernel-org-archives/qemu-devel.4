@@ -1,72 +1,72 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9CAE606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:24:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60DB3606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:24:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=d9/PU615
+	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=e1adK94H
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfobU-0005AH-CA; Mon, 21 Dec 2026 20:23:51 -0500
+	id 1xfobY-0005Do-IG; Mon, 21 Dec 2026 20:23:52 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <portias@tenstorrent.com>)
- id 1xfobG-00053h-Lz
+ id 1xfobK-00053z-GJ
  for qemu-devel@nongnu.org; Mon, 21 Dec 2026 20:23:39 -0500
-Received: from mail-pl1-x62e.google.com ([2607:f8b0:4864:20::62e])
+Received: from mail-pj1-x102b.google.com ([2607:f8b0:4864:20::102b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <portias@tenstorrent.com>)
- id 1xfobA-0007Wp-I3
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 20:23:31 -0500
-Received: by mail-pl1-x62e.google.com with SMTP id
- d9443c01a7336-2f4fcfea5f2so231915ad.0
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 17:23:28 -0800 (PST)
+ id 1xfobI-00089r-CK
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 20:23:38 -0500
+Received: by mail-pj1-x102b.google.com with SMTP id
+ 98e67ed59e1d1-3b8dbae55dcso4871a91.1
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 17:23:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tenstorrent.com; s=google; t=1797902607; x=1798507407; darn=nongnu.org;
+ d=tenstorrent.com; s=google; t=1797902614; x=1798507414; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=6huADCciBCHPtrXAwypaRldA8873hdm+OK22jTvSnXU=;
- b=d9/PU615AF3ZjVn7OWwc/vKs9yoNVnZ8NNjGCycJ69kW39j1rxYJjhNxl4VNI4wqb1
- Tfy9VwhSBdHn6iljVDzldZAfVpj93nY7WNmF19pLPa/HIV5M3SL8AjyA+ClHBIBpiera
- Pk1o93jH44wRDUT/AwQwU3qsrxQD7T6qQKdsfb5/fBcHOVmrKeHxkDRKfsbLBf3aKUam
- IVCzsEBJrXykqwWD7DlZYXBnfQg0LXxZ7DFibni7VIPP5BVsPc3jMQL24EpgNeMpb7iD
- IxqfBw8kzFVN0li8IvDLiEN66Ra5L5vaiqe/vzMYj5CUIxYjQn4gpgK+Q9+BVOoeyPno
- DT4Q==
+ bh=UsZOBUyyBvWWEA+0KRcGRR83OkEiMbgVgXBqGjObsgI=;
+ b=e1adK94HH+HbMTykvxBn7ApJahGTNbN441mv+YM7iGQ3oQ5VXMDLmKDqOjYtSst8Qk
+ c7tKAP8Htti2FuNdmg+d9CeuyAFo/ZdCdT9E3kUmX5TBYnZjq9T6K813e0Mfyz9py8ng
+ nVfhAzclTP+0HcT7jffZ/8+THkTJTsEWwPL79vvyi9W8vvbr+5buaS59PwKmA12JHv6Z
+ KtHv9n6Oj0UPU2WgnWdqZGcQShq0jFYt+VWN/Gp/2srA5c4e6JDOiM9xlQFbsFjYhEWh
+ 6SFL8odpeAlhWlXpMY4M5LYtMyb87JjjaVpB0FNq/oDa14JFEc8ivaRwFHZhelSm6gDs
+ yJzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797902607; x=1798507407;
+ d=1e100.net; s=20260707; t=1797902614; x=1798507414;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=6huADCciBCHPtrXAwypaRldA8873hdm+OK22jTvSnXU=;
- b=C6PKV3F5NCA6a5T9SunwSAumK1xJSsH2vZ5USDLqSCt79SYZneNsQCF4lDaMo6iFT+
- e6T4D/OyC2sHhRSh9zRalpOEU2nonb6DCXlj9l8PRJBLVxHk1RZWfuBLnCiOqxq6UX1z
- RJ9fMalEW7SUwYicrdgL4Fn9PWVwEJ9Uvg4JGQEo+xF44Fs00vfRqMG3PYV3jtVEktOl
- gcxb5FvcIkcJkcB2WyIjkc1Yj+6TH6KyZCVVe+4XuJcNQu+Sbhe2hopt0Btd1/1v9Z/r
- SQEkJ+vIa8Ws3p+rwmTmda+y1dgo6j7trE6TwTykRc5GXmyyvSgW2EK6vJ78cgfpI1iz
- IJfg==
-X-Gm-Message-State: AB4q+uEefTben38JIQ45nQ6frk6lBMqi+WDHHul/NPdObjM1qrbboqow
- bepAEV2yrZyG1YPmEO4WFExPcEBh+PgEUPk3AV1L0W/NZXbX8bcLbhikOAeZ1AK61mkJtkrReRt
- W/1L5wT4=
-X-Gm-Gg: AZFdTZfLQ0Roya02gAOumDTUa4SVGNVopInhlZPfBIg3EYCWSQhYAypWq6TLT7pj1Su
- wWrvLPj3Yxx76JxCW6A/Z4EjrxybB0vqLEbjxkGEjRk7PUbU/AUCVn9a+MidGJaxAHaw72tFKKF
- Y/lc9AIlJq60go+EJ6JakLR6t4cn8niF21DRl+X7mjKr1okUa3Z+c0rGnj4HAHPwPAyvoYf0oNV
- LQEk8LCmfQKNixcv1mBXIMmeG/8+W1U6662d1P5A3BIwMPtColmzQXyMBUgX8XVPIfwRnRCifHa
- CEwRKUje3JjHWKIMHUyvSigfaElc0aOpfCWAGOmOV98h1ncMvPTIZs0DdbKjpmuE63NlwrcCTba
- hROt8P0412QBbSDUCmH8B+bCHGMSwRuKlewHd+vTDpcAs0JUE8GphGzL/GZAqz0HAjm4wrIAoAP
- yUZvGJL7Qfc70r34400n/w5T5Eu7/70fV1Ib58qsVFHd5oevIvH0/MzuVEQGzBsx6e20NZWvkyk
- Om1fho6xCkp7RQb7fnwq5p5PBtj7JHVhjehSUQycbPtoHGNoukAr0obTXTWJ3CJcB0LPw2eSUBi
- swwCbgB2rv2G0CN1gAzfA+flbFGIl7iyL4HtAwe3uWgmDMjPaECDP3ppcmMxEN2RJg/8jE0g6EK
- nxTP1qtu5y8NKcJq3gBS3sUO/U7hHv6iC
-X-Received: by 2002:a17:90b:1c86:b0:3bb:98ef:916c with SMTP id
- 98e67ed59e1d1-3bbbae4f6a8mr857606a91.0.1797902606919; 
- Mon, 21 Dec 2026 17:23:26 -0800 (PST)
+ bh=UsZOBUyyBvWWEA+0KRcGRR83OkEiMbgVgXBqGjObsgI=;
+ b=tH63KQK2iod2j/tMc7DPkOxMI/hRd0giRNwoZtppDiNlcaMciJWZ4kAy6sp07hS1ML
+ zCXFlvy9IejRG69hHy8tpy/T900PtTR1U6eKjyQwflgDYd/PbGF8/3G2tIW3cbSs0KmP
+ k9lxWdu+FELvXvdwNkSqU7Vta/JgjAAzGwg/09Htn1hD5zI/xzpegqE6r0hiEQE55TJO
+ hy648ND15L5dclTHaL1mnDE5uFtBhg1Cs9FVGiYas1hnaJBShZ9wtPBY5uL3coU7q0gt
+ 3FiBsKfS+9wC6pBHYUXpZYXWaZ6vN4PVfgvQfHLMz9WYjWhZNIx9I7NEu4MLePl7fyvV
+ /2Hg==
+X-Gm-Message-State: AB4q+uGK0sRHbQAj8iZtk5WKg6DAzRv0rXMpUYVqDeLuNgWluE59+oSI
+ YyW0lB3n58nwrH0V0ITAqriXSWYTyVSj4rh8t6N/TFyBRB5KCsbQ8D5YprwwSP2dweCFjBxHqHN
+ sQL8Q
+X-Gm-Gg: AZFdTZeM88oXgr8+31Z37/ppRXYq2FI57m7k0VLlgtUee8gngcYp/OkxyTDSLKvd0IK
+ glGtmYeM8dTe3Q6RgExAQqkGfI8zNARKDhx0LEnT+l0QxdnEd+90G2PPpPoCGXg+A6XJZEE2tM1
+ 3Cu4nv2wnz3TxxsbvkFDVEHAn7M4TiSz10sETH8squqllnU4UaMG7pcMIEJOLbZLYwG4ACALOtT
+ X+/nw+K5c1e0MkacfOltkNOg6J8cmdTg+eQt5nPhoDWA/W6N8ABt+P51W0aZwmOifaEwzODVwV4
+ aZkJLQiKSxUT2ZiVQXyIipZ9FYKb27q8CjKVXjRSwCihng9+SdMmakYjxOD/edrbYKMUxto6tl8
+ g9AppALHWHMMLgfdMdrRW7r+CB3cYr/EImy24Z685TiJrYz4uVJfoYtuBIN3roW3nYxWWOiw28h
+ eY1cl6LviI1YlJjt0o7aadoNLk9GqYPoJlDCyJoXEgfEFANOxJI2Xv3+ZEQjEo3pfVd+mTxl5WV
+ gtR2Q8fdK9Dc5Xg2tRRhUS9S4LDw+uK/mW+d879HCnn6FiSu2+L6wiPzUjYoUeY/Gy9AFyEs75k
+ MGgedcVmuc7N0WiwHGEyA72mWecqEKbQItCcstZ7Bg2Kbjx248ymwSUVnHTpM2K4d9PDK93tn2/
+ N8aQoZR7RP9k=
+X-Received: by 2002:a17:90b:39cf:b0:3bb:9fce:68f6 with SMTP id
+ 98e67ed59e1d1-3bbbafad727mr786103a91.2.1797902614173; 
+ Mon, 21 Dec 2026 17:23:34 -0800 (PST)
 Received: from tt-p14-portias.tail89d63.ts.net ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b98db32f32sm9301746a91.2.2026.12.21.17.23.20
+ 98e67ed59e1d1-3b98db32f32sm9301746a91.2.2026.12.21.17.23.27
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 17:23:26 -0800 (PST)
+ Mon, 21 Dec 2026 17:23:33 -0800 (PST)
 From: Portia Stephens <portias@oss.tenstorrent.com>
 To: qemu-devel@nongnu.org
 Cc: Portia Stephens <portias@oss.tenstorrent.com>,
@@ -81,18 +81,18 @@ Cc: Portia Stephens <portias@oss.tenstorrent.com>,
  Paolo Bonzini <pbonzini@redhat.com>, Nicholas Piggin <npiggin@gmail.com>,
  Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
  Alistair Francis <alistair.francis@wdc.com>
-Subject: [PATCH 2/9] hw/ssi/dwc_ssi: Add support for inst and addr commands in
- Standard SPI
-Date: Tue, 22 Dec 2026 11:22:54 +1000
-Message-ID: <20261222012301.201324-3-portias@oss.tenstorrent.com>
+Subject: [PATCH 3/9] hw/ssi/dwc_ssi: Accept default register values for
+ SSIC_EN and SER
+Date: Tue, 22 Dec 2026 11:22:55 +1000
+Message-ID: <20261222012301.201324-4-portias@oss.tenstorrent.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261222012301.201324-1-portias@oss.tenstorrent.com>
 References: <20261222012301.201324-1-portias@oss.tenstorrent.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62e;
- envelope-from=portias@tenstorrent.com; helo=mail-pl1-x62e.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102b;
+ envelope-from=portias@tenstorrent.com; helo=mail-pj1-x102b.google.com
 X-Spam_score_int: -19
 X-Spam_score: -2.0
 X-Spam_bar: --
@@ -117,137 +117,76 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Read only transfers can start with an optional instruction and address.
-The lengths are specified through the spi_ctrlr0.addr_l and
-spi_ctrlr0.inst_l fields. The instruction is a single FIFO entry and an
-address can be 1 or, if greater than 32 bits, 2 entries. There
-is no public driver support for addresses greater than 32 bits and it is
-not supported in this model.
+The SER.SER register field holds the chip select value used for the SSI
+transaction. The SSIENR.SSIC_EN register field is the enable bit of the
+transaction. SoCs configure SER.SER with a default chip select and
+SSIENR.SSIC_EN can be enabled by default to support quicker boot. The
+firmware does not have to select the device and enable it.
 
-This change adds support for using instruction and address commands in
-read-only transfer mode.
-
-When an address or instruction length is set in spi_ctrlr0, the transfer
-does not begin until the address and instruction have been read from the
-FIFO. This updates the idle state of read-only to read and transfer
-any provided instruction and address before beginning the read transfer.
-Address lengths greater than 32 bits are rejected. Without a public
-datasheet, the order of the address words in the FIFO is not clear.
+This adds a device property to dwc_ssi, ser-reset, to support setting
+a reset chip select value. It also adds the bool property, ssienr-reset.
+When ssienr-reset is true, the SSIENR.SSIC_EN bit is set by default.
 
 Signed-off-by: Portia Stephens <portias@oss.tenstorrent.com>
 ---
- hw/ssi/dwc_ssi.c | 56 ++++++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 54 insertions(+), 2 deletions(-)
+ hw/ssi/dwc_ssi.c         | 9 +++++++++
+ include/hw/ssi/dwc_ssi.h | 2 ++
+ 2 files changed, 11 insertions(+)
 
 diff --git a/hw/ssi/dwc_ssi.c b/hw/ssi/dwc_ssi.c
-index a84266c10c..2d7b282b02 100644
+index 2d7b282b02..5afbedb46f 100644
 --- a/hw/ssi/dwc_ssi.c
 +++ b/hw/ssi/dwc_ssi.c
-@@ -218,6 +218,8 @@ REG32(XIP_WRITE_CTRL, 0x148)
-     (R_IMR_TXEIM_MASK | R_IMR_TXOIM_MASK | R_IMR_RXUIM_MASK | \
-      R_IMR_RXOIM_MASK | R_IMR_RXFIM_MASK | R_IMR_MSTIM_MASK | \
-      R_IMR_TXUIM_MASK)
-+#define DWC_SSI_SPI_CTRLR0_WRITABLE_MASK \
-+    (R_SPI_CTRLR0_ADDR_L_MASK | R_SPI_CTRLR0_INST_L_MASK)
- #define DWC_SSI_RX_SAMPLE_DELAY_WRITABLE_MASK \
-     (R_RX_SAMPLE_DELAY_RSD_MASK | R_RX_SAMPLE_DELAY_SE_MASK)
+@@ -60,6 +60,7 @@ REG32(MWCR, 0x00c)
+     FIELD(MWCR, MDD, 1, 1)
+     FIELD(MWCR, MHS, 2, 1)
+ REG32(SER, 0x010)
++    FIELD(SER, SER, 0, 16)
+ REG32(BAUDR, 0x014)
+     FIELD(BAUDR, SCKDV, 1, 15)
+ REG32(TXFTLR, 0x018)
+@@ -976,6 +977,10 @@ static void dwc_ssi_enter_reset(Object *obj, ResetType type)
+     s->regs[R_IMR] = dwc_ssi_imr_reset(s);
+     s->regs[R_IDR] = DWC_SSI_IDR_RESET;
+     s->regs[R_SSIC_VERSION_ID] = DWC_SSI_VERSION;
++    s->regs[R_SER] = FIELD_DP32(0, SER, SER,
++                                s->cfg.ser_reset &
++                                MAKE_64BIT_MASK(0, s->cfg.num_cs));
++    s->regs[R_SSIENR] = FIELD_DP32(0, SSIENR, SSIC_EN, s->cfg.ssienr_reset);
  
-@@ -512,7 +514,43 @@ static void dwc_ssi_run_transfer(DwcSsiState *s)
-             if (fifo32_is_empty(&s->tx_fifo)) {
-                 break;
-             }
--            s->dummy_frame = fifo32_pop(&s->tx_fifo);
-+
-+            uint32_t inst_l =
-+                FIELD_EX32(s->regs[R_SPI_CTRLR0], SPI_CTRLR0, INST_L);
-+            uint32_t addr_l =
-+                FIELD_EX32(s->regs[R_SPI_CTRLR0], SPI_CTRLR0, ADDR_L);
-+
-+            if (inst_l == 0 && addr_l == 0) {
-+                s->dummy_frame = fifo32_pop(&s->tx_fifo);
-+            } else {
-+                uint32_t inst_words = inst_l ? 1 : 0;
-+                uint32_t addr_words = addr_l ? 1 : 0;
-+
-+                if (fifo32_num_used(&s->tx_fifo) < inst_words + addr_words) {
-+                    break;
-+                }
-+                if (inst_l) {
-+                    /* Read the instruction off the FIFO */
-+                    uint32_t inst_bytes = inst_l == 3 ? 2 : 1;
-+                    uint32_t inst = fifo32_pop(&s->tx_fifo);
-+
-+                    /* Transfer it MSB first */
-+                    for (int i = inst_bytes - 1; i >= 0; i--) {
-+                        ssi_transfer(s->spi, (inst >> (i * 8)) & 0xff);
-+                    }
-+                }
-+
-+                if (addr_l) {
-+                    uint32_t addr_bytes = DIV_ROUND_UP(addr_l * 4, 8);
-+                    uint32_t addr = fifo32_pop(&s->tx_fifo);
-+
-+                    /* Transfer it MSB first */
-+                    for (int i = addr_bytes - 1; i >= 0; i--) {
-+                        ssi_transfer(s->spi, (addr >> (i * 8)) & 0xff);
-+                    }
-+                }
-+                s->dummy_frame = 0;
-+            }
-             s->phase = DWC_SSI_PHASE_RX_ONLY;
-             s->remaining_frames = FIELD_EX32(s->regs[R_CTRLR1], CTRLR1,
-                                               NDF) + 1;
-@@ -527,6 +565,8 @@ static void dwc_ssi_run_transfer(DwcSsiState *s)
-             }
-             if (s->remaining_frames == 0) {
-                 s->phase = DWC_SSI_PHASE_IDLE;
-+                dwc_ssi_deselect(s);
-+                dwc_ssi_update_cs(s);
-             }
-             break;
-         }
-@@ -581,7 +621,6 @@ static bool dwc_ssi_is_unsupported_offset(hwaddr addr)
+     dwc_ssi_update_irq(s);
+ }
+@@ -996,6 +1001,8 @@ static void dwc_ssi_exit_reset(Object *obj, ResetType type)
  {
-     switch (addr) {
-     /* Enhanced SPI extensions */
--    case A_SPI_CTRLR0:
-     case A_DDR_DRIVE_EDGE:
+     DwcSsiState *s = DWC_SSI(obj);
  
-     /* XIP extensions */
-@@ -626,6 +665,7 @@ static bool dwc_ssi_write_requires_disabled(hwaddr addr)
-     case A_CTRLR1:
-     case A_MWCR:
-     case A_BAUDR:
-+    case A_SPI_CTRLR0:
-         return true;
-     default:
-         return false;
-@@ -684,6 +724,7 @@ static uint64_t dwc_ssi_read(void *opaque, hwaddr addr, unsigned int size)
-     case A_RXFTLR:
-     case A_IMR:
-     case A_IDR:
-+    case A_SPI_CTRLR0:
-     case A_SSIC_VERSION_ID:
-         value = s->regs[addr / sizeof(uint32_t)];
-         break;
-@@ -881,6 +922,17 @@ static void dwc_ssi_write(void *opaque, hwaddr addr,
-     case A_IDR:
-     case A_SSIC_VERSION_ID:
-         break;
-+    case A_SPI_CTRLR0:
-+        /* Addresses greater than 32 bits are not supported in the model */
-+        if (FIELD_EX32(value, SPI_CTRLR0, ADDR_L) > 8) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "%s: addr_l must be less than or equal to 8\n",
-+                          DEVICE(s)->canonical_path);
-+            break;
-+        }
-+        dwc_ssi_write_masked(s, R_SPI_CTRLR0, value,
-+                             DWC_SSI_SPI_CTRLR0_WRITABLE_MASK);
-+        break;
-     default:
-         if (addr >= DWC_SSI_REGS_SIZE || (addr & 0x3) != 0) {
-             qemu_log_mask(LOG_GUEST_ERROR,
++    /* Default register values may result in cs being asserted out of reset */
++    dwc_ssi_update_cs(s);
+     dwc_ssi_update_irq(s);
+ }
+ 
+@@ -1123,6 +1130,8 @@ static const Property dwc_ssi_properties[] = {
+     DEFINE_PROP_UINT32("num-cs", DwcSsiState, cfg.num_cs, 1),
+     DEFINE_PROP_UINT32("fifo-depth", DwcSsiState, cfg.fifo_depth, 256),
+     DEFINE_PROP_BOOL("master-mode", DwcSsiState, cfg.master_mode, true),
++    DEFINE_PROP_UINT32("ser-reset", DwcSsiState, cfg.ser_reset, 0x0),
++    DEFINE_PROP_BOOL("ssienr-reset", DwcSsiState, cfg.ssienr_reset, false),
+ };
+ 
+ static void dwc_ssi_class_init(ObjectClass *klass, const void *data)
+diff --git a/include/hw/ssi/dwc_ssi.h b/include/hw/ssi/dwc_ssi.h
+index cc7ab40928..541bdfb648 100644
+--- a/include/hw/ssi/dwc_ssi.h
++++ b/include/hw/ssi/dwc_ssi.h
+@@ -53,6 +53,8 @@ typedef struct DwcSsiConfig {
+     uint32_t num_cs;
+     uint32_t fifo_depth;
+     bool master_mode;
++    uint32_t ser_reset;
++    bool ssienr_reset;
+ } DwcSsiConfig;
+ 
+ struct DwcSsiState {
 -- 
 2.43.0
 
