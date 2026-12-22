@@ -1,93 +1,94 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D355C606A685
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 11:11:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8902C606A333
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 11:11:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=adqJw/E+
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xeIfOpq+
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfxfP-0006MN-5g; Tue, 22 Dec 2026 06:04:27 -0500
+	id 1xfxfP-0006MJ-5R; Tue, 22 Dec 2026 06:04:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxeY-0004Yz-OI
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 06:03:35 -0500
-Received: from mail-dy1-x1330.google.com ([2607:f8b0:4864:20::1330])
+ id 1xfxf4-0005Vk-V1
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 06:04:14 -0500
+Received: from mail-dy1-x1331.google.com ([2607:f8b0:4864:20::1331])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxeW-0001r0-NW
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 06:03:34 -0500
-Received: by mail-dy1-x1330.google.com with SMTP id
- 5a478bee46e88-33bf40b0c8bso1591818eec.0
- for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 03:03:32 -0800 (PST)
+ id 1xfxf3-00020S-BI
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 06:04:06 -0500
+Received: by mail-dy1-x1331.google.com with SMTP id
+ 5a478bee46e88-38ab8092b33so1068405eec.1
+ for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 03:04:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797937411; x=1798542211; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797937444; x=1798542244; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=WpHv22KzAVH61ugC5AZaDgjh+SkenyXYpmJfUBi3ASk=;
- b=adqJw/E+/5bpPUrqcJ390mrzONmK508Blh/i0C5l2vAwq9RQg4lP+TZwSBeeGVJ4m3
- 5s+eD5F5J6ecMnOkXt3NFaJ63w4G3w9rPKBFN4baCdwWYvnXifcC1URXx9XxChgnzELp
- 3Qn5dQ/RCDd7RaihB+Z5I53pCloQhLRBncG14zwI201tfOKCOmJyisuyW9xg+J45RyFh
- 2fMc2hMLfF2ypUD7MGBdE+k6QRgg7tgnNxzSNpDU9PdEwFvluHFbImtOb3vkTaKi9HuF
- nncaN583OMiB7pyOTeV6jTkl25OBJlyxY7iRCATQbSeRtzbsFogEsaCjE8SsCZlvj+8c
- lsBA==
+ bh=nV4/mgKQ45M2pbZL1bYKl8N7+WBOTFFnKfJOjOyk2Rk=;
+ b=xeIfOpq+pp2bI0DUf6yzKUlUa4TZ685UWk1N9PaeMFZ++XSWjFBAW//B9MkYi431V8
+ UcOqBSQGvKTfuJ6cBmzTSfjpZXoKuypS8DTEwGEGVNescAd2aZN4A8tjVVRZUOaPu9r/
+ OgFc4tINgkiHcAwBeAIgIwj07Qq8uaoqHiFVPjriay2RDyzTkaxO8tskcRGHccnqf83e
+ PrwGLx9UX/oQX4nDAVj830SKKCbqI3bfDcvnuSDlDFvTD/GKwziHjE4+Bf1JkCUbr/SL
+ WCtfZDYb0YJIaKuVWaz4vJmdB91cJNUa7h5NvbkmSUoBCYJIwJQLNXowVZOUzmXdz5Bi
+ SYZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797937411; x=1798542211;
+ d=1e100.net; s=20260707; t=1797937444; x=1798542244;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=WpHv22KzAVH61ugC5AZaDgjh+SkenyXYpmJfUBi3ASk=;
- b=U1b92fKAF0sWvwBbD6RitdHpHZDv41bRAJwYjK7HHvGc8+vxFbpOgSOu1/z8gOIjVS
- j3avJ3uFMcaUTPFOdr/ahS3IhKKq9pRdtFnU3m0v5HKiV+f1kx1ExEVYc+4Bkile4vPg
- hoDKrpiuN0Bq2iYVHAi3zT9TZn0FYAajM9AoKcwYHqkGk5a+q3Ak7d6xMJGbC9LMJ78g
- veY+dHdjlkIrQCudjEIVmif9+wKAJB73yBkhFts94wmBKR7MxpcExY/sgBuBjtX8lbfj
- WmmGAT9ZwJPV9g7mJCM55M3yMEdf4Qrmm0rWaRAzIBM3usoX86V0Ii0lxJpH667ju4+O
- 3l1g==
-X-Gm-Message-State: AB4q+uE8ygVId4Qm86UMIzFAJd9Ajdn6PHMoiPk9xxnZLQ0emVsaiYt4
- eUtLP5JhT9O/p6dLqiNsBiDVQBZIJ7ZEQ58HA55k9GaJU5cAi0lvncqMndqQrBFHqOWuEw0LNnR
- 8FNUQGew=
-X-Gm-Gg: AZFdTZdADpuhzH8wLE7ukxDHdS14omaPJBb6MSBj6s5KDuESFqaJqca6Iv9j2hMg5dK
- CMt8yI8OrEFdzU+IV8DMGEiaRIg1tpEq3Ygxlbi7kVkGn4zjcC+i6wyNrWBqO2a3GUyHPZqu1rk
- pLRAgNKCVyS48tmCZBggvgFJ047i4A2rydxq9hKFcx3Z8RHWve0PLSDkKdZe3LIydEypcVrnd5g
- GKez/gbNTMYMSglu2pZ7nxVGCuH14m5xc8PqH8ttT1hsEPRWYKKCEqIZKSCIKMhcTOd6svEc410
- pBSz5kjkDiCQV+N1zyg6/v2FnIibwUk23zvlcns+gDAMm/oiECLiNCFWpzAIbMhExuiUUADbpoq
- K5kyVPQ59kAGhvJDTO1O8wK4LSOIAh2ha4hK4VgOBYY/goDteDqci7BxgbLUcsEwCHPBt7EDc9z
- grEesBgxBXsyZvYgm9SqInVDBgG9X1z7WkV6987qvAMrNEBrCYbwKaMu7e85tuvVZaRyQALD9W7
- 3ceguvNplPjL79VpiIogE91JAFG5A2Gs64S3JuZuOzHlVoNlWSjkUUk/aOVcYCpMxwWE31xrzJS
- Il73JbAvtDdGbF199is9WkQVHZmOfbc5W5+XJApNhL1JKxUwQhyMz1E=
-X-Received: by 2002:a05:7300:7309:b0:386:c4f1:bbdb with SMTP id
- 5a478bee46e88-38b278cfd7emr2250644eec.21.1797937411132; 
- Tue, 22 Dec 2026 03:03:31 -0800 (PST)
+ bh=nV4/mgKQ45M2pbZL1bYKl8N7+WBOTFFnKfJOjOyk2Rk=;
+ b=0Yr61au1THKDRggZKMjsxS53CKCBv/qKmLn2H03sE3lPwND84jRc8B0fBGn4GwveUh
+ 8FzSWv65Euoz6Szsp6rooMVTNmHxPYx5oWOwjUcpO18hdsp/3upWcmjBhcivo8MOLcZl
+ MDj0hDJhSfzlzADETkiU1PpRTqiLf22Z7Q5g4zKTs0wCp9h/m4BAvENecr+oweuwgaJH
+ NqNmVLKCUrJrbZONXI0KI/ZXGW8Y4lckA4t4nKH/et5fw7HIhrt95/LLKy2BYV0P/s1V
+ 9FX6YghhyMr/DoWqL1jHe7E1Ti+0h3CwN47XRFctBXKZp497JImGuaHtcEdMYgLmTMFu
+ jmJg==
+X-Gm-Message-State: AB4q+uG1JcPU5mVc+KWYXFwWdOebhVEimvKDGtIBldSkRczrWU97YjpU
+ aBbVTv+b3lxr1hUx3fg7rbg9JRbcIywgK0zy+xrgn/uf98svn4l9KzMzhh+FVnryk62ONb+mPAE
+ VNC15Owc=
+X-Gm-Gg: AZFdTZdd9EHTHCKIfGsOQ75O1lHvHMhkNdHrX4daiBrbeHhdDaD8YIcCZOkuOfsQj1o
+ C35gG/zFN0PPUeKKG6VQN4UYbaO0sps8zsjVWLr9XizwqxwH7DNbCdkKE1en9N2DbyV7vQlsQyQ
+ xaGf9hgb5HLUpVEzBYLMTrDMowX7ip32ut1IZa7soVuMyefDlPvjgJLJye6QU4m71zw4AQoLTUV
+ F4sqy7e+hcd7y/WaujtC10ZQUaXpG263Pj/vi6lSiSuUBZb8+73lsnXTf7uOyk7/zOOPwFmztg+
+ pbM0VbJ1o32iwOBMN/TSWgRAoPM8gyxg90+vjsC8cb3v787/HqAi6QHOngDg21X2EjIxZnwlHRs
+ yntVKxyhCSwx6fJU4ZFUmEQ9vfD17Dlf383df+0mjli7tXFJuu87dmr6B5jg1mu7BQ0BAyoKzwz
+ YSP2fr/YSXD1MNZpJQImuw+q6tlU43868hk9CssIx2ErKAcBX5c0zIle18/CP2GHeCmIB5SWTby
+ EjlLPJYEMrD3dQZuZBnAfYpFbC2XBfQ9rnzbyK4vwR0VpCWcZ4p5T1GeNioSHDJJoegvnl5wuSP
+ OTUjk9ACWPeaSVOh8rRJMrVvHponk/hb/O6kir05p18CpiZvvqRP59MkFlfTamLHgI+WW2DhECr
+ H
+X-Received: by 2002:a05:7300:dc10:b0:389:aca0:ed41 with SMTP id
+ 5a478bee46e88-38b27948cd4mr2212213eec.27.1797937443692; 
+ Tue, 22 Dec 2026 03:04:03 -0800 (PST)
 Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a3927a5sm31650139eec.22.2026.12.22.03.03.27
+ 5a478bee46e88-38a9a3927a5sm31650139eec.22.2026.12.22.03.04.00
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 03:03:30 -0800 (PST)
+ Tue, 22 Dec 2026 03:04:03 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, qemu-ppc@nongnu.org, qemu-riscv@nongnu.org,
- qemu-s390x@nongnu.org, jcmvbkbc@gmail.com,
- Ilya Leoshkevich <iii@linux.ibm.com>
-Subject: [PATCH v4 27/52] accel/tcg: Pass watchpoint hit to debug_excp_handler
-Date: Tue, 22 Dec 2026 22:01:10 +1100
-Message-ID: <20261222110135.3769238-28-richard.henderson@linaro.org>
+ qemu-s390x@nongnu.org, jcmvbkbc@gmail.com
+Subject: [PATCH v4 36/52] target/riscv: Move debug_mode check to
+ trigger_common_match
+Date: Tue, 22 Dec 2026 22:01:19 +1100
+Message-ID: <20261222110135.3769238-37-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261222110135.3769238-1-richard.henderson@linaro.org>
 References: <20261222110135.3769238-1-richard.henderson@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1330;
- envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1330.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1331;
+ envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1331.google.com
+X-Spam_score_int: 4
+X-Spam_score: 0.4
+X-Spam_bar: /
+X-Spam_report: (0.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
+ DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ SUSPICIOUS_RECIPS=2.51 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -107,210 +108,50 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Allow the breakpoint/watchpoint causing the exception
-to be passed to the target hook.  Unused so far.
+Testing in riscv_cpu_debug_excp_handler is incorrect.
+At that point, we've already verified that a hit has
+occurred.
 
-Reviewed-by: Ilya Leoshkevich <iii@linux.ibm.com>
+According to the comment we need to stop the hit entirely, so
+place the check in the common subroutine of
+riscv_cpu_debug_check_{watch,break)point.
+
+This will in addition prevent itrigger_match from firing,
+which sounds correct, as if we'd missed a check previously.
+
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- include/accel/tcg/cpu-ops.h         | 2 +-
- target/arm/internals.h              | 2 +-
- target/i386/tcg/helper-tcg.h        | 2 +-
- target/ppc/internal.h               | 2 +-
- target/riscv/tcg/debug.h            | 2 +-
- target/s390x/tcg/tcg_s390x.h        | 2 +-
- target/xtensa/cpu.h                 | 2 +-
- accel/tcg/cpu-exec.c                | 2 +-
- target/arm/tcg/debug.c              | 2 +-
- target/i386/tcg/system/bpt_helper.c | 2 +-
- target/ppc/tcg-excp_helper.c        | 2 +-
- target/riscv/tcg/debug.c            | 2 +-
- target/s390x/tcg/debug.c            | 2 +-
- target/xtensa/helper.c              | 2 +-
- 14 files changed, 14 insertions(+), 14 deletions(-)
+ target/riscv/tcg/debug.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/include/accel/tcg/cpu-ops.h b/include/accel/tcg/cpu-ops.h
-index 4cee331613..ef46923ef3 100644
---- a/include/accel/tcg/cpu-ops.h
-+++ b/include/accel/tcg/cpu-ops.h
-@@ -99,7 +99,7 @@ struct TCGCPUOps {
-     /** @cpu_exec_exit: Callback for cpu_exec cleanup */
-     void (*cpu_exec_exit)(CPUState *cpu);
-     /** @debug_excp_handler: Callback for handling debug exceptions */
--    void (*debug_excp_handler)(CPUState *cpu);
-+    void (*debug_excp_handler)(CPUState *cpu, CPUBreakpoint *hit);
- 
-     /** @mmu_index: Callback for choosing softmmu mmu index */
-     int (*mmu_index)(CPUState *cpu, bool ifetch);
-diff --git a/target/arm/internals.h b/target/arm/internals.h
-index bb8833c698..c364947aea 100644
---- a/target/arm/internals.h
-+++ b/target/arm/internals.h
-@@ -703,7 +703,7 @@ bool arm_debug_check_watchpoint(CPUState *cs, CPUBreakpoint *wp);
- vaddr arm_adjust_watchpoint_address(CPUState *cs, vaddr addr, int len);
- 
- /* Callback function for when a watchpoint or breakpoint triggers. */
--void arm_debug_excp_handler(CPUState *cs);
-+void arm_debug_excp_handler(CPUState *cs, CPUBreakpoint *hit);
- 
- #if defined(CONFIG_USER_ONLY) || !defined(CONFIG_TCG)
- static inline bool arm_is_psci_call(ARMCPU *cpu, int excp_type)
-diff --git a/target/i386/tcg/helper-tcg.h b/target/i386/tcg/helper-tcg.h
-index 4d543556a9..680c737c63 100644
---- a/target/i386/tcg/helper-tcg.h
-+++ b/target/i386/tcg/helper-tcg.h
-@@ -43,7 +43,7 @@ bool x86_need_replay_interrupt(int interrupt_request);
- bool x86_cpu_exec_interrupt(CPUState *cpu, int int_req);
- #endif
- 
--void breakpoint_handler(CPUState *cs);
-+void breakpoint_handler(CPUState *cs, CPUBreakpoint *hit);
- 
- /* n must be a constant to be efficient */
- static inline target_long lshift(target_long x, int n)
-diff --git a/target/ppc/internal.h b/target/ppc/internal.h
-index 38bf021850..ea665625f0 100644
---- a/target/ppc/internal.h
-+++ b/target/ppc/internal.h
-@@ -308,7 +308,7 @@ void ppc_cpu_do_transaction_failed(CPUState *cs, hwaddr physaddr,
-                                    MMUAccessType access_type,
-                                    int mmu_idx, MemTxAttrs attrs,
-                                    MemTxResult response, uintptr_t retaddr);
--void ppc_cpu_debug_excp_handler(CPUState *cs);
-+void ppc_cpu_debug_excp_handler(CPUState *cs, CPUBreakpoint *hit);
- bool ppc_cpu_debug_check_breakpoint(CPUState *cs, CPUBreakpoint *bp);
- bool ppc_cpu_debug_check_watchpoint(CPUState *cs, CPUBreakpoint *wp);
- 
-diff --git a/target/riscv/tcg/debug.h b/target/riscv/tcg/debug.h
-index 604e77eb4a..03cc6740a4 100644
---- a/target/riscv/tcg/debug.h
-+++ b/target/riscv/tcg/debug.h
-@@ -147,7 +147,7 @@ void tdata_csr_write(CPURISCVState *env, int tdata_index, target_ulong val);
- 
- target_ulong tinfo_csr_read(CPURISCVState *env);
- 
--void riscv_cpu_debug_excp_handler(CPUState *cs);
-+void riscv_cpu_debug_excp_handler(CPUState *cs, CPUBreakpoint *hit);
- bool riscv_cpu_debug_check_breakpoint(CPUState *cs, CPUBreakpoint *bp);
- bool riscv_cpu_debug_check_watchpoint(CPUState *cs, CPUBreakpoint *wp);
- 
-diff --git a/target/s390x/tcg/tcg_s390x.h b/target/s390x/tcg/tcg_s390x.h
-index 975f60085a..61db0c0b53 100644
---- a/target/s390x/tcg/tcg_s390x.h
-+++ b/target/s390x/tcg/tcg_s390x.h
-@@ -26,7 +26,7 @@ G_NORETURN void tcg_s390_vector_exception(CPUS390XState *env, uint32_t vxc,
- 
- #ifndef CONFIG_USER_ONLY
- void s390_cpu_recompute_watchpoints(CPUState *cs);
--void s390x_cpu_debug_excp_handler(CPUState *cs);
-+void s390x_cpu_debug_excp_handler(CPUState *cs, CPUBreakpoint *hit);
- #endif
- 
- #endif /* TCG_S390X_H */
-diff --git a/target/xtensa/cpu.h b/target/xtensa/cpu.h
-index 7c9cb2e57c..7e1f10366d 100644
---- a/target/xtensa/cpu.h
-+++ b/target/xtensa/cpu.h
-@@ -623,7 +623,7 @@ void xtensa_translate_init(void);
- void xtensa_translate_code(CPUState *cs, TranslationBlock *tb,
-                            int *max_insns, vaddr pc, void *host_pc);
- void **xtensa_get_regfile_by_name(const char *name, int entries, int bits);
--void xtensa_breakpoint_handler(CPUState *cs);
-+void xtensa_breakpoint_handler(CPUState *cs, CPUBreakpoint *hit);
- void xtensa_register_core(XtensaConfigList *node);
- void xtensa_sim_open_console(Chardev *chr);
- void check_interrupts(CPUXtensaState *s);
-diff --git a/accel/tcg/cpu-exec.c b/accel/tcg/cpu-exec.c
-index 82bdc81730..14ebd9c93d 100644
---- a/accel/tcg/cpu-exec.c
-+++ b/accel/tcg/cpu-exec.c
-@@ -699,7 +699,7 @@ static void cpu_handle_debug_exception(CPUState *cpu)
-     }
- 
-     if (tcg_ops->debug_excp_handler) {
--        tcg_ops->debug_excp_handler(cpu);
-+        tcg_ops->debug_excp_handler(cpu, cpu->watchpoint_hit);
-     }
- }
- #endif /* !CONFIG_USER_ONLY */
-diff --git a/target/arm/tcg/debug.c b/target/arm/tcg/debug.c
-index 293907fdaf..fe8513a5de 100644
---- a/target/arm/tcg/debug.c
-+++ b/target/arm/tcg/debug.c
-@@ -414,7 +414,7 @@ static uint32_t arm_debug_exception_fsr(CPUARMState *env)
-     }
- }
- 
--void arm_debug_excp_handler(CPUState *cs)
-+void arm_debug_excp_handler(CPUState *cs, CPUBreakpoint *hit)
- {
-     /*
-      * Called by core code when a watchpoint or breakpoint fires;
-diff --git a/target/i386/tcg/system/bpt_helper.c b/target/i386/tcg/system/bpt_helper.c
-index 12cc5e5baa..637b12152a 100644
---- a/target/i386/tcg/system/bpt_helper.c
-+++ b/target/i386/tcg/system/bpt_helper.c
-@@ -202,7 +202,7 @@ bool check_hw_breakpoints(CPUX86State *env, bool force_dr6_update)
-     return hit_enabled;
- }
- 
--void breakpoint_handler(CPUState *cs)
-+void breakpoint_handler(CPUState *cs, CPUBreakpoint *hit)
- {
-     X86CPU *cpu = X86_CPU(cs);
-     CPUX86State *env = &cpu->env;
-diff --git a/target/ppc/tcg-excp_helper.c b/target/ppc/tcg-excp_helper.c
-index 978e48dbb1..0d0d8b9f29 100644
---- a/target/ppc/tcg-excp_helper.c
-+++ b/target/ppc/tcg-excp_helper.c
-@@ -309,7 +309,7 @@ void ppc_cpu_do_transaction_failed(CPUState *cs, hwaddr physaddr,
-     cpu_loop_exit_restore(cs, retaddr);
- }
- 
--void ppc_cpu_debug_excp_handler(CPUState *cs)
-+void ppc_cpu_debug_excp_handler(CPUState *cs, CPUBreakpoint *hit)
- {
- #if defined(TARGET_PPC64)
-     CPUPPCState *env = cpu_env(cs);
 diff --git a/target/riscv/tcg/debug.c b/target/riscv/tcg/debug.c
-index 5331fc7d00..8a6eb29002 100644
+index 8a6eb29002..d5d2ad90de 100644
 --- a/target/riscv/tcg/debug.c
 +++ b/target/riscv/tcg/debug.c
-@@ -1008,7 +1008,7 @@ target_ulong tinfo_csr_read(CPURISCVState *env)
-     return val;
- }
- 
--void riscv_cpu_debug_excp_handler(CPUState *cs)
-+void riscv_cpu_debug_excp_handler(CPUState *cs, CPUBreakpoint *hit)
+@@ -437,6 +437,11 @@ static bool trigger_textra_match(CPURISCVState *env, trigger_type_t type,
+ static bool trigger_common_match(CPURISCVState *env, trigger_type_t type,
+                                  int trigger_index)
  {
++    /* Triggers must not match or fire while in Debug Mode. */
++    if (env->debug_mode) {
++        return false;
++    }
++
+     return trigger_priv_match(env, type, trigger_index) &&
+            trigger_textra_match(env, type, trigger_index);
+ }
+@@ -1013,11 +1018,6 @@ void riscv_cpu_debug_excp_handler(CPUState *cs, CPUBreakpoint *hit)
      RISCVCPU *cpu = RISCV_CPU(cs);
      CPURISCVState *env = &cpu->env;
-diff --git a/target/s390x/tcg/debug.c b/target/s390x/tcg/debug.c
-index 9e724bb262..58d9cc6e79 100644
---- a/target/s390x/tcg/debug.c
-+++ b/target/s390x/tcg/debug.c
-@@ -49,7 +49,7 @@ void s390_cpu_recompute_watchpoints(CPUState *cs)
-     }
- }
  
--void s390x_cpu_debug_excp_handler(CPUState *cs)
-+void s390x_cpu_debug_excp_handler(CPUState *cs, CPUBreakpoint *hit)
- {
-     CPUS390XState *env = cpu_env(cs);
-     CPUBreakpoint *wp_hit = cs->watchpoint_hit;
-diff --git a/target/xtensa/helper.c b/target/xtensa/helper.c
-index 0db5502287..02627ada7c 100644
---- a/target/xtensa/helper.c
-+++ b/target/xtensa/helper.c
-@@ -219,7 +219,7 @@ static uint32_t check_hw_breakpoints(CPUXtensaState *env)
-     return 0;
- }
- 
--void xtensa_breakpoint_handler(CPUState *cs)
-+void xtensa_breakpoint_handler(CPUState *cs, CPUBreakpoint *hit)
- {
-     CPUXtensaState *env = cpu_env(cs);
- 
+-    /* Triggers must not match or fire while in Debug Mode. */
+-    if (env->debug_mode) {
+-        return;
+-    }
+-
+     if (cs->watchpoint_hit) {
+         if (cs->watchpoint_hit->flags & BP_CPU) {
+             do_trigger_action(env, DBG_ACTION_BP);
 -- 
 2.53.0
 
