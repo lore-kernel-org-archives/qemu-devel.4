@@ -1,86 +1,91 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBF9B606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 07:46:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EFCA606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:09:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Y7JdCuUs
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cVKd4JFs
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfuYk-0000Aq-DL; Tue, 22 Dec 2026 02:45:22 -0500
+	id 1xfuvM-0004tE-2t; Tue, 22 Dec 2026 03:08:44 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
- id 1xfuYW-0008Si-D9
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 02:45:13 -0500
-Received: from mail-ed1-x534.google.com ([2a00:1450:4864:20::534])
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xfuvJ-0004su-Ta
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 03:08:41 -0500
+Received: from mail-pg1-x529.google.com ([2607:f8b0:4864:20::529])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <mohamed.mediouni@linaro.org>)
- id 1xfuYT-0003GZ-Sl
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 02:45:07 -0500
-Received: by mail-ed1-x534.google.com with SMTP id
- 4fb4d7f45d1cf-6d27e65e629so836600a12.0
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 23:45:03 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xfuvI-0001wx-3M
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 03:08:41 -0500
+Received: by mail-pg1-x529.google.com with SMTP id
+ 41be03b00d2f7-cc751eddf25so349990a12.3
+ for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 00:08:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797925502; x=1798530302; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=XUebvfLw7xqimWSePbwIKBnwbxsT464qKg9O4gOd0+A=;
- b=Y7JdCuUsXAtgBOADLU3bdbKc1LGJrF6tuvHFwrP2EasZgaugyt6QRAVGpei5llgFwZ
- Tu6PFymJZR6ERUiCRfmBUZC4yjfhPyE1u0FLwfP77+R5LsKq3ht1gwDqVyJRnDhUBqxp
- domhWFOCJpbMGdG6xW7dPgyEriPRNDe9q50WNuBC7t19ibt982JQ/eKT9aadjQ1YfyMz
- qd/GhbFn2tRmkjlqBZRNzpBapOre3sN4TIhAbbHcRccFuLLWQCm0UKreZs+8Pnkjmo7D
- bNVaca+mo8DCKUW2fuS5GXypDQO8tiaY1sgjOKjnYakXDsS445lINi/7+CUeXaLewmXd
- HoIw==
+ d=linaro.org; s=google; t=1797926918; x=1798531718; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=YfVIc+HhPlXq0bRqih2/gLTtFS/jVnFhNCDuW33BI8E=;
+ b=cVKd4JFsindFBvx2/lGyjIiKNWQlYDvRpj1kHTqX2PvbtsDqrjq6cjyp/8sdR7D5Ii
+ uVmTjJNbS4kQszSe2hpEHmVptJav8rManIyg7kzWxiHe0zeHf6xIse6tmcoXKdFyzUjM
+ s8bOCVeUIxxZ6+oVj13/i1EE+socw+SNudA8A+yJ4yf7YSaaCNYjN4iA2usDz/SBkskt
+ bJoc8hpGBLiLOPZo+GPfwT5Q/bYqQqmJ9qRET1j+6v/qpi4BtPVMdEorpwf9livNruo7
+ ZEzGJmUFuXN/rXkQ9YVK7VhdlyX1RuxXvWUf+/0Tgltb/aShl2fg73oJzs8ON2Spp8ov
+ updQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797925502; x=1798530302;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=1e100.net; s=20260707; t=1797926918; x=1798531718;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=XUebvfLw7xqimWSePbwIKBnwbxsT464qKg9O4gOd0+A=;
- b=GNjQd9yEULkfUv2kjDXSapiIzHy2vwuqwv+RAFqkdj6GoOGq24fCVNaQ7o6M2EpbSP
- yOXZKLUz9MtyO5QQwJXDJaSIiak6tfkjDpb80Je5cTN/ogzvybgubRQvwk5ip8drNePW
- 0FavKmOoJ14AB2nwmLixgBToPEem5KEzMt4Urvn7baRqYdOcPWEK6GEgSYkHTg1tkhph
- gJTBxWfOzkV2K+UkYo83ykqwpGo7sB0iIt7OUiQE4TX9KaETUp32JFDNROuzRrC4hSwO
- 5WhF+BNatXiULYKgXmiafC9MCh/dgaU/yTX6FDBpxzNRsQKKL6hXTZQmJp8O/Y8Iheda
- yGoQ==
-X-Gm-Message-State: AB4q+uGoDmaEJIWTG/U9aXARq/6HH+dDP/tnAVojb16OVx/sVln+zYbC
- zSMoCdXINxduLbq77ISJ2X+vmCCnqJznBrgSx6tQGTvVUPTEq4mh6g1E363gjvO41dk98inCFXR
- ImSi3dRs=
-X-Gm-Gg: AZFdTZeMS8h6QuCpP7T4ZePOOWa5vYzomxV0fvRQTTSQft8orzXeU+v74h1bXeNvl2v
- LUnN4YokpZkULHJ2LCjoBHV32TYmUlffYYU+U6SWsnWYELXX6xxiIBkK1wls2EIVsLMcwd7iV6H
- x1fZW3u1ib8R0OrM4r5+8guWU882bErVAkzRh4+HphD2hBmf4CMS2/BjcAkw9R4okjX5cm7lk8T
- 4E3QDJY7aEBHrPsnSV1GTalJqpal9l2VeVEY/GLmF4d7Uj00buuqa2zu31diShq6BdyR7U+lbh7
- Vk0+bfJyZy5DN68k9Ld0vt/EKtz8zhl4FE1aMvw50JU8I/e1EmDH0zQKqYnRTxujOsIHn+31qEp
- 9GcVV6jAnrwczw2JjGJqsQfucrVjW41psDbT7cYIbh9v3uTmggeXuFIE3ARJapNc8mowKG75YWZ
- +yqxTdQZQDfbvcTm3olKD5kgo3pCBwyfaU+0w4QYJHb3VktjDeKXR7zqiZ4uZxzrbG6jTkFCa47
- bqAPPWlVLlEdY1csnaRvuIndgi28VuzPicqIo6geUaiOeClBBFxELGvY6GWp2YZU90hAh1EBuRg
- NkQQpY9LEK9PzhtVz216+3LVGS8nrCHXWoQw9TiPRugfskj2QvxKixfOBK9sBoTVEAkUcgCtgXo
- VXwY6aYrTvhf+JFr9muYt7heZPum3tFmX0yXBJG6mOcCxhkLpT+n+wz/M177S7sS5SY7MFb7vlx
- +mmCv1iZw4ICpZgiLdX9vUtuRBdte6e/94Gn+6x0sP+KSMDwopjC4=
-X-Received: by 2002:a17:907:9488:b0:c54:cfb7:892d with SMTP id
- a640c23a62f3a-c59ea82c13fmr73259766b.32.1797925502242; 
- Mon, 21 Dec 2026 23:45:02 -0800 (PST)
-Received: from localhost.localdomain ([46.189.47.18])
+ bh=YfVIc+HhPlXq0bRqih2/gLTtFS/jVnFhNCDuW33BI8E=;
+ b=pN8iM/ntknkf+0SH6FskE4xy83NpR0rDMq6/nC32ZkTWkUcQnG3T8OQflwDz767s3E
+ b0ba6Le0njMuyFkzaIvHb835I0QGMTRfcKZrZVpOAZGsZnLJsounBbaNFe+PQbE/Drle
+ z5NMnQBusxOX4Zo6e7CzVeW01mpOTtn7R/mDi8NyVxwFPUxIthA6d6y6BQwtmd/nJjNQ
+ JJ3qCF8mrDKo2aroHiMdDhs2q00VZUzqMRTaD38E9ufaUjlTNa6jn4OFAd8lNrk0wmFn
+ nTCyXY/XF6gtuttIZFWYL6HImz7UAzo8Th3yVZWTMTAUp20zTM6zAW1zky486B2o/wfQ
+ nBXA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErG/I5Qsqm7WCFms2W5ey9YKp6MwSc9QDjUnNDawsAVGSnNB4xLBR158+wqhCPa8/p1tNDpNsi9/7b5B@nongnu.org
+X-Gm-Message-State: AB4q+uHzcJm104DAadBxMT+0vw47HLDhQsTlhctkRcUP7AzTLO7pMvLE
+ kA/tKNpcQMSiUGQqPWgR1RZdF+3v0YQIKgIR9aybrlCy8C72vfF8p0mXeiE5K4vTzRY=
+X-Gm-Gg: AZFdTZcc7MTAxWX1xer3usG811sICtV7U/uxDS40yE/O5ZlKsYo9/wiEIBsLdiW4e2E
+ hjuH6Gbmgn6YANqbum2HGzWH2S6QbFJKHFGzUTXvODynFB29QdBCm5sZ9ZubpyLOb/dfT2u+aGZ
+ MK0VUC8KuXfMij/qBxlrYFx6Q4O6BPei3RWfy2E/MDK7QpWZl3eLBfqwKzY+8/9n6VOVb8+t8/H
+ piKgy1MQcQ4R0PyRQ6b8X0+QAFOQApCYq7ltE5f9sdyeL9g9/xD1GI8MKvb0B31fLl3JP7Aybkq
+ BdgrAnL9SpfM5dMhcVl9E/gYFxQZsrKFumIZt3L61TlwIecjUa21mWYLaai9Cj2h/SsSLBSdzri
+ ukwZBnQNj1ljFUfkY16oPuPRr4IUIa+FsHtUkXIz/2xFkWWuiorGMeO+oBEoNpALZIE97dxHB9f
+ XE0gylq9TpBYysMkCQSVCxz0YNZ5P7ZJ2nktHTeF1Hy3AALtvCNcu2xJFNOFcI2yWpjd+9QMetO
+ dzVygF+L9qqPfR523CjVTz/J9P7BQONfbd2pqduOJaO6jwFolFDHMXOLKIEmdwvJGdDUYgPqBhU
+ lVn0xlVH/7yr4nxeoe44rEgp6ZZf2WxWigpha6viVBJkyegheerSdFk8t0isgcItpcMmnrKwTWh
+ rPyKhiB+AlU/xevI=
+X-Received: by 2002:a17:90b:384e:b0:3bb:c2b3:2f7 with SMTP id
+ 98e67ed59e1d1-3bbc2b30314mr1010224a91.3.1797926917901; 
+ Tue, 22 Dec 2026 00:08:37 -0800 (PST)
+Received: from [192.168.10.140] ([180.233.125.199])
  by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c599a5cb4bcsm224748166b.25.2026.12.21.23.45.01
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Mon, 21 Dec 2026 23:45:01 -0800 (PST)
-From: Mohamed Mediouni <mohamed.mediouni@linaro.org>
-To: qemu-devel@nongnu.org
-Cc: Phil Dennis-Jordan <phil@philjordan.eu>,
- Roman Bolshakov <rbolshakov@ddn.com>, Wei Liu <wei.liu@kernel.org>,
- Mohamed Mediouni <mohamed.mediouni@linaro.org>
-Subject: [PATCH v2] target/i386: emulate: fix translate_res_to_error_code
-Date: Tue, 22 Dec 2026 08:45:00 +0100
-Message-ID: <20261222074500.84259-1-mohamed.mediouni@linaro.org>
-X-Mailer: git-send-email 2.54.0
+ 98e67ed59e1d1-3bb815599a7sm9438091a91.5.2026.12.22.00.08.35
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 22 Dec 2026 00:08:37 -0800 (PST)
+Message-ID: <9e18ab32-a785-477d-9a2f-77d87c8f9989@linaro.org>
+Date: Tue, 22 Dec 2026 19:08:32 +1100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::534;
- envelope-from=mohamed.mediouni@linaro.org; helo=mail-ed1-x534.google.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] target/i386: emulate: fix translate_res_to_error_code
+To: Mohamed Mediouni <mohamed.mediouni@linaro.org>, qemu-devel@nongnu.org
+Cc: Phil Dennis-Jordan <phil@philjordan.eu>,
+ Roman Bolshakov <rbolshakov@ddn.com>, Wei Liu <wei.liu@kernel.org>
+References: <20261222074500.84259-1-mohamed.mediouni@linaro.org>
+From: Richard Henderson <richard.henderson@linaro.org>
+Content-Language: en-US
+In-Reply-To: <20261222074500.84259-1-mohamed.mediouni@linaro.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::529;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pg1-x529.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -99,40 +104,44 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-MMUTranslateResult is an enum of consecutive values, not a set
-of bitmasks.
----
- target/i386/emulate/x86_mmu.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+On 12/22/26 18:45, Mohamed Mediouni wrote:
+> MMUTranslateResult is an enum of consecutive values, not a set
+> of bitmasks.
+> ---
+>   target/i386/emulate/x86_mmu.c | 4 ++--
+>   1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/target/i386/emulate/x86_mmu.c b/target/i386/emulate/x86_mmu.c
+> index 8d4371467f..26de056aee 100644
+> --- a/target/i386/emulate/x86_mmu.c
+> +++ b/target/i386/emulate/x86_mmu.c
+> @@ -244,13 +244,13 @@ static int translate_res_to_error_code(MMUTranslateResult res, bool is_write, bo
+>       if (is_user) {
+>           error_code |= PG_ERROR_U_MASK;
+>       }
+> -    if (!(res & MMU_TRANSLATE_PAGE_NOT_MAPPED)) {
+> +    if (res != MMU_TRANSLATE_PAGE_NOT_MAPPED) {
+>           error_code |= PG_ERROR_P_MASK;
+>       }
+>       if (is_write) {
+>           error_code |= PG_ERROR_W_MASK;
+>       }
+> -    if (res & MMU_TRANSLATE_INVALID_PT_FLAGS) {
+> +    if (res == MMU_TRANSLATE_INVALID_PT_FLAGS) {
+>           error_code |= PG_ERROR_RSVD_MASK;
+>       }
+>       return error_code;
 
-diff --git a/target/i386/emulate/x86_mmu.c b/target/i386/emulate/x86_mmu.c
-index 8d4371467f..26de056aee 100644
---- a/target/i386/emulate/x86_mmu.c
-+++ b/target/i386/emulate/x86_mmu.c
-@@ -244,13 +244,13 @@ static int translate_res_to_error_code(MMUTranslateResult res, bool is_write, bo
-     if (is_user) {
-         error_code |= PG_ERROR_U_MASK;
-     }
--    if (!(res & MMU_TRANSLATE_PAGE_NOT_MAPPED)) {
-+    if (res != MMU_TRANSLATE_PAGE_NOT_MAPPED) {
-         error_code |= PG_ERROR_P_MASK;
-     }
-     if (is_write) {
-         error_code |= PG_ERROR_W_MASK;
-     }
--    if (res & MMU_TRANSLATE_INVALID_PT_FLAGS) {
-+    if (res == MMU_TRANSLATE_INVALID_PT_FLAGS) {
-         error_code |= PG_ERROR_RSVD_MASK;
-     }
-     return error_code;
--- 
-2.54.0 (Apple Git-157)
+switch statement on the enum?
+Is this really handling MMU_TRANSLATE_GPA_* correctly?
 
+
+r~
 
