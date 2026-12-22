@@ -1,85 +1,86 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B86E7606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 11:10:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA4DE606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 11:10:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IzE/CHHF
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=WVmbI/HN
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfxj9-000889-AC; Tue, 22 Dec 2026 06:08:19 -0500
+	id 1xfxj4-0007YL-5Z; Tue, 22 Dec 2026 06:08:14 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxit-0006Vt-5n
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 06:08:03 -0500
-Received: from mail-dy1-x1334.google.com ([2607:f8b0:4864:20::1334])
+ id 1xfxib-0005eI-UP
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 06:07:47 -0500
+Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxiq-0004Y6-Cp
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 06:08:02 -0500
-Received: by mail-dy1-x1334.google.com with SMTP id
- 5a478bee46e88-38adaf3b69aso652303eec.0
- for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 03:07:59 -0800 (PST)
+ id 1xfxiY-00018V-8U
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 06:07:45 -0500
+Received: by mail-dy1-x132f.google.com with SMTP id
+ 5a478bee46e88-386bd881d39so1336081eec.1
+ for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 03:07:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797937679; x=1798542479; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797937661; x=1798542461; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=h45JZLqbPlgDg0fBk7DPgQ3AnfHDueBzIIYm2hQQnxo=;
- b=IzE/CHHFdNakYBQXmZJujj/YzKguBWAdclxLMSfvHWC2AWfdlTknF51/7W4Le3tSTO
- NGyYeGwjUscf7iTOrTIdzxxR2qdBNTf9no8k/WzVkFNkByuXSbZJTPYBBriMJfN5rIaC
- RB8XKOM79k6I6PEXHH+f7uNFprJFHACsF8qcb1DFRY6LZOUr7cohAOs7I0kSCtv7o9yd
- /NLUXnzofPg2L1PB0moaIyoP5pFbQkOOqsUQqyjLuAZOP7QXhSuUFOoYLxlWL9hWA1U4
- wNXEubjpBhF7y9dTcK7VsFDtcbdPh4dDMOw7HzfyE5PPmMmGyqGsXBTo2Mtu/sZKFhck
- HIow==
+ bh=Vp6N7kbI6/SCLtIaieo9FIWyw07e5GGtiAoKxRLlzC0=;
+ b=WVmbI/HNNDJCdyyVFJrxc4jLGoQHlZnMp27vlMPzLbm8jNXUwZbJpelxRlhbhYJ+UA
+ Si1WBd91SOUJXxh8qbJf7LMHVtAiZYNwV+20iMKjQmwaTypxzyqZ/rmwbTtSgaXbWbcD
+ Z8TwyGXWE9MXz4SZsXj45MbQzsMRRSlZBZnH1WugEtxg+ioHXVabZ4Tqb6tf/RtGqcez
+ A/FlNQaei93SNFK94U6rs/DIzgbv4xsda1RwhqGWlI22FWumneNSKzu4muNkboDptvBN
+ ningEKM5lHWNAbtOU3VCysqEuIYZWX9UlWU6kv5ke6Dd4tkoaeUN2JoZrNOFqP3SqyHC
+ oQlg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797937679; x=1798542479;
+ d=1e100.net; s=20260707; t=1797937661; x=1798542461;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=h45JZLqbPlgDg0fBk7DPgQ3AnfHDueBzIIYm2hQQnxo=;
- b=b9+RvHb012ZG5L2M3xLkZ0+hTcO9gRGtdU3jfFpwuNB7AJoauyXNZdyzzduf+6S9fL
- Pgw0c+K2AFRrkAWItpvbxCAPOzcx/W3ed+/4XtKaQhzIlZ9mahv56LT8SzJ/K2IV+duH
- Ka5U7cVXurY//3pAh25pUKiFTzMfxAgdGAQ8Y4eB7aZ3K/133vlbQuric+Z/Dq6akqK3
- VMPIHzQVofmTX6JF2VNqu/LfZ444yVx52u1LBgkNAamfSjXi7cULeDkp3RZxQDDOwQ5r
- JoGUVa4EncPi1Imq2DOiiMqd0kn6IoVJD7n+alMlbxAh+mTbp2tHgwpU+b1y/K1qgsP7
- h0eA==
-X-Gm-Message-State: AB4q+uE0i6r3NcUQ9zqjfsg0y/uxZcigcnTs5ZQzY4LFxMFnjUl7z9XN
- 9MrD2MDrJ8794LF2yuT1D2HtNVbngnvr+VRg1et+GS7zcyKVPBkYx5KMPAQoehLaPqw1KbrWJor
- ln9lcuH8=
-X-Gm-Gg: AZFdTZeWwHPyKZDOiGFBCCNIid/ooBiKGMIBmyparGEPJTHc0vt/VhfLfiPPFMLY+iG
- vqiLbYZC22K/DKRD14R6cvst64qNCpBgKkSSG5Dd4gb4M3CVxlAI+adsozfbzIyoz4bM3KXuzfd
- 0CiDsjfTvzmlznZWqf0jmxbngosodjVS4yUq0j/V/R6O7JciHcZWCmw2FXJcpvIF7avUt6O9N8q
- nLGVZRy5DNv71bK3qnGVJcmDDVJv0TbLzCC0hI/xgfXjPxEPvUZvUM+CY78srai1+Yk99zsIxSu
- z7ALACB92oVbP2aZ92kKiE1hL1/DFmqT8hCtBIkwhOF8xIsAAFzpJ9LX7VrVFLt+/PRSEgGzHL3
- Z0Fltfp+BSbqgBERdroqgSO/CXdIW8DhzxVyDVxRDN2dz9+oAJO1WvZ39cF22L3e+h4Nm1MlLBk
- Nr1t11BRoAWia4Ni9hti7qFPszvdzCeLt5QLISmYvQ/HLt/HkU5Jou0yQNoS0jx7zoHDJrYTjdz
- X5Y2BawPCzzSX4FPNxqS8GqndwrC42ed2D2KhPXx7ALvd4P0AwBdr0j712qU9OnsOEhMirDBLZu
- 2C+VbV/6SZL9eNjDnUvUki8tiHS88gyxkaoi0RiYEM7vuR+i4zoN4ys=
-X-Received: by 2002:a05:693c:a794:20b0:385:3595:5e87 with SMTP id
- 5a478bee46e88-38b182a9ed4mr1524626eec.16.1797937678659; 
- Tue, 22 Dec 2026 03:07:58 -0800 (PST)
+ bh=Vp6N7kbI6/SCLtIaieo9FIWyw07e5GGtiAoKxRLlzC0=;
+ b=MexfEoV29TUZc5jA9bznWoL6mWaEGBmlVVX2YSNjHr9mRpFWRn7nL5xGU3sjAUfD0M
+ gVow+fUktz7NnBsuWm3sfuyej61foBQm84csj+LZH9s+U+UdFaE7MHI9WJx/l0hn5RPA
+ njdbpFPgAKAwlbHF9gtf6mpXITNBeDwhM28Pa/mEPSnZQ9nq2t2zQ8y9toL1BDm+WRZz
+ BxIhMPzGzrSsMC1XfcxRkcWcpKEAJ+9xcUUGKz5hVFBOa3D8LBOieGIGP2CB+gYYReNm
+ 1HNNTfhxa68lZZLCYrXInODtPz/mrvBhDZXGIjuRL5M0EEY2Qg+pjXycXO5YvimKPdgG
+ 0MqA==
+X-Gm-Message-State: AB4q+uEKLIEkZd3n/nMz+cVPe/gVQLq+JZSZNkZUEwplWXsfi+tjPgfp
+ wLFZzTqiYuLq11uVBInUmuDj4tNljUULPYDv0S71g8/8qwdJBI1DEn57BaOzAl3oEJ7igHL5FqV
+ qAZOHphE=
+X-Gm-Gg: AZFdTZfVKgdA/hcF5HeIYljWxWTJrWyMup0ItnFGF4n0Ku4WoA76wvfuUOzgAAHbOoH
+ liLpigcmOSpEDqYXV4ReHG/nEfrieN1owdhogN7r7W20HBAKioQmV1mkbkqzoe5JvTQwpyMMEQr
+ 05IGHxJ5wOgbbWR/siEQFPI+wo9VcXbUs+XxG7jbADlRkDhzw/9qbiOh6/wqJ71OF3KL1oF8cNg
+ 8a8uoMANmOtTMNQOeJkgdmYErye9HyiBjj7rQHS9yvIUkjZA79D4p2/+lUcQ5EI+Hq8bdqLJq/W
+ JsMMZO0mVYMuDhjxQhHknDG4N1nB2MOGvywbBijLPf6Spe2c1Cu5xq9uDGJW7/EUSCYM/uPTwUe
+ 5N7I+iA4zNawWNeu54UcfSJTipZNX7kSKhn5gOd2gcl6z/jN9GXNPdwcjtfQKsIMeWZxrBhDrkN
+ Y9r90jbzP4v0aknRpbeWk1xKi8yCc/I2Br5xHBb5oLHpQp9S2Ii+Z1rgJJAM4/6vj3ZouOA1duc
+ 3UdBxBZ8IxvrbiQH2WCCEnFMdLr2wGom70U8gmXyZJr7g8zx+fL+FeWZ/ETpj/NYzcOxjpcagpO
+ Dxc1bgdFravj9ZXZvFDfowuv2SzPHeT7nqEPVIX1ye0BDhNNpPFJ/dFw4IILs2aWbt6AwWjEn06
+ 9
+X-Received: by 2002:a05:7301:1e48:b0:389:9cff:a14 with SMTP id
+ 5a478bee46e88-38b145b4d1bmr2582451eec.0.1797937660575; 
+ Tue, 22 Dec 2026 03:07:40 -0800 (PST)
 Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a36687fsm32552070eec.20.2026.12.22.03.07.55
+ 5a478bee46e88-38a9a36687fsm32552070eec.20.2026.12.22.03.07.37
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 03:07:58 -0800 (PST)
+ Tue, 22 Dec 2026 03:07:40 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, qemu-ppc@nongnu.org, qemu-riscv@nongnu.org,
  qemu-s390x@nongnu.org, jcmvbkbc@gmail.com
-Subject: [PATCH v4 50/52] accel/tcg: Change tlb_flush_range_* to use start/last
-Date: Tue, 22 Dec 2026 22:01:33 +1100
-Message-ID: <20261222110135.3769238-51-richard.henderson@linaro.org>
+Subject: [PATCH v4 45/52] target/arm: Simplify v6 watchpoints
+Date: Tue, 22 Dec 2026 22:01:28 +1100
+Message-ID: <20261222110135.3769238-46-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261222110135.3769238-1-richard.henderson@linaro.org>
 References: <20261222110135.3769238-1-richard.henderson@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1334;
- envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1334.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::132f;
+ envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x132f.google.com
 X-Spam_score_int: 4
 X-Spam_score: 0.4
 X-Spam_bar: /
@@ -106,285 +107,288 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Plugs a hole in the API by which one cannot flush the
-entire address space with one range.  There are only a
-few users, so it's easy to update them all at once.
+Rather than use arm_adjust_watchpoint_address, delay the
+interpretation of BAS until the check_watchpoint hook so
+that we use the current value of SCTLR.B.
 
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- include/exec/cputlb.h             | 22 +++++++++----------
- accel/tcg/cputlb.c                | 35 ++++++++++++++++++-------------
- target/arm/tcg/tlb-insns.c        | 23 ++++++++++----------
- target/hppa/mem_helper.c          |  3 +--
- target/loongarch/tcg/tlb_helper.c |  5 +++--
- target/ppc/mmu_helper.c           |  4 ++--
- 6 files changed, 49 insertions(+), 43 deletions(-)
+ target/arm/internals.h    |   5 --
+ target/arm/cpu.c          |   1 -
+ target/arm/debug_helper.c |  12 +++
+ target/arm/tcg/cpu-v7m.c  |   1 -
+ target/arm/tcg/debug.c    | 159 ++++++++++++++++++++++++--------------
+ 5 files changed, 114 insertions(+), 64 deletions(-)
 
-diff --git a/include/exec/cputlb.h b/include/exec/cputlb.h
-index f7f7020382..62aafa330f 100644
---- a/include/exec/cputlb.h
-+++ b/include/exec/cputlb.h
-@@ -208,22 +208,22 @@ void tlb_flush_page_bits_by_mmuidx_all_cpus_synced(CPUState *cpu, vaddr addr,
- /**
-  * tlb_flush_range_by_mmuidx
-  * @cpu: CPU whose TLB should be flushed
-- * @addr: virtual address of the start of the range to be flushed
-- * @len: length of range to be flushed
-+ * @start: virtual address of the start of the range to be flushed
-+ * @last: virtual address of the end of the range to be flushed, inclusive
-  * @idxmap: bitmap of mmu indexes to flush
-  * @bits: number of significant bits in address
-  *
-- * For each mmuidx in @idxmap, flush all pages within [@addr,@addr+@len),
-+ * For each mmuidx in @idxmap, flush all pages within [@start,@last]
-  * comparing only the low @bits worth of each virtual page.
-  */
--void tlb_flush_range_by_mmuidx(CPUState *cpu, vaddr addr,
--                               vaddr len, MMUIdxMap idxmap,
-+void tlb_flush_range_by_mmuidx(CPUState *cpu, vaddr start,
-+                               vaddr last, MMUIdxMap idxmap,
-                                unsigned bits);
+diff --git a/target/arm/internals.h b/target/arm/internals.h
+index c364947aea..ac12b0c472 100644
+--- a/target/arm/internals.h
++++ b/target/arm/internals.h
+@@ -697,11 +697,6 @@ bool arm_debug_check_breakpoint(CPUState *cs, CPUBreakpoint *bp);
+ /* Callback function for checking if a watchpoint should trigger. */
+ bool arm_debug_check_watchpoint(CPUState *cs, CPUBreakpoint *wp);
  
- /* Similarly, with broadcast and syncing. */
- void tlb_flush_range_by_mmuidx_all_cpus_synced(CPUState *cpu,
--                                               vaddr addr,
--                                               vaddr len,
-+                                               vaddr start,
-+                                               vaddr last,
-                                                MMUIdxMap idxmap,
-                                                unsigned bits);
- #else
-@@ -267,14 +267,14 @@ tlb_flush_page_bits_by_mmuidx_all_cpus_synced(CPUState *cpu, vaddr addr,
-                                               MMUIdxMap idxmap, unsigned bits)
- {
- }
--static inline void tlb_flush_range_by_mmuidx(CPUState *cpu, vaddr addr,
--                                             vaddr len, MMUIdxMap idxmap,
-+static inline void tlb_flush_range_by_mmuidx(CPUState *cpu, vaddr start,
-+                                             vaddr last, MMUIdxMap idxmap,
-                                              unsigned bits)
- {
- }
- static inline void tlb_flush_range_by_mmuidx_all_cpus_synced(CPUState *cpu,
--                                                             vaddr addr,
--                                                             vaddr len,
-+                                                             vaddr start,
-+                                                             vaddr last,
-                                                              MMUIdxMap idxmap,
-                                                              unsigned bits)
- {
-diff --git a/accel/tcg/cputlb.c b/accel/tcg/cputlb.c
-index 8829d363b4..1e60bd3f72 100644
---- a/accel/tcg/cputlb.c
-+++ b/accel/tcg/cputlb.c
-@@ -727,13 +727,12 @@ static void tlb_flush_range_by_mmuidx_async_1(CPUState *cpu,
-     g_free(d);
- }
+-/* Adjust addresses (in BE32 mode) before testing against watchpoint
+- * addresses.
+- */
+-vaddr arm_adjust_watchpoint_address(CPUState *cs, vaddr addr, int len);
+-
+ /* Callback function for when a watchpoint or breakpoint triggers. */
+ void arm_debug_excp_handler(CPUState *cs, CPUBreakpoint *hit);
  
--void tlb_flush_range_by_mmuidx(CPUState *cpu, vaddr addr,
--                               vaddr len, MMUIdxMap idxmap,
--                               unsigned bits)
-+void tlb_flush_range_by_mmuidx(CPUState *cpu, vaddr start, vaddr last,
-+                               MMUIdxMap idxmap, unsigned bits)
- {
-     TLBFlushRangeData d = {
--        .start = addr & TARGET_PAGE_MASK,
--        .last = (addr + len - 1) & TARGET_PAGE_MASK,
-+        .start = start & TARGET_PAGE_MASK,
-+        .last = last & TARGET_PAGE_MASK,
-         .idxmap = idxmap,
-         .bits = bits,
-     };
-@@ -751,7 +750,7 @@ void tlb_flush_range_by_mmuidx(CPUState *cpu, vaddr addr,
-      * this devolves to tlb_flush_page.
-      */
-     if (d.start == d.last && bits >= target_long_bits()) {
--        tlb_flush_page_by_mmuidx(cpu, addr, idxmap);
-+        tlb_flush_page_by_mmuidx(cpu, start, idxmap);
-         return;
-     }
+diff --git a/target/arm/cpu.c b/target/arm/cpu.c
+index dde03ffdd6..8326262dfc 100644
+--- a/target/arm/cpu.c
++++ b/target/arm/cpu.c
+@@ -2636,7 +2636,6 @@ static const TCGCPUOps arm_tcg_ops = {
+     .do_interrupt = arm_cpu_do_interrupt,
+     .do_transaction_failed = arm_cpu_do_transaction_failed,
+     .do_unaligned_access = arm_cpu_do_unaligned_access,
+-    .adjust_watchpoint_address = arm_adjust_watchpoint_address,
+     .debug_check_watchpoint = arm_debug_check_watchpoint,
+     .debug_check_breakpoint = arm_debug_check_breakpoint,
+ #endif /* !CONFIG_USER_ONLY */
+diff --git a/target/arm/debug_helper.c b/target/arm/debug_helper.c
+index 2c3a56c7d5..086043cf5e 100644
+--- a/target/arm/debug_helper.c
++++ b/target/arm/debug_helper.c
+@@ -362,6 +362,18 @@ static void dbgwcr_write(CPUARMState *env, const ARMCPRegInfo *ri,
+     ARMCPU *cpu = env_archcpu(env);
+     int i = ri->crm;
  
-@@ -761,18 +760,20 @@ void tlb_flush_range_by_mmuidx(CPUState *cpu, vaddr addr,
- void tlb_flush_page_bits_by_mmuidx(CPUState *cpu, vaddr addr,
-                                    MMUIdxMap idxmap, unsigned bits)
- {
--    tlb_flush_range_by_mmuidx(cpu, addr, TARGET_PAGE_SIZE, idxmap, bits);
 +    /*
-+     * The implementation above only cares about the page of @last,
-+     * so we don't need to find the end of the page for @addr.
++     * Bits [7:4] of BAS are RAZ/WI if an 8-bit field is not supported.
++     * This is always true of v6 debug.
++     * As an IMPLEMENTATION DEFINED choice, we always implement the 8-bit
++     * field with ARMv7 cpus.
++     * This is never true of v8 debug.
++     * The Linux kernel will probe for 4 or 8-bit by writing all 1's.
 +     */
-+    tlb_flush_range_by_mmuidx(cpu, addr, addr, idxmap, bits);
++    if (!arm_feature(env, ARM_FEATURE_V7)) {
++        value &= ~FIELD_DP64(0, DBGWCR, BAS, 0xf0);
++    }
++
+     raw_write(env, ri, value);
+     if (tcg_enabled()) {
+         hw_watchpoint_update(cpu, i);
+diff --git a/target/arm/tcg/cpu-v7m.c b/target/arm/tcg/cpu-v7m.c
+index 3da2a2a5f7..580cc384ba 100644
+--- a/target/arm/tcg/cpu-v7m.c
++++ b/target/arm/tcg/cpu-v7m.c
+@@ -306,7 +306,6 @@ static const TCGCPUOps arm_v7m_tcg_ops = {
+     .do_interrupt = arm_v7m_cpu_do_interrupt,
+     .do_transaction_failed = arm_cpu_do_transaction_failed,
+     .do_unaligned_access = arm_cpu_do_unaligned_access,
+-    .adjust_watchpoint_address = arm_adjust_watchpoint_address,
+     .debug_check_watchpoint = arm_debug_check_watchpoint,
+     .debug_check_breakpoint = arm_debug_check_breakpoint,
+ #endif /* !CONFIG_USER_ONLY */
+diff --git a/target/arm/tcg/debug.c b/target/arm/tcg/debug.c
+index d705f7aef2..1dec39c0bf 100644
+--- a/target/arm/tcg/debug.c
++++ b/target/arm/tcg/debug.c
+@@ -365,6 +365,31 @@ bool arm_debug_check_breakpoint(CPUState *cs, CPUBreakpoint *bp)
+     return bp_wp_matches(cpu, env->cp15.dbgbcr[bp->id], arm_current_el(env));
  }
  
- void tlb_flush_range_by_mmuidx_all_cpus_synced(CPUState *src_cpu,
--                                               vaddr addr,
--                                               vaddr len,
--                                               MMUIdxMap idxmap,
--                                               unsigned bits)
-+                                               vaddr start, vaddr last,
-+                                               MMUIdxMap idxmap, unsigned bits)
++static bool arm_debug_check_watchpoint_v6(CPUARMState *env, CPUBreakpoint *wp)
++{
++    uint32_t wcr = env->cp15.dbgwcr[wp->id];
++    uint32_t bas = FIELD_EX64(wcr, DBGWCR, BAS) & 0xf;
++
++    /* Create a mask of the bytes touched by the access. */
++    uint32_t hitlen = wp->hitlast - wp->hitaddr + 1;
++    uint32_t hitmask = MAKE_64BIT_MASK(wp->hitaddr & 3, hitlen);
++
++    /* With BE-32, the interpretation of BAS is inverted.  */
++    if (arm_sctlr_b(env)) {
++        bas = revbit8(bas) >> 4;
++    }
++
++    hitmask &= bas;
++    if (!hitmask) {
++        return false;
++    }
++
++    /* Update hit to the first byte matched. */
++    wp->hitaddr = wp->itree.start + ctz32(hitmask);
++    wp->hitlast = wp->hitaddr;
++    return true;
++}
++
+ bool arm_debug_check_watchpoint(CPUState *cs, CPUBreakpoint *wp)
  {
-     TLBFlushRangeData d = {
--        .start = addr & TARGET_PAGE_MASK,
--        .last = (addr + len - 1) & TARGET_PAGE_MASK,
-+        .start = start & TARGET_PAGE_MASK,
-+        .last = last & TARGET_PAGE_MASK,
-         .idxmap = idxmap,
-         .bits = bits,
-     };
-@@ -790,7 +791,7 @@ void tlb_flush_range_by_mmuidx_all_cpus_synced(CPUState *src_cpu,
-      * this devolves to tlb_flush_page.
+     /*
+@@ -380,7 +405,13 @@ bool arm_debug_check_watchpoint(CPUState *cs, CPUBreakpoint *wp)
       */
-     if (d.start == d.last && bits >= target_long_bits()) {
--        tlb_flush_page_by_mmuidx_all_cpus_synced(src_cpu, addr, idxmap);
-+        tlb_flush_page_by_mmuidx_all_cpus_synced(src_cpu, start, idxmap);
-         return;
-     }
+     int access_el = wp->hitattrs.user ? 0 : arm_current_el(env);
  
-@@ -813,7 +814,11 @@ void tlb_flush_page_bits_by_mmuidx_all_cpus_synced(CPUState *src_cpu,
-                                                    MMUIdxMap idxmap,
-                                                    unsigned bits)
- {
--    tlb_flush_range_by_mmuidx_all_cpus_synced(src_cpu, addr, TARGET_PAGE_SIZE,
+-    return bp_wp_matches(cpu, env->cp15.dbgwcr[wp->id], access_el);
 +    /*
-+     * The implementation above only cares about the page of @last,
-+     * so we don't need to find the end of the page for @addr.
++     * For ARM v6, we need to validate the address match.
++     * After that, everyone needs to validate linked watchpoints.
 +     */
-+    tlb_flush_range_by_mmuidx_all_cpus_synced(src_cpu, addr, addr,
-                                               idxmap, bits);
++    return ((arm_feature(env, ARM_FEATURE_V7) ||
++             arm_debug_check_watchpoint_v6(env, wp)) &&
++            bp_wp_matches(cpu, env->cp15.dbgwcr[wp->id], access_el));
  }
  
-diff --git a/target/arm/tcg/tlb-insns.c b/target/arm/tcg/tlb-insns.c
-index 2966dd303b..528d49b6ed 100644
---- a/target/arm/tcg/tlb-insns.c
-+++ b/target/arm/tcg/tlb-insns.c
-@@ -819,7 +819,7 @@ static const ARMCPRegInfo tlbi_el3_cp_reginfo[] = {
+ /*
+@@ -481,46 +512,44 @@ void HELPER(exception_swstep)(CPUARMState *env, uint32_t syndrome)
+     raise_exception_debug(env, EXCP_UDEF, syndrome);
+ }
  
- typedef struct {
-     uint64_t base;
--    uint64_t length;
-+    uint64_t last;
- } TLBIRange;
- 
- static ARMGranuleSize tlbi_range_tg_to_gran_size(int tg)
-@@ -843,12 +843,12 @@ static ARMGranuleSize tlbi_range_tg_to_gran_size(int tg)
- static TLBIRange tlbi_aa64_get_range(CPUARMState *env, ARMMMUIdx mmuidx,
-                                      uint64_t value)
+-void hw_watchpoint_update(ARMCPU *cpu, int n)
++static void hw_watchpoint_update_v6(ARMCPU *cpu, int n, BreakpointFlags flags)
++{
++    /*
++     * With v6:
++     * - MASK does not exist,
++     * - BAS is 4 bits,
++     * - non-consecutive BAS bits are not yet deprecated,
++     * - BE-32 is supported, affecting interpretation of BAS.
++     * Install a 4 byte aligned watchpoint now and defer checking
++     * of the BAS bits until breakpoint hit.
++     */
++    CPUARMState *env = &cpu->env;
++    uint32_t wvr = env->cp15.dbgwvr[n] & ~3;
++    uint32_t wcr = env->cp15.dbgwcr[n];
++    uint32_t bas = FIELD_EX64(wcr, DBGWCR, BAS) & 0xf;
++
++    if (bas == 0) {
++        /* This must act as if the watchpoint is disabled */
++        return;
++    }
++
++    env->cpu_watchpoint[n] = cpu_watchpoint_insert(CPU(cpu), wvr, 4,
++                                                   flags, n);
++}
++
++static void hw_watchpoint_update_v7(ARMCPU *cpu, int n, BreakpointFlags flags)
  {
--    unsigned int page_size_granule, page_shift, num, scale, exponent;
-+    unsigned int page_size_granule, page_shift, scale, exponent;
-     /* Extract one bit to represent the va selector in use. */
-     uint64_t select = sextract64(value, 36, 1);
-     ARMVAParameters param = aa64_va_parameters(env, select, mmuidx, true, false);
--    TLBIRange ret = { };
-     ARMGranuleSize gran;
-+    uint64_t base, num, length;
+     CPUARMState *env = &cpu->env;
+     vaddr len = 0;
+     vaddr wvr = env->cp15.dbgwvr[n];
+     uint64_t wcr = env->cp15.dbgwcr[n];
+-    int mask;
+-    BreakpointFlags flags = BP_CPU | BP_STOP_BEFORE_ACCESS;
+-
+-    if (env->cpu_watchpoint[n]) {
+-        cpu_watchpoint_remove_by_ref(CPU(cpu), env->cpu_watchpoint[n]);
+-        env->cpu_watchpoint[n] = NULL;
+-    }
+-
+-    if (!FIELD_EX64(wcr, DBGWCR, E)) {
+-        /* E bit clear : watchpoint disabled */
+-        return;
+-    }
+-
+-    switch (FIELD_EX64(wcr, DBGWCR, LSC)) {
+-    case 0:
+-        /* LSC 00 is reserved and must behave as if the wp is disabled */
+-        return;
+-    case 1:
+-        flags |= BP_MEM_READ;
+-        break;
+-    case 2:
+-        flags |= BP_MEM_WRITE;
+-        break;
+-    case 3:
+-        flags |= BP_MEM_ACCESS;
+-        break;
+-    }
++    int mask = FIELD_EX64(wcr, DBGWCR, MASK);
  
-     page_size_granule = extract64(value, 46, 2);
-     gran = tlbi_range_tg_to_gran_size(page_size_granule);
-@@ -857,7 +857,8 @@ static TLBIRange tlbi_aa64_get_range(CPUARMState *env, ARMMMUIdx mmuidx,
-     if (gran != param.gran || gran == GranInvalid) {
-         qemu_log_mask(LOG_GUEST_ERROR, "Invalid tlbi page size granule %d\n",
-                       page_size_granule);
--        return ret;
-+        /* The behaviour of the insn is undefined. */
-+        return (TLBIRange) { 0, 0 };
-     }
- 
-     page_shift = arm_granule_bits(gran);
-@@ -865,12 +866,12 @@ static TLBIRange tlbi_aa64_get_range(CPUARMState *env, ARMMMUIdx mmuidx,
-     scale = extract64(value, 44, 2);
-     exponent = (5 * scale) + 1;
- 
--    ret.length = (uint64_t)(num + 1) << (exponent + page_shift);
-+    length = (num + 1) << (exponent + page_shift);
- 
-     if (param.select) {
--        ret.base = sextract64(value, 0, 37);
-+        base = sextract64(value, 0, 37);
-     } else {
--        ret.base = extract64(value, 0, 37);
-+        base = extract64(value, 0, 37);
-     }
-     if (param.ds) {
+     /*
+      * Attempts to use both MASK and BAS fields simultaneously are
+      * CONSTRAINED UNPREDICTABLE; we opt to ignore BAS in this case,
+      * thus generating a watchpoint for every byte in the masked region.
+      */
+-    mask = FIELD_EX64(wcr, DBGWCR, MASK);
+     if (mask == 1 || mask == 2) {
          /*
-@@ -880,9 +881,9 @@ static TLBIRange tlbi_aa64_get_range(CPUARMState *env, ARMMMUIdx mmuidx,
-          */
-         page_shift = 16;
-     }
--    ret.base <<= page_shift;
-+    base <<= page_shift;
- 
--    return ret;
-+    return (TLBIRange){ .base = base, .last = base + length - 1 };
+          * Reserved values of MASK; we must act as if the mask value was
+@@ -570,6 +599,49 @@ void hw_watchpoint_update(ARMCPU *cpu, int n)
+                                                    flags, n);
  }
  
- static void do_rvae_write(CPUARMState *env, uint64_t value,
-@@ -898,12 +899,12 @@ static void do_rvae_write(CPUARMState *env, uint64_t value,
-     if (synced) {
-         tlb_flush_range_by_mmuidx_all_cpus_synced(env_cpu(env),
-                                                   range.base,
--                                                  range.length,
-+                                                  range.last,
-                                                   idxmap,
-                                                   bits);
-     } else {
-         tlb_flush_range_by_mmuidx(env_cpu(env), range.base,
--                                  range.length, idxmap, bits);
-+                                  range.last, idxmap, bits);
++void hw_watchpoint_update(ARMCPU *cpu, int n)
++{
++    CPUARMState *env = &cpu->env;
++    uint64_t wcr = env->cp15.dbgwcr[n];
++    int flags = BP_CPU | BP_STOP_BEFORE_ACCESS;
++
++    if (env->cpu_watchpoint[n]) {
++        cpu_watchpoint_remove_by_ref(CPU(cpu), env->cpu_watchpoint[n]);
++        env->cpu_watchpoint[n] = NULL;
++    }
++
++    if (!FIELD_EX64(wcr, DBGWCR, E)) {
++        /* E bit clear : watchpoint disabled */
++        return;
++    }
++
++    switch (FIELD_EX64(wcr, DBGWCR, LSC)) {
++    case 0:
++        /* LSC 00 is reserved and must behave as if the wp is disabled */
++        return;
++    case 1:
++        flags |= BP_MEM_READ;
++        break;
++    case 2:
++        flags |= BP_MEM_WRITE;
++        break;
++    case 3:
++        flags |= BP_MEM_ACCESS;
++        break;
++    }
++
++    /*
++     * ARM v6 debug.  The AArch32 DBGDIDR register is deprecated
++     * under certain v8 conditions, and ID_DFR0 doesn't exist pre-v7.
++     * Cut the proverbial knot by checking cpu features.
++     */
++    if (arm_feature(env, ARM_FEATURE_V7)) {
++        hw_watchpoint_update_v7(cpu, n, flags);
++    } else {
++        hw_watchpoint_update_v6(cpu, n, flags);
++    }
++}
++
+ void hw_watchpoint_update_all(ARMCPU *cpu)
+ {
+     int i;
+@@ -689,30 +761,3 @@ void hw_breakpoint_update_all(ARMCPU *cpu)
+         hw_breakpoint_update(cpu, i);
      }
  }
- 
-diff --git a/target/hppa/mem_helper.c b/target/hppa/mem_helper.c
-index 7a316f59ea..6b09491a17 100644
---- a/target/hppa/mem_helper.c
-+++ b/target/hppa/mem_helper.c
-@@ -106,8 +106,7 @@ static void hppa_flush_tlb_ent(CPUHPPAState *env, HPPATLBEntry *ent,
-     trace_hppa_tlb_flush_ent(env, ent, ent->itree.start,
-                              ent->itree.last, ent->pa);
- 
--    tlb_flush_range_by_mmuidx(cs, ent->itree.start,
--                              ent->itree.last - ent->itree.start + 1,
-+    tlb_flush_range_by_mmuidx(cs, ent->itree.start, ent->itree.last,
-                               HPPA_MMU_FLUSH_MASK, TARGET_LONG_BITS);
- 
-     /* Never clear BTLBs, unless forced to do so. */
-diff --git a/target/loongarch/tcg/tlb_helper.c b/target/loongarch/tcg/tlb_helper.c
-index 5662b2c49a..cce1ba1083 100644
---- a/target/loongarch/tcg/tlb_helper.c
-+++ b/target/loongarch/tcg/tlb_helper.c
-@@ -129,13 +129,14 @@ static void invalidate_tlb_entry(CPULoongArchState *env, int index)
- 
-     tlb_v = pte_present(env, tlb->tlb_entry0);
-     if (tlb_v) {
--        tlb_flush_range_by_mmuidx(env_cpu(env), addr, pagesize,
-+        tlb_flush_range_by_mmuidx(env_cpu(env), addr, addr + pagesize - 1,
-                                   idxmap, TARGET_LONG_BITS);
-     }
- 
-     tlb_v = pte_present(env, tlb->tlb_entry1);
-     if (tlb_v) {
--        tlb_flush_range_by_mmuidx(env_cpu(env), addr + pagesize, pagesize,
-+        tlb_flush_range_by_mmuidx(env_cpu(env), addr + pagesize,
-+                                  addr + 2 * pagesize - 1,
-                                   idxmap, TARGET_LONG_BITS);
-     }
- }
-diff --git a/target/ppc/mmu_helper.c b/target/ppc/mmu_helper.c
-index 5a3e3a7bea..2ec065162e 100644
---- a/target/ppc/mmu_helper.c
-+++ b/target/ppc/mmu_helper.c
-@@ -734,8 +734,8 @@ static void ppcemb_tlb_flush(CPUState *cs, ppcemb_tlb_t *tlb)
-         mmu_idx <<= 2;
-     }
- 
--    tlb_flush_range_by_mmuidx(cs, tlb->EPN, tlb->size, mmu_idx,
--                              TARGET_LONG_BITS);
-+    tlb_flush_range_by_mmuidx(cs, tlb->EPN, tlb->EPN + tlb->size - 1,
-+                              mmu_idx, TARGET_LONG_BITS);
- }
- 
- void HELPER(4xx_tlbwe_hi)(CPUPPCState *env, target_ulong entry,
+-
+-#if !defined(CONFIG_USER_ONLY)
+-
+-vaddr arm_adjust_watchpoint_address(CPUState *cs, vaddr addr, int len)
+-{
+-    ARMCPU *cpu = ARM_CPU(cs);
+-    CPUARMState *env = &cpu->env;
+-
+-    /*
+-     * In BE32 system mode, target memory is stored byteswapped (on a
+-     * little-endian host system), and by the time we reach here (via an
+-     * opcode helper) the addresses of subword accesses have been adjusted
+-     * to account for that, which means that watchpoints will not match.
+-     * Undo the adjustment here.
+-     */
+-    if (arm_sctlr_b(env)) {
+-        if (len == 1) {
+-            addr ^= 3;
+-        } else if (len == 2) {
+-            addr ^= 2;
+-        }
+-    }
+-
+-    return addr;
+-}
+-
+-#endif /* !CONFIG_USER_ONLY */
 -- 
 2.53.0
 
