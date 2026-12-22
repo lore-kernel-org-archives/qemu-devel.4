@@ -1,80 +1,80 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE788606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 11:04:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13315606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 11:05:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=K7gGutra
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=l7QZhhMs
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfxe7-0003WI-UP; Tue, 22 Dec 2026 06:03:08 -0500
+	id 1xfxfM-00063d-16; Tue, 22 Dec 2026 06:04:24 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxe0-00034b-Bb
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 06:03:00 -0500
-Received: from mail-dy1-x1336.google.com ([2607:f8b0:4864:20::1336])
+ id 1xfxeR-0004QJ-NQ
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 06:03:29 -0500
+Received: from mail-dy1-x1331.google.com ([2607:f8b0:4864:20::1331])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfxdv-0000yh-Mk
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 06:02:59 -0500
-Received: by mail-dy1-x1336.google.com with SMTP id
- 5a478bee46e88-33bf40b0c8bso1590865eec.0
- for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 03:02:55 -0800 (PST)
+ id 1xfxeL-0001nZ-L5
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 06:03:26 -0500
+Received: by mail-dy1-x1331.google.com with SMTP id
+ 5a478bee46e88-386bd881d39so1329334eec.1
+ for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 03:03:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797937374; x=1798542174; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797937400; x=1798542200; darn=nongnu.org;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=nyVgjvol3tiVwFvxfwOi6978RJ3mx+6hAFQXDSxWZKk=;
- b=K7gGutrajyoO5y9fQYueTVv0prTE3+CtICb1KLj/dFAqw4xWimFaEB5wO58R2Dfer8
- b9xEPWO0Py+NIYSZcPqSNN4fZ0ymOaIIcrtshjrq8u6vIGAsaALZOyP6kTSCqLJ4wp8S
- SdJQhNESbz+Lej1NsLNdHYbXfJvudGRY89lmid03yeTJP6+dm8wziecGvEFsgLgJdHgr
- oTyJh3+i2IFDtMKSWBWf0ZzB4jwp/f3VfZzJXyuL0+MGyxwgZ7K3yTXlM9xHY68zbgmE
- 33RByPsyhe0cnFscMxSpKSvVD41L6+5BOL9DHvWslR6VgC2Ap0LgayLKcyPxov2FNylj
- B2TA==
+ bh=ll4O9QTVZlf1n08ib4jfobeD12p5SxsxAmVAg/y6RnE=;
+ b=l7QZhhMsIig369lBPwCdDu5rvOY9sXpGbGCakGS041iQDLaPCJwCS+GlDgBzo0+MRO
+ fiRwZFl07hDalCkNw/8WKQARNhXGpX1YgzNOC0UsifYJ2eGNGAj+4rsGCGzCO6I289fq
+ hLkNvgQdJbBircOYqdZjJyK4GKXNdSO4VDIUfpgr+rMBFCdOlM483pVbQO/gzSmsKyFN
+ HVnb+iYAnLBWjmXorAuTSpWyD4eK/tq76TuO/Qdn97EFJA09O8AbjYxJ87UsMRJGw7Xx
+ HAsgXg6F/ZewL4e/jXsyNaOJddRuOLbt4lW2u8DhJNSdPUbKUMQWMWyAfw01WflcqxfB
+ EwDQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797937374; x=1798542174;
+ d=1e100.net; s=20260707; t=1797937400; x=1798542200;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=nyVgjvol3tiVwFvxfwOi6978RJ3mx+6hAFQXDSxWZKk=;
- b=l2jiFw7g8KuqGBQaMFJ7RFVjQ46IUH/FPOr7D1WZuh7Kc+NgkLcvt2Z6F/T9oZcGvK
- 1BwDY+zi9WrDF1nlxB8El86hC8RLL0Jfa/kaDkR8s62DNBakGEUWgBoCJqmcXjBLpQ4U
- Y0uwhOj67DX8XZE3dUJ4oLf2hy80kR2kX4uU4IcSLSfsjwDJfXKUFZ3Q2FqqEe2fF5vw
- 8/2220QYkzJ+VQtMexEuZMZ9v5g+y6iKm4DgIG4ff2HIm3vS6G0qUobnEwuydzGcyTsX
- I30o5yJDzuXdnVWrCpjyjov79Hwu/nZ9ZcIeNXFcKENamh8a5VNQ/oPOdEtw5Enf5Dbq
- /dBw==
-X-Gm-Message-State: AB4q+uFSeEEjRvEdHNAWI6Ll86L6dRlplPRqLjhfOuJreg3lsNIC0xYK
- A6rRvpOPgnDhJDmujcZ+Ufw5sxgHN87FRtD5CDDVL7EpySMT/+aXbnzpVxCvbw0McDuQ7Jf0jky
- MAhkXxDk=
-X-Gm-Gg: AZFdTZfFyRr7GH2rYQs0my0S2AnQ76Y+CzHgK2Rdbl8pvohX+jbkia5MomgV3gLk+8I
- YRmkPsnXE3d/QbKYVKLE2dMo/bvI7F1jFhTgTCVHM8R52FoecSWhpMcA3d1hgAOuolK5OPErADi
- tRHwuF/LDac0jrmOT1py7RySE8i8LnoJKJ63chdYIdyev/P/wAD83u205ysMmzGcuXfKbwH22xB
- YHzmbifH07kdHZDSTpxJAMp74WrddhuQesr5Qm5Ua1jNIE75hhYYCsYnRdy3EqTYp2j78VwE7UH
- 0+BGlca+SVvc8hkt7avRB2NQIgFVkGELiQEuS29c+4Ga1DEh4qGyBt1pMXiS/T/Q+PooPm5FRTa
- YNZ7xA4xofJ6EGpP+NJfJAFzEF44nsBmtZO0KB6+TQfvEhF2Z6raBdhrE8ZRQnuQKINIE0P9WAg
- IKWFGywpHKdPBYMvEZABxuSqxmYfHsuOYfT+f5oXuTeK7BADz123+IgktFYMDXGV6RL2Fr4g/co
- A3s1zAkOi9/kGey6FmtfsIPgnOZ8zszY4h7APY5deknWoXrQ2J0J/hN04N7uNk+zNoWt42rpnAx
- KfR46HkhU/0sZD+W0LZJeYGusSE8PXihbUCJm5vNzbOP6FFfxfj1m14=
+ bh=ll4O9QTVZlf1n08ib4jfobeD12p5SxsxAmVAg/y6RnE=;
+ b=tqh4CThVqJW5QLdE7W3ZoHUR3GOcQrw6oUaTKrZPjDYW/ETw9OsjCJJEEtsAb0CCZv
+ MkKUc5e1xpG1ZNWqbnPwjkQ231ed1XikpjpEC8FfP5YFjz8LCX+PjVfugt2eaZ6pnbgL
+ 3ssQHAcgIBRRslFGSI3sokM/8v0NmazR4Ckl/KLNg2BBdTzxXACy6fRTXPfN7cxsHtj9
+ Hw/I+9Ih+dg9+xaS3ZN9Vx0/b9cyabu+2wJykQw1z7x7NciafM49uJKq3rZBLtXE6sYZ
+ CMGzRfVqKKzjyYqLv9iNhZDZ6wwKbTGPLM9A+I8+cOeouTqP8TFkVs3T+ykv2cwVs7gG
+ Fm2A==
+X-Gm-Message-State: AB4q+uE9mLna3LDJvrGHTQK8N4Olgl8F8YPsLraqNBh1OMrwDDXGxNXw
+ l6F3htlfk2sVG/pK55DAxbU8QrfyEDv6J3FNDl6PJEtVzlWCCuvMl1aLKt1W6nN+FWz+jD+YceE
+ Cychl0VI=
+X-Gm-Gg: AZFdTZe18gNVWuN2xgX2fKOp31wmFkbWAyiGLba4fcSmHkcSqg5Ri7JcxHJyhGR4NW0
+ 3pDbINa+wrbkR0/ho1TPzbiQr35NIqbOBx1fTPL2pnnHNw0P2WI0F4pg7dFMQfvBOp/i60HEpWK
+ GMvZeJZt7zM8BQFvxv88TQ2HxozWXNq3MbWjuImkVK3pOr85wN7cTPQfEGUbf3ygWpzodaGPO+M
+ OvsnpGfnz5lHWgIlnXS9PIDl6/e6gPFxVeSaIfdKGrNrBs4CSBu6PBqV7LZ9HlHWDH7YEGY6lct
+ clfs05Sxojuoo2uJGHXQRW/XHtIANXsHfiumhm7oNZL6jK8ZR4WW5pS1xNlqevABDV4vjZl2C7U
+ EZi26aYxt1dvlGtsEmNy8I09VpNdb38F8/lsIk88tG6UwK+yOFOs1+NxgJrumXsolVJI+7SVqI1
+ +8N8J0jTFTCoCoifrR8CyYWvdYVvcdjr2iac5eXPP0LNuX+0GCm5zySbJ8uj266t2TeI4AAHSMs
+ F2vQbn1wXIdTC4BWnGf8S8/CiGULnKCiDuahRxreYTmem4a28X62yIoKQhO/6SEQ/t9gBMrEmb4
+ jJr2Nzah44eu/NIL+CORyRbszuuwxujQwdiKU9Ay+qkMkhMQ8LGziHg=
 X-Received: by 2002:a05:7300:3084:b0:386:b3e6:e741 with SMTP id
- 5a478bee46e88-38b27906c26mr2183674eec.26.1797937373983; 
- Tue, 22 Dec 2026 03:02:53 -0800 (PST)
+ 5a478bee46e88-38b27906c26mr2185262eec.26.1797937399555; 
+ Tue, 22 Dec 2026 03:03:19 -0800 (PST)
 Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a3927a5sm31650139eec.22.2026.12.22.03.02.50
+ 5a478bee46e88-38a9a3927a5sm31650139eec.22.2026.12.22.03.03.15
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 03:02:53 -0800 (PST)
+ Tue, 22 Dec 2026 03:03:19 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: qemu-arm@nongnu.org, qemu-ppc@nongnu.org, qemu-riscv@nongnu.org,
  qemu-s390x@nongnu.org, jcmvbkbc@gmail.com,
  Ilya Leoskevich <iii@linux.ibm.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-Subject: [PATCH v4 18/52] gdbstub: Report actual watchpoint trigger address
-Date: Tue, 22 Dec 2026 22:01:01 +1100
-Message-ID: <20261222110135.3769238-19-richard.henderson@linaro.org>
+Subject: [PATCH v4 24/52] cpu-common: Validate flags in cpu_breakpoint_insert
+Date: Tue, 22 Dec 2026 22:01:07 +1100
+Message-ID: <20261222110135.3769238-25-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261222110135.3769238-1-richard.henderson@linaro.org>
 References: <20261222110135.3769238-1-richard.henderson@linaro.org>
@@ -82,8 +82,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1336;
- envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1336.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1331;
+ envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1331.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -110,117 +110,30 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-While gdb doesn't care either way, it seems more correct to
-report the address of the watchpoint hit, rather than the
-beginning of the watchpoint region.
-
-Adjust all virtualization hosts which construct a dummy
-CPUWatchpoint structure.
+Flags must specify GDB or CPU but not both.
+Flags must not contain extraneous bits.
 
 Reviewed-by: Ilya Leoskevich <iii@linux.ibm.com>
 Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- gdbstub/system.c       | 4 ++--
- target/arm/hvf/hvf.c   | 1 +
- target/arm/kvm.c       | 1 +
- target/i386/kvm/kvm.c  | 4 ++--
- target/ppc/kvm.c       | 4 ++--
- target/s390x/kvm/kvm.c | 2 +-
- 6 files changed, 9 insertions(+), 7 deletions(-)
+ cpu-common.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/gdbstub/system.c b/gdbstub/system.c
-index 15484dee0b..d122fc4450 100644
---- a/gdbstub/system.c
-+++ b/gdbstub/system.c
-@@ -166,10 +166,10 @@ static void gdb_vm_state_change(void *opaque, bool running, RunState state)
-             }
-             trace_gdbstub_hit_watchpoint(type,
-                                          gdb_get_cpu_index(cpu),
--                                         cpu->watchpoint_hit->vaddr);
-+                                         cpu->watchpoint_hit->hitaddr);
-             g_string_printf(buf, "T%02xthread:%s;%swatch:%" VADDR_PRIx ";",
-                             GDB_SIGNAL_TRAP, tid->str, type,
--                            cpu->watchpoint_hit->vaddr);
-+                            cpu->watchpoint_hit->hitaddr);
-             cpu->watchpoint_hit = NULL;
-             goto send_packet;
-         } else {
-diff --git a/target/arm/hvf/hvf.c b/target/arm/hvf/hvf.c
-index 4334ff866d..1827fd904d 100644
---- a/target/arm/hvf/hvf.c
-+++ b/target/arm/hvf/hvf.c
-@@ -2397,6 +2397,7 @@ static int hvf_handle_exception(CPUState *cpu, hv_vcpu_exit_exception_t *excp)
-         if (!wp) {
-             error_report("EXCP_DEBUG but unknown hw watchpoint");
-         }
-+        wp->hitaddr = excp->virtual_address;
-         cpu->watchpoint_hit = wp;
-         break;
-     }
-diff --git a/target/arm/kvm.c b/target/arm/kvm.c
-index df86ad387c..97bb413fdc 100644
---- a/target/arm/kvm.c
-+++ b/target/arm/kvm.c
-@@ -1587,6 +1587,7 @@ static bool kvm_arm_handle_debug(ARMCPU *cpu,
-     {
-         CPUWatchpoint *wp = find_hw_watchpoint(cs, debug_exit->far);
-         if (wp) {
-+            wp->hitaddr = debug_exit->far;
-             cs->watchpoint_hit = wp;
-             return true;
-         }
-diff --git a/target/i386/kvm/kvm.c b/target/i386/kvm/kvm.c
-index 4963e83e41..6953d76371 100644
---- a/target/i386/kvm/kvm.c
-+++ b/target/i386/kvm/kvm.c
-@@ -6288,13 +6288,13 @@ static int kvm_handle_debug(X86CPU *cpu,
-                     case 0x1:
-                         ret = EXCP_DEBUG;
-                         cs->watchpoint_hit = &hw_watchpoint;
--                        hw_watchpoint.vaddr = hw_breakpoint[n].addr;
-+                        hw_watchpoint.hitaddr = hw_breakpoint[n].addr;
-                         hw_watchpoint.flags = BP_MEM_WRITE;
-                         break;
-                     case 0x3:
-                         ret = EXCP_DEBUG;
-                         cs->watchpoint_hit = &hw_watchpoint;
--                        hw_watchpoint.vaddr = hw_breakpoint[n].addr;
-+                        hw_watchpoint.hitaddr = hw_breakpoint[n].addr;
-                         hw_watchpoint.flags = BP_MEM_ACCESS;
-                         break;
-                     }
-diff --git a/target/ppc/kvm.c b/target/ppc/kvm.c
-index d30c91ac2d..27484e468d 100644
---- a/target/ppc/kvm.c
-+++ b/target/ppc/kvm.c
-@@ -1593,11 +1593,11 @@ static int kvm_handle_hw_breakpoint(CPUState *cs,
-                                         KVMPPC_DEBUG_WATCH_WRITE)) {
-             BreakpointFlags flag = 0;
+diff --git a/cpu-common.c b/cpu-common.c
+index fcc9bc77a3..80a4a191f4 100644
+--- a/cpu-common.c
++++ b/cpu-common.c
+@@ -410,6 +410,9 @@ CPUBreakpoint *cpu_breakpoint_insert(CPUState *cpu, vaddr pc,
+ {
+     CPUBreakpoint *bp;
  
--            n = find_hw_watchpoint(arch_info->address,  &flag);
-+            n = find_hw_watchpoint(arch_info->address, &flag);
-             if (n >= 0) {
-                 handle = DEBUG_RETURN_GDB;
-                 cs->watchpoint_hit = &hw_watchpoint;
--                hw_watchpoint.vaddr = hw_debug_points[n].addr;
-+                hw_watchpoint.hitaddr = arch_info->address;
-                 hw_watchpoint.flags = flag;
-             }
-         }
-diff --git a/target/s390x/kvm/kvm.c b/target/s390x/kvm/kvm.c
-index f2917b9007..f3bde7d206 100644
---- a/target/s390x/kvm/kvm.c
-+++ b/target/s390x/kvm/kvm.c
-@@ -1890,7 +1890,7 @@ static int kvm_arch_handle_debug_exit(S390CPU *cpu)
-     case KVM_HW_WP_WRITE:
-         if (find_hw_breakpoint(arch_info->addr, -1, arch_info->type)) {
-             cs->watchpoint_hit = &hw_watchpoint;
--            hw_watchpoint.vaddr = arch_info->addr;
-+            hw_watchpoint.hitaddr = arch_info->addr;
-             hw_watchpoint.flags = BP_MEM_WRITE;
-             ret = EXCP_DEBUG;
-         }
++    assert(!(flags & ~BP_ANY));
++    assert(ctpop32(flags) == 1);
++
+     if (cpu->cc->gdb_adjust_breakpoint) {
+         pc = cpu->cc->gdb_adjust_breakpoint(cpu, pc);
+     }
 -- 
 2.53.0
 
