@@ -1,88 +1,104 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BC93606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 21:03:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA98606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 21:04:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nIXAl/oc
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JHgtbEHc
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xg70v-0006lS-BV; Tue, 22 Dec 2026 16:03:18 -0500
+	id 1xg718-0006mx-Do; Tue, 22 Dec 2026 16:03:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dehunc@gmail.com>) id 1xg6YK-0001lQ-Nk
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 15:33:45 -0500
-Received: from mail-pj2-x00.google.com ([2607:f8b0:4864:39::])
+ (Exim 4.90_1) (envelope-from <vatsalpatni73@gmail.com>)
+ id 1xg3tg-0003Uq-E2
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 12:43:37 -0500
+Received: from mail-pg1-x530.google.com ([2607:f8b0:4864:20::530])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dehunc@gmail.com>) id 1xg6YI-0007iV-Pc
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 15:33:44 -0500
-Received: by mail-pj2-x00.google.com with SMTP id
- 98e67ed59e1d1-3bb71feda03so314718a91.0
- for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 12:33:42 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <vatsalpatni73@gmail.com>)
+ id 1xg3te-0003a7-9p
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 12:43:36 -0500
+Received: by mail-pg1-x530.google.com with SMTP id
+ 41be03b00d2f7-cd6028ff33fso624689a12.0
+ for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 09:43:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797971621; x=1798576421; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=K7JqTXmyyjGapNqU5d+qx9gTYhp7ZJ6AOK30q1n1nMs=;
- b=nIXAl/ocJRXsDV+a9bcQhuQ7ml2b7Vxxu+arKIFRlcCbqkRkzwssfYGENNaieNgkhS
- IQ1ytv/xgAe9G+VuBdAmPKga3AU+OXUmojn+AzOphqWrQadCrYxsO5X/hQQwsNptQm5a
- IUrGe2C4xyYuMJ6QFb4hvb9B4ilbZDiCX2KwLmFz2Oy8gAR/BunViYOy7WKVqrKq/hEl
- ieJAzCxhxHIUbkvleJ61rAqOyqF3qAw7NgNbzt+gg6wq5QZPUAL8tETQ3Up8SW4MITCi
- oaXjJjJI53rCOUV7oAkpUsLgoXIBawf5Z90xjYEnIo0VGu+3d8Am07ESagWiAEQE7KzX
- 77rQ==
+ d=gmail.com; s=20260707; t=1797961412; x=1798566212; darn=nongnu.org;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=uFTKX7cbbxraUZDjTtHjJASpzof/FPfo02hb5RJ5Bzg=;
+ b=JHgtbEHcB5J84Rd7qFxBjZvL41eUR6Ebt9i7FLrVlj+fm5FFgIahtl3alldvAKq3zQ
+ reAEXCtERlrfn7QzeaC1BMxw+uw76GhRzqM+Vk7BnoeWP4HDCXfryYFfssM4kndOCPyR
+ rdOHbHwaPZe+WfUHfKC+pzylKNTLoysVeGOxB8TLDglzijIPVGyBVKnNjOo+oIteoKUE
+ jTtWl5Al4h1aAA08hZnJg20Zrw9z1zxAoL5FqDhxR/bKWYD+Js9CilKzvPEt3LFtrb2r
+ bg6gyAOpulMo0A/6uczAmpMzNS+DFeft88Mm6uUL8GwmLK9mcRnxnwxh2JoxpW1uI3qo
+ imog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797971621; x=1798576421;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=K7JqTXmyyjGapNqU5d+qx9gTYhp7ZJ6AOK30q1n1nMs=;
- b=bAepZXAFBegnEiBIPpnPjhPuwBtu7TeLICWEgpfDAlXpPmRGPMAHdt7KFqM/pZ2M5b
- y4/Uxe2h6XE4f+v0WQWAWVvYz1JCj74X1jBBw6x9LCj1Tt96M1pQDQU+ZqivrWNgVSvu
- RcF9t7imX7Vnj7VS5veAiq8bQjqh2gyuttEHmiABqDWwPRI5i6806WVbiS+Q4YLN8fWf
- P0LZujbUgTdrAKGaFbR73eJTPbxBzoTsGfZIRVq73lXNEQlkbgDcWHdsRVYdn02dN6uD
- YZ1JqpjQS/yaP41ZrgGvcoKWTA3EtDTBSf8ldOqRq2y8tAVNT5+ZtKTkozbky9sl+Plg
- 01hQ==
-X-Gm-Message-State: AB4q+uEGk3nxq0aZ/RO0hMXLaEG9rp/qO8AtUL/9hkf+CMvZp9o0Z43w
- AxXfZH0q56P1PvD8asOoaEMIrU830m2iB1qmZlXdnUdYMgpIR8V3trnJOv6Hi3Gd4DhijqwU
-X-Gm-Gg: AZFdTZeP9N3f48+PAK74zp+oKUu9csrBPCNYWzuv5m05QdPDH0HQJkm18k8lxB/v962
- jncyIP3RfkV/nMpRu5/hj2j2LAYHy2nNvxi9K1HJJSgmCYHOR8ZLykSOxBgQrv8KGQERdpSKCWH
- uMMEJUEOaJDw4sxCSuV32h25MehoMf0LVEaRz6Lj54MQbJSNuiMc6RnbENn0ooIxDgrGKdn0WoC
- YbxtF4wlVeXIRcaFrnyTKgVe2sbG3VH+k2PgZfHbUwYNqppdDqyHnjypJBf9snAO6+UYaJhMj4d
- nOuaDmt67LvIAwFaPfXc2OSirK4iM6u+KOVFPdWAbb+d7qrfYeSZ64LW/EP4SwTgQu5OH4VD83Q
- 8QdKFAz7hXddXOp30rfzMoEZ9q5jixdZpf5RGrC+4QUASUa8DsVTQZt2f/WREcuSnCNNxuMexx6
- LhM9lQe2QTB4rOc4SJRTGeVGOXz1/kNtaNGMnPHI770TGd/4wtx3Q4gfIlwaGb2pp0cajaH3dLn
- 3M9n5VI3NhycnNYlZEJoySjCwdiM01iaFK2Wxg+YiQKF0F0F4B7W5S2IDS879GuRstX9WMpcczB
- TWbTapNeWMHQHubmFYWNcUzegfL4dRaSALjp3ODO0+KrkqWA3Zug9uOjFQrfCus3+jFlhaOxUQN
- PlZbV9/4iqlmlIAduB/iqpksk8KVjML2+K0uK0Q==
-X-Received: by 2002:a17:90b:4b03:b0:3b9:ba40:2815 with SMTP id
- 98e67ed59e1d1-3bbbb7c6cfemr2971090a91.53.1797971620952; 
- Tue, 22 Dec 2026 12:33:40 -0800 (PST)
-Received: from localhost ([119.135.234.6]) by smtp.gmail.com with UTF8SMTPSA id
- 41be03b00d2f7-ce41d363218sm9775496a12.29.2026.12.22.12.33.40
+ d=1e100.net; s=20260707; t=1797961412; x=1798566212;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=uFTKX7cbbxraUZDjTtHjJASpzof/FPfo02hb5RJ5Bzg=;
+ b=aRsIllhf2PvhR35er2eQ/3MMSY0/I+D/JMXHE3qezhLNdqpRUs+7/R/NkFKx+0LSDZ
+ be5WmEZ4fmBMzyzU72Vd/zCI88Pve4igGNp2439Wmu7ThVBoJ3aklQfj6JPrWfp9jjyh
+ 1fixB0yioLo7vSSHhK+RJBhfz//Fuwo24DTv7aVSGlfmXmeNkMR24/vUJ31dcMv2eYEq
+ h+rBteB3B+kE6wMo1sCx8F5CJXYj0r4jTS88wiKsV2OgyciPMQt6RLZALJgD+rDWHDlX
+ sHPYnM8wM1Gfl8SgTZh72AnOpJ97OB777MMcPJxGbbbmjvGt7bUwRw+NmIPlQyHb0sLD
+ JgCw==
+X-Gm-Message-State: AB4q+uEXlHlw9YHWj4MdE8/UxS3LtHS21XreyUVG5Im2F+dck32pIzu3
+ e9ifD0X+x5mdKpubSVJJeN9SlTD0v6CRJCKkNdTWvOTXVslaVzZAwk3tCNw4L0m+
+X-Gm-Gg: AZFdTZfacdascppXWIhRt1TCl0K5NEuBcwaImD4dvoVUxfK0UGdMSkxiugJWuIriKSl
+ nEeJ+OyhgXjsZm5UjBI/K2FHYiomKw4ZdGwUcMF+F9fF0PjivxNzKQ97k9BmYluDIQVB91dO/Wh
+ A71KetnW2cZ6II//uaBH7keEhQZDEmIgeV0Y4Xl3BBcHPpbEbVmOY8fbNIozWxNTV5oXBpcZoq9
+ rH6SFSk1G1a/6kB65MI8W4thQPSEdToj6Kg/coJzCqdEYGsR5nVGFtxnIlxkjqyIfbfygxP8f8j
+ A+UC1u2MbM+c/agqyYcnTD7htQlprQmBvD01kKVKEG87X1oBs9+FXv2U7HvOpELM3L6JRoVkcIK
+ UhYdmxG348AfzgHvUPKW1g0RszPNLCXeDp6sIO1SJC6QBAhEd4K/JRalz0LUIRfxt+qtCYnBdu+
+ I3QR55iQ2hA5CCn/6sE+hiyaqj1agcFI4w46PIoyf0MEBHUNNXmNbMjKY2fECbgToxSitydL5gk
+ WHexnwEUQnpZlY57CX5HVOvtriglfArt0SESPPr5sbLN3DFlqD49iL8ebwMAlYtNT/T2mdzk3bH
+ najPclK8VprZmanQd9YTlQjC7mZSM19nBnwd+RFUwLMlJLdX9EmUafAU+IsYzAkZeMFETt7v7Aa
+ bPLNHKmIKTLtKPFLwuXDusqzOG40YDbq6aI/1FfcvSTrQ
+X-Received: by 2002:a05:6a20:10ca:b0:3fa:c1f3:5406 with SMTP id
+ adf61e73a8af0-430dca37a96mr2761414637.12.1797961411782; 
+ Tue, 22 Dec 2026 09:43:31 -0800 (PST)
+Received: from Envy.localdomain ([152.59.126.66])
+ by smtp.gmail.com with ESMTPSA id
+ 41be03b00d2f7-ce43d5544casm3664869a12.2.2026.12.22.09.43.29
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 12:33:40 -0800 (PST)
-From: Dehunc <dehunc@gmail.com>
-X-Google-Original-From: Dehunc <Dehunc@Gmail.com>
-To: qemu-devel@nongnu.org
-Cc: Paolo Bonzini <pbonzini@redhat.com>,
- Samuel Thibault <samuel.thibault@ens-lyon.org>,
- =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
- =?UTF-8?q?Daniel=20P=20=2E=20Berrang=C3=A9?= <berrange@redhat.com>
-Subject: [PATCH] util/main-loop: raise FD_SETSIZE for Windows slirp sockets
-Date: Wed, 23 Dec 2026 04:33:38 +0800
-Message-ID: <20261222203338.6019-1-Dehunc@Gmail.com>
-X-Mailer: git-send-email 2.47.3
+ Tue, 22 Dec 2026 09:43:31 -0800 (PST)
+From: Vatsalpatni73 <vatsalpatni73@gmail.com>
+Date: Tue, 22 Dec 2026 17:43:19 +0000
+Subject: [PATCH] ui: propagate Spice headers to UI consumers
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:39::;
- envelope-from=dehunc@gmail.com; helo=mail-pj2-x00.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261222-ui-spice-dependency-clean-v1-1-57116fc904f6@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBBG4auUWTuQBKLVq4iLNPnVERlD0oql9
+ O6NuvwW7y1UUQSVTt1CBW+p8tIGu+so3oPewJKayRm3t872PAnXLBGckKEJGmeOTwTl5A8Gg/H
+ 90QdqfS64yuf3Pl/+rtPwQBy/Q1rXDWYg5kF9AAAA
+X-Change-ID: 20261218-ui-spice-dependency-clean-d570eb05895a
+To: qemu-devel@nongnu.org
+Cc: =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>, 
+ Vatsalpatni73 <vatsalpatni73@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1349;
+ i=vatsalpatni73@gmail.com; h=from:subject:message-id;
+ bh=UW5Nig35kaWxtvu7XUUq0alJAvRUatVKBpBFijdoarU=;
+ b=owGbwMvMwCX2jiFB4+HDSzsYT6slMWRrbTvwLsJAkvkqQ+7frfnt7UWPeB9HRU1dm8g0+Zdc4
+ nI9hTeXOkpZGMS4GGTFFFlCEy+ff2ooz8fdf7AZZg4rE8gQBi5OAZhI5zaGP1wCm8xDCgy7S7Xr
+ fCR93/nu9GZyWcdzdq1hgsNusYpThxkZ2lZY7rCddYrpfcxVqYeJH6666p18mcW6T2LBivkr1oR
+ f5AcA
+X-Developer-Key: i=vatsalpatni73@gmail.com; a=openpgp;
+ fpr=5561D3CFE5311F0E0B8FC183EE006028E1E1D2B8
+Received-SPF: pass client-ip=2607:f8b0:4864:20::530;
+ envelope-from=vatsalpatni73@gmail.com; helo=mail-pg1-x530.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -105,48 +121,38 @@ X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Windows the main loop polls slirp (and other) sockets with Winsock
-select().  A Winsock fd_set is a fixed-size array of FD_SETSIZE entries,
-64 by default, and FD_SET() silently ignores any socket past that limit.
+Building with --without-default-features --enable-spice fails in ui/ui-qmp-cmds.c with "spice.h: No such file or directory".
 
-slirp keeps one socket per guest flow: each TCP connection, each DNS
-query's UDP socket for a distinct source port (lingering for 240 s),
-sockets waiting in FIN_WAIT/TIME_WAIT, plus the hostfwd listener.  Once
-the main loop has more than FD_SETSIZE fds to poll, the slirp sockets
-that did not fit are never polled: DNS replies, TCP data and forwarded
-connections stop reaching the guest until slirp's timers close enough
-sockets to bring the count back under the limit (this can take many
-minutes).  A guest doing a moderate parallel download triggers it.
+The ui dependency only propagates pixman. With HMP enabled, migration/meson.build adds spice_headers to system_ss, masking the missing dependency; disabling HMP removes that include path.
 
-Raise FD_SETSIZE to 1024 for Windows builds so the main loop can poll
-all slirp sockets.  The only cost is about 24 KB of stack in
-os_host_main_loop_wait(), which declares three fd_sets.
+Propagate spice_headers through ui so consumers inherit the include path.
 
-Report and reproducer:
-https://github.com/msys2/MINGW-packages/issues/34780
-
-Signed-off-by: Dehunc <Dehunc@Gmail.com>
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5215
+Signed-off-by: Vatsalpatni73 <vatsalpatni73@gmail.com>
 ---
- meson.build | 5 +++++
- 1 file changed, 5 insertions(+)
+ ui/meson.build | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/meson.build b/meson.build
-index 54b9caf..8600205 100644
---- a/meson.build
-+++ b/meson.build
-@@ -378,6 +378,11 @@ elif host_os == 'sunos'
- elif host_os == 'haiku'
-   qemu_common_flags += ['-DB_USE_POSITIVE_POSIX_ERRORS', '-D_BSD_SOURCE', '-fPIC']
- elif host_os == 'windows'
-+  # Winsock fd_set is limited to FD_SETSIZE sockets (64 by default) and
-+  # FD_SET() silently ignores sockets past that.  The main loop polls
-+  # slirp sockets with select(), so once it has more than FD_SETSIZE fds
-+  # to poll, the slirp sockets that did not fit never get events.
-+  qemu_common_flags += '-DFD_SETSIZE=1024'
-   # plugins use delaylib, and clang needs to be used with lld to make it work.
-   if compiler.get_id() == 'clang' and compiler.get_linker_id() != 'ld.lld'
-     error('On windows, you need to use lld with clang - use msys2 clang64/clangarm64 env')
+diff --git a/ui/meson.build b/ui/meson.build
+index 39829a2c6e..ba558b7e6c 100644
+--- a/ui/meson.build
++++ b/ui/meson.build
+@@ -51,7 +51,7 @@ endif
+ libui = static_library('qemuui', libui_sources + genh,
+   dependencies: [pixman, spice_headers],
+   build_by_default: false)
+-ui = declare_dependency(objects: libui.extract_all_objects(recursive: false), dependencies: [pixman])
++ui = declare_dependency(objects: libui.extract_all_objects(recursive: false), dependencies: [pixman, spice_headers])
+ system_ss.add(png)
+ system_ss.add(files(
+   'input-barrier.c',
+
+---
+base-commit: fed0d8d56bfb507efe66c757cd0b8e41dac3e61f
+change-id: 20261218-ui-spice-dependency-clean-d570eb05895a
+
+Best regards,
 -- 
-2.47.3
+Vatsalpatni73 <vatsalpatni73@gmail.com>
 
 
