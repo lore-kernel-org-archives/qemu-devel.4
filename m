@@ -1,98 +1,99 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2563E606A334
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 15:38:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A77E7606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 15:39:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SUt67ntX;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=igFNO88i
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DHDzF6F4;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Xqg4gJdz
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xg1wP-0003Zg-5R; Tue, 22 Dec 2026 10:38:17 -0500
+	id 1xg1xA-0003yW-6G; Tue, 22 Dec 2026 10:39:04 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xg1wN-0003ZP-1x
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 10:38:15 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xg1x8-0003xu-Bj
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 10:39:02 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xg1wL-0003cZ-BN
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 10:38:14 -0500
+ (Exim 4.90_1) (envelope-from <clg@redhat.com>) id 1xg1x6-0007kn-Ef
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 10:39:02 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797953892;
+ s=mimecast20190719; t=1797953939;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
- bh=6T9IY2VxcRSlakmH9641KqS+enXpQPuyc2lNDfjn+KM=;
- b=SUt67ntXH/qG5R17yKWiYEmGr3V+NP/wzzjGLdRp29cx/OKMZnRhgvQEe9muo33uFjggod
- ABMPKIeMPlDuWEJ3RxApvAEXPjIZGuep5K8MjmC0ciAKKG0Z+bCNZf70MOMntlnuLOb7IQ
- mVvk+jvy4/BdXD0mUEtTyGCEooUHED8=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=ZE3jFU9UZxSTIbLoM+XEF3qBly8XRcv3FgTc3PsJCls=;
+ b=DHDzF6F4jyjdE+wBwyhNtTfLYV52QmlE6EiRgMggCJN8K5x/HX2RcvycgKFIBiKE7Stl3S
+ a6ab0uQGKm4OnLuqkMa/3kpKun9u88Bm2dYOSPiDCCsGe8UDDwVTHRmXFxNvjgZ5SEPKzx
+ peZ56xKVnNY3n3+eVVtCeJV/MFBNe40=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-342-w6jmCwkRPWqFzmGVoKSujw-1; Tue, 22 Dec 2026 15:38:10 +0000
-X-MC-Unique: w6jmCwkRPWqFzmGVoKSujw-1
-X-Mimecast-MFC-AGG-ID: w6jmCwkRPWqFzmGVoKSujw_1797953889
-Received: by mail-wr1-f69.google.com with SMTP id
- ffacd0b85a97d-4eb608d72e0so572149f8f.2
- for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 07:38:09 -0800 (PST)
+ us-mta-657-TvW_pPJ6PwSSzCO6sWe6Cw-1; Tue, 22 Dec 2026 15:38:56 +0000
+X-MC-Unique: TvW_pPJ6PwSSzCO6sWe6Cw-1
+X-Mimecast-MFC-AGG-ID: TvW_pPJ6PwSSzCO6sWe6Cw_1797953935
+Received: by mail-wm1-f71.google.com with SMTP id
+ 5b1f17b1804b1-4bdb38a4f5eso7637715e9.1
+ for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 07:38:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1797953889; x=1798558689; darn=nongnu.org;
+ d=redhat.com; s=google; t=1797953935; x=1798558735; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:autocrypt
  :content-language:from:references:cc:to:subject:user-agent
  :mime-version:date:message-id:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=6T9IY2VxcRSlakmH9641KqS+enXpQPuyc2lNDfjn+KM=;
- b=igFNO88iYZs0QUste7q/QIexHaj0TVu9u/fB5v7T3jCYUxb1KERE4HgY4bqCm/GqaT
- xLk/GS2fRER+k+BLsW4EO1OJuz0zz4jP1YmJ3YeX1tZ41w87oP+my71MdXJYg53O2XFu
- Y9dmgi9H5Or9IOTWwLJrCMQ2rq+SM/6RdpvXrS3l0ENi+f/eh3iYw9ymx9CvXtRXa5vY
- Icx39N09LBxcnUEDh9K0vBtprq9A61V4JsTNcFXnICrmRK+oBrj7HgA0JH+C5HL0Ad1p
- WCtd4m5hSqYkSyZ+MglJD6OuUMRkYXRdu17SAERwPMO3ZEI7wsGhBEPvJg8FV+XoTckW
- hewg==
+ bh=ZE3jFU9UZxSTIbLoM+XEF3qBly8XRcv3FgTc3PsJCls=;
+ b=Xqg4gJdzNAotj1RgvuRr53z53duO7LFwH9lyRgpmGeu7td09yHnBABwxKx+pyLgwtL
+ zFiPWAwui3ArxXUgfmnnFuhw/arVoVA6UaMKHP7BUDhPAUqodVLhTLOPj8wOusmFOJbz
+ f1ULGwxga6KXJAyvXajeSBDEdAxZM/l3YoPn6zqLLImsGYAHPqvFtJnGz0WX5pkrkks2
+ XfHd9mo2+nh0WdkVHXOL+dyyTYWbyaNBWgm36S0eKgklnSJvSb/Fur8bh2i9DReOsKOy
+ CrwGiSm92CpoViGEMcRiQLQY55tbFAAukqrUFJkJjYp3e+ky6+v/tt4Xgi89BhKyF/nx
+ xKyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797953889; x=1798558689;
+ d=1e100.net; s=20260707; t=1797953935; x=1798558735;
  h=content-transfer-encoding:content-type:in-reply-to:autocrypt
  :content-language:from:references:cc:to:subject:user-agent
  :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=6T9IY2VxcRSlakmH9641KqS+enXpQPuyc2lNDfjn+KM=;
- b=c5dyfCtlPmEDm0Ag39ZivU585h5mD8jOkadXaSMwvNOWQa5l0rcLDBB6EtxYWyYDRZ
- 8hV8ajbDnM7/VKmMAQC5FAceCkc9NY5gVHoc+aY0NgjRYNH+6iM5T/pYBZli8SJ34XyB
- c4e0S/giYC6lpZrEIts9762EwbO5ngiqszCSqDkg4MdIAjfbQsujCukqUxsbkHStt1xT
- EXiD1bZssk3pilvrmgwoaqOiJoFXqF1vAaZLzDkWfCS4GpinHg52j7tonm82O4RvV96m
- NzmKvGwINwYPbmW2ni7kprHRFKGdjGd1r62RE+AxMuEl1FcmVtz7PPbs+HGPHsxNXGAO
- ur3Q==
+ bh=ZE3jFU9UZxSTIbLoM+XEF3qBly8XRcv3FgTc3PsJCls=;
+ b=O+NwIFKWnxiKaymqYMZ2ajsCQEuY0ltIbyaZeyo0Opb3NoSn8Iq0qkBcEOM1Z70Cyp
+ KVBFEgWJiYI26+FxozA3hx2AZCWZc5dIoHqKlwm4dxJ0hX6djiRPE3HuxKyswGQKv+9F
+ k3IBIemM78hhvAKHNYQ3cmShp/l76TElZ+DEyaOYFc5HpEQOdn/z1BGPCR70G0duqUWe
+ Xhl2MXN2hZiA7t7gBTqsGF26RNuJl/PeBiOHEGkS9BA3HvU1MSHdygf/g4ZYqDwUB6ES
+ w7jefcjpBqEYz35qpq7H3UE/tANMxG5TQwrhG9Z+3Pi4IfUOuoHIBeYa2C2qvkKaqi1A
+ YSNw==
 X-Forwarded-Encrypted: i=1;
- AL+hErHC5O5B93uAz/nFhc+/opb83IcKKffCYDwyF0E00yYCKK5CNHypybXbYZryQgaz4KzmP53/09J05IZw@nongnu.org
-X-Gm-Message-State: AB4q+uGwUpBfPA39NfRW6AERfCklbjQsvuu+VBdqQ98j/OJGwEWEFd/l
- WPrP6a523FXafgUaIz818HMHCl/84FP4a9bvD8Oeu9HYusZHhcFTjQq0PvFdnQD4qPVQBXhXQVp
- TqOmopJN1Otuws5PTpvFfCWxtyZNUYuTEIjfqXIGNbLp/6VDCAIxdgupj
-X-Gm-Gg: AZFdTZcUi/2WppbfkTkuq37egOa/g8/c40t6x8BrjxCrjlXffhIrWnHcnifyIg684L3
- pY+57MdOL+AV85lExMi3+mmYJgMEEEcH37MtJ2iYUJ/y8+vfR+YLMz34gC9OOqvc62bqKo7xf/M
- z/nCK6WRcCAXLwhgXX1ooxlHZvHS6W9EH9uX1m3+UmrIKTXCzVfVVElmYn76XxSt69ngsMnAIVl
- xjJF9PfqtvYF5A1IJv5yBKjvcrEsurzUpSGSiU5apD+wDncGQSPZ9xzSRbFuCRX74Q1jNHRALQC
- WCtLiIk+OPgXLOInYiFks6peQHgIHnCRJRzZZ4pEx1jIXIMy5NRpQR84+fNRtK1BzVBWkv2Sd88
- pnotZn8wLq1L9V5zKp0Rxts3Z9lSJ77Ufp4XHuPxyF11dsjxo/hO2KsKbRbwhwEiKh1XJHg5oqZ
- 5EVan/6WBaItsTan+chHK9nuSxFw==
-X-Received: by 2002:a05:6000:1789:b0:4ef:a68a:49fb with SMTP id
- ffacd0b85a97d-4effe8b8cc1mr5171179f8f.36.1797953888898; 
- Tue, 22 Dec 2026 07:38:08 -0800 (PST)
-X-Received: by 2002:a05:6000:1789:b0:4ef:a68a:49fb with SMTP id
- ffacd0b85a97d-4effe8b8cc1mr5171140f8f.36.1797953888562; 
- Tue, 22 Dec 2026 07:38:08 -0800 (PST)
+ AL+hErHlQdDEpaAcTJTLZIr3bsPki0FrQeeOUtuf+2qw3xSv4E4KELhb3ZI54QRgaVqpWiErHbvGAD3PWV3V@nongnu.org
+X-Gm-Message-State: AB4q+uG6hMNS2/IzHeBsrxg2Ml3Z2x4gm8tOgsqZorVN64qYFqXYpOfa
+ /dF9CqC2XwGVzX++kvnA9BX7dLkgSzhzY3vZkNMu3cTXmNjC3WjYzDN4jSmL1a5Tv4CAgRarP1Y
+ klgvX2dt7MPw5HPrYc89hYHloNX8h2k67UPzGQ+ZY5cYxej3JSf/pUz/d
+X-Gm-Gg: AZFdTZfzbV6gfxqp7ac4vemg13Fzl9YkGjpw6JS/SOTKtCV4OnKp5w4Qy0/Ag2bfxdb
+ NhXuORPTpnsynBUpeJoju9M867gRKVW5UeWN7aORAG1WiRWdJ1YPe4FNafJU5biIjCzIomorb7M
+ yURCVKXLUTuV0KBFDGfZ6FyYYJnWwWMbOYfFEPFEQllGcdP35/023n+lMnWKNqumc7oBL66TJC1
+ xxbu++Zc4eFPxlh+Dbl2lHPyDT6YBsvI+sflgYT/SHqBSmELJvl1bOFV6G57S+wM9PF8P1LwikM
+ XdhuWrHvT77vUXieyIjrg7hiKZRDlimZzyfU1DMSfpLNCTKl1TpEe9jeTx6h8z9sO9Uc7ZfFPOp
+ huxiuzlR/zD5vDBNXVXU40wKHdzrN4U+ae0Z7smWmsY8Jtiv49BzEfPbN0SPmCzMNCmhmsZ4uto
+ 2sZEMR4HvBLiAyeiSopgNd4XtDBQ==
+X-Received: by 2002:a05:600c:870e:b0:4bd:8248:bb01 with SMTP id
+ 5b1f17b1804b1-4bdcf8ce606mr44261945e9.20.1797953935320; 
+ Tue, 22 Dec 2026 07:38:55 -0800 (PST)
+X-Received: by 2002:a05:600c:870e:b0:4bd:8248:bb01 with SMTP id
+ 5b1f17b1804b1-4bdcf8ce606mr44261505e9.20.1797953934837; 
+ Tue, 22 Dec 2026 07:38:54 -0800 (PST)
 Received: from ?IPV6:2001:861:3f15:4310:2072:4859:bb20:939e?
  ([2001:861:3f15:4310:2072:4859:bb20:939e])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4eff5baad8fsm8818427f8f.34.2026.12.22.07.38.07
+ 5b1f17b1804b1-4bdadf61d5esm308672945e9.0.2026.12.22.07.38.53
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 22 Dec 2026 07:38:08 -0800 (PST)
-Message-ID: <b3d88891-02f5-42f8-9669-edbb6d625dcc@redhat.com>
-Date: Tue, 22 Dec 2026 16:38:06 +0100
+ Tue, 22 Dec 2026 07:38:54 -0800 (PST)
+Message-ID: <957b69eb-113b-49fc-b437-9acc90ecdcfc@redhat.com>
+Date: Tue, 22 Dec 2026 16:38:52 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 1/2] vfio: Export vfio_region_unmap() helper
+Subject: Re: [PATCH v5 2/2] ppc/spapr: Preserve VFIO MSI-X shadow and
+ unmap/remap BARs across EEH reset
 To: Narayana Murty N <nnmlinux@linux.ibm.com>, qemu-devel@nongnu.org,
  qemu-ppc@nongnu.org, sbhat@linux.ibm.com, mahesh@linux.ibm.com,
  sourabhjain@linux.ibm.com, adityag@linux.ibm.com, npiggin@gmail.com,
@@ -100,7 +101,7 @@ To: Narayana Murty N <nnmlinux@linux.ibm.com>, qemu-devel@nongnu.org,
 Cc: amachhiw@linux.ibm.com, hbathini@linux.ibm.com, shivangu@linux.ibm.com,
  anushree.mathur@linux.ibm.com
 References: <20261222111852.22209-1-nnmlinux@linux.ibm.com>
- <20261222111852.22209-2-nnmlinux@linux.ibm.com>
+ <20261222111852.22209-3-nnmlinux@linux.ibm.com>
 From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@redhat.com>
 Content-Language: en-US, fr
 Autocrypt: addr=clg@redhat.com; keydata=
@@ -146,18 +147,18 @@ Autocrypt: addr=clg@redhat.com; keydata=
  HQoPn9qrDJgsgcbBVc1gkUT6hnxShKPp4PlsZVMNjvPAnr5TEBgHkk54HQRhhwcYv1T2QumQ
  izDiU6iOrUzBThaMhZO3i927SG2DwWDVzZltKrCMD1aMPvb3NU8FOYRhNmIFR3fcalYr+9gD
  uVKe8BVz4atMOoktmt0GWTOC8P4=
-In-Reply-To: <20261222111852.22209-2-nnmlinux@linux.ibm.com>
+In-Reply-To: <20261222111852.22209-3-nnmlinux@linux.ibm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=clg@redhat.com;
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=clg@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -38
 X-Spam_score: -3.9
 X-Spam_bar: ---
 X-Spam_report: (-3.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.106,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -178,63 +179,200 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 12/22/26 12:18, Narayana Murty N wrote:
-> Some platform recovery workflows (such as sPAPR EEH) need to release
-> mmap-backed MemoryRegions and their underlying host mappings when a
-> device enters an error state or undergoes reset.
+> Prepare VFIO PCI devices before a pSeries EEH hot or fundamental PE
+> reset without destroying the MSI-X state that the guest needs to
+> recover interrupts.
 > 
-> Add a reusable vfio_region_unmap() helper to tear down the mmap
-> subregions of a VFIORegion and clear the mmap pointers, leaving the
-> parent VFIO MemoryRegion available for slow-path read/write operations.
+> On pSeries with vfio-no-msix-emulation=true, QEMU maintains the MSI-X
+> messages used by ibm,change-msi in its software shadow. The Linux EEH
+> recovery sequence does not necessarily issue ibm,change-msi again.
+> Preserve the shadow by avoiding msix_reset(). Clear only MSI-X Enable in
+> Message Control using QEMU's cached config word and write it through
+> pci_host_config_write_common() to release the host irqfds cleanly.
+> 
+> Before initiating the reset, release all direct mmap BAR subregions
+> using vfio_region_unmap() so that MMIO accesses during the reset window
+> fall back to the VFIO region read/write path.
+> 
+> After a successful ibm,configure-pe RTAS call (VFIO_EEH_PE_CONFIGURE),
+> recreate direct BAR mmaps with vfio_region_mmap() for any unmapped
+> regions.
 > 
 > Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
 > ---
->   hw/vfio/region.c      | 15 +++++++++++++++
->   hw/vfio/vfio-region.h |  1 +
->   2 files changed, 16 insertions(+)
+>   hw/ppc/spapr_pci_vfio.c | 115 +++++++++++++++++++++++++++++++---------
+>   1 file changed, 91 insertions(+), 24 deletions(-)
 > 
-> diff --git a/hw/vfio/region.c b/hw/vfio/region.c
-> index 8de26f3d9b..3832984668 100644
-> --- a/hw/vfio/region.c
-> +++ b/hw/vfio/region.c
-> @@ -536,6 +536,21 @@ void vfio_region_finalize(VFIORegion *region)
->       region->nr = 0;
+> diff --git a/hw/ppc/spapr_pci_vfio.c b/hw/ppc/spapr_pci_vfio.c
+> index a748a0bf4c..9257be3c4b 100644
+> --- a/hw/ppc/spapr_pci_vfio.c
+> +++ b/hw/ppc/spapr_pci_vfio.c
+> @@ -32,6 +32,8 @@
+>    * Interfaces for IBM EEH (Enhanced Error Handling)
+>    */
+>   #ifdef CONFIG_VFIO_PCI
+> +#include "hw/vfio/pci.h"
+> +
+>   static bool vfio_eeh_container_ok(VFIOLegacyContainer *container)
+>   {
+>       /*
+> @@ -233,47 +235,74 @@ int spapr_phb_vfio_eeh_get_state(SpaprPhbState *sphb, int *state)
+>       return RTAS_OUT_SUCCESS;
 >   }
 >   
-> +void vfio_region_unmap(VFIORegion *region)
-> +{
+> -static void spapr_phb_vfio_eeh_clear_dev_msix(PCIBus *bus,
+> -                                              PCIDevice *pdev,
+> -                                              void *opaque)
+> +static void spapr_phb_vfio_eeh_prepare_dev(PCIBus *bus,
+> +                                           PCIDevice *pdev,
+> +                                           void *opaque)
+>   {
+> -    /* Check if the device is VFIO PCI device */
+> +    VFIOPCIDevice *vdev;
+> +    uint16_t flags;
 > +    int i;
 > +
-> +    if (!region->mem) {
+>       if (!object_dynamic_cast(OBJECT(pdev), "vfio-pci")) {
+>           return;
+>       }
+>   
+> +    vdev = VFIO_PCI_DEVICE(pdev);
+> +
+>       /*
+> -     * The MSIx table will be cleaned out by reset. We need
+> -     * disable it so that it can be reenabled properly. Also,
+> -     * the cached MSIx table should be cleared as it's not
+> -     * reflecting the contents in hardware.
+> +     * Direct BAR mmap access is not reliable while the PE is in an error
+> +     * state or undergoing reset. Release the mmap-backed subregions before
+> +     * changing MSI-X state so that BAR accesses fall back to the VFIO
+> +     * region read/write path during the reset window.
+>        */
+> -    if (msix_enabled(pdev)) {
+> -        uint16_t flags;
+> -
+> -        flags = pci_host_config_read_common(pdev,
+> -                                            pdev->msix_cap + PCI_MSIX_FLAGS,
+> -                                            pci_config_size(pdev), 2);
+> -        flags &= ~PCI_MSIX_FLAGS_ENABLE;
+> -        pci_host_config_write_common(pdev,
+> -                                     pdev->msix_cap + PCI_MSIX_FLAGS,
+> -                                     pci_config_size(pdev), flags, 2);
+> +    for (i = 0; i < PCI_ROM_SLOT; i++) {
+> +        vfio_region_unmap(&vdev->bars[i].region);
+>       }
+>   
+> -    msix_reset(pdev);
+> +    if (!msix_enabled(pdev)) {
 > +        return;
 > +    }
 > +
-> +    for (i = 0; i < region->nr_mmaps; i++) {
-> +        if (region->mmaps[i].mmap) {
-> +            vfio_subregion_unmap(region, i);
+> +    /*
+> +     * Disable MSI-X by clearing the Enable bit in the MSI-X Message
+> +     * Control register.  We use the cached config value to avoid a
+> +     * config-space read while the PE may still be frozen.
+> +     *
+> +     * Writing through pci_host_config_write_common() causes VFIO to:
+> +     *   - release the active MSI-X vector eventfds,
+> +     *   - remove the KVM irqchip routes,
+> +     *   - disable the VFIO MSIX_IRQ_INDEX,
+> +     * so that the subsequent MSI-X Enable write from the guest driver
+> +     * is seen as a clean disabled-to-enabled transition and all
+> +     * vectors are re-armed through vfio_msix_vector_do_use().
+> +     *
+> +     * Do NOT call msix_reset() here.  On pSeries, QEMU's MSI-X table
+> +     * is a software shadow populated by the ibm,change-msi RTAS call.
+> +     * The EEH recovery sequence does not necessarily re-issue
+> +     * ibm,change-msi, so the shadow contains the only copy of the
+> +     * message addresses and data that Linux EEH will restore.
+> +     * msix_reset() would zero those shadow entries, leaving
+> +     * vfio_msix_enable() with no vectors to pass to
+> +     * vfio_msix_vector_do_use() and the device would never recover
+> +     * interrupts.
+> +     */
+> +    flags = pci_get_word(pdev->config + pdev->msix_cap + PCI_MSIX_FLAGS);
+> +    flags &= ~PCI_MSIX_FLAGS_ENABLE;
+> +    pci_host_config_write_common(pdev,
+> +                                 pdev->msix_cap + PCI_MSIX_FLAGS,
+> +                                 pci_config_size(pdev), flags, 2);
+>   }
+>   
+> -static void spapr_phb_vfio_eeh_clear_bus_msix(PCIBus *bus, void *opaque)
+> +static void spapr_phb_vfio_eeh_prepare_bus(PCIBus *bus, void *opaque)
+>   {
+> -       pci_for_each_device_under_bus(bus, spapr_phb_vfio_eeh_clear_dev_msix,
+> -                                     NULL);
+> +    pci_for_each_device_under_bus(bus, spapr_phb_vfio_eeh_prepare_dev, NULL);
+>   }
+>   
+>   static void spapr_phb_vfio_eeh_pre_reset(SpaprPhbState *sphb)
+>   {
+> -       PCIHostState *phb = PCI_HOST_BRIDGE(sphb);
+> +    PCIHostState *phb = PCI_HOST_BRIDGE(sphb);
+>   
+> -       pci_for_each_bus(phb->bus, spapr_phb_vfio_eeh_clear_bus_msix, NULL);
+> +    pci_for_each_bus(phb->bus, spapr_phb_vfio_eeh_prepare_bus, NULL);
+>   }
+>   
+>   int spapr_phb_vfio_eeh_reset(SpaprPhbState *sphb, int option)
+> @@ -305,6 +334,42 @@ int spapr_phb_vfio_eeh_reset(SpaprPhbState *sphb, int option)
+>       return RTAS_OUT_SUCCESS;
+>   }
+>   
+> +static void spapr_phb_vfio_eeh_post_configure_dev(PCIBus *bus,
+> +                                                  PCIDevice *pdev,
+> +                                                  void *opaque)
+> +{
+> +    VFIOPCIDevice *vdev;
+> +    int i;
+> +
+> +    if (!object_dynamic_cast(OBJECT(pdev), "vfio-pci")) {
+> +        return;
+> +    }
+> +
+> +    vdev = VFIO_PCI_DEVICE(pdev);
+> +
+> +    for (i = 0; i < PCI_ROM_SLOT; i++) {
+> +        VFIORegion *region = &vdev->bars[i].region;
+> +
+> +        if (region->nr_mmaps && !region->mmaps[0].mmap) {
+> +            vfio_region_mmap(region);
+
+
+I would check the returned error.
+
+C.
+
+
 > +        }
 > +    }
 > +}
 > +
->   void vfio_region_mmaps_set_enabled(VFIORegion *region, bool enabled)
+> +static void spapr_phb_vfio_eeh_post_configure_bus(PCIBus *bus, void *opaque)
+> +{
+> +    pci_for_each_device_under_bus(bus,
+> +                                  spapr_phb_vfio_eeh_post_configure_dev,
+> +                                  NULL);
+> +}
+> +
+> +static void spapr_phb_vfio_eeh_post_configure(SpaprPhbState *sphb)
+> +{
+> +    PCIHostState *phb = PCI_HOST_BRIDGE(sphb);
+> +
+> +    pci_for_each_bus(phb->bus, spapr_phb_vfio_eeh_post_configure_bus, NULL);
+> +}
+> +
+>   int spapr_phb_vfio_eeh_configure(SpaprPhbState *sphb)
 >   {
->       int i;
-> diff --git a/hw/vfio/vfio-region.h b/hw/vfio/vfio-region.h
-> index abcfbacfff..8705c41c68 100644
-> --- a/hw/vfio/vfio-region.h
-> +++ b/hw/vfio/vfio-region.h
-> @@ -42,6 +42,7 @@ uint64_t vfio_region_read(void *opaque,
->   int vfio_region_setup(Object *obj, VFIODevice *vbasedev, VFIORegion *region,
->                         int index, const char *name, Error **errp);
->   int vfio_region_mmap(VFIORegion *region);
-> +void vfio_region_unmap(VFIORegion *region);
->   void vfio_region_mmaps_set_enabled(VFIORegion *region, bool enabled);
->   void vfio_region_exit(VFIORegion *region);
->   void vfio_region_finalize(VFIORegion *region);
-
-Reviewed-by: Cédric Le Goater <clg@redhat.com>
-
-Thanks,
-
-C.
+>       int ret;
+> @@ -314,6 +379,8 @@ int spapr_phb_vfio_eeh_configure(SpaprPhbState *sphb)
+>           return RTAS_OUT_PARAM_ERROR;
+>       }
+>   
+> +    spapr_phb_vfio_eeh_post_configure(sphb);
+> +
+>       return RTAS_OUT_SUCCESS;
+>   }
+>   
 
 
