@@ -1,65 +1,66 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B8D606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 18:32:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C406606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 18:33:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=i1KgNzj5
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NUq2x/aa
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xg4ez-0007eC-Qa; Tue, 22 Dec 2026 13:32:40 -0500
+	id 1xg4fj-0007qM-QC; Tue, 22 Dec 2026 13:33:15 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xg4en-0007dN-LH
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 13:32:18 -0500
+ (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xg4fF-0007hf-8j
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 13:32:46 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xg4el-0003tZ-PG
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 13:32:17 -0500
+ (Exim 4.90_1) (envelope-from <eblake@redhat.com>) id 1xg4fD-0006gX-Pt
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 13:32:44 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797964334;
+ s=mimecast20190719; t=1797964363;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  in-reply-to:in-reply-to:references:references;
- bh=UQQ1kdMLAp6ZRUBQg7GotpTJaph8k4US7DRNSylmu+s=;
- b=i1KgNzj5YaiLdxFy5XCetMDIpwa1pMEGYH1xkRMqGcKp6G7oE1+hhM8WocpceIVfpBoenA
- oYDHPa2HAoZrqb+JzMXwALGSFODEKxC7x7bd8ID8KnFGvxnryUlpqqja30FTru2anuXncZ
- cOvAjgElTCYgZHTSvKtLlpI7KKamoac=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ bh=P91n7q99BnQSgnlumVoHTVERNG9AVnDO0LpTpfMcYdQ=;
+ b=NUq2x/aaQEAiwbQY095HpQv+8cP2RPaukNanVcO1VaXP+oU+DVDaVVm+sZPfmDzemZcV80
+ zVnxlXpq+2MV6BqrDSNbsqIH/RRFVFrLpWWzj7XSMe9iBQdO7eRV3ns2bA3D/+cDHjRakJ
+ Mf981Hpfk47A49pvOgaOG2VkHkJhE/Y=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-28-dXPF1OtvNHyLYn7ON3GqRA-1; Tue,
- 22 Dec 2026 18:32:11 +0000
-X-MC-Unique: dXPF1OtvNHyLYn7ON3GqRA-1
-X-Mimecast-MFC-AGG-ID: dXPF1OtvNHyLYn7ON3GqRA_1797964331
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-252-0fU90OViPwOxPp4QS10A_Q-1; Tue,
+ 22 Dec 2026 18:32:40 +0000
+X-MC-Unique: 0fU90OViPwOxPp4QS10A_Q-1
+X-Mimecast-MFC-AGG-ID: 0fU90OViPwOxPp4QS10A_Q_1797964359
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id C405D1800378; Tue, 22 Dec 2026 18:32:10 +0000 (UTC)
+ by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 480851800488; Tue, 22 Dec 2026 18:32:39 +0000 (UTC)
 Received: from redhat.com (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
- by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 87AAC1956086; Tue, 22 Dec 2026 18:32:09 +0000 (UTC)
-Date: Tue, 22 Dec 2026 12:32:06 -0600
+ by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 8A8AF180034C; Tue, 22 Dec 2026 18:32:37 +0000 (UTC)
+Date: Tue, 22 Dec 2026 12:32:34 -0600
 From: Eric Blake <eblake@redhat.com>
 To: Markus Armbruster <armbru@redhat.com>
 Cc: qemu-devel@nongnu.org, qemu-block@nongnu.org, kwolf@redhat.com, 
  lukasstraub2@web.de
-Subject: Re: [PATCH RFC 15/23] qemu-iotests/299: Wean off nbd-server-add
-Message-ID: <ayrCEQtdAMZ23ThA@redhat.com>
+Subject: Re: [PATCH RFC 16/23] qemu-iotests/image-fleecing: Wean off
+ nbd-server-add
+Message-ID: <ayrCLd9aHhjUiXja@redhat.com>
 References: <20261222070618.636228-1-armbru@redhat.com>
- <20261222070618.636228-16-armbru@redhat.com>
+ <20261222070618.636228-17-armbru@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261222070618.636228-16-armbru@redhat.com>
+In-Reply-To: <20261222070618.636228-17-armbru@redhat.com>
 User-Agent: NeoMutt/20260616
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 Received-SPF: pass client-ip=170.10.133.124; envelope-from=eblake@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -38
@@ -88,16 +89,14 @@ X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 22, 2026 at 08:06:10AM +0100, Markus Armbruster wrote:
+On Tue, Dec 22, 2026 at 08:06:11AM +0100, Markus Armbruster wrote:
 > QMP command nbd-server-add is deprecated.  Use block-export-add
 > instead.
 > 
 > Signed-off-by: Markus Armbruster <armbru@redhat.com>
 > ---
->  tests/qemu-iotests/299     | 8 +++++---
->  tests/qemu-iotests/299.out | 2 +-
->  2 files changed, 6 insertions(+), 4 deletions(-)
->
+>  tests/qemu-iotests/tests/image-fleecing | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
 
 Reviewed-by: Eric Blake <eblake@redhat.com>
 
