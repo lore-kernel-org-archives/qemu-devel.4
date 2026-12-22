@@ -1,42 +1,42 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57C12606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB5C4606A333
 	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 21:25:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=a5+Y1Oa+
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=i8wgUs1i
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xg7Li-00054m-OE; Tue, 22 Dec 2026 16:24:48 -0500
+	id 1xg7LT-0004r4-JU; Tue, 22 Dec 2026 16:24:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xg7Kv-0004Ma-ME
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 16:23:59 -0500
-Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xg7Kq-0004II-1o
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 16:23:53 -0500
+Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xg7Ks-0007HW-CU
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 16:23:55 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xg7Ko-0007HD-Jb
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 16:23:51 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1797974632; bh=LCM2jEFq0IQoHisIK4KNPHUPS0bZRRwhF2MT4ngtkzI=;
+ t=1797974628; bh=uk6PyVnRIOaA2GZjPG4i2+/++s7VCZBpHdBnuGRIXtk=;
  h=X-EA-Auth:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=a5+Y1Oa+TK4XycnCPczAghnY9WyEMwiyXJT2gFartbtLnQC4TuL48CB7jv9mjDEWo
- SEWMs5s3PTtgNc/FvJsZNYlN12REIrIE4tbHagh+Spf3eygch0F97xjaOd0goi6yEX
- tgKVHpjXx5MsCB4TQ3j5t9VDus+e4Rycy4mIGVww=
-Received: by be1-1.in.mailobj.net [192.168.91.11] with ESMTP
+ b=i8wgUs1iun/edJL/kPPObrFdzBTGpoaZdeSDOFzuihwZ/cK0kGpLiOii81KHIgCgx
+ iXBtk4qqFp6By9cM/b3ATp8SJ5IOgvbp93Sah/ZMhJXpBWzYeX7qx8UjEuWhN+Fkc/
+ IdKeyhqMk1LQGewYMoud+C4nEircb6Y7JsJVW1Tg=
+Received: by be1-2.in.mailobj.net [192.168.91.12] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 22 Dec 2026 22:23:52 +0100 (CET)
-X-EA-Auth: nB4VdpRj00rp6Pv2vV8+O0hUFMKFoG+Z6PgtoFD6zxmjUCgh7KbyD+3g6ZipuAX7LyL9VVeNTRy7Hy3NSxMPHMzb0K1FnYnP
+ Tue, 22 Dec 2026 22:23:48 +0100 (CET)
+X-EA-Auth: r77ZNzj7K6lYKoIANutCECETEGF3ZSjfnuuI69Kmr+MfhJ9FNAGbyM7GctM0FcIvZiEw/w557i32wYSRMgBH8hKVcuH0USqu
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
 Cc: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
  Markus Armbruster <armbru@pond.sub.org>,
  =?UTF-8?q?Oscar=20Alejandro=20S=C3=A1nchez=20Lucero?= <aleszlucero@gmail.com>
-Subject: [RFC PATCH v2 08/13] hw/loongarch/virt: Do not assign an ID to the
- platform bus
-Date: Tue, 22 Dec 2026 22:23:13 +0100
-Message-ID: <20261222212318.14753-9-philmd@mailo.com>
+Subject: [RFC PATCH v2 07/13] hw/arm/virt: Do not assign an ID to the platform
+ bus
+Date: Tue, 22 Dec 2026 22:23:12 +0100
+Message-ID: <20261222212318.14753-8-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261222212318.14753-1-philmd@mailo.com>
 References: <20261222212318.14753-1-philmd@mailo.com>
@@ -44,7 +44,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.12; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.11; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -81,35 +81,34 @@ Its QOM path changes from /machine/unattached/device[N]
 to /machine/platform-bus-device.
 
 Cc: qemu-stable@nongnu.org
-Fixes: a1f7d78e564a ("hw/loongarch: Add platform bus support")
 Reported-by: Markus Armbruster <armbru@pond.sub.org>
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/loongarch/virt.c | 5 ++++-
+ hw/arm/virt.c | 5 ++++-
  1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/hw/loongarch/virt.c b/hw/loongarch/virt.c
-index c67dad095ab5..d0765f1b751b 100644
---- a/hw/loongarch/virt.c
-+++ b/hw/loongarch/virt.c
-@@ -41,6 +41,8 @@
- #include "hw/acpi/generic_event_device.h"
- #include "hw/mem/nvdimm.h"
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 4b54738c19e7..88478ad13b35 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -61,6 +61,8 @@
+ #include "hw/virtio/virtio-pci.h"
+ #include "hw/core/sysbus-fdt.h"
  #include "hw/core/platform-bus.h"
 +#include "qom/object.h"
 +#include "hw/core/qdev.h"
- #include "hw/display/ramfb.h"
- #include "hw/uefi/var-service-api.h"
- #include "hw/mem/pc-dimm.h"
-@@ -314,7 +316,8 @@ static DeviceState *create_platform_bus(DeviceState *pch_pic)
+ #include "hw/core/qdev-properties.h"
+ #include "hw/arm/fdt.h"
+ #include "hw/intc/arm_gic.h"
+@@ -2300,7 +2302,8 @@ static void create_platform_bus(VirtMachineState *vms)
      MemoryRegion *sysmem = get_system_memory();
  
      dev = qdev_new(TYPE_PLATFORM_BUS_DEVICE);
 -    dev->id = g_strdup(TYPE_PLATFORM_BUS_DEVICE);
-+    object_property_add_child(qdev_get_machine(), TYPE_PLATFORM_BUS_DEVICE,
++    object_property_add_child(OBJECT(vms), TYPE_PLATFORM_BUS_DEVICE,
 +                              OBJECT(dev));
-     qdev_prop_set_uint32(dev, "num_irqs", VIRT_PLATFORM_BUS_NUM_IRQS);
-     qdev_prop_set_uint32(dev, "mmio_size", VIRT_PLATFORM_BUS_SIZE);
+     qdev_prop_set_uint32(dev, "num_irqs", PLATFORM_BUS_NUM_IRQS);
+     qdev_prop_set_uint32(dev, "mmio_size", vms->memmap[VIRT_PLATFORM_BUS].size);
      sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), &error_fatal);
 -- 
 2.55.0
