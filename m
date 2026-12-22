@@ -1,55 +1,55 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24C0D606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 16:59:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8AC4606A333
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 16:59:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=fxhfBMEV;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=siemens.com header.i=adrian.freihofer@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=CSfWgZ6n
+	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=DViin6f9;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=siemens.com header.i=adrian.freihofer@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=cAnrVYM7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
 	 s=lists1p-gnu-org; h=From:To:In-Reply-To:References:MIME-Version:Subject:
-	Date; bh=1fo0AejMhsVJvdZomHxvoyxLmM9elvDo9it13YnnGE4=; b=fxhfBMEVXe8UIhEbCnzr
-	vqFrleFcNRhsfmYzInACp95a8JcCm4z8e7ZrSymlpkJTyn/ole7GwRd3v4xhVH0JVED8JvNT/C57P
-	JKRAXQs+IrY1NfZgahXfN9YBNuztw+lSBe1C08yQ7yyeA95R26JvYgZ3r8oKijwLe703aPZNA6sLe
-	lhfr6KtuWovRDwAJt9hh4L1W1b5DC4VKQPS0m67BwNnn9Jbq+7YIB0X7gTXlgX/4ovhTJP3c+VThc
-	r7rL3QDsJTSxVrXxq8wKy2JZuPi4dNnGCFSw9AD9nVrm26JgR4K7DSGaJWN8915vNqmw0YXbhvPeo
-	sGOd+gXzJ99KvA==;
+	Date; bh=tO/NlMaAZLk8ltpmpHBvlpD3++mhyy5HgplQeJwLU2E=; b=DViin6f9UzCjEuVryyyF
+	l2FsG0lptE+g8OEWE64MnNG86HrFvOsnlinCZ3gyZzbEDFtHj0Jm/3SYPyKC6o4wOGCce/WbZXpDT
+	t7xzA3j68ihynfVbu3PObd1hB/MTTXY7ICbPFTJiqr/GltMANsUJBH1/+BSZ9a3eFmuYQNnGIgGWX
+	dFLJnumjwLyeOZEzuW6xLDoSB//TjbBwkPiSYpgEoyBLMUJkNqngjI+hRJl/5J/i3KXwVPc7MTGMf
+	9uea1JYRv8/MyVhsapH+qd3BcJ49WB+wMWKd8AbHKebYzVQXA3+MrY9uVvKNhVE9+7Jxgmpu70tHj
+	MfR+vlo2XygWiA==;
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xg3C5-0007km-TT; Tue, 22 Dec 2026 11:58:33 -0500
+	id 1xg3C5-0007kp-Sz; Tue, 22 Dec 2026 11:58:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from
- <fm-1329275-20261222164755ad0b4f65890002076d-BFjHZj@rts-flowmailer.siemens.com>)
- id 1xg3Be-0007WK-OC
+ <fm-1329275-20261222164756c8cb497456000207ca-lK18Pd@rts-flowmailer.siemens.com>)
+ id 1xg3Be-0007WC-Iz
  for qemu-devel@nongnu.org; Tue, 22 Dec 2026 11:58:07 -0500
-Received: from mta-65-226.siemens.flowmailer.net ([185.136.65.226])
+Received: from mta-64-228.siemens.flowmailer.net ([185.136.64.228])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from
- <fm-1329275-20261222164755ad0b4f65890002076d-BFjHZj@rts-flowmailer.siemens.com>)
- id 1xg3Ba-0005CY-8m
+ <fm-1329275-20261222164756c8cb497456000207ca-lK18Pd@rts-flowmailer.siemens.com>)
+ id 1xg3BY-00059E-6R
  for qemu-devel@nongnu.org; Tue, 22 Dec 2026 11:58:06 -0500
-Received: by mta-65-226.siemens.flowmailer.net with ESMTPSA id
- 20261222164755ad0b4f65890002076d for <qemu-devel@nongnu.org>;
- Tue, 22 Dec 2026 17:47:55 +0100
+Received: by mta-64-228.siemens.flowmailer.net with ESMTPSA id
+ 20261222164756c8cb497456000207ca for <qemu-devel@nongnu.org>;
+ Tue, 22 Dec 2026 17:47:56 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
  d=siemens.com; i=adrian.freihofer@siemens.com;
  h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=1fo0AejMhsVJvdZomHxvoyxLmM9elvDo9it13YnnGE4=;
- b=CSfWgZ6nD+uQPnJEC/ki6kbtaQOPEfuD3Xswwd4ZqgTp+saps6GA/tqp2gNyWUfw0PhgHt
- JxD721sJqdu/o2o1X+Q/Taaqzyonv19LlIrvf+Bni9kjiOUOszG30VZOF2KUO5fBcz95MK4j
- ZBUi+YMOowTO1VbeGwZ8g4qVf7a+SAdNBH2mbHEJ//4LQYayA2GO3EDWbaAcvuxdsyj6ZNTb
- jfCs4vdiozsnzCED/5EjOGWsqvF37pwCjIp67DD2YPCXJrbirxFb0tIHJO7iqZWFTfJxawm2
- 6GFGiB//8l9IC1lv6+ceMt6Ic9ySJRLdzuTGGu2YmGqtV9cr/+AsnQ6w==;
-Date: Tue, 22 Dec 2026 17:47:44 +0100
-Subject: [PATCH v4 15/18] hostfwd: fix syntax description for unix host
- forwarding rules
+ bh=tO/NlMaAZLk8ltpmpHBvlpD3++mhyy5HgplQeJwLU2E=;
+ b=cAnrVYM7zHMvcDR8qOAZJytDxDoCyXxsE1WTYeWIcovauKjPB1ucSvUYcSFbL988+7OveL
+ P2HPKLTlQf9cTKel3z9obA9BmCc9svxO334PkugirFB2umDeBcJBfy4g8XbMlJHuKfj2A2db
+ ZSg6XpH7pRSsrABCBj9X9zYhA7xlsB68wHNgcDDqlGlQqZZzafUXtENEroLRxGlFxqhy9z89
+ rrf1wakCq9RIW/7OcpjMr0PPX4sTpXlfK5CTS6uWFvQKW2WceKL12g9UTtZY9JFLqLD1oZgk
+ Ec48caiA4mldyIo4nRwdiJL8/9CI/GAi8KMKWBPy9ct+2jFydNByqqkw==;
+Date: Tue, 22 Dec 2026 17:47:45 +0100
+Subject: [PATCH v4 16/18] net/slirp: let hostfwd_remove remove Unix domain
+ socket rules
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-adrianf-netdev-user-hostfwd-v4-15-77945ac042d8@siemens.com>
+Message-Id: <20261222-adrianf-netdev-user-hostfwd-v4-16-77945ac042d8@siemens.com>
 References: <20261222-adrianf-netdev-user-hostfwd-v4-0-77945ac042d8@siemens.com>
 In-Reply-To: <20261222-adrianf-netdev-user-hostfwd-v4-0-77945ac042d8@siemens.com>
 To: qemu-devel@nongnu.org
@@ -63,16 +63,16 @@ Cc: Samuel Thibault <samuel.thibault@ens-lyon.org>,
  Adrian Freihofer <adrian.freihofer@siemens.com>
 X-Flowmailer-Platform: Siemens
 Feedback-ID: 519:519-1329275:519-21489:flowmailer
-Received-SPF: pass client-ip=185.136.65.226;
- envelope-from=fm-1329275-20261222164755ad0b4f65890002076d-BFjHZj@rts-flowmailer.siemens.com;
- helo=mta-65-226.siemens.flowmailer.net
+Received-SPF: pass client-ip=185.136.64.228;
+ envelope-from=fm-1329275-20261222164756c8cb497456000207ca-lK18Pd@rts-flowmailer.siemens.com;
+ helo=mta-64-228.siemens.flowmailer.net
 X-Spam_score_int: -25
 X-Spam_score: -2.6
 X-Spam_bar: --
 X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_MED=-0.498,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -93,62 +93,116 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit 6d10e02131 ("Add a feature for mapping a host unix socket to a
-guest tcp socket") described the hostfwd_add and -netdev user,hostfwd=
-syntax as "[tcp|udp|unix]:[[hostaddr]:hostport|hostpath]". This syntax
-suggests that you can have tcp:hostpath, which is not allowed.
+hostfwd_add already accepts "unix:hostpath-[guestaddr]:guestport", and
+netdev-user-hostfwd-remove can remove such rules, but hostfwd_remove
+only parses TCP and UDP rules, so a Unix domain socket rule set up from
+the monitor or the command line can not be removed from HMP.
 
-Change this to a syntax which clearly separates TCP/UDP rules from UNIX
-rules:
-   ([tcp|udp]:[hostaddr]:hostport|unix:hostpath)-[guestaddr]:guestport
+Accept "unix:hostpath" in hostfwd_remove, under the same conditions as
+for adding (not on Windows, libslirp >= 4.7). A relative path is
+resolved as when adding; an empty path is reported as an invalid format
+rather than as "not found".
 
-Also mention UNIX in the hostfwd_add documentation.
+Drop the TODO this resolves and mention UNIX in the help text.
 
-No functional change: params is only used for help printing, the rest
-is documentation.
-
-Suggested-by: Dr. David Alan Gilbert <dave@treblig.org>
-AI-used-for: docs
 Signed-off-by: Adrian Freihofer <adrian.freihofer@siemens.com>
 ---
- hmp-commands.hx | 4 ++--
- qemu-options.hx | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ hmp-commands.hx |  6 +++---
+ net/slirp.c     | 46 ++++++++++++++++++++++++++++++----------------
+ 2 files changed, 33 insertions(+), 19 deletions(-)
 
 diff --git a/hmp-commands.hx b/hmp-commands.hx
-index f0b8d8914c..575436ea74 100644
+index 575436ea74..4ab9bd42fd 100644
 --- a/hmp-commands.hx
 +++ b/hmp-commands.hx
-@@ -1378,14 +1378,14 @@ ERST
+@@ -1392,15 +1392,15 @@ ERST
      {
-         .name       = "hostfwd_add",
+         .name       = "hostfwd_remove",
          .args_type  = "arg1:s,arg2:s?",
--        .params     = "[netdev_id] [tcp|udp|unix]:[[hostaddr]:hostport|hostpath]-[guestaddr]:guestport",
-+        .params     = "[netdev_id] ([tcp|udp]:[hostaddr]:hostport|unix:hostpath)-[guestaddr]:guestport",
-         .help       = "redirect TCP, UDP or UNIX connections from host to guest (requires -net user)",
-         .cmd        = hmp_hostfwd_add,
+-        .params     = "[netdev_id] [tcp|udp]:[hostaddr]:hostport",
+-        .help       = "remove host-to-guest TCP or UDP redirection",
++        .params     = "[netdev_id] [tcp|udp]:[hostaddr]:hostport|unix:hostpath",
++        .help       = "remove host-to-guest TCP, UDP or UNIX redirection",
+         .cmd        = hmp_hostfwd_remove,
      },
+ 
  #endif
  SRST
- ``hostfwd_add``
--  Redirect TCP or UDP connections from host to guest (requires -net user).
-+  Redirect TCP, UDP or UNIX connections from host to guest (requires -net user).
+ ``hostfwd_remove``
+-  Remove host-to-guest TCP or UDP redirection.
++  Remove host-to-guest TCP, UDP or UNIX redirection.
  ERST
  
- #ifdef CONFIG_SLIRP
-diff --git a/qemu-options.hx b/qemu-options.hx
-index 5fe9d73eaa..23d376fe77 100644
---- a/qemu-options.hx
-+++ b/qemu-options.hx
-@@ -3490,7 +3490,7 @@ SRST
+     {
+diff --git a/net/slirp.c b/net/slirp.c
+index bef8df9d2d..347ce4c39f 100644
+--- a/net/slirp.c
++++ b/net/slirp.c
+@@ -1271,7 +1271,6 @@ static SlirpState *slirp_lookup(MonitorHMP *hmp, const char *id)
  
-         Note that a SAMBA server must be installed on the host OS.
+ void hmp_hostfwd_remove(MonitorHMP *hmp, const QDict *qdict)
+ {
+-    /* TODO: support removing unix fwd */
+     g_autoptr(SocketAddress) host = g_new0(SocketAddress, 1);
+     NetdevUserHostFwdProtocol protocol;
+     struct in_addr addr;
+@@ -1301,26 +1300,41 @@ void hmp_hostfwd_remove(MonitorHMP *hmp, const QDict *qdict)
  
--    ``hostfwd=[tcp|udp|unix]:[[hostaddr]:hostport|hostpath]-[guestaddr]:guestport``
-+    ``hostfwd=([tcp|udp]:[hostaddr]:hostport|unix:hostpath)-[guestaddr]:guestport``
-         Redirect incoming TCP, UDP or UNIX connections to the host port
-         hostport to the guest IP address guestaddr on guest port
-         guestport. If guestaddr is not specified, its value is x.x.x.15
+     if (!strcmp(buf, "tcp") || buf[0] == '\0') {
+         protocol = NETDEV_USER_HOST_FWD_PROTOCOL_TCP;
++        host->type = SOCKET_ADDRESS_TYPE_INET;
+     } else if (!strcmp(buf, "udp")) {
+         protocol = NETDEV_USER_HOST_FWD_PROTOCOL_UDP;
++        host->type = SOCKET_ADDRESS_TYPE_INET;
++    }
++#if !defined(WIN32) && SLIRP_CHECK_VERSION(4, 7, 0)
++    else if (!strcmp(buf, "unix")) {
++        protocol = NETDEV_USER_HOST_FWD_PROTOCOL_TCP;
++        host->type = SOCKET_ADDRESS_TYPE_UNIX;
++    }
++#endif
++    else {
++        goto fail_syntax;
++    }
++
++    if (host->type == SOCKET_ADDRESS_TYPE_UNIX) {
++        if (p[0] == '\0') {
++            goto fail_syntax;
++        }
++        host->u.q_unix.path = g_strdup(p);
+     } else {
+-        goto fail_syntax;
+-    }
+-    host->type = SOCKET_ADDRESS_TYPE_INET;
++        if (get_str_sep(buf, sizeof(buf), &p, ':') < 0) {
++            goto fail_syntax;
++        }
++        if (buf[0] != '\0' && !inet_aton(buf, &addr)) {
++            goto fail_syntax;
++        }
++        host->u.inet.host = g_strdup(buf);
+ 
+-    if (get_str_sep(buf, sizeof(buf), &p, ':') < 0) {
+-        goto fail_syntax;
++        if (qemu_strtoi(p, NULL, 10, &host_port) ||
++            host_port < 0 || host_port > 65535) {
++            goto fail_syntax;
++        }
++        host->u.inet.port = g_strdup_printf("%d", host_port);
+     }
+-    if (buf[0] != '\0' && !inet_aton(buf, &addr)) {
+-        goto fail_syntax;
+-    }
+-    host->u.inet.host = g_strdup(buf);
+-
+-    if (qemu_strtoi(p, NULL, 10, &host_port) ||
+-        host_port < 0 || host_port > 65535) {
+-        goto fail_syntax;
+-    }
+-    host->u.inet.port = g_strdup_printf("%d", host_port);
+ 
+     err = slirp_remove_hostfwd_rule(s, protocol, host, NULL);
+ 
 
 -- 
 2.56.1
