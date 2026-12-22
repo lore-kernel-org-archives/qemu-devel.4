@@ -1,177 +1,173 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 411EB606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4218F606A333
 	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 22:31:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=gh.thomschlie@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=GtHKeNXM
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=gh.thomschlie@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=E1vZOOHN
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xg8OC-0007Hf-Gm; Tue, 22 Dec 2026 17:31:24 -0500
+	id 1xg8O4-0006xc-Sj; Tue, 22 Dec 2026 17:31:21 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <gh.thomschlie@gmx.de>)
- id 1xg71f-0006uT-9B
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 16:04:03 -0500
+ id 1xg71e-0006uG-Rg
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 16:04:02 -0500
 Received: from mout.gmx.net ([212.227.17.20])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <gh.thomschlie@gmx.de>)
- id 1xg71d-0003yv-9A
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 16:04:03 -0500
+ id 1xg71d-0003yx-36
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 16:04:02 -0500
 DKIM2-Signature: i=1; m=1; t=1797973439; mf=PGdoLnRob21zY2hsaWVAZ214LmRlPg==;
  rt=PHFlbXUtZGV2ZWxAbm9uZ251Lm9yZz4=; d=gmx.de;
- s=s31663417:rsa-sha256:d1wUYoMg7AK+N/2ycy4aOKRxZJI4
- Xbenanz1mj1Cz+cZqaEYNP8VpiwSV0HkxjMTu1X2D8n3kZ9pobsF9kx+YfYQfb7OtwTZMJCf7xb
- bzqF+suZFV+ssg3KiZt6Pv/BQ+trw8QvTUJOSK6uDHFQ0LoiAqF15iGdIAbwE7/n0fjfUD8LbEj
- 6NyfZ1ZO66egixrWt/2/ZDN1RKe7kObiRc6TdsIJ/lbji8W207zeMuM4ycLApxqtRCgLaejapP4
- BT6ZAURP1CBGEO9nzN6INMY0o/dlYS8JXEJTm9obmAkdXJs/dE+Niu/D9c3nwtMudLOCCe05UYe
- QS1DazxLOM/nDQ==;
-Message-Instance: m=1; h=sha256: FnliY4qkRA2TACq0yd8oLbo8CLofkO2NTQHElmDp/JI=:
- CjLEBLYOt/uL9Y1HL5ak0QPpfcy39vG3OFoW0SFlNOU=, sha512:
- X9RqrzpgQnaBoQqJHvIQJiuiHTsuvY66rcsYYhn5yYIihMQglDsJUzpQFnxNY3yEgHAWz4g0XduS9jdNxNyNDg==:
- qQ0rZJP5vpq7hlI9h9sTQEamTrw6shofB3rLRw1wrSOh1BpJNcUvqYcxfKpyLgtmNKPVcUMubdtpGHnmpPXElw==;
+ s=s31663417:rsa-sha256:i8CznnLgBMv3Mut6AxkNzOuW451A
+ OfpkLSOlKNzO7w/05B8fBreK6uNwBToj9zvkkr7r0kpw0VLdAux0OY6FFJP0n0WAAsD0kb6Z/e8
+ j1GppejKbnkZHZQFjxsmqM7ZVybxoZnCWkACSsF1MnSb6cZzau/xJhxv1WJVR+XtfASJ7brmIj4
+ ADUNFazQYXIatS29xOi0cmDwSHiWdJyoCyJbSSiri98gXV05SF7bg7Rpb117D5j+2st6RYm6PSc
+ dGigKtDZKs25c0wgzcWpB88uOUpA3osFUYTn90ROqZI5KtSDnju2anOYCsqsgNzBamH8Njt2HJm
+ Gi27evdqGVtu4w==;
+Message-Instance: m=1; h=sha256: iCxuCalh3ujzyAeCC6+pnTU4eS/6GDcAycG2JWU5ajA=:
+ hJB9XU+snYB/zL8YTxBh7DbSx9ZB37JYY4ccB0VbZbc=, sha512:
+ QeoUB4fucpw5JcgG+AmKqVkawPq8vqW/PFRXSPclv6ZTH2y0p8KKJsllQP2ee+c8M8gID4/4uCv3N0ZX25yqCQ==:
+ 5Dx0rA/vPJvXRRh8nOacLqeKPULgepxKSEhgyHsfGOY8vN2OFrkuUiwR9YXF/emMAOrAZ0XUp0HsH4JfxZfW2A==;
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
  s=s31663417; t=1797973435; x=1798578235; i=gh.thomschlie@gmx.de;
- bh=qSz+VtYARu0DlroGTMg75zDrKA6DM+NEKHFJc54gxfc=;
+ bh=5Iy+s8WXcPP6ATz5xcRbZhVQTs77srLBWW/Q2DTMfII=;
  h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
- References:MIME-Version:Content-Type:Content-Transfer-Encoding:cc:
+ References:MIME-Version:Content-Transfer-Encoding:cc:
  content-transfer-encoding:content-type:date:from:message-id:
  mime-version:reply-to:subject:to;
- b=GtHKeNXMpcriPt7wQrbGeXUJ2fHKrPZwK/5A2E9ONCfFNeSlINaaVKwdm+xtSHlm
- zYROs2TvCcd9O153BzqcB3YRnBCbjU42r831FAjDS835c4efa4BmcnMOTYAF0qO1r
- y0pleqR8Glk+dlmp7+VtGDU752I7AVbLqZoOGSXWuDUFBwds9vGBKdVS4xfSRYxYS
- iKeFX9MOIe0Vxp63js3VigwBaWZcxHaT71uGHATBuYseYOnYrRob5jvL/K6Sle+kV
- OSNTpDRKiPC8lfU9nNX1rDGL+Qgbb4uOBCK6f90nwsjOlX3CgqI/ge+i7kBeTBT4F
- g0jx8AemYqkNoxX6GA==
+ b=E1vZOOHNaa58rtAoRs9ohmSUSJpVmL1UTGeM+1R7SdtlPkEjMfb3rqC/NrVQgLCj
+ oHrdPBcedCJtNMJ+vJak+gjPkB2rt2ymo74Lcmw2Buk3BQX4fFfFKXCVD19J4pMx3
+ yMQoeEnqTzN+LEwA0viZyI8OxRX6eRjaPuy5A01k+HVzjc+eMPL1dQyvebjwKoTH0
+ 5tm0ofhg/0fquqLlsLSjkQUukPUPbGoN8uD8M1bwVFHMb5LxpgAnLORoclTAVeKGg
+ fG+qCwtrKLTzGK1Ppo8OP2bgl9IIdKv6iJppAiqcVvEKZgM3TZkAr5FXyaPHDvdxi
+ 8Toy0nYltRemLK7A5w==
 X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
 Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1MatVb-1yChsn2fOd-00lVq8; Tue, 22
- Dec 2026 22:03:54 +0100
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1M72sJ-1xj9xE1JOB-00FUwa; Tue, 22
+ Dec 2026 22:03:55 +0100
 From: Thomas Schlieter <gh.thomschlie@gmx.de>
 To: qemu-devel@nongnu.org
 Cc: thuth@redhat.com,
 	philmd@oss.qualcomm.com
-Subject: [PATCH 1/2] usb-host: Use companion descriptor size for SuperSpeed
- isochronous packets
-Date: Tue, 22 Dec 2026 22:03:39 +0100
-Message-ID: <20261222210340.2951606-2-gh.thomschlie@gmx.de>
+Subject: [PATCH 2/2] usb-host: check the isobsize property range
+Date: Tue, 22 Dec 2026 22:03:40 +0100
+Message-ID: <20261222210340.2951606-3-gh.thomschlie@gmx.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222210340.2951606-1-gh.thomschlie@gmx.de>
 References: <20261222210340.2951606-1-gh.thomschlie@gmx.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:B+y+zyydHcB/4ArQ0pQYXx1xjiRtIukezb3dLmBgaRkFbAdtI26
- s+DMvLKH/zYTU0tIk6yhJ/qkMMCZaFLSExHlKXncsya1+heo/VjJyJ38ez6tTKFWFrf/ITd
- QQx2PG3WexqWiRptM+zqb1eJPPZRnEW+j/ueSKGAPbKCPyHzXRcNikYby2v/0zUNNLxAEJ4
- 7GsdPAeKgmUsUNy144QgA==
-UI-OutboundReport: notjunk:1;M01:P0:xlmN4hq1cRk=;BzCjJhbSYdBMyX/QAjR1IFc5Iwp
- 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
- LPNhym
+X-Provags-ID: V03:K1:HQ2HR4N7deXWWg+GF//AGJgCua8XMjJ3CtNWbDtIHOD9uzYKkjx
+ NNrRncvgZw/yqDtmDEP1niHljZlOU0ZqQ+rANx3fSFZ2XfY2ICdDKKon3B36ITxPaHDyYVv
+ 3PbUNcglXqm/oEsnSsiedpeEUIvmHceEhLeDCGYPvr1D1fsVrWMscPTxl9Gw6yMhCDloWPw
+ 63nZ0lPJHvjqmEZbfnvjg==
+UI-OutboundReport: notjunk:1;M01:P0:qMU8XSJR8UQ=;WPywEPdpOFQUthjZKzjCgxV1MEm
+ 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
+ 0OOvMJmlCIt59XXioyzqowTW
 Received-SPF: pass client-ip=212.227.17.20; envelope-from=gh.thomschlie@gmx.de;
  helo=mout.gmx.net
 X-Spam_score_int: -20
@@ -182,7 +178,7 @@ X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Tue, 22 Dec 2026 17:30:36 -0500
+X-Mailman-Approved-At: Tue, 22 Dec 2026 17:30:33 -0500
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -193,140 +189,70 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-usb_host_ep_update() determines `max_packet_size` from `wMaxPacketSize`
-only. host-libusb transmits one libusb isochronous  packet per service
-interval (one per USBPacket from the host controller). The host then
-requests 1024 bytes per interval, while the device sends up to
-wMaxPacketSize * (bMaxBurst + 1) * (Mult + 1) in burst mode: The guest
-receives error buffers, and USB 3.0 webcams reset after a few seconds.
-For USB 3.x (Super Speed) the burst information is in an extra descriptor
-SuperSpeed Endpoint Companion Descriptor and contains fields like
-`bMaxBurst` and wBytesPerInterval.
+usb_host_iso_alloc() sizes each libusb transfer as max_packet_size *
+isobsize in int.  With SuperSpeed isochronous endpoints sized per service
+interval, max_packet_size reaches up to 49152 bytes, so isobsize above
+43690 overflows.
 
-Read the SuperSpeed endpoint companion for isochronous endpoints and
-use its `wBytesPerInterval`. This is exactly the value that Linux
-sets as the endpoint's "Max ESIT Payload"
-(usb_endpoint_max_periodic_payload() in drivers/usb/core/usb.c [1]).
-libusb passes the raw descriptor, so the same validity checks that Linux
-performs during parsing  (drivers/usb/core/config.c [2]) should be
-applied: The packet size is limited to 1024 ([4] 9.6.6), bMaxBurst to 15
-and Mult to 3 ([4] 9.6.7).
-xHCI 4.14.2 [3] defines the payload as wBytesPerInterval, here
-wBytesPerInterval is limited to packet size =C3=97 burst =C3=97 mult.
-A device cannot therefore exceed 49152 bytes=E2=80=94the SuperSpeed maximu=
-m per
-interval.
+Refuse isobsize outside 1..INT_MAX / USB_SS_ISO_MAX_BYTES_PER_INTERVAL
+when the device is realized, like the other property checks there.
 
-If the companion descriptor sets bit 7 of bmAttributes,
-wBytesPerInterval must be 1 there (9.6.7 [4]) and the real size is in
-the next descriptor (9.6.8 [4]).
-QEMU presents SuperSpeedPlus devices to the guest as SuperSpeed (Gen 1),
-and a Gen 1 guest also uses `wBytesPerInterval` (same Linux function)
-for these, so such payloads cannot be scheduled; these endpoints retain
-the old size.
-
-Tested with an Elgato Facecam MK.2 (0fd9:00d7) on a CPU xHCI port,
-q35 + qemu-xhci guest: MJPEG/YUYV 1080p60 and NV12 540p60 at full rate.
-The first run lost some frames. There were no decode errors.
-The unpatched master delivers 0 frames. Transfers of about 1 MB can
-fail at first with ENOMEM; isobsize=3D8 showed no such errors in two
-starts.
-
-[1] https://github.com/torvalds/linux/blob/1e61db4fe7c3/drivers/usb/core/u=
-sb.c#L1126
-[2] https://github.com/torvalds/linux/blob/1e61db4fe7c3/drivers/usb/core/c=
-onfig.c#L140
-[3] xHCI 1.2: Dated May 2019.
-[4] USB-3.2-Revision-1.1
-
-Partially addresses: https://gitlab.com/qemu-project/qemu/-/work_items/161=
-3
-The usb-redir issue is not fixed.
-
+AI-used-for: code (example of the overflow check)
 Signed-off-by: Thomas Schlieter <gh.thomschlie@gmx.de>
 =2D--
- hw/usb/host-libusb.c | 23 +++++++++++++++++++++++
- hw/usb/trace-events  |  1 +
- include/hw/usb/usb.h |  2 ++
- 3 files changed, 26 insertions(+)
+ hw/usb/host-libusb.c | 7 +++++++
+ include/hw/usb/usb.h | 1 +
+ 2 files changed, 8 insertions(+)
 
 diff --git a/hw/usb/host-libusb.c b/hw/usb/host-libusb.c
-index 845510d000..058239f128 100644
+index 058239f128..9077cc15ba 100644
 =2D-- a/hw/usb/host-libusb.c
 +++ b/hw/usb/host-libusb.c
-@@ -949,6 +949,29 @@ static void usb_host_ep_update(USBHostDevice *s)
-                                        endp_ss_comp->bmAttributes);
-                 libusb_free_ss_endpoint_companion_descriptor(endp_ss_comp=
-);
-             }
-+            if (type =3D=3D LIBUSB_TRANSFER_TYPE_ISOCHRONOUS &&
-+                    udev->speed =3D=3D USB_SPEED_SUPER &&
-+                    libusb_get_ss_endpoint_companion_descriptor(ctx, endp=
-,
-+                        &endp_ss_comp) =3D=3D LIBUSB_SUCCESS) {
-+                int maxp =3D MIN(endp->wMaxPacketSize & 0x7ff, 1024);
-+                int burst =3D MIN(endp_ss_comp->bMaxBurst, 15) + 1;
-+                int mult =3D MIN((endp_ss_comp->bmAttributes & 0x3) + 1, =
-3);
-+                int max_tx =3D maxp * burst * mult;
-+                int size =3D endp_ss_comp->wBytesPerInterval;
-+
-+                if (endp_ss_comp->bmAttributes & USB_SS_EP_COMP_SSP_ISOC)=
- {
-+                    trace_usb_host_parse_error(s->bus_num, s->addr,
-+                        "SuperSpeedPlus isoc companion not supported");
-+                } else {
-+                    if (size > max_tx) {
-+                        size =3D max_tx;
-+                    }
-+                    trace_usb_host_parse_ss_iso(s->bus_num, s->addr, ep,
-+                                                burst, mult, size);
-+                    usb_ep_get(udev, pid, ep)->max_packet_size =3D size;
-+                }
-+                libusb_free_ss_endpoint_companion_descriptor(endp_ss_comp=
-);
-+            }
- #endif
-         }
-     }
-diff --git a/hw/usb/trace-events b/hw/usb/trace-events
-index 15f2d27dbf..e0b71c1b02 100644
-=2D-- a/hw/usb/trace-events
-+++ b/hw/usb/trace-events
-@@ -348,6 +348,7 @@ usb_host_auto_scan_disabled(void)
- usb_host_parse_config(int bus, int addr, int value, int active) "dev %d:%=
-d, value %d, active %d"
- usb_host_parse_interface(int bus, int addr, int num, int alt, int active)=
- "dev %d:%d, num %d, alt %d, active %d"
- usb_host_parse_endpoint(int bus, int addr, int ep, const char *dir, const=
- char *type, int active) "dev %d:%d, ep %d, %s, %s, active %d"
-+usb_host_parse_ss_iso(int bus, int addr, int ep, int burst, int mult, int=
- size) "dev %d:%d, ep %d, burst %d, mult %d, bytes per interval %d"
- usb_host_parse_error(int bus, int addr, const char *errmsg) "dev %d:%d, m=
-sg %s"
- usb_host_remote_wakeup_removed(int bus, int addr) "dev %d:%d"
+@@ -1222,6 +1222,8 @@ static libusb_device *usb_host_find_ref(int bus, int=
+ addr)
+     return ret;
+ }
 =20
++#define USB_HOST_ISO_MAX_FRAMES (INT_MAX / USB_SS_ISO_MAX_BYTES_PER_INTER=
+VAL)
++
+ static void usb_host_realize(USBDevice *udev, Error **errp)
+ {
+     USBHostDevice *s =3D USB_HOST_DEVICE(udev);
+@@ -1244,6 +1246,11 @@ static void usb_host_realize(USBDevice *udev, Error=
+ **errp)
+         error_setg(errp, "hostaddr out of range");
+         return;
+     }
++    if (s->iso_urb_frames < 1 || s->iso_urb_frames > USB_HOST_ISO_MAX_FRA=
+MES) {
++        error_setg(errp, "isobsize out of range (1-%d)",
++                   USB_HOST_ISO_MAX_FRAMES);
++        return;
++    }
+=20
+     loglevel =3D s->loglevel;
+     udev->flags |=3D (1 << USB_DEV_FLAG_IS_HOST);
 diff --git a/include/hw/usb/usb.h b/include/hw/usb/usb.h
-index cbd4711933..9c3d8e9c86 100644
+index 9c3d8e9c86..6acf6f8a83 100644
 =2D-- a/include/hw/usb/usb.h
 +++ b/include/hw/usb/usb.h
-@@ -169,6 +169,8 @@
- #define USB_CFG_ATT_WAKEUP           (1 << 5)
+@@ -170,6 +170,7 @@
  #define USB_CFG_ATT_BATTERY          (1 << 4)
 =20
-+#define USB_SS_EP_COMP_SSP_ISOC      (1 << 7)
-+
+ #define USB_SS_EP_COMP_SSP_ISOC      (1 << 7)
++#define USB_SS_ISO_MAX_BYTES_PER_INTERVAL  (1024 * 16 * 3)
+=20
  #define USB_ENDPOINT_XFER_CONTROL       0
  #define USB_ENDPOINT_XFER_ISOC          1
- #define USB_ENDPOINT_XFER_BULK          2
 =2D-=20
 2.56.1
 
