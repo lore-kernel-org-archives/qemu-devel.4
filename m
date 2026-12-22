@@ -1,117 +1,132 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F5EA606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 06:41:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE96B606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 06:51:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=raW8zgrn
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LCiPbes5
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xftYL-0000Qk-SM; Tue, 22 Dec 2026 01:40:53 -0500
+	id 1xftiV-0003Vt-DF; Tue, 22 Dec 2026 01:51:23 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <gautam@linux.ibm.com>)
- id 1xftY9-0000O9-IG; Tue, 22 Dec 2026 01:40:41 -0500
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+ (Exim 4.90_1) (envelope-from <kevinhuan@nvidia.com>)
+ id 1xftiR-0003Vc-Uh
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 01:51:20 -0500
+Received: from mail-centralusazon11011061.outbound.protection.outlook.com
+ ([52.101.62.61] helo=DM5PR21CU001.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <gautam@linux.ibm.com>)
- id 1xftY6-00018g-PW; Tue, 22 Dec 2026 01:40:40 -0500
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BM5UNsD3844592; Tue, 22 Dec 2026 06:40:35 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-type:date:from:in-reply-to:message-id:mime-version
- :references:subject:to; s=pp1; bh=3b0yelDGwcoUWTC9pDghfihn/88aks
- va80pXb5l2ZwU=; b=raW8zgrnKdX5QeW/Pm5qWnutjYDXRioUjeak1DIHe60CF6
- z8jOOmllG/Nd6tRoYttH8GKUd5bXygn8z+56Q/pWgasfjKYX2om1rMGxfRlnqQ9k
- ZAQvj+Bpw6hrxBDnwPXycLOQr8YN9pbS7ll7fNJctzHi9MoJEHPXdI046Tpf5rQU
- gAdogkMw7AOylomZ3+ZWtFOHQPNGMMNnv6Noh+LV8HdYvplLKgtcTZvEXlir3x6n
- 3pPpXuExDHB4iUqH/zF4IQBgHWAdaCFy5TApByY9Xa0X0BT8eulq5izLmCxxkR7K
- fHwawzy2+e+0flyGyY0q/k0DdUssOFldhRP3Mkjw==
-Received: from ppma11.dal12v.mail.ibm.com
- (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkp54spx-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Tue, 22 Dec 2026 06:40:35 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
- by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BM5YIGC308411; Tue, 22 Dec 2026 06:40:34 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
- by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6xyfekn-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Tue, 22 Dec 2026 06:40:34 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com
- [10.39.53.228])
- by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6BM6eXVO33358428
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Tue, 22 Dec 2026 06:40:33 GMT
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 396AD58059;
- Tue, 22 Dec 2026 06:40:33 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id A593C58066;
- Tue, 22 Dec 2026 06:40:29 +0000 (GMT)
-Received: from li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.ibm.com (unknown
- [9.124.213.21])
- by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
- Tue, 22 Dec 2026 06:40:29 +0000 (GMT)
-Date: Tue, 22 Dec 2026 12:10:23 +0530
-From: Gautam Menghani <gautam@linux.ibm.com>
-To: Narayana Murty N <nnmlinux@linux.ibm.com>
-Cc: Nicholas Piggin <npiggin@gmail.com>,
- Harsh Prateek Bora <harshpb@linux.ibm.com>,
- Glenn Miles <milesg@linux.ibm.com>,
- Amit Machhiwal <amachhiw@linux.ibm.com>, qemu-ppc@nongnu.org,
- qemu-devel@nongnu.org
-Subject: Re: [PATCH v2 2/2] hw/intc/pnv_xive: Reject TIMA accesses without a
- vCPU
-Message-ID: <ayobSnM6Y0UvMS4c@li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.ibm.com>
-References: <20261221132249.65662-1-nnmlinux@linux.ibm.com>
- <20261221132249.65662-3-nnmlinux@linux.ibm.com>
+ (Exim 4.90_1) (envelope-from <kevinhuan@nvidia.com>)
+ id 1xftiP-0002fq-QY
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 01:51:19 -0500
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GrB0iaHg3T5q0pNKctohJ5yO8dKAAM25Dbi6OybU5TWfZOr6k1KiapbfRQ9S/jW1kxN47157elAfKvP8017FSdqTKIKpLIsPiL81L6t2NALhP6L+9vgQEugbOUDp/cmUpPfU8wEfKdmPAnh6BovRagPW7mICE3Axf8Op+ks9HQ04j3R7egSm6m7zFEeYIkpwBKpLZc70pPUR+njlYkUCAiKGT7R7nye+n6QCFVxnK8j89hwtRQT3L0m+tpVOIROockEIw9Qq9nnCxla3Pgh3Cs2xYuo6G0M6mO2vIeZkXhocdgd7qvUr3maOTPrupVVkk31XFEM4TX+1IlgiYp1uNA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=g5Y3NB8fK9P7V+Jv4LSR7n7UVgz+MiqEcovaruAPHo0=;
+ b=ggUPVB3548y1mMBHmrblGITud+Ts7SJ1wXIkrZgP3XMpR4UoCM2yqCcE2apKB1qhuUwmb2kSEpmVOv0oqjXnb3vUrgnOVinc+128RzJ+04RN0r79/IwWqbWyoN5pqy0J2dkcAdHlqp/G+mYnqHOXZJopjqj+gxr28RRzoQ9tD4WzTpq0x6lU8BrvwUQ+DeU6ql+0hhwMmByJUJUcA2UXhUQm1QHSQaEaKN1GwQ5mYq9QT/JKXF3T8QTEJNXrlqpvGadvezLKMilxwyJFevlM0FsPIgXsJN0RcYa8pjLn6JHH6ww1yy5TKaMOxBna/n9zGT48TtQPai+MVIo2ayevVw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=g5Y3NB8fK9P7V+Jv4LSR7n7UVgz+MiqEcovaruAPHo0=;
+ b=LCiPbes5hdUxk+Y7iFZIm1q4+0btec/ljG+deDMKE1dvAt0vSTniAgXuLxL/L66IrIH3sV0XcFlkfc+sxdtbGoRGCvbf1GS7kXfiTMWWVrw7UjWcnXNrv6aRWJEFOpid1p1QGCMK0fmdbG7u+A1NYxjeMjkPpW1vHickGOhMY2uZkPi9ARiVdFQG9Z+d5eOt8CBhWm3ow1QqkcxoV9EWg/EIO2OLec9dLoecKhtnwmxBJH5ORUdbeCNQUwOY3Tg/FPtTe3ZNSh+SmkwNuUjIOwv3NJeXr3X8kCa8lCU+qr+KIzWxSKpM0YaNlQPcaJVrHcxsX2TlYdj/ZvZLeYwPTw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9358.namprd12.prod.outlook.com (2603:10b6:408:201::12)
+ by IA4PR12MB243497.namprd12.prod.outlook.com (2603:10b6:207:12b::11)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Tue, 22 Dec
+ 2026 06:46:13 +0000
+Received: from LV8PR12MB9358.namprd12.prod.outlook.com
+ ([fe80::64c:99ae:83fe:13bc]) by LV8PR12MB9358.namprd12.prod.outlook.com
+ ([fe80::64c:99ae:83fe:13bc%3]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 06:46:13 +0000
+From: Kevin Huang <kevinhuan@nvidia.com>
+To: jonathan.cameron@oss.qualcomm.com
+Cc: qemu-devel@nongnu.org, jic23@kernel.org, junjie.cao@linux.dev,
+ anisa.su@samsung.com, linux-cxl@vger.kernel.org, farosas@suse.de,
+ lvivier@redhat.com, pbonzini@redhat.com
+Subject: Re: [PATCH 1/2] hw/cxl: Handle DWORD writes to the mailbox Command
+ Register
+Date: Tue, 22 Dec 2026 14:45:57 +0800
+Message-ID: <20261222064557.71974-1-kevinhuan@nvidia.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261221093949.00004247@oss.qualcomm.com>
+References: <20261221093949.00004247@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI2P153CA0025.APCP153.PROD.OUTLOOK.COM
+ (2603:1096:4:190::12) To LV8PR12MB9358.namprd12.prod.outlook.com
+ (2603:10b6:408:201::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261221132249.65662-3-nnmlinux@linux.ibm.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAxNiBTYWx0ZWRfX9v7idwWCNuSr
- VOFMwDJqREyGfBxaZ49j9yeQdhHaYSPk2m9NQrh2EYQ+ZoASwvBmXoo6UnNSYcoI9twLP5WhzOF
- /vA3SiiYYANr+ngiS3F4On8e2dN2oeg=
-X-Proofpoint-GUID: vGRLVaqbXtkNtpSeIgqnhMKiJZSEVlOV
-X-Proofpoint-ORIG-GUID: 2IZEHPA-bnyh85PI0-_cLP9l81li5RuR
-X-Authority-Analysis: v=2.4 cv=ccZHPXDM c=1 sm=1 tr=0 ts=6b2a1b63 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8
- a=gtncqY-tckd8oMOl8I8A:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAxNiBTYWx0ZWRfX+6Q2AhAPxBai
- AQziQBV6Q8w0woXw56Eh+ZcJKdYgOmN227i3wJzuhFcwHPwqbE3MBJnU3eNfyE8BanyhxcitMM5
- AK1Sv1jUuTFsRd7rGNjs3YRkrXWpK9Y/nhyOnQDKJGFnMA/9OioUV+TkBjHfX0xbyqcjIe+WAad
- P8URahuB6AvK7IJaUZebMXcmx9eqH8KUJ+KdJVpqfZPzgi70KyEYIu38GAkTCSLDUtsF3lzQXP6
- 6gCoVjPUGdpT81kLxBpwsXoazGWlMxn0WrLOujrbBvzZomZaNkXclrdlmREi/8y8ZEqiOmJDdT1
- zcZW0UwkU8m0MYIAOPhRsEwq3+BH37SUiaiGK53qTHzHEtjAUWJtk506xVOEwYtgETGG12yJWv0
- M9JJzYFF9mGkodukSy3UX0VdZLMTAno1rwC/AzwGh58+1GjCRvUVVgYs16qxal6+ytpzn2tUuah
- guofuyyI6n4dRZEDKXQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_02,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 bulkscore=0 adultscore=0 impostorscore=0 priorityscore=1501
- phishscore=0 clxscore=1015 malwarescore=0 spamscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220016
-Received-SPF: pass client-ip=148.163.156.1; envelope-from=gautam@linux.ibm.com;
- helo=mx0a-001b2d01.pphosted.com
-X-Spam_score_int: -26
-X-Spam_score: -2.7
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9358:EE_|IA4PR12MB243497:EE_
+X-MS-Office365-Filtering-Correlation-Id: 927f6ddb-b304-4e18-f51e-08df5ff744ea
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|23010399003|1800799024|376014|56012099006|11063799006|22082099003|18002099003|261026140227099003|261022105027099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: TWAyLVk4EClGr5FsS1pmwSBMI7xnC11aSg3IiOzSqq5S91JkmnrCw+AvlnLuS7MVmtqEdQULggM45J+OWZwP96scUIl+cBDUTGhSKIPG6PygtHb6mOvLBJHfllany8dEl2VTMQjr8FxJfrSIRt/TkoVV8KfbG67ExOVzW+EACwO/Jwb07mrI/ThSsgjEaxPJfIzZj0GK2eFiMtvihbygFqXxqohJ1DtRX8GWEYKybMHyGkedDTokbpmitmfO9DhYmsZl8hov+bI57aybat2R3UiKSQPzpXYjXVZpnASkM+jArgN0hcDw7iNBJ6+7/NYb2PoN+LBuT16g9XXGgTXFf3zdraEleUX/rcMUzxWuBRQZk9F7TRrwTTME5WNcFZRiNPrrxOzNSh8cU068KJF+LUlimEA2FuWUg20HkAKKwjf3rYCabPkx1WAupBQv95sbrwVBXygWFNe5DOs0/pTNkJyHUXbp4rtAZE92E23LCl4lMys7qLLe44wgRGY28q2tpLFeNyRR/8PHB20P91zqRsoqK+Bu39aG2h/rzCW7uirfWbALXIVY5oWKnV9UEnVY6krUJh4kdnr4Z7OnKJU3rjE1SrD2UHaGOZSlT4rUHEnDdJR2YkUZS51XRPe+SBxKJRaQhS9XAISqCk/7MDAfjxbxDK0xhy4HTSwaiQCIW/Q=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:LV8PR12MB9358.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(56012099006)(11063799006)(22082099003)(18002099003)(261026140227099003)(261022105027099003)(261028144727099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?PI+luXBh00S3vTlLcjw8VzTWO847MmVWGMPE13Uw3ChcWiKBDh6ZrBngsDeD?=
+ =?us-ascii?Q?e3OrIno7gzzFng8arlZQRP80pPks/jq+wEMuDFAwfXBOBgXNKZKqZ4Iufqdf?=
+ =?us-ascii?Q?Udds3ueiqjJU0L4hgD/zmBA37InkBPZbUanYkEykS/ouX7tHFlA6GN9EtlDP?=
+ =?us-ascii?Q?9ZZDc3AQGtlPAAlPY9qlxiC+e650lO6KwcXUyKYts124Mv3OctcUIqrFL33G?=
+ =?us-ascii?Q?7EE/bEQn80jKF60s3VfQT+NKWS9vSA3+X3LZ35JzDUUAWH+Bj1nlCA2g1S0g?=
+ =?us-ascii?Q?UfuMHbEHA1y7d3qC6RYezjlbXLuyt6fpiS2WyqruRY3KhzqRCUyMTrnUmFC1?=
+ =?us-ascii?Q?BgolsFHUNGB6C2X3pZjY8slVdXNDxp1B8VbixqzC1/b1Yi5/G3MDfhFw2vR7?=
+ =?us-ascii?Q?EChBFxbcTy6U5t/cmPNUTMjbKAMoVrQieM8iB61uUM+6iPqM1fM2ARtNHMhD?=
+ =?us-ascii?Q?L/HQWP+YauwCIcUabt4YVoDo1bZnhupT9sjxknBkvmowOfc0A1jZVtQe0+8e?=
+ =?us-ascii?Q?TrmUk0vuhIShrn/dx77fFptw9ORZWB0hrmAMDnfnaxCqMZ7ZlP1znrZm4wt4?=
+ =?us-ascii?Q?7vtZr2FoZLXoAqIObV4+yw8drKGArl4Ol38cpODZR/PnMH9NL6lZ+Op0TMFV?=
+ =?us-ascii?Q?nDMrghGsIGDvYGY0yOLEEXevAqGnVdhCW8pvH+H3Hl/RWf1Bw2GQZEsO/LKw?=
+ =?us-ascii?Q?7X6B4RSlHwju6awoZnC30LHCoDEvht4JW/PtOLZBuFR1ApN53DB6xO3aYFom?=
+ =?us-ascii?Q?dJVO018vsfNYJhhEhbEKuRLCTlBj1ljuP6t/4NNcAcbDD+gPSAWwlDn+0xm9?=
+ =?us-ascii?Q?c572ycHfREMTzQGZFesFSweQ5le/xsu1TWCYR+r9WuOhS1zsaw9dytDnMG1s?=
+ =?us-ascii?Q?gdvsPNr/iDkaSCk5RlToVxfg41my2ZG5iYaImyE7jIwIxpC4UCZKtdX1IVf4?=
+ =?us-ascii?Q?3Ptsza3kCyKsMmqn7FTH6N5BMntFoLPec5Kxz8MvkIPfT4/4cV97OD9oihmc?=
+ =?us-ascii?Q?O2iNQ3g+KmmhFvTiMgeEUrdHv3JOyRiikGdKZnMyFeT2Gc5FhdEoe5DjUP7G?=
+ =?us-ascii?Q?3UFwN+puILRPpBfQGx9XC1vxQdAoXhY/C1TjJzCDmU2ZYO8nNHKWjcWZFJPJ?=
+ =?us-ascii?Q?RHoWRhJ91vmV0lj+VRbkzGXyji91GKH8kXml9nQsRaVIOFUWqTzTme1uYm0E?=
+ =?us-ascii?Q?06k3WfZrY1fZDqlWzufn7UQlqG2R7unAJ079dSOY4L4u5vhHRhH7W1q5A+g/?=
+ =?us-ascii?Q?K0LxNWjTQkcLGAoAAE4lkvSKTTSOvoIlQ5a7I1qOdrAx9XPNs4hmHUZiDssZ?=
+ =?us-ascii?Q?4QJz5HJzzu0mkrLerX9cNGEecXWhglIK9EsnODG5Bsha3hMaIx8XL9CSCxwS?=
+ =?us-ascii?Q?axVfYldTmpvayc1sYvm6WGZbSA+s7NRjWAh9HV00S52bGmwSO4of4hCksu9j?=
+ =?us-ascii?Q?s9Wi6Ma9nFLtQztOwA9HFFHXGfZODki0D3UV5khI5l0vxSp8+HXuTPvBX7qg?=
+ =?us-ascii?Q?6Q6jlYN94JgpFjUncPTrv7k7eD7ssdgU886c01G2K92dt98+EC0ZKcaNd/uy?=
+ =?us-ascii?Q?EhonoGvIlUjabhs8mDHbix0EANsTGaFrp7kUIBbyul89A4AM1P+JVN/oBDtG?=
+ =?us-ascii?Q?X4kXrq1fuievLK77Aty2t6syU9L1ZI05LygkEqkNsnKvBC7j6EPqWjftsstN?=
+ =?us-ascii?Q?b7bHwRJA3935iebSEpe53yLSpFIw90g26eXE3jX9mUerGqCxDJyPEppzxEMy?=
+ =?us-ascii?Q?uH2C79H+IQ=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 927f6ddb-b304-4e18-f51e-08df5ff744ea
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9358.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 06:46:12.8890 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: QCD/e1filKKGGcysbwPjbC2KoBcsaLNa3CdwYGbfpg9pEbx5ah54ejZ0+di9XoH6GIkva7VqnT1iFWdXkZ7LaQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR12MB243497
+Received-SPF: pass client-ip=52.101.62.61; envelope-from=kevinhuan@nvidia.com;
+ helo=DM5PR21CU001.outbound.protection.outlook.com
+X-Spam_score_int: -19
+X-Spam_score: -2.0
 X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.9,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FORGED_SPF_HELO=1, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=0.001,
+ SPF_HELO_PASS=-0.001, SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -123,99 +138,21 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 21, 2026 at 06:52:49PM +0530, Narayana Murty N wrote:
-> From: Amit Machhiwal <amachhiw@linux.ibm.com>
-> 
-> The PowerNV XIVE and XIVE2 TIMA MMIO handlers use current_cpu to find
-> the thread context, as the spapr XIVE TIMA does. Once CQ_TM_BAR is
-> programmed through XSCOM, the TIMA is mapped into system memory and a
-> TIMA access made outside a vCPU context, such as through qtest, hits a
-> NULL current_cpu in ppc_cpu_pir() and crashes QEMU.
-> 
-> Add a MemoryRegionOps.valid.accepts callback to pnv_xive_tm_ops and
-> pnv_xive2_tm_ops to reject accesses without a vCPU before they reach the
-> TIMA handlers, while leaving normal vCPU accesses unchanged.
-> 
-> Reproducer:
-> 
->   writeq 0x000603fc10084048 0xc006030203180000
->   read 0x0006030203180000 0x4
-> 
-> run with "-machine powernv -accel tcg -nodefaults -display none -qtest
-> stdio".
-> 
->   Before: ../hw/ppc/ppc.c:1538:18: runtime error: member access within
->           null pointer of type 'struct PowerPCCPU', core dumped.
->   After:  The read is rejected and QEMU exits cleanly.
-> 
-> Signed-off-by: Amit Machhiwal <amachhiw@linux.ibm.com>
-> Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
-> ---
->  hw/intc/pnv_xive.c  | 7 +++++++
->  hw/intc/pnv_xive2.c | 7 +++++++
->  2 files changed, 14 insertions(+)
-> 
-> diff --git a/hw/intc/pnv_xive.c b/hw/intc/pnv_xive.c
-> index 13ac2c6ccb..ba1375c323 100644
-> --- a/hw/intc/pnv_xive.c
-> +++ b/hw/intc/pnv_xive.c
-> @@ -1646,6 +1646,12 @@ static uint64_t pnv_xive_tm_read(void *opaque, hwaddr offset, unsigned size)
->      return xive_tctx_tm_read(XIVE_PRESENTER(xive), tctx, offset, size);
->  }
->  
-> +static bool pnv_xive_tm_accepts(void *opaque, hwaddr addr, unsigned size,
-> +                                bool is_write, MemTxAttrs attrs)
-> +{
-> +    return current_cpu != NULL;
-> +}
-> +
->  const MemoryRegionOps pnv_xive_tm_ops = {
->      .read = pnv_xive_tm_read,
->      .write = pnv_xive_tm_write,
-> @@ -1653,6 +1659,7 @@ const MemoryRegionOps pnv_xive_tm_ops = {
->      .valid = {
->          .min_access_size = 1,
->          .max_access_size = 8,
-> +        .accepts = pnv_xive_tm_accepts,
->      },
->      .impl = {
->          .min_access_size = 1,
-> diff --git a/hw/intc/pnv_xive2.c b/hw/intc/pnv_xive2.c
-> index ae424d01c4..62e561850f 100644
-> --- a/hw/intc/pnv_xive2.c
-> +++ b/hw/intc/pnv_xive2.c
-> @@ -2256,6 +2256,12 @@ static uint64_t pnv_xive2_tm_read(void *opaque, hwaddr offset, unsigned size)
->      return xive_tctx_tm_read(xptr, tctx, offset, size);
->  }
->  
-> +static bool pnv_xive2_tm_accepts(void *opaque, hwaddr addr, unsigned size,
-> +                                 bool is_write, MemTxAttrs attrs)
-> +{
-> +    return current_cpu != NULL;
-> +}
-> +
->  static const MemoryRegionOps pnv_xive2_tm_ops = {
->      .read = pnv_xive2_tm_read,
->      .write = pnv_xive2_tm_write,
-> @@ -2263,6 +2269,7 @@ static const MemoryRegionOps pnv_xive2_tm_ops = {
->      .valid = {
->          .min_access_size = 1,
->          .max_access_size = 8,
-> +        .accepts = pnv_xive2_tm_accepts,
->      },
->      .impl = {
->          .min_access_size = 1,
-> -- 
-> 2.54.0
-> 
+> Why not fix it in maibox_mem_writel()?
 
+Good point. In v2 I'll keep the size dispatch in mailbox_reg_write()
+and handle the two Command Register offsets in mailbox_mem_writel().
 
-Reviewed-by: Gautam Menghani <gautam@linux.ibm.com>
+> The reg_state32 and reg_state64 arrays are in a union.
+
+I'll keep the deposit64() update there. On a big-endian host, a plain
+reg_state32[] store at the low DWORD offset would update the upper
+half of the uint64_t used for command dispatch.
 
