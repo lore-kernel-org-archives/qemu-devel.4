@@ -1,104 +1,105 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDCF1606A334
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 12:06:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE5D606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 12:07:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ptUQgrDt
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j9gDH+a2
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfydK-0003Bq-1G; Tue, 22 Dec 2026 07:06:22 -0500
+	id 1xfyeN-0003qJ-Gb; Tue, 22 Dec 2026 07:07:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xfydH-0003AS-6E
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 07:06:19 -0500
-Received: from mail-ej1-x632.google.com ([2a00:1450:4864:20::632])
+ id 1xfyeL-0003q0-AZ
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 07:07:25 -0500
+Received: from mail-ej1-x635.google.com ([2a00:1450:4864:20::635])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xfydE-0007pf-HU
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 07:06:18 -0500
-Received: by mail-ej1-x632.google.com with SMTP id
- a640c23a62f3a-c598e30a5a8so111440266b.2
- for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 04:06:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797941175; cv=none;
+ id 1xfyeG-0006UJ-HU
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 07:07:25 -0500
+Received: by mail-ej1-x635.google.com with SMTP id
+ a640c23a62f3a-c55e785b41fso120130066b.2
+ for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 04:07:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797941239; cv=none;
  d=google.com; s=arc-20260327;
- b=SY+uLW4UOeV5hkXlUtTWGuyE76eYzLWBMbikO4RSNhjX1Bd/TKjj6LIELbFn11qVTc
- /C5G4eo1ZQg1dXsNJm8bFEBqCO5UDFHnvcKvs+4t8cn/1YSaHyY4UK8VzBGTwObdU582
- 9iuGKEXvjtzrWTgOy2U/RabpQZ3IL32vOP8I1c2KCz1fZSfTDICcg5Rv91bXxwPkhDcy
- pydZn2Or0EJVqd7AfXQTFn6OvkaIsQiKPi/wu4pNnP+fforGoGlhIMoZoEkfsCg2ukNF
- dP9D9Slz7x8iwPFvLBFnYtc4UWvVm2up9EiHeEwl5h2clpo57+rdp0HgSDGhKyebBReD
- toog==
+ b=M3LtLdkjLoMnfxtUgdmzfcCI7bMi3iAX9mYcUS/fzkf7imKnCU4JPKY836IGUh4SvR
+ kFd1C+05dlGc7pSqL+Q8drlsMwsJs+2mbBktT41trAMq2im4vYdEqTykG4eRJmb5SxlL
+ RgFQNTLujI7LNz1P28XOXPuDMLy0lvSVDDIc652qetEwgR7rb6/PwyVTN814IRIeH73p
+ ++PCduZhQCWOikHYpeTbK39D72q6a+jsxCfUwIZiH8UTI0pB1cEZTKEdfrvv67IdN+KC
+ ffMMXlvbGEtyz4Xk4NIifw/usfsNGM2s33kVmMnTSDCbJZq5cNhyCYc0OTRIbxzOD4q8
+ 4Gqw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :in-reply-to:references:mime-version:dkim-signature;
- bh=RUJct8FS/czYIt1apBAcjFpjxHC+oFRZw7cfs41q5hA=;
- fh=YG7JxH9kpgpp08Hjbt7dTZKdMofVQ9KdGZnlcU+qqW0=;
- b=Mz8SFleLiJfnna7tJHcmzJCQAXWvpe+WK4viRDAcWJra9ou5Cgf2s1QnjT4QwMzzjp
- MIBeZvnAx6x233y3BoDrGlDb8gokt+yg/mVheBCj1G2LaNSlGa73nliP2VTaJQXY5IuH
- BC8Y3o+V4oIZiddFWQZaSwPgMFIQMd+k16jXKN0H6zOuMk7waP2qN4M55sSPDTi5i18I
- 1/1jYQFWI8xIGk35gT4YUOaWsTT62+V5eCF9+Ug47qfWSg1J+wsnfmR8El6M327xIaY5
- dhnOevknUyf1m87rBuAoMHL/aOrZlBgG/B+J4pEMphnuDf92017rn3MxIMs8PUhtyA6X
- hHXA==; darn=nongnu.org
+ bh=ujwXpK9Lxtw6NLwSyPMkrww9jH+Aov80ea3BmNCqRUo=;
+ fh=X+Q9UR2Thfhwn/cRiZojJiPeKamn3Yjf9EUU7VMAVMI=;
+ b=DMq5S/kUSMcJophuZkSR5KM1+6xqVcwqgRjsd91qm4vfBfwieCH6uzMYV5f1guDKx9
+ jUJu1KPbK/RT2OfHyvLIKuRj1sKf6jhe5MLzFJizDxPq5mIVtZrNe1AXzPrIN+o+IrrH
+ 1bM+tyy8XCIjTvYurLRD94USLDMCkQWKxHKAPuwevb1TSW9wa2lGpnKnaY1kOZqHZKuw
+ 2F83sR71Xn1WgPAczqPrbSMHKo59Wf/6jbus7qfYVYA33LHQfLJBhl0DNk8GJxr9WUlj
+ J+aEKBYBcEitVsn4kLnCy8SPuHRlHbDAZt4Q2Q8YrtpFK27JqkZEb75CifZeHL1Vhqem
+ Tl8Q==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797941175; x=1798545975; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797941239; x=1798546039; darn=nongnu.org;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=RUJct8FS/czYIt1apBAcjFpjxHC+oFRZw7cfs41q5hA=;
- b=ptUQgrDt+okAQNc/3Jyim4rlmTXvmWOPYolVpKOK0TBQyrB5qPqbX8262lZKfRmg+i
- +jRWknyEAqg2tbdqCMkgZphq0lU7PU03BZuQWglXLaWXtaohb8ARBN0dHtFIjMTl6EBx
- zTcotnuUDnfIQANM8OqJrMTbD5wp/e24aKL3S9tSWO5qblVNshgb0aa26ZZpNAIRToGQ
- gILf83HnwQ8CBxFNXREuYwda5baHUztub35vVCxWZ1DGefdBaqqH4yLwJK3XyDn08/r3
- fO8gyOv8AV+AOC7Q+yBQaYnPDEGw+KjHA/3ub2gSFVrH4n1Bmzoo0rNNgJZjno9jHrFr
- dDhg==
+ bh=ujwXpK9Lxtw6NLwSyPMkrww9jH+Aov80ea3BmNCqRUo=;
+ b=j9gDH+a2t7/I8XquDeyergmZTcmbiZ315GdupHckjK5dMHU823kb4Fv43351cxOT3/
+ KTZ5hOLv8+gXXHlGq9VUG6u7heKcOYpfvC2N/+uthC0D1E4E5s2EeMJKQLpvJhYuy89l
+ zR4lHBQsCWGRK2BvwTimWWR0mvJ5//ZJ1qP0vA7qjIdYPmevksxko2OPUyWFOxzgR5C0
+ aruRZMAISpE5ndee9xuLRXTdn7jh07xiO6b13KQV+Xj+2YYTgyT4BB5S3ZfMrG8KF3Iu
+ tEHkI98l477fPj4OHu7gt+GHdkL9YyA01psZdCgyJUez+Jzc+1KXLXputnTFLnIrzmPW
+ 51HA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797941175; x=1798545975;
+ d=1e100.net; s=20260707; t=1797941239; x=1798546039;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=RUJct8FS/czYIt1apBAcjFpjxHC+oFRZw7cfs41q5hA=;
- b=wuZX7lsR5qbB0Fxb/ycJcNi/8+ITZVvy0v1CgK/RDr3JzogG2d5YJNZlV/h1dYz51R
- QyN5esBPTnCIgCu2Ms91NwaCag5jAWwE5UCCAMPrj5W//u+Ll0X5ljrF4WwJOViIN5zI
- MDS/oBLIxALuoUFM5BejAxc96E2S78PsSrnhmk+tDMskpujMyCHS/1QaztVNXPzVnBXx
- 4QHyxnobHyCVWT0xiqcj7d8PhZO+7ZWODDWz1nXGHXZMWUCWu2p8U7dXU1143h+Inz0j
- L/6DeY22CBWALVU9EtZ776B6nhXCRMNhIT7oIexqHoFvT+7WGnZm6PNIk1UMTCuTVQhD
- 3y0g==
-X-Gm-Message-State: AB4q+uFvmV6w3l9gPlQ/OLBTmW/Suk/eqF/+X15iBb9cIzfFWNcxbt5l
- hHV9DLAjjogUVf1M5mRZrYRCLCNPvTdEohiihZVfMIGo/A5yAtWdFydjt7tZwsgw486GwXCq0bK
- CmS7HqXlQYwWzYkKPMCnfVY1XYTYb3eXjc3x6nHk=
-X-Gm-Gg: AZFdTZcc/ScN3vJg2rZa659JSMLLBlmnRM+/XDQiVo8P6yu3zZQvcMqjWK9JiN4f6+1
- aTiGzToKXiXiSseqWFgZSUNl4Ms+BVPVPBBqysf6SoDBR+5mt2duBR5QagsepPU3qABRyLqE7QU
- +3awNabm/TH7+A6cWfCYf+P+BpcxlMSVrf9zJIiG4aQgvHu6CJprAoxPpF7Uf2p54rbhKa1rR8M
- Su26y9U5Z2Whtrx+ARuo+dhFLt+1gWEi/squ2Y1VduDg/Jcs+aa66g4DFONEs2D0SD3qnGSWRId
- WGrYGqOGUFI724CQ9nTKu0EGA2861d2mcGSXehPwImjHH3wW8yTzQfDegv3x/ZBJWD4NvtkniIn
- xq0mc9Kl3gp9TuPevCPjOXzCcQVfoubLQGDUhQTZA5u2cY37a2sQVsuLNCwLr7FLuBs1SPTuMx/
- uE/EqYOREYmfqiXk69uGN7wGqi42fsrFM=
-X-Received: by 2002:a17:906:7954:b0:c59:aa6e:e4d1 with SMTP id
- a640c23a62f3a-c59ea81d294mr119997066b.36.1797941174509; Tue, 22 Dec 2026
- 04:06:14 -0800 (PST)
+ bh=ujwXpK9Lxtw6NLwSyPMkrww9jH+Aov80ea3BmNCqRUo=;
+ b=PwJFMSAVyb6Rctom8BwHf5rywnPnQHPa9CeciUA6rx6zShPcSl7Zs9u9BBOGYcoVsW
+ /KI49FedgbOyFO0iksKeTXAaEvy2h7YOEAC+fGeffC7W07C8onHrKfVpBzEQJKac99/X
+ x+MdGkjUkryVshJ4Zrph8zqJe+6VU4PYpMt3e9iKhjY9BrCzKO4VymAIc3x7PvRcvcqV
+ 8tEjFlU0DHo5zUnYlqXnnMXs9JVqyykFRTzw5JMbupkO6D0csxyYVOpGC0VssMXIoIdx
+ 3RpSWuB9hYNCyYQoGruWq+2nK3TVqXC11lS21SS8+6huzX8pRCNmoMKPvKTLPPol3fI3
+ w+gQ==
+X-Gm-Message-State: AB4q+uHJQvNkwSbu0Uo086BNvjzHHeUOh+rB1oLlHaaYDcMoGPr6Iy8k
+ pEv7bndQlIEmsks7lK8uFyaUO8fXqAiMHUaOB8FormZOiXNfyJcxmV3PjtAg6CY5V5w0mCLXot5
+ 3Qif8n0TMYmk5AEyp9+9nCMrDbe1YIos=
+X-Gm-Gg: AZFdTZd0gIPNza29JowXKr4QIYPEolr0WcpIc2WX1k3vA6vk0Czb/fJtFKEAC0ea3YU
+ KYQ1LJvEN7ta7bSF0BIbZHT7840W/xr6Ig9mVCtE1Kof8zFZIAP1JAjWeflknwVxdo4PpFgSrPT
+ R19z/RpLkXZhMgzX/eWF94SBf/L3boWTOqcEaFxq60I6VgeNnlTdJUJnOV6q2j/GxKosrjsvdvv
+ MIfw4jhyr5BSxro7K2IOXTkVi9GOG3854oepPyAkbfhwTOKasKQEpkr0ps2bCeRx1VXF8pB+MMw
+ t6PPmxOe+aaubfVgHHInsFd4DV9wz+Gt9XnDT19UjUQk4xAPLfsjHL6zV1MX7hado30tu6JsmrC
+ 636pWNV0SQxB70XFm0obqlKp3bgEgmOFsyJkB8kq6H6ZaM7PFfm4IZ73Gp+78esQy+d3OFAq9yS
+ rZ6fpDWnj1+mt2Q3f8H3EOYbwnHewZq0Y=
+X-Received: by 2002:a17:907:1611:b0:c56:cc8e:ea51 with SMTP id
+ a640c23a62f3a-c59ea5d8a99mr113175166b.6.1797941238314; Tue, 22 Dec 2026
+ 04:07:18 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261217100117.2401617-1-radu.pascale@nxp.com>
- <20261217100117.2401617-7-radu.pascale@nxp.com>
-In-Reply-To: <20261217100117.2401617-7-radu.pascale@nxp.com>
+ <20261217100117.2401617-8-radu.pascale@nxp.com>
+In-Reply-To: <20261217100117.2401617-8-radu.pascale@nxp.com>
 From: =?UTF-8?Q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Tue, 22 Dec 2026 06:06:02 -0600
-X-Gm-Features: Aa3M54pR4l46kW2NJUYBbbvfRX8wpHZy45mZIdnbl2sC5K4no9rNhSBafoCwqTo
-Message-ID: <CAHDi9tr+3weAafYqWF236g_iU1dR_5d6wuG3EAk=6wM-=vNG-g@mail.gmail.com>
-Subject: Re: [PATCH v2 6/7] hw/watchdog: Add i.MX LP WDOG implementation
+Date: Tue, 22 Dec 2026 06:07:06 -0600
+X-Gm-Features: Aa3M54pWWh0srOryspme1Y0cVJENj7fN6j0U23l7QCoMF3gYixi6ZMlzxDo7ehI
+Message-ID: <CAHDi9tq7M3Z48PcS=p_XHfrj3xCsK8Z7CfJiNteY9cp4yX3ArQ@mail.gmail.com>
+Subject: Re: [PATCH v2 7/7] hw/arm: Add i.MX95 EVK board
 To: Radu Pascale <radu.pascale@nxp.com>
 Cc: qemu-devel@nongnu.org, Simona Toaca <simona.toaca@nxp.com>, 
- Paolo Bonzini <pbonzini@redhat.com>, Peter Maydell <peter.maydell@linaro.org>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, 
+ Peter Maydell <peter.maydell@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>,
  qemu-arm@nongnu.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2a00:1450:4864:20::632;
- envelope-from=aleszlucero@gmail.com; helo=mail-ej1-x632.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::635;
+ envelope-from=aleszlucero@gmail.com; helo=mail-ej1-x635.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -120,7 +121,7 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
@@ -132,485 +133,1650 @@ El jue, 17 dic 2026 a la(s) 4:02=E2=80=AFa.m., Radu Pascale
 >
 > From: Simona Toaca <simona.toaca@nxp.com>
 >
-> The lpwdt module is used in some i.MX platforms, such as the 91,
-> 93 and 95. This implementation supports setting up the watchdog
-> and the possibility of reconfiguration. Reconfiguration is done
-> by unlocking it and writing all the needed registers. The watchdog
-> automatically locks after reconfiguration. For now, the WINDOW
-> option is not supported.
+> This implementation adds support for the A55 cluster and the M33 core,
+> communicating through Messaging Units. Normally, an i.MX95 board also
+> has a M7 core, but here it is not added yet.
+>
+> Other modules used are: lpuart, lpwdog, src, ccm, analog. These are
+> necessary for using the NXP software to boot the board.
+>
+> Booting the board needs the M33 firmware (System Manager), U-Boot SPL,
+> ATF, U-Boot and the Linux kernel. The SM is the first to run, booting
+> the other cores via the SRC.
 >
 > Signed-off-by: Simona Toaca <simona.toaca@nxp.com>
 > Signed-off-by: Radu Pascale <radu.pascale@nxp.com>
 > ---
->  hw/watchdog/Kconfig              |   4 +
->  hw/watchdog/imx_lpwdog.c         | 309 +++++++++++++++++++++++++++++++
->  hw/watchdog/meson.build          |   1 +
->  hw/watchdog/trace-events         |   5 +
->  include/hw/watchdog/imx_lpwdog.h |  78 ++++++++
->  5 files changed, 397 insertions(+)
->  create mode 100644 hw/watchdog/imx_lpwdog.c
->  create mode 100644 include/hw/watchdog/imx_lpwdog.h
+>  MAINTAINERS                   |  18 +
+>  docs/system/arm/imx95-evk.rst |  84 ++++
+>  docs/system/target-arm.rst    |   1 +
+>  hw/arm/Kconfig                |  19 +
+>  hw/arm/fsl-imx95.c            | 874 ++++++++++++++++++++++++++++++++++
+>  hw/arm/imx95-evk.c            |  75 +++
+>  hw/arm/meson.build            |   2 +
+>  include/hw/arm/fsl-imx95.h    | 361 ++++++++++++++
+>  8 files changed, 1434 insertions(+)
+>  create mode 100644 docs/system/arm/imx95-evk.rst
+>  create mode 100644 hw/arm/fsl-imx95.c
+>  create mode 100644 hw/arm/imx95-evk.c
+>  create mode 100644 include/hw/arm/fsl-imx95.h
 >
-> diff --git a/hw/watchdog/Kconfig b/hw/watchdog/Kconfig
-> index 55f77c5c84..30a17c4e6b 100644
-> --- a/hw/watchdog/Kconfig
-> +++ b/hw/watchdog/Kconfig
-> @@ -22,6 +22,10 @@ config K230_WDT
->      bool
->      select PTIMER
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index ad9dfc4389..0c5a01ac0f 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -979,6 +979,24 @@ F: docs/system/arm/imx8m.rst
+>  F: tests/functional/aarch64/test_imx8mp_evk.py
+>  F: tests/qtest/rs5c372-test.c
 >
-> +config IMX_LPWDT
-> +    bool
-> +    select PTIMER
+> +MCIMX95-EVK / i.MX95
+> +M: Radu Pascale <radu.pascale@nxp.com>
+> +R: Simona Toaca <simona.toaca@nxp.com>
+> +L: qemu-arm@nongnu.org
+> +S: Maintained
+> +F: docs/system/arm/imx95-evk.rst
+> +F: hw/arm/imx95-evk.c
+> +F: hw/arm/fsl-imx95.c
+> +F: hw/char/imx_lpuart.c
+> +F: hw/misc/imx95_*.c
+> +F: hw/misc/imx_mu.c
+> +F: hw/watchdog/imx_lpwdog.c
+> +F: include/hw/arm/fsl-imx95.h
+> +F: include/hw/char/imx_lpuart.h
+> +F: include/hw/misc/imx95_*.h
+> +F: include/hw/misc/imx_mu.h
+> +F: include/hw/watchdog/imx_lpwdog.h
 > +
->  config WDT_SBSA
->      bool
->
-> diff --git a/hw/watchdog/imx_lpwdog.c b/hw/watchdog/imx_lpwdog.c
+>  MPS2 / MPS3
+>  M: Peter Maydell <peter.maydell@linaro.org>
+>  L: qemu-arm@nongnu.org
+> diff --git a/docs/system/arm/imx95-evk.rst b/docs/system/arm/imx95-evk.rs=
+t
 > new file mode 100644
-> index 0000000000..cc6939ab6d
+> index 0000000000..9a2eae5f28
 > --- /dev/null
-> +++ b/hw/watchdog/imx_lpwdog.c
-> @@ -0,0 +1,309 @@
+> +++ b/docs/system/arm/imx95-evk.rst
+> @@ -0,0 +1,84 @@
+> +.. SPDX-License-Identifier: GPL-2.0-or-later
+> +NXP i.MX 95 Evaluation Kit (``imx95-evk``)
+> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> +
+> +The ``imx95-evk`` machine models part of the i.MX95 EVK.
+> +
+> +Supported devices
+> +-----------------
+> +
+> +The ``imx95-evk`` machine implements the following devices:
+> +
+> + * 6 Cortex-A55 cores
+> + * 1 Cortex-M33 core (System Manager)
+> + * Generic Interrupt Controller (GICv3) with an ITS
+> + * 8 Low Power UARTs (LPUART)
+> + * 3 uSDHC Storage Controllers (the first one takes an eMMC card, the ot=
+hers
+> +   SD cards)
+> + * 5 Low Power Watchdogs (LP WDOG)
+> + * 8 Messaging Units (MU)
+> + * Clock Controller Module (CCM)
+> + * System Reset Controller (SRC)
+> + * Analog module (PLLs)
+> +
+> +Unimplemented devices are modelled as RAM or left unimplemented currentl=
+y.
+> +
+> +Boot options
+> +------------
+> +
+> +The machine emulates the entire boot process of an i.MX95 SoC. This mean=
+s
+> +that in order to run, it needs an image that contains SM, SPL, ATF, U-Bo=
+ot,
+> +on top of the kernel and the rootfs.
+> +
+> +Preparing the images
+> +''''''''''''''''''''
+> +
+> +Buildroot can be used to generate the necessary images. The defconfig be=
+low
+> +uses the release tag ``lf-6.18.37-2.1.0`` for SM, U-Boot, ATF and Linux.
+> +
+> +.. code-block:: bash
+> +
+> +  $ make qemu_imx95evk_defconfig
+> +  $ make
+> +
+> +Afterwards, use the files ``u-boot-spl.bin``, ``m33_rom.bin``, ``m33_ima=
+ge.bin``
+> +and ``sdcard.img`` (already resized to a power of two by Buildroot) to b=
+oot the
+> +machine as follows:
+> +
+> +Running
+> +'''''''
+> +
+> +.. code-block:: bash
+> +
+> +  $ qemu-system-aarch64 -machine imx95-evk -smp 7 -m 2G \
+> +      -display none -nodefaults \
+> +      -serial mon:stdio -serial null \
+> +      -drive file=3Dsdcard.img,if=3Dsd,format=3Draw,bus=3D1 \
+> +      -device loader,force-raw=3Don,addr=3D0x20480000,file=3Du-boot-spl.=
+bin \
+> +      -device loader,addr=3D0,file=3Dm33_rom.bin \
+> +      -device loader,addr=3D0x1FFC0000,file=3Dm33_image.bin \
+> +      -device loader,addr=3D0x1,cpu-num=3D6
+> +
+> +This shows the Cortex-A55 core booting from SPL to Linux.
+> +To see the SM debug monitor instead, swap the ``-serial`` options, like =
+so:
+> +
+> +.. code-block:: bash
+> +
+> +  $ qemu-system-aarch64 ... -serial null -serial mon:stdio ...
+> +
+> +Briefly, the above command loads the SM, M33 ROM and SPL into the memory=
+. The ROM boots
+> +first on the M33 core at 0x1 and configures the boot information. It the=
+n jumps at
+> +0x1FFC0000, which runs the SM firmware. SM then starts the first A55 cor=
+e from
+> +SPL (0x20480000). SPL then loads the other images from the SD card.
+> +
+> +``-smp 7`` is needed because the SoC has 6 A55 cores and one M33 core (w=
+hich is ``cpu-num=3D6``).
+> +
+> +Limitations
+> +-----------
+> +
+> +On a real i.MX95, SPL would be loaded by the ROM. The M33 ROM image that=
+ we are
+> +using contains only the output of the ROM (passover and handover informa=
+tion) and
+> +no container parsing, which is why we need to preload it into the RAM (f=
+or now)
+> +even if it is already contained in the SD card image.
+> +
+> +This ``imx95-evk`` machine does not currently support ELE/V2X.
+> diff --git a/docs/system/target-arm.rst b/docs/system/target-arm.rst
+> index 260cd7e4d6..904596e638 100644
+> --- a/docs/system/target-arm.rst
+> +++ b/docs/system/target-arm.rst
+> @@ -94,6 +94,7 @@ Board-specific documentation
+>     arm/mcimx6ul-evk
+>     arm/mcimx7d-sabre
+>     arm/imx8m
+> +   arm/imx95-evk
+>     arm/orangepi
+>     arm/raspi
+>     arm/collie
+> diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
+> index e9f796f718..08e78451d5 100644
+> --- a/hw/arm/Kconfig
+> +++ b/hw/arm/Kconfig
+> @@ -672,6 +672,25 @@ config FSL_IMX8MM_EVK
+>      depends on TCG
+>      select FSL_IMX8MM
+>
+> +config FSL_IMX95
+> +    bool
+> +    select ARM_V7M
+> +    select ARM_GIC
+> +    select FSL_IMX95_ANALOG
+> +    select FSL_IMX95_SRC
+> +    select FSL_IMX95_CCM
+> +    select IMX_LPUART
+> +    select IMX_MU
+> +    select SDHCI
+> +    select UNIMP
+> +    select IMX_LPWDT
+> +
+> +config FSL_IMX95_EVK
+> +    bool
+> +    default y
+> +    depends on TCG && ARM && AARCH64
+> +    select FSL_IMX95
+> +
+>  config TEGRA241_CMDQV
+>      bool
+>      depends on ARM_SMMUV3_ACCEL
+> diff --git a/hw/arm/fsl-imx95.c b/hw/arm/fsl-imx95.c
+> new file mode 100644
+> index 0000000000..1134a18408
+> --- /dev/null
+> +++ b/hw/arm/fsl-imx95.c
+> @@ -0,0 +1,874 @@
 > +/*
-> + * i.MX LPWatchdog block emulation code
+> + * i.MX 95 SoC Implementation
 > + *
 > + * Copyright 2025 NXP
 > + *
 > + * Author: Simona Toaca, <simona.toaca@nxp.com>
 > + *
-> + * Based on hw/watchdog/wdt_imx2.c
+> + * Based on hw/arm/fsl-imx8mp.c
 > + *
 > + * SPDX-License-Identifier: GPL-2.0-or-later
 > + */
 > +
 > +#include "qemu/osdep.h"
+> +#include "system/address-spaces.h"
+> +#include "system/physmem.h"
+> +#include "hw/arm/bsa.h"
+> +#include "hw/arm/fsl-imx95.h"
+> +#include "hw/intc/arm_gicv3.h"
+> +#include "hw/intc/arm_gicv3_its_common.h"
+> +#include "hw/misc/unimp.h"
+> +#include "hw/core/boards.h"
+> +#include "system/system.h"
+> +#include "target/arm/cpu-qom.h"
+> +#include "kvm_arm.h"
 > +#include "qapi/error.h"
-> +#include "qemu/bitops.h"
-> +#include "qemu/module.h"
-> +#include "system/watchdog.h"
-> +#include "system/reset.h"
-> +#include "migration/vmstate.h"
-> +#include "hw/core/qdev-properties.h"
+> +#include "qobject/qlist.h"
 > +
-> +#include "hw/watchdog/imx_lpwdog.h"
-> +#include "trace.h"
+> +#define MHz     (1000000ULL)
+> +#define FSL_IMX95_NS_TO_S(addr) (((hwaddr)addr) | (1 << 28))
 > +
-> +static bool imx_lpwdt_is_configured(void *opaque)
+> +/* The M7 is not yet modelled */
+> +#define FSL_IMX95_MU_NO_IRQ (-1)
+> +
+> +/**
+> + * These addresses are from the A55 core's perspective.
+> + * Some of them are aliased for the M33 (see below)
+> + */
+> +static const MemMapEntry fsl_imx95_memmap[] =3D {
+> +        [FSL_IMX95_DRAM] =3D {FSL_IMX95_RAM_START, FSL_IMX95_RAM_SIZE_MA=
+X},
+> +        [FSL_IMX95_M33_BOOT_ROM] =3D {0x100000, 256 * KiB },
+> +        [FSL_IMX95_M33_CODE_TCM] =3D {0x20180000, 512 * KiB},
+> +        [FSL_IMX95_M33_SYSTEM_TCM] =3D {0x20200000, 512 * KiB},
+> +        [FSL_IMX95_M7_ITCM] =3D {0x203C0000, 512 * KiB},
+> +        [FSL_IMX95_OCRAM] =3D {0x20480000, 352 * KiB},
+> +
+> +        /* AIPS-2 start */
+> +        [FSL_IMX95_EDMA_5_2] =3D {0x42000000, 0x420000},
+> +        [FSL_IMX95_BLKCTRL_WAKEUPMIX1] =3D {0x42420000, 64 * KiB},
+> +        [FSL_IMX95_MU_7_A] =3D {0x42430000, 64 * KiB},     /* A55 core *=
+/
+> +        [FSL_IMX95_MU_7_B] =3D {0x42440000, 64 * KiB},     /* M7 core */
+> +        [FSL_IMX95_MU_8_A] =3D {0x42730000, 64 * KiB},     /* A55 core *=
+/
+> +        [FSL_IMX95_MU_8_B] =3D {0x42740000, 64 * KiB},     /* M7 core */
+> +        [FSL_IMX95_SEMA42_2] =3D {0x42450000, 64 * KiB},
+> +        [FSL_IMX95_WAKEUP_TRDC_MGR_2] =3D {0x42460000, 64 * KiB},
+> +        [FSL_IMX95_WAKEUP_TRDC_MEM_CHECK_2] =3D {0x42470000, 64 * KiB},
+> +        [FSL_IMX95_LPWDOG_3] =3D {0x42490000, 64 * KiB},
+> +        [FSL_IMX95_LPWDOG_4] =3D {0x424A0000, 64 * KiB},
+> +        [FSL_IMX95_LPWDOG_5] =3D {0x424B0000, 64 * KiB},
+> +        [FSL_IMX95_LPTPM_3] =3D {0x424E0000, 64 * KiB},
+> +        [FSL_IMX95_LPTPM_4] =3D {0x424F0000, 64 * KiB},
+> +        [FSL_IMX95_LPTPM_5] =3D {0x42500000, 64 * KiB},
+> +        [FSL_IMX95_LPTPM_6] =3D {0x42510000, 64 * KiB},
+> +        [FSL_IMX95_LPI2C_3] =3D {0x42530000, 64 * KiB},
+> +        [FSL_IMX95_LPI2C_4] =3D {0x42540000, 64 * KiB},
+> +        [FSL_IMX95_LPSPI_3] =3D {0x42550000, 64 * KiB},
+> +        [FSL_IMX95_LPSPI_4] =3D {0x42560000, 64 * KiB},
+> +        [FSL_IMX95_LPUART_3] =3D {0x42570000, 64 * KiB},
+> +        [FSL_IMX95_LPUART_4] =3D {0x42580000, 64 * KiB},
+> +        [FSL_IMX95_LPUART_5] =3D {0x42590000, 64 * KiB},
+> +        [FSL_IMX95_LPUART_6] =3D {0x425A0000, 64 * KiB},
+> +        [FSL_IMX95_LPUART_7] =3D {0x42690000, 64 * KiB},
+> +        [FSL_IMX95_LPUART_8] =3D {0x426A0000, 64 * KiB},
+> +        [FSL_IMX95_LPI2C_5] =3D {0x426B0000, 64 * KiB},
+> +        [FSL_IMX95_LPI2C_6] =3D {0x426C0000, 64 * KiB},
+> +        [FSL_IMX95_LPI2C_7] =3D {0x426D0000, 64 * KiB},
+> +        [FSL_IMX95_LPI2C_8] =3D {0x426E0000, 64 * KiB},
+> +        [FSL_IMX95_LPSPI_5] =3D {0x426F0000, 64 * KiB},
+> +        [FSL_IMX95_LPSPI_6] =3D {0x42700000, 64 * KiB},
+> +        [FSL_IMX95_LPSPI_7] =3D {0x42710000, 64 * KiB},
+> +        [FSL_IMX95_LPSPI_8] =3D {0x42720000, 64 * KiB},
+> +        /* AIPS-2 end */
+> +
+> +        /* AIPS-3 start */
+> +        [FSL_IMX95_WAKEUP_TRDC_MGR_3] =3D {0x42810000, 64 * KiB},
+> +        [FSL_IMX95_USDHC_1] =3D {0x42850000, 64 * KiB},
+> +        [FSL_IMX95_USDHC_2] =3D {0x42860000, 64 * KiB},
+> +        [FSL_IMX95_USDHC_3] =3D {0x428B0000, 64 * KiB},
+> +        /* AIPS-3 end */
+> +
+> +        [FSL_IMX95_ELE_ISP_AP] =3D {0x43800000, 64 * KiB},
+> +        [FSL_IMX95_GPIO2] =3D {0x43810000, 64 * KiB},
+> +        [FSL_IMX95_GPIO3] =3D {0x43820000, 64 * KiB},
+> +        [FSL_IMX95_GPIO4] =3D {0x43840000, 64 * KiB},
+> +        [FSL_IMX95_GPIO5] =3D {0x43850000, 64 * KiB},
+> +        [FSL_IMX95_NOC_MAIN] =3D {0x43900000, 64 * KiB},
+> +
+> +        /* AIPS-1 start */
+> +        [FSL_IMX95_EDMA_3_1] =3D {0x44000000, 2048 * KiB},
+> +        [FSL_IMX95_BLKCTRL_NS_AON_1] =3D {0x44210000, 64 * KiB},
+> +        [FSL_IMX95_SYS_CTR_CTRLBASE] =3D {0x44290000, 64 * KiB},
+> +        [FSL_IMX95_SYS_CTR_CMPBASE] =3D {0x442A0000, 64 * KiB},
+> +        [FSL_IMX95_SYS_CTR_RDBASE] =3D {0x442B0000, 64 * KiB},
+> +        [FSL_IMX95_LPWDOG_1] =3D {0x442D0000, 64 * KiB},
+> +        [FSL_IMX95_LPWDOG_2] =3D {0x442E0000, 64 * KiB},
+> +        [FSL_IMX95_MU_1_A] =3D {0x44220000, 64 * KiB},     /* A55 core *=
+/
+> +        [FSL_IMX95_MU_1_B] =3D {0x44230000, 64 * KiB},     /* M33 core *=
+/
+> +        [FSL_IMX95_AON_TRDC_MGR1] =3D {0x44270000, 64 * KiB},
+> +        [FSL_IMX95_AON_TRDC_MC1] =3D {0x44280000, 64 * KiB},
+> +        [FSL_IMX95_LPTPM_1] =3D {0x44310000, 64 * KiB},
+> +        [FSL_IMX95_LPTPM_2] =3D {0x44320000, 64 * KiB},
+> +        [FSL_IMX95_LPI2C_1] =3D {0x44340000, 64 * KiB},
+> +        [FSL_IMX95_LPI2C_2] =3D {0x44350000, 64 * KiB},
+> +        [FSL_IMX95_LPSPI_1] =3D {0x44360000, 64 * KiB},
+> +        [FSL_IMX95_LPSPI_2] =3D {0x44370000, 64 * KiB},
+> +        [FSL_IMX95_LPUART_1] =3D {0x44380000, 64 * KiB},   /* used by Li=
+nux */
+> +        [FSL_IMX95_LPUART_2] =3D {0x44390000, 64 * KiB},   /* used by SM=
+ */
+> +        [FSL_IMX95_IOMUXC_1] =3D {0x443C0000, 64 * KiB},
+> +        [FSL_IMX95_M33_CACHE_CTRL] =3D {0x44400000, 64 * KiB},
+> +        [FSL_IMX95_ADC_1] =3D {0x44530000, 64 * KiB},
+> +        [FSL_IMX95_EIM_A] =3D {0x44550000, 64 * KiB},
+> +        [FSL_IMX95_ERM_A] =3D {0x44560000, 64 * KiB},
+> +        [FSL_IMX95_VFCCU] =3D {0x44570000, 64 * KiB},
+> +        [FSL_IMX95_VFCCU_FH0] =3D {0x44570000 + 0x140000, 64 * KiB},
+> +        [FSL_IMX95_MU_2_A] =3D {0x445B0000, 64 * KiB},     /* A55 core *=
+/
+> +        [FSL_IMX95_MU_2_B] =3D {0x445C0000, 64 * KiB},     /* M33 core *=
+/
+> +        [FSL_IMX95_MU_3_A] =3D {0x445D0000, 64 * KiB},     /* A55 core *=
+/
+> +        [FSL_IMX95_MU_3_B] =3D {0x445E0000, 64 * KiB},     /* M33 core *=
+/
+> +        [FSL_IMX95_MU_4_A] =3D {0x445F0000, 64 * KiB},     /* A55 core *=
+/
+> +        [FSL_IMX95_MU_4_B] =3D {0x44600000, 64 * KiB},     /* M33 core *=
+/
+> +        [FSL_IMX95_MU_5_A] =3D {0x44610000, 64 * KiB},     /* M7 core */
+> +        [FSL_IMX95_MU_5_B] =3D {0x44620000, 64 * KiB},     /* M33 core *=
+/
+> +        [FSL_IMX95_MU_6_A] =3D {0x44630000, 64 * KiB},     /* unused */
+> +        [FSL_IMX95_MU_6_B] =3D {0x44640000, 64 * KiB},     /* M33 but un=
+used */
+> +        [FSL_IMX95_BBNSM] =3D {0x44440000, 64 * KiB},
+> +        [FSL_IMX95_CCM] =3D {0x44450000, 64 * KiB},
+> +        [FSL_IMX95_SRC] =3D {0x44460000, 64 * KiB},
+> +        [FSL_IMX95_GPC] =3D {0x44470000, 64 * KiB},
+> +        [FSL_IMX95_ANA_PLLS] =3D {0x44480000, 64 * KiB},
+> +        [FSL_IMX95_BLKCTRL_S_AON_2] =3D {0x444F0000, 64 * KiB},
+> +        /* AIPS-1 end */
+> +
+> +        [FSL_IMX95_FUSES] =3D {0x47510000, 64 * KiB},
+> +        [FSL_IMX95_V2X] =3D {0x47300000, 512 * KiB},
+> +        [FSL_IMX95_GPIO1] =3D {0x47400000, 64 * KiB},
+> +        [FSL_IMX95_FLEXSPI_1_RX_FIFO] =3D {0x47420000, 0.5 * KiB},
+> +        [FSL_IMX95_FLEXSPI_1_TX_FIFO] =3D {0x47430000, 1 * KiB},
+> +        [FSL_IMX95_ELE_AHB_TARGET] =3D {0x47500000, 512 * KiB},
+> +        [FSL_IMX95_GIC_DIST] =3D {0x48000000, 0x10000},
+> +        [FSL_IMX95_GIC_MSI] =3D {0x48040000, 0x20000},
+> +        [FSL_IMX95_GIC_REDIST] =3D {0x48060000, 0xc0000},
+> +
+> +        /* AIPS-4 start */
+> +        [FSL_IMX95_AIPS4] =3D {0x49000000, 8192 * KiB},
+> +        /* AIPS-4 end */
+> +
+> +        [FSL_IMX95_M7_CPUWAIT] =3D {0x4A030000, 64 * KiB},
+> +        [FSL_IMX95_M7_LSTCU] =3D {0x4A050000, 64 * KiB},
+> +        [FSL_IMX95_M7_EIM] =3D {0x4A060000, 64 * KiB},
+> +        [FSL_IMX95_M7_ERM] =3D {0x4A070000, 64 * KiB},
+> +        [FSL_IMX95_M7_CMU1] =3D {0x4A080000, 64 * KiB},
+> +        [FSL_IMX95_M7_CMU2] =3D {0x4A090000, 64 * KiB},
+> +        [FSL_IMX95_M7_MCM] =3D {0x4A0A0000, 64 * KiB},
+> +        [FSL_IMX95_A55_CPUWAIT] =3D {0x4A430000, 64 * KiB},
+> +        [FSL_IMX95_A55_TEMPSENSE] =3D {0x4A440000, 64 * KiB},
+> +        [FSL_IMX95_NPU_LSTCU] =3D {0x4A850000, 64 * KiB},
+> +        [FSL_IMX95_NPU_EIM] =3D {0x4A860000, 64 * KiB},
+> +        [FSL_IMX95_NPU_ERM] =3D {0x4A870000, 64 * KiB},
+> +        [FSL_IMX95_NEUTRON_SRAM] =3D {0x4AA00000, 1024 * KiB},
+> +        [FSL_IMX95_NEUTRON_CTRL] =3D {0x4AB00000, 128 * KiB},
+> +        [FSL_IMX95_BLK_CTRL_CAMERA] =3D {0x4AC10000, 64 * KiB},
+> +        [FSL_IMX95_CAMERA_TROUT] =3D {0x4AC30000, 64 * KiB},
+> +        [FSL_IMX95_CAMERA_TRDC_MANAGER] =3D {0x4AC40000, 64 * KiB},
+> +        [FSL_IMX95_CAMERA_TRDC_MEM_CHECK] =3D {0x4AC50000, 64 * KiB},
+> +        [FSL_IMX95_CAMERA_MU_1_A] =3D {0x4AC60000, 64 * KiB},
+> +        [FSL_IMX95_CAMERA_MU_2_A] =3D {0x4AC70000, 64 * KiB},
+> +        [FSL_IMX95_CAMERA_MU_3_A] =3D {0x4AC80000, 64 * KiB},
+> +        [FSL_IMX95_CAMERA_MU_4_A] =3D {0x4AC90000, 64 * KiB},
+> +        [FSL_IMX95_CAMERA_MU_5_A] =3D {0x4ACA0000, 64 * KiB},
+> +        [FSL_IMX95_CAMERA_MU_6_A] =3D {0x4ACB0000, 64 * KiB},
+> +        [FSL_IMX95_CAMERA_MU_7_A] =3D {0x4ACC0000, 64 * KiB},
+> +        [FSL_IMX95_CAMERA_MU_8_A] =3D {0x4ACD0000, 64 * KiB},
+> +        [FSL_IMX95_CAMERA_MU_9_A] =3D {0x4ACE0000, 64 * KiB},
+> +        [FSL_IMX95_DSI] =3D {0x4ACF0000, 64 * KiB},
+> +        [FSL_IMX95_ISI] =3D {0x4AD50000, 512 * KiB},
+> +        [FSL_IMX95_NOC_CAMERA] =3D {0x4AFF0000, 64 * KiB},
+> +        [FSL_IMX95_BLK_CTRL_DISPLAY] =3D {0x4B010000, 64 * KiB},
+> +        [FSL_IMX95_DISPLAY_TROUT] =3D {0x4B030000, 64 * KiB},
+> +        [FSL_IMX95_DISPLAY_TRDC_MANAGER] =3D {0x4B040000, 64 * KiB},
+> +        [FSL_IMX95_DISPLAY_TRDC_MEM_CHECK] =3D {0x4B050000, 64 * KiB},
+> +        [FSL_IMX95_DISPLAY_IRQ_STEER] =3D {0x4B0B0000, 64 * KiB},
+> +        [FSL_IMX95_BLK_CTRL_HSIO] =3D {0x4C010000, 64 * KiB},
+> +        [FSL_IMX95_HSIO_TROUT] =3D {0x4C030000, 64 * KiB},
+> +        [FSL_IMX95_HSIO_TRDC_MANAGER] =3D {0x4C040000, 64 * KiB},
+> +        [FSL_IMX95_HSIO_TRDC_MEM_CHECK] =3D {0x4C050000, 64 * KiB},
+> +        [FSL_IMX95_USB_1_CTRL] =3D {0x4C100000, 1024 * KiB},
+> +        [FSL_IMX95_USB_2_CTRL] =3D {0x4C200000, 1024 * KiB},
+> +        [FSL_IMX95_PCIE_1_CTRL] =3D {0x4C300000, 256 * KiB},
+> +        [FSL_IMX95_PCIE_2_CTRL] =3D {0x4C380000, 256 * KiB},
+> +        [FSL_IMX95_PCIE_1_PHY] =3D {0x4C340000, 256 * KiB},
+> +        [FSL_IMX95_PCIE_2_PHY] =3D {0x4C3C0000, 256 * KiB},
+> +        [FSL_IMX95_BLK_CTRL_VPU] =3D {0x4C410000, 64 * KiB},
+> +        [FSL_IMX95_VPU_TROUT] =3D {0x4C430000, 64 * KiB},
+> +        [FSL_IMX95_VPU_TRDC_MANAGER] =3D {0x4C440000, 64 * KiB},
+> +        [FSL_IMX95_VPU_TRDC_MEM_CHECK] =3D {0x4C450000, 64 * KiB},
+> +        [FSL_IMX95_NOC_VPU] =3D {0x4C600000, 64 * KiB},
+> +        [FSL_IMX95_BLK_CTRL_NETC] =3D {0x4C810000, 64 * KiB},
+> +        [FSL_IMX95_NETC_TROUT] =3D {0x4C830000, 64 * KiB},
+> +        [FSL_IMX95_NETC_TRDC_MANAGER] =3D {0x4C840000, 64 * KiB},
+> +        [FSL_IMX95_NETC_TRDC_MEM_CHECK] =3D {0x4C850000, 64 * KiB},
+> +        [FSL_IMX95_DDRC] =3D {0x4E080000, 64 * KiB},
+> +        [FSL_IMX95_DDRC_PERFMON] =3D {0x4E090000, 64 * KiB},
+> +        [FSL_IMX95_DDR_PHY] =3D {0x4E800000, 8192 * KiB},
+> +};
+> +
+> +
+> +/**
+> + * Some memory regions have different addresses from the M33 core's
+> + * perspective. These are the NS addresses. An offset is added for
+> + * the secure addresses.
+> + */
+> +static const MemMapEntry fsl_imx95_memmap_m33_alias[] =3D {
+> +    [FSL_IMX95_M33_BOOT_ROM] =3D {0x0, 256 * KiB },
+> +
+> +    /* first 32MiB of DRAM are aliased here */
+> +    [FSL_IMX95_DRAM] =3D {0x0C000000, 32 * MiB},
+> +    [FSL_IMX95_M33_CODE_TCM] =3D {0x0FF80000, 512 * KiB},
+> +    [FSL_IMX95_M33_SYSTEM_TCM] =3D {0x20000000, 512 * KiB},
+> +};
+> +
+> +/**
+> + * There are some memory regions that are mapped in multiple places (the=
+ A55
+> + * and M33 see the memory map differently). Map the regions in both plac=
+es and
+> + * with both the S and NS addresses.
+> + *
+> + * For now the memory contents are not mirrored in every address space, =
+an
+> + * IOMMU is needed for address translation/redirection. This just makes =
+the
+> + * memory available to the cores so exceptions are not issued for
+> + * invalid access.
+> + */
+> +static void fsl_imx95_map_memory(const char *basename,
+> +                                 enum FslImx9MemoryRegions region,
+> +                                 MemoryRegion mr[N_CORES][N_SEC_STATES],
+> +                                 bool is_rom, Error **errp, FslImx95Stat=
+e *s)
 > +{
-> +    IMXLpWdtState *s =3D IMX_LPWDT(opaque);
+> +    int i, j;
+> +    hwaddr base =3D fsl_imx95_memmap[region].base;
 > +
-> +    if (!(s->cs & IMX_LPWDT_CS_WIN)) {
-> +        /* Clear WIN bit because WIN is not enabled anyway */
-> +        s->writable &=3D ~BIT(3);
+> +    for (i =3D 0; i < N_CORES; i++) {
+> +        base =3D i ? fsl_imx95_memmap_m33_alias[region].base : base;
+> +
+> +        for (j =3D 0; j < N_SEC_STATES; j++) {
+> +            g_autofree char *name =3D g_strdup_printf("%s[%d][%s]", base=
+name,
+> +                                                    i, j ? "S" : "NS");
+> +
+> +            base =3D j ? FSL_IMX95_NS_TO_S(base) : base;
+> +
+> +            if (is_rom) {
+> +                if (!memory_region_init_rom(&mr[i][j], OBJECT(s), name,
+> +                                    fsl_imx95_memmap[region].size,
+> +                                    errp)) {
+> +                    return;
+> +                }
+> +            } else {
+> +                if (!memory_region_init_ram(&mr[i][j], OBJECT(s), name,
+> +                                    fsl_imx95_memmap[region].size,
+> +                                    errp)) {
+> +                    return;
+> +                }
+> +            }
+> +
+> +            memory_region_add_subregion(get_system_memory(), base, &mr[i=
+][j]);
+> +        }
 > +    }
-> +
-> +    return (s->writable =3D=3D IMX_LPWDT_CONFIGURED);
 > +}
 > +
-> +static void imx_lpwdt_update_timer(IMXLpWdtState *s, bool start)
+> +/**
+> + *  Helper to map ram memory in both S and NS addresses
+> + */
+> +static void fsl_imx95_map_ram(const char *basename,
+> +                              enum FslImx9MemoryRegions region,
+> +                              MemoryRegion mr[N_SEC_STATES], Error **err=
+p,
+> +                              FslImx95State *s)
 > +{
-> +    ptimer_transaction_begin(s->timer);
-> +    ptimer_stop(s->timer);
+> +    int j;
+> +    hwaddr base =3D fsl_imx95_memmap[region].base;
 > +
-> +    if (start) {
-> +        ptimer_set_limit(s->timer, s->toval, 1);
-> +        ptimer_run(s->timer, 1);
-> +    }
+> +    for (j =3D 0; j < N_SEC_STATES; j++) {
+> +        g_autofree char *name =3D g_strdup_printf("%s[%s]", basename,
+> +                                                    j ? "S" : "NS");
 > +
-> +    ptimer_transaction_commit(s->timer);
-> +}
+> +        base =3D j ? FSL_IMX95_NS_TO_S(base) : base;
 > +
-> +static void imx_lpwdt_lock(void *opaque)
-> +{
-> +    trace_imx_lpwdt_msg("LOCK");
-> +    IMXLpWdtState *s =3D IMX_LPWDT(opaque);
-> +    s->cs &=3D ~IMX_LPWDT_CS_UL;
-> +}
-> +
-> +static void imx_lpwdt_unlock(void *opaque)
-> +{
-> +    trace_imx_lpwdt_msg("UNLOCK");
-> +    IMXLpWdtState *s =3D IMX_LPWDT(opaque);
-> +    s->cs |=3D IMX_LPWDT_CS_UL;
-> +    s->cs &=3D ~IMX_LPWDT_CS_RCS;
-> +
-> +    if (s->cs & IMX_LPWDT_CS_UPDATE) {
-> +        s->writable =3D IMX_LPWDT_WRITABLE;
-> +    }
-> +}
-> +
-> +static void imx_lpwdt_refresh(void *opaque)
-> +{
-> +    trace_imx_lpwdt_msg("REFRESH");
-> +    IMXLpWdtState *s =3D IMX_LPWDT(opaque);
-> +    s->cnt =3D 0;
-> +
-> +    imx_lpwdt_update_timer(s, s->cs & IMX_LPWDT_CS_EN);
-> +}
-> +
-> +static void imx_lpwdt_shadow_write(void *opaque, hwaddr addr,
-> +                                   uint32_t value)
-> +{
-> +    IMXLpWdtState *s =3D IMX_LPWDT(opaque);
-> +
-> +    /* The WDOG is not writable */
-> +    if (imx_lpwdt_is_configured(opaque)) {
-> +        return;
-> +    }
-> +
-> +    switch (addr) {
-> +    case IMX_LPWDT_CS:
-> +        s->shadow_cs =3D value;
-> +        break;
-> +    case IMX_LPWDT_TOVAL:
-> +        s->shadow_toval =3D value;
-> +        break;
-> +    case IMX_LPWDT_WIN:
-> +        s->shadow_win =3D value;
-> +        break;
-> +    default:
-> +        return;
-> +    }
-> +
-> +    /* Clear bit corresponding to the written register */
-> +    s->writable &=3D ~BIT(addr >> 2);
-> +
-> +    /* Write final configuration */
-> +    if (imx_lpwdt_is_configured(opaque)) {
-> +        s->cs =3D s->shadow_cs;
-> +        s->toval =3D s->shadow_toval;
-> +        s->win =3D (s->cs & IMX_LPWDT_CS_WIN) ? s->shadow_win : s->win;
-> +
-> +        imx_lpwdt_lock(opaque);
-> +
-> +        /* Indicate that the watchdog reconfiguration was successful */
-> +        s->cs |=3D IMX_LPWDT_CS_RCS;
-> +
-> +        trace_imx_lpwdt_msg("CONFIG SUCCESS");
-> +
-> +        imx_lpwdt_update_timer(s, s->cs & IMX_LPWDT_CS_EN);
-> +    }
-> +}
-> +
-> +static void imx_lpwdt_reset_hold(Object *obj, ResetType type)
-> +{
-> +    IMXLpWdtState *s =3D IMX_LPWDT(obj);
-> +    trace_imx_lpwdt_msg("RESET");
-> +
-> +    ptimer_transaction_begin(s->timer);
-> +    ptimer_stop(s->timer);
-> +    ptimer_transaction_commit(s->timer);
-> +
-> +    s->writable =3D IMX_LPWDT_WRITABLE;
-> +    s->cs =3D 0x00002900;
-> +    s->cnt =3D 0;
-> +    s->toval =3D BIT(10);
-> +    s->win =3D 0;
-> +    s->shadow_cs =3D 0;
-> +    s->shadow_toval =3D 0;
-> +    s->shadow_win =3D 0;
-> +
-> +    qemu_set_irq(s->irq, 0);
-> +}
-> +
-> +static void imx_lpwdt_interrupt(void *opaque)
-> +{
-> +    IMXLpWdtState *s =3D IMX_LPWDT(opaque);
-> +
-> +    if (s->cs & IMX_LPWDT_CS_INT) {
-> +        s->cs |=3D IMX_LPWDT_CS_FLG;
-> +        trace_imx_lpwdt_msg("INTERRUPT");
-> +        qemu_set_irq(s->irq, 1);
-> +    }
-> +}
-> +
-> +static void imx_lpwdt_expired(void *opaque)
-> +{
-> +    IMXLpWdtState *s =3D IMX_LPWDT(opaque);
-> +
-> +    if (s->cs & IMX_LPWDT_CS_EN) {
-> +        imx_lpwdt_interrupt(opaque);
-> +    }
-> +}
-> +
-> +static uint64_t imx_lpwdt_read(void *opaque, hwaddr addr, unsigned int s=
-ize)
-> +{
-> +    IMXLpWdtState *s =3D IMX_LPWDT(opaque);
-> +    uint32_t value =3D 0;
-> +
-> +    switch (addr) {
-> +    case IMX_LPWDT_CS:
-> +        value =3D s->cs;
-> +        break;
-> +    case IMX_LPWDT_CNT:
-> +        value =3D s->cnt =3D ptimer_get_count(s->timer);
-> +        break;
-> +    case IMX_LPWDT_TOVAL:
-> +        value =3D s->toval;
-> +        break;
-> +    case IMX_LPWDT_WIN:
-> +        value =3D s->win;
-> +        break;
-> +    }
-> +
-> +    trace_imx_lpwdt_read(addr, value);
-> +    return value;
-> +}
-> +
-> +static void imx_lpwdt_write(void *opaque, hwaddr addr,
-> +                            uint64_t value, unsigned int size)
-> +{
-> +    IMXLpWdtState *s =3D IMX_LPWDT(opaque);
-> +    trace_imx_lpwdt_write(addr, value);
-> +
-> +    if ((addr =3D=3D IMX_LPWDT_CS) && (value & IMX_LPWDT_CS_FLG)) {
-> +        s->cs &=3D ~(IMX_LPWDT_CS_FLG);
-> +        qemu_set_irq(s->irq, 0);
-> +    }
-> +
-> +    if (addr =3D=3D IMX_LPWDT_CNT) {
-> +        s->cnt =3D value;
-> +
-> +        if (s->cnt =3D=3D IMX_LPWDT_REFRESH_KEY) {
-> +            imx_lpwdt_refresh(opaque);
+> +        if (!memory_region_init_ram(&mr[j], OBJECT(s), name,
+> +                                    fsl_imx95_memmap[region].size,
+> +                                    errp)) {
+> +            return;
 > +        }
 > +
-> +        if (s->cnt =3D=3D IMX_LPWDT_UNLOCK_KEY) {
-> +            imx_lpwdt_unlock(opaque);
-> +        }
-> +
-> +        return;
+> +        memory_region_add_subregion(get_system_memory(), base, &mr[j]);
 > +    }
-> +
-> +    if (!(s->cs & IMX_LPWDT_CS_UL)) {
-> +        return;
-> +    }
-> +
-> +    imx_lpwdt_shadow_write(opaque, addr, value);
 > +}
 > +
-> +static const MemoryRegionOps imx_lpwdt_ops =3D {
-> +    .read  =3D imx_lpwdt_read,
-> +    .write =3D imx_lpwdt_write,
-> +    .endianness =3D DEVICE_LITTLE_ENDIAN,
-> +    .impl =3D {
+> +/**
+> + *  Write the DDRC configuration to memory (in case any SW component wan=
+ts
+> + *  to find out, for example, the memory size - here set to 2GB).
+> + */
+> +static void fsl_imx95_write_ddrc_cfg(FslImx95State *s)
+> +{
+> +    int i;
+> +
+> +    static const struct ddrc_cfg_param {
+> +            uint64_t addr;
+> +            uint64_t value;
+> +    } ddrc_cfg[] =3D {
+> +            /** Initialize DDRC registers to signal RAM of 2GB **/
+> +            /* CS0_BNDS */
+> +            { 0x4e080000, 0x008000bf },
+> +            /* CS1_BNDS */
+> +            { 0x4e080008, 0x00c000ff },
+> +   };
+> +
+> +    for (i =3D 0; i < ARRAY_SIZE(ddrc_cfg); i++) {
+> +        physical_memory_write(ddrc_cfg[i].addr, &ddrc_cfg[i].value, 8);
+> +        physical_memory_write(FSL_IMX95_NS_TO_S(ddrc_cfg[i].addr),
+> +                                  &ddrc_cfg[i].value, 8);
+> +    }
+> +}
+> +
+> +static void create_its(FslImx95State *s)
+> +{
+> +    DeviceState *dev;
+> +
+> +    dev =3D qdev_new(its_class_name());
+> +
+> +    object_property_set_link(OBJECT(dev), "parent-gicv3", OBJECT(&s->gic=
+),
+> +                             &error_abort);
+> +    sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), &error_fatal);
+> +    sysbus_mmio_map(SYS_BUS_DEVICE(dev), 0,
+> +                    fsl_imx95_memmap[FSL_IMX95_GIC_MSI].base);
+> +}
+> +
+> +static void fsl_imx95_init_a55_cpus(FslImx95State *s)
+> +{
+> +    MachineState *ms =3D MACHINE(qdev_get_machine());
+> +    int core_count =3D MAX(1, MIN(ms->smp.cpus - 1, FSL_IMX95_NUM_CPUS))=
+;
+> +    int i;
+> +
+> +    object_initialize_child(OBJECT(s), "a-cluster", &s->a_cluster,
+> +                            TYPE_CPU_CLUSTER);
+> +
+> +    for (i =3D 0; i < core_count; i++) {
+> +        object_initialize_child(OBJECT(&s->a_cluster),
+> +                                "a55_[*]", &s->cpu[i],
+> +                                ARM_CPU_TYPE_NAME("cortex-a55"));
+> +    }
+> +}
+> +
+> +static void fsl_imx95_realize_a55_cpus(FslImx95State *s)
+> +{
+> +    MachineState *ms =3D MACHINE(qdev_get_machine());
+> +    int core_count =3D MAX(1, MIN(ms->smp.cpus - 1, FSL_IMX95_NUM_CPUS))=
+;
+> +    Object *obj;
+> +    int i;
+> +
+> +    qdev_prop_set_uint32(DEVICE(&s->a_cluster), "cluster-id", 0);
+> +
+> +    for (i =3D 0; i < core_count; i++) {
+> +        obj =3D OBJECT(&s->cpu[i]);
+> +
+> +        if (core_count > 1) {
+> +            object_property_set_int(obj, "reset-cbar",
+> +                                    fsl_imx95_memmap[FSL_IMX95_GIC_DIST]=
+.base,
+> +                                    &error_abort);
+> +        }
+> +
 > +        /*
-> +         * Our device would not work correctly if the guest was doing
-> +         * unaligned access. This might not be a limitation on the
-> +         * real device but in practice there is no reason for a guest
-> +         * to access this device unaligned.
+> +         * CNTFID0 base frequency in Hz of system counter
 > +         */
-> +        .min_access_size =3D 4,
-> +        .max_access_size =3D 4,
-> +        .unaligned =3D false,
+> +        object_property_set_int(obj, "cntfrq", 24 * MHz,
+> +                                &error_abort);
+> +
+> +        /* All CPUs start in powered-down state, need to be kicked by SM=
+ */
+> +        object_property_set_bool(obj, "start-powered-off", true,
+> +                                 &error_abort);
+> +
+> +        object_property_set_int(obj, "core-count", 1,
+> +                                &error_abort);
+> +        object_property_set_uint(obj, "mp-affinity", i << ARM_AFF1_SHIFT=
+,
+> +                                 &error_abort);
+> +        object_property_set_link(obj, "memory", OBJECT(get_system_memory=
+()),
+> +                                 &error_abort);
+> +        qdev_realize(DEVICE(obj), NULL, &error_fatal);
+> +    }
+> +
+> +    qdev_realize(DEVICE(&s->a_cluster), NULL, &error_fatal);
+> +}
+> +
+> +static void fsl_imx95_init_clks(FslImx95State *s)
+> +{
+> +    s->m_sysclk =3D qdev_init_clock_in(DEVICE(s), "m_sysclk", NULL, NULL=
+, 0);
+> +    s->sysclk =3D qdev_init_clock_in(DEVICE(s), "sysclk", NULL, NULL, 0)=
+;
+> +
+> +    clock_set_hz(s->sysclk, 333 * MHz);
+> +
+> +    qdev_connect_clock_in(DEVICE(s), "m_sysclk", s->sysclk);
+> +}
+> +
+> +static void fsl_imx95_init_m33(FslImx95State *s)
+> +{
+> +    fsl_imx95_init_clks(s);
+> +
+> +    object_initialize_child(OBJECT(s), "m-cluster", &s->m_cluster,
+> +                            TYPE_CPU_CLUSTER);
+> +
+> +    object_initialize_child(OBJECT(&s->m_cluster),
+> +                            "m33", &s->m33_core,
+> +                            TYPE_ARMV7M);
+> +}
+> +
+> +static void fsl_imx95_realize_m33(FslImx95State *s)
+> +{
+> +    qdev_prop_set_uint32(DEVICE(&s->m_cluster), "cluster-id", 1);
+> +
+> +    object_property_set_bool(OBJECT(&s->m33_core), "start-powered-off",
+> +                             false, &error_abort);
+> +    qdev_prop_set_string(DEVICE(&s->m33_core), "cpu-type",
+> +                         ARM_CPU_TYPE_NAME("cortex-m33"));
+> +    qdev_prop_set_uint32(DEVICE(&s->m33_core), "num-irq", FSL_IMX95_NUM_=
+IRQS);
+> +    qdev_connect_clock_in(DEVICE(&s->m33_core), "refclk", s->m_sysclk);
+> +    qdev_connect_clock_in(DEVICE(&s->m33_core), "cpuclk", s->m_sysclk);
+> +    object_property_set_link(OBJECT(&s->m33_core), "memory",
+> +                             OBJECT(get_system_memory()), &error_abort);
+> +    sysbus_realize(SYS_BUS_DEVICE(&s->m33_core), &error_fatal);
+> +    qdev_realize(DEVICE(&s->m_cluster), NULL, &error_fatal);
+> +}
+> +
+> +static void fsl_imx95_init(Object *obj)
+> +{
+> +    FslImx95State *s =3D FSL_IMX95(obj);
+> +    int i;
+> +
+> +    /*
+> +     *  A55 cluster - has to be first, so that the CPU affinity
+> +     *  matches the one declared in the dts
+> +     */
+> +    fsl_imx95_init_a55_cpus(s);
+> +
+> +    /* M33 */
+> +    fsl_imx95_init_m33(s);
+> +
+> +    object_initialize_child(obj, "gic", &s->gic, TYPE_ARM_GICV3);
+> +
+> +    object_initialize_child(obj, "ccm", &s->ccm, TYPE_IMX95_CCM);
+> +    object_initialize_child(obj, "analog", &s->analog, TYPE_IMX95_ANALOG=
+);
+> +    object_initialize_child(obj, "src", &s->src, TYPE_IMX95_SRC);
+> +
+> +    for (i =3D 0; i < FSL_IMX95_NUM_MUS; i++) {
+> +        g_autofree char *name =3D g_strdup_printf("mu%d", i + 1);
+> +        object_initialize_child(obj, name, &s->mu[i], TYPE_IMX_MU);
+> +    }
+> +
+> +    for (i =3D 0; i < FSL_IMX95_NUM_LPUARTS; i++) {
+> +        g_autofree char *name =3D g_strdup_printf("lpuart%d", i + 1);
+> +        object_initialize_child(obj, name, &s->uart[i], TYPE_IMX_LPUART)=
+;
+> +    }
+> +
+> +    for (i =3D 0; i < FSL_IMX95_NUM_LPWDTS; i++) {
+> +        g_autofree char *name =3D g_strdup_printf("lpwdt%d", i + 1);
+> +        object_initialize_child(obj, name, &s->wdt[i], TYPE_IMX_LPWDT);
+> +    }
+> +
+> +    for (i =3D 0; i < FSL_IMX95_NUM_USDHCS; i++) {
+> +        g_autofree char *name =3D g_strdup_printf("usdhc%d", i + 1);
+> +        object_initialize_child(obj, name, &s->usdhc[i], TYPE_IMX_USDHC)=
+;
+> +    }
+> +}
+> +
+> +static void fsl_imx95_realize(DeviceState *dev, Error **errp)
+> +{
+> +    MachineState *ms =3D MACHINE(qdev_get_machine());
+> +    FslImx95State *s =3D FSL_IMX95(dev);
+> +    DeviceState *gicdev =3D DEVICE(&s->gic);
+> +
+> +    int i, j;
+> +    int a_cores =3D MAX(1, MIN(ms->smp.cpus - 1, FSL_IMX95_NUM_CPUS));
+> +
+> +    /* A55 cluster */
+> +    fsl_imx95_realize_a55_cpus(s);
+> +
+> +    /* M33 core */
+> +    fsl_imx95_realize_m33(s);
+> +
+> +    /* GIC */
+> +    {
+> +        SysBusDevice *gicsbd =3D SYS_BUS_DEVICE(&s->gic);
+> +        QList *redist_region_count;
+> +
+> +        qdev_prop_set_uint32(gicdev, "num-cpu", a_cores);
+> +        qdev_prop_set_uint32(gicdev, "num-irq",
+> +                             FSL_IMX95_NUM_IRQS + GIC_INTERNAL);
+> +        redist_region_count =3D qlist_new();
+> +        qlist_append_int(redist_region_count, a_cores);
+> +        qdev_prop_set_array(gicdev, "redist-region-count", redist_region=
+_count);
+> +        object_property_set_link(OBJECT(&s->gic), "sysmem",
+> +                                 OBJECT(get_system_memory()), &error_fat=
+al);
+> +        qdev_prop_set_bit(gicdev, "has-lpi", true);
+> +        qdev_prop_set_bit(gicdev, "has-nmi", true);
+> +        if (!sysbus_realize(gicsbd, errp)) {
+> +            return;
+> +        }
+> +        sysbus_mmio_map(gicsbd, 0, fsl_imx95_memmap[FSL_IMX95_GIC_DIST].=
+base);
+> +        sysbus_mmio_map(gicsbd, 1, fsl_imx95_memmap[FSL_IMX95_GIC_REDIST=
+].base);
+> +
+> +        /*
+> +         * Wire the outputs from each CPU's generic timer and the GICv3
+> +         * maintenance interrupt signal to the appropriate GIC PPI input=
+s, and
+> +         * the GIC's IRQ/FIQ interrupt outputs to the CPU's inputs.
+> +         */
+> +        for (i =3D 0; i < MIN(a_cores, FSL_IMX95_NUM_CPUS); i++) {
+> +            DeviceState *cpudev =3D DEVICE(&s->cpu[i]);
+> +            int intidbase =3D FSL_IMX95_NUM_IRQS + i * GIC_INTERNAL;
+> +            qemu_irq irq;
+> +
+> +            /*
+> +             * Mapping from the output timer irq lines from the CPU to t=
+he
+> +             * GIC PPI inputs.
+> +             */
+> +            static const int timer_irqs[] =3D {
+> +                [GTIMER_PHYS] =3D ARCH_TIMER_NS_EL1_IRQ,
+> +                [GTIMER_VIRT] =3D ARCH_TIMER_VIRT_IRQ,
+> +                [GTIMER_HYP]  =3D ARCH_TIMER_NS_EL2_IRQ,
+> +                [GTIMER_SEC]  =3D ARCH_TIMER_S_EL1_IRQ,
+> +                [GTIMER_HYPVIRT] =3D ARCH_TIMER_NS_EL2_VIRT_IRQ,
+> +                [GTIMER_S_EL2_PHYS] =3D ARCH_TIMER_S_EL2_IRQ,
+> +                [GTIMER_S_EL2_VIRT] =3D ARCH_TIMER_S_EL2_VIRT_IRQ,
+> +             };
+> +
+> +            for (j =3D 0; j < ARRAY_SIZE(timer_irqs); j++) {
+> +                irq =3D qdev_get_gpio_in(gicdev, intidbase + timer_irqs[=
+j]);
+> +                qdev_connect_gpio_out(cpudev, j, irq);
+> +            }
+> +
+> +            irq =3D qdev_get_gpio_in(gicdev, intidbase + ARCH_GIC_MAINT_=
+IRQ);
+> +            qdev_connect_gpio_out_named(cpudev, "gicv3-maintenance-inter=
+rupt",
+> +                                        0, irq);
+> +
+> +            irq =3D qdev_get_gpio_in(gicdev, intidbase + VIRTUAL_PMU_IRQ=
+);
+> +            qdev_connect_gpio_out_named(cpudev, "pmu-interrupt", 0, irq)=
+;
+> +
+> +            sysbus_connect_irq(gicsbd, i,
+> +                               qdev_get_gpio_in(cpudev, ARM_CPU_IRQ));
+> +            sysbus_connect_irq(gicsbd, i + a_cores,
+> +                               qdev_get_gpio_in(cpudev, ARM_CPU_FIQ));
+> +            sysbus_connect_irq(gicsbd, i + 2 * a_cores,
+> +                               qdev_get_gpio_in(cpudev, ARM_CPU_VIRQ));
+> +            sysbus_connect_irq(gicsbd, i + 3 * a_cores,
+> +                               qdev_get_gpio_in(cpudev, ARM_CPU_VFIQ));
+> +        }
+> +     }
+> +
+> +    create_its(s);
+> +
+> +    /* Messaging Units */
+> +    for (i =3D 0; i < FSL_IMX95_NUM_MUS; i++) {
+> +        struct {
+> +            hwaddr addr;
+> +            int irq;
+> +        } mu_a_table[] =3D {
+> +            { fsl_imx95_memmap[FSL_IMX95_MU_1_A].base, FSL_IMX95_MU_1_A_=
+IRQ },
+> +            { fsl_imx95_memmap[FSL_IMX95_MU_2_A].base, FSL_IMX95_MU_2_A_=
+IRQ },
+> +            { fsl_imx95_memmap[FSL_IMX95_MU_3_A].base, FSL_IMX95_MU_3_A_=
+IRQ },
+> +            { fsl_imx95_memmap[FSL_IMX95_MU_4_A].base, FSL_IMX95_MU_4_A_=
+IRQ },
+> +            { fsl_imx95_memmap[FSL_IMX95_MU_5_A].base, FSL_IMX95_MU_NO_I=
+RQ },
+> +            { 0, 0 },
+> +            { fsl_imx95_memmap[FSL_IMX95_MU_7_A].base, FSL_IMX95_MU_7_A_=
+IRQ },
+> +            { fsl_imx95_memmap[FSL_IMX95_MU_8_A].base, FSL_IMX95_MU_8_A_=
+IRQ },
+> +        };
+> +
+> +        struct {
+> +            hwaddr addr;
+> +            int irq;
+> +        } mu_b_table[] =3D {
+> +            { fsl_imx95_memmap[FSL_IMX95_MU_1_B].base, FSL_IMX95_MU_1_B_=
+IRQ },
+> +            { fsl_imx95_memmap[FSL_IMX95_MU_2_B].base, FSL_IMX95_MU_2_B_=
+IRQ },
+> +            { fsl_imx95_memmap[FSL_IMX95_MU_3_B].base, FSL_IMX95_MU_3_B_=
+IRQ },
+> +            { fsl_imx95_memmap[FSL_IMX95_MU_4_B].base, FSL_IMX95_MU_4_B_=
+IRQ },
+> +            { fsl_imx95_memmap[FSL_IMX95_MU_5_B].base, FSL_IMX95_MU_5_B_=
+IRQ },
+> +            { 0, 0 },
+> +            { fsl_imx95_memmap[FSL_IMX95_MU_7_B].base, FSL_IMX95_MU_NO_I=
+RQ },
+> +            { fsl_imx95_memmap[FSL_IMX95_MU_8_B].base, FSL_IMX95_MU_NO_I=
+RQ },
+> +        };
+> +
+> +        if (!sysbus_realize(SYS_BUS_DEVICE(&s->mu[i]), errp)) {
+> +            return;
+> +        }
+> +
+> +        if (mu_a_table[i].addr =3D=3D 0 || mu_b_table[i].addr =3D=3D 0) =
+{
+> +            continue;
+> +        }
+> +
+> +        sysbus_mmio_map(SYS_BUS_DEVICE(&s->mu[i]), 0, mu_a_table[i].addr=
+);
+> +        sysbus_mmio_map(SYS_BUS_DEVICE(&s->mu[i]), 1, mu_b_table[i].addr=
+);
+> +
+> +        if (mu_a_table[i].irq !=3D FSL_IMX95_MU_NO_IRQ) {
+> +            sysbus_connect_irq(SYS_BUS_DEVICE(&s->mu[i]), 0,
+> +                               qdev_get_gpio_in(gicdev, mu_a_table[i].ir=
+q));
+> +        }
+> +
+> +        if (mu_b_table[i].irq !=3D FSL_IMX95_MU_NO_IRQ) {
+> +            sysbus_connect_irq(SYS_BUS_DEVICE(&s->mu[i]), 1,
+> +                               qdev_get_gpio_in(DEVICE(&s->m33_core),
+> +                                                mu_b_table[i].irq));
+> +        }
+> +    }
+> +
+> +    /* CCM */
+> +    if (!sysbus_realize(SYS_BUS_DEVICE(&s->ccm), errp)) {
+> +        return;
+> +    }
+> +    sysbus_mmio_map(SYS_BUS_DEVICE(&s->ccm), 0,
+> +                    fsl_imx95_memmap[FSL_IMX95_CCM].base);
+> +
+> +    /* Analog */
+> +    if (!sysbus_realize(SYS_BUS_DEVICE(&s->analog), errp)) {
+> +        return;
+> +    }
+> +    sysbus_mmio_map(SYS_BUS_DEVICE(&s->analog), 0,
+> +                    fsl_imx95_memmap[FSL_IMX95_ANA_PLLS].base);
+> +
+> +    /* SRC */
+> +    {
+> +        QList *a55_reset_vecs;
+> +        QList *a55_platform;
+> +
+> +        static const hwaddr res_vec_offset[] =3D {
+> +            0x164, 0x16C, 0x174, 0x17C, 0x184, 0x18C
+> +        };
+> +
+> +        a55_reset_vecs =3D qlist_new();
+> +
+> +        for (i =3D 0; i < ARRAY_SIZE(res_vec_offset); i++) {
+> +            qlist_append_int(a55_reset_vecs,
+> +                          fsl_imx95_memmap[FSL_IMX95_BLKCTRL_S_AON_2].ba=
+se +
+> +                          res_vec_offset[i]);
+> +        }
+> +
+> +        /* Add HW modules in Wakeup Domain */
+> +        a55_platform =3D qlist_new();
+> +        qlist_append_link(a55_platform, OBJECT(&s->wdt[2]));
+> +        qlist_append_link(a55_platform, OBJECT(&s->wdt[3]));
+> +        qlist_append_link(a55_platform, OBJECT(&s->uart[2]));
+> +        qlist_append_link(a55_platform, OBJECT(&s->uart[3]));
+> +        qlist_append_link(a55_platform, OBJECT(&s->mu[6]));
+> +        qlist_append_link(a55_platform, OBJECT(&s->mu[7]));
+> +
+> +        qdev_prop_set_array(DEVICE(&s->src), "a55-reset-vecs", a55_reset=
+_vecs);
+> +        qdev_prop_set_array(DEVICE(&s->src), "a55-platform",   a55_platf=
+orm);
+> +
+> +        if (!sysbus_realize(SYS_BUS_DEVICE(&s->src), errp)) {
+> +            return;
+> +        }
+> +        sysbus_mmio_map(SYS_BUS_DEVICE(&s->src), 0,
+> +                        fsl_imx95_memmap[FSL_IMX95_SRC].base);
+> +    }
+> +
+> +    /* LPUARTs */
+> +    for (i =3D 0; i < FSL_IMX95_NUM_LPUARTS; i++) {
+> +        struct {
+> +            hwaddr addr;
+> +            unsigned int irq;
+> +            bool used_by_m33;
+> +        } serial_table[] =3D {
+> +            { fsl_imx95_memmap[FSL_IMX95_LPUART_1].base,
+> +              FSL_IMX95_LPUART_1_IRQ },
+> +            { fsl_imx95_memmap[FSL_IMX95_LPUART_2].base,
+> +              FSL_IMX95_LPUART_2_IRQ, true },
+> +            { fsl_imx95_memmap[FSL_IMX95_LPUART_3].base,
+> +              FSL_IMX95_LPUART_3_IRQ },
+> +            { fsl_imx95_memmap[FSL_IMX95_LPUART_4].base,
+> +              FSL_IMX95_LPUART_4_IRQ },
+> +            { fsl_imx95_memmap[FSL_IMX95_LPUART_5].base,
+> +              FSL_IMX95_LPUART_5_IRQ },
+> +            { fsl_imx95_memmap[FSL_IMX95_LPUART_6].base,
+> +              FSL_IMX95_LPUART_6_IRQ },
+> +            { fsl_imx95_memmap[FSL_IMX95_LPUART_7].base,
+> +              FSL_IMX95_LPUART_7_IRQ },
+> +            { fsl_imx95_memmap[FSL_IMX95_LPUART_8].base,
+> +              FSL_IMX95_LPUART_8_IRQ },
+> +         };
+> +
+> +        qdev_prop_set_chr(DEVICE(&s->uart[i]), "chardev", serial_hd(i));
+> +        if (!sysbus_realize(SYS_BUS_DEVICE(&s->uart[i]), errp)) {
+> +            return;
+> +        }
+> +
+> +        sysbus_mmio_map(SYS_BUS_DEVICE(&s->uart[i]), 0, serial_table[i].=
+addr);
+> +
+> +        if (serial_table[i].used_by_m33) {
+> +            sysbus_connect_irq(SYS_BUS_DEVICE(&s->uart[i]), 0,
+> +                               qdev_get_gpio_in(DEVICE(&s->m33_core),
+> +                               serial_table[i].irq));
+> +        } else {
+> +            sysbus_connect_irq(SYS_BUS_DEVICE(&s->uart[i]), 0,
+> +                               qdev_get_gpio_in(gicdev, serial_table[i].=
+irq));
+> +        }
+> +     }
+> +
+> +    /* Watchdogs */
+> +    for (i =3D 0; i < FSL_IMX95_NUM_LPWDTS; i++) {
+> +        struct {
+> +            hwaddr addr;
+> +            unsigned int irq;
+> +            bool used_by_m33;
+> +        } wdog_table[FSL_IMX95_NUM_LPWDTS] =3D {
+> +            { fsl_imx95_memmap[FSL_IMX95_LPWDOG_1].base,
+> +              FSL_IMX95_LPWDOG_1_IRQ, true },
+> +            { fsl_imx95_memmap[FSL_IMX95_LPWDOG_2].base,
+> +              FSL_IMX95_LPWDOG_2_IRQ, true },
+> +            { fsl_imx95_memmap[FSL_IMX95_LPWDOG_3].base,
+> +              FSL_IMX95_LPWDOG_3_IRQ },
+> +            { fsl_imx95_memmap[FSL_IMX95_LPWDOG_4].base,
+> +              FSL_IMX95_LPWDOG_4_IRQ },
+> +            { fsl_imx95_memmap[FSL_IMX95_LPWDOG_5].base,
+> +              FSL_IMX95_LPWDOG_5_IRQ },
+> +         };
+> +
+> +        if (!sysbus_realize(SYS_BUS_DEVICE(&s->wdt[i]), errp)) {
+> +            return;
+> +        }
+> +
+> +        sysbus_mmio_map(SYS_BUS_DEVICE(&s->wdt[i]), 0, wdog_table[i].add=
+r);
+> +
+> +        if (wdog_table[i].used_by_m33) {
+> +            sysbus_connect_irq(SYS_BUS_DEVICE(&s->wdt[i]), 0,
+> +                              qdev_get_gpio_in(DEVICE(&s->m33_core),
+> +                              wdog_table[i].irq));
+> +        } else {
+> +            sysbus_connect_irq(SYS_BUS_DEVICE(&s->wdt[i]), 0,
+> +                              qdev_get_gpio_in(gicdev, wdog_table[i].irq=
+));
+> +        }
+> +     }
+> +
+> +    /* USDHCs */
+> +    for (i =3D 0; i < FSL_IMX95_NUM_USDHCS; i++) {
+> +        struct {
+> +            hwaddr addr;
+> +            unsigned int irq;
+> +        } usdhc_table[FSL_IMX95_NUM_USDHCS] =3D {
+> +            { fsl_imx95_memmap[FSL_IMX95_USDHC_1].base, FSL_IMX95_USDHC1=
+_IRQ },
+> +            { fsl_imx95_memmap[FSL_IMX95_USDHC_2].base, FSL_IMX95_USDHC2=
+_IRQ },
+> +            { fsl_imx95_memmap[FSL_IMX95_USDHC_3].base, FSL_IMX95_USDHC3=
+_IRQ },
+> +        };
+> +
+> +        if (!sysbus_realize(SYS_BUS_DEVICE(&s->usdhc[i]), errp)) {
+> +            return;
+> +        }
+> +
+> +        sysbus_mmio_map(SYS_BUS_DEVICE(&s->usdhc[i]), 0, usdhc_table[i].=
+addr);
+> +        sysbus_connect_irq(SYS_BUS_DEVICE(&s->usdhc[i]), 0,
+> +                           qdev_get_gpio_in(gicdev, usdhc_table[i].irq))=
+;
+> +    }
+> +
+> +    /* Map devices as RAM so the values written can be read back by defa=
+ult */
+> +    fsl_imx95_map_ram("imx95.ddrc", FSL_IMX95_DDRC, s->ddrc, errp, s);
+> +    fsl_imx95_write_ddrc_cfg(s);
+> +
+> +    fsl_imx95_map_ram("imx95.fuses", FSL_IMX95_FUSES, s->fuses, errp, s)=
+;
+> +    fsl_imx95_map_ram("imx95.gpc", FSL_IMX95_GPC, s->gpc, errp, s);
+> +    fsl_imx95_map_ram("imx95.bbnsm", FSL_IMX95_BBNSM, s->bbnsm, errp, s)=
+;
+> +    fsl_imx95_map_ram("imx95.dsi", FSL_IMX95_DSI, s->dsi, errp, s);
+> +    fsl_imx95_map_ram("imx95.isi", FSL_IMX95_ISI, s->isi, errp, s);
+> +    fsl_imx95_map_ram("imx95.noc_camera", FSL_IMX95_NOC_CAMERA,
+> +                      s->noc_camera, errp, s);
+> +    fsl_imx95_map_ram("imx95.blk_ctrl_wakeup", FSL_IMX95_BLKCTRL_WAKEUPM=
+IX1,
+> +                      s->blk_ctrl_wakeup, errp, s);
+> +    fsl_imx95_map_ram("imx95.blk_ctrl_aon_s", FSL_IMX95_BLKCTRL_S_AON_2,
+> +                      s->blk_ctrl_aon_s, errp, s);
+> +    fsl_imx95_map_ram("imx95.blk_ctrl_display", FSL_IMX95_BLK_CTRL_DISPL=
+AY,
+> +                      s->blk_ctrl_display, errp, s);
+> +    fsl_imx95_map_ram("imx95.vfccu", FSL_IMX95_VFCCU, s->vfccu, errp, s)=
+;
+> +    fsl_imx95_map_ram("imx95.vfccu_fh0", FSL_IMX95_VFCCU_FH0,
+> +                      s->vfccu_fault_handler_0, errp, s);
+> +    fsl_imx95_map_ram("imx95.trdc_mgr1", FSL_IMX95_AON_TRDC_MGR1,
+> +                      s->trdc_mgr1, errp, s);
+> +    fsl_imx95_map_ram("imx95.trdc_mc1", FSL_IMX95_AON_TRDC_MC1,
+> +                      s->trdc_mc1, errp, s);
+> +    fsl_imx95_map_ram("imx95.sema42", FSL_IMX95_SEMA42_2, s->sema42_2, e=
+rrp, s);
+> +    fsl_imx95_map_ram("imx95.edma3_1", FSL_IMX95_EDMA_3_1, s->edma3_1, e=
+rrp, s);
+> +    fsl_imx95_map_ram("imx95.edma5_2", FSL_IMX95_EDMA_5_2, s->edma5_2, e=
+rrp, s);
+> +
+> +    fsl_imx95_map_memory("imx95.rom", FSL_IMX95_M33_BOOT_ROM,
+> +                         s->m33_rom, true, errp, s);
+> +    fsl_imx95_map_memory("imx95.code_tcm", FSL_IMX95_M33_CODE_TCM,
+> +                         s->m33_code_tcm, false, errp, s);
+> +    fsl_imx95_map_memory("imx95.sys_tcm", FSL_IMX95_M33_SYSTEM_TCM,
+> +                         s->m33_sys_tcm, false, errp, s);
+> +
+> +    fsl_imx95_map_ram("imx95.ocram", FSL_IMX95_OCRAM, s->ocram, errp, s)=
+;
+> +
+> +    /* Unimplemented devices */
+> +    for (i =3D 0; i < ARRAY_SIZE(fsl_imx95_memmap); i++) {
+> +        switch (i) {
+> +        case FSL_IMX95_M33_BOOT_ROM:
+> +        case FSL_IMX95_M33_CODE_TCM:
+> +        case FSL_IMX95_M33_SYSTEM_TCM:
+> +        case FSL_IMX95_ANA_PLLS:
+> +        case FSL_IMX95_OCRAM:
+> +        case FSL_IMX95_CCM:
+> +        case FSL_IMX95_SRC:
+> +        case FSL_IMX95_GIC_DIST ... FSL_IMX95_GIC_REDIST:
+> +        case FSL_IMX95_DRAM:
+> +        case FSL_IMX95_LPUART_1:
+> +        case FSL_IMX95_LPUART_2:
+> +        case FSL_IMX95_LPUART_3 ... FSL_IMX95_LPUART_8:
+> +        case FSL_IMX95_USDHC_1 ... FSL_IMX95_USDHC_3:
+> +        case FSL_IMX95_LPWDOG_1 ... FSL_IMX95_LPWDOG_2:
+> +        case FSL_IMX95_LPWDOG_3 ... FSL_IMX95_LPWDOG_5:
+> +        case FSL_IMX95_MU_1_A ... FSL_IMX95_MU_8_B:
+> +        case FSL_IMX95_DDRC:
+> +        case FSL_IMX95_FUSES:
+> +        case FSL_IMX95_GPC:
+> +        case FSL_IMX95_BBNSM:
+> +        case FSL_IMX95_DSI:
+> +        case FSL_IMX95_ISI:
+> +        case FSL_IMX95_NOC_CAMERA:
+> +        case FSL_IMX95_BLKCTRL_WAKEUPMIX1:
+> +        case FSL_IMX95_BLKCTRL_S_AON_2:
+> +        case FSL_IMX95_BLK_CTRL_DISPLAY:
+> +        case FSL_IMX95_VFCCU ... FSL_IMX95_VFCCU_FH0:
+> +        case FSL_IMX95_AON_TRDC_MGR1 ... FSL_IMX95_AON_TRDC_MC1:
+> +        case FSL_IMX95_SEMA42_2:
+> +        case FSL_IMX95_EDMA_3_1:
+> +        case FSL_IMX95_EDMA_5_2:
+> +            /* device implemented and treated above */
+> +            break;
+> +
+> +        default:
+> +            {
+> +                g_autofree char *name =3D g_strdup_printf("dev%d", i);
+> +                g_autofree char *name_secure =3D
+> +                    g_strdup_printf("dev%d_secure", i);
+> +
+> +                create_unimplemented_device(name,
+> +                                            fsl_imx95_memmap[i].base,
+> +                                            fsl_imx95_memmap[i].size);
+> +                create_unimplemented_device(name_secure,
+> +                    FSL_IMX95_NS_TO_S(fsl_imx95_memmap[i].base),
+> +                    fsl_imx95_memmap[i].size);
+> +            }
+> +            break;
+> +        }
+> +    }
+> +}
+> +
+> +static void fsl_imx95_class_init(ObjectClass *oc, const void *data)
+> +{
+> +    DeviceClass *dc =3D DEVICE_CLASS(oc);
+> +
+> +    dc->realize =3D fsl_imx95_realize;
+> +
+> +    dc->desc =3D "i.MX 95 SoC";
+> +}
+> +
+> +static const TypeInfo fsl_imx95_types[] =3D {
+> +    {
+> +        .name =3D TYPE_FSL_IMX95,
+> +        .parent =3D TYPE_SYS_BUS_DEVICE,
+> +        .instance_size =3D sizeof(FslImx95State),
+> +        .instance_init =3D fsl_imx95_init,
+> +        .class_init =3D fsl_imx95_class_init,
 > +    },
 > +};
 > +
-> +static const VMStateDescription vmstate_imx_lpwdt =3D {
-> +    .name =3D TYPE_IMX_LPWDT,
-> +    .version_id =3D 1,
-> +    .minimum_version_id =3D 1,
-> +    .fields =3D (const VMStateField[]) {
-> +        VMSTATE_UINT32(cs, IMXLpWdtState),
-> +        VMSTATE_UINT32(cnt, IMXLpWdtState),
-> +        VMSTATE_UINT32(toval, IMXLpWdtState),
-> +        VMSTATE_UINT32(win, IMXLpWdtState),
-> +        VMSTATE_UINT8(writable, IMXLpWdtState),
-> +        VMSTATE_UINT32(shadow_cs, IMXLpWdtState),
-> +        VMSTATE_UINT32(shadow_toval, IMXLpWdtState),
-> +        VMSTATE_UINT32(shadow_win, IMXLpWdtState),
-> +
-> +        VMSTATE_PTIMER(timer, IMXLpWdtState),
-> +        VMSTATE_END_OF_LIST()
-> +    }
-> +};
-> +
-> +static void imx_lpwdt_realize(DeviceState *dev, Error **errp)
-> +{
-> +    IMXLpWdtState *s =3D IMX_LPWDT(dev);
-> +    SysBusDevice *sbd =3D SYS_BUS_DEVICE(dev);
-> +
-> +    if (!s->freq_khz) {
-> +        error_setg(errp, "%s: freq-khz must be non-zero", TYPE_IMX_LPWDT=
-);
-> +        return;
-> +    }
-> +
-> +    memory_region_init_io(&s->mmio, OBJECT(dev),
-> +                          &imx_lpwdt_ops, s,
-> +                          TYPE_IMX_LPWDT,
-> +                          IMX_LPWDT_MMIO_SIZE);
-> +    sysbus_init_mmio(sbd, &s->mmio);
-> +    sysbus_init_irq(sbd, &s->irq);
-> +
-> +    s->timer =3D ptimer_init(imx_lpwdt_expired, s,
-> +                           PTIMER_POLICY_TRIGGER_ONLY_ON_DECREMENT |
-> +                           PTIMER_POLICY_NO_COUNTER_ROUND_DOWN);
-> +    ptimer_transaction_begin(s->timer);
-> +    ptimer_set_freq(s->timer,  s->freq_khz * 1000);
-> +    ptimer_set_limit(s->timer, UINT16_MAX, 1);
-> +    ptimer_transaction_commit(s->timer);
-> +}
-> +
-> +static const Property imx_lpwdt_properties[] =3D {
-> +    DEFINE_PROP_UINT8("freq-khz", IMXLpWdtState, freq_khz, 32),
-> +};
-> +
-> +static void imx_lpwdt_class_init(ObjectClass *klass, const void *data)
-> +{
-> +    DeviceClass *dc =3D DEVICE_CLASS(klass);
-> +    ResettableClass *rc =3D RESETTABLE_CLASS(klass);
-> +
-> +    dc->realize =3D imx_lpwdt_realize;
-> +    rc->phases.hold =3D imx_lpwdt_reset_hold;
-> +    device_class_set_props(dc, imx_lpwdt_properties);
-> +    dc->vmsd =3D &vmstate_imx_lpwdt;
-> +    dc->desc =3D "i.MX LP Watchdog timer";
-> +    set_bit(DEVICE_CATEGORY_WATCHDOG, dc->categories);
-> +}
-> +
-> +static const TypeInfo imx_lpwdt_info =3D {
-> +    .name          =3D TYPE_IMX_LPWDT,
-> +    .parent        =3D TYPE_SYS_BUS_DEVICE,
-> +    .instance_size =3D sizeof(IMXLpWdtState),
-> +    .class_init    =3D imx_lpwdt_class_init,
-> +};
-> +
-> +static void imx_lpwdt_register_type(void)
-> +{
-> +    type_register_static(&imx_lpwdt_info);
-> +}
-> +type_init(imx_lpwdt_register_type)
-> diff --git a/hw/watchdog/meson.build b/hw/watchdog/meson.build
-> index 5edae65a36..a71dd4b455 100644
-> --- a/hw/watchdog/meson.build
-> +++ b/hw/watchdog/meson.build
-> @@ -7,5 +7,6 @@ system_ss.add(when: 'CONFIG_WDT_DIAG288', if_true: files(=
-'wdt_diag288.c'))
->  system_ss.add(when: 'CONFIG_ASPEED_SOC', if_true: files('wdt_aspeed.c'))
->  system_ss.add(when: 'CONFIG_WDT_IMX2', if_true: files('wdt_imx2.c'))
->  system_ss.add(when: 'CONFIG_K230_WDT', if_true: files('k230_wdt.c'))
-> +system_ss.add(when: 'CONFIG_IMX_LPWDT', if_true: files('imx_lpwdog.c'))
->  system_ss.add(when: 'CONFIG_WDT_SBSA', if_true: files('sbsa_gwdt.c'))
->  specific_ss.add(when: 'CONFIG_PSERIES', if_true: files('spapr_watchdog.c=
-'))
-> diff --git a/hw/watchdog/trace-events b/hw/watchdog/trace-events
-> index 5963943d5d..f6b332c921 100644
-> --- a/hw/watchdog/trace-events
-> +++ b/hw/watchdog/trace-events
-> @@ -23,6 +23,11 @@ imx2_wdt_write(const char *qom_path, uint32_t addr, ui=
-nt16_t data) "%s: [0x%" PR
->  imx2_wdt_interrupt(const char *qom_path) "%s"
->  imx2_wdt_expired(const char *qom_path) "%s"
->
-> +# imx_lpwdog.c
-> +imx_lpwdt_msg(const char *func)    "%s"
-> +imx_lpwdt_read(uint64_t addr, uint32_t value) "addr 0x%"PRIx64" value 0x=
-%"PRIx32
-> +imx_lpwdt_write(uint64_t addr, uint64_t value) "addr 0x%"PRIx64" value 0=
-x%"PRIx64
-> +
->  # spapr_watchdog.c
->  spapr_watchdog_start(uint64_t flags, uint64_t num, uint64_t timeout) "Fl=
-ags 0x%" PRIx64 " num=3D%" PRId64 " %" PRIu64 "ms"
->  spapr_watchdog_stop(uint64_t num, uint64_t ret) "num=3D%" PRIu64 " ret=
-=3D%" PRId64
-> diff --git a/include/hw/watchdog/imx_lpwdog.h b/include/hw/watchdog/imx_l=
-pwdog.h
+> +DEFINE_TYPES(fsl_imx95_types)
+> diff --git a/hw/arm/imx95-evk.c b/hw/arm/imx95-evk.c
 > new file mode 100644
-> index 0000000000..dfaefdf995
+> index 0000000000..a64096d8e9
 > --- /dev/null
-> +++ b/include/hw/watchdog/imx_lpwdog.h
-> @@ -0,0 +1,78 @@
+> +++ b/hw/arm/imx95-evk.c
+> @@ -0,0 +1,75 @@
 > +/*
-> + * i.MX LPWatchdog block emulation code
+> + * NXP i.MX 95 Evaluation Kit System Emulation
 > + *
 > + * Copyright 2025 NXP
 > + *
 > + * Author: Simona Toaca, <simona.toaca@nxp.com>
 > + *
-> + * Based on hw/watchdog/wdt_imx2.c
+> + * SPDX-License-Identifier: GPL-2.0-or-later
+> + */
+> +
+> +#include "qemu/osdep.h"
+> +#include "system/address-spaces.h"
+> +#include "system/system.h"
+> +
+> +#include "hw/arm/boot.h"
+> +#include "hw/arm/fsl-imx95.h"
+> +#include "hw/core/boards.h"
+> +#include "hw/core/loader.h"
+> +#include "hw/core/qdev-properties.h"
+> +#include "system/runstate.h"
+> +#include "system/qtest.h"
+> +#include "system/reset.h"
+> +#include "qemu/datadir.h"
+> +#include "qemu/error-report.h"
+> +#include "qapi/error.h"
+> +#include <libfdt.h>
+> +
+> +static void imx95_evk_init(MachineState *machine)
+> +{
+> +    FslImx95State *s;
+> +
+> +    if (machine->ram_size > FSL_IMX95_RAM_SIZE_MAX) {
+> +        error_report("RAM size " RAM_ADDR_FMT " above max supported"
+> +                     " (0x%08" PRIx64 ")",
+> +                     machine->ram_size, FSL_IMX95_RAM_SIZE_MAX);
+> +        exit(1);
+> +    }
+> +
+> +    s =3D FSL_IMX95(object_new(TYPE_FSL_IMX95));
+> +    object_property_add_child(OBJECT(machine), "soc", OBJECT(s));
+> +    sysbus_realize(SYS_BUS_DEVICE(s), &error_fatal);
+> +
+> +    memory_region_add_subregion(get_system_memory(), FSL_IMX95_RAM_START=
+,
+> +                                machine->ram);
+> +
+> +    for (int i =3D 0; i < FSL_IMX95_NUM_USDHCS; i++) {
+> +        BusState *bus;
+> +        DeviceState *carddev;
+> +        BlockBackend *blk;
+> +        DriveInfo *di =3D drive_get(IF_SD, i, 0);
+> +
+> +        if (!di) {
+> +            continue;
+> +        }
+> +
+> +        blk =3D blk_by_legacy_dinfo(di);
+> +        bus =3D qdev_get_child_bus(DEVICE(&s->usdhc[i]), "sd-bus");
+> +        carddev =3D qdev_new(i ? TYPE_SD_CARD : TYPE_EMMC);
+> +        qdev_prop_set_drive_err(carddev, "drive", blk, &error_fatal);
+> +        qdev_realize(carddev, bus, &error_fatal);
+> +    }
+> +}
+> +
+> +static void imx95_evk_machine_init(MachineClass *mc)
+> +{
+> +    mc->desc =3D "NXP i.MX 95 EVK Board";
+> +    mc->init =3D imx95_evk_init;
+> +
+> +    /* Number of A55 cores + the M33 core */
+> +    mc->min_cpus =3D 2;
+> +    mc->default_cpus =3D FSL_IMX95_NUM_CPUS + 1;
+> +    mc->max_cpus =3D FSL_IMX95_NUM_CPUS + 1;
+> +    mc->default_ram_id =3D "imx95-evk.ram";
+> +}
+> +DEFINE_MACHINE("imx95-evk", imx95_evk_machine_init)
+> diff --git a/hw/arm/meson.build b/hw/arm/meson.build
+> index f3c1b0e00f..a195efc557 100644
+> --- a/hw/arm/meson.build
+> +++ b/hw/arm/meson.build
+> @@ -86,6 +86,8 @@ arm_common_ss.add(when: 'CONFIG_FSL_IMX8MP', if_true: f=
+iles('fsl-imx8mp.c'))
+>  arm_common_ss.add(when: 'CONFIG_FSL_IMX8MP_EVK', if_true: files('imx8mp-=
+evk.c'))
+>  arm_common_ss.add(when: 'CONFIG_FSL_IMX8MM', if_true: files('fsl-imx8mm.=
+c'))
+>  arm_common_ss.add(when: 'CONFIG_FSL_IMX8MM_EVK', if_true: files('imx8mm-=
+evk.c'))
+> +arm_common_ss.add(when: 'CONFIG_FSL_IMX95', if_true: files('fsl-imx95.c'=
+))
+> +arm_common_ss.add(when: 'CONFIG_FSL_IMX95_EVK', if_true: files('imx95-ev=
+k.c'))
+>  arm_common_ss.add(when: 'CONFIG_ARM_SMMUV3', if_true: files('smmuv3.c'))
+>  arm_common_ss.add(when: 'CONFIG_ARM_SMMUV3_ACCEL', if_true: files('smmuv=
+3-accel.c'))
+>  stub_ss.add(files('smmuv3-accel-stubs.c'))
+> diff --git a/include/hw/arm/fsl-imx95.h b/include/hw/arm/fsl-imx95.h
+> new file mode 100644
+> index 0000000000..16dc75fa26
+> --- /dev/null
+> +++ b/include/hw/arm/fsl-imx95.h
+> @@ -0,0 +1,361 @@
+> +/*
+> + * i.MX 95 SoC Definitions
+> + *
+> + * Copyright 2025 NXP
+> + *
+> + * Author: Simona Toaca, <simona.toaca@nxp.com>
 > + *
 > + * SPDX-License-Identifier: GPL-2.0-or-later
 > + */
 > +
-> +#ifndef IMX_LPWDT_H
-> +#define IMX_LPWDT_H
+> +#ifndef FSL_IMX95_H
+> +#define FSL_IMX95_H
 > +
-> +#include "qemu/bitops.h"
+> +#include "cpu.h"
+> +#include "hw/cpu/cluster.h"
+> +#include "hw/arm/armv7m.h"
+> +#include "hw/core/qdev-clock.h"
+> +#include "hw/char/imx_lpuart.h"
+> +#include "hw/intc/arm_gicv3_common.h"
+> +#include "hw/intc/armv7m_nvic.h"
+> +#include "hw/misc/imx95_analog.h"
+> +#include "hw/misc/imx95_src.h"
+> +#include "hw/misc/imx95_ccm.h"
+> +#include "hw/misc/imx_mu.h"
+> +#include "hw/core/or-irq.h"
+> +#include "hw/sd/sdhci.h"
+> +#include "hw/watchdog/imx_lpwdog.h"
 > +#include "hw/core/sysbus.h"
-> +#include "hw/core/irq.h"
-> +#include "hw/core/ptimer.h"
 > +#include "qom/object.h"
+> +#include "qemu/units.h"
 > +
-> +#define TYPE_IMX_LPWDT "imx.lpwdt"
-> +OBJECT_DECLARE_SIMPLE_TYPE(IMXLpWdtState, IMX_LPWDT)
+> +#define TYPE_FSL_IMX95 "fsl-imx95"
+> +OBJECT_DECLARE_SIMPLE_TYPE(FslImx95State, FSL_IMX95)
 > +
-> +enum IMXLpWdtRegisters {
-> +    IMX_LPWDT_CS  =3D 0x0,   /* Control and Status */
-> +    IMX_LPWDT_CNT  =3D 0x4,  /* Counter */
-> +    IMX_LPWDT_TOVAL =3D 0x8, /* Timeout Value */
-> +    IMX_LPWDT_WIN =3D 0xC,   /* Watchdog Window */
+> +#define FSL_IMX95_RAM_START        0x80000000
+> +#define FSL_IMX95_RAM_SIZE_MAX     (8 * GiB)
+> +
+> +#define FSL_IMX95_SM_LOAD_ADDR_M33      (0x1FFC0000)
+> +#define FSL_IMX95_SM_LOAD_ADDR_A55      (0x201C0000)
+> +#define FSL_IMX95_ATF_LOAD_ADDR         (0x8A200000)
+> +#define FSL_IMX95_KERNEL_LOAD_ADDR      (0x90800000)
+> +#define FSL_IMX95_ROOTFS_ADDR           (0xC0000000)
+> +
+> +#define FSL_IMX95_M33_CODE_TCM_START    0x20180000
+> +#define FSL_IMX95_M33_BOOT_ROM_START    FSL_IMX95_M33_A55_MEM_OFFSET
+> +
+> +enum FslImx9Configuration {
+> +    FSL_IMX95_NUM_CPUS         =3D 6,
+> +    FSL_IMX95_NUM_IRQS         =3D 384,
+> +    FSL_IMX95_NUM_LPUARTS      =3D 8,
+> +    FSL_IMX95_NUM_USDHCS       =3D 3,
+> +    FSL_IMX95_NUM_LPWDTS       =3D 5,
+> +    FSL_IMX95_NUM_MUS          =3D 8,
 > +};
 > +
-> +#define IMX_LPWDT_MMIO_SIZE 0x10
+> +#define FSL_IMX95_NS_S_OFFSET (0x10000000)
 > +
-> +/* Control Register definitions */
-> +#define IMX_LPWDT_CS_STOP        BIT(0)                 /* STOP Enable *=
-/
-> +#define IMX_LPWDT_CS_WAIT        BIT(1)                 /* WAIT Enable *=
-/
-> +#define IMX_LPWDT_CS_DEBUG       BIT(2)                 /* Debug Enable =
-*/
-> +#define IMX_LPWDT_CS_TEST        (BIT(3) | BIT(4))      /* Test */
-> +#define IMX_LPWDT_CS_UPDATE      BIT(5)                 /* Updates Allow=
-ed */
-> +#define IMX_LPWDT_CS_INT         BIT(6)                 /* Interrupt */
-> +#define IMX_LPWDT_CS_EN          BIT(7)                 /* WDOG Enable *=
-/
-> +#define IMX_LPWDT_CS_CLK         (BIT(8) | BIT(9))      /* Clock */
-> +#define IMX_LPWDT_CS_RCS         BIT(10)                /* Reconfig Succ=
-ess */
-> +#define IMX_LPWDT_CS_UL          BIT(11)                /* Unlock Status=
- */
-> +#define IMX_LPWDT_CS_PRES        BIT(12)                /* Prescaler */
-> +#define IMX_LPWDT_CS_32EN        BIT(13)                /* 32-bit */
-> +#define IMX_LPWDT_CS_FLG         BIT(14)                /* Interrupt occ=
-urred */
-> +#define IMX_LPWDT_CS_WIN         BIT(15)                /* Window mode e=
-nable */
-> +
-> +#define IMX_LPWDT_REFRESH_KEY    (0xB480A602)
-> +#define IMX_LPWDT_UNLOCK_KEY     (0xD928C520)
-> +
-> +#define IMX_LPWDT_WRITABLE      (BIT(0) | BIT(2) | BIT(3))
-> +#define IMX_LPWDT_CONFIGURED    (0x0)
-> +
-> +struct IMXLpWdtState {
-> +    /* <private> */
-> +    SysBusDevice parent_obj;
-> +
-> +    /*< public >*/
-> +    MemoryRegion mmio;
-> +    qemu_irq irq;
-> +
-> +    struct ptimer_state *timer;
-> +    uint8_t freq_khz;
-> +
-> +    uint8_t writable;
-> +    uint32_t cs;
-> +    uint32_t cnt;
-> +    uint32_t toval;
-> +    uint32_t win;
-> +
-> +    uint32_t shadow_cs;
-> +    uint32_t shadow_toval;
-> +    uint32_t shadow_win;
+> +enum ARMSecurityState {
+> +    NS,
+> +    S,
+> +    N_SEC_STATES
 > +};
 > +
-> +#endif /* IMX_LPWDT_H */
+> +enum FslImx95Core {
+> +    M,
+> +    A,
+> +    N_CORES
+> +};
+> +
+> +struct FslImx95State {
+> +    SysBusDevice       parent_obj;
+> +
+> +    CPUClusterState    a_cluster, m_cluster;
+> +    ARMCPU             cpu[FSL_IMX95_NUM_CPUS];
+> +    ARMv7MState        m33_core;
+> +
+> +    Clock              *m_sysclk;
+> +    Clock              *sysclk;
+> +    GICv3State         gic;
+> +    IMX95CCMState      ccm;
+> +    IMXMUState         mu[FSL_IMX95_NUM_MUS];
+> +    IMX95AnalogState   analog;
+> +    IMX95SRCState      src;
+> +    IMXLpuartState     uart[FSL_IMX95_NUM_LPUARTS];
+> +    SDHCIState         usdhc[FSL_IMX95_NUM_USDHCS];
+> +    IMXLpWdtState      wdt[FSL_IMX95_NUM_LPWDTS];
+> +
+> +    MemoryRegion       dsi[N_SEC_STATES];
+> +    MemoryRegion       isi[N_SEC_STATES];
+> +    MemoryRegion       noc_camera[N_SEC_STATES];
+> +    MemoryRegion       blk_ctrl_display[N_SEC_STATES];
+> +    MemoryRegion       vfccu[N_SEC_STATES];
+> +    MemoryRegion       vfccu_fault_handler_0[N_SEC_STATES];
+> +    MemoryRegion       trdc_mgr1[N_SEC_STATES];
+> +    MemoryRegion       trdc_mc1[N_SEC_STATES];
+> +    MemoryRegion       sema42_2[N_SEC_STATES];
+> +    MemoryRegion       bbnsm[N_SEC_STATES];
+> +    MemoryRegion       blk_ctrl_aon_s[N_SEC_STATES];
+> +    MemoryRegion       gpc[N_SEC_STATES];
+> +    MemoryRegion       edma3_1[N_SEC_STATES], edma5_2[N_SEC_STATES];
+> +    MemoryRegion       ocram[N_SEC_STATES];
+> +    MemoryRegion       ddrc[N_SEC_STATES];
+> +    MemoryRegion       fuses[N_SEC_STATES];
+> +    MemoryRegion       blk_ctrl_wakeup[N_SEC_STATES];
+> +
+> +    MemoryRegion       m33_rom[N_CORES][N_SEC_STATES];
+> +    MemoryRegion       m33_code_tcm[N_CORES][N_SEC_STATES];
+> +    MemoryRegion       m33_sys_tcm[N_CORES][N_SEC_STATES];
+> +};
+> +
+> +enum FslImx9MemoryRegions {
+> +    FSL_IMX95_DRAM,
+> +    FSL_IMX95_M33_BOOT_ROM,
+> +    FSL_IMX95_M33_CODE_TCM,
+> +    FSL_IMX95_M33_SYSTEM_TCM,
+> +    FSL_IMX95_M7_ITCM,
+> +    FSL_IMX95_OCRAM,
+> +    FSL_IMX95_EDMA_5_2,
+> +    FSL_IMX95_BLKCTRL_WAKEUPMIX1,
+> +    FSL_IMX95_LPWDOG_3,
+> +    FSL_IMX95_LPWDOG_4,
+> +    FSL_IMX95_LPWDOG_5,
+> +    FSL_IMX95_LPI2C_3,
+> +    FSL_IMX95_LPI2C_4,
+> +    FSL_IMX95_LPSPI_3,
+> +    FSL_IMX95_LPSPI_4,
+> +    FSL_IMX95_LPUART_3,
+> +    FSL_IMX95_LPUART_4,
+> +    FSL_IMX95_LPUART_5,
+> +    FSL_IMX95_LPUART_6,
+> +    FSL_IMX95_LPUART_7,
+> +    FSL_IMX95_LPUART_8,
+> +    FSL_IMX95_LPI2C_5,
+> +    FSL_IMX95_LPI2C_6,
+> +    FSL_IMX95_LPI2C_7,
+> +    FSL_IMX95_LPI2C_8,
+> +    FSL_IMX95_LPSPI_5,
+> +    FSL_IMX95_LPSPI_6,
+> +    FSL_IMX95_LPSPI_7,
+> +    FSL_IMX95_LPSPI_8,
+> +    FSL_IMX95_WAKEUP_TRDC_MGR_3,
+> +    FSL_IMX95_USDHC_1,
+> +    FSL_IMX95_USDHC_2,
+> +    FSL_IMX95_USDHC_3,
+> +    FSL_IMX95_ELE_ISP_AP,
+> +    FSL_IMX95_GPIO2,
+> +    FSL_IMX95_GPIO3,
+> +    FSL_IMX95_GPIO4,
+> +    FSL_IMX95_GPIO5,
+> +    FSL_IMX95_NOC_MAIN,
+> +    FSL_IMX95_EDMA_3_1,
+> +    FSL_IMX95_BLKCTRL_NS_AON_1,
+> +    FSL_IMX95_SYS_CTR_CTRLBASE,
+> +    FSL_IMX95_SYS_CTR_CMPBASE,
+> +    FSL_IMX95_SYS_CTR_RDBASE,
+> +    FSL_IMX95_LPWDOG_1,
+> +    FSL_IMX95_LPWDOG_2,
+> +    FSL_IMX95_LPI2C_1,
+> +    FSL_IMX95_LPI2C_2,
+> +    FSL_IMX95_LPUART_1,
+> +    FSL_IMX95_LPSPI_1,
+> +    FSL_IMX95_LPSPI_2,
+> +    FSL_IMX95_LPUART_2,
+> +    FSL_IMX95_IOMUXC_1,
+> +    FSL_IMX95_M33_CACHE_CTRL,
+> +    FSL_IMX95_ADC_1,
+> +    FSL_IMX95_EIM_A,
+> +    FSL_IMX95_ERM_A,
+> +    FSL_IMX95_AON_TRDC_MGR1,
+> +    FSL_IMX95_AON_TRDC_MC1,
+> +    FSL_IMX95_LPTPM_1,
+> +    FSL_IMX95_LPTPM_2,
+> +    FSL_IMX95_LPTPM_3,
+> +    FSL_IMX95_LPTPM_4,
+> +    FSL_IMX95_LPTPM_5,
+> +    FSL_IMX95_LPTPM_6,
+> +    FSL_IMX95_VFCCU,
+> +    FSL_IMX95_VFCCU_FH0,
+> +    FSL_IMX95_MU_1_A,
+> +    FSL_IMX95_MU_1_B,
+> +    FSL_IMX95_MU_2_A,
+> +    FSL_IMX95_MU_2_B,
+> +    FSL_IMX95_MU_3_A,
+> +    FSL_IMX95_MU_3_B,
+> +    FSL_IMX95_MU_4_A,
+> +    FSL_IMX95_MU_4_B,
+> +    FSL_IMX95_MU_5_A,
+> +    FSL_IMX95_MU_5_B,
+> +    FSL_IMX95_MU_6_A,
+> +    FSL_IMX95_MU_6_B,
+> +    FSL_IMX95_MU_7_A,
+> +    FSL_IMX95_MU_7_B,
+> +    FSL_IMX95_MU_8_A,
+> +    FSL_IMX95_MU_8_B,
+> +    FSL_IMX95_SEMA42_2,
+> +    FSL_IMX95_WAKEUP_TRDC_MGR_2,
+> +    FSL_IMX95_WAKEUP_TRDC_MEM_CHECK_2,
+> +    FSL_IMX95_BBNSM,
+> +    FSL_IMX95_CCM,
+> +    FSL_IMX95_SRC,
+> +    FSL_IMX95_GPC,
+> +    FSL_IMX95_ANA_PLLS,
+> +    FSL_IMX95_BLKCTRL_S_AON_2,
+> +    FSL_IMX95_FUSES,
+> +    FSL_IMX95_V2X,
+> +    FSL_IMX95_GPIO1,
+> +    FSL_IMX95_FLEXSPI_1_RX_FIFO,
+> +    FSL_IMX95_FLEXSPI_1_TX_FIFO,
+> +    FSL_IMX95_ELE_AHB_TARGET,
+> +    FSL_IMX95_GIC_DIST,
+> +    FSL_IMX95_GIC_MSI,
+> +    FSL_IMX95_GIC_REDIST,
+> +    FSL_IMX95_AIPS4,
+> +    FSL_IMX95_M7_CPUWAIT,
+> +    FSL_IMX95_M7_LSTCU,
+> +    FSL_IMX95_M7_EIM,
+> +    FSL_IMX95_M7_ERM,
+> +    FSL_IMX95_M7_CMU1,
+> +    FSL_IMX95_M7_CMU2,
+> +    FSL_IMX95_M7_MCM,
+> +    FSL_IMX95_A55_CPUWAIT,
+> +    FSL_IMX95_A55_TEMPSENSE,
+> +    FSL_IMX95_NPU_LSTCU,
+> +    FSL_IMX95_NPU_EIM,
+> +    FSL_IMX95_NPU_ERM,
+> +    FSL_IMX95_NEUTRON_SRAM,
+> +    FSL_IMX95_NEUTRON_CTRL,
+> +    FSL_IMX95_BLK_CTRL_CAMERA,
+> +    FSL_IMX95_CAMERA_TROUT,
+> +    FSL_IMX95_CAMERA_TRDC_MANAGER,
+> +    FSL_IMX95_CAMERA_TRDC_MEM_CHECK,
+> +    FSL_IMX95_CAMERA_MU_1_A,
+> +    FSL_IMX95_CAMERA_MU_2_A,
+> +    FSL_IMX95_CAMERA_MU_3_A,
+> +    FSL_IMX95_CAMERA_MU_4_A,
+> +    FSL_IMX95_CAMERA_MU_5_A,
+> +    FSL_IMX95_CAMERA_MU_6_A,
+> +    FSL_IMX95_CAMERA_MU_7_A,
+> +    FSL_IMX95_CAMERA_MU_8_A,
+> +    FSL_IMX95_CAMERA_MU_9_A,
+> +    FSL_IMX95_DSI,
+> +    FSL_IMX95_ISI,
+> +    FSL_IMX95_NOC_CAMERA,
+> +    FSL_IMX95_BLK_CTRL_DISPLAY,
+> +    FSL_IMX95_DISPLAY_TROUT,
+> +    FSL_IMX95_DISPLAY_TRDC_MANAGER,
+> +    FSL_IMX95_DISPLAY_TRDC_MEM_CHECK,
+> +    FSL_IMX95_DISPLAY_IRQ_STEER,
+> +    FSL_IMX95_BLK_CTRL_HSIO,
+> +    FSL_IMX95_HSIO_TROUT,
+> +    FSL_IMX95_HSIO_TRDC_MANAGER,
+> +    FSL_IMX95_HSIO_TRDC_MEM_CHECK,
+> +    FSL_IMX95_USB_1_CTRL,
+> +    FSL_IMX95_USB_2_CTRL,
+> +    FSL_IMX95_PCIE_1_CTRL,
+> +    FSL_IMX95_PCIE_2_CTRL,
+> +    FSL_IMX95_PCIE_1_PHY,
+> +    FSL_IMX95_PCIE_2_PHY,
+> +    FSL_IMX95_BLK_CTRL_VPU,
+> +    FSL_IMX95_VPU_TROUT,
+> +    FSL_IMX95_VPU_TRDC_MANAGER,
+> +    FSL_IMX95_VPU_TRDC_MEM_CHECK,
+> +    FSL_IMX95_NOC_VPU,
+> +    FSL_IMX95_DDRC,
+> +    FSL_IMX95_DDRC_PERFMON,
+> +    FSL_IMX95_DDR_PHY,
+> +    FSL_IMX95_BLK_CTRL_NETC,
+> +    FSL_IMX95_NETC_TROUT,
+> +    FSL_IMX95_NETC_TRDC_MANAGER,
+> +    FSL_IMX95_NETC_TRDC_MEM_CHECK,
+> +};
+> +
+> +enum FslImx9Irqs {
+> +    FSL_IMX95_USDHC1_IRQ   =3D 86,
+> +    FSL_IMX95_USDHC2_IRQ   =3D 87,
+> +    FSL_IMX95_USDHC3_IRQ   =3D 191,
+> +
+> +    FSL_IMX95_LPUART_1_IRQ    =3D 19,
+> +    FSL_IMX95_LPUART_2_IRQ    =3D 20,
+> +    FSL_IMX95_LPUART_3_IRQ    =3D 64,
+> +    FSL_IMX95_LPUART_4_IRQ    =3D 65,
+> +    FSL_IMX95_LPUART_5_IRQ    =3D 66,
+> +    FSL_IMX95_LPUART_6_IRQ    =3D 67,
+> +    FSL_IMX95_LPUART_7_IRQ    =3D 68,
+> +    FSL_IMX95_LPUART_8_IRQ    =3D 69,
+> +
+> +    FSL_IMX95_LPSPI_1_IRQ   =3D 16,
+> +    FSL_IMX95_LPSPI_2_IRQ   =3D 17,
+> +    FSL_IMX95_LPSPI_3_IRQ   =3D 61,
+> +    FSL_IMX95_LPSPI_4_IRQ   =3D 62,
+> +    FSL_IMX95_LPSPI_5_IRQ   =3D 177,
+> +    FSL_IMX95_LPSPI_6_IRQ   =3D 178,
+> +    FSL_IMX95_LPSPI_7_IRQ   =3D 179,
+> +    FSL_IMX95_LPSPI_8_IRQ   =3D 180,
+> +
+> +    FSL_IMX95_LPI2C_1_IRQ     =3D 13,
+> +    FSL_IMX95_LPI2C_2_IRQ     =3D 14,
+> +    FSL_IMX95_LPI2C_3_IRQ     =3D 58,
+> +    FSL_IMX95_LPI2C_4_IRQ     =3D 59,
+> +    FSL_IMX95_LPI2C_5_IRQ     =3D 181,
+> +    FSL_IMX95_LPI2C_6_IRQ     =3D 182,
+> +    FSL_IMX95_LPI2C_7_IRQ     =3D 183,
+> +    FSL_IMX95_LPI2C_8_IRQ     =3D 184,
+> +
+> +    FSL_IMX95_USB_1_CTRL_IRQ     =3D 175,
+> +    FSL_IMX95_USB_2_CTRL_IRQ     =3D 176,
+> +    FSL_IMX95_USB1_WAKEUP_IRQ     =3D 173,
+> +    FSL_IMX95_USB2_WAKEUP_IRQ     =3D 174,
+> +
+> +    FSL_IMX95_GPIO1_REQ0_IRQ  =3D 10,
+> +    FSL_IMX95_GPIO1_REQ1_IRQ  =3D 11,
+> +    FSL_IMX95_GPIO2_REQ0_IRQ  =3D 49,
+> +    FSL_IMX95_GPIO2_REQ1_IRQ  =3D 50,
+> +    FSL_IMX95_GPIO3_REQ0_IRQ  =3D 51,
+> +    FSL_IMX95_GPIO3_REQ1_IRQ  =3D 52,
+> +    FSL_IMX95_GPIO4_REQ0_IRQ  =3D 53,
+> +    FSL_IMX95_GPIO4_REQ1_IRQ  =3D 54,
+> +    FSL_IMX95_GPIO5_REQ0_IRQ  =3D 55,
+> +    FSL_IMX95_GPIO5_REQ1_IRQ  =3D 56,
+> +
+> +    FSL_IMX95_LPWDOG_1_IRQ    =3D 31,
+> +    FSL_IMX95_LPWDOG_2_IRQ    =3D 32,
+> +    FSL_IMX95_LPWDOG_3_IRQ    =3D 77,
+> +    FSL_IMX95_LPWDOG_4_IRQ    =3D 78,
+> +    FSL_IMX95_LPWDOG_5_IRQ    =3D 79,
+> +
+> +    FSL_IMX95_PCI1_INTA_IRQ =3D 306,
+> +    FSL_IMX95_PCI1_INTB_IRQ =3D 307,
+> +    FSL_IMX95_PCI1_INTC_IRQ =3D 308,
+> +    FSL_IMX95_PCI1_INTD_IRQ =3D 309,
+> +    FSL_IMX95_PCI1_MSI_IRQ  =3D 310,
+> +
+> +    FSL_IMX95_PCI2_INTA_IRQ =3D 312,
+> +    FSL_IMX95_PCI2_INTB_IRQ =3D 313,
+> +    FSL_IMX95_PCI2_INTC_IRQ =3D 314,
+> +    FSL_IMX95_PCI2_INTD_IRQ =3D 315,
+> +    FSL_IMX95_PCI2_MSI_IRQ  =3D 316,
+> +
+> +    FSL_IMX95_LPTMR1_IRQ =3D 18,
+> +    FSL_IMX95_LPTMR2_IRQ =3D 63,
+> +
+> +    FSL_IMX95_MU_1_A_IRQ =3D 224,
+> +    FSL_IMX95_MU_2_A_IRQ =3D 226,
+> +    FSL_IMX95_MU_3_A_IRQ =3D 228,
+> +    FSL_IMX95_MU_4_A_IRQ =3D 230,
+> +    FSL_IMX95_MU_5_A_IRQ =3D 205,
+> +    FSL_IMX95_MU_6_A_IRQ =3D 206,
+> +    FSL_IMX95_MU_7_A_IRQ =3D 234,
+> +    FSL_IMX95_MU_8_A_IRQ =3D 235,
+> +
+> +    FSL_IMX95_MU_1_B_IRQ =3D 225,
+> +    FSL_IMX95_MU_2_B_IRQ =3D 227,
+> +    FSL_IMX95_MU_3_B_IRQ =3D 229,
+> +    FSL_IMX95_MU_4_B_IRQ =3D 231,
+> +    FSL_IMX95_MU_5_B_IRQ =3D 232,
+> +    FSL_IMX95_MU_6_B_IRQ =3D 233,
+> +    FSL_IMX95_MU_7_B_IRQ =3D 207,
+> +    FSL_IMX95_MU_8_B_IRQ =3D 208,
+> +};
+> +
+> +#endif /* FSL_IMX95_H */
 > --
 > 2.53.0
 >
