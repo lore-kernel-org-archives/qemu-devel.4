@@ -1,92 +1,131 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C23DB606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:36:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCE12606A334
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:50:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zYQkgats
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cCaCqX1A
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfvL9-0001gE-N4; Tue, 22 Dec 2026 03:35:23 -0500
+	id 1xfvYw-0004FZ-S3; Tue, 22 Dec 2026 03:49:38 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <frgnd5433@gmail.com>)
- id 1xfvL9-0001g4-1E
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 03:35:23 -0500
-Received: from mail-pf1-x432.google.com ([2607:f8b0:4864:20::432])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <frgnd5433@gmail.com>)
- id 1xfvL6-0002li-Q7
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 03:35:22 -0500
-Received: by mail-pf1-x432.google.com with SMTP id
- d2e1a72fcca58-8e62bd929acso277613b3a.1
- for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 00:35:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797928519; x=1798533319; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=S96ki6s4rwgwbmLO1Y3O+t7jYo6V9ZSZNVe422MRy/Y=;
- b=zYQkgatspVdUUPBt/HGkQgelXpo5ih1buGJlPWUiTc+IwMtmbsMT6itnB2HcRRt1cN
- kqtDCMterpqZ5qYU69ArNZQQYSaFEhwuerTd7J4XrT9elRAtToTnRc6gozvnRlbtleLQ
- 061QBrxaDwLPEhfB06UcOTST5ndIO2Bl9lDeyToJNs67aPQx+fdDCyNWWz/Ntn4e3c8E
- +FCu5HYInA9U1VXRNjuXHan9umnOi7FCMIU+dk+EG2sMCrY5EF3Oe/bBdY9rYn1zPzSy
- WUyd6A8mHltvGsYNhLI1o/2OEHCmYpQZIbl5hDtZqLbpeZBlVen6+GAWgX8pCyitofSX
- 0YUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797928519; x=1798533319;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=S96ki6s4rwgwbmLO1Y3O+t7jYo6V9ZSZNVe422MRy/Y=;
- b=OF49ve03sAQebUzajU4M19lZLrx+/KXNMhcs9obhWRa41yRnL+vwu19Sg5GTiRxgLj
- XdIFvv2Z54Nf4A1CaZnhDDg1jbAX6tfOZ+FFxNvVFAG0F9p3POwPdHwI6vh/4OiS9Jal
- iVsmJEw0Yzn8sTGu8BbVolZI1aymUQTFEbR3vOqYZ4uE6sURReDcJ36etfD1vQXFyb1p
- aspUwjpqcmZUIKsmeZqtHasaDfFDN7ueJClJJFljrDyJLlN95IaKHRCGOiNWKh9p8iEs
- JCgtZZFxXDkjqG/mma89Wez2rf/pJD0rU1UIMUKEatxpDdu2iIt7gcpUSkU0X9xi+hme
- P0pA==
-X-Gm-Message-State: AB4q+uHjmJDg3fBNrmswtgyZKq8ieQ+ehooZiat61MhJ6W9pKIxGrJdG
- izDeDrThgWLpPt7z5GwJ8f41Au6ISvvBYfVPjHJYUVPpAzwFdslZQWxSLHZ8eYe9
-X-Gm-Gg: AZFdTZcsFR1do1Q7BDvDqyKWBUcz+6ZDDFVLo6pGkwhtH2qOi66TrLW+txo7s7ydb0g
- b+/0tEQ4M69IipO2pP/17m2Y0Mvt9vXvwyPT08BX6H+nvo3nfuLRgv9PYpBaFbpg5K4/B572Edx
- U4F+vUuHWy7GU/yJOhQs1D8cWdKWdJsd8fai3X7f41UICjqKTMFK9Y6GxRLSoy2Ci0rAnegUpd/
- kD/SBK4QWaAGdi4HY6bWHci1oOHFfwvSBcbd3YRSiXZdkMpZfS4Wv7JcD67FHCoc5DgSrS1FaIz
- gad+a8xnZWncMS9BE/QResH2PwDiSt0bAzbG9sEAmSUM5Rquv8CUIcYifc+1viGfoK7FL04gvIC
- 17d7VqeeI+gu4izJSHTBC0lPMU35Ls7T92xzeIY8F5goEUTydu8fl50reBgJFoA1rmxdsvRftRk
- lMSno+eux10RO8SU3rbvXjgQju5+aav2Lar1dauCX6+S0DwLQ4euCG3HNmJIkD+S0Z16vSu4jiy
- 4VH4vH/xFGkrufTI+fgtdgawm5Wey0JovNuUKDKa57PGKVB3WK8HqwPg+6XyKYkf1FBamqXKPqH
- s9ACLjK3olXJbv5VRLhWiGZx16ebUGHyTR1Rt3DkN0MUQTxvLszWFO2sjBoCQwElolWJxk21V2Z
- oj11pwDPYifkjfRc4Olm4+6aTKIKB3KjFxZ9P6JEJw+XbtW3a1penj6KG0XOShpWzng9zpw==
-X-Received: by 2002:a17:90a:c2c5:b0:3b9:48dd:29b7 with SMTP id
- 98e67ed59e1d1-3bbbaeb582amr1455716a91.5.1797928518961; 
- Tue, 22 Dec 2026 00:35:18 -0800 (PST)
-Received: from IDLab.localdomain ([150.107.57.112])
- by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f24623c3casm7698071b3a.16.2026.12.22.00.35.17
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 00:35:18 -0800 (PST)
-From: ccoliu <frgnd5433@gmail.com>
+ (Exim 4.90_1) (envelope-from <kevinhuan@nvidia.com>)
+ id 1xfvYv-0004FJ-7b
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 03:49:37 -0500
+Received: from mail-westus3azlp170110003.outbound.protection.outlook.com
+ ([2a01:111:f403:c107::3] helo=PH0PR06CU001.outbound.protection.outlook.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <kevinhuan@nvidia.com>)
+ id 1xfvYt-00083b-SG
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 03:49:36 -0500
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Hx1up9J99ifotJWAsH/nYhMpMShB70PXE4v+4MOs495enRwqV08HcXXSvJMTPMTW3bJeNsEaCcuZpbKv6ZUod+TywNd6hbxBkwgLA55GMavUH2EFvScZs6ICRNcYVB4hurInfNuOpkGUjRy+UX62s8d11gmUK7wtPw3snt3FqygkjstM8xq6IEWIhvp2P550X0gtPV2EMGR/G0AsZNqnEMRIHzstcRAlieHTK+GNap7gKDK6j+0Q6Py1eZhLdF4CRgLRmq3lvhGxRWvPzdf1b0H+6LT3qbbxJE3L4I+JybIwS2d5+YBYh5CNmus3ik97bD8X0dt9KQYzMPok3wAWKA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=5oVEdHRc5V7vQu5LSgwOfZ7w3wC7ngio+FsUcemFIp0=;
+ b=VYEfCAjUpwxClxV04QctUrNSsbQhumJon/xg0W2NulQJ33AohjJudrtkEEckdR9fSA3oBgz+nEKheRHz4XG6TqjG1egcbaOSFxOzmcm1ecAjQqAdUjMc2cpVV2GM5gr2GMI6A+sKlYeW9dlqP1RuYK5OZMnzZbqP82lwPM6+BUvFGZ2J1n+9MxSWz8EGboZWajLuIgRtcJUW06QSKEeFoM8MjVxCq2kH0bc1UKHPnjoXw76WmbkbSIdoFPLPeEDs7nxLVzArO8dvWCu+4GuNlFDh6T2uOniYzxC+PYm0Vsh2Yof8QFksAIG/LmYrbXOPbUKht4Yi1W20lkzcYdtMFg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=5oVEdHRc5V7vQu5LSgwOfZ7w3wC7ngio+FsUcemFIp0=;
+ b=cCaCqX1AjaZubCAFmLeGgyp/39efIHkC6LFbv0t0DM5N/wBrNvdd3cTVgiEkokcuczA/9c/aLVjTcVMO9eSP8sK60Dv2n8COC+mm5RAxTPz/re6BEwYrY6eEnHtIjJicttiAf2SWUO2lVC+0KkVTpjdLdmL+5RNjLy40kPDBCsX2om625rNrSwZlcInI1/nC10uOn8fMr8T4iD41HTMSPD3raIE+gpmaZWKrjhCSNetAbQboYPFcs9gAAz8G91/WVC/ACmxSpohzUbXuGgCAnF765CikU7kUPnKJ6LM76zlepZUO0MEXznR+QCapRZQ0jLUDdKjDliWaH0ExscdYag==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9358.namprd12.prod.outlook.com (2603:10b6:408:201::12)
+ by SJ0PR12MB6990.namprd12.prod.outlook.com (2603:10b6:a03:449::9)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Tue, 22 Dec
+ 2026 08:49:30 +0000
+Received: from LV8PR12MB9358.namprd12.prod.outlook.com
+ ([fe80::64c:99ae:83fe:13bc]) by LV8PR12MB9358.namprd12.prod.outlook.com
+ ([fe80::64c:99ae:83fe:13bc%3]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 08:49:30 +0000
+From: Kevin Huang <kevinhuan@nvidia.com>
 To: qemu-devel@nongnu.org
-Cc: ccoliu <frgnd5433@gmail.com>, Titus Rwantare <titusr@google.com>,
- Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>,
- Paolo Bonzini <pbonzini@redhat.com>
-Subject: [PATCH] hw/i2c/pmbus: fix STATUS register writes wiping other bits
-Date: Tue, 22 Dec 2026 16:33:00 +0800
-Message-Id: <20261222083300.2524197-1-frgnd5433@gmail.com>
-X-Mailer: git-send-email 2.34.1
+Cc: jic23@kernel.org, junjie.cao@linux.dev, anisa.su@samsung.com,
+ linux-cxl@vger.kernel.org, farosas@suse.de, lvivier@redhat.com,
+ pbonzini@redhat.com
+Subject: [PATCH 1/4] hw/cxl: Ignore DWORD writes to Mailbox Capabilities
+Date: Tue, 22 Dec 2026 16:48:50 +0800
+Message-ID: <20261222084853.99230-2-kevinhuan@nvidia.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261222084853.99230-1-kevinhuan@nvidia.com>
+References: <20261222084853.99230-1-kevinhuan@nvidia.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI1PR02CA0057.apcprd02.prod.outlook.com
+ (2603:1096:4:1f5::10) To LV8PR12MB9358.namprd12.prod.outlook.com
+ (2603:10b6:408:201::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::432;
- envelope-from=frgnd5433@gmail.com; helo=mail-pf1-x432.google.com
-X-Spam_score_int: -7
-X-Spam_score: -0.8
-X-Spam_bar: /
-X-Spam_report: (-0.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HK_RANDOM_ENVFROM=0.016,
- HK_RANDOM_FROM=0.999, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9358:EE_|SJ0PR12MB6990:EE_
+X-MS-Office365-Filtering-Correlation-Id: f1bb7ffd-eb24-4ea3-bdeb-08df60087e24
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|23010399003|376014|1800799024|366016|18002099003|22082099003|10067099003|261026140227099003|261102123227099003|261021121427099003|261022105027099003|261009223027099003|261021123027099003|261028144727099003|261026121527099003|6133799003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info: ibFa9y4TiqvekbVYeqgLZAPkojk5eMUxwdSpmF5PGF1IuDbAwX7CA74rIkMdAe6vHsDwiqRACLoy3ZnayX0rPEWbW2gvGvsAM1niCx7Z+LLTRHdl74zQ0lGA4ttCykt2tIBkKa8w2movCOFdlQmahpFtFvsFVqPJ8/A7h3SauqVEHsDsrFbND2q3M60+O7d/s7PMJYqHONxJsSyReYRt4svVQtD25Q9+V/iJLJpKUfDH0JckHuxHaoAkWb1Z+h2Koa8W0kO8alYRaihfOaLx8iNwYV5nSgyg1AemPrTzB2TpiBvYgUKdppeRoWzlwUxEoSA9P9zAzFAnfIRxE0PMF6HMltcETIzay2kIDZdSBcWoPxk47az/XaTdqKhXkAFw0mKmFRqGMCohUHFQTNmKJ62U6KL559m1xMXVqVTjqI1NaBTMMPaIpRA09ObqbVtm9RqzqAoADyJq0xraw/R53TbBiQDPHPaqqa/BbfE+T/dIBRjUjq1wG62mGGj/3yI0b5wKhhDBa9dALqUNDlWB1KVxpckSJTpyfjJD3vzw3G+CACEoZLN09AACAX3jvROonXVA/XMlY3x19CaTRjAQcBLnnFIgguVVtCnVGtlvKcz/Pq67gGKZrYyLBZ9gSoNl3hUZEkZoNNRv/lrjKRF68wG6ScLWRMaJMM7FD+5FFgU=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:LV8PR12MB9358.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(376014)(1800799024)(366016)(18002099003)(22082099003)(10067099003)(261026140227099003)(261102123227099003)(261021121427099003)(261022105027099003)(261009223027099003)(261021123027099003)(261028144727099003)(261026121527099003)(6133799003)(56012099006)(11063799006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?usp5WhlEayss83v5F8ui6LSwwd2GsLQ77fyi2ae91bUTwOBYfr7H/pOcVYlZ?=
+ =?us-ascii?Q?8gylvRwLx2EyOnOHvR2LuHa0fk8JAbOQoviQUtcUFCMYEpwyVFeMTQkhHXLJ?=
+ =?us-ascii?Q?jufSnhrkSHPHDKiYGih3ZkBYM61s4FLLxwJ6hjcjbnkin8B+zdD6NW8k128Y?=
+ =?us-ascii?Q?u6Yg77BA5GRNBXCAjlE1bCBpw0pxCQRpSaz41wtPv+EBUECwoQow+h0FsKIc?=
+ =?us-ascii?Q?nVT2N+MHljYjhnHFnMmK36SGLZF7UeNg7Ltxzgl8u/G9kVSnV5C9z21yne8n?=
+ =?us-ascii?Q?Ck+TQjPaYuZOTGHJtS8EuWuuHFjviXQI3BulkDPkTzBJEX9fERZc38ywxf70?=
+ =?us-ascii?Q?mvWh/y3Ty6Tr1JLC17GJc0+5u7HOZtAXKHTM9kFp5q3bgRqXtgkACqi0ug8T?=
+ =?us-ascii?Q?En8kudKK5mo3JLZdFDJbWAPpCN9b1p+EKTSeoGDUQDNY+qzcZ/BjUCVB/P1N?=
+ =?us-ascii?Q?q1qQVKnLCCdoeBiPnDmk4t8yvZra3r2V7NRx+DcVN3GsAUQrwtRwo1pi3qsz?=
+ =?us-ascii?Q?HTa+IUxZUWfS0XCJZQEwrXq/aAtu9MWt5vs9hRqnYkYGnokwnM33Kw9RzGpJ?=
+ =?us-ascii?Q?ky4tuHb8mODyy10imOWEu7SCt/SRqz05uD1PHcUQH8Z6KPIMIkYIW6dUBYe1?=
+ =?us-ascii?Q?wBzQWFxqD8zOFe5mcUANzMfqzM6CMLmUo1udpKLr8EtRj2lshVznpPjMdUga?=
+ =?us-ascii?Q?ASFmwFzWFgULK2MnX3YbGuM9mVOSgtoC5Dk7632zCtOxkv0jBj3SeAPaeBYx?=
+ =?us-ascii?Q?nJoyGsOYDlZXI4gFjb2Wod0DTimU1eH9Jh87TYV3NeKddVKERHkTfSFyJ+uV?=
+ =?us-ascii?Q?+lg3LJ6WvomxKrHXKyyqx4fwhXVjMCDWtQQKkWljAs4/fvDUxP+VgDK3yytK?=
+ =?us-ascii?Q?A0RrmhPGlo8oIwcrU53r3quVZo7MnNWN0Oq7uUjcMU8tERnLu6R76oqf0lxP?=
+ =?us-ascii?Q?VFi0uuewW+mjzf2JaU0ZtRi9bfU8fl9NY+hN75fyV5qAxbj5jS/+7LZ1NMSr?=
+ =?us-ascii?Q?MSG21URB4uVDA+Q86vm13d9BT5kIWn1Y49hO9iDqv+KVBetktYVz7KNw4CkU?=
+ =?us-ascii?Q?sb4iw3y9tiglvle8qHEcqJ/xJ+ikvy/3FBzB7U8Dgjl6r8woUgp6cRXpnaBq?=
+ =?us-ascii?Q?slLLV5XevS6bM+FLOeXCCxEgbUtzooi0TOPV9yFtLYD8q2hLKTpYL6oS0SB6?=
+ =?us-ascii?Q?KzsYivaLd2ecyZujLAvzbS1H3M3U0PAST33Ob0UN7AS4naY80DbQ9bZUPiue?=
+ =?us-ascii?Q?qLb7YaFzs0BAdEjhy4PCvIvDILyDsaMeK3TKBWLecR1SMBTMynX413vgqkVQ?=
+ =?us-ascii?Q?fi4xFgtnrIl47xa/yzbZo7uQC2QWj99DKCQ2p8g53Q7W5u/HljTs9kCaZ0i/?=
+ =?us-ascii?Q?VBttGDIrKRxrjdzkf2PRBRe7MhKWQgzWn9LiX1N4/nOsdfvYji6t2bHSnbWF?=
+ =?us-ascii?Q?0ZICZKHQW099ZaaqjjqAGM2QD03LJ+5gJF1qPkoTCN1/FE+3HxrRU0MvzB0r?=
+ =?us-ascii?Q?tvq9jqacZHzwsdStK5WjsIP6rutfBNW3WvS3+Kxlnr6n8pr8Zz6TKT4cHl0+?=
+ =?us-ascii?Q?L0EAmV8X1w+57hW4OPYGTUjbUmsUxgy5b0xqdvNOhsX0PM6tSRk27qs0y/nG?=
+ =?us-ascii?Q?8k06+cxmEjPWoT+nW2ylDSVDngP+my3f4hzNDo6K7bWe839tllGj0F/We3f+?=
+ =?us-ascii?Q?5wMTpxEwUbJZIoL3Fkqbeo41XLOgPgcbgMG/8+/gr4xw4Bdw8DAnU9xy/cfG?=
+ =?us-ascii?Q?miY0F3OzbA=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f1bb7ffd-eb24-4ea3-bdeb-08df60087e24
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9358.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 08:49:30.3241 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: OzmXkiMWDWLz25LuwIRWbvMrDwjErsPGmIRMRa95sqd5PWPQEHiaCyxUl6H7lMJUXREoaRBml7dhSZVJbV4u7A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB6990
+Received-SPF: pass client-ip=2a01:111:f403:c107::3;
+ envelope-from=kevinhuan@nvidia.com;
+ helo=PH0PR06CU001.outbound.protection.outlook.com
+X-Spam_score_int: -29
+X-Spam_score: -3.0
+X-Spam_bar: ---
+X-Spam_report: (-3.0 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.9,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ SPF_HELO_NONE=0.001, SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -98,134 +137,42 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-According to PMBus 1.3.1 Part II 10.2.4, a bit should be cleared when
-1 is written to it in a PMBus status register. However, in
-pmbus_write_data(), the written bit is kept when writing to a STATUS_*
-register, which wipes all the other bits. As a result, when Linux
-clears one alarm, the other alarms in the same register are lost.
+CXL 3.1 section 8.2.8.4.3 defines the Mailbox Capabilities fields as
+read-only. The Capabilities case in mailbox_mem_writel() reaches the
+common register store, so a guest can change the doorbell interrupt
+capability bit and read back the new value.
 
-To fix this problem, AND the register with ~(written value), which keeps
-the other bits from being wiped out. STATUS_BYTE and STATUS_WORD are not
-changed, because 10.2.4 excludes them.
+Return from the Capabilities case before the store. Give Control its
+own break so its writes still reach the common store.
 
-Add an adm1272 test that checks three kinds of writes.
-
-AI-used-for: code, tests
-Signed-off-by: ccoliu <frgnd5433@gmail.com>
+Fixes: 464e14ac438e ("hw/cxl/device: Implement basic mailbox (8.2.8.4)")
+Signed-off-by: Kevin Huang <kevinhuan@nvidia.com>
 ---
- hw/i2c/pmbus_device.c      | 14 +++++++-------
- tests/qtest/adm1272-test.c | 29 +++++++++++++++++++++++++++++
- 2 files changed, 36 insertions(+), 7 deletions(-)
+ hw/cxl/cxl-device-utils.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/hw/i2c/pmbus_device.c b/hw/i2c/pmbus_device.c
-index 1ca117bd3c1..0c823f73306 100644
---- a/hw/i2c/pmbus_device.c
-+++ b/hw/i2c/pmbus_device.c
-@@ -1757,7 +1757,7 @@ static int pmbus_write_data(SMBusDevice *smd, uint8_t *buf, uint8_t len)
- 
-     case PMBUS_STATUS_VOUT:               /* R/W byte */
-         if (pmdev->pages[index].page_flags & PB_HAS_VOUT) {
--            pmdev->pages[index].status_vout = pmbus_receive8(pmdev);
-+            pmdev->pages[index].status_vout &= ~pmbus_receive8(pmdev);
-         } else {
-             goto passthrough;
-         }
-@@ -1765,34 +1765,34 @@ static int pmbus_write_data(SMBusDevice *smd, uint8_t *buf, uint8_t len)
- 
-     case PMBUS_STATUS_IOUT:               /* R/W byte */
-         if (pmdev->pages[index].page_flags & PB_HAS_IOUT) {
--            pmdev->pages[index].status_iout = pmbus_receive8(pmdev);
-+            pmdev->pages[index].status_iout &= ~pmbus_receive8(pmdev);
-         } else {
-             goto passthrough;
-         }
-         break;
- 
-     case PMBUS_STATUS_INPUT:              /* R/W byte */
--        pmdev->pages[index].status_input = pmbus_receive8(pmdev);
-+        pmdev->pages[index].status_input &= ~pmbus_receive8(pmdev);
-         break;
- 
-     case PMBUS_STATUS_TEMPERATURE:        /* R/W byte */
-         if (pmdev->pages[index].page_flags & PB_HAS_TEMPERATURE) {
--            pmdev->pages[index].status_temperature = pmbus_receive8(pmdev);
-+            pmdev->pages[index].status_temperature &= ~pmbus_receive8(pmdev);
-         } else {
-             goto passthrough;
-         }
-         break;
- 
-     case PMBUS_STATUS_CML:                /* R/W byte */
--        pmdev->pages[index].status_cml = pmbus_receive8(pmdev);
-+        pmdev->pages[index].status_cml &= ~pmbus_receive8(pmdev);
-         break;
- 
-     case PMBUS_STATUS_OTHER:              /* R/W byte */
--        pmdev->pages[index].status_other = pmbus_receive8(pmdev);
-+        pmdev->pages[index].status_other &= ~pmbus_receive8(pmdev);
-         break;
- 
-     case PMBUS_STATUS_MFR_SPECIFIC:        /* R/W byte */
--        pmdev->pages[index].status_mfr_specific = pmbus_receive8(pmdev);
-+        pmdev->pages[index].status_mfr_specific &= ~pmbus_receive8(pmdev);
-         break;
- 
-     case PMBUS_STATUS_FANS_1_2:           /* R/W byte */
-diff --git a/tests/qtest/adm1272-test.c b/tests/qtest/adm1272-test.c
-index 2abda8d5be4..34ecceedb5e 100644
---- a/tests/qtest/adm1272-test.c
-+++ b/tests/qtest/adm1272-test.c
-@@ -426,6 +426,34 @@ static void test_voltage_faults(void *obj, void *data, QGuestAllocator *alloc)
- 
- }
- 
-+/* test that writing a STATUS register only clears the bits written as 1 */
-+static void test_status_write(void *obj, void *data, QGuestAllocator *alloc)
-+{
-+    QI2CDevice *i2cdev = (QI2CDevice *)obj;
-+    uint8_t i2c_byte;
-+
-+    i2c_set8(i2cdev, PMBUS_CLEAR_FAULTS, 0);
-+
-+    /* selecting an invalid page raises a CML fault */
-+    i2c_set8(i2cdev, PMBUS_PAGE, 1);
-+    i2c_byte = i2c_get8(i2cdev, PMBUS_STATUS_CML);
-+    g_assert_cmphex(i2c_byte, ==, PB_CML_FAULT_INVALID_CMD);
-+
-+    /* a bit written as 0 is unchanged */
-+    i2c_set8(i2cdev, PMBUS_STATUS_CML, PB_CML_FAULT_INVALID_DATA);
-+    i2c_byte = i2c_get8(i2cdev, PMBUS_STATUS_CML);
-+    g_assert_cmphex(i2c_byte, ==, PB_CML_FAULT_INVALID_CMD);
-+
-+    /* a bit written as 1 is cleared */
-+    i2c_set8(i2cdev, PMBUS_STATUS_CML, PB_CML_FAULT_INVALID_CMD);
-+    i2c_byte = i2c_get8(i2cdev, PMBUS_STATUS_CML);
-+    g_assert_cmphex(i2c_byte, ==, 0);
-+
-+    i2c_set8(i2cdev, PMBUS_STATUS_OTHER, 1);
-+    i2c_byte = i2c_get8(i2cdev, PMBUS_STATUS_OTHER);
-+    g_assert_cmphex(i2c_byte, ==, 0);
-+}
-+
- static void adm1272_register_nodes(void)
+diff --git a/hw/cxl/cxl-device-utils.c b/hw/cxl/cxl-device-utils.c
+index e150d74..9665144 100644
+--- a/hw/cxl/cxl-device-utils.c
++++ b/hw/cxl/cxl-device-utils.c
+@@ -116,10 +116,10 @@ static void mailbox_mem_writel(uint32_t *reg_state, hwaddr offset,
  {
-     QOSGraphEdgeOptions opts = {
-@@ -441,5 +469,6 @@ static void adm1272_register_nodes(void)
-     qos_add_test("test_rw_regs", "adm1272", test_rw_regs, NULL);
-     qos_add_test("test_ro_regs", "adm1272", test_ro_regs, NULL);
-     qos_add_test("test_ov_faults", "adm1272", test_voltage_faults, NULL);
-+    qos_add_test("test_status_write", "adm1272", test_status_write, NULL);
- }
- libqos_init(adm1272_register_nodes);
--- 
-2.34.1
-
+     switch (offset) {
+     case A_CXL_DEV_MAILBOX_CTRL:
+-        /* fallthrough */
++        break;
+     case A_CXL_DEV_MAILBOX_CAP:
+         /* RO register */
+-        break;
++        return;
+     default:
+         qemu_log_mask(LOG_UNIMP,
+                       "%s Unexpected 32-bit access to 0x%" PRIx64 " (WI)\n",
 
