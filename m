@@ -1,129 +1,132 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8DE0606A333
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:50:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F48F606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:50:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LKvSC1oP
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=UxO5hiFj
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfvYk-0004EC-0U; Tue, 22 Dec 2026 03:49:26 -0500
+	id 1xfvZP-0004KR-O1; Tue, 22 Dec 2026 03:50:09 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <kevinhuan@nvidia.com>)
- id 1xfvYi-0004E4-Rt
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 03:49:24 -0500
-Received: from mail-westcentralusazlp170130007.outbound.protection.outlook.com
- ([2a01:111:f403:c112::7] helo=CY3PR05CU001.outbound.protection.outlook.com)
+ id 1xfvZI-0004Ir-Us
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 03:50:02 -0500
+Received: from mail-southcentralusazlp170130001.outbound.protection.outlook.com
+ ([2a01:111:f403:c10c::1] helo=SA9PR02CU001.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <kevinhuan@nvidia.com>)
- id 1xfvYh-00082v-6n
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 03:49:24 -0500
+ id 1xfvZH-00084j-4g
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 03:50:00 -0500
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZbDZEG9TxbdrdnnELggP7Uv6CxyGa6AS7UtJk/p2D2x7iqR/FA5AQB/9S0QjxNTWBUlFZoCaaYfxNfnVRDN96QdIO+YxJyfhGrzuyISTBfGMqI1pNh2UgMt3ld7Xv33cPy2tFaxcwLeerRE0LYohcKkSwayCnQS3VeZlJM+bIhJw+EpNyDqOviCViJphmxLXITPx+jJsRyW7ktH3OSa3HuKBW6bSBfg1bW7DbqeoBMAfcvslkX1HciFUKKL/Xl0twmRu/g7DpRPGa0XBFdkSkj80P4OLyFAkWVBZ4+XN45EaHAv4XYNF/iuNadgVhdtO+J07Qtx+pwUlhNlKBBj/Hg==
+ b=h5HqJkkX0h+YXCG2Pj9NL12HgpSfydnEt8K0NHiGO7YvJtzlrwQrVCnJHn6jThygwOV8EE9QtwMvD7eb9BBWXz6ULDs2QWwp1YSTasmIDVOi2vyItp7D/YPISyt6iPD3/en8HXK+Gp60SkTWEiAL+WffoY1Ndw79Ha+Ru58deP5Gj86hqlul90Z1z/P6fVxUQ0r9/526KCW7UQdaRHYJMMw98ioypPelL367VT2U4e5NvdC3dfv6CbfA92tg5pGva2UYv9evrX0sLvSpMxSgj5myzUUUp9wWNkTQfaR8KwOt0ulT+VZcS0IOf0gGZgFcSPfkQT+I7jTF6CHmypOkcA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VcybayetiF9zCsHb/JBjlndIxdTlL59jQK7GpLNGZo8=;
- b=ZZqFsC5Y3uG+pXFLcTGFuSdkZyDEzd3e7WwGkFcVOSZ/htEgXRhrI0ttfqsKFt1c/22xUmvyQhufAo43jfRGD/zn7CvgNAD+4zUTAQBoyS8Zk34ODUFYLP2h+z4S8zAyEtXPgYaZ9DDw25+dC+sQpF7nOjn2eBp00A2ckCrsrHpC1JWGfOyO0EgqADKZLgQUeok4y3IRFjnhm/WDqPVuf5C7t47IknDQfw1ZpjnEK3/+z7gefcX1CTIsP0xu475e4krNdCajR8+LvBfs0iRIQ/r36O+0IJPEYzcdYRiTRAyP7HA/lbzlIvUVunbvu1/BDE5+uGxy3ise8EmyDNlLxg==
+ bh=2vrPGvVHdqSC/br0Wwk/QRtWqTKa4dpx/egFFnM0ASM=;
+ b=bidVRbDlBHyrC+tT3fTvriyhyPGvVJwAXnySt7vaIehwN1wpu7miXgezKSpG0wX8psBhsyOz62KcDUosEhayhPaPDn1QsvDocuoJf2WI75EJI2Pd0p9BGE7e7q6ZecdGljuzR5YS4jP/Eui6hrzkkSKOLn/qQbwA1K0qJCXMu7aL2a+D6+pqDxJzPhfSlYjD91b5pme9YMtTVJ+CFhtEve7T7GA7VmKbB3HcIyrg99Ew3wx4jmLJ6fDapmkTTZtf8VipIpyXoFF/dQ7/5J2GhMWq6lrzEXDIuXnxUMD45TafK7vx2Rp82L1VB97giSuvHlXbpq13c/UZITxEZWdBRA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VcybayetiF9zCsHb/JBjlndIxdTlL59jQK7GpLNGZo8=;
- b=LKvSC1oPf/Ptb7hwT8cVCDoA4o08Q9iM6y4X2ReGfl5MBl+EvxV+FvJz0IU3aAcgrqaGd5AEqr2EZZfrhwOw0d964NCSrvi9ml30el8+fRlse5i32clVmOK0SzsNy0djIx3stqSzoa5EPJsQ1C7bi/uEP2bT++qgbqXa5qHMUpW/aplDFh9oLW9lH702RaW7Cltq4qjr1NAImZ1rt/LxyEuUvG9Jd6AOlpBKO4Km70S5jrT4dUr1Grg+qHu6TM3/hgmKK/Yry3Z+iKZiUOyqhvkpcs4jAiEZuz/3Kafebnl7S9zx/Euhn1rK3ITkaHPx/ziuVRlsJa9DoTx0W65msA==
+ bh=2vrPGvVHdqSC/br0Wwk/QRtWqTKa4dpx/egFFnM0ASM=;
+ b=UxO5hiFjEMSb7a+qiLr/VFyRBFVlWGcVGvD8/1kfAWM30TBqQTZG9HdNdK/869VyWfvZfL5KFDCQh1UW5OcE7LJudw4ysqNWXvq8qXtIp43+CEgrsNkxu5OcmLjrB7scQA8XoGKDZQpV/M5ZXC0YE+hKUeX+X4erseNx+xaQWdx7rr5XFCy4nHqaOVZ22teDsnZIUKdJ8xNZrtjeLeYKm/BRuzH9M40XP0NRyUYV+BFK3BeNtXl0mZpCPEy4aYXQmtLOLK7kl3mq7z+5RGKT7s2EZO1MbhVJ+mCYEA7rco+zPdLSl0DRvT/duZPUp4tdYY4sPKeq/Q1m6+NX6MzkEg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from LV8PR12MB9358.namprd12.prod.outlook.com (2603:10b6:408:201::12)
  by SJ0PR12MB6990.namprd12.prod.outlook.com (2603:10b6:a03:449::9)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Tue, 22 Dec
- 2026 08:49:18 +0000
+ 2026 08:49:53 +0000
 Received: from LV8PR12MB9358.namprd12.prod.outlook.com
  ([fe80::64c:99ae:83fe:13bc]) by LV8PR12MB9358.namprd12.prod.outlook.com
  ([fe80::64c:99ae:83fe:13bc%3]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
- 08:49:18 +0000
+ 08:49:53 +0000
 From: Kevin Huang <kevinhuan@nvidia.com>
 To: qemu-devel@nongnu.org
 Cc: jic23@kernel.org, junjie.cao@linux.dev, anisa.su@samsung.com,
  linux-cxl@vger.kernel.org, farosas@suse.de, lvivier@redhat.com,
  pbonzini@redhat.com
-Subject: [PATCH 0/4] hw/cxl: Ignore writes to read-only mailbox registers
-Date: Tue, 22 Dec 2026 16:48:49 +0800
-Message-ID: <20261222084853.99230-1-kevinhuan@nvidia.com>
+Subject: [PATCH 4/4] tests/qtest/cxl: Cover writes to read-only mailbox
+ registers
+Date: Tue, 22 Dec 2026 16:48:53 +0800
+Message-ID: <20261222084853.99230-5-kevinhuan@nvidia.com>
 X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261222084853.99230-1-kevinhuan@nvidia.com>
+References: <20261222084853.99230-1-kevinhuan@nvidia.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: SI3PR01CA0005.apcprd01.prod.exchangelabs.com
- (2603:1096:4:296::13) To LV8PR12MB9358.namprd12.prod.outlook.com
+X-ClientProxiedBy: SI3PR02CA0010.apcprd02.prod.outlook.com
+ (2603:1096:4:295::19) To LV8PR12MB9358.namprd12.prod.outlook.com
  (2603:10b6:408:201::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: LV8PR12MB9358:EE_|SJ0PR12MB6990:EE_
-X-MS-Office365-Filtering-Correlation-Id: 55fcaf42-cd33-4933-69f3-08df600876af
+X-MS-Office365-Filtering-Correlation-Id: 78f24325-fee0-4a8a-683d-08df60088bbf
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|376014|1800799024|366016|18002099003|10067099003|261026140227099003|261102123227099003|261021121427099003|261022105027099003|261009223027099003|261021123027099003|261028144727099003|6133799003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info: WSSjbMIl/QwqsjjHhs+t6QLlXEpEARtk360jlo1YKgVPEjubmpnVjzd1XdlTSqSz0Yfc+hk4IVUrjcbgnpk3GOsjaLd8lb2YcHmExtharWP2rpQAI6REckqm+MLVC5m1a1F9xJXyXtcZig87OaOpNI9wGRDkmNS1yjUz634pD6Fue8bM9bJoQYayhq4WkryRwBvEhhN1F92R3CAS1rnuKzLYAvDDR0v5ia2IF1k2ty3JhYlOiBE8hVjtEFu9TqKcBvXGwnrMPKkcFIWtBNuT774/hHLuw116hvqnCTwQLsTfJHITQAsh6NkutCoz9WqvuchU/T4mLHjkC1JyEhV8tlqSAUseeoxHThlxEOLa19GtKZa/ClNlp3hRR3mIr3JCTfWToA1HiNZO2nQxirysEwKinR2VUcxrNa5zn3WIvV1YagM3fxELDhtqjTN5HQbtinmH7OUxOkZ0wcZQmZaLiKgvDjxcBD6VlhQopEPCS22QCrxUR+NKi9FfemSKaehH8Kjix2GfsregITVakGVfR326ieKMPdUDTbO2YFb0K7msSJu3gbbF5L3uSZF+VS6bBfnFf2y95Hn4ZSe8wnBC2GLhGOiyUgmuy495aM2xG5+/MgYrPI0gxFrbRLENNjyCb/rGHNb8SNmxybT4o6xFUw==
+ ARA:13230040|23010399003|376014|1800799024|366016|18002099003|22082099003|10067099003|261026140227099003|261102123227099003|261021121427099003|261022105027099003|261009223027099003|261028144727099003|261026121527099003|6133799003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info: E/2IdqfgTtq9sH+MSxB2BnRcS9UcJjSA1KE8L6kSr+KmFqatY6vqIymSgYRC6XEPAApkSSUmCuR2EtvGfZ9J9iwH4f3rk4JkKAz0u2mN5wq5yTr05XwSXZ4a4ni3akDyLdON/vCg7HbFVpoQCrWch36D96MBTsl6Fx+3RwFhwpcSuDLgJZvNpsJRgny6n1wIVhwbP1FQdCPE6BvFqWFZ6dUZcry5iFtVbRt1BQoZIgBp0U8iZrfdJ/TuFbRdGEUgS0pQ7lrt/hpWW3tjC3UIc5DwJXt2aAjOkrHAwMY3wywRLcZuqjkhXIAfvmII2GZ0wEeHZJYKTI8xNj9qiMCZ3FbiAwBaIKrThdbzHWBNYFEqMEXfzWongZmFVQkHIsAPlBKJ42qjsPr9rRSYHouRkPch1dFRYUp5+Q/QAzI2BQBgzy4Lnl11BfCkeCWKcdjLwkJFdGjmRh8Dubnw+tKvd2yduKUY3MQAHxN8D295+Q5LRLK/lEgV8nlJXU5txFzeh2xXjGsu1M/oVuByz8zPIz9nk2l+2z01LMpn41XGjp70jGRGpN0nOcyIHpPDaEEMWJT45CEnNMv63AAkeeNa+BHtxVFboPDsodfWStkh3Vind+1NZyGoDKyDedEZIMdHYJ9Xs5hY2BxOqDHae3Q73bNnHlZRU76P0exOnkUgUcc=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:LV8PR12MB9358.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(376014)(1800799024)(366016)(18002099003)(10067099003)(261026140227099003)(261102123227099003)(261021121427099003)(261022105027099003)(261009223027099003)(261021123027099003)(261028144727099003)(6133799003)(56012099006)(11063799006);
+ SFS:(13230040)(23010399003)(376014)(1800799024)(366016)(18002099003)(22082099003)(10067099003)(261026140227099003)(261102123227099003)(261021121427099003)(261022105027099003)(261009223027099003)(261028144727099003)(261026121527099003)(6133799003)(56012099006)(11063799006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?1DnCBYA1pt5JPttLBMlUZYPlTGeMcqgbnj6Pr+FOSh8nKlV6U5mXcJVB8L+Z?=
- =?us-ascii?Q?vZ2mfpBX4gybiJ2gG7Z7/psVumKMtZSUXaiNQZLjryDGc/KI8/aZxP5PRJTE?=
- =?us-ascii?Q?gZ7WQaQocIixNAvea2p1b7N8amt0LuMOKnBPJ8jG4oLYL3F1DesNlOf/OZSL?=
- =?us-ascii?Q?nmXFklkbEAnURBRPSllHEWaId5QSoJmDSn0+qb6PGx/lqLzmn7KA/qJllhWw?=
- =?us-ascii?Q?sUIfmueUA7wjXCrVNHyVvsOar9nh5rgiRKSiB9kMJ1ZYdkITJjWRlKdTrkd4?=
- =?us-ascii?Q?uVfl4MZunQPnfbiXquCsYYtwAqYeKggERT14NT+EpgVh71xfYXXn9OjvgLBk?=
- =?us-ascii?Q?hkgSXZAJWvcAJWmuNlltRaDNoGkz8bBQDYihHdhB53O0yXVbzBT/HKC2uxqg?=
- =?us-ascii?Q?o+q0hY+YfAr2Rmq/kabAh+8ueR1wrRGnmwMH4oTmZWXrm12UNf/Zl97ByPPM?=
- =?us-ascii?Q?lCck2Enw5Gfv92CyoxWh5hIwUsISHNzZthoUROE1BoI/2HWynyTvf2CEOdGO?=
- =?us-ascii?Q?yHoy1u9QVishIMoVdyHzFVkvxJAEV3W0fAQXBKqhsGjLZd/ih0U/ptRgmmHr?=
- =?us-ascii?Q?7iwEyEYTK/GZ40xASDmlciR+/6C7T+CdlmNkfsZdB5iv74GdTUgrDhRLDyJG?=
- =?us-ascii?Q?c11lklEXv/6agWqCJt1NxAnnfF74ep5mlmD4u8KJY5PSykKsNjZzy9mzy7jG?=
- =?us-ascii?Q?sbrlUJnxxv6zoACDHHfgLGqltC0j+JYy8AKNeLImnp9/IP+XgARzL8kaATpO?=
- =?us-ascii?Q?LNfQaS2ulAwF9Rom8OVlDc8Fy0XZ4JAkkg69kYLIQ6PX7YiGVZMaQiZjE4/S?=
- =?us-ascii?Q?JFoE9cF2iXoSOo6420E4WBIs1ONiA3zXvAjswmQSEZvjGXrQlqS+Xew7Mxgr?=
- =?us-ascii?Q?OZ8geXYhCSkQq1VNQg7d2adSwqRpBtPIejum4H9Dp7vzY9o4VQvioLW/2scm?=
- =?us-ascii?Q?Tv/M6lqlld73j78viCTN0/E2OE+T0ctQaWQEhkluxjXNNVmFRHNBDd4KVMyY?=
- =?us-ascii?Q?2V60VnQnr4zKRYVt7w7NyjRg3bxWPU5jQPBP+1Lo+JmB4Foqgkc+9plAifXW?=
- =?us-ascii?Q?LiqhsiOmWoV5Wqq9EFX2j87TQy11OpGSoXNUC30h7/HfpYG8d+GObvo/sUsO?=
- =?us-ascii?Q?eSaMglVKLQ6g9KyBILkBME2FQtWeJp0iBeNyPtlx3GAW0Zsbb5yBaDOmDoNB?=
- =?us-ascii?Q?VLMJxPPJWIyGh7knXSguDLixlt7VT9ns6059cGQtsvyQDk6gKBXm2kh8JiPt?=
- =?us-ascii?Q?1NxdiNftgZCYRxz67NRHJO2LNpRkflgcF1lXldsh1PqmxDF0yJTJ1Lcfy+JZ?=
- =?us-ascii?Q?F+E5o8GpJm9wo8G3uz3V2/nKB+LgM2v/dduaFGzqU96kFzWdnpReY0U1yQs6?=
- =?us-ascii?Q?dTfCobqwBzXLFd4fQoBiCfU/0c1m8DhnVvfY9xk9tB1MkXuBBLnbOY/5CmV+?=
- =?us-ascii?Q?MSHF+bu9XopEVxiKXx68rs0qvDUrYYZ9vt9wTuYfau+IlXwj5gELxOKu15TN?=
- =?us-ascii?Q?n8lRTavhJdDqO/WCrkgBEr5e6F0XWd7VBrLUNPHXWf0QhJuKjdYNQB+6W5FE?=
- =?us-ascii?Q?zGUPGuFxXARJ7llFHSqdJQm+rpdTlkdL/8J+qe557+8prR1hPhv/VPAWR00Q?=
- =?us-ascii?Q?5SE8NJ8Dtjh3HAUfPmVj4IU52WqMbZe5RI9vfUNsIXMv5LzIlr+RJfJp848x?=
- =?us-ascii?Q?cjNFUbPpneG7aF1N1WocfQbRhG1P8KMJ16bqed6DtpYg8QjtcGDRwxszy0wn?=
- =?us-ascii?Q?kSrAVsgjcA=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?/t/RDE/ueCz7j/r6jZpoOBaIrXt/PCY49wUjzd/35GW9W+jlFFY+jujR7N19?=
+ =?us-ascii?Q?nR5tf3FG2pimqogcp6tlr4Wr1BVsdV8x0+b1k6rVkzZEGP7Sye305cVL+WzA?=
+ =?us-ascii?Q?oMxQD2X9wrUECV1IvbXI1CLyOlOr/XV3a9UHXlwxg9fETnTQ6a8WI+YqW+O/?=
+ =?us-ascii?Q?Us54KjSCkSPqzGyc34F2RJW0LJR8ew9soshUNdoHGrg/7vkRzYJ7GcLzf4vU?=
+ =?us-ascii?Q?n2KviCMLd3eF9whpv1t/avfRYiDh2ZUY6sSZB+yTyXSbqjMRXBhmckGXv6Dc?=
+ =?us-ascii?Q?G24hwvdFMx5tcCIIj8NZym1EoteJjZq1aTmtN5vErlJuCb037U3EetCAJG/s?=
+ =?us-ascii?Q?mAduUWuXlAai6Vt1YT2G3xO5moZb9lsEvRdfW3lYwmn4KtwpeIDxr132+jpn?=
+ =?us-ascii?Q?x4vK8/9gulMamhl3paAkZrGbAGacFNm8vF8PhEQ8EXLw3N6MQmrJMkcO0Qa9?=
+ =?us-ascii?Q?FrPpuJykRS/W5kWHKchVkEbBMGu9Qwj9bBOly9TOZp1rU3Sgv8lr3blrX4V7?=
+ =?us-ascii?Q?/YCMHOdllooWIKpMUjzLtOLRlQehr8HFywYCpssQezjl5knEI7dlXSUZyAG/?=
+ =?us-ascii?Q?iUNxm5bdNxxdcr5cZB90faSjBUNA1eVHznmtjV0FY7O6IUkEERawr1n5pl7w?=
+ =?us-ascii?Q?FJCNqYUpO7NgYoAxmF2Hs17Z1WP+0Jrn+whSctrKfl2yL4SQ7wlpGyX1CgIX?=
+ =?us-ascii?Q?fSdXnMYwD7OFYIfjfVB1sE+QiPgnpWmySYafjwSBXeaicwUn5udRZyArhwJc?=
+ =?us-ascii?Q?5JTuJZiEpS0O4RUe0ADLSYZqtifEz+yvsLdliezkW3vdLlHEUT79LttLE671?=
+ =?us-ascii?Q?F5ZuJ0vyfCPYfEH6EjsY73wsGdhqDXbp4yWdEC4v2sAajDIkb8D3/IVvfIeU?=
+ =?us-ascii?Q?zAHzvPYJ4BPGEnmmABVYWhXXxxQzQE1Hhjtthoz26HECgKUVOSedsBz8UFMz?=
+ =?us-ascii?Q?S0vMGzweOM5pJzzCruJg3XFMf2fUVQbHWmHPIy1dInNrBb7o9nL5GceeKVbj?=
+ =?us-ascii?Q?VjLbGpB+LwXcaVsfqVLAgflHfil/8iwtdp+8OnB/NGqhGVELXMJ2GzK3Xn2f?=
+ =?us-ascii?Q?CEUJK4v3KfeIxj/XmT5vrV82BJ6GvrdZjTlmgvq0JpIReS5VRokJE1U2QW9S?=
+ =?us-ascii?Q?Ehvh7nSdM6QQJC7aM+BG51FVM/B0OWtzHZX1RHWkWsvi8nuPmsc7NOMprktf?=
+ =?us-ascii?Q?GrtMCYCODID6zFY3pXl7VO1zMrRoohv1oYYH3WTChgZAEEKlBdr5NzQrxlKG?=
+ =?us-ascii?Q?OF0GeKVnTCSMyJrgS/CkiLPX1/crGaxZa7oN0H86KG1zbUK2lU6oXPVMft19?=
+ =?us-ascii?Q?8rYRe1HKzzUtx/fuJRc+41qJbAcwYYAwyiljXhaRF0t5gFs2lcCGw+/zlGop?=
+ =?us-ascii?Q?XscGv0dHV1LVtrZ7rfFRsuV/3Z+4VcA4YsWH2OpY7YEuhMRKN019fDbcVmgN?=
+ =?us-ascii?Q?DzmUY4HJf47wR2QLUOc0yb9qPGEnznh17McWn6dUnYH25rFQ1Sot9XQWudZa?=
+ =?us-ascii?Q?3WnCQG2DMxSNuQ+2Rh5z3Imnu4nJl3V/RwG/utlg/HWKbckOnTjx8HjEo8B5?=
+ =?us-ascii?Q?pTA/MghJhpxtuoDpcwNPwGc2/uY+2i6FgDl8fOWKQhDaj38L9OemObJnoxWE?=
+ =?us-ascii?Q?oXiuHo9yJcc5STGwEaxzjX/RfsuLO3U1c4tI1hfpIDGMS/ugYmLjdF6DrEsh?=
+ =?us-ascii?Q?CcXcFaB1xuaT95eDyWoUcKBhFbfzyRATazedHFHuMOrcTgNwtwSOPWsWgqb9?=
+ =?us-ascii?Q?uxpOB/Vjig=3D=3D?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 55fcaf42-cd33-4933-69f3-08df600876af
+X-MS-Exchange-CrossTenant-Network-Message-Id: 78f24325-fee0-4a8a-683d-08df60088bbf
 X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9358.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 08:49:18.0733 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 08:49:53.2192 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 5VIX++aZcFg9YOMidiZbdr86CMxlKGJUm8tf4kvUYpxCUCboazDJDxHUgt61LIYnR0wZEMd18B2hdMjv58Q96g==
+X-MS-Exchange-CrossTenant-UserPrincipalName: eUddDT57CRcXj3M/NVINl/33kRPdCJJQ1kP5tTjJFNAl0SpeZaodoLvSfcXW+kiV3YRGYNSAa1jDUrY/kcCBQQ==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB6990
-Received-SPF: pass client-ip=2a01:111:f403:c112::7;
+Received-SPF: pass client-ip=2a01:111:f403:c10c::1;
  envelope-from=kevinhuan@nvidia.com;
- helo=CY3PR05CU001.outbound.protection.outlook.com
+ helo=SA9PR02CU001.outbound.protection.outlook.com
 X-Spam_score_int: -19
 X-Spam_score: -2.0
 X-Spam_bar: --
 X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.9,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FORGED_SPF_HELO=1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
+ FORGED_SPF_HELO=1, SPF_HELO_PASS=-0.001,
  SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -136,44 +139,173 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In the emulated CXL Type-3 mailbox, guest writes can change the
-read-only Mailbox Capabilities and Background Command Status registers.
-Byte and word writes to the read-only mailbox registers can also abort
-QEMU.
+Use the q35 Type-3 topology to exercise writes to read-only mailbox
+registers through MMIO. Toggle a capability bit with a DWORD write
+and check that Mailbox Capabilities retains its original value.
 
-Patches 1 and 2 ignore the DWORD write to Mailbox Capabilities and the
-QWORD write to Background Command Status. Patch 3 ignores byte and word
-writes to Capabilities and both Status registers. Patch 4 adds qtests
-for these cases.
+Write a QWORD to Background Command Status, then check both DWORDs
+before a QWORD read can refresh the register from CCI state. Run
+separate byte and word tests for Capabilities and both Status
+registers so each access is exercised independently.
 
-Patch 4 adapts the q35 mailbox fixture from the DWORD-write series [1].
-Both series can be applied independently. Once either series lands,
-the other can share the mailbox fixture already in the tree.
+AI-used-for: tests
+Signed-off-by: Kevin Huang <kevinhuan@nvidia.com>
+---
+ tests/qtest/cxl-test.c | 116 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 116 insertions(+)
 
-All eight new cases fail on stock QEMU 7126e448b1f4 and pass with the
-series on q35 with an emulated Type-3 device. The full CXL qtest suite
-passes all 29 cases on macOS arm64. Direct MMIO checks also verified
-normal mailbox accesses on Type-3 and Switch Mailbox CCI.
-
-[1] https://lore.kernel.org/r/20261210120940.89231-3-kevinhuan@nvidia.com
-
-Kevin Huang (4):
-  hw/cxl: Ignore DWORD writes to Mailbox Capabilities
-  hw/cxl: Ignore QWORD writes to Background Command Status
-  hw/cxl: Ignore byte and word writes to read-only mailbox registers
-  tests/qtest/cxl: Cover writes to read-only mailbox registers
-
- hw/cxl/cxl-device-utils.c |  11 +++-
- tests/qtest/cxl-test.c    | 116 ++++++++++++++++++++++++++++++++++++++
- 2 files changed, 124 insertions(+), 3 deletions(-)
-
-
-base-commit: 7126e448b1f46beb74021aae970cb4244a546b65
+diff --git a/tests/qtest/cxl-test.c b/tests/qtest/cxl-test.c
+index 49d820c..3fb2b9e 100644
+--- a/tests/qtest/cxl-test.c
++++ b/tests/qtest/cxl-test.c
+@@ -6,6 +6,11 @@
+  */
+ 
+ #include "qemu/osdep.h"
++#include "hw/cxl/cxl.h"
++#include "hw/cxl/cxl_device.h"
++#include "hw/pci/pci_ids.h"
++#include "hw/pci/pci_regs.h"
++#include "libqos/pci-pc.h"
+ #include "libqtest-single.h"
+ 
+ #define QEMU_PXB_CMD \
+@@ -88,6 +93,52 @@
+     QEMU_RP QEMU_T3D_VMEM \
+     "-M cxl-fmw.0.targets.0=cxl.0,cxl-fmw.0.size=4G"
+ 
++static uint64_t cxl_mailbox_start(void)
++{
++    /* QEMU_CFMW puts the root port at 34:00.0. */
++    const unsigned int root_bus = 52;
++    const unsigned int mem_bus = 53;
++    QTestState *qts = qtest_start(QEMU_CFMW " -nodefaults");
++    QPCIBus *pcibus = qpci_new_pc(qts, NULL);
++    g_autofree QPCIDevice *root_port = NULL;
++    g_autofree QPCIDevice *endpoint = NULL;
++    QPCIBar bar;
++    uint64_t bar_size;
++    uint32_t base, limit, cap, offset;
++    uint16_t command;
++
++    root_port = qpci_device_find(pcibus, QPCI_DEVFN(root_bus << 5, 0));
++    g_assert_nonnull(root_port);
++    g_assert_cmphex(qpci_config_readw(root_port, PCI_CLASS_DEVICE),
++                    ==, PCI_CLASS_BRIDGE_PCI);
++    qpci_config_writel(root_port, PCI_PRIMARY_BUS,
++                       root_bus | (mem_bus << 8) | (mem_bus << 16));
++
++    endpoint = qpci_device_find(pcibus, QPCI_DEVFN(mem_bus << 5, 0));
++    g_assert_nonnull(endpoint);
++    g_assert_cmphex(qpci_config_readw(endpoint, PCI_CLASS_DEVICE),
++                    ==, PCI_CLASS_MEMORY_CXL);
++    qpci_config_writel(endpoint, PCI_BASE_ADDRESS_3, 0);
++    bar = qpci_iomap(endpoint, CXL_DEVICE_REG_BAR_IDX, &bar_size);
++    g_assert_false(bar.is_io);
++
++    base = (bar.addr >> 16) & PCI_MEMORY_RANGE_MASK;
++    limit = ((bar.addr + bar_size - 1) >> 16) & PCI_MEMORY_RANGE_MASK;
++    qpci_config_writel(root_port, PCI_MEMORY_BASE, base | (limit << 16));
++    command = qpci_config_readw(root_port, PCI_COMMAND);
++    qpci_config_writew(root_port, PCI_COMMAND, command | PCI_COMMAND_MEMORY);
++    command = qpci_config_readw(endpoint, PCI_COMMAND);
++    qpci_config_writew(endpoint, PCI_COMMAND, command | PCI_COMMAND_MEMORY);
++
++    cap = readl(bar.addr + A_CXL_DEV_MAILBOX_CAP_HDR0);
++    g_assert_cmphex(FIELD_EX32(cap, CXL_DEV_MAILBOX_CAP_HDR0, CAP_ID), ==, 2);
++    offset = readl(bar.addr + A_CXL_DEV_MAILBOX_CAP_HDR1);
++    g_assert_cmphex(offset, >, 0);
++    qpci_free_pc(pcibus);
++
++    return bar.addr + offset;
++}
++
+ static void cxl_basic_hb(void)
+ {
+     qtest_start("-machine q35,cxl=on");
+@@ -303,12 +354,77 @@ static void cxl_virt_2pxb_4rp_4t3d(void)
+ }
+ #endif /* CONFIG_POSIX */
+ 
++static void cxl_mailbox_capabilities_ro(void)
++{
++    uint64_t cap = cxl_mailbox_start() + A_CXL_DEV_MAILBOX_CAP;
++    uint32_t before = readl(cap);
++
++    writel(cap, before ^ R_CXL_DEV_MAILBOX_CAP_INT_CAP_MASK);
++    g_assert_cmphex(readl(cap), ==, before);
++    qtest_end();
++}
++
++static void cxl_mailbox_bg_status_ro(void)
++{
++    uint64_t bg = cxl_mailbox_start() + A_CXL_DEV_BG_CMD_STS;
++    uint32_t low = readl(bg);
++    uint32_t high = readl(bg + sizeof(low));
++
++    /* A QWORD read would refresh the backing register from the CCI. */
++    writeq(bg, UINT64_C(1) << R_CXL_DEV_BG_CMD_STS_PERCENTAGE_COMP_SHIFT);
++    g_assert_cmphex(readl(bg), ==, low);
++    g_assert_cmphex(readl(bg + sizeof(low)), ==, high);
++    qtest_end();
++}
++
++static void cxl_mailbox_byte_ro(const void *data)
++{
++    uint64_t reg = cxl_mailbox_start() + GPOINTER_TO_UINT(data);
++    uint8_t before = readb(reg);
++
++    writeb(reg, before ^ 1);
++    g_assert_cmphex(readb(reg), ==, before);
++    qtest_end();
++}
++
++static void cxl_mailbox_word_ro(const void *data)
++{
++    uint64_t reg = cxl_mailbox_start() + GPOINTER_TO_UINT(data);
++    uint16_t before = readw(reg);
++
++    writew(reg, before ^ 1);
++    g_assert_cmphex(readw(reg), ==, before);
++    qtest_end();
++}
++
+ int main(int argc, char **argv)
+ {
+     const char *arch = qtest_get_arch();
+ 
+     g_test_init(&argc, &argv, NULL);
+     if (strcmp(arch, "i386") == 0 || strcmp(arch, "x86_64") == 0) {
++        qtest_add_func("/pci/cxl/mailbox/capabilities_ro",
++                       cxl_mailbox_capabilities_ro);
++        qtest_add_func("/pci/cxl/mailbox/bg_status_ro",
++                       cxl_mailbox_bg_status_ro);
++        qtest_add_data_func("/pci/cxl/mailbox/byte_ro/capabilities",
++                            GUINT_TO_POINTER(A_CXL_DEV_MAILBOX_CAP + 1),
++                            cxl_mailbox_byte_ro);
++        qtest_add_data_func("/pci/cxl/mailbox/byte_ro/status",
++                            GUINT_TO_POINTER(A_CXL_DEV_MAILBOX_STS + 4),
++                            cxl_mailbox_byte_ro);
++        qtest_add_data_func("/pci/cxl/mailbox/byte_ro/bg_status",
++                            GUINT_TO_POINTER(A_CXL_DEV_BG_CMD_STS + 2),
++                            cxl_mailbox_byte_ro);
++        qtest_add_data_func("/pci/cxl/mailbox/word_ro/capabilities",
++                            GUINT_TO_POINTER(A_CXL_DEV_MAILBOX_CAP + 2),
++                            cxl_mailbox_word_ro);
++        qtest_add_data_func("/pci/cxl/mailbox/word_ro/status",
++                            GUINT_TO_POINTER(A_CXL_DEV_MAILBOX_STS + 4),
++                            cxl_mailbox_word_ro);
++        qtest_add_data_func("/pci/cxl/mailbox/word_ro/bg_status",
++                            GUINT_TO_POINTER(A_CXL_DEV_BG_CMD_STS + 2),
++                            cxl_mailbox_word_ro);
+         qtest_add_func("/pci/cxl/basic_hostbridge", cxl_basic_hb);
+         qtest_add_func("/pci/cxl/basic_pxb", cxl_basic_pxb);
+         qtest_add_func("/pci/cxl/pxb_with_window", cxl_pxb_with_window);
 
