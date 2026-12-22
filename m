@@ -1,119 +1,169 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72BF0606A33C
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 11:24:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DCB2606A687
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 11:53:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JkU4Icbv
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ME07NOkz;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hEtMu8PN
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfxyS-0000sh-Vq; Tue, 22 Dec 2026 06:24:09 -0500
+	id 1xfyPy-0005r7-W6; Tue, 22 Dec 2026 06:52:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <nnmlinux@linux.ibm.com>)
- id 1xfxyR-0000s8-5b; Tue, 22 Dec 2026 06:24:07 -0500
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+ (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
+ id 1xfyPr-0005oF-41
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 06:52:27 -0500
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <nnmlinux@linux.ibm.com>)
- id 1xfxyO-0000Ma-U1; Tue, 22 Dec 2026 06:24:06 -0500
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BM9UNJL210433; Tue, 22 Dec 2026 11:24:03 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pp1; bh=XJKN2E
- KJ3NTcibFR0pIqfA62CMAue7sqcjTRnwell6M=; b=JkU4Icbvb41SUqqiqRQ8KT
- 8Q5tLnuq09uDxsjZ5LNI+Cp4z2PW14bmeH4ZyvH/O69+OwS/bEt2DPVJ71qklbIr
- iNTInIWVnXXyjH8KkqMF9LOyn/QmBQuQ7DpawuDlJZzJnSPQfmm5u23ZNcpp/cee
- AEPzM5masevANKckBdjOsIGn8U+gFoYhEZoxfSq2cq4MNns8sVaM5mr4cMtaD2z4
- m6tvGVqesgvAgj8G6jVWT5RTllbM335KNP/UEX89UeF6IwCWh2Rz3DKpF1YJDmrk
- ql0hUIx4P4KRYarQnJHymohUEUYL+sWdaw0KcOhX2lUgYD0kotfSNIDRPu5hscWg
- ==
-Received: from ppma22.wdc07v.mail.ibm.com
- (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkp55pyg-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Tue, 22 Dec 2026 11:24:02 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
- by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BM9JYFG4005291; Tue, 22 Dec 2026 11:24:01 GMT
-Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
- by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp4mvgjeb-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Tue, 22 Dec 2026 11:24:01 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com
- [10.241.53.100])
- by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6BMBO04Q29360852
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Tue, 22 Dec 2026 11:24:00 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id AC37358057;
- Tue, 22 Dec 2026 11:23:59 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id A7D1358058;
- Tue, 22 Dec 2026 11:23:54 +0000 (GMT)
-Received: from [9.124.210.80] (unknown [9.124.210.80])
- by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
- Tue, 22 Dec 2026 11:23:54 +0000 (GMT)
-Message-ID: <b529cbeb-b429-41bf-8037-9cd25d0bf304@linux.ibm.com>
-Date: Tue, 22 Dec 2026 16:53:53 +0530
+ (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
+ id 1xfyPp-0001Uy-1X
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 06:52:26 -0500
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BM9BAoj3962736
+ for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 11:52:22 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ DzjWU35+4WvDZb9Oyl/46klcuedFXxqa14xqoF0LJK0=; b=ME07NOkzrqKJCAmg
+ 6RxNgdQCkaFgFG7yWl9jirFTvpgHJHMsLL15D/8jwxFWzISkKytumDhDB7pM5WO5
+ CBTneZx7XYEe4l6s/TPz2tE63tdxSua7Y8GKb9IOPN3HKKyCjx+CRQKE2i77mhoH
+ 7U2qd1HmKgb1vWxBs/QMnnQK+s0kO/qSA63ZssbzHvfeSYLT8Nqf1/ZJuBqMsRXH
+ 6tD+uxuSOzWqJfMb1IpTNilbJXIZ02oYyrh5wJMu/0jkSEXb8bDTYdNo4rf2CUvT
+ q8HbtpabZBRPqOxv5xoH5qjGqMSdRaS3WCCfXB2uuRfJoK/EJfHQkawmarf/V/DU
+ mb5yAQ==
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com
+ [209.85.219.70])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqm1th4u8-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 11:52:21 +0000 (GMT)
+Received: by mail-qv1-f70.google.com with SMTP id
+ 6a1803df08f44-9248b1ae184so11868626d6.0
+ for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 03:52:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1797940341; x=1798545141; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=DzjWU35+4WvDZb9Oyl/46klcuedFXxqa14xqoF0LJK0=;
+ b=hEtMu8PNrFd5NazqSLMJeEDMSjE82OrhOwaJiYPVcFzQyVKRbuYMEB0DkzGxB9Hb/J
+ 92LsmaF6cbqAGc8pjiqQBf9lSzsX9rt7ciO99fQVQRhv/VAWJg1xa2i/GbdbjYvrHJTY
+ PKyjUHHQLANSP9pBMrw7uG9mS8qq+sUCPsUzr9rVFPad1QPxMSzMvLyezz5+j7MLlasZ
+ vo5sQXYX3r6HxqemP6Y44uXo7TotuOPpRjvx2hQi0TGTkUd4f3D41VOaPih9ablQHvua
+ fqvoo8s2rR3f1npOz00Z2fA3nYKVgxFIjdGZpfKswcXO2HDj/QUwrHKWOaBtpXcBmEqu
+ wc9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797940341; x=1798545141;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=DzjWU35+4WvDZb9Oyl/46klcuedFXxqa14xqoF0LJK0=;
+ b=n0F51hSUxTAsjHrAJC2ECKTOI3yoRo1InlqfGrujZfiaGoHZoRvjjL/TrsEAodAGMH
+ Yfn830lWPDQtWfloidy1dIO2SF/VzCzuAhvoQvRb3y2xOsHXXfM4sIK1/NNDa5C4udSK
+ n7SMZu6VjuDNb6yUZ0yHgEpYNm538gMPRGg7YdafVmUwoGhX4QWGQwG60mVrB2Bznqe3
+ nJFfaxuMHbz6eC/8MV4RT63NHJTh7vou+jBAdKkkuUlFW260AG1Ju0k85E6X6hd9t5Vc
+ LTT394v/gly0GUz9eYQESwscRoLzUOeCHr6tdzJzkG8hx9v7tfiqwfqfG2v0bz/rHiYq
+ xOXg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEEDY9IxdnZg9mQU/c0Coa8ZyRlmoNXcFSmlKwe/PbsJ7qsSqJXvFFO7ldr5kgw1iffK0l57JaqSZw2@nongnu.org
+X-Gm-Message-State: AB4q+uHCRjEMWR4JBk6z4KU2e+TRD+Zgd/JCFFD5XmyxurzUgH4Aj2go
+ VUGe3PS2CmSaP1zCZabbTLgKZ7ADarFeZmL8vRMP43BVWpRC2ZLh86A5hni0wnVHiaQhX0u/egI
+ nsjqOkBtT/I4WHJyfe5F4OMZmWUe1eP9+ogeBcsVXLHhDvSoIM36MZu7iQg==
+X-Gm-Gg: AZFdTZcZtcz5e72wn4VuWCXDeUjAFYm3itOx/2mDMEex8nCjQ/H5Z149QhHgHvbEyP3
+ +wAwbuPUBflXTX1QqgDKR+eNl4aOvYFXJpnRPBWioU69c5eQSeDKhzXKHRG8LseDEKW9OD0mz6Q
+ NjAfpDFfj7ruBHtkkZHacM/nTxFLBnBLirEHaKvMz571NL+qv46+zz274ik9IuVe9PnwLADeJgU
+ IEWgUuDvSp6eE0A7mlwclK8tkWtn/M5UTqABZZWanJZmEqWZ4hiAgPF3yq3BDkXB5Eh4LrYTY+f
+ /NEglvWFTyF6uQkyXic1m01QFCe3GK+9xioxcdMK8ecByEFxnGaEhXWx0Hz6wAltlFqd0Tn9k+6
+ bS3XFtRMOs96Z5PLNBkGjmMlMJRHIKfOoB3w4CUSp9R72piSRwYVh9LGScWEslVuvnqATpy8l+t
+ kb6ld2HxfDaxElftYyUA==
+X-Received: by 2002:a05:6214:ac4:b0:924:8508:be8e with SMTP id
+ 6a1803df08f44-9249fc8428dmr37114666d6.21.1797940340517; 
+ Tue, 22 Dec 2026 03:52:20 -0800 (PST)
+X-Received: by 2002:a05:6214:ac4:b0:924:8508:be8e with SMTP id
+ 6a1803df08f44-9249fc8428dmr37114336d6.21.1797940340020; 
+ Tue, 22 Dec 2026 03:52:20 -0800 (PST)
+Received: from [192.168.68.102] ([191.8.109.223])
+ by smtp.gmail.com with ESMTPSA id
+ 6a1803df08f44-9246ef2206bsm78234316d6.22.2026.12.22.03.52.14
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 22 Dec 2026 03:52:19 -0800 (PST)
+Message-ID: <29cbcd63-e708-4919-af58-f6ce2df3fd7b@oss.qualcomm.com>
+Date: Tue, 22 Dec 2026 08:52:12 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/2] ppc/spapr: Fix MSI-X shadow and BAR mmap handling
- during EEH PE reset
-To: Shivaprasad G Bhat <sbhat@linux.ibm.com>, qemu-devel@nongnu.org,
- qemu-ppc@nongnu.org, mahesh@linux.ibm.com, sourabhjain@linux.ibm.com,
- adityag@linux.ibm.com, npiggin@gmail.com, harshpb@linux.ibm.com,
- alex@shazbot.org, =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@redhat.com>
-Cc: amachhiw@linux.ibm.com, hbathini@linux.ibm.com, shivangu@linux.ibm.com,
- anushree.mathur@linux.ibm.com
-References: <20261215131248.80076-1-nnmlinux@linux.ibm.com>
- <ea2a1c05-8a6b-4886-be0c-b2745cf8f1d6@linux.ibm.com>
+Subject: Re: Assignments to DeviceState @id considered suspicious
+To: Markus Armbruster <armbru@pond.sub.org>, qemu-devel@nongnu.org
+Cc: Patrick Leis <venture@google.com>, emmanuel.blot@free.fr,
+ =?UTF-8?Q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>,
+ "Michael S. Tsirkin" <mst@redhat.com>,
+ Peter Maydell <peter.maydell@linaro.org>,
+ Tyrone Ting <kfting@nuvoton.com>, Hao Wu <wuhaotsh@google.com>,
+ Song Gao <17746591750@163.com>, Bibo Mao <maobibo@loongson.cn>,
+ Xianglai Li <lixianglai@loongson.cn>,
+ Jiaxun Yang <jiaxun.yang@flygoat.com>,
+ Richard Henderson <richard.henderson@linaro.org>,
+ Helge Deller <deller@gmx.de>, Bernhard Beschow <shentey@gmail.com>,
+ Palmer Dabbelt <palmer@dabbelt.com>,
+ Alistair Francis <alistair.francis@wdc.com>, Weiwei Li
+ <liwei1518@gmail.com>, LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Chao Liu <chao.liu@processmission.com>,
+ Yoshinori Sato <yoshinori.sato@nifty.com>,
+ Nicholas Piggin <npiggin@gmail.com>,
+ Harsh Prateek Bora <harshpb@linux.ibm.com>,
+ Amit Machhiwal <amachhiw@linux.ibm.com>,
+ Matthew Rosato <mjrosato@linux.ibm.com>,
+ Farhan Ali <alifm@linux.ibm.com>, Eric Farman <farman@linux.ibm.com>,
+ Ilya Leoshkevich <iii@linux.ibm.com>, David Hildenbrand <david@kernel.org>,
+ Cornelia Huck <cohuck@redhat.com>, Halil Pasic <pasic@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>, qemu-arm@nongnu.org,
+ qemu-ppc@nongnu.org, qemu-riscv@nongnu.org, qemu-s390x@nongnu.org
+References: <20261222-pca954x-id-leak-v1-1-23a982a0e96b@gmail.com>
+ <87zetxwuar.fsf@pond.sub.org>
+From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 Content-Language: en-US
-From: Narayana Murty N <nnmlinux@linux.ibm.com>
-In-Reply-To: <ea2a1c05-8a6b-4886-be0c-b2745cf8f1d6@linux.ibm.com>
+In-Reply-To: <87zetxwuar.fsf@pond.sub.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAyNyBTYWx0ZWRfX/nbB+8VObSNU
- Btm+txyD+9DzBJPJh/buL5Bfed1ofazOdQhTrlh1kU50v8JNUjLTyIbmBo/SVs31UI/GxVJ7ruC
- 0bIgnMDKLMrPf+IhCllPt7Y294JJYBQ=
-X-Proofpoint-GUID: Oapne96EU4jEgA9B_XMQnoyB3m5dNrRm
-X-Proofpoint-ORIG-GUID: CkE15OXKNRwE98llWcqwOAEFDZuUKSTE
-X-Authority-Analysis: v=2.4 cv=ccZHPXDM c=1 sm=1 tr=0 ts=6b2a5dd2 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=KCH8UmAz2LJlGCoWNg0A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAyNyBTYWx0ZWRfX65Iih0zb6MiI
- C2QIcCCF0q7NhNqtSKk+peoduXAQ/dh8KTnaSsuG4vnWZ77VB7Kiy44J81F0Ar5xdV9GtpMFcQa
- S3LdaFAIf0OBqi1BY55zon2+UXmoj0oVBvBoCui8GCmkmWoBFAOh6ENfOpTvQYqpFQ5jHv3cqsv
- pD5/f0wHhor4YuhpcL53d7SZ58Fj2CECoBcm0oOg627Is6dMLyz5hI0y021JC1AvmEqF5yuXm7x
- m0P234X5FlNdkjF7jQq7WHXvvsuk2Iw0KBQ9oEYPJGoJ7gbv8CvCZY2wNi2w6pvdEHPinwPSXzR
- v80f78lOnj8DvgZgC5+qBRSZqSKcQRqJMbQ5LsLt6pjSsRN8lM8IkrM2GyRj3eCAnHVOmYDbRgy
- aj+WfoF/8XoPkWeN+iZEfRtAcv6QuVD8hqAeIaG+i5XKeRnbd046ArHXS21pX1dXybkkI1J6DhA
- +4OWdJLkVam49dSOvsA==
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAzMSBTYWx0ZWRfX30HejKJSJfUd
+ yCmKRT4UVRbhamZSCC4o/j9wZP5xSpU5dHgH71ltOVSoQCM4lBebXrb4lnE7FtzfZ2O0Qxy9QAc
+ 44ypQQgqJbr1pi2E+LpZrdiwSF0SY5E=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAzMSBTYWx0ZWRfXwFxq1YWQ1mRP
+ yPAyJrCFXtnxE55ie/qv+nBhkcb1nlysMoCtANSFQddDiI6hsejNfJPOnRJOCggtTTD0ATWHQ18
+ fEA9lT/Uwc3/E9THR0bxaKVnVvOA99YWOQzegfaCfei6QQQIb3Ls9fJPkw+U1JNJ6q8Zzjn7BHS
+ 3achrwbuIPUOUPgDYljYCTlDksdhQ7eITJ15a1uUW0XqGkfShYBoIqicN1382n+zdyMTuVDalFc
+ R7vxeoFu7LMn7LFBJEWb0rc41pam5DFP1bDqiz/7gPeCd9aaqdC2XjHcvU/QQI6e8PPCj752kbW
+ 37qJOS6mkRX8wQd3wNoRun/H7rEd+UzR0py7s2zZjKQOcJRrgq2VlDYwrLc5GYSuAD9n8MBDHN1
+ kN8lM4OpBOPnHR33/ZmKpDj3ajrg8OoS6SBKo1xkBMqzzJXDtaAh4Uc11cdhScxqtE49K3lw6b0
+ 0n41En/LSWLmwf66FKw==
+X-Authority-Analysis: v=2.4 cv=FpuQbGrq c=1 sm=1 tr=0 ts=6b2a6475 cx=c_pps
+ a=oc9J++0uMp73DTRD5QyR2A==:117 a=qIIKOz99e4yQwZhHQXdaRw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=k5NdHsm921QHBBVJmJkA:9 a=QEXdDO2ut3YA:10 a=iYH6xdkBrDN1Jqds4HTS:22
+X-Proofpoint-GUID: rt59wMEtc48SNk44BGCxOGWVnPmovfLM
+X-Proofpoint-ORIG-GUID: rt59wMEtc48SNk44BGCxOGWVnPmovfLM
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-22_03,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 bulkscore=0 adultscore=0 impostorscore=0 priorityscore=1501
- phishscore=0 clxscore=1015 malwarescore=0 spamscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220027
-Received-SPF: pass client-ip=148.163.156.1;
- envelope-from=nnmlinux@linux.ibm.com; helo=mx0a-001b2d01.pphosted.com
-X-Spam_score_int: -26
-X-Spam_score: -2.7
+ clxscore=1015 phishscore=0 bulkscore=0 adultscore=0 malwarescore=0
+ spamscore=0 priorityscore=1501 impostorscore=0 lowpriorityscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612220031
+Received-SPF: pass client-ip=205.220.168.131;
+ envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -125,179 +175,234 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thanks, Shiva, for testing the series on both pSeries and PowerNV.
 
-Thanks to Cédric for the suggestions to simplify the VFIO
-changes and recreate the BAR mappings after successful PE
-configuration.
 
-With these changes, repeated EEH recovery on BCM5719 and NVMe
-recovery on PowerNV have been successful, with BAR mapping
-restoration verified on BCM5719.
+On 12/22/2026 6:15 AM, Markus Armbruster wrote:
+> Oscar's patch removes an assignment to DeviceState member @id because it
+> overwrites the user's ID, if any, and leaks it for good measure.
 
-I have posted v5 here:
+I suppose you're talking about:
 
-https://lore.kernel.org/qemu-devel/20261222111852.22209-1-nnmlinux@linux.ibm.com/
+"[PATCH] hw/i2c: pca954x: do not overwrite DeviceState::id in realize"
+
+
+> 
+> Silently overwriting the user's configuration is always wrong.  But even
+> when there is no overwrite, there is still a name space issue: an ID set
+> by the code can clash with one set by the user.  This makes any
+> assignment to DeviceState ID highly suspicious.
+
+IIUC we have at least two possible ways:
+
+
+(1) set a default dev->id value during init time.  Either directly via dev->id,
+maybe a new qdev_new() parameter, maybe an object_property_set_default() thing.
+Users then will override it (or not) and, during this process, we can't leak stuff.
+During realize() we'll re-read dev->id and use it, accepting that it can be
+something the user set;
+
+(2) never set dev->id during init, i.e. assume that users will most likely set it via
+command line.  During realize() check if dev->id is already set before clobbering it.
+This looks like is already being done in the spapr/s390x examples you mentioned below.
+
+
+(2) is easier to implement but (1) seems like a better long term solution that is
+more robust than having to remember to always check dev->id before setting it.
+
+
+As for the potential duplicate id instances we have, I've noticed a few of them
+myself throughout the years.  Would be nice if we could avoid that but I don't
+know how much effort would take to purge all these existing duplicated instances.
+
 
 Thanks,
-Narayana Murty.
+Daniel
 
-On 18/12/26 12:25 PM, Shivaprasad G Bhat wrote:
 > 
+> We have quite a few of these.
 > 
-> On 12/15/26 6:42 PM, Narayana Murty N wrote:
->> Enhanced Error Handling (EEH) is an existing POWER platform feature
->> for detecting, isolating and recovering from PCI errors. EEH operates
->> at the Partitionable Endpoint (PE) level, where a PE represents an
->> isolation domain that may contain one or more PCI devices or functions.
->>
->> Unlike PCIe AER, which provides standardized PCIe error reporting,
->> EEH provides platform-specific error isolation and recovery through
->> firmware interfaces, RTAS on pSeries and OPAL on PowerNV.
->>
->> For VFIO passthrough devices in a pSeries guest, the guest EEH
->> subsystem drives recovery through RTAS (Run-Time Abstraction Services)
->> calls. QEMU implements these RTAS services and forwards the recovery
->> requests to the host through the existing VFIO EEH PE operations.
->> The guest device driver participates in recovery through the standard
->> PCI error recovery callbacks.
->>
->> The Linux EEH documentation [1], PCI error recovery documentation [2]
->> and QEMU sPAPR documentation [3][4] provide further details.
->>
->> This series addresses two issues in the existing sPAPR VFIO EEH
->> recovery path.
->>
->> 1. MSI-X shadow preservation:
->>
->> On pSeries, QEMU maintains the MSI-X messages programmed through
->> the ibm,change-msi RTAS call in its software shadow.
->>
->> The existing EEH pre-reset path calls msix_reset(), which clears
->> this state. Since the guest EEH recovery sequence does not necessarily
->> reissue ibm,change-msi, the MSI-X message address and data required
->> for interrupt restoration may be lost.
->>
->> Preserve the MSI-X shadow by clearing only MSI-X Enable through the
->> normal PCI configuration-write path.
->>
->> 2. BAR mmap handling across PE reset:
->>
->> For devices where the MSI-X table is excluded from direct mmap,
->> the BAR can be split into multiple mmap-backed subregions.
->>
->> Testing with a VFIO-passed-through BCM5719 device showed that
->> restoring direct BAR mmap access after VFIO_EEH_PE_CONFIGURE could
->> leave the device inaccessible again during guest driver resume,
->> while keeping BAR accesses on the VFIO region read/write path
->> allowed recovery to complete.
->>
->> The previous revision disabled these mmap subregions persistently,
->> but retained the underlying host mappings.
->>
->> Following Cédric's review, this revision releases the existing
->> BAR mappings instead of retaining them in a disabled state.
->> The VFIO region read/write path remains available, subject to
->> the device's recovery state.
->>
->> Direct BAR mmap access remains blocked for the lifetime of the
->> VFIO device object, as a safe mechanism for re-establishing the
->> mappings following EEH recovery has not yet been established.
->>
->> Relationship with generic VFIO PCI error recovery:
->>
->> Shameer's proposed VFIO PCI error recovery framework [5][6] introduces
->> host-driven PCI error recovery and recovery state notification to
->> userspace.
->>
->> The existing sPAPR EEH mechanism already provides platform-specific
->> error isolation and guest-driven recovery through VFIO EEH PE
->> operations and RTAS interfaces.
->>
->> The subsequent RFC v3 [7] also excludes EEH-enabled configurations
->> because their recovery callbacks do not provide the locking guarantees
->> required by the proposed recovery implementation.
->>
->> This series is therefore intended to fix MSI-X shadow and BAR mapping
->> handling within the existing sPAPR EEH recovery path, rather than
->> introduce another PCI error recovery mechanism.
->>
->> Patch organization:
->>
->> Patch 1 provides a generic VFIO helper to release and persistently
->> block direct BAR mappings.
->>
->> Patch 2 uses this helper in the existing sPAPR EEH pre-reset path
->> and preserves the MSI-X software shadow.
->>
->> Testing:
->>
->> The series was tested on both pSeries and PowerNV platforms with
->> VFIO-passed-through PCI devices in QEMU/KVM pSeries guests.
->>
->> 1. pSeries (POWER10)
->>
->>     Host platform: pSeries LPAR
->>     Processor: POWER10 (architected)
->>     Guest platform: pSeries
->>     PCI device: Broadcom BCM5719 Ethernet controller
->>     Guest driver: tg3
->>
->> Without the fixes, EEH recovery reports success for the passed-through
->> BCM5719 device, but the network interface fails to recover its link:
->>
->> <snip>
->>      EEH: Beginning: 'resume'
->>      PCI 0001:00:01.0#0001: EEH: Invoking tg3->resume()
->>      PCI 0001:00:01.0#0001: EEH: tg3 driver reports: 'none'
->>      EEH: Finished:'resume'
->>      EEH: Recovery successful.
->> # ethtool enP1p0s1 | grep Link
->>          Link detected: no
->> </snip>
->>
->> With the series applied, EEH recovery completes and the network
->> link is restored:
->>
->> <snip>
->>      EEH: Beginning: 'resume'
->>      PCI 0001:00:01.0#0001: EEH: Invoking tg3->resume()
->>      PCI 0001:00:01.0#0001: EEH: tg3 driver reports: 'none'
->>      EEH: Finished:'resume'
->>      EEH: Recovery successful.
->>      tg3 0001:00:01.0 enP1p0s1: Link is up at 1000 Mbps, full duplex
->>      tg3 0001:00:01.0 enP1p0s1: Flow control is on for TX and on for RX
->> # ethtool enP1p0s1 | grep Link
->>          Link detected: yes
->> </snip>
->>
->> 2. PowerNV
->>
->>     Host platform: PowerNV (POWER9)
->>     Guest platform: pSeries
->>     PCI device: VFIO-passed-through NVMe controller
->>     Guest driver: nvme
->>
->> An EEH error was injected on the host for the passed-through NVMe
->> device. The error was detected and recovery completed successfully.
->> Following recovery, the guest was able to resume filesystem mount
->> operations and successfully unmount the filesystem.
->>
+> Here's the one in hw/pci-bridge/pci_expander_bridge.c:
 > 
-> I see the patches recover the nvme card at L2 level running on both
-> pSeries and PowerNV after EEH.
+>      const char *dev_name = NULL;
+>      [...]
+>      if (dev->qdev.id && *dev->qdev.id) {
+>          dev_name = dev->qdev.id;
+>      }
 > 
-> Tested-by: Shivaprasad G Bhat <sbhat@linux.ibm.com>
+>      ds = qdev_new(type == CXL ? TYPE_PXB_CXL_HOST : TYPE_PXB_HOST);
+>      if (type == PCIE) {
+>          [...]
+>      } else if (type == CXL) {
+>          [...]
+>      } else {
+>          bus = pci_root_bus_new(ds, "pxb-internal", NULL, NULL, 0, TYPE_PXB_BUS);
+>          bds = qdev_new("pci-bridge");
+>          bds->id = g_strdup(dev_name);
+>          qdev_prop_set_uint8(bds, PCI_BRIDGE_DEV_PROP_CHASSIS_NR, pxb->bus_nr);
+>          qdev_prop_set_bit(bds, PCI_BRIDGE_DEV_PROP_SHPC, false);
 > 
-> Thanks,
-> Shivaprasad
+> No leak, because bds->id is still null: @bds is freshly initialzied, and
+> @id is not settable with -global.
 > 
+> However, this results in two devices with the same ID!  info qtree shows
+> them:
+> 
+>      $ qemu-system-x86_64 -nodefaults -display none -S -monitor stdio -device pxb,id=DUPLICATE_ID,bus_nr=1
+>      QEMU 11.2.50 monitor - type 'help' for more information
+>      (qemu) info qtree
+>      bus: main-system-bus
+>        type System
+>        dev: pxb-host, id ""
+>          x-config-reg-migration-enabled = true
+>          bypass-iommu = false
+>          bus: pxb-internal
+>            type pxb-bus
+> --->      dev: pci-bridge, id "DUPLICATE_ID"
+>              chassis_nr = 1 (0x1)
+>              [...]
+>              busnr = 1 (0x1)
+>              class PCI bridge, addr 01:00.0, pci id 1b36:0001 (sub 0000:0000)
+>              bus: DUPLICATE_ID
+>                type PCI
+>        [...]
+>        dev: i440FX-pcihost, id ""
+>          pci-hole64-size = 2147483648 (2 GiB)
+>          below-4g-mem-size = 134217728 (128 MiB)
+>          above-4g-mem-size = 0 (0 B)
+>          x-pci-hole64-fix = true
+>          pci-type = "i440FX"
+>          x-config-reg-migration-enabled = true
+>          bypass-iommu = false
+>          bus: pci.0
+>            type PCI
+> --->      dev: pxb, id "DUPLICATE_ID"
+>              bus_nr = 1 (0x1)
+>              [...]
+>              busnr = 0 (0x0)
+>              class Host bridge, addr 00:02.0, pci id 1b36:0009 (sub 1af4:1100)
+>            [...]
+>        [...]
+> 
+> There's also a qbus with this same ID, which I don't like, but that
+> isn't wrong.
+> 
+> Here's the one in hw/arm/virt.c:
+> 
+>      dev = qdev_new(TYPE_PLATFORM_BUS_DEVICE);
+>      dev->id = g_strdup(TYPE_PLATFORM_BUS_DEVICE);
+> 
+> Again no leak, because dev->id is still null.
+> 
+> However, if the user picks the same ID somehow, we again get two devices
+> with the same ID:
+> 
+>      $ qemu-system-aarch64 -nodefaults -display none -S -M virt -monitor stdio -device edu,id=platform-bus-device
+>      QEMU 11.2.50 monitor - type 'help' for more information
+>      (qemu) info qtree
+>      bus: main-system-bus
+>        type System
+> --->  dev: platform-bus-device, id "platform-bus-device"
+>          gpio-out "sysbus-irq" 64
+>          num_irqs = 64 (0x40)
+>          mmio_size = 33554432 (0x2000000)
+>          mmio ffffffffffffffff/0000000002000000
+>        [...]
+>        dev: gpex-pcihost, id ""
+>          [...]
+>          bus: pcie.0
+>            type PCIE
+> --->      dev: edu, id "platform-bus-device"
+>              addr = 01.0
+>              [...]
+>            [...]
+>        [...]
+> 
+> Another one in hw/arm/npcm8xx.c:
+> 
+>      for (i = 0; i < ARRAY_SIZE(s->smbus); i++) {
+>          object_initialize_child(obj, "smbus[*]", &s->smbus[i],
+>                                  TYPE_NPCM7XX_SMBUS);
+>          DEVICE(&s->smbus[i])->id = g_strdup_printf("smbus[%d]", i);
+>      }
+> 
+> Likewise.
+> 
+> And another one in hw/loongarch/virt.c:
+> 
+>      dev = qdev_new(TYPE_PLATFORM_BUS_DEVICE);
+>      dev->id = g_strdup(TYPE_PLATFORM_BUS_DEVICE);
+> 
+> Likewise.
+> 
+> And another one in hw/pci-host/astro.c:
+> 
+>      dev = qdev_new(TYPE_ELROY_PCI_HOST_BRIDGE);
+>      dev->id = g_strdup_printf("elroy%d", num);
+> 
+> Likewise.
+> 
+> And another one in hw/ppc/e500.c:
+> 
+>      dev = qdev_new(TYPE_PLATFORM_BUS_DEVICE);
+>      dev->id = g_strdup(TYPE_PLATFORM_BUS_DEVICE);
+> 
+> Likewise.
+> 
+> And another one in hw/riscv/device-common.c:
+> 
+>      dev = qdev_new(TYPE_PLATFORM_BUS_DEVICE);
+>      dev->id = g_strdup(TYPE_PLATFORM_BUS_DEVICE);
+> 
+> Likewise.
+> 
+> And another two in hw/sh4/sh7750.c:
+> 
+>      dev = qdev_new(TYPE_SH_SERIAL);
+>      dev->id = g_strdup("sci");
+>      [...]
+>      dev = qdev_new(TYPE_SH_SERIAL);
+>      dev->id = g_strdup("scif");
+> 
+> Likewise.
+> 
+> And another one in hw/ppc/spapr_vio.c:
+> 
+>      if (!dev->qdev.id) {
+>          id = spapr_vio_get_dev_name(DEVICE(dev));
+>          dev->qdev.id = id;
+>      }
+> 
+> No leak, because of the guard.
+> 
+> And another one in hw/s390x/s390-pci-bus.c:
+> 
+>          if (!dev->id) {
+>              /* In the case the PCI device does not define an id */
+>              /* we generate one based on the PCI address         */
+>              dev->id = g_strdup_printf("auto_%02x:%02x.%01x",
+>                                        pci_dev_bus_num(pdev),
+>                                        PCI_SLOT(pdev->devfn),
+>                                        PCI_FUNC(pdev->devfn));
+>          }
+> 
+> Likewise.
+> 
+> And another one in hw/riscv/riscv-iommu-pci.c:
+> 
+>      /* Set device id for trace / debug */
+>      DEVICE(iommu)->id = g_strdup_printf("%02x:%02x.%01x",
+>          pci_dev_bus_num(dev), PCI_SLOT(dev->devfn), PCI_FUNC(dev->devfn));
+> 
+> I think s->iommu.parent_obj.id is still null here, so no leak, only name
+> space intrusion.
+> 
+> Thoughts?
 
 
