@@ -1,110 +1,59 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E141606A334
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 12:32:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 705AA606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 12:37:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HkixlBJX
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=tIV3kLSW
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfz2i-0002X3-Hw; Tue, 22 Dec 2026 07:32:36 -0500
+	id 1xfz7O-00045r-Nr; Tue, 22 Dec 2026 07:37:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xfz2b-0002WE-RZ
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 07:32:32 -0500
-Received: from mail-ej1-x62b.google.com ([2a00:1450:4864:20::62b])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xfz2Z-0006UC-Pd
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 07:32:29 -0500
-Received: by mail-ej1-x62b.google.com with SMTP id
- a640c23a62f3a-c566eb60272so129736866b.1
- for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 04:32:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797942746; cv=none;
- d=google.com; s=arc-20260327;
- b=ipvnX6vESzbbkwlviHlJDD4hhWRWjZDJWD0lJttyMZHvhoZ+n4enLgPxbUAYd8ZTsE
- 5+UWuqtufbKcM20zlz0BD8Vl7Qq6syNxBU40N7DbH3Xuofw4cC92uhoo5lyUNRHd5XOM
- FseP6TBVNzB6kzuzErBEJU59spgQwhxrUKAKvfNtPGb1vULqAG1FCkk3ABSddHsQTHiT
- ZlZryA4Zp4FMqEZit2vAWA5E1GU7gniD8yLv7E9FRzVDtZZIrbTPnInwdA4cmXSpjPg9
- 0xFRM3G/StWb5bzKl4QxaaZ2o4iCahSCLxFKfvxwNHVnmHOANHpu+EnzcOl25/pA9Cqc
- aE1A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=kRLKhY+goO9ovHaKAtHZ5Gs5pA5dNokkEckBaoGS6dg=;
- fh=CBZjuQq/f3NuEOsaT88VtgRPgjAJjDDmrXZijYplpf8=;
- b=MDAJNsvrQkyrgV/o6a0bBQYWm03CCyrB6fiYweZtFYDRjLVpbPs5SM9LiTUqas/V/U
- z7z6ZV1jZi3gvQSE73vtBrIM3NGn8px+dP/1NfeOYiJqCFP6spyy0u5rnh8HYl0+i9Rd
- QgOve9Kv1bj3QiINabJUCeN7Fx7efamkA23KCfuFoV0ieZ2sXzwkig6xdPUlkEzmrUUx
- OzLMlRoK/6bNrRkrurh+nYPC8yWl/44bns5cA+DYcHB4uiEJsGXj3z576to6n4y4ufKg
- BtoM8CPIsW9nXAFG+a/yeAiCT6StV64soJy3pCfGjtLn0NbzZjLti8hrvg2FT3AqW8Y5
- xfmA==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797942746; x=1798547546; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=kRLKhY+goO9ovHaKAtHZ5Gs5pA5dNokkEckBaoGS6dg=;
- b=HkixlBJXadX1B99vwQV73RD+5PwyAbCFaF0INrnAdP4zLnAQXdidXw2D8mzA1aswfU
- JP1+srEUjOst5GO6uVQ4eNOI64bhZY8tRASeYnaG6dEygHhPtX/eXf5t35Zk+aL1xlLt
- 1tZA2mn4Sao/7Gv0Bk1bt8egNSXLISIAPdii5Kua2J9puG6HEjlx+eFTiWHWzGjmbe1K
- CHN4YS3svWu4DOBmpzzz3DT+7v+D2hum/x87i7CJOp83YCe2IjVnRV7t7z3ELdtQ7FEc
- j5ARJmoIN4THauFGBe15qzC7X43eiQJhKVy1s5NGIrU5rjVnalOEgcT4zI97sDr4iLhv
- bqHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797942746; x=1798547546;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=kRLKhY+goO9ovHaKAtHZ5Gs5pA5dNokkEckBaoGS6dg=;
- b=0TFC5VWhWnzxg5a6GkiLQGSZ+F22L+8W0cAmgGFlRbFakfYEgAiHssvlRxJ1KhluMi
- sWPbC0U8G03GIH2qMZ2PvwUy9lBBB4WcqfMbMJkeVq4RIIomQ6Z4YkeDiHgQ9b+wQfqq
- KdEcZ0+uWdTDbfKrLgtYFoQzzB1vefLD/OBNtjFVf0hRGBvTvGHMTh30ezMqbMknuzXg
- n3FoLhFPK+Q9i2aB8KWqwUHvhKEwEiDkBCZNg/AEKTnqd9KMMYG01n3YBEkHsAmnpvqN
- C3a9fqB86VfuL48lq0fVqjvmhbhiDLQZ7yOM2xvG+pX3CJ/bWc6WjInDtA7TIiwExDTn
- OQ4g==
-X-Gm-Message-State: AB4q+uFnpxI3uzcn0YwgV0/jkxrkdn+OvKgWERszqlujwsRoAn5TJOYt
- mJr6tS7quUItaVmmD8w0fF+K/C8f/cldi2Z+1VSVMN6BJ5uioCSZdzqj9BZxXeL8kPETMh41klQ
- VFGlkQf5GTzRhIQxgTDhhahrJZyKthc8=
-X-Gm-Gg: AZFdTZch+MAq7Eo7Cum/Nz2Krga/7s+Rhqo/zWWuVZEwr/Px0Iw63creh1Lx6ZQ5AZj
- lAiBdWy/0s436Allp07zkla6ttszrbPJW6Cdr6ANKRP5HUz5rHNOa6oK7Z4JQhDft5+SyCYHIG3
- q4PNEH7SzcegtyctxfeUuhuXi8YaminieswRY6Dlu2dp3ExJpAIXps3KTeK8gatuOt4oCQd9FFk
- IykebvWUtZmkVP7QqXROnjXXzBMiyHwrqwyVzeoZ3CCetFKUrQEtmy7ivYeXSBySffXg5KvR2UL
- EqNx/1auherdl5bojviGbuCtGGsM7KlZYH0EppR/m14iSoen3pTQRtXNW9uYZ26IE0sq181A6sY
- 2vhxnnp0F1+KY2/3LPOq+hEjQw03+6XaXZkuBNblKIEQX/fjIyxiF9xW9aNY1r0PDpjBCwWzNTh
- yytKO4g8U8hnVim1h7+4GxTYZnovZ1paE=
-X-Received: by 2002:a17:907:7294:b0:c59:9d34:64ac with SMTP id
- a640c23a62f3a-c59ea81a045mr131064066b.33.1797942745646; Tue, 22 Dec 2026
- 04:32:25 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
+ id 1xfz7N-00044a-0n; Tue, 22 Dec 2026 07:37:25 -0500
+Received: from isrv.corpit.ru ([212.248.84.144])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
+ id 1xfz7K-0002xE-6s; Tue, 22 Dec 2026 07:37:24 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
+ t=1797943039; bh=AXxRiJNXLn1weipVFzJhf9Ium4+0w+EyOCExElWxoA0=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To;
+ b=tIV3kLSWqytXLl6zPJpsRYHNb9JTiBHgNy0KVwkU2i7vq0EX2Bxneh9kcsk2HDEJc
+ xgzm0nSfryWiY01hZrPY1K1nAqT7w/qV0zx365wAFUAcy7xgmoMHFPzne3EcLYRU+S
+ RoMfRTq3VcO6IPu/wN7XgyWm/4WBkBtJPwXSubNMNVOEsSLI2jvc4pkng/RAnaT55S
+ pK96UuONLStBKFivbOFWExgwAIRRHFYMKNR3m0m/IssBE/WTBnafhYpXUUAlRhPmR4
+ /Vtt4jH9RBX8A3UXKxFuX5boOFgp9LOx04DtIDCTLjWw+8sJOOn+IUHCIaG+EngbLY
+ 5xrzSHpN6bSUA==
+Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
+ by isrv.corpit.ru (Postfix) with ESMTP id 67AFA1F2625;
+ Tue, 22 Dec 2026 15:37:19 +0300 (MSK)
+Received: from [192.168.177.130] (mjt.wg.tls.msk.ru [192.168.177.130])
+ by tsrv.corpit.ru (Postfix) with ESMTP id 592D347E430;
+ Tue, 22 Dec 2026 15:37:19 +0300 (MSK)
+Message-ID: <b4848d71-6d42-4a98-a6ec-f8503899ff85@tls.msk.ru>
+Date: Tue, 22 Dec 2026 15:37:19 +0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261222-pca954x-id-leak-v1-1-23a982a0e96b@gmail.com>
- <871p79y8vw.fsf@pond.sub.org>
-In-Reply-To: <871p79y8vw.fsf@pond.sub.org>
-From: =?UTF-8?Q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Tue, 22 Dec 2026 06:32:12 -0600
-X-Gm-Features: Aa3M54qHEgyxqdfp42_qF6EHKiroFp9yJ0Qjrg73HOqP_oZANHlY88L8nRt0tvA
-Message-ID: <CAHDi9to23FmjgpFRoRztBEiZE7UTEmOERz0pbAjBOxytqBNGtg@mail.gmail.com>
-Subject: Re: [PATCH] hw/i2c: pca954x: do not overwrite DeviceState::id in
- realize
-To: Markus Armbruster <armbru@pond.sub.org>
-Cc: qemu-devel@nongnu.org, Patrick Leis <venture@google.com>,
- emmanuel.blot@free.fr
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2a00:1450:4864:20::62b;
- envelope-from=aleszlucero@gmail.com; helo=mail-ej1-x62b.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PULL 00/91] riscv-to-apply queue
+To: alistair23@gmail.com, qemu-devel@nongnu.org
+Cc: Alistair Francis <alistair.francis@wdc.com>,
+ QEMU Stable <qemu-stable@nongnu.org>
+References: <20261222005122.284896-1-alistair.francis@wdc.com>
+Content-Language: en-US, ru-RU
+From: Michael Tokarev <mjt@tls.msk.ru>
+In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
+ helo=isrv.corpit.ru
+X-Spam_score_int: -19
+X-Spam_score: -2.0
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -117,135 +66,192 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Markus
+On 12/22/26 03:49, alistair23@gmail.com wrote:
 
-Thanks for the review :)
+> RISC-V PR for 12
+> 
+> * Honor MSI vector masksin IOMMU
+> * Use improve performance of vsetivli exits
+> * Handle SBI console backend failures
+> * Fix Xilinx AXI DMA and Ethernet
+> * Add SBI STA register sync and migration support
+> * Describe only the PLIC contexts that exist
+> * Add in-kernel irqchips save and restore function support
+> * Boot the K230 from qemu-machine-images
+> * Translate MSI addresses through the IOMMU
+> * Save ELP in MPELP for NMIE=0 exceptions
+> * Apply pointer masking to SSPUSH/SSPOPCHK
+> * Report WRS.NTO opcode in tval on illegal instruction
+> * AIA mode is an uint32_t
+> * riscv-server-ref refinements
+> * Make mstatush.MPELP writable
+> * Change mstatus bits to read-only based on modes
+> * Fix hideleg write masks
+> * Raise access fault for Zicbom MMIO-like accesses
+> * Fix msicfgaddrH in split mode
+> * Keep cycle overflow deadlines in virtual nanoseconds
+> * A large collection of Gitlab issue fixes
+> * Add the RCPU to Tenstorrent Atlantis
+> * Limit SBI DBCN transfers to 4 KiB
+> * Only save vmstate_debug when TCG is enabled
+> * Preserve interrupt-pending state under qtest
+> * Add SiFive S7-AD CPU model
+> * Add K230 DWC SSI Standard PIO support
+> * Reject shadow-stack accesses in Bare mode
+> * Improve performance of vsetvli
+> * Generate access fault if sc comparison fails
+> * Fix WPRI handling in mhpmevent CSRs
+> * Fix exception handling for SIREG2-SIREG6 accesses
 
-Looking closer at the git history, the "name" property and the d->id
-override were actually introduced in commit 29770e09e4c8 ("hw/i2c:
-Enable an id for the pca954x devices", which is also the commit my
-Fixes tag should reference instead of 065177eeceff) as a custom way to
-distinguish multiple pca954x instances behind a bus instead of using
-the standard qdev "id" property.
+ From this large patch set, with a lot of fixes all over, only
 
-I checked the tree and found no boards, tests, or documentation in docs/
-using "name" on pca9546/pca9548. Since it unconditionally overwrote
-DeviceState::id leaking the user-provided ID and breaking standard id=3D
-lookup whenever instantiated via -device or device_add, dropping it
-directly seemed reasonable.
+  88/91 target/riscv: Generate access fault if sc comparison fails
 
-If you think we should document its removal for external users, I can
-send a v2 adding an entry to docs/about/removed-features.rst
-(and fixing the Fixes: tag).
+is Cc'ed to qemu-stable.  Are the other fixes not worh picking up,
+or not needed, for the stable qemu series (10.0.x, 11.1.x, 11.2.x)?
 
-https://lore.kernel.org/qemu-devel/20230322172136.48010-1-venture@google.co=
-m/
+Thanks,
 
-Best regards,
-Alejandro Lucero
+/mjt
 
-El mar, 22 dic 2026 a la(s) 3:14=E2=80=AFa.m., Markus Armbruster
-(armbru@pond.sub.org) escribi=C3=B3:
->
-> Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com> writes:
->
-> > DeviceState::id is owned by qdev_set_id() and freed in device_finalize(=
-).
-> > Overwriting d->id unconditionally in pca954x_realize() leaks the
->
-> Owww!
->
-> > previously allocated ID string whenever the device is instantiated via
-> > -device or device_add with an explicit id, and breaks QOM/qdev ID
-> > lookup.
-> >
-> > Drop the manual d->id assignment along with the unused "name" property.
->
-> The property is part of the external interface, which makes this an
-> incompatible change.  Do we care?  Do we need a release note?
->
-> > Fixes: 065177eeceff ("hw/i2c: add pca954x i2c-mux switch")
-> > Signed-off-by: Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.c=
-om>
-> > ---
-> >  hw/i2c/i2c_mux_pca954x.c | 15 ---------------
-> >  1 file changed, 15 deletions(-)
-> >
-> > diff --git a/hw/i2c/i2c_mux_pca954x.c b/hw/i2c/i2c_mux_pca954x.c
-> > index 597e57d99a..5c517a9ac8 100644
-> > --- a/hw/i2c/i2c_mux_pca954x.c
-> > +++ b/hw/i2c/i2c_mux_pca954x.c
-> > @@ -27,7 +27,6 @@
-> >  #include "hw/i2c/smbus_slave.h"
-> >  #include "hw/core/irq.h"
-> >  #include "hw/core/qdev.h"
-> > -#include "hw/core/qdev-properties.h"
-> >  #include "migration/vmstate.h"
-> >  #include "qemu/log.h"
-> >  #include "qemu/queue.h"
-> > @@ -56,8 +55,6 @@ typedef struct Pca954xState {
-> >
-> >      bool enabled[PCA9548_CHANNEL_COUNT];
-> >      I2CBus *bus[PCA9548_CHANNEL_COUNT];
-> > -
-> > -    char *name;
-> >  } Pca954xState;
-> >
-> >  /*
-> > @@ -240,12 +237,6 @@ static void pca954x_realize(DeviceState *dev, Erro=
-r **errp)
-> >  {
-> >      Pca954xState *s =3D PCA954X(dev);
-> >      Pca954xClass *c =3D PCA954X_GET_CLASS(dev);
-> > -    DeviceState *d =3D DEVICE(s);
-> > -    if (s->name) {
-> > -        d->id =3D g_strdup(s->name);
-> > -    } else {
-> > -        d->id =3D g_strdup_printf("pca954x[%x]", s->parent.i2c.address=
-);
-> > -    }
-> >
-> >      if (c->has_irq) {
-> >          /* One INTn input per channel, plus the shared INT output. */
-> > @@ -293,10 +284,6 @@ static const VMStateDescription vmstate_pca954x =
-=3D {
-> >      },
-> >  };
-> >
-> > -static const Property pca954x_props[] =3D {
-> > -    DEFINE_PROP_STRING("name", Pca954xState, name),
-> > -};
-> > -
-> >  static void pca954x_class_init(ObjectClass *klass, const void *data)
-> >  {
-> >      I2CSlaveClass *sc =3D I2C_SLAVE_CLASS(klass);
-> > @@ -314,8 +301,6 @@ static void pca954x_class_init(ObjectClass *klass, =
-const void *data)
-> >
-> >      k->write_data =3D pca954x_write_data;
-> >      k->receive_byte =3D pca954x_read_byte;
-> > -
-> > -    device_class_set_props(dc, pca954x_props);
-> >  }
-> >
-> >  static const TypeInfo pca954x_info[] =3D {
->
-> Patch appears to do what the commit message says.
->
-> >
-> > ---
-> > base-commit: 34357643d9e3df619d5b087dad8220b785fc0eed
-> > change-id: 20261222-pca954x-id-leak-76f87a53e9f3
-> >
-> > Best regards,
-> > --
-> > Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com>
+> ----------------------------------------------------------------
+> Alistair Francis (2):
+>        target/riscv: Generate access fault if sc comparison fails
+>        tests/tcg/riscv64: Add a sc.w and lr.w test case
+> 
+> BillXiang (1):
+>        hw/intc/aplic: Fix msicfgaddrH in split mode
+> 
+> Chao Liu (2):
+>        tests/functional/riscv64: boot K230 from qemu-machine-images
+>        docs/system/riscv: simplify the K230 U-Boot boot flow
+> 
+> Christian S. Lima (2):
+>        target/riscv: change mstatus bits for read-only if S or U unsupported
+>        target/riscv: make mstatus.SPELP read-only when S-mode is not present
+> 
+> Daniel Henrique Barboza (35):
+>        hw/riscv: allow machines to set 'hpm-counters' for riscv-iommu-sys
+>        hw/riscv: make UART FDT helper consider baud rate
+>        hw/riscv/server_platform_ref: fix UART baud rate
+>        hw/riscv/virt.c: fix base baud in serial_mm_init()
+>        MAINTAINERS: add contact for the RISC-V server-ref machine
+>        target/riscv: make mstatush.MPELP writable
+>        target/riscv: fix hideleg write masks
+>        target/riscv: make pmpcfg R=0|W=1 bit combo reserved
+>        target/riscv/tcg/op_helper: avoid env_archcpu() to access cbom_blocksize
+>        target/riscv: do not write SXL < UXL
+>        target/riscv: avoid amocas.* x0 clobbering
+>        target/riscv/tcg/csr: filter bits when r/w HVIP(H)
+>        target/riscv: fix hedeleg writable mask
+>        target/riscv: clear hgatp bits from write mask
+>        target/riscv: allow hvip.VSTIP writes when (m|h)envcfg.STCE is set
+>        target/riscv: allow zicbo insns to run without RVS
+>        target/riscv: filter out reserved (m|h)envcfg.CBIE value
+>        target/riscv: sanitize mnstatus.MNPP field
+>        target/riscv: do not write RVG in misa CSR
+>        target/riscv: do not clear mstatush after mstatus write
+>        target/riscv: clear mstatus.MIE if mstatush.MDT is set
+>        target/riscv/tcg/pmp.c: remove no-op in mseccfg_csr_write()
+>        target/riscv/tcg: refactor mseccfg_csr_write()
+>        target/riscv/tcg/csr.c: add mseccfgh CSR
+>        target/riscv/csr.c: make htinst writable
+>        target/riscv: do not write hstatus WPRI bits
+>        target/riscv/pmp.c: move pmpaddr read masking to pmpaddr_csr_read()
+>        target/riscv/tcg/pmp.c: mask WARL zero bits in pmpaddr_csr_write()
+>        target/riscv: remove fault_pte_addr from get_physical_address()
+>        target/riscv: check excp_cause before using env->guest_phys_fault_addr
+>        target/riscv/tcg/cpu_helper.c: set write_gva for EXCP_BREAKPOINT
+>        target/riscv/tcg: use 'write_gva' to write mstatus.GVA
+>        target/riscv/tcg: do not change hstatus/htinval/htinst in VS-mode traps
+>        target/riscv/tcg: check HENVCFG_(ADUE|PBMTE) for HLV and friends
+>        target/riscv: accept zfh and zvfh for fli.h
+> 
+> Dmitry Kokorev (2):
+>        target/riscv: fix WPRI handling in mhpmevent CSRs
+>        target/riscv: fix exception handling for SIREG2-SIREG6 accesses
+> 
+> Gary Zancanelli (1):
+>        target/riscv: Add SiFive S7-AD CPU model
+> 
+> Heinrich Schuchardt (1):
+>        target/riscv/kvm: aia mode is an uint32_t
+> 
+> Jay Chang (6):
+>        hw/dma/xilinx_axidma: Support 64-bit descriptor addressing in stream processing
+>        hw/dma/xilinx_axidma: Add 64-bit MMIO access support
+>        hw/dma/xilinx_axidma: Fix DMASR register handling
+>        hw/dma/xilinx_axidma: Reset both channels on DMACR_RESET
+>        hw/dma/xilinx_axidma: Don't start transfer on TAILDESC write when halted
+>        hw/net/xilinx_axienet: Fix packet double-buffering issue
+> 
+> Kangjie Huang (3):
+>        hw/ssi: Add Synopsys DWC SSI standard PIO controller
+>        hw/riscv/k230: Instantiate DWC SSI controllers and route IRQs to PLIC
+>        hw/riscv/k230: Attach a standard SPI NOR flash
+> 
+> Philippe Mathieu-Daudé (1):
+>        target/riscv: Keep cycle overflow deadlines in virtual nanoseconds
+> 
+> Portia Stephens (8):
+>        hw/riscv/atlantis: Update fdt functions to take generic parameters
+>        hw/riscv/atlantis: Move Ascalon into cluster struct
+>        hw/riscv/atlantis: Store Ascalon memory in cluster struct
+>        hw/riscv/atlantis: Create CPU cluster for Atlantis cpus
+>        target/riscv: Add Tenstorrent Real-time CPU
+>        hw/riscv/atlantis: Add the RCPU to the Atlantis SoC
+>        tests/functional/riscv64: Add RCPU to tt-atlantis tests
+>        docs/atlantis: Update Atlantis documentation to include the RCPU
+> 
+> Ralf Ramsauer (4):
+>        target/riscv: add riscv_cpu_has_supervisor_mode()
+>        hw/riscv/virt: only describe PLIC contexts that exist
+>        hw/riscv/sifive_u: derive PLIC contexts from the harts
+>        hw/riscv: share the PLIC interrupt cells between boards
+> 
+> Rishab Pradeep (2):
+>        target/riscv: Factor out pointer-masking address adjustment
+>        target/riscv: Apply pointer masking to SSPUSH/SSPOPCHK addresses
+> 
+> Tan Chi (1):
+>        target/riscv/kvm: Translate MSI addresses through the IOMMU
+> 
+> WX Chen (2):
+>        target/riscv: Use gen_goto_tb() for vsetivli exits
+>        target/riscv: use gen_goto_tb for vsetvli
+> 
+> Wang Yechao (6):
+>        target/riscv/kvm: Detect SBI STA extension support
+>        target/riscv/kvm: Sync SBI STA shmem registers with KVM
+>        target/riscv: Add SBI STA state to vmstate
+>        target/riscv: Fix incorrect MMU_USER_IDX value
+>        include/qemu/bitops: Move BITS_TO_U64S to bitops.h
+>        target/riscv: Only save vmstate_debug when TCG is enabled
+> 
+> Xuemei Liu (3):
+>        target/riscv/kvm: create kvm_riscv_aia_access_reg
+>        hw/intc/riscv_aplic: Add in-kernel aplic save and restore function
+>        hw/intc/imsic: Add in-kernel imsic save and restore function
+> 
+> Zephyr Li (6):
+>        hw/riscv/iommu-sys: honor MSI vector masks
+>        target/riscv/kvm: Handle SBI console backend failures
+>        target/riscv: save ELP in MPELP for NMIE=0 exceptions
+>        target/riscv: report WRS.NTO opcode in tval on illegal instruction
+>        target/riscv/kvm: Limit SBI DBCN transfers to 4 KiB
+>        target/riscv: Reject shadow-stack accesses in Bare mode
+> 
+> ZhengXiang Qin (1):
+>        target/riscv: raise access fault for Zicbom MMIO-like accesses
+> 
+> Zixin Wang (2):
+>        target/riscv: preserve interrupt-pending state under qtest
+>        tests/qtest: add a RISC-V mip regression test
 
