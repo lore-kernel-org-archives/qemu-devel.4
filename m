@@ -1,54 +1,55 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B0F4606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B97A606A31A
 	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 16:58:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=XUlMCrrT;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=siemens.com header.i=adrian.freihofer@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=MCpNo52p
+	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=ATfGY2G0;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=siemens.com header.i=adrian.freihofer@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=dCBy9U/f
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
 	 s=lists1p-gnu-org; h=From:To:In-Reply-To:References:MIME-Version:Subject:
-	Date; bh=O9aiEX9Mr66MAOl1W/OFVO35TxG/GDJqNIS2EwVHRpg=; b=XUlMCrrTSjrs4LBSOa32
-	xeQKcPVgcSqwjXSnllXQW1PmYNXOu+OhnOKJiZx/uiDFMq4eNzcjNrdH50NyAeAH8Eg0oVfqWqTgu
-	W8EYS6DZJtYd9cLUfERxC1eTAf38oLGBD93OHSyOHHwrUiia79GmXCiitf0Kmo5yo5miT7h1mTVno
-	iY4yKXuOnlG7MaHLRp8RjSPlV8W5CFTqgK+3PpMMJLe8HWiPho6kS8kRszg5YnkWJBdITz2lRE7/V
-	vj8FM+jtwg1VjgE52GINhLTza6RKa98AJwDdwMBrHl1FiM/3by8br/Gns4MwYQ4pdquGzpHURbJnZ
-	rFUifiD1iZkngw==;
+	Date; bh=6x0a22C+ZXUrRqiyaOxnHushN5+7Mh/4cCkHatwPhZ0=; b=ATfGY2G0mghpVJDFDWtD
+	+xS1DIuCz0XKW0PkfQ9tEznDxk3Kb/AizmChQFQYm4LedMizLU2itx/RTqDamP8TMBLhQ/Qxy+gwJ
+	F167zhSgYRUbRR/kJSaIngReVYhLsWGKzsNdgH8IAldXaSerxE2nP1cVrndmDPijna0xetTbJ4RK+
+	bZGx7oeUuydHgFynsJwVc3i9flmE16CKoI2dioXstt0SB0M6qCOozS5oBJGYGcOrV2WHWOatK7nUN
+	ABvuovrbwBru18EIE+YBlMz1exkk+Dp79DnGtq8k7xN9OCnHHsmQSjNnQBkHhUPbnc1k5mnr7tmEL
+	oO0Ga4+uhy0/TA==;
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xg3Be-0007V6-1R; Tue, 22 Dec 2026 11:58:06 -0500
+	id 1xg3Bf-0007WU-TO; Tue, 22 Dec 2026 11:58:10 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from
- <fm-1329275-202612221647544127dc0af900020764-zFzvTR@rts-flowmailer.siemens.com>)
- id 1xg3Ba-0007UN-J5
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 11:58:02 -0500
+ <fm-1329275-20261222164753f0e77d975500020769-bJQ_LT@rts-flowmailer.siemens.com>)
+ id 1xg3Bb-0007Uc-2T
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 11:58:04 -0500
 Received: from mta-64-227.siemens.flowmailer.net ([185.136.64.227])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from
- <fm-1329275-202612221647544127dc0af900020764-zFzvTR@rts-flowmailer.siemens.com>)
- id 1xg3BX-0004ye-10
- for qemu-devel@nongnu.org; Tue, 22 Dec 2026 11:58:01 -0500
+ <fm-1329275-20261222164753f0e77d975500020769-bJQ_LT@rts-flowmailer.siemens.com>)
+ id 1xg3BX-0004x2-3y
+ for qemu-devel@nongnu.org; Tue, 22 Dec 2026 11:58:02 -0500
 Received: by mta-64-227.siemens.flowmailer.net with ESMTPSA id
- 202612221647544127dc0af900020764 for <qemu-devel@nongnu.org>;
- Tue, 22 Dec 2026 17:47:54 +0100
+ 20261222164753f0e77d975500020769 for <qemu-devel@nongnu.org>;
+ Tue, 22 Dec 2026 17:47:53 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
  d=siemens.com; i=adrian.freihofer@siemens.com;
  h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=O9aiEX9Mr66MAOl1W/OFVO35TxG/GDJqNIS2EwVHRpg=;
- b=MCpNo52p5X6rFvWSRZnCo/BPdBkUl1q7Lt1hTQpfdUeSgq51w8EmK8pkfHwCaVLsycd4TK
- SMyR6wnTjkt88tLrk7V3K3rQ5z2nzkYoa9E7MSiBVr9aV1EeAQhULudJXV1On1uO+8huNdaK
- REugDwnmGB1o5YHQbYy6qHbcD3SZMiKt5UPqjn9WD1kL0d3F9JZlywVkxl3gcY5FAwwTLhCC
- ZGrUJ/5NKXKb6H29YP4TntZg5UpD9mO0RbsATt4/UtFDyxLFrjCnPoqsWSqhHHO26iQ2S/z2
- 5P0ivH3jUbK2qQy4mI1a2a+VkmpGA4sFw7MDp+DmDFLoyF1bvjGTkvuA==;
-Date: Tue, 22 Dec 2026 17:47:38 +0100
-Subject: [PATCH v4 09/18] net/slirp: keep track of active host forwarding rules
+ bh=6x0a22C+ZXUrRqiyaOxnHushN5+7Mh/4cCkHatwPhZ0=;
+ b=dCBy9U/f4aDcDg3etkiO1ZWFUsf/pCbQA1DXumngVyEnGh4o1Gbks7u2XrnjWs0JAeRlzD
+ dxVnYXCwVVik5SrslNNDVKomO9OYM57H2PCZA8yVtBhNyu3bO9yFeW/wTws/o4YPgISIa+s9
+ Sa0kJ2ZyOH/d/dyK74Qp6A8nGFSKd8u+WdL/PLYlZW5IEEpFZGrY+37PiiGYLZ8mbhBvAYM3
+ v/TobU4aqW06wEqoNbeiGnlYcLid9GxNAGAAbBrqJ46jGOImg5tF1xJr4/wYLwyuR8a/rL/Z
+ HXCDiMxsB+Rpca2fJZgYoQBQZ+bDBBTU1IH7IYefl7ZbnYIO6YdiRk1Q==;
+Date: Tue, 22 Dec 2026 17:47:34 +0100
+Subject: [PATCH v4 05/18] net/slirp: remove a stale Unix socket only once
+ the rule is parsed
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-adrianf-netdev-user-hostfwd-v4-9-77945ac042d8@siemens.com>
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261222-adrianf-netdev-user-hostfwd-v4-5-77945ac042d8@siemens.com>
 References: <20261222-adrianf-netdev-user-hostfwd-v4-0-77945ac042d8@siemens.com>
 In-Reply-To: <20261222-adrianf-netdev-user-hostfwd-v4-0-77945ac042d8@siemens.com>
 To: qemu-devel@nongnu.org
@@ -59,11 +60,12 @@ Cc: Samuel Thibault <samuel.thibault@ens-lyon.org>,
  Thomas Huth <th.huth+qemu@posteo.eu>, 
  =?utf-8?q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>, 
  =?utf-8?q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>, 
+ =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>, 
  Adrian Freihofer <adrian.freihofer@siemens.com>
 X-Flowmailer-Platform: Siemens
 Feedback-ID: 519:519-1329275:519-21489:flowmailer
 Received-SPF: pass client-ip=185.136.64.227;
- envelope-from=fm-1329275-202612221647544127dc0af900020764-zFzvTR@rts-flowmailer.siemens.com;
+ envelope-from=fm-1329275-20261222164753f0e77d975500020769-bJQ_LT@rts-flowmailer.siemens.com;
  helo=mta-64-227.siemens.flowmailer.net
 X-Spam_score_int: -25
 X-Spam_score: -2.6
@@ -92,199 +94,78 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-libslirp does not provide a way to enumerate the host forwarding rules
-of a stack other than the human readable output of
-slirp_connection_info(). Management applications that need to know
-which rules are active, e.g. because they let QEMU fall back to another
-host port when the preferred one is in use, have to parse that text.
+slirp_hostfwd() checks for and removes an existing socket at the path of
+a Unix domain socket rule while it is still parsing the rule. So a
+stale socket is removed even if the rest of the rule turns out to be
+invalid, and the existence of a file that is not a socket is reported
+as a syntax error.
 
-Record every successfully added rule, from "-netdev user,hostfwd=..."
-as well as from "hostfwd_add", per stack, with the host address
-normalized. Remove the record again when the rule is removed.
+Do it right before setting up the rule with libslirp, once the whole
+rule has been parsed. A file that is not a socket is now reported as
+"Could not set up host forwarding rule '...': file exists and it's not
+unix socket" rather than as "Invalid host forwarding rule '...' (...)",
+and the message for a failing unlink() names the rule as well.
 
+This also prepares for splitting parsing from setting up rules: parsing
+will have no side effects.
+
+Reviewed-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 Signed-off-by: Adrian Freihofer <adrian.freihofer@siemens.com>
 ---
- net/slirp.c | 96 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 95 insertions(+), 1 deletion(-)
+ net/slirp.c | 33 +++++++++++++++++++++------------
+ 1 file changed, 21 insertions(+), 12 deletions(-)
 
 diff --git a/net/slirp.c b/net/slirp.c
-index 5bfe378b0f..eddcf5f9d6 100644
+index c998b49ff7..41ce8ee001 100644
 --- a/net/slirp.c
 +++ b/net/slirp.c
-@@ -44,7 +44,9 @@
- #include "system/system.h"
- #include "qemu/cutils.h"
- #include "qapi/error.h"
-+#include "qapi/clone-visitor.h"
- #include "qapi/qapi-commands-net.h"
-+#include "qapi/qapi-visit-net.h"
- #include "qobject/qdict.h"
- #include "util.h"
- #include "migration/register.h"
-@@ -99,6 +101,10 @@ typedef struct SlirpState {
-     gchar *smb_dir;
- #endif
-     GSList *fwd;
-+    /* active host forwarding rules, as NetdevUserHostFwd */
-+    GSList *hostfwds;
-+    /* guest address of host forwarding rules without one */
-+    struct in_addr vdhcp_start;
- } SlirpState;
+@@ -770,18 +770,6 @@ static int slirp_hostfwd(SlirpState *s, const char *redir_str, Error **errp)
+             goto fail_syntax;
+         }
  
- static struct slirp_config_str *slirp_configs;
-@@ -152,6 +158,8 @@ static void net_slirp_cleanup(NetClientState *nc)
-     SlirpState *s = DO_UPCAST(SlirpState, nc, nc);
- 
-     g_slist_free_full(s->fwd, slirp_free_fwd);
-+    g_slist_free_full(s->hostfwds,
-+                      (GDestroyNotify)qapi_free_NetdevUserHostFwd);
-     main_loop_poll_remove_notifier(&s->poll_notifier);
-     unregister_savevm(NULL, "slirp", s->slirp);
-     slirp_cleanup(s->slirp);
-@@ -657,6 +665,7 @@ static int net_slirp_init(NetClientState *peer, const char *model,
-     cfg.vdnssearch = dnssearch;
-     cfg.vdomainname = vdomainname;
-     s->slirp = slirp_new(&cfg, &slirp_cb, s);
-+    s->vdhcp_start = dhcp;
-     QTAILQ_INSERT_TAIL(&slirp_stacks, s, entry);
- 
-     /*
-@@ -939,6 +948,32 @@ static NetdevUserHostFwd *slirp_parse_hostfwd(const char *redir_str,
-     return NULL;
- }
+-        struct stat st;
+-        if (stat(buf, &st) == 0) {
+-            if (!S_ISSOCK(st.st_mode)) {
+-                fail_reason = "file exists and it's not unix socket";
+-                goto fail_syntax;
+-            }
+-
+-            if (unlink(buf) < 0) {
+-                error_setg_errno(errp, errno, "Failed to unlink '%s'", buf);
+-                return -1;
+-            }
+-        }
+         host_addr.un.sun_family = AF_UNIX;
+         memcpy(host_addr.un.sun_path, buf, path_len);
+         host_addr_size = sizeof(host_addr.un);
+@@ -832,6 +820,27 @@ static int slirp_hostfwd(SlirpState *s, const char *redir_str, Error **errp)
+     }
+     guest_addr.sin_port = htons(guest_port);
  
 +#if !defined(WIN32) && SLIRP_CHECK_VERSION(4, 7, 0)
-+static bool slirp_unix_hostfwd_in_use(const char *path, const struct stat *st)
-+{
-+    SlirpState *stack;
++    if (is_unix) {
++        struct stat st;
 +
-+    QTAILQ_FOREACH(stack, &slirp_stacks, entry) {
-+        for (GSList *e = stack->hostfwds; e; e = e->next) {
-+            NetdevUserHostFwd *rule = e->data;
-+            const char *other;
-+            struct stat sb;
-+
-+            if (rule->host->type != SOCKET_ADDRESS_TYPE_UNIX) {
-+                continue;
++        if (stat(host_addr.un.sun_path, &st) == 0) {
++            if (!S_ISSOCK(st.st_mode)) {
++                error_setg(errp, "Could not set up host forwarding rule '%s': "
++                           "file exists and it's not unix socket", redir_str);
++                return -1;
 +            }
-+            other = rule->host->u.q_unix.path;
-+            if (!strcmp(other, path) ||
-+                (st && stat(other, &sb) == 0 &&
-+                 sb.st_dev == st->st_dev && sb.st_ino == st->st_ino)) {
-+                return true;
++            if (unlink(host_addr.un.sun_path) < 0) {
++                error_setg_errno(errp, errno,
++                                 "Could not set up host forwarding rule '%s': "
++                                 "Failed to unlink '%s'", redir_str,
++                                 host_addr.un.sun_path);
++                return -1;
 +            }
 +        }
 +    }
-+    return false;
-+}
 +#endif
 +
- static int slirp_add_hostfwd_rule(SlirpState *s, NetdevUserHostFwd *fwd,
-                                   Error **errp)
- {
-@@ -965,6 +1000,13 @@ static int slirp_add_hostfwd_rule(SlirpState *s, NetdevUserHostFwd *fwd,
-                    rule);
-         return -1;
-     }
-+    if (!guest_addr.sin_addr.s_addr) {
-+        /*
-+         * An empty guest address means the first DHCP address, as in
-+         * libslirp; resolve it here as well to record the effective address.
-+         */
-+        guest_addr.sin_addr = s->vdhcp_start;
-+    }
-     if (qemu_strtoui(fwd->guest->port, NULL, 10, &guest_port) ||
-         guest_port < 1 || guest_port > 65535) {
-         error_setg(errp, "Invalid host forwarding rule '%s': Bad guest port",
-@@ -976,8 +1018,15 @@ static int slirp_add_hostfwd_rule(SlirpState *s, NetdevUserHostFwd *fwd,
- #if !defined(WIN32) && SLIRP_CHECK_VERSION(4, 7, 0)
-     if (host_addr.sa.sa_family == AF_UNIX) {
-         struct stat st;
-+        bool exists = stat(host_addr.un.sun_path, &st) == 0;
- 
--        if (stat(host_addr.un.sun_path, &st) == 0) {
-+        if (slirp_unix_hostfwd_in_use(host_addr.un.sun_path,
-+                                      exists ? &st : NULL)) {
-+            error_setg(errp, "Unix forwarding socket '%s' already in use",
-+                       host_addr.un.sun_path);
-+            return -1;
-+        }
-+        if (exists) {
-             if (!S_ISSOCK(st.st_mode)) {
-                 error_setg(errp, "Could not set up host forwarding rule '%s': "
-                            "file exists and it's not unix socket", rule);
-@@ -1012,6 +1061,20 @@ static int slirp_add_hostfwd_rule(SlirpState *s, NetdevUserHostFwd *fwd,
-                          "Could not set up host forwarding rule '%s'", rule);
-         return -1;
-     }
-+
-+    fwd = QAPI_CLONE(NetdevUserHostFwd, fwd);
-+    fwd->has_protocol = true;
-+    g_free(fwd->guest->host);
-+    fwd->guest->host = g_strdup(inet_ntoa(guest_addr.sin_addr));
-+    g_free(fwd->guest->port);
-+    fwd->guest->port = g_strdup_printf("%u", guest_port);
-+    if (host_addr.sa.sa_family == AF_INET) {
-+        InetSocketAddress *inet = &fwd->host->u.inet;
-+
-+        g_free(inet->host);
-+        inet->host = g_strdup(inet_ntoa(host_addr.in.sin_addr));
-+    }
-+    s->hostfwds = g_slist_append(s->hostfwds, fwd);
-     return 0;
- }
- 
-@@ -1026,12 +1089,31 @@ static int slirp_hostfwd(SlirpState *s, const char *redir_str, Error **errp)
- }
- 
- #ifdef CONFIG_HMP
-+static bool slirp_hostfwd_host_equal(NetdevUserHostFwdProtocol protocol_a,
-+                                     SocketAddress *a,
-+                                     NetdevUserHostFwdProtocol protocol_b,
-+                                     SocketAddress *b)
-+{
-+    SlirpHostFwdAddr addr_a, addr_b;
-+    socklen_t len_a, len_b;
-+
-+    if (protocol_a != protocol_b ||
-+        slirp_hostfwd_host_to_sockaddr(protocol_a, a, &addr_a, &len_a,
-+                                       NULL) < 0 ||
-+        slirp_hostfwd_host_to_sockaddr(protocol_b, b, &addr_b, &len_b,
-+                                       NULL) < 0) {
-+        return false;
-+    }
-+    return len_a == len_b && !memcmp(&addr_a, &addr_b, len_a);
-+}
-+
- static int slirp_remove_hostfwd_rule(SlirpState *s,
-                                      NetdevUserHostFwdProtocol protocol,
-                                      SocketAddress *host, Error **errp)
- {
-     SlirpHostFwdAddr host_addr;
-     socklen_t host_addr_size;
-+    GSList *entry;
-     int err;
- 
-     if (slirp_hostfwd_host_to_sockaddr(protocol, host, &host_addr,
-@@ -1052,6 +1134,18 @@ static int slirp_remove_hostfwd_rule(SlirpState *s,
-         error_setg(errp, "host forwarding rule not found");
-         return -1;
-     }
-+
-+    for (entry = s->hostfwds; entry; entry = entry->next) {
-+        NetdevUserHostFwd *fwd = entry->data;
-+
-+        if (slirp_hostfwd_host_equal(fwd->protocol, fwd->host,
-+                                     protocol, host)) {
-+            s->hostfwds = g_slist_delete_link(s->hostfwds, entry);
-+            qapi_free_NetdevUserHostFwd(fwd);
-+            return 0;
-+        }
-+    }
-+    warn_report("removed host forwarding rule was not tracked");
-     return 0;
- }
- 
+     errno = 0;
+ #if SLIRP_CHECK_VERSION(4, 5, 0)
+     err = slirp_add_hostxfwd(s->slirp,
 
 -- 
 2.56.1
