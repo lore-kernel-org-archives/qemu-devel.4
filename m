@@ -1,90 +1,90 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0189E606A338
-	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 07:37:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8B75606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 07:37:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QCdeoDlK
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PAqiHRFN
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgGts-00043q-OE; Wed, 23 Dec 2026 02:36:40 -0500
+	id 1xgGtv-00044g-71; Wed, 23 Dec 2026 02:36:43 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xgGtq-000433-Fl
+ id 1xgGtq-00043D-RJ
  for qemu-devel@nongnu.org; Wed, 23 Dec 2026 02:36:38 -0500
-Received: from mail-pl1-x634.google.com ([2607:f8b0:4864:20::634])
+Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xgGto-00039q-25
+ id 1xgGto-0003Dv-EP
  for qemu-devel@nongnu.org; Wed, 23 Dec 2026 02:36:38 -0500
-Received: by mail-pl1-x634.google.com with SMTP id
- d9443c01a7336-2f717c96531so10571035ad.3
- for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 23:36:35 -0800 (PST)
+Received: by mail-pl1-x629.google.com with SMTP id
+ d9443c01a7336-2f596345d15so8897605ad.1
+ for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 23:36:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=gmail.com; s=20260707; t=1798011395; x=1798616195; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=y4qepC7abi3jhBVRbzVIe8AAGNnrsKpeClpRG6Pq+Rs=;
- b=QCdeoDlKU6CmOZnUPfV/zaM8YmVW6MR7QsQKAtHfZWU2TAGKZIeqMvD0o4yQzm29zQ
- vqtexuuHkRuELkw6tYQKSbqW7xpQ3HspYeHaaNgGk+4OxDGnLo/FaqqN0J2V20y8ihBi
- dTN4KeN/yyNZ80LpN6s3m/pCHvMksOEZvfZ4d+Wqu9zE0fNXhyWMBPFPysILoe45dt7C
- X9XZw01QjPVSoKCwsj/hdbAvel9j7mLHb+9QcyyrcKa8Tf89Vqq4E0TRW1aefLwYxtV+
- GE79gXgBkk/vQjuzvyOrnSplkG9+lui2sELZqVEq9mCNal4Rym4Prl8SStM7SognoGsS
- m5mQ==
+ bh=9djVh1uDwcvTdjDu+VJe509zggQy4XFs6vjZf1tGepE=;
+ b=PAqiHRFN6ZwMBlNVPkC2sw+QxMhMngXCY1U257fnMmk/8NAJfbeQjvTK55p9g3QWVR
+ QUQnH6HT42v85ANOSpSpfF9apVwDh5cdT2zd2MLHOEWNoRFsE7fp+Ao/OzCaM1UB+qek
+ Wk5fiZVXU/k1PfhugmtCu82vegv6VKY8y8lUKgeSIrM2vbiDWSeo415sGdGydgsDh8rB
+ dD6HGjPpJnDcfA6mN9tSbkEHghQoUbqy6iVGWNeJVtgNw9yBd9Y/oG0jwsOj+BvQ5ek5
+ shIvOr0OajdBEsQ1J2nDDyBqfqbgzTVbiTPG5AtARmgYSV7cnGu6kS36D7wvanCh6j6R
+ fpsA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20260707; t=1798011395; x=1798616195;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=y4qepC7abi3jhBVRbzVIe8AAGNnrsKpeClpRG6Pq+Rs=;
- b=WLVaPOyy/ESD98wvt+lSKj9qHOWeOx/Pl+Wx5Z02sLlqMvbkbiQw89FUL3GDQzkUNg
- yzYazuQubOzQ6+M6dOd2HHu31m5qWeDctbKqVQXu5lgfRtD0j1R+4qwHOWvZz1qpF4lR
- W1i2pw6Y918yp9RdWZRMEjOoK3Z1ZAB84vhRZWR+wzMpgXdaZU+LB99ziF2QeXMpRF6H
- 6HPNi/51shCyIKHkUN6qf91H1Cx9Bn/Hoc2aS6k8PnqJvvt72HPl6x1iskieD7i18O+v
- WjkeWDwccsmwGivO+6h4CFpMmgQZxrre6mXZqmpz3G7kQs3y9fgSzccx1wxBhYFNuDQJ
- 4S8w==
-X-Gm-Message-State: AB4q+uFlooXgqE0jws4PBa0C7ggaxrB97tx91geCjHcLxVoo9UHpbpAO
- fJv61orYaElnrSCBkRQfTL467mNmAS9IByw8e+cdvu24gJHBqvJl87dUNK+WmWBZ
-X-Gm-Gg: AZFdTZcsggocf+JheqCAn4OrhkdSiJEFcySN03+ANJRY4ZFgjrSGGFJes1d59qhTqjI
- aRTUgaZeYygyROnUvEk7epo/HVOVSstDCxGTxk8XBAj/NsWqBPjF0BbQ0asQdnXSP4xs8XCDzz9
- JcNjrhq2ZOmXuzXduPirkPmYXhmWpIxSFarMvwE6qsYMJPLfgqOqblA8nv6Cu06oUPVgquAxfNv
- bwpx9tjAnfK+oNzgkISItxUTVc0j877HciA2YrxxieF7wteYXniDL2p7/rOOh0AoUKbjzw5gh/X
- a3sNpYi1HlbCrrEZkYz9B9wUcGfrpk7WxJJjOpH3rpQdJzGk7gkurrdDyatn3BXTHYx/cKX4uUK
- Yy00yyj6COjFT04av+Xq0ONIdyNoIpNBjmBrrtEvvesMof+ZPwn+mzH3TITGSyi8oH0ZVAmaRYu
- 1YZ4ITyfnyOmq8usw4C2p3Z7sz39W+oTSfdVmn/3OJIZi8eX3pVEKnkZDoaurPC0PN6A3ilYelB
- mA8eSQ+kzTYmwJQImuvzZf2kZcxqqp+FzaGjAugdSFvY3vewfxtXb3Mn0i3+WeP4p4mnU7cQ4cN
- wTTyF78JJcvtwYVOK79HZVp0GnxuetKgQtVgkLTeXTNgRSfmxLDfU97ZWb+gK5sieLxqx94pWDC
- CBIFB0+/e88z0GRxjZ7ZbqODLr3NL4Fu5lJNjOqCTKRtxLLnT+UpbH/Snr0zlvZNrS3GVNHjLPg
- ==
-X-Received: by 2002:a17:903:191:b0:2e9:6788:9381 with SMTP id
- d9443c01a7336-2f771d456c8mr36139095ad.7.1798011394277; 
- Tue, 22 Dec 2026 23:36:34 -0800 (PST)
+ bh=9djVh1uDwcvTdjDu+VJe509zggQy4XFs6vjZf1tGepE=;
+ b=WgCFIzN9sz9uXkUf9NKfOA2hceHmN3pslLDA7cotsCG1snxtlIrBBiXKx5zDadgZIE
+ kcBX93z8qUxJEGIzjDwABpPwhvz6KXAv4H1Va1B6f5KL3xIjYl74k7BWP7uxUeV+anxk
+ G5Cp9RiktfuP0NDbsa7cUzvimv7DnBbcdT6mz4fg+JBAa+85J5AjifWtQLjjK9w9j/hn
+ ohSbsChcZdDzxv/lOfOiHTI4Avls4bqVW+BMw6XI4zh3MuZSOCgfPf3NnE8D7i6Xf+5f
+ CF3+qlhBDBjyawZWk15Yv3zAE4zBb0CpXaZLfsHF17qVExZdenS+AfVEuFjl/KttC+KU
+ xuKg==
+X-Gm-Message-State: AB4q+uGev39hHrIyKVmap92ufSsAhoh/1fiD0XLLoznCB0hDPNujyg/j
+ 1fwrGyFVTG5FPmsKasp/xSztfiRczOiBxS5fIkdoQf8fq50ppdKjsVmc
+X-Gm-Gg: AZFdTZcH4+jh1isa+92q/dipIk54P+cetggXDRggyY6OFc4/UxTK0zVGAz50+nYS2i2
+ E0NlO5g5TFng6YJU2g72lTgi5sFC1QIvcx5+LQUR13AqfHjZ/PN7kmmtsLpEyrWti6lbs70W/6b
+ Duxyf9opcmtJHeeQ39s6a47081iHer565NegvkowlEIsi+IuPLltP2CU7oLdj1yIGIkIaCk5Xz6
+ EhWnwvpoVLlWTiFDTM/yv1UZgLHQqqj6N740H8AIbJtsd4nDdc4J0edARazaRzy/dI2IBGhn48u
+ ahMvOpBh9FbbCJtzk8ETu7+Nnbbjgk3EpDyTMwwamqEHjmqhOA11MHZ9/GVKfXXwakU5nlOyH1H
+ XGG91v6F6+zDE1A5oj7nOLxBxJ/1kCoGRfITS6iF2+dgAiL6lbevp0kqczeZdPSnAwoUX3+mCVG
+ fHg9feXfYm5L8bGfcfzWJ2rkZ7yL92UlUblRynh3L438R+Juj+A31kh7MN0w0CahNSkXuB7hbv1
+ Pwoex7yBshm88JvyfJNEBHtN5yBiu33mYb6gppSTqnyAU3WCcGNtZbtdceJ3JpyIWc5qil7n3AC
+ ZxoMRC3AphR0NqFDyVHr5C4YEn49r+rwk3vP2DYIHIHRqW0vIUCcsFRDz454rLRH/AUQ1hhUnX/
+ WTVZvRrhJj+kL5WwW/Ske+rIp7sjzkwT7NES9p+dqN+GLXslVYuKo
+X-Received: by 2002:a17:902:f651:b0:2f7:6f39:8eaf with SMTP id
+ d9443c01a7336-2f7722fde78mr39360465ad.34.1798011395047; 
+ Tue, 22 Dec 2026 23:36:35 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f7882f4b09sm15894525ad.33.2026.12.22.23.36.33
+ d9443c01a7336-2f7882f4b09sm15894525ad.33.2026.12.22.23.36.34
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 23:36:33 -0800 (PST)
+ Tue, 22 Dec 2026 23:36:34 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Wed, 23 Dec 2026 07:36:24 +0000
-Subject: [PATCH 2/3] hw/virtio: validate indirect descriptor flags in packed VQ
+Date: Wed, 23 Dec 2026 07:36:25 +0000
+Subject: [PATCH 3/3] hw/virtio: check descriptor availability in packed
+ chain traversal
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261223-b4-virtio-fixes-v1-2-f488396448fa@gmail.com>
+Message-Id: <20261223-b4-virtio-fixes-v1-3-f488396448fa@gmail.com>
 References: <20261223-b4-virtio-fixes-v1-0-f488396448fa@gmail.com>
 In-Reply-To: <20261223-b4-virtio-fixes-v1-0-f488396448fa@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::634;
- envelope-from=aleszlucero@gmail.com; helo=mail-pl1-x634.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::629;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pl1-x629.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -111,75 +111,134 @@ X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Per OASIS VirtIO v1.2 section 2.8.7, a driver MUST NOT set both
-VIRTQ_DESC_F_INDIRECT and VIRTQ_DESC_F_NEXT in flags, and indirect
-descriptor table entries MUST NOT set VIRTQ_DESC_F_INDIRECT.
+When traversing a chained direct descriptor list in a packed virtqueue,
+virtqueue_packed_read_next_desc() advances the ring index and wraps
+around vq->vring.num without updating the wrap counter or verifying
+that the continuation descriptor is actually available for the current
+wrap phase.
 
-Reject outer descriptors combining VRING_DESC_F_INDIRECT with
-VRING_DESC_F_NEXT, as well as nested VRING_DESC_F_INDIRECT entries inside
-an indirect table, in both virtqueue_packed_get_avail_bytes() and
-virtqueue_packed_pop().
+Track the wrap counter across ring wrap in
+virtqueue_packed_read_next_desc() and verify is_desc_avail() on each
+continuation descriptor, reporting virtio_error() if an unavailable
+slot is encountered. Also handle VIRTQUEUE_READ_DESC_ERROR properly in
+virtqueue_packed_get_avail_bytes(), virtqueue_packed_pop(), and
+virtqueue_packed_drop_all().
 
 Buglink: https://gitlab.com/qemu-project/qemu/-/work_items/5234
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/virtio/virtio.c | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ hw/virtio/virtio.c | 31 ++++++++++++++++++++++++++++---
+ 1 file changed, 28 insertions(+), 3 deletions(-)
 
 diff --git a/hw/virtio/virtio.c b/hw/virtio/virtio.c
-index 2f1a6bee19..5c91dc1594 100644
+index 5c91dc1594..914ac1e25f 100644
 --- a/hw/virtio/virtio.c
 +++ b/hw/virtio/virtio.c
-@@ -1460,6 +1460,11 @@ static void virtqueue_packed_get_avail_bytes(VirtQueue *vq,
+@@ -1403,6 +1403,7 @@ static int virtqueue_packed_read_next_desc(VirtQueue *vq,
+                                            *desc_cache,
+                                            unsigned int max,
+                                            unsigned int *next,
++                                           bool *wrap_counter,
+                                            bool indirect)
+ {
+     /* If this descriptor says it doesn't chain, we're done. */
+@@ -1416,10 +1417,16 @@ static int virtqueue_packed_read_next_desc(VirtQueue *vq,
+             return VIRTQUEUE_READ_DESC_DONE;
+         } else {
+             (*next) -= vq->vring.num;
++            *wrap_counter ^= 1;
+         }
+     }
+ 
+     vring_packed_desc_read(vq->vdev, desc, desc_cache, *next, false);
++    if (!indirect && !is_desc_avail(desc->flags, *wrap_counter)) {
++        virtio_error(vq->vdev, "Desc next at %u is not available", *next);
++        return VIRTQUEUE_READ_DESC_ERROR;
++    }
++
+     return VIRTQUEUE_READ_DESC_MORE;
+ }
+ 
+@@ -1451,6 +1458,7 @@ static void virtqueue_packed_get_avail_bytes(VirtQueue *vq,
+         unsigned int i = idx;
+         int rc;
+         unsigned int max = vq->vring.num;
++        bool chain_wrap_counter = wrap_counter;
+ 
+         desc_cache = &caches->desc;
+ 
+@@ -1514,9 +1522,13 @@ static void virtqueue_packed_get_avail_bytes(VirtQueue *vq,
+             }
+ 
+             rc = virtqueue_packed_read_next_desc(vq, &desc, desc_cache, max,
+-                                                 &i, desc_cache ==
++                                                 &i, &chain_wrap_counter,
++                                                 desc_cache ==
+                                                  &indirect_desc_cache);
+         } while (rc == VIRTQUEUE_READ_DESC_MORE);
++        if (rc == VIRTQUEUE_READ_DESC_ERROR) {
++            goto err;
++        }
+ 
+         if (desc_cache == &indirect_desc_cache) {
+             address_space_cache_destroy(&indirect_desc_cache);
+@@ -1910,6 +1922,7 @@ static void *virtqueue_packed_pop(VirtQueue *vq, size_t sz)
+     VRingPackedDesc desc;
+     uint16_t id;
+     int rc;
++    bool wrap_counter;
+ 
+     address_space_cache_init_empty(&indirect_desc_cache);
+ 
+@@ -1929,6 +1942,7 @@ static void *virtqueue_packed_pop(VirtQueue *vq, size_t sz)
+     }
+ 
+     i = vq->last_avail_idx;
++    wrap_counter = vq->last_avail_wrap_counter;
+ 
+     caches = vring_get_region_caches(vq);
+     if (!caches) {
+@@ -2005,9 +2019,13 @@ static void *virtqueue_packed_pop(VirtQueue *vq, size_t sz)
          }
  
-         if (desc.flags & VRING_DESC_F_INDIRECT) {
-+            if (desc.flags & VRING_DESC_F_NEXT) {
-+                virtio_error(vdev, "Indirect descriptor with NEXT flag");
-+                goto err;
-+            }
-+
-             if (!desc.len || (desc.len % sizeof(VRingPackedDesc))) {
-                 virtio_error(vdev, "Invalid size for indirect buffer table");
-                 goto err;
-@@ -1487,6 +1492,12 @@ static void virtqueue_packed_get_avail_bytes(VirtQueue *vq,
+         rc = virtqueue_packed_read_next_desc(vq, &desc, desc_cache, max, &i,
++                                             &wrap_counter,
+                                              desc_cache ==
+                                              &indirect_desc_cache);
+     } while (rc == VIRTQUEUE_READ_DESC_MORE);
++    if (rc == VIRTQUEUE_READ_DESC_ERROR) {
++        goto err_undo_map;
++    }
+ 
+     if (desc_cache != &indirect_desc_cache) {
+         /* Buffer ID is included in the last descriptor in the list. */
+@@ -2091,6 +2109,8 @@ static unsigned int virtqueue_packed_drop_all(VirtQueue *vq)
+ 
+     while (vq->inuse < vq->vring.num) {
+         unsigned int idx = vq->last_avail_idx;
++        bool wrap_counter = vq->last_avail_wrap_counter;
++        int rc;
+         /*
+          * works similar to virtqueue_pop but does not map buffers
+          * and does not allocate any memory.
+@@ -2102,10 +2122,15 @@ static unsigned int virtqueue_packed_drop_all(VirtQueue *vq)
          }
- 
-         do {
-+            if (desc_cache == &indirect_desc_cache &&
-+                (desc.flags & VRING_DESC_F_INDIRECT)) {
-+                virtio_error(vdev, "Nested indirect descriptor");
-+                goto err;
-+            }
-+
-             /* If we've got too many, that implies a descriptor loop. */
-             if (++num_bufs > max) {
-                 virtio_error(vdev, "Looped descriptor");
-@@ -1934,6 +1945,11 @@ static void *virtqueue_packed_pop(VirtQueue *vq, size_t sz)
-     vring_packed_desc_read(vdev, &desc, desc_cache, i, true);
-     id = desc.id;
-     if (desc.flags & VRING_DESC_F_INDIRECT) {
-+        if (desc.flags & VRING_DESC_F_NEXT) {
-+            virtio_error(vdev, "Indirect descriptor with NEXT flag");
-+            goto done;
+         elem.index = desc.id;
+         elem.ndescs = 1;
+-        while (virtqueue_packed_read_next_desc(vq, &desc, desc_cache,
+-                                               vq->vring.num, &idx, false)) {
++        while ((rc = virtqueue_packed_read_next_desc(vq, &desc, desc_cache,
++                                                     vq->vring.num, &idx,
++                                                     &wrap_counter, false)) ==
++               VIRTQUEUE_READ_DESC_MORE) {
+             ++elem.ndescs;
+         }
++        if (rc == VIRTQUEUE_READ_DESC_ERROR) {
++            break;
 +        }
-+
-         if (!desc.len || (desc.len % sizeof(VRingPackedDesc))) {
-             virtio_error(vdev, "Invalid size for indirect buffer table");
-             goto done;
-@@ -1958,6 +1974,12 @@ static void *virtqueue_packed_pop(VirtQueue *vq, size_t sz)
-     do {
-         bool map_ok;
- 
-+        if (desc_cache == &indirect_desc_cache &&
-+            (desc.flags & VRING_DESC_F_INDIRECT)) {
-+            virtio_error(vdev, "Nested indirect descriptor");
-+            goto err_undo_map;
-+        }
-+
-         if (desc.flags & VRING_DESC_F_WRITE) {
-             map_ok = virtqueue_map_desc(vdev, &in_num, addr + out_num,
-                                         iov + out_num,
+         /*
+          * immediately push the element, nothing to unmap
+          * as both in_num and out_num are set to 0.
 
 -- 
 2.53.0
