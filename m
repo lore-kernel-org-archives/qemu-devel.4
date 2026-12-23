@@ -1,51 +1,51 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F504606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:18:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 766AF606A33E
+	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:18:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=crudebyte.com header.i=@crudebyte.com header.a=rsa-sha256 header.s=kylie header.b=hFsJ+atI
+	dkim=pass (4096-bit key) header.d=crudebyte.com header.i=@crudebyte.com header.a=rsa-sha256 header.s=kylie header.b=l3wBg1O8
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgJQI-0000pX-SS; Wed, 23 Dec 2026 05:18:19 -0500
+	id 1xgJQE-0000ip-LN; Wed, 23 Dec 2026 05:18:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1)
- (envelope-from <66c854c2ba13c743feb8fb8faf5a87720524be8d@kylie.crudebyte.com>)
- id 1xgJQ9-0000iM-Eq
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:18:10 -0500
+ (envelope-from <1f9f016dbb91d25eb5dc80f3522ce5da457992d2@kylie.crudebyte.com>)
+ id 1xgJQ1-0000cO-Op
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:18:05 -0500
 Received: from kylie.crudebyte.com ([5.189.157.229])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1)
- (envelope-from <66c854c2ba13c743feb8fb8faf5a87720524be8d@kylie.crudebyte.com>)
- id 1xgJQ7-0006cs-3X
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:18:08 -0500
+ (envelope-from <1f9f016dbb91d25eb5dc80f3522ce5da457992d2@kylie.crudebyte.com>)
+ id 1xgJPz-0006ce-AE
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:18:00 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=crudebyte.com; s=kylie; h=Cc:To:Subject:Date:From:References:In-Reply-To:
  Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Content-ID:
- Content-Description; bh=05PxN6mzqOZC6s9C+IYQCPojn2u6BdL+o2uVuDm8MCY=; b=hFsJ+
- atIDGYrhG2upW2rJdQI7Kj1bE/0omadwHhT7d7omQOL/dF6uBmpwPcf8+qwPMPA06kT/KqsYcSJIB
- MVRFAAOcSh07HUK4QTSR57K7AYPda0roEiAyxv4NnAGcJEMkN/258Wxny1TkrmHmOsyLOrbqeKwuk
- LduOhm/85tJ1SwtqzT+gmpmP3c/dFmJZe1jBWqu4U2mDrCo8DJXtka8ssriSmaSvQz8SJw0JnTeav
- o4tNe4f9FlBWRjPe0qqJlVmERHY80WNm5gB7SbRIB1/m4efAwgwJf6SehjYuE5QXrZ5hHQiBkEg5y
- 9be12XGdCgpRWlHVgWbPEMAQoX+JgCjrMIFN8dB7RbHKfLlZn3jD1a56ACEMaexCt4JYi62hVzMPj
- /VB9PvmjhGDnphYs01nOQYtBKlf+t2YswmLiAEwww7XlU2fzCJQeznfp8DTx7NtQUvl0xxCBRwjE1
- 1UNXYtz7QchZ1dQ5/QgS7tH+RSdpL5lpM3Emru2wKtI+u5Wxr3Mt3Vwit2awSAqWQ1zspVbwSGtoO
- q6sxX+3c6rsExfIWlmWKx8BD36/QkeqFSZdfJG4AI3GE8k2o7q3nbvbcSZhTKXFLBtkegkinqM+b8
- X15FNVXqAvpfw9+sh0Iu127IL0in5VmskUiCV7WUSKwjh4d/4acwgBKQCUhhqA=;
-Message-ID: <66c854c2ba13c743feb8fb8faf5a87720524be8d.1798020584.git.qemu_oss@crudebyte.com>
+ Content-Description; bh=kFXAbOTTiKnOGxCTidDthXj61zIIvtymKcwKk3I3uKw=; b=l3wBg
+ 1O8pb/b4NhIxZv9dq/9TwVlZxKqh4NMNVfLwE7a5qhI0vt3wQGsUBKOCmf7bFowu/dUcrp+Gjabsc
+ TNo8GDI5Qo13LzoJl6dxYjEbsvb8iZu+GToR4BolFXaP2lFpqd/vgb8c9KXOC9GAOIZ67ejWZ/P0/
+ g9QlGClv8KrrFUsthE6xRzJhvHFYXdwX413f86/rIzLsrn/QJzJ5kJamgGJgi/ccx9ZYQ3E+VsB5q
+ b/g6a2lkp7WX4a/kOw20plzvtPpdFPlS+0CaJJ/7LXPfH4+H5OKkdam85nYfEryV7oWWGYnMrRf6L
+ uqFutYe9NFRnSo6Y6wsoRdMxQWRcs3AHXtscjtQ7x3lA/CZqH4TrICu/CiuwUpPj1p3AViyLZbmZS
+ 2DCvHCn60E4yqxer2nNV6vvYS6tPKboY/PD1PLHw8xQRGmWYCndZrPHJZVNAwHEjLhM2UxffIcPak
+ TRC4B6GKEmPsVVUBzCpxoL4g6/+s2BBJCd9NQ480d+DQJhybxOVGC5051nvPub0/+/EeluFWh3ACf
+ sLI9c2nxQ6r9YU4BMcizlJOjxVJFa24I1HPQqAKQaY/CAq4JCxqX13woO5kw73deSeUND59kDxQPS
+ KCfCPCthFYuHG6iJVA5A1BTmczx+A6u596krQxJ+PE2PnyhG5trzXboSbUlUWw=;
+Message-ID: <1f9f016dbb91d25eb5dc80f3522ce5da457992d2.1798020584.git.qemu_oss@crudebyte.com>
 In-Reply-To: <cover.1798020584.git.qemu_oss@crudebyte.com>
 References: <cover.1798020584.git.qemu_oss@crudebyte.com>
 From: Christian Schoenebeck <qemu_oss@crudebyte.com>
 Date: Wed, 23 Dec 2026 11:09:44 +0100
-Subject: [PULL 6/8] tests/9p-client: move struct P9Hdr into the client header
- file
+Subject: [PULL 5/8] tests/9p-client: add ability to schedule requests without
+ notifying
 To: qemu-devel@nongnu.org
 Cc: Greg Kurz <groug@kaod.org>,
  Richard Henderson <richard.henderson@linaro.org>
 Received-SPF: pass client-ip=5.189.157.229;
- envelope-from=66c854c2ba13c743feb8fb8faf5a87720524be8d@kylie.crudebyte.com;
+ envelope-from=1f9f016dbb91d25eb5dc80f3522ce5da457992d2@kylie.crudebyte.com;
  helo=kylie.crudebyte.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -72,55 +72,140 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Move the struct P9Hdr declaration from virtio-9p-client.c into
-virtio-9p-client.h, so that test cases can make use of it as well.
+Add a 'noSend' field to TLOpenOpt and TXattrCreateOpt: if set, such
+9p requests are written into the virtqueue's available ring as usual,
+which makes them available to the device, however the device (i.e.
+9p server) is not notified about the new virtio descriptors (new 9p
+requests) yet.
 
-This is a preparatory patch, the P9Hdr struct will be used by the
-subsequently added function which provides a popped response's 9p
-header to the caller of the function.
+This change allows to send multiple 9p requests simultaneously,
+needed by the subsequently added 9p test case.
 
-Link: https://lore.kernel.org/qemu-devel/baa5cd66e0b792641e1754f02c5a8cc4bd1bd43f.1796153898.git.qemu_oss@crudebyte.com
+Since .noSend implies that server did not process the 9p request yet,
+it therefore behaves similar to .requestOnly by returning immediately
+without waiting for a reply.
+
+Link: https://lore.kernel.org/qemu-devel/72d8956dc0da04fe3374073c98f60e0630236dec.1796153898.git.qemu_oss@crudebyte.com
 Signed-off-by: Christian Schoenebeck <qemu_oss@crudebyte.com>
 ---
- tests/qtest/libqos/virtio-9p-client.c | 6 ------
- tests/qtest/libqos/virtio-9p-client.h | 7 +++++++
- 2 files changed, 7 insertions(+), 6 deletions(-)
+ tests/qtest/libqos/virtio-9p-client.c | 37 ++++++++++++++++++++++-----
+ tests/qtest/libqos/virtio-9p-client.h | 10 ++++++++
+ 2 files changed, 41 insertions(+), 6 deletions(-)
 
 diff --git a/tests/qtest/libqos/virtio-9p-client.c b/tests/qtest/libqos/virtio-9p-client.c
-index 6a8c442da6..6fad275c96 100644
+index 20c7af91bd..6a8c442da6 100644
 --- a/tests/qtest/libqos/virtio-9p-client.c
 +++ b/tests/qtest/libqos/virtio-9p-client.c
-@@ -181,12 +181,6 @@ void v9fs_string_read(P9Req *req, uint16_t *len, char **string)
-     }
+@@ -212,7 +212,14 @@ P9Req *v9fs_req_init(QVirtio9P *v9p, uint32_t size, uint8_t id,
+     return req;
  }
  
--typedef struct {
--    uint32_t size;
--    uint8_t id;
--    uint16_t tag;
--} QEMU_PACKED P9Hdr;
--
- P9Req *v9fs_req_init(QVirtio9P *v9p, uint32_t size, uint8_t id,
-                      uint16_t tag)
+-void v9fs_req_send(P9Req *req)
++/*
++ * Add the request's virtio descriptors to the virtqueue and make the request
++ * available to the device by writing it into the virtqueue's available
++ * ring, but do not notify the device yet.
++ *
++ * This e.g. allows to schedule multiple 9p requests simultaneously.
++ */
++static void v9fs_req_enqueue(P9Req *req)
  {
+     QVirtio9P *v9p = req->v9p;
+ 
+@@ -220,7 +227,15 @@ void v9fs_req_send(P9Req *req)
+     req->free_head = qvirtqueue_add(req->qts, v9p->vq, req->t_msg, req->t_size,
+                                     false, true);
+     qvirtqueue_add(req->qts, v9p->vq, req->r_msg, P9_MAX_SIZE, true, false);
+-    qvirtqueue_kick(req->qts, v9p->vdev, v9p->vq, req->free_head);
++    qvirtqueue_enqueue(req->qts, v9p->vdev, v9p->vq, req->free_head);
++}
++
++void v9fs_req_send(P9Req *req)
++{
++    QVirtio9P *v9p = req->v9p;
++
++    v9fs_req_enqueue(req);
++    qvirtqueue_notify(req->qts, v9p->vdev, v9p->vq);
+     req->t_off = 0;
+ }
+ 
+@@ -757,6 +772,7 @@ TLOpenRes v9fs_tlopen(TLOpenOpt opt)
+ {
+     P9Req *req;
+     uint32_t err;
++    bool wait_for_reply = !opt.requestOnly && !opt.noSend;
+ 
+     g_assert(opt.client);
+     /* expecting either Rlopen or Rlerror, but obviously not both */
+@@ -765,9 +781,13 @@ TLOpenRes v9fs_tlopen(TLOpenOpt opt)
+     req = v9fs_req_init(opt.client,  4 + 4, P9_TLOPEN, opt.tag);
+     v9fs_uint32_write(req, opt.fid);
+     v9fs_uint32_write(req, opt.flags);
+-    v9fs_req_send(req);
++    if (opt.noSend) {
++        v9fs_req_enqueue(req);
++    } else {
++        v9fs_req_send(req);
++    }
+ 
+-    if (!opt.requestOnly) {
++    if (wait_for_reply) {
+         v9fs_req_wait_for_reply(req, NULL);
+         if (opt.expectErr) {
+             v9fs_rlerror(req, &err);
+@@ -1240,6 +1260,7 @@ TXattrCreateRes v9fs_txattrcreate(TXattrCreateOpt opt)
+ {
+     P9Req *req;
+     uint32_t err;
++    bool wait_for_reply = !opt.requestOnly && !opt.noSend;
+ 
+     g_assert(opt.client);
+     g_assert(opt.name);
+@@ -1255,10 +1276,14 @@ TXattrCreateRes v9fs_txattrcreate(TXattrCreateOpt opt)
+     v9fs_string_write(req, opt.name);
+     v9fs_uint64_write(req, opt.size);
+     v9fs_uint32_write(req, opt.flags);
+-    v9fs_req_send(req);
++    if (opt.noSend) {
++        v9fs_req_enqueue(req);
++    } else {
++        v9fs_req_send(req);
++    }
+ 
+     err = 0;
+-    if (!opt.requestOnly) {
++    if (wait_for_reply) {
+         v9fs_req_wait_for_reply(req, NULL);
+         if (opt.expectErr) {
+             v9fs_rlerror(req, &err);
 diff --git a/tests/qtest/libqos/virtio-9p-client.h b/tests/qtest/libqos/virtio-9p-client.h
-index d0725c1915..28dec08d85 100644
+index 88e0f41ff0..d0725c1915 100644
 --- a/tests/qtest/libqos/virtio-9p-client.h
 +++ b/tests/qtest/libqos/virtio-9p-client.h
-@@ -24,6 +24,13 @@
- /* Max size of a T-message or R-message */
- #define P9_MAX_SIZE (32 * 1024)
- 
-+/* size[4] id[1] tag[2] */
-+typedef struct {
-+    uint32_t size;
-+    uint8_t id;
-+    uint16_t tag;
-+} QEMU_PACKED P9Hdr;
-+
- typedef struct {
-     QTestState *qts;
-     QVirtio9P *v9p;
+@@ -279,6 +279,11 @@ typedef struct TLOpenOpt {
+         v9fs_qid *qid;
+         uint32_t *iounit;
+     } rlopen;
++    /*
++     * only enqueue Tlopen request, but do not notify 9p server yet
++     * (optional)
++     */
++    bool noSend;
+     /* only send Tlopen request but not wait for a reply? (optional) */
+     bool requestOnly;
+     /* do we expect an Rlerror response, if yes which error code? (optional) */
+@@ -606,6 +611,11 @@ typedef struct TXattrCreateOpt {
+     uint64_t size;
+     /* flags: P9_XATTR_CREATE or P9_XATTR_REPLACE (optional) */
+     uint32_t flags;
++    /*
++     * only enqueue Txattrcreate request, but do not notify 9p server yet
++     * (optional)
++     */
++    bool noSend;
+     /* only send Txattrcreate request but not wait for a reply? (optional) */
+     bool requestOnly;
+     /* do we expect an Rlerror response, if yes which error code? (optional) */
 -- 
 2.47.3
 
