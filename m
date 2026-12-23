@@ -1,120 +1,119 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AE4D606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 09:04:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 967D3606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 09:13:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DdfVrqPG;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Rrfr9BbV
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=WYLwukg7
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgIFs-0003vx-05; Wed, 23 Dec 2026 04:03:31 -0500
+	id 1xgIPB-0005tp-Ny; Wed, 23 Dec 2026 04:13:05 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xgIFe-0003t8-VI
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 04:03:16 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ (Exim 4.90_1) (envelope-from <rathc@linux.ibm.com>)
+ id 1xgIP9-0005tZ-W9; Wed, 23 Dec 2026 04:13:04 -0500
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xgIFc-0001jM-Jc
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 04:03:14 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1798016591;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=hlaFCJWZx+sde1g5e/MwdM0oU31Mh1BdrG0W0DDBwY0=;
- b=DdfVrqPGXe5PGCmNzVLm5hUbelxFhF3R0/t8ScLNY61pUvdRpZku+kLIfiQqXq4/oRSI6+
- lp9q4y+BuRiCDHu3w6FOmiNCYn7of3gKqWUdhDtOQD5FebYD6lMNTYREeeLkGsnWTxomyj
- z3xbCC9lisP/SN7PilXexPG1pu2rFdg=
-Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com
- [209.85.218.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-665-28LA3QwBM4m-px5uWT49oQ-1; Wed, 23 Dec 2026 09:03:09 +0000
-X-MC-Unique: 28LA3QwBM4m-px5uWT49oQ-1
-X-Mimecast-MFC-AGG-ID: 28LA3QwBM4m-px5uWT49oQ_1798016588
-Received: by mail-ej1-f70.google.com with SMTP id
- a640c23a62f3a-c5991f6bd78so141959766b.3
- for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 01:03:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1798016588; x=1798621388; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=hlaFCJWZx+sde1g5e/MwdM0oU31Mh1BdrG0W0DDBwY0=;
- b=Rrfr9BbVaZqvqo+7NxNRmRmng4JvFhRxvA4VlN3YhIVOEK3jaOdK3VP/vERlNOi+9O
- KGTVaXcJ7+z4AaTH5g61FpLm0Ts+m6zGoHX/Jdb/PhgRJ/cQVHNMG3UWYxkWCljUBBm2
- 6UBoJrhzjbax5pnzdfiO8F+jGMJ/F5s+HagN6tEp+XpVcVoyfrjwSpqsipZt7YjXA39M
- PC6woUHkixfnHJNVw0x4shJQIkfTfRBKH63bej3Dpk3Smmws8lDXzLSQgvvqTxjB1EeG
- JlS8l8X9+Fuq4m2FRSF7uxZbvJ5RSN0Ypvep5lo4xU7BGmjkJ2pxvmcKpMcMEpB2yICA
- u0pg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798016588; x=1798621388;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=hlaFCJWZx+sde1g5e/MwdM0oU31Mh1BdrG0W0DDBwY0=;
- b=mc2CubPTB8VzKj8sJC9BCOEJd9FV43BPNYD1TIZFUZdECw0pZV0rdy5BNTH2joAupe
- A72BjO+h3AZxERJdEVr6qBnTXCzP+BXU702IwXFbWRj7hhKRbx/67CEpwENTPPCN5cJS
- MBump99av6c2IUS8ixAKEh876LG+5MfOGCnMkfSHFPF5PGO1Dvk6eqZXjyzTJohYFMy8
- 470HIpV2+5d8LZwGlhuKOxWTIP3KC3KmRl1QVqMl0Md17ZjynLZKXE7b55fht+7R9YMe
- ZF4V1lBhurvg4KDtCZF5KkBUPDlyxxDpGAhvNURAr7QRqoFFWNItZipcQwGzx0+a8HZt
- yh8w==
-X-Forwarded-Encrypted: i=1;
- AL+hErEdWpPDSXBHkYrHDanv14wWpcagKauZjPmsmZlARpAXEfJsApugy7lSVqiwtNxx/R1ObD7CDYTuSAD/@nongnu.org
-X-Gm-Message-State: AB4q+uGS1S7TT8ZZK1pLnlF+pZuxRdrMTUI2c6tmM7KPjH0yp8FUlM4O
- u77yN6oqmcAClSkLy98AfLzuOuoetymeVb6Azal2J0d0V567+rLRvwEBZR8zMwaKL/yCrT6T2R5
- H2nZw4f8MHWTJABw+ObGtc2HfIWKB7ywC+7HUOlvY23siK0y+SsPzrv3u
-X-Gm-Gg: AZFdTZcql0TmaUWhJa9OBNRwEb4ezXnqPKF95O0F+OoYEexMYGkOJWS0o/CANPvzkNN
- aJOSQDx8Q+DGFBI4xgr2KP0m3QDFJtHW4YiUKlb6EO+qTD8cc13VWhy2Da4OQfelptPFJVa3ZeW
- 6plA0G34YzVxQMsF66KpSaPtOmIkId4U+hmqcl4gUgCmTz227mMs4EyzkWoR+V/4ms6T1IXZUc3
- FVIT6ZYe18dsWzSMLu3iL8i05ihumDP7qhD5j0BwdcEMOSoKAJKuT9WXMHIea8a2HuuLSqtPu+6
- gDPGtMXWRtsCWefthJSY0FcjDxvWZwmGVfRadwDVs8i1no82GmrMvjUdhJtefgFYDBt1tF2MVe9
- VY3IRX8QX2Jz56+YevVZlJigqXrOlZDkypK4X/0BBa8LmU+b11sLEPe6xMori3RivdT1/0huv87
- r0crcKce8MPpu8yfD1NAY9ZWdpnw==
-X-Received: by 2002:a17:907:86a5:b0:c59:a211:73 with SMTP id
- a640c23a62f3a-c59ea811aa7mr304962166b.20.1798016587726; 
- Wed, 23 Dec 2026 01:03:07 -0800 (PST)
-X-Received: by 2002:a17:907:86a5:b0:c59:a211:73 with SMTP id
- a640c23a62f3a-c59ea811aa7mr304943066b.20.1798016585832; 
- Wed, 23 Dec 2026 01:03:05 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
- ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4f0e76c8086sm8007776f8f.55.2026.12.23.01.03.04
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 23 Dec 2026 01:03:05 -0800 (PST)
-Message-ID: <2c350043-7418-480b-9efc-81ee1fecb3fd@redhat.com>
-Date: Wed, 23 Dec 2026 10:03:03 +0100
+ (Exim 4.90_1) (envelope-from <rathc@linux.ibm.com>)
+ id 1xgIP7-0005T4-T2; Wed, 23 Dec 2026 04:13:03 -0500
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BN80VUO2925958; Wed, 23 Dec 2026 09:12:59 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+ :content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=pp1; bh=4PT5U6
+ sSNvRKYPndVZYCRNBcXQJbUnHLmnVDcJ/IdEc=; b=WYLwukg7qrZIpqfZPfMt/5
+ ZmDEP4QcjC6gFRa03mzr4GO/1m8UxN8X3ceXgNJXQHXo6f1WGDqpDFupLCLB+PL6
+ wKxBYGp0/h4LkzQOQMx+qSHNitikgPdOLN33xff/PeQKdlxVbpDjoCR4Y1A19Yrk
+ 4EvHuL/TE42SCgMMYZaF8c/TZsviisXdHECr45AYEYfLfuYt+yllzfg/z9Yi2mLR
+ Tft0bRUBWdthjRSCAssODBho3r6Cc6tjSeQtLEJ18/6uXMSm7lOe5u9HJ6DNu/vL
+ UTm7xGSkQ1Dn8p0UatCI7w5A/C3DawWyrLjJAz1Pw9D08D7nT9WLm5Dvit4gK7sA
+ ==
+Received: from ppma22.wdc07v.mail.ibm.com
+ (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jqeefnu4v-1
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+ Wed, 23 Dec 2026 09:12:59 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+ by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BN7nc8J1247315; Wed, 23 Dec 2026 09:12:58 GMT
+Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
+ by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp4mvkxy5-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Wed, 23 Dec 2026 09:12:58 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com
+ [10.39.53.230])
+ by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 6BN9CuL720775490
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Wed, 23 Dec 2026 09:12:57 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id C58045805F;
+ Wed, 23 Dec 2026 09:12:56 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id A121C5805C;
+ Wed, 23 Dec 2026 09:12:53 +0000 (GMT)
+Received: from [9.111.81.174] (unknown [9.111.81.174])
+ by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+ Wed, 23 Dec 2026 09:12:53 +0000 (GMT)
+Message-ID: <5715b0d6-9d78-48c5-9a60-7a2a739e99bd@linux.ibm.com>
+Date: Wed, 23 Dec 2026 14:42:51 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v5 14/21] target/arm: add grace-v1 named CPU model
-To: Khushit Shah <khushit.shah@nutanix.com>, qemu-devel@nongnu.org,
- qemu-arm@nongnu.org, peter.maydell@linaro.org, eric.auger@redhat.com
-Cc: eric.auger.pro@gmail.com, richard.henderson@linaro.org,
- pbonzini@redhat.com, philmd@oss.qualcomm.com, armbru@redhat.com,
- eblake@redhat.com, zhao1.liu@intel.com, cohuck@redhat.com,
- skolothumtho@nvidia.com, mbawa@redhat.com, shaju.abraham@nutanix.com,
- jsnow@redhat.com, crosa@redhat.com, kvm@vger.kernel.org
-References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
- <20261208153936.1773531-15-khushit.shah@nutanix.com>
+Subject: Re: [PATCH v3 11/23] target/ppc: Register IVOR42 on e6500
+To: Bin Meng <bin.meng@processmission.com>, QEMU <qemu-devel@nongnu.org>
+Cc: Bernhard Beschow <shentey@gmail.com>,
+ =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Glenn Miles <milesg@linux.ibm.com>,
+ Harsh Prateek Bora <harshpb@linux.ibm.com>,
+ Nicholas Piggin <npiggin@gmail.com>, qemu-ppc@nongnu.org
+References: <20261108120034.1755008-1-bin.meng@processmission.com>
+ <20261108120034.1755008-12-bin.meng@processmission.com>
 Content-Language: en-US
-From: Eric Auger <eauger@redhat.com>
-In-Reply-To: <20261208153936.1773531-15-khushit.shah@nutanix.com>
-Content-Type: text/plain; charset=UTF-8
+From: Chinmay Rath <rathc@linux.ibm.com>
+In-Reply-To: <20261108120034.1755008-12-bin.meng@processmission.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=eauger@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -38
-X-Spam_score: -3.9
-X-Spam_bar: ---
-X-Spam_report: (-3.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.106,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=d9NgWhjE c=1 sm=1 tr=0 ts=6b2b909b cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=8AirrxEcAAAA:8
+ a=FRSEYCzRAAAA:8 a=VnNF1IyMAAAA:8 a=VpFKcfmupFCcCVvGH2MA:9 a=QEXdDO2ut3YA:10
+ a=ST-jHhOKWsTCqRlWije3:22 a=H4N_Y-AU75W7NKDNhZlT:22
+X-Proofpoint-ORIG-GUID: edYipmHJf1RJzeWCLwymmrGhtLmWRcXP
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAzMyBTYWx0ZWRfX3a6Rtg5LVddu
+ RqskN8F5B3iIWrhsC4WBi3N30l+TfrrfR6ynJKYWc4QyRCrFGwehUw9uFS2p1tYRcQ8L6NlsITr
+ nI8wCXGahG9TK7GredM642RJ4wA22mEfJxupx5aZPj51hNQejd11cQGyfnk5mQsxbpNJzTracXZ
+ JO8VPYL9hLkkdBRVHoxZQ1xexlpOKkbOuz0lNrOMxhT5CWPRdu8K4Uk8wKGtxwzKR/tlBMpckVd
+ VWXqZFo6DGMYaXtUWEFdt/LTtKP7DCG/ezczDlrI+3Je7osZLyiRJ4d7zI8sOEnnF0GRZmXdp2Y
+ lI0BlvVpbZf4PysQFnJz79szHA0HeulyTn/rd6TWXfjfSp8Fc9tf5E1u03Nfg8byV4LY0z+Rzol
+ 6SteN/9ZAfdWNXxuORYSSPUSpwDNuBo9lZt25S1kyCGBoLnMGevdBJ4ASQS3OO3NA2lH6Y6hdBb
+ UvzrfgLTu40TkLWSXKA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAzMyBTYWx0ZWRfXxLsSMnwTK87j
+ 4h4uIo9pV0nQROH52JcUhcky9YK/iBmMJbUasczJPUH/+WeX6nIyptqToQvj9YQoC1jeZGBV+TK
+ GhuI7e239FD+Y2gG/Xzp3urcN3MvTq4=
+X-Proofpoint-GUID: d3kIZr0x2y_f1H-WdaY9oODH5YIo485d
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_03,2026-12-22_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 spamscore=0 adultscore=0 lowpriorityscore=0 phishscore=0
+ suspectscore=0 priorityscore=1501 bulkscore=0 clxscore=1015 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230033
+Received-SPF: pass client-ip=148.163.156.1; envelope-from=rathc@linux.ibm.com;
+ helo=mx0a-001b2d01.pphosted.com
+X-Spam_score_int: -26
+X-Spam_score: -2.7
+X-Spam_bar: --
+X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -126,149 +125,47 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-
-On 12/8/26 4:39 PM, Khushit Shah wrote:
-> Add a KVM-only named CPU model for NVIDIA Grace, inheriting from
-> neoverse-v2-v1. Because there is no public Grace TRM, this model is
-> based on ID register dumps from actual Grace systems, which appear to
-> implement Neoverse V2 r0p0 with the SoC crypto opt-ins enabled.
-> 
-> The extra properties are SM3/SM4, SHA1/SHA2/SHA3/PMULL, the matching
-> SVE AES/SHA3/SM4 bits, and CTR_EL0.DIC.
-> 
-> Final ID register state requested from KVM for "grace-v1":
-> [  0] AIDR_EL1                 = 0x0000000000000000
-> [  1] CLIDR_EL1                = 0x0000000000000000
-> [  2] CTR_EL0                  = 0x00000000b444c004
-> [  3] DCZID_EL0                = 0x0000000000000004
-> [  4] GMID_EL1                 = 0x0000000000000000
-> [  5] ID_AA64AFR0_EL1          = 0x0000000000000000
-> [  6] ID_AA64AFR1_EL1          = 0x0000000000000000
-> [  7] ID_AA64DFR0_EL1          = 0x000000f010305009
-> [  8] ID_AA64DFR1_EL1          = 0x0000000000000000
-> [  9] ID_AA64DFR2_EL1          = 0x0000000000000000
-> [ 10] ID_AA64FPFR0_EL1         = 0x0000000000000000
-> [ 11] ID_AA64ISAR0_EL1         = 0x0221111110212120
-> [ 12] ID_AA64ISAR1_EL1         = 0x0011111101211052
-> [ 13] ID_AA64ISAR2_EL1         = 0x0000000000000000
-> [ 14] ID_AA64ISAR3_EL1         = 0x0000000000000000
-> [ 15] ID_AA64MMFR0_EL1         = 0x0000011100101125
-> [ 16] ID_AA64MMFR1_EL1         = 0x0000000010312122
-> [ 17] ID_AA64MMFR2_EL1         = 0x1221011110001011
-> [ 18] ID_AA64MMFR3_EL1         = 0x0000000000000000
-> [ 19] ID_AA64MMFR4_EL1         = 0x0000000000000000
-> [ 20] ID_AA64PFR0_EL1          = 0x1101000120110011
-> [ 21] ID_AA64PFR1_EL1          = 0x0000000000000021
-> [ 22] ID_AA64PFR2_EL1          = 0x0000000000000000
-> [ 23] ID_AA64SMFR0_EL1         = 0x0000000000000000
-> [ 24] ID_AA64ZFR0_EL1          = 0x0000110100110021
-> [ 25] ID_AFR0_EL1              = 0x0000000000000000
-> [ 26] ID_DFR0_EL1              = 0x0000000000000000
-> [ 27] ID_DFR1_EL1              = 0x0000000000000000
-> [ 28] ID_ISAR0_EL1             = 0x0000000000000000
-> [ 29] ID_ISAR1_EL1             = 0x0000000000000000
-> [ 30] ID_ISAR2_EL1             = 0x0000000000000000
-> [ 31] ID_ISAR3_EL1             = 0x0000000000000000
-> [ 32] ID_ISAR4_EL1             = 0x0000000000000000
-> [ 33] ID_ISAR5_EL1             = 0x0000000000000000
-> [ 34] ID_ISAR6_EL1             = 0x0000000000000000
-> [ 35] ID_MMFR0_EL1             = 0x0000000000000000
-> [ 36] ID_MMFR1_EL1             = 0x0000000000000000
-> [ 37] ID_MMFR2_EL1             = 0x0000000000000000
-> [ 38] ID_MMFR3_EL1             = 0x0000000000000000
-> [ 39] ID_MMFR4_EL1             = 0x0000000000000000
-> [ 40] ID_MMFR5_EL1             = 0x0000000000000000
-> [ 41] ID_PFR0_EL1              = 0x0000000000000000
-> [ 42] ID_PFR1_EL1              = 0x0000000000000000
-> [ 43] ID_PFR2_EL1              = 0x0000000000000000
-> [ 44] MIDR_EL1                 = 0x00000000410fd4f0
-> [ 45] MPIDR_EL1                = 0x0000000080000000
-> [ 46] MVFR0_EL1                = 0x0000000000000000
-> [ 47] MVFR1_EL1                = 0x0000000000000000
-> [ 48] MVFR2_EL1                = 0x0000000000000000
-> [ 49] REVIDR_EL1               = 0x0000000000000000
-> [ 50] SMIDR_EL1                = 0x0000000000000000
-> 
-> Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
-
-Both Graviton and Grace overrides look good to me. Just had this comment related to the usage of r0p0 as a parent.
-
-Maybe if some crypto features are usually grouped together, you may add an helper to factorize the code.
-
-Thanks
-
-Eric
-
+On 11/8/26 17:30, Bin Meng wrote:
+> The e6500 core manual defines IVOR42 as the LRAT error interrupt
+> offset register. U-Boot programs it during interrupt setup, but
+> currently the QEMU e6500 IVOR mask excludes bit 42.
+>
+> Include IVOR42 in the mask so the existing BookE SPR registration
+> exposes its offset. This permits the register accesses without
+> implementing LRAT translation or LRAT exception delivery.
+>
+> Signed-off-by: Bin Meng <bin.meng@processmission.com>
+>
 > ---
->  hw/arm/virt.c           |  1 +
->  target/arm/cpu-models.c | 23 +++++++++++++++++++++++
->  2 files changed, 24 insertions(+)
-> 
-> diff --git a/hw/arm/virt.c b/hw/arm/virt.c
-> index 426c9c1514..0fa58ac8d3 100644
-> --- a/hw/arm/virt.c
-> +++ b/hw/arm/virt.c
-> @@ -4157,6 +4157,7 @@ static GPtrArray *virt_get_valid_cpu_types(const MachineState *ms)
->          g_ptr_array_add(vct, g_strdup(ARM_CPU_TYPE_NAME("arm-v9.0-a-v1")));
->          g_ptr_array_add(vct, g_strdup(ARM_CPU_TYPE_NAME("neoverse-v2-v1")));
->          g_ptr_array_add(vct, g_strdup(ARM_CPU_TYPE_NAME("graviton4-v1")));
-> +        g_ptr_array_add(vct, g_strdup(ARM_CPU_TYPE_NAME("grace-v1")));
->      }
->      if (target_aarch64()) {
->          g_ptr_array_add(vct, g_strdup(ARM_CPU_TYPE_NAME("cortex-a53")));
-> diff --git a/target/arm/cpu-models.c b/target/arm/cpu-models.c
-> index 6fb3fc63a6..7657d3b2c6 100644
-> --- a/target/arm/cpu-models.c
-> +++ b/target/arm/cpu-models.c
-> @@ -17,6 +17,7 @@
->   * arm-v9.0-a-v1
->   *   neoverse-v2-v1 (r0p0)
->   *     graviton4-v1
-> + *     grace-v1
->   * SPDX-License-Identifier: GPL-2.0-or-later
->   */
->  
-> @@ -252,10 +253,32 @@ static const ArmModelPropValue graviton4_v1_props[] = {
->      MODEL_PROP_END,
->  };
->  
-> +/* Based on neoverse-v2-v1, with opt-in cryptographic features. */
-> +static const ArmModelPropValue grace_v1_props[] = {
-> +    /* ID_AA64ISAR0_EL1 */
-> +    MODEL_PROP("SYSREG_ID_AA64ISAR0_EL1_SM4", NUM, 1), /* FEAT_SM4 */
-> +    MODEL_PROP("SYSREG_ID_AA64ISAR0_EL1_SM3", NUM, 1), /* FEAT_SM3 */
-> +    MODEL_PROP("SYSREG_ID_AA64ISAR0_EL1_SHA3", NUM, 1), /* FEAT_SHA3 */
-> +    MODEL_PROP("SYSREG_ID_AA64ISAR0_EL1_SHA2", NUM, 2), /* FEAT_SHA256 */
-> +    MODEL_PROP("SYSREG_ID_AA64ISAR0_EL1_SHA1", NUM, 1), /* FEAT_SHA1 */
-> +    MODEL_PROP("SYSREG_ID_AA64ISAR0_EL1_AES", NUM, 2), /* FEAT_PMULL */
-> +
-> +    /* ID_AA64ZFR0_EL1 */
-> +    MODEL_PROP("SYSREG_ID_AA64ZFR0_EL1_AES", NUM, 2), /* FEAT_SVE_PMULL128 */
-> +    MODEL_PROP("SYSREG_ID_AA64ZFR0_EL1_SHA3", NUM, 1), /* FEAT_SVE_SHA3 */
-> +    MODEL_PROP("SYSREG_ID_AA64ZFR0_EL1_SM4", NUM, 1), /* FEAT_SVE_SM4 */
-> +
-> +    /* CTR_EL0 */
-> +    MODEL_PROP("SYSREG_CTR_EL0_DIC", NUM, 1),
-> +
-> +    MODEL_PROP_END,
-> +};
-> +
->  static const ArmNamedCpuModel arm_cpu_models[] = {
->      {"arm-v9.0-a-v1", NULL, arm_v9_0_a_v1_props},
->      {"neoverse-v2-v1", "arm-v9.0-a-v1", neoverse_v2_v1_props},
->      {"graviton4-v1", "neoverse-v2-v1", graviton4_v1_props},
-> +    {"grace-v1", "neoverse-v2-v1", grace_v1_props},
->      {NULL, NULL, NULL}
->  };
->  
-
+> Reference: E6500RM (Rev.0), section 2.9.5 and 4.9.22
+> https://www.nxp.com/docs/en/reference-manual/E6500RM.pdf
+>
+> Changes in v3:
+> - Drop the redudent 'currently' in the commit message
+>
+>   target/ppc/cpu_init.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/target/ppc/cpu_init.c b/target/ppc/cpu_init.c
+> index cc702d7c7d..224e1ff77b 100644
+> --- a/target/ppc/cpu_init.c
+> +++ b/target/ppc/cpu_init.c
+> @@ -2824,7 +2824,7 @@ static void init_proc_e500(CPUPPCState *env, int version)
+>           ivor_mask = 0x000003FE0000FFFFULL;
+>           break;
+>       case fsl_e6500:
+> -        ivor_mask = 0x000003FF0000FFFFULL;
+> +        ivor_mask = 0x000007FF0000FFFFULL;
+Reviewed-by: Chinmay Rath <rathc@linux.ibm.com>
+>           break;
+>       }
+>       register_BookE_sprs(env, ivor_mask);
 
