@@ -1,74 +1,76 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 984B3606A333
-	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:32:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE5B6606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:32:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Q9C3DIlb
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=k7IIYcm6
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgJdi-0000t4-H4; Wed, 23 Dec 2026 05:32:10 -0500
+	id 1xgJdq-0001Ak-HP; Wed, 23 Dec 2026 05:32:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <2799485837@qq.com>)
- id 1xgJdg-0000r8-U5; Wed, 23 Dec 2026 05:32:08 -0500
-Received: from out203-205-221-190.mail.qq.com ([203.205.221.190])
+ id 1xgJdn-0000x8-Ef; Wed, 23 Dec 2026 05:32:15 -0500
+Received: from out203-205-221-221.mail.qq.com ([203.205.221.221])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <2799485837@qq.com>)
- id 1xgJdd-0001GA-S8; Wed, 23 Dec 2026 05:32:08 -0500
+ id 1xgJdk-0002I4-HR; Wed, 23 Dec 2026 05:32:15 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1798021921; bh=4kJSr8TO2RpTQAxck2UEeTsVLPZfL2Qjez2waQaakaE=;
+ t=1798021927; bh=ZKsYt1ApSlyCSALZj3tYejj9EwZynjhnSW/Fu7s+oLk=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=Q9C3DIlbU+K4gRGS44yyydF+0QZkFeZPDNjY5Nf0S3smpDxhH0XYIRrLgEP0glMib
- QeZp5m1kfyzquome5GPrtkbQ6vWK9eKzDLNW2wsBAS6N+KU9fTv0O+4Y29PD9XFjnr
- 1MJT3UXNSWc9WLeJFVoVyDzU7M69GMsFlynQm5VM=
+ b=k7IIYcm6o6TVQ12scjfjB/OyU0wBMolBSM0fhJaGl/CgdOxUBJLvLU4cvQ+bOqTVT
+ ooR8IRLTis/yxIlXlVBfgikfH02ZSZQoghJLI3LaWCxj6UPl1u5qr98MQwOCia/D0P
+ 9RsEyW9KW+7f69c0T4tceJ80HcSIYUzl6a89ghDo=
 Received: from localhost.localdomain ([240e:325:6ab:c700:d366:3965:ebb0:83c1])
  by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
  id 7EF3F40F; Wed, 23 Dec 2026 18:31:47 +0800
-X-QQ-mid: xmsmtpt1798021907tp0y0hjqq
-Message-ID: <tencent_E459EAAE4082AE53922D4C135FA713E6C907@qq.com>
-X-QQ-XMAILINFO: M0Kf5GqryI/O35jyUUAkz/rS8JWTlzLCDu4VzCZKOrv6Hf363HxHnL0s1sMPYn
- w6WikObXj6RLovacyKpB94KCf0Fku2Lfov6KLLJpGrCxoUJiesfI+7biBE2eLjnq1OHrYY7QqswI
- 4plxELoM2WDbyxDKRJGmRDefFn8pRMMfk29PmqSMzUGEfNbWAjdlqsuq1MbG2Wax3GhViGXqnPXk
- iPg9nNCag3gKd94gqNK8vmAM7Lx2bRRKr4CEwgZDOZ0VohgY4jiMdAj7Dnk9EMumtabPiBwjhlYy
- 30DJt4d6KuGnlsNDEVX/eUwO0Ewo96Butk4JeediO4CKjR0UiKMU0R5JQEKGZlST+owoF3kJQSaw
- oi72nwbKGd/MJtUOzK02wx8FtPkNiAKDJtS4s7lQjXvY7xAJ5aOYkrRojjYICZ55IGyKa6JSItJE
- 4pKGwbtIkvxCYgNZhooaFT17NZ1x02Lax2r9B57iD8LklpvJx41eeG7uP4HIu0PoUKGZuh3jX61D
- kTt7GLDBIOu3zOldPiK5nzpxuZg/gCA6yv+VASvTJvU+oTvll1Q8u75pPbGYqJZ9pd/BjnjvyCTr
- X3zS4QvQHLvdlkyT1pIcJOEa3MMAZ6sdQ1knBJ2Ul05VNgt4zVELf0hwzqS8haqUaCM6o5vJvZs6
- E4Q4SNZpbsaPFq31O79kikkVm6tGJLlDFR5cIT4HSCa+ZtApk0sV56qO9OXcJesZvMLw90z8GG2A
- j4Cdjs5qOapbbwgd1v1jqhSr5WemsxR4GXnvM90eulx4wuhg8iUiu//tCxYAYYIrLvf/BQKjtjzs
- LLLYYtkQPi2VgXiVUVAuTeUENnWOJD6HvN84419D9qmW8KUBXZIANVJPdo2d/tzKxgQm0vv6c4uM
- EvqJzu0EzCVJ3c9qo/a2SpemMVZeYuLucuZnrRPctt4yq5jNoo6nIfB3MJ1nJMTsMRT/R8My4ceI
- F3R7W6TXjmSyd/NqPHvH5MwScsq34KmfNwzwqQ+I1lTN+YQVWH46a3Arzas4fhkoUpohbfDccGmd
- bXwzp3fncKiH8PAfDcxCIjhUCcpt/i4PpvcYy4etm1kya4Sj3tqPpuQ8WPk4pUVJ2d/AdUWEkN5c
- Xy4g6h
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-QQ-mid: xmsmtpt1798021925tv0cbbrdz
+Message-ID: <tencent_884A173EC93A2694AFCE09C2243EB545E006@qq.com>
+X-QQ-XMAILINFO: MaaIYtAFx2QD0IADlN36ohFr3GTiWRXvKCz5Bg2rx3u+T3wDvCJ+9btYankzpU
+ GcBpRkH0fhqdsatph6vZbFEKrAL0amgUhsoLdUC+45HXN46vAHfuwCAEvqh/KdMiRMHZBV6ulDAj
+ 1UBb9UPmTF2hEpyD5LdOlJMM405SrdngOqKshgMitVXSmzwIoBMMT+qHojbu2aXEHPKeBPN0eQ3V
+ s4MuebzY5AWQ16ogsKttJWXeCUGqMrE6s2FkLyRYctJQUCHSJiicxRxJq3wd+aTWG5IOU2f9dzk2
+ pc/bAN33K7v+8HgbQ1j2KIVbBS79SuVHhaYwWRjDL9eZns6J+r9BpHhEiXzZPeP1gDwFHQE19WND
+ KOUXOWGRpclB0OHHstmX3VJorUn4tJvAkhJSyHwOPMk5xIe7q9nKutVrHMuHC6NzGD011Irft+x2
+ 00v1bzoQ/FRcWMI5KRTVP8fDZEUNZNCVE3kTXyKivexbQKb6YTrrAGVEqmbcb/X9SGmNPfF7E4hU
+ MzTMFXwXtuz3hD0hY+AD1swsjPqKC6Or08VP5A1KquRZKSveCc42jak+HSo7dUBYB6tKiFrxMOuE
+ UkI3UD6UnsYfSLt9FBVPVMaKKIWMeshSfVQv1aV/bt1nDyVPujdHlCD1eTr8xeiX5/VZ5QIWMh11
+ ez1nZQKOer2EkZb3kXqAML/ARLBy4zWqQYsIRsLxnJlXZN0rjXSNtPQzYG8v32pnXdkf8cqyhan2
+ dAtNMHAhIsn3vZXSS4iJtt6NoVkEx6lYVvAlLG0zhfnhusOvEt7mNL2jMijY/uU4gD3gnTmsPoI1
+ K51sYvAj7wSqnwm5tdb2zVf9x5Sk/M4rMUtSCVwUq8XmFP9I2MVe8vwKDnvxhLJbUEs4gLUhk25q
+ cDpU0xHftxzu7oZrTTZqQssv7oBwgZ8uq8SB5SccQS4KD9/utsyv5trcfjIm1MYFbnE19oMvPHO/
+ CxJGq18/hsi0PeGuhmekBdUReq0yyY/VieJ3gvO1rjs28NMQMLbZH0EU69osudzkTfE1Sqq+Cc4M
+ r9SOrQURbX6EL1Fy4dlJXXqtl4eIc78gLABf9JHcJGFw0MZbDLz5f38pwQE1NWpHNNTrWxZB7B+i
+ gbQJ2h
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
 From: Chunyao Li <2799485837@qq.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-riscv@nongnu.org, palmer@dabbelt.com, alistair.francis@wdc.com,
  daniel.barboza@oss.qualcomm.com, chao.liu@processmission.com,
- asrinivasan@oss.tenstorrent.com, Paolo Bonzini <pbonzini@redhat.com>,
+ asrinivasan@oss.tenstorrent.com,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  Weiwei Li <liwei1518@gmail.com>, LIU Zhiwei <zhiwei_liu@linux.alibaba.com>
-Subject: [PATCH v2 1/5] hw/riscv: Add the SpacemiT K1 SoC
-Date: Wed, 23 Dec 2026 18:31:37 +0800
-X-OQ-MSGID: <20261223103141.3534259-1-2799485837@qq.com>
+Subject: [PATCH v2 5/5] docs/system/riscv: Document the SpacemiT MusePi Pro
+ board
+Date: Wed, 23 Dec 2026 18:31:41 +0800
+X-OQ-MSGID: <20261223103141.3534259-5-2799485837@qq.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <tencent_0DA6A1EFC009E4A403B5752056573F492C06@qq.com>
 References: <tencent_0DA6A1EFC009E4A403B5752056573F492C06@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=203.205.221.190; envelope-from=2799485837@qq.com;
- helo=out203-205-221-190.mail.qq.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
+Received-SPF: pass client-ip=203.205.221.221; envelope-from=2799485837@qq.com;
+ helo=out203-205-221-221.mail.qq.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HELO_STATIC_HOST=-0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -89,258 +91,118 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Model eight generic RV64 harts arranged in two clusters of four,
-along with SRAM, PLIC, ACLINT and UART0.
+Describe the supported hardware, memory layout and limitations
+of the MusePi Pro machine.
 
-Keep the SoC implementation separate so that it can be reused
-by other K1-based boards.
+Explain how to boot Linux using the bundled OpenSBI firmware
+and the device tree generated by QEMU. Document the differences
+in hart startup between the emulated machine and real K1 hardware.
 
 Co-developed-by: Yapeng Wang <snowmantin@foxmail.com>
 Signed-off-by: Yapeng Wang <snowmantin@foxmail.com>
 Signed-off-by: Chunyao Li <2799485837@qq.com>
 ---
- MAINTAINERS                    |   7 +++
- hw/riscv/Kconfig               |  10 ++++
- hw/riscv/meson.build           |   1 +
- hw/riscv/spacemit-k1.c         | 121 +++++++++++++++++++++++++++++++++++++++++
- include/hw/riscv/spacemit-k1.h |  52 ++++++++++++++++++
- 5 files changed, 191 insertions(+)
+ MAINTAINERS                       |  1 +
+ docs/system/riscv/spacemit-k1.rst | 67 +++++++++++++++++++++++++++++++++++++++
+ docs/system/target-riscv.rst      |  1 +
+ 3 files changed, 69 insertions(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index ad9dfc438988bdfb68304e39696949fcd63c05f4..2033e5ad4400762da9965001fe27c928e5f9b7cd 100644
+index dad819fce42716bdd566b4ae8579a9144adc8ee8..49d30d5ae772a7bbd5e854181ba79cf1bc5ddce3 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -1913,6 +1913,13 @@ F: include/hw/riscv/cv1800b.h
- F: tests/functional/riscv64/test_milkv_duo.py
- F: tests/qtest/milkv-duo-test.c
- 
-+SpacemiT K1 machines
-+M: Chunyao Li <2799485837@qq.com>
-+L: qemu-riscv@nongnu.org
-+S: Maintained
-+F: hw/riscv/spacemit-k1.c
-+F: include/hw/riscv/spacemit-k1.h
-+
- RX Machines
- -----------
- rx-gdbsim
-diff --git a/hw/riscv/Kconfig b/hw/riscv/Kconfig
-index 807fcaaf280eefac66870cf092a37733829b728e..dd77d25d64489a466a9590910ac1979a42a9a20c 100644
---- a/hw/riscv/Kconfig
-+++ b/hw/riscv/Kconfig
-@@ -133,6 +133,16 @@ config SIFIVE_U
-     select SSI_SD
-     select UNIMP
- 
-+config SPACEMIT_K1
-+    bool
-+    default y
-+    depends on RISCV64
-+    select CPU_CLUSTER
-+    select DEVICE_TREE
-+    select RISCV_ACLINT
-+    select SERIAL_MM
-+    select SIFIVE_PLIC
-+
- config SPIKE
-     bool
-     default y
-diff --git a/hw/riscv/meson.build b/hw/riscv/meson.build
-index b60108787dd5797b07abf7cbb0179eb79587c912..a8cb822fc09a9cf0740fc85276ce6dc61cf1fa13 100644
---- a/hw/riscv/meson.build
-+++ b/hw/riscv/meson.build
-@@ -9,6 +9,7 @@ riscv_ss.add(files('riscv_hart.c'))
- riscv_ss.add(when: 'CONFIG_OPENTITAN', if_true: files('opentitan.c'))
- riscv_ss.add(when: 'CONFIG_RISCV_VIRT', if_true: files('virt.c'))
- riscv_ss.add(when: 'CONFIG_RISCV_SERVER_PLATFORM_REF', if_true: files('server_platform_ref.c'))
-+riscv_ss.add(when: 'CONFIG_SPACEMIT_K1', if_true: files('spacemit-k1.c'))
- riscv_ss.add(when: 'CONFIG_SHAKTI_C', if_true: files('shakti_c.c'))
- riscv_ss.add(when: 'CONFIG_SIFIVE_E', if_true: files('sifive_e.c'))
- riscv_ss.add(when: 'CONFIG_SIFIVE_U', if_true: files('sifive_u.c'))
-diff --git a/hw/riscv/spacemit-k1.c b/hw/riscv/spacemit-k1.c
+@@ -1917,6 +1917,7 @@ SpacemiT K1 machines
+ M: Chunyao Li <2799485837@qq.com>
+ L: qemu-riscv@nongnu.org
+ S: Maintained
++F: docs/system/riscv/spacemit-k1.rst
+ F: hw/riscv/musepi.c
+ F: hw/riscv/spacemit-k1-machine.c
+ F: hw/riscv/spacemit-k1.c
+diff --git a/docs/system/riscv/spacemit-k1.rst b/docs/system/riscv/spacemit-k1.rst
 new file mode 100644
-index 0000000000000000000000000000000000000000..c0297196ae0964f9df289502e9c8e53b1258cfbf
+index 0000000000000000000000000000000000000000..99fe9f2e89dab3116ea38768b50a2d7adbbc4f06
 --- /dev/null
-+++ b/hw/riscv/spacemit-k1.c
-@@ -0,0 +1,121 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+/* SpacemiT K1 SoC */
++++ b/docs/system/riscv/spacemit-k1.rst
+@@ -0,0 +1,67 @@
++.. SPDX-License-Identifier: GPL-2.0-or-later
 +
-+#include "qemu/osdep.h"
-+#include "qapi/error.h"
-+#include "hw/intc/riscv_aclint.h"
-+#include "hw/intc/sifive_plic.h"
-+#include "hw/riscv/boot.h"
-+#include "hw/riscv/spacemit-k1.h"
-+#include "system/address-spaces.h"
-+#include "system/system.h"
++SpacemiT MusePi Pro board (``musepi-pro``)
++==========================================
 +
-+const MemMapEntry spacemit_k1_memmap[K1_DEV_NUM] = {
-+    [K1_DEV_SRAM] = { .base = 0xc0800000, .size = 0x40000 },
-+    [K1_DEV_UART0] = { .base = 0xd4017000, .size = 0x100 },
-+    [K1_DEV_PLIC] = { .base = 0xe0000000, .size = 0x4000000 },
-+    [K1_DEV_CLINT] = { .base = 0xe4000000, .size = 0x10000 },
-+};
++The ``musepi-pro`` machine models the Linux-visible subset of the SpacemiT K1
++SoC used on the MusePi Pro board.  It provides eight generic RV64 harts in two
++clusters of four.  It does not model the X60-specific ISA extensions or the
++board's complete peripheral set.
 +
-+static void spacemit_k1_soc_realize(DeviceState *dev, Error **errp)
-+{
-+    SpacemitK1SoCState *s = SPACEMIT_K1_SOC(dev);
-+    MachineState *machine = MACHINE(qdev_get_machine());
-+    const MemMapEntry *sram = &spacemit_k1_memmap[K1_DEV_SRAM];
-+    const MemMapEntry *uart0 = &spacemit_k1_memmap[K1_DEV_UART0];
-+    const MemMapEntry *plic = &spacemit_k1_memmap[K1_DEV_PLIC];
-+    const MemMapEntry *clint = &spacemit_k1_memmap[K1_DEV_CLINT];
-+    unsigned int cluster;
-+    g_autofree char *plic_hart_config = NULL;
++Supported devices
++-----------------
 +
-+    if (!memory_region_init_ram(&s->sram, OBJECT(dev), "spacemit-k1.sram",
-+                                sram->size, errp)) {
-+        return;
-+    }
-+    memory_region_add_subregion(get_system_memory(), sram->base, &s->sram);
++The current model provides:
 +
-+    for (cluster = 0; cluster < SPACEMIT_K1_NUM_CLUSTERS; cluster++) {
-+        qdev_prop_set_string(DEVICE(&s->cpus[cluster]), "cpu-type",
-+                             machine->cpu_type);
-+        if (!sysbus_realize(SYS_BUS_DEVICE(&s->cpus[cluster]), errp)) {
-+            return;
-+        }
-+    }
++* Eight generic RV64 harts in a fixed 1-socket, 2-cluster, 4-core topology;
++* 8 GiB of RAM by default, or 16 GiB with ``-m 16G``; the first 2 GiB starts
++  at ``0x0`` and the remaining RAM starts at ``0x100000000``;
++* 256 KiB of on-chip SRAM at ``0xc0800000`` for the reset vector;
++* A SiFive-compatible PLIC at ``0xe0000000`` with 159 interrupt sources;
++* An ACLINT software interrupt and machine timer block at ``0xe4000000`` with
++  a 24 MHz timebase; and
++* The 32-bit-access 8250-compatible UART0 at ``0xd4017000`` on interrupt 42.
 +
-+    for (cluster = 0; cluster < SPACEMIT_K1_NUM_CLUSTERS; cluster++) {
-+        if (!qdev_realize(DEVICE(&s->clusters[cluster]), NULL, errp)) {
-+            return;
-+        }
-+    }
++Omit ``-smp`` to use the fixed topology, or specify it explicitly with
++``-smp 8,sockets=1,clusters=2,cores=4,threads=1``.  With ``-smp 8``
++alone, QEMU infers a single cluster and the machine rejects the layout.
 +
-+    plic_hart_config = riscv_plic_hart_config_string(SPACEMIT_K1_NUM_HARTS);
-+    s->plic = sifive_plic_create(get_system_memory(),
-+        plic->base, plic_hart_config, SPACEMIT_K1_NUM_HARTS, 0,
-+        SPACEMIT_K1_PLIC_NUM_SOURCES,
-+        SPACEMIT_K1_PLIC_NUM_PRIORITIES,
-+        0x0, 0x1000, 0x2000, 0x80, 0x200000, 0x1000,
-+        plic->size);
++Booting Linux
++-------------
 +
-+    s->swi = riscv_aclint_swi_create(get_system_memory(), clint->base, 0,
-+                                     SPACEMIT_K1_NUM_HARTS, false);
-+    s->mtimer = riscv_aclint_mtimer_create(get_system_memory(),
-+        clint->base + RISCV_ACLINT_SWI_SIZE,
-+        RISCV_ACLINT_DEFAULT_MTIMER_SIZE, 0, SPACEMIT_K1_NUM_HARTS,
-+        RISCV_ACLINT_DEFAULT_MTIMECMP, RISCV_ACLINT_DEFAULT_MTIME,
-+        SPACEMIT_K1_TIMEBASE_FREQ, true);
++QEMU generates a device tree for the emulated hardware and uses its
++bundled generic OpenSBI firmware by default.  For example, boot a
++RISC-V Linux kernel and an initramfs containing a shell with:
 +
-+    memory_region_init(&s->uart0_mem, OBJECT(dev), "spacemit-k1.uart0",
-+                       uart0->size);
-+    memory_region_add_subregion(get_system_memory(), uart0->base,
-+                                &s->uart0_mem);
-+    s->uart0 = serial_mm_init(
-+        &s->uart0_mem, 0, 2,
-+        qdev_get_gpio_in(s->plic, SPACEMIT_K1_UART0_IRQ),
-+        115200, serial_hd(0), DEVICE_LITTLE_ENDIAN);
-+}
++.. code-block:: bash
 +
-+static void spacemit_k1_soc_instance_init(Object *obj)
-+{
-+    SpacemitK1SoCState *s = SPACEMIT_K1_SOC(obj);
-+    unsigned int cluster;
++   $ qemu-system-riscv64 \
++       -machine musepi-pro \
++       -kernel Image \
++       -initrd rootfs.cpio.gz \
++       -append "console=ttyS0,115200 rdinit=/bin/sh" \
++       -nographic
 +
-+    for (cluster = 0; cluster < SPACEMIT_K1_NUM_CLUSTERS; cluster++) {
-+        g_autofree char *cluster_name = g_strdup_printf("cluster%u", cluster);
++See ``tests/functional/riscv64/test_spacemit_k1.py`` for a TuxBoot
++kernel and a Yocto initramfs that work with this command.
 +
-+        object_initialize_child(obj, cluster_name, &s->clusters[cluster],
-+                                TYPE_CPU_CLUSTER);
-+        object_initialize_child(OBJECT(&s->clusters[cluster]), "cpus",
-+                                &s->cpus[cluster], TYPE_RISCV_HART_ARRAY);
-+        qdev_prop_set_uint32(DEVICE(&s->clusters[cluster]), "cluster-id",
-+                             cluster);
-+        qdev_prop_set_uint32(DEVICE(&s->cpus[cluster]), "num-harts",
-+                             SPACEMIT_K1_HARTS_PER_CLUSTER);
-+        qdev_prop_set_uint32(DEVICE(&s->cpus[cluster]), "hartid-base",
-+                             cluster * SPACEMIT_K1_HARTS_PER_CLUSTER);
-+        qdev_prop_set_uint64(DEVICE(&s->cpus[cluster]), "resetvec",
-+                             spacemit_k1_memmap[K1_DEV_SRAM].base);
-+    }
-+}
++Firmware and device tree
++------------------------
 +
-+static void spacemit_k1_soc_class_init(ObjectClass *oc, const void *data)
-+{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
++All harts enter firmware at reset.  Generic OpenSBI uses IPIs to start
++secondary harts.  This does not exercise the K1 hart state management
++driver, which uses hardware power management registers.
 +
-+    dc->realize = spacemit_k1_soc_realize;
-+    dc->user_creatable = false;
-+}
++The generated tree identifies the board as ``spacemit,musepi-pro``.
++It omits the ``spacemit,k1`` fallback because that selects OpenSBI
++platform code that accesses X60-specific CSRs.  To try another generic
++OpenSBI build, pass ``-bios fw_dynamic.bin`` together with ``-kernel``.
 +
-+static const TypeInfo spacemit_k1_soc_type = {
-+    .name = TYPE_SPACEMIT_K1_SOC,
-+    .parent = TYPE_DEVICE,
-+    .instance_size = sizeof(SpacemitK1SoCState),
-+    .instance_init = spacemit_k1_soc_instance_init,
-+    .class_init = spacemit_k1_soc_class_init,
-+};
++An external ``-dtb`` overrides the generated tree.  It must match the
++emulated CPUs, RAM size and devices.  The physical board's Linux DTB
++enables unmodelled devices including the clock controller, which can
++cause a guest access fault.  Use the generated tree as a starting point:
 +
-+static void spacemit_k1_soc_register_types(void)
-+{
-+    type_register_static(&spacemit_k1_soc_type);
-+}
++.. code-block:: bash
 +
-+type_init(spacemit_k1_soc_register_types)
-diff --git a/include/hw/riscv/spacemit-k1.h b/include/hw/riscv/spacemit-k1.h
-new file mode 100644
-index 0000000000000000000000000000000000000000..4d1b82bdcf811aaf3bf4a80b0aa0033287947214
---- /dev/null
-+++ b/include/hw/riscv/spacemit-k1.h
-@@ -0,0 +1,52 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+/*
-+ * SpacemiT K1 SoC
-+ */
-+
-+#ifndef HW_SPACEMIT_K1_H
-+#define HW_SPACEMIT_K1_H
-+
-+#include "exec/hwaddr.h"
-+#include "hw/char/serial-mm.h"
-+#include "hw/core/boards.h"
-+#include "hw/cpu/cluster.h"
-+#include "hw/riscv/riscv_hart.h"
-+#include "system/memory.h"
-+
-+#define SPACEMIT_K1_NUM_CLUSTERS       2
-+#define SPACEMIT_K1_HARTS_PER_CLUSTER  4
-+#define SPACEMIT_K1_NUM_HARTS          8
-+
-+#define SPACEMIT_K1_TIMEBASE_FREQ       24000000
-+#define SPACEMIT_K1_PLIC_NUM_SOURCES    160
-+#define SPACEMIT_K1_PLIC_NUM_PRIORITIES 7
-+#define SPACEMIT_K1_UART0_IRQ           42
-+#define SPACEMIT_K1_UART0_CLOCK_FREQ    1843200
-+
-+enum {
-+    K1_DEV_SRAM,
-+    K1_DEV_UART0,
-+    K1_DEV_PLIC,
-+    K1_DEV_CLINT,
-+    K1_DEV_NUM,
-+};
-+
-+extern const MemMapEntry spacemit_k1_memmap[K1_DEV_NUM];
-+
-+#define TYPE_SPACEMIT_K1_SOC "spacemit.k1.soc"
-+OBJECT_DECLARE_SIMPLE_TYPE(SpacemitK1SoCState, SPACEMIT_K1_SOC)
-+
-+struct SpacemitK1SoCState {
-+    DeviceState parent_obj;
-+
-+    CPUClusterState clusters[SPACEMIT_K1_NUM_CLUSTERS];
-+    RISCVHartArrayState cpus[SPACEMIT_K1_NUM_CLUSTERS];
-+    MemoryRegion sram;
-+    MemoryRegion uart0_mem;
-+    DeviceState *plic;
-+    DeviceState *swi;
-+    DeviceState *mtimer;
-+    SerialMM *uart0;
-+};
-+
-+#endif
++   $ qemu-system-riscv64 -machine musepi-pro,dumpdtb=musepi-pro.dtb
+diff --git a/docs/system/target-riscv.rst b/docs/system/target-riscv.rst
+index cc0ef4b64f42dec98d1650dbc1b77bb30901fb10..4bd4e661cfbd1f91b09fd508327d2e69bbff52cc 100644
+--- a/docs/system/target-riscv.rst
++++ b/docs/system/target-riscv.rst
+@@ -74,6 +74,7 @@ undocumented; you can get a complete list by running
+    riscv/riscv-server-ref
+    riscv/shakti-c
+    riscv/sifive_u
++   riscv/spacemit-k1
+    riscv/tt_atlantis
+    riscv/virt
+    riscv/xiangshan-kunminghu
 
 
