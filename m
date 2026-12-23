@@ -1,153 +1,150 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A24606A31F
-	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 19:25:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CB31606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 19:25:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LnXkJEvb;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hoHiidhB
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ErD2WkeD;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=E+1cH0hn
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgRx0-0001F7-Ml; Wed, 23 Dec 2026 14:24:40 -0500
+	id 1xgRxO-0001bD-7n; Wed, 23 Dec 2026 14:25:02 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xgRwv-0001CO-3a
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 14:24:33 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ id 1xgRxM-0001Wa-LY
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 14:25:00 -0500
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xgRws-00025t-02
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 14:24:32 -0500
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+ id 1xgRxH-0005kg-UG
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 14:25:00 -0500
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BNJLlNs393316
- for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 19:24:28 GMT
+ 6BNJLPEm3404978
+ for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 19:24:55 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- xx5ocmHxTXqqJZAG0ITsvxvnFieGhKUdZb4veUF3gyw=; b=LnXkJEvbu+dNgXKw
- oTcN/Y3qicjrTX/bPe9t1B1U18uso9JsYVZDPtxqOXdcCxOH+s0wt/rkL1UelZQF
- vGu0e5HlftlEwwHp1oHfJXojMv+aZ699RauB6k+Y+Cli3sxy4jBggg2Ud3YSazGb
- ks9dsoP+pNIntzRNPy0uXhKZ5hHRmJeLCSJ5wE7NNkk+ixv09xqgtOcs61Cx8e6a
- NsSopdbFIfhQCgTeNewBgculL5QDdf1AoKuk2eiLnUrO2/UyCMZ0S2+seKcGTmWI
- c9XmuCXn0sw2POjASYmZGsyFATw/miXVaZm/z2tgW2OcYLNBmc+CAZIsLpC76HfO
- 5DfUUg==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
- [209.85.222.200])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrb3yt1av-1
+ aPBgFp2zRxrbFt7+nl5utFsAdhejS78FRMMiCtIWeNA=; b=ErD2WkeDD4xq3Cb6
+ oKh7EGh39fxfK/fBAiXAosEfuyONHmKWMrXUQ+dKWM8bXtkX0HzWoMc+opevidhA
+ qXlVwiR+z/MsCxyexZSeNL3+cNgOwnCFAyxfwiIqorqwVGA4qI47NWl6k1B8VO8v
+ iC5FIJZQsBHdLDflQI7il26cb0S60k0SGqjfJnjeHDtNd5y7WtwxxC+FzrBBjz2o
+ FgII9AXsAsB/aHRRq/qSOWEHrISpdCTv1LVDnQ0OmCGsNH9pasg4wlvAv+AeL+7b
+ Sqpq5GsNq43QAvJanRbMhWnfbY8xVH1FqU+LRF6t3XQcLdSWTwuHKIuUqNcE8jHL
+ cMVByA==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
+ [209.85.222.199])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrmamr0p5-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 19:24:27 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id
- af79cd13be357-94e09c4d687so319740085a.0
- for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 11:24:27 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 19:24:54 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id
+ af79cd13be357-9534bc86563so31680885a.1
+ for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 11:24:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1798053867; x=1798658667; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1798053894; x=1798658694; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=xx5ocmHxTXqqJZAG0ITsvxvnFieGhKUdZb4veUF3gyw=;
- b=hoHiidhBjlJRDRdvuUZCd+fwF0mS8DWzD7fkdYRP5w2wJi5wXuYZ16nej2L8x2kZwg
- rmAkTLguxhI+C83KQASYHp6GFOk59IQ9CugNEXibr4X0dhjWV3zX/FOO0EtQD2T8Eo9Y
- n+7AQ0eJ2/SLFnzh/JSwVtBU/bnGQ+dyH8Crze09hSB6ovV+71p+ncfz43H6q+iyt4ff
- V03twZGJJXWjtsEzUCib30Pq6DEOs1rNHThl+RCudjQCK6/TlrFLxFz/6spQAZjisSB9
- 2gU+5Gd2EgxqqvRzspqbbeD40wRnG6gSltIhRb3Jy3chbUzpc9oRQ/ChbjsM6nMTlSsB
- 5wsg==
+ bh=aPBgFp2zRxrbFt7+nl5utFsAdhejS78FRMMiCtIWeNA=;
+ b=E+1cH0hnwNrK39POlozxGGzKexiNUX9xM1+JfpmCHLDyLxGqdWWzWuC4mlhgmsvdz6
+ 3QsNCzpzYZIpbLUwXp9NE/NISG72cHXAIsZOkvjLVQcPZ95csggc32z6RF7MjH0rpMVt
+ Mph11BS488mr7zbfOazbwW48qCMj7e8hYxQMC0XAPb/yXLh1oQnKJaKyT3bIgdS9o4nJ
+ 5bemhoAoCJucHY/qHmX0rnAhidtcmIMmUkiBnWHZ9rYSSXE1TBEhXyoLpPdJpztslyrg
+ xKpxMsLyMote7uT9HKEn7Ax/5zBVaKlsfcuV4ppBFTPqBPTLBtOQCbDtstciAtG7kRGo
+ ruVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798053867; x=1798658667;
+ d=1e100.net; s=20260707; t=1798053894; x=1798658694;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=xx5ocmHxTXqqJZAG0ITsvxvnFieGhKUdZb4veUF3gyw=;
- b=J5fjevXV6ASl43Qm94dIEpAuUzVf0VGYlM0m7vrYIfufemuSLgPuhk8qVzl41Qq0uU
- 5wecJ5MPlsM7/KIcAEizOaIEgfaZLpORNVO4x4z4RdBcI4TqAXxVdddOWZrHksPFVrlN
- uuxhSE5DpOlMDHrmeufcnteeHZx2FxaU876CGMdaIpp/RYvYJkh18QOhEwk+gDnYRGVS
- iOhErlevXwGaYixeerSXdPAxZNpFkIMVjwVcf9cry0hwRkolVwDOlxVW3VjqVcJ+QpgS
- 2MMJ0wvwvdEe3Yr93SRJGBxRsddDgqqKmngBZp3iOccZAtZA9eH0q/UWfAOtKhV9fNmc
- BYyA==
+ bh=aPBgFp2zRxrbFt7+nl5utFsAdhejS78FRMMiCtIWeNA=;
+ b=vPM/dZVn+a30zCnVa4GCFe9l8ewm1l/mEBN5ZQ/QB1nA4HPI3zk0S8Av7KwgiMTVx2
+ B8hM28+RIMm4oqcqq7Pr8tMvMnxUsqd0naUKF6fjMv4TLLig6s6zEx0iFng5jnSlkY+r
+ fQbmrtMfa1DRCqLEyPnZ+jFt/BYELjMeaf4QGPfGd+rnjDi7oBXl5TfX8/CB/RkE3jXK
+ gTj24oQ/dvFqzPfVL+OI0I/OvBAnBWrieciPpW7hgwlNCZdDH5cZYmBr+JPSmpl6FPny
+ wVWjXYjg894lD8q7VzzreR44Y31Z5BA6aVKk5i2Na68R2cttiS6/7MOjLFzXQDQwH3LJ
+ D/yA==
 X-Forwarded-Encrypted: i=1;
- AL+hErFWdlLs95h47zGxXfPGEgUrZgVIEpjpi7ZIAB3Y+zMFHvcq3tb3PrP6f2msGfTLXWJW7qvZVU864q4F@nongnu.org
-X-Gm-Message-State: AB4q+uGg2NXavCBdEVb7rnrQDR8QITROiCMAprgq7qyxVCwfNDdd1Ym7
- aRTxV6sYB9pskGba6e9xhldZISpIb/Q/7Rxz+3hn2VXTySB1BZEeXhx7V00ROEoasjzDfa4k0p/
- WOZ35GhiikBjO0S826pJwFNSv3a3Wyd8sV/INbw4tnz4PY/ihM9j/cAy+yw==
-X-Gm-Gg: AZFdTZdB+ErlMMaS67ooUINx71uw/veEJQ6YRS3llemIjqvrC3rdtLvaYmzCjVzBcTU
- TMVIEBiWVHdRTH4ILoTw8ek/vJpl9tcf1k1JBjiciHtq9qhJ1BjmLWY+G+WbA8I8FRYOsrfLoGc
- peliDhIjVgjgE95G/U9+CGdFLjA8fcVLmlg5Fjz0O5Vy+6fqnlISs9Y34TiV39jqvDvta3raadc
- nNKcBByyVFcgL6HCleFoKwhWaoaujkCjsJut5F2Yaib90R7/Szl89frT7lFPMjHYsZ54CM7PE/7
- YY94nne61uqfTsPMOl++TR7cVHjK/Rk6qzIDTi/UQ8qMN2FViuLmRWLC8SH89wrvCKjsEMQ1xM5
- Vmc/dklsU0hbRYEFDtAOt7rEjWenLIBIyPbuCObVbyXF2CIxopfvAMH1hk8s4boTLk8e/zv7fLp
- NfiB5ZNaRft/9fRli6VhjO
-X-Received: by 2002:a05:620a:410f:b0:93e:c12c:fbd0 with SMTP id
- af79cd13be357-9562ec8dc08mr1144211485a.76.1798053866661; 
- Wed, 23 Dec 2026 11:24:26 -0800 (PST)
-X-Received: by 2002:a05:620a:410f:b0:93e:c12c:fbd0 with SMTP id
- af79cd13be357-9562ec8dc08mr1144204585a.76.1798053865842; 
- Wed, 23 Dec 2026 11:24:25 -0800 (PST)
+ AL+hErEl7H78WTpxncK1Y0PDSyC6q5maBG1WgXlyx4DlI6I6R0g8bGwY03JnpdAXHko3LUHLviE56nN/3PdA@nongnu.org
+X-Gm-Message-State: AB4q+uHzA8aLZyW0zbvSvaonhtXN5gC4ULExkx3r/mXR5+k6fBy+c7CU
+ UIDKzljY0pbHvI6+Q7x1mODitNkqB5+A6irlm5b8NQpY1fIlJVTZz9fbtQs/L5k2cjg/8f+GfVN
+ rpfMZRlVvsEqvLPBIRmvDkwlDww/UuxVkYktpSzRHApDTlIZxIaD7XVQ4Rw==
+X-Gm-Gg: AZFdTZcEEY+xKmcOS4GM8t7M3Uv1pfBA4uUOaIGlwsDkqWhvW41pxcHa+N+iX4syBWS
+ QSeATK8/bCUUcBfvX2E64N8ofQWBIsVqRlEV+R5IRgRF3l7Vkf2zBlDIAB9QMAD9XMnXxzlUWhK
+ w59xL9dfy2Rqo1xyxh8wwBtrTz5c77BWhZmY+wRcNDb2zWzoxIdRquUPZWPVCYJAhk9Uxlsk8ph
+ HzCAMVsOKTc2kdts1kbTa8m6ttTKPdb4Y11mWOn65CT3Oa4zfKTFCvPlChvHph7veeRMy+kA/tK
+ 52+Qcg0oTqiwuyzczQupdwt9ceIwseIRAszdAGyqpkim5Z1lR7o418JqCiBeVekVSIapJiwOqaT
+ 9L1SIRhLepDaqm0pew1yiWrRVVHenIkMaZnZz+8He5sBpcFUnmUL7jveV4t/DDCZGILRZNte+fg
+ SvAmYAc0xFNoYY91cVTegX
+X-Received: by 2002:a05:620a:40cf:b0:94e:160d:f4f with SMTP id
+ af79cd13be357-9562c5d0eabmr1206045185a.31.1798053894166; 
+ Wed, 23 Dec 2026 11:24:54 -0800 (PST)
+X-Received: by 2002:a05:620a:40cf:b0:94e:160d:f4f with SMTP id
+ af79cd13be357-9562c5d0eabmr1206040285a.31.1798053893562; 
+ Wed, 23 Dec 2026 11:24:53 -0800 (PST)
 Received: from [192.168.68.102] ([187.101.184.254])
  by smtp.gmail.com with ESMTPSA id
- af79cd13be357-95387921531sm907339285a.39.2026.12.23.11.24.23
+ af79cd13be357-951dc34bdaesm1118134485a.1.2026.12.23.11.24.51
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 23 Dec 2026 11:24:25 -0800 (PST)
-Message-ID: <deda56e0-679e-4fa8-819c-b61b3906ab68@oss.qualcomm.com>
-Date: Wed, 23 Dec 2026 16:24:22 -0300
+ Wed, 23 Dec 2026 11:24:53 -0800 (PST)
+Message-ID: <db89bb60-8ce2-42cb-b3a8-d65b414f06b1@oss.qualcomm.com>
+Date: Wed, 23 Dec 2026 16:24:50 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v16 02/10] hw/misc: add RISC-V RPMI transport and Base
- support
+Subject: Re: [PATCH v16 06/10] riscv: add RPMI HSM service
 To: Subrahmanya Lingappa <subrahmanya.lingappa@oss.qualcomm.com>,
  qemu-devel@nongnu.org
-Cc: qemu-riscv@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>,
- Palmer Dabbelt <palmer@dabbelt.com>,
+Cc: qemu-riscv@nongnu.org, Palmer Dabbelt <palmer@dabbelt.com>,
  Alistair Francis <alistair.francis@wdc.com>, Weiwei Li
  <liwei1518@gmail.com>, Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
  Chao Liu <chao.liu@processmission.com>
 References: <20261113075906.715870-1-subrahmanya.lingappa@oss.qualcomm.com>
- <20261113075906.715870-3-subrahmanya.lingappa@oss.qualcomm.com>
+ <20261113075906.715870-7-subrahmanya.lingappa@oss.qualcomm.com>
 From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 Content-Language: en-US
-In-Reply-To: <20261113075906.715870-3-subrahmanya.lingappa@oss.qualcomm.com>
+In-Reply-To: <20261113075906.715870-7-subrahmanya.lingappa@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: 17rCWBfxID5CJrnWvKmHROnBBKNTMsh2
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA3NSBTYWx0ZWRfX99k5ExqsoCtN
- zrYLFIL89PyY9HvGPapFoEA5MhYvVyfWBWvL297yMZWGiQAl4zOQmrSN2pTLI3JQGtGwxb8poJL
- 5RgfDhxLk7cPQtZpoePb5llhSh5AUApW0uHzSgLb04rzDun18B+LAOzvwSOOYAb6yqLhsXt81qA
- qM9IS0GrsQDAdYMShNYY99R1sPYcynaz5/F9oYXH6Y7bkohSyl2orRU5n4ASVUfvyIlVa2uEWFp
- VMKfkxk1McOtOnFgM9kQyVIXbvRAJlov9lwJ4xLFVK7diergngBRtAFRD/b342FGV57glF86tRi
- +Dd9btW/bItQvmaaJcBFvOj1M7RH18Usxoizz8S2wIs3I96fFhep1l22tsusVhXyEt8/h1q315+
- kP62Rs1V/Hzkph7uJGD7VVaDQtIAss7HdX3Bl8pWtfPVmKHqzqSx4u4ooJKNsx5gllh4gxlzv7W
- nKEc14brd7OOtORZVlw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA3NSBTYWx0ZWRfX4kNFqL339ZCe
- pGqLkEQwhgzw4OOX1uLZougq+2e+9SGEm0yfG3LEzC1gARzhYuyrzWpMORYEkpg8JQtF1G01YHU
- 20Pc5yv75/LCQjEJrjDe6hyewG/qleo=
-X-Proofpoint-ORIG-GUID: 17rCWBfxID5CJrnWvKmHROnBBKNTMsh2
-X-Authority-Analysis: v=2.4 cv=c78+0h9l c=1 sm=1 tr=0 ts=6b2c1fec cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=qAKiuLvaSKVNwkkSVXEQxw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA3NSBTYWx0ZWRfX/S2nKQ9/1v7t
+ 0JExR7iQwf3sQklDc5yzJ7KjHRO/Gd2qUd7vqyBoS+67w/2DCGn9EAmEUz6LKhUSQU6VW9n+GrC
+ zQ178B42MdF5XSD3kUIIJcT0mEDWUNA=
+X-Authority-Analysis: v=2.4 cv=ULBIjyfy c=1 sm=1 tr=0 ts=6b2c2006 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=qAKiuLvaSKVNwkkSVXEQxw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=V1jnuoLLAAAA:20 a=NEAV23lmAAAA:8 a=hwM_GrIuAAAA:20 a=EUspDBNiAAAA:8
- a=Dft70qH_Ist_2AbwKJcA:9 a=QEXdDO2ut3YA:10 a=PEH46H7Ffwr30OY-TuGO:22
- a=bA3UWDv6hWIuX7UZL3qL:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=EUspDBNiAAAA:8 a=jgeTgkBWBOs6A0Robj0A:9 a=QEXdDO2ut3YA:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-GUID: ByXPfIrE5OHMybGX0Ur0Oj80ogrjtv53
+X-Proofpoint-ORIG-GUID: ByXPfIrE5OHMybGX0Ur0Oj80ogrjtv53
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA3NSBTYWx0ZWRfXxbXwAgfvF77x
+ s9VmOHfe0CQGSK4ihktDSgL5wST80lX3gZzuYIor2X0s7XoNyiSHAtt+keiPgojWuyPdcf8JJTq
+ SwS4laH/JkxdoGUYY5Ic1xtV9zNB+rdcig6gSmgA/DLVlb54unrMSlLTjJ8pfScjpAu0kgXTATx
+ r+dxicG8Gub8ou1rtcKsnv05rMoTXyi41GFWQE+r8Iqcmpxen1ZciVwEEikp3vnv8u/7SOy79oY
+ JSbbB09OBQ2UY+N20oJ/3DQrPRZm4Lp8aMyECFkELOcRJEOHGonCq5FwXB4gjrRvYwG2QDS5H0G
+ dhWtu8s7c6ECIULQaR0xO3XPN59eSgy/Mvi5JfMG9UA8YHXfli+SQKpDadd0zmQ3u9DCKQVlxIi
+ u1e9MY1E1U45xKdRMMSM8MwstOgOCTq4YtPZV5Qxn79+jtovPpAZM/w/tgpDGQpXFX6UJYyQB36
+ z4xG5ybKo3YR81mPy/A==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-23_06,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
- adultscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0 phishscore=0
+ spamscore=0 phishscore=0 clxscore=1015 adultscore=0 lowpriorityscore=0
+ bulkscore=0 priorityscore=1501 suspectscore=0 malwarescore=0 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230075
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
+Received-SPF: pass client-ip=205.220.180.131;
+ envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
 X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -159,124 +156,95 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 
-On 11/13/2026 4:58 AM, Subrahmanya Lingappa wrote:
-> RPMI (RISC-V Platform Management Interface) is the RISC-V non-ISA
-> platform management specification. It defines a shared-memory transport,
-> message protocol, and service groups for platform management.
+On 11/13/2026 4:59 AM, Subrahmanya Lingappa wrote:
+> Add the RPMI Hart State Management service group for RISC-V virt.
 > 
-> Add the QEMU transport backend and Base service plumbing for virt using
-> librpmi. Keep context lifecycle, service-group changes, and request
-> dispatch under the existing device paths' BQL ownership. Document that
-> the librpmi environment lock hooks are no-ops because QEMU provides
-> synchronization at the call sites that need it.
+> The service exposes configured hart IDs to librpmi and keeps stable
+> per-hart state in the RPMI device. A persistent observer on each target CPU
+> makes actual WFI entry authoritative for stop and suspend completion, while
+> CPU work handles starts and requests received after a hart has already
+> entered WFI.
 > 
-> This implementation targets the RISC-V Platform Management Interface
-> (RPMI) Specification v1.0 Ratified:
+> Keep RPMI-stopped harts off despite pending interrupts, timer events,
+> kicks, or generic resume attempts. HART_START is the normal path that
+> restores the hart power state and execution address.
 > 
-> https://github.com/riscv-non-isa/riscv-rpmi/releases/download/v1.0/riscv-rpmi.pdf
-> 
-> The librpmi backend is maintained at:
-> 
-> https://github.com/riscv-software-src/librpmi
+> Serialize librpmi state publication under the BQL, drain target-CPU work
+> during teardown, and reconstruct the external librpmi HSM object during
+> machine reset so pending operations return to the STARTED baseline.
 > 
 > Signed-off-by: Subrahmanya Lingappa <subrahmanya.lingappa@oss.qualcomm.com>
 > ---
 
-
 Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 
->   MAINTAINERS                   |   2 +
->   hw/misc/Kconfig               |   4 +
->   hw/misc/meson.build           |   4 +
->   hw/misc/riscv_rpmi-stub.c     |  16 ++
->   hw/misc/riscv_rpmi.c          | 522 ++++++++++++++++++++++++++++++++++++++++++
->   hw/misc/riscv_rpmi_internal.h |  25 ++
->   include/hw/misc/riscv_rpmi.h  |  92 ++++++++
->   7 files changed, 665 insertions(+)
->   create mode 100644 hw/misc/riscv_rpmi-stub.c
->   create mode 100644 hw/misc/riscv_rpmi.c
->   create mode 100644 hw/misc/riscv_rpmi_internal.h
->   create mode 100644 include/hw/misc/riscv_rpmi.h
+>   hw/misc/meson.build           |   1 +
+>   hw/misc/riscv_rpmi.c          |   5 +
+>   hw/misc/riscv_rpmi_hsm.c      | 344 ++++++++++++++++++++++++++++++++++++++++++
+>   hw/misc/riscv_rpmi_internal.h |   5 +-
+>   hw/riscv/virt.c               |   5 +
+>   include/hw/misc/riscv_rpmi.h  |   5 +
+>   target/riscv/cpu-qom.h        |  16 ++
+>   target/riscv/cpu.c            |  61 ++++++++
+>   target/riscv/cpu.h            |   7 +
+>   target/riscv/tcg/op_helper.c  |   4 +
+>   target/riscv/tcg/tcg-cpu.c    |   1 +
+>   11 files changed, 453 insertions(+), 1 deletion(-)
+>   create mode 100644 hw/misc/riscv_rpmi_hsm.c
 > 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 55463103ff..7f7764b03b 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -379,6 +379,8 @@ F: gdbstub/gdb-xml/riscv*.xml
->   F: hw/char/riscv_htif.c
->   F: hw/riscv/
->   F: hw/intc/riscv*
-> +F: hw/misc/riscv_rpmi*
-> +F: include/hw/misc/riscv_rpmi.h
->   F: include/hw/char/riscv_htif.h
->   F: include/hw/riscv/
->   F: common-user/host/riscv*
-> diff --git a/hw/misc/Kconfig b/hw/misc/Kconfig
-> index 685b7ff1e7..cabdf3473c 100644
-> --- a/hw/misc/Kconfig
-> +++ b/hw/misc/Kconfig
-> @@ -303,3 +303,7 @@ source macio/Kconfig
->   
->   config QCOM_QDSP6SS_CLK
->       bool
-> +
-> +config RISCV_RPMI
-> +    bool
-> +    depends on LIBRPMI
 > diff --git a/hw/misc/meson.build b/hw/misc/meson.build
-> index fc3800baec..b755796170 100644
+> index a091d393a3..6d93cd4ab0 100644
 > --- a/hw/misc/meson.build
 > +++ b/hw/misc/meson.build
-> @@ -182,3 +182,7 @@ system_ss.add(when: 'CONFIG_AXIADO_CLK', if_true: files('axiado_clk.c'))
->   
->   # Qualcomm Hexagon DSP subsystems
->   system_ss.add(when: 'CONFIG_QCOM_QDSP6SS_CLK', if_true: files('qcom-qdsp6ss-clk.c'))
-> +
-> +system_ss.add(when: 'CONFIG_RISCV_RPMI', if_true: [files(
-> +  'riscv_rpmi.c',
-> +), librpmi], if_false: files('riscv_rpmi-stub.c'))
-> diff --git a/hw/misc/riscv_rpmi-stub.c b/hw/misc/riscv_rpmi-stub.c
-> new file mode 100644
-> index 0000000000..dc32b43227
-> --- /dev/null
-> +++ b/hw/misc/riscv_rpmi-stub.c
-> @@ -0,0 +1,16 @@
-> +/*
-> + * RISC-V RPMI stubs.
-> + *
-> + * SPDX-License-Identifier: GPL-2.0-or-later
-> + */
-> +
-> +#include "qemu/osdep.h"
-> +#include "qapi/error.h"
-> +#include "hw/misc/riscv_rpmi.h"
-> +
-> +DeviceState *riscv_rpmi_create(const RiscvRpmiConfig *cfg G_GNUC_UNUSED,
-> +                               Error **errp)
-> +{
-> +    error_setg(errp, "RISC-V RPMI support is not compiled in");
-> +    return NULL;
-> +}
+> @@ -186,4 +186,5 @@ system_ss.add(when: 'CONFIG_QCOM_QDSP6SS_CLK', if_true: files('qcom-qdsp6ss-clk.
+>   system_ss.add(when: 'CONFIG_RISCV_RPMI', if_true: [files(
+>     'riscv_rpmi.c',
+>     'riscv_rpmi_sysreset.c',
+> +  'riscv_rpmi_hsm.c',
+>   ), librpmi], if_false: files('riscv_rpmi-stub.c'))
 > diff --git a/hw/misc/riscv_rpmi.c b/hw/misc/riscv_rpmi.c
-> new file mode 100644
-> index 0000000000..cbfea1f733
-> --- /dev/null
+> index 2c6e694ff0..327753190f 100644
+> --- a/hw/misc/riscv_rpmi.c
 > +++ b/hw/misc/riscv_rpmi.c
-> @@ -0,0 +1,522 @@
+> @@ -212,6 +212,10 @@ static const RiscvRpmiServiceOps riscv_rpmi_service_ops[] = {
+>           .service_group = RPMI_SRVGRP_SYSTEM_RESET,
+>           .add = riscv_rpmi_sysreset_add,
+>           .remove = riscv_rpmi_sysreset_remove,
+> +    }, {
+> +        .service_group = RPMI_SRVGRP_HSM,
+> +        .add = riscv_rpmi_hsm_add,
+> +        .remove = riscv_rpmi_hsm_remove,
+>       },
+>   };
+>   
+> @@ -261,6 +265,7 @@ static void riscv_rpmi_reset_hold(Object *obj, ResetType type)
+>           memset(memory_region_get_ram_ptr(&s->shmem), 0, s->shmem_size);
+>           memory_region_set_dirty(&s->shmem, 0, s->shmem_size);
+>       }
+> +    riscv_rpmi_hsm_reset(s, &error_abort);
+>   }
+>   
+>   static void riscv_rpmi_cleanup(RiscvRpmiState *s)
+> diff --git a/hw/misc/riscv_rpmi_hsm.c b/hw/misc/riscv_rpmi_hsm.c
+> new file mode 100644
+> index 0000000000..42a4f3b096
+> --- /dev/null
+> +++ b/hw/misc/riscv_rpmi_hsm.c
+> @@ -0,0 +1,344 @@
 > +/*
 > + * SPDX-License-Identifier: GPL-2.0-or-later
 > + *
-> + * RISC-V RPMI transport device.
+> + * RISC-V RPMI HSM service.
 > + *
 > + * Copyright (c) 2026 Qualcomm Technologies, Inc.
 > + * Author:
@@ -284,645 +252,550 @@ Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 > + */
 > +
 > +#include "qemu/osdep.h"
-> +#include "qapi/error.h"
-> +#include "qemu/log.h"
-> +#include "qemu/module.h"
-> +#include "hw/core/qdev-properties.h"
-> +#include "hw/misc/riscv_rpmi.h"
-> +#include "hw/misc/riscv_rpmi_internal.h"
-> +#include "migration/vmstate.h"
-> +#include "system/address-spaces.h"
-> +#include "system/memory.h"
-> +#include "system/runstate.h"
-> +#include "librpmi.h"
+> +#include "riscv_rpmi_internal.h"
+> +#include "hw/core/cpu.h"
+> +#include "qemu/main-loop.h"
+> +#include "system/cpus.h"
+> +#include "target/riscv/cpu-qom.h"
 > +#include "librpmi_env.h"
 > +
-> +/*
-> + * These functions implement the platform hooks declared by librpmi_env.h.
-> + * Its inline lock hooks are no-ops; context lifecycle and request dispatch
-> + * are serialized by QEMU's BQL.
-> + * See https://github.com/riscv-software-src/librpmi/blob/main/include/
-> + * librpmi_env.h for the external hook declarations and their contract.
-> + */
-> +void *rpmi_env_zalloc(rpmi_size_t size)
-> +{
-> +    return g_malloc0(size);
-> +}
-> +
-> +void rpmi_env_free(void *ptr)
-> +{
-> +    g_free(ptr);
-> +}
-> +
-> +void rpmi_env_writel(rpmi_uint64_t addr, rpmi_uint32_t val)
-> +{
-> +    MemTxResult result;
-> +
-> +    address_space_stl_le(&address_space_memory, addr, val,
-> +                         MEMTXATTRS_UNSPECIFIED, &result);
-> +    if (result != MEMTX_OK) {
-> +        qemu_log_mask(LOG_GUEST_ERROR,
-> +                      "%s: failed write at 0x%" PRIx64
-> +                      " (result 0x%x)\n",
-> +                      __func__, (uint64_t)addr, result);
-> +    }
-> +}
-> +
-> +static enum rpmi_error riscv_rpmi_memtx_result_to_error(MemTxResult result)
-> +{
-> +    return result == MEMTX_OK ? RPMI_SUCCESS : RPMI_ERR_IO;
-> +}
-> +
-> +static bool riscv_rpmi_addr_in_range(uint64_t addr, uint32_t len,
-> +                                     uint64_t base, uint64_t size)
-> +{
-> +    return len && size >= len && addr >= base && addr - base <= size - len;
-> +}
-> +
-> +static enum rpmi_error shmem_qemu_read(void *priv, rpmi_uint64_t addr,
-> +                                       void *buf, rpmi_uint32_t len)
-> +{
-> +    RiscvRpmiState *s = RISCV_RPMI(priv);
-> +
-> +    if (!s || !buf ||
-> +        !riscv_rpmi_addr_in_range(addr, len, s->shmem_base,
-> +                                  s->shmem_size)) {
-> +        return RPMI_ERR_BAD_RANGE;
-> +    }
-> +
-> +    return riscv_rpmi_memtx_result_to_error(
-> +        address_space_read(&address_space_memory, addr,
-> +                           MEMTXATTRS_UNSPECIFIED, buf, len));
-> +}
-> +
-> +static enum rpmi_error shmem_qemu_write(void *priv, rpmi_uint64_t addr,
-> +                                       const void *buf, rpmi_uint32_t len)
-> +{
-> +    RiscvRpmiState *s = RISCV_RPMI(priv);
-> +
-> +    if (!s || !buf ||
-> +        !riscv_rpmi_addr_in_range(addr, len, s->shmem_base,
-> +                                  s->shmem_size)) {
-> +        return RPMI_ERR_BAD_RANGE;
-> +    }
-> +
-> +    return riscv_rpmi_memtx_result_to_error(
-> +        address_space_write(&address_space_memory, addr,
-> +                            MEMTXATTRS_UNSPECIFIED, buf, len));
-> +}
-> +
-> +static enum rpmi_error shmem_qemu_fill(void *priv, rpmi_uint64_t addr,
-> +                                       char ch, rpmi_uint32_t len)
-> +{
-> +    RiscvRpmiState *s = RISCV_RPMI(priv);
-> +
-> +    if (!s ||
-> +        !riscv_rpmi_addr_in_range(addr, len, s->shmem_base,
-> +                                  s->shmem_size)) {
-> +        return RPMI_ERR_BAD_RANGE;
-> +    }
-> +
-> +    return riscv_rpmi_memtx_result_to_error(
-> +        address_space_set(&address_space_memory, addr, (uint8_t)ch, len,
-> +                          MEMTXATTRS_UNSPECIFIED));
-> +}
-> +
-> +const struct rpmi_shmem_platform_ops rpmi_shmem_qemu_ops = {
-> +    .read = shmem_qemu_read,
-> +    .write = shmem_qemu_write,
-> +    .fill = shmem_qemu_fill,
+> +static const struct rpmi_hsm_suspend_type riscv_rpmi_hsm_suspend_types[] = {
+> +    { .type = 0 },
 > +};
 > +
-> +static uint64_t riscv_rpmi_read(void *opaque, hwaddr offset, unsigned int size)
-> +{
-> +    RiscvRpmiState *s = opaque;
+> +struct RiscvRpmiHsmHart {
+> +    RiscvRpmiState *rpmi;
+> +    CPUState *cpu;
+> +    enum rpmi_hart_hw_state state;
+> +    enum rpmi_hart_hw_state wfi_state;
+> +    uint64_t start_addr;
+> +};
 > +
-> +    if (offset != 0 || size != 4) {
-> +        qemu_log_mask(LOG_GUEST_ERROR,
-> +                      "%s: invalid read at 0x%" HWADDR_PRIx " size %u\n",
-> +                      __func__, offset, size);
-> +        return 0;
+> +/*
+> + * RPMI requests and queued CPU work hold BQL. Natural WFI transitions use an
+> + * atomic armed-state check and take BQL only when a transition is pending.
+> + */
+> +static RiscvRpmiHsmHart *riscv_rpmi_hsm_hart(RiscvRpmiState *s,
+> +                                              uint32_t hart_index)
+> +{
+> +    if (!s->hsm_harts || hart_index >= s->hart_count ||
+> +        !s->hsm_harts[hart_index].cpu) {
+> +        return NULL;
 > +    }
 > +
-> +    return s->doorbell;
+> +    return &s->hsm_harts[hart_index];
 > +}
-> +
-> +static bool riscv_rpmi_transport_indices_valid(RiscvRpmiState *s);
-> +
-> +static void riscv_rpmi_write(void *opaque, hwaddr offset, uint64_t value,
-> +                             unsigned int size)
+> +static void riscv_rpmi_hsm_wfi(CPUState *cpu, bool entering, void *opaque)
 > +{
-> +    RiscvRpmiState *s = opaque;
+> +    RiscvRpmiHsmHart *hart = opaque;
+> +    enum rpmi_hart_hw_state wfi_state;
+> +    bool need_bql = !bql_locked();
+> +    bool changed = false;
 > +
-> +    if (offset != 0 || size != 4) {
-> +        qemu_log_mask(LOG_GUEST_ERROR,
-> +                      "%s: invalid write at 0x%" HWADDR_PRIx " size %u\n",
-> +                      __func__, offset, size);
+> +    wfi_state = qatomic_read(&hart->wfi_state);
+> +    if (wfi_state == RPMI_HART_HW_STATE_MAX) {
 > +        return;
 > +    }
-> +
-> +    s->doorbell = value;
-> +
-> +    if (value == 1) {
-> +        if (s->context && riscv_rpmi_transport_indices_valid(s)) {
-> +            riscv_rpmi_context_process_a2p_request(s);
-> +        }
+> +    if (need_bql) {
+> +        bql_lock();
 > +    }
-> +    s->doorbell = 0;
+> +
+> +    wfi_state = qatomic_read(&hart->wfi_state);
+> +    if (entering && wfi_state == RPMI_HART_HW_STATE_STOPPED) {
+> +        qatomic_set(&hart->wfi_state, RPMI_HART_HW_STATE_MAX);
+> +        riscv_cpu_set_powered_off(cpu, true);
+> +        hart->state = RPMI_HART_HW_STATE_STOPPED;
+> +        changed = true;
+> +    } else if (wfi_state == RPMI_HART_HW_STATE_SUSPENDED) {
+> +        hart->state = entering ? RPMI_HART_HW_STATE_SUSPENDED :
+> +                                 RPMI_HART_HW_STATE_STARTED;
+> +        if (!entering) {
+> +            qatomic_set(&hart->wfi_state, RPMI_HART_HW_STATE_MAX);
+> +        }
+> +        changed = true;
+> +    }
+> +
+> +    if (changed) {
+> +        rpmi_hsm_process_state_changes(hart->rpmi->hsm);
+> +    }
+> +    if (need_bql) {
+> +        bql_unlock();
+> +    }
 > +}
 > +
-> +static const MemoryRegionOps riscv_rpmi_ops = {
-> +    .read = riscv_rpmi_read,
-> +    .write = riscv_rpmi_write,
-> +    .endianness = DEVICE_LITTLE_ENDIAN,
-> +    .valid = {
-> +        .min_access_size = 4,
-> +        .max_access_size = 4,
-> +    },
+> +static void riscv_rpmi_hsm_set_observer(CPUState *cpu, run_on_cpu_data data)
+> +{
+> +    riscv_cpu_set_wfi_observer(cpu, riscv_rpmi_hsm_wfi, data.host_ptr);
+> +}
+> +
+> +static void riscv_rpmi_hsm_clear_observer(CPUState *cpu, run_on_cpu_data data)
+> +{
+> +    riscv_cpu_set_wfi_observer(cpu, NULL, NULL);
+> +    riscv_cpu_set_powered_off(cpu, false);
+> +    cpu->halted = false;
+> +    cpu_resume(cpu);
+> +}
+> +
+> +static void riscv_rpmi_hsm_start_cpu(CPUState *cpu, run_on_cpu_data data)
+> +{
+> +    RiscvRpmiHsmHart *hart = data.host_ptr;
+> +
+> +    g_assert(bql_locked());
+> +    riscv_cpu_handle_wfi_resume(cpu);
+> +    cpu_set_pc(cpu, hart->start_addr);
+> +    riscv_cpu_set_powered_off(cpu, false);
+> +    cpu->halted = false;
+> +    cpu_resume(cpu);
+> +    hart->state = RPMI_HART_HW_STATE_STARTED;
+> +    rpmi_hsm_process_state_changes(hart->rpmi->hsm);
+> +}
+> +
+> +static void riscv_rpmi_hsm_replay_wfi(CPUState *cpu, run_on_cpu_data data)
+> +{
+> +    riscv_cpu_replay_wfi_observer(cpu);
+> +}
+> +
+> +static enum rpmi_error riscv_rpmi_hsm_start_prepare(
+> +    void *priv, rpmi_uint32_t hart_index, rpmi_uint64_t start_addr)
+> +{
+> +    RiscvRpmiHsmHart *hart = riscv_rpmi_hsm_hart(priv, hart_index);
+> +
+> +    g_assert(bql_locked());
+> +    if (!hart) {
+> +        return RPMI_ERR_INVALID_PARAM;
+> +    }
+> +
+> +    hart->start_addr = start_addr;
+> +    async_run_on_cpu(hart->cpu, riscv_rpmi_hsm_start_cpu,
+> +                     RUN_ON_CPU_HOST_PTR(hart));
+> +    return RPMI_SUCCESS;
+> +}
+> +
+> +/* librpmi requires finalize hooks even when QEMU has no second phase. */
+> +static void riscv_rpmi_hsm_start_finalize(void *priv,
+> +                                          rpmi_uint32_t hart_index,
+> +                                          rpmi_uint64_t start_addr)
+> +{
+> +}
+> +
+> +static enum rpmi_error riscv_rpmi_hsm_arm_wfi(
+> +    RiscvRpmiState *s, uint32_t hart_index, enum rpmi_hart_hw_state state)
+> +{
+> +    RiscvRpmiHsmHart *hart = riscv_rpmi_hsm_hart(s, hart_index);
+> +
+> +    g_assert(bql_locked());
+> +    if (!hart) {
+> +        return RPMI_ERR_INVALID_PARAM;
+> +    }
+> +
+> +    qatomic_set(&hart->wfi_state, state);
+> +    async_run_on_cpu(hart->cpu, riscv_rpmi_hsm_replay_wfi,
+> +                     RUN_ON_CPU_NULL);
+> +    return RPMI_SUCCESS;
+> +}
+> +
+> +static enum rpmi_error riscv_rpmi_hsm_stop_prepare(void *priv,
+> +                                                    rpmi_uint32_t hart_index)
+> +{
+> +    return riscv_rpmi_hsm_arm_wfi(priv, hart_index,
+> +                                  RPMI_HART_HW_STATE_STOPPED);
+> +}
+> +
+> +static void riscv_rpmi_hsm_stop_finalize(void *priv,
+> +                                         rpmi_uint32_t hart_index)
+> +{
+> +}
+> +
+> +static enum rpmi_error riscv_rpmi_hsm_suspend_prepare(
+> +    void *priv, rpmi_uint32_t hart_index,
+> +    const struct rpmi_hsm_suspend_type *suspend_type,
+> +    rpmi_uint64_t resume_addr)
+> +{
+> +    if (!suspend_type) {
+> +        return RPMI_ERR_INVALID_PARAM;
+> +    }
+> +
+> +    return riscv_rpmi_hsm_arm_wfi(priv, hart_index,
+> +                                  RPMI_HART_HW_STATE_SUSPENDED);
+> +}
+> +
+> +static void riscv_rpmi_hsm_suspend_finalize(
+> +    void *priv, rpmi_uint32_t hart_index,
+> +    const struct rpmi_hsm_suspend_type *suspend_type,
+> +    rpmi_uint64_t resume_addr)
+> +{
+> +}
+> +
+> +static enum rpmi_hart_hw_state riscv_rpmi_hsm_get_hw_state(
+> +    void *priv, rpmi_uint32_t hart_index)
+> +{
+> +    RiscvRpmiHsmHart *hart = riscv_rpmi_hsm_hart(priv, hart_index);
+> +
+> +    g_assert(bql_locked());
+> +    return hart ? hart->state : RPMI_HART_HW_STATE_STOPPED;
+> +}
+> +
+> +static const struct rpmi_hsm_platform_ops riscv_rpmi_hsm_ops = {
+> +    .hart_get_hw_state = riscv_rpmi_hsm_get_hw_state,
+> +    .hart_start_prepare = riscv_rpmi_hsm_start_prepare,
+> +    .hart_start_finalize = riscv_rpmi_hsm_start_finalize,
+> +    .hart_stop_prepare = riscv_rpmi_hsm_stop_prepare,
+> +    .hart_stop_finalize = riscv_rpmi_hsm_stop_finalize,
+> +    .hart_suspend_prepare = riscv_rpmi_hsm_suspend_prepare,
+> +    .hart_suspend_finalize = riscv_rpmi_hsm_suspend_finalize,
 > +};
 > +
-> +static bool riscv_rpmi_queue_indices_valid(RiscvRpmiState *s,
-> +                                           uint64_t queue_base,
-> +                                           uint32_t queue_size)
+> +static bool riscv_rpmi_hsm_create_external(
+> +    RiscvRpmiState *s, struct rpmi_service_group **group, Error **errp)
 > +{
-> +    uint8_t *shmem = memory_region_get_ram_ptr(&s->shmem);
-> +    uint32_t data_slots = queue_size / RPMI_QUEUE_SLOT_SIZE - 2;
-> +    uint32_t head;
-> +    uint32_t tail;
+> +    s->hsm = rpmi_hsm_create(s->hart_count, s->hart_ids,
+> +                             ARRAY_SIZE(riscv_rpmi_hsm_suspend_types),
+> +                             riscv_rpmi_hsm_suspend_types,
+> +                             &riscv_rpmi_hsm_ops, s);
+> +    if (!s->hsm) {
+> +        error_setg(errp, "failed to create RPMI HSM context");
+> +        return false;
+> +    }
 > +
-> +    head = ldl_le_p(shmem + queue_base);
-> +    tail = ldl_le_p(shmem + queue_base + RPMI_QUEUE_SLOT_SIZE);
-> +    if (head >= data_slots || tail >= data_slots) {
-> +        qemu_log_mask(LOG_GUEST_ERROR,
-> +                      "%s: invalid queue indices head %u tail %u slots %u\n",
-> +                      __func__, head, tail, data_slots);
+> +    *group = rpmi_service_group_hsm_create(s->hsm);
+> +    if (!*group) {
+> +        rpmi_hsm_destroy(s->hsm);
+> +        s->hsm = NULL;
+> +        error_setg(errp, "failed to create RPMI HSM service group");
 > +        return false;
 > +    }
 > +
 > +    return true;
 > +}
 > +
-> +static bool riscv_rpmi_transport_indices_valid(RiscvRpmiState *s)
+> +static void riscv_rpmi_hsm_destroy_external(RiscvRpmiState *s)
 > +{
-> +    if (!s->has_shmem || !s->a2p_req_size) {
+> +    if (s->hsm_group) {
+> +        rpmi_env_free_lock(s->hsm_group->lock);
+> +        s->hsm_group->lock = NULL;
+> +        rpmi_service_group_hsm_destroy(s->hsm_group);
+> +        s->hsm_group = NULL;
+> +    }
+> +    if (s->hsm) {
+> +        rpmi_hsm_destroy(s->hsm);
+> +        s->hsm = NULL;
+> +    }
+> +}
+> +
+> +static void riscv_rpmi_hsm_reset_cpu(CPUState *cpu, run_on_cpu_data data)
+> +{
+> +    riscv_cpu_handle_wfi_resume(cpu);
+> +    riscv_cpu_set_powered_off(cpu, false);
+> +    cpu->halted = false;
+> +}
+> +
+> +bool riscv_rpmi_hsm_add(RiscvRpmiState *s, Error **errp)
+> +{
+> +    struct rpmi_service_group *group;
+> +
+> +    if (s->hsm_group) {
+> +        error_setg(errp, "duplicate RPMI HSM service descriptor");
+> +        return false;
+> +    }
+> +    if (!s->hart_count || !s->hart_ids) {
+> +        error_setg(errp, "RPMI HSM service requires hart IDs");
 > +        return false;
 > +    }
 > +
-> +    if (!riscv_rpmi_queue_indices_valid(s, 0, s->a2p_req_size)) {
+> +    s->hsm_harts = g_new0(RiscvRpmiHsmHart, s->hart_count);
+> +    for (uint32_t i = 0; i < s->hart_count; i++) {
+> +        RiscvRpmiHsmHart *hart = &s->hsm_harts[i];
+> +
+> +        hart->rpmi = s;
+> +        hart->cpu = cpu_by_arch_id(s->hart_ids[i]);
+> +        hart->state = RPMI_HART_HW_STATE_STARTED;
+> +        qatomic_set(&hart->wfi_state, RPMI_HART_HW_STATE_MAX);
+> +    }
+> +
+> +    if (!riscv_rpmi_hsm_create_external(s, &group, errp)) {
+> +        g_clear_pointer(&s->hsm_harts, g_free);
+> +        return false;
+> +    }
+> +    if (!riscv_rpmi_context_add_group(s, group, "HSM", errp)) {
+> +        s->hsm_group = group;
+> +        riscv_rpmi_hsm_destroy_external(s);
+> +        g_clear_pointer(&s->hsm_harts, g_free);
 > +        return false;
 > +    }
 > +
-> +    return riscv_rpmi_queue_indices_valid(s, s->a2p_req_size,
-> +                                          s->a2p_req_size);
-> +}
+> +    s->hsm_group = group;
+> +    for (uint32_t i = 0; i < s->hart_count; i++) {
+> +        RiscvRpmiHsmHart *hart = &s->hsm_harts[i];
 > +
-> +static void riscv_rpmi_configure_base(RiscvRpmiState *s,
-> +                                      const RiscvRpmiConfig *cfg)
-> +{
-> +    s->platform_info = g_strdup(cfg->platform_info);
-> +    s->services = cfg->services;
-> +    s->service_count = cfg->service_count;
-> +
-> +    s->hart_count = cfg->hart_count;
-> +    if (cfg->hart_ids) {
-> +        s->hart_ids = g_memdup2(cfg->hart_ids,
-> +                                cfg->hart_count * sizeof(*cfg->hart_ids));
-> +    }
-> +}
-> +
-> +static void riscv_rpmi_init(Object *obj)
-> +{
-> +    RiscvRpmiState *s = RISCV_RPMI(obj);
-> +
-> +    memory_region_init_io(&s->mmio, obj, &riscv_rpmi_ops, s,
-> +                          TYPE_RISCV_RPMI, RPMI_DBREG_SIZE);
-> +    sysbus_init_mmio(SYS_BUS_DEVICE(obj), &s->mmio);
-> +}
-> +
-> +static void riscv_rpmi_reset_hold(Object *obj, ResetType type)
-> +{
-> +    RiscvRpmiState *s = RISCV_RPMI(obj);
-> +
-> +    s->doorbell = 0;
-> +
-> +    if (s->has_shmem) {
-> +        memset(memory_region_get_ram_ptr(&s->shmem), 0, s->shmem_size);
-> +        memory_region_set_dirty(&s->shmem, 0, s->shmem_size);
-> +    }
-> +}
-> +
-> +static void riscv_rpmi_cleanup(RiscvRpmiState *s)
-> +{
-> +    if (s->context) {
-> +        rpmi_context_destroy(s->context);
-> +        s->context = NULL;
-> +    }
-> +
-> +    if (s->transport) {
-> +        rpmi_transport_shmem_destroy(s->transport);
-> +        s->transport = NULL;
-> +    }
-> +
-> +    if (s->rpmi_shmem) {
-> +        rpmi_shmem_destroy(s->rpmi_shmem);
-> +        s->rpmi_shmem = NULL;
-> +    }
-> +
-> +    if (s->has_shmem) {
-> +        memory_region_del_subregion(get_system_memory(), &s->shmem);
-> +        s->has_shmem = false;
-> +    }
-> +}
-> +
-> +bool riscv_rpmi_service_enabled(RiscvRpmiState *s,
-> +                                enum rpmi_servicegroup_id service_group)
-> +{
-> +    uint32_t i;
-> +
-> +    for (i = 0; i < s->service_count; i++) {
-> +        if (s->services[i].service_group == service_group) {
-> +            return true;
+> +        if (hart->cpu) {
+> +            run_on_cpu(hart->cpu, riscv_rpmi_hsm_set_observer,
+> +                       RUN_ON_CPU_HOST_PTR(hart));
 > +        }
 > +    }
-> +
-> +    return false;
+> +    return true;
 > +}
 > +
-> +void riscv_rpmi_context_process_a2p_request(RiscvRpmiState *s)
+> +void riscv_rpmi_hsm_remove(RiscvRpmiState *s)
 > +{
-> +    if (s->context) {
-> +        rpmi_context_process_a2p_request(s->context);
-> +    }
-> +}
-> +
-> +static bool riscv_rpmi_validate_config(RiscvRpmiState *s, Error **errp)
-> +{
-> +    uint64_t queue_bytes;
-> +
-> +    if (!s->shmem_size) {
-> +        error_setg(errp, "RPMI shared memory size must be non-zero");
-> +        return false;
-> +    }
-> +
-> +    if (s->shmem_size > UINT32_MAX) {
-> +        error_setg(errp,
-> +                   "RPMI shared memory size exceeds the 32-bit API limit");
-> +        return false;
-> +    }
-> +
-> +    if (s->shmem_base & (RPMI_QUEUE_SLOT_SIZE - 1)) {
-> +        error_setg(errp, "RPMI shared memory base must be %u-byte aligned",
-> +                   RPMI_QUEUE_SLOT_SIZE);
-> +        return false;
-> +    }
-> +
-> +    if (s->a2p_req_size < RPMI_DATA_SLOT_SIZE) {
-> +        error_setg(errp,
-> +                   "RPMI A2P request queue needs at least one data slot");
-> +        return false;
-> +    }
-> +
-> +    if (!s->hart_count || !s->hart_ids) {
-> +        error_setg(errp, "RPMI transport requires hart IDs");
-> +        return false;
+> +    if (!s->hsm_harts) {
+> +        return;
 > +    }
 > +
 > +    for (uint32_t i = 0; i < s->hart_count; i++) {
-> +        for (uint32_t j = i + 1; j < s->hart_count; j++) {
-> +            if (s->hart_ids[i] == s->hart_ids[j]) {
-> +                error_setg(errp, "RPMI hart ID %u is duplicated",
-> +                           s->hart_ids[i]);
-> +                return false;
-> +            }
+> +        CPUState *cpu = s->hsm_harts[i].cpu;
+> +
+> +        if (cpu) {
+> +            run_on_cpu(cpu, riscv_rpmi_hsm_clear_observer, RUN_ON_CPU_NULL);
 > +        }
 > +    }
-> +
-> +    if (s->service_count && !s->services) {
-> +        error_setg(errp, "RPMI service count requires service descriptors");
-> +        return false;
-> +    }
-> +
-> +    if (s->a2p_req_size % RPMI_QUEUE_SLOT_SIZE) {
-> +        error_setg(errp,
-> +                   "RPMI A2P request queue size must be a multiple of %u",
-> +                   RPMI_QUEUE_SLOT_SIZE);
-> +        return false;
-> +    }
-> +
-> +    if (s->p2a_req_size &&
-> +        s->p2a_req_size < RPMI_DATA_SLOT_SIZE) {
-> +        error_setg(errp,
-> +                   "RPMI P2A request queue needs at least one data slot");
-> +        return false;
-> +    }
-> +
-> +    if (s->p2a_req_size % RPMI_QUEUE_SLOT_SIZE) {
-> +        error_setg(errp,
-> +                   "RPMI P2A request queue size must be a multiple of %u",
-> +                   RPMI_QUEUE_SLOT_SIZE);
-> +        return false;
-> +    }
-> +
-> +    queue_bytes = 2 * (uint64_t)s->a2p_req_size +
-> +                  2 * (uint64_t)s->p2a_req_size;
-> +    if (queue_bytes > s->shmem_size) {
-> +        error_setg(errp,
-> +                   "RPMI shared memory size 0x%" PRIx64
-> +                   " is too small for queues 0x%" PRIx64,
-> +                   s->shmem_size, queue_bytes);
-> +        return false;
-> +    }
-> +
-> +    return true;
+> +    riscv_rpmi_context_remove_group(s, s->hsm_group);
+> +    riscv_rpmi_hsm_destroy_external(s);
+> +    g_clear_pointer(&s->hsm_harts, g_free);
 > +}
 > +
-> +static bool riscv_rpmi_add_service_group(RiscvRpmiState *s,
-> +                                         const RiscvRpmiServiceConfig *service,
-> +                                         Error **errp)
+> +bool riscv_rpmi_hsm_reset(RiscvRpmiState *s, Error **errp)
 > +{
-> +    error_setg(errp, "unsupported RPMI service group %u",
-> +               service->service_group);
-> +    return false;
-> +}
+> +    struct rpmi_service_group *group = NULL;
 > +
-> +static bool riscv_rpmi_init_services(RiscvRpmiState *s, Error **errp)
-> +{
-> +    uint32_t i;
+> +    if (!s->hsm_harts) {
+> +        return true;
+> +    }
 > +
-> +    for (i = 0; i < s->service_count; i++) {
-> +        if (!riscv_rpmi_add_service_group(s, &s->services[i], errp)) {
-> +            return false;
+> +    for (uint32_t i = 0; i < s->hart_count; i++) {
+> +        RiscvRpmiHsmHart *hart = &s->hsm_harts[i];
+> +
+> +        if (hart->cpu) {
+> +            run_on_cpu(hart->cpu, riscv_rpmi_hsm_reset_cpu,
+> +                       RUN_ON_CPU_NULL);
 > +        }
+> +        hart->state = RPMI_HART_HW_STATE_STARTED;
+> +        qatomic_set(&hart->wfi_state, RPMI_HART_HW_STATE_MAX);
 > +    }
 > +
+> +    riscv_rpmi_context_remove_group(s, s->hsm_group);
+> +    riscv_rpmi_hsm_destroy_external(s);
+> +    if (!riscv_rpmi_hsm_create_external(s, &group, errp)) {
+> +        return false;
+> +    }
+> +    if (!riscv_rpmi_context_add_group(s, group, "HSM", errp)) {
+> +        s->hsm_group = group;
+> +        riscv_rpmi_hsm_destroy_external(s);
+> +        return false;
+> +    }
+> +    s->hsm_group = group;
 > +    return true;
-> +}
-> +
-> +static bool riscv_rpmi_init_context(RiscvRpmiState *s, Error **errp)
-> +{
-> +    const char *platform_info = s->platform_info ?: RPMI_PLAT_INFO;
-> +
-> +    s->rpmi_shmem = rpmi_shmem_create("rpmi-shmem", s->shmem_base,
-> +                                      s->shmem_size,
-> +                                      &rpmi_shmem_qemu_ops, s);
-> +    if (!s->rpmi_shmem) {
-> +        error_setg(errp, "failed to create RPMI shared memory backend");
-> +        return false;
-> +    }
-> +
-> +    s->transport = rpmi_transport_shmem_create("rpmi-shmem-transport",
-> +                                               RPMI_QUEUE_SLOT_SIZE,
-> +                                               s->a2p_req_size,
-> +                                               s->p2a_req_size,
-> +                                               s->rpmi_shmem);
-> +    if (!s->transport) {
-> +        error_setg(errp, "failed to create RPMI shared memory transport");
-> +        return false;
-> +    }
-> +
-> +    s->context = rpmi_context_create("rpmi-virt", s->transport,
-> +                                     RPMI_SRVGRP_ID_MAX_COUNT,
-> +                                     RPMI_PRIVILEGE_M_MODE,
-> +                                     strlen(platform_info) + 1,
-> +                                     platform_info);
-> +    if (!s->context) {
-> +        error_setg(errp, "failed to create RPMI context");
-> +        return false;
-> +    }
-> +
-> +    return riscv_rpmi_init_services(s, errp);
-> +}
-> +
-> +static void riscv_rpmi_realize(DeviceState *dev, Error **errp)
-> +{
-> +    RiscvRpmiState *s = RISCV_RPMI(dev);
-> +    g_autofree char *name = NULL;
-> +
-> +    if (!riscv_rpmi_validate_config(s, errp)) {
-> +        return;
-> +    }
-> +
-> +    name = g_strdup_printf("rpmi-shmem@%" PRIx64, s->shmem_base);
-> +    if (!memory_region_init_ram(&s->shmem, OBJECT(dev), name, s->shmem_size,
-> +                                errp)) {
-> +        return;
-> +    }
-> +
-> +    memory_region_add_subregion(get_system_memory(), s->shmem_base, &s->shmem);
-> +    s->has_shmem = true;
-> +
-> +    if (!riscv_rpmi_init_context(s, errp)) {
-> +        riscv_rpmi_cleanup(s);
-> +    }
-> +}
-> +
-> +static void riscv_rpmi_unrealize(DeviceState *dev)
-> +{
-> +    riscv_rpmi_cleanup(RISCV_RPMI(dev));
-> +}
-> +
-> +static const VMStateDescription riscv_rpmi_vmstate = {
-> +    .name = TYPE_RISCV_RPMI,
-> +    .unmigratable = 1,
-> +};
-> +
-> +static const Property riscv_rpmi_properties[] = {
-> +    DEFINE_PROP_UINT64("shmem-base", RiscvRpmiState, shmem_base, 0),
-> +    DEFINE_PROP_UINT64("shmem-size", RiscvRpmiState, shmem_size, 0),
-> +    DEFINE_PROP_UINT32("a2p-req-size", RiscvRpmiState, a2p_req_size, 0),
-> +    DEFINE_PROP_UINT32("p2a-req-size", RiscvRpmiState, p2a_req_size, 0),
-> +};
-> +
-> +static void riscv_rpmi_finalize(Object *obj)
-> +{
-> +    RiscvRpmiState *s = RISCV_RPMI(obj);
-> +
-> +    g_free(s->platform_info);
-> +    g_free(s->hart_ids);
-> +}
-> +
-> +static void riscv_rpmi_class_init(ObjectClass *klass, const void *data)
-> +{
-> +    DeviceClass *dc = DEVICE_CLASS(klass);
-> +    ResettableClass *rc = RESETTABLE_CLASS(klass);
-> +
-> +    dc->realize = riscv_rpmi_realize;
-> +    dc->unrealize = riscv_rpmi_unrealize;
-> +    dc->vmsd = &riscv_rpmi_vmstate;
-> +    rc->phases.hold = riscv_rpmi_reset_hold;
-> +    device_class_set_props(dc, riscv_rpmi_properties);
-> +}
-> +
-> +static const TypeInfo riscv_rpmi_info = {
-> +    .name          = TYPE_RISCV_RPMI,
-> +    .parent        = TYPE_SYS_BUS_DEVICE,
-> +    .instance_size = sizeof(RiscvRpmiState),
-> +    .instance_init = riscv_rpmi_init,
-> +    .instance_finalize = riscv_rpmi_finalize,
-> +    .class_init    = riscv_rpmi_class_init,
-> +};
-> +
-> +static void riscv_rpmi_register_types(void)
-> +{
-> +    type_register_static(&riscv_rpmi_info);
-> +}
-> +
-> +type_init(riscv_rpmi_register_types)
-> +
-> +DeviceState *riscv_rpmi_create(const RiscvRpmiConfig *cfg, Error **errp)
-> +{
-> +    DeviceState *dev;
-> +    RiscvRpmiState *s;
-> +
-> +    if (!cfg) {
-> +        error_setg(errp, "missing RPMI configuration");
-> +        return NULL;
-> +    }
-> +
-> +    dev = qdev_new(TYPE_RISCV_RPMI);
-> +    qdev_prop_set_uint64(dev, "shmem-base", cfg->shmem_base);
-> +    qdev_prop_set_uint64(dev, "shmem-size", cfg->shmem_size);
-> +    qdev_prop_set_uint32(dev, "a2p-req-size", cfg->a2p_req_size);
-> +    qdev_prop_set_uint32(dev, "p2a-req-size", cfg->p2a_req_size);
-> +
-> +    s = RISCV_RPMI(dev);
-> +    riscv_rpmi_configure_base(s, cfg);
-> +
-> +    if (!sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), errp)) {
-> +        return NULL;
-> +    }
-> +
-> +    sysbus_mmio_map(SYS_BUS_DEVICE(dev), 0, cfg->doorbell_base);
-> +    return dev;
 > +}
 > diff --git a/hw/misc/riscv_rpmi_internal.h b/hw/misc/riscv_rpmi_internal.h
-> new file mode 100644
-> index 0000000000..95aa8dec14
-> --- /dev/null
+> index e5880aebe2..e56dba5b1a 100644
+> --- a/hw/misc/riscv_rpmi_internal.h
 > +++ b/hw/misc/riscv_rpmi_internal.h
-> @@ -0,0 +1,25 @@
-> +/*
-> + * SPDX-License-Identifier: GPL-2.0-or-later
-> + *
-> + * RISC-V RPMI internal service helpers.
-> + *
-> + * Copyright (c) 2026 Qualcomm Technologies, Inc.
-> + * Author:
-> + *  Subrahmanya Lingappa <subrahmanya.lingappa@oss.qualcomm.com>
-> + */
+> @@ -27,8 +27,11 @@ bool riscv_rpmi_context_add_group(RiscvRpmiState *s,
+>                                     Error **errp);
+>   void riscv_rpmi_context_remove_group(RiscvRpmiState *s,
+>                                        struct rpmi_service_group *group);
+> -
+>   bool riscv_rpmi_sysreset_add(RiscvRpmiState *s, Error **errp);
+>   void riscv_rpmi_sysreset_remove(RiscvRpmiState *s);
+>   
+> +bool riscv_rpmi_hsm_add(RiscvRpmiState *s, Error **errp);
+> +void riscv_rpmi_hsm_remove(RiscvRpmiState *s);
+> +bool riscv_rpmi_hsm_reset(RiscvRpmiState *s, Error **errp);
 > +
-> +#ifndef HW_MISC_RISCV_RPMI_INTERNAL_H
-> +#define HW_MISC_RISCV_RPMI_INTERNAL_H
-> +
-> +#include "qapi/error.h"
-> +#include "hw/misc/riscv_rpmi.h"
-> +#include "librpmi.h"
-> +
-> +#define RPMI_PLAT_INFO "QEMU RISC-V RPMI"
-> +
-> +extern const struct rpmi_shmem_platform_ops rpmi_shmem_qemu_ops;
-> +bool riscv_rpmi_service_enabled(RiscvRpmiState *s,
-> +                                enum rpmi_servicegroup_id service_group);
-> +void riscv_rpmi_context_process_a2p_request(RiscvRpmiState *s);
-> +
-> +#endif
+>   #endif
+> diff --git a/hw/riscv/virt.c b/hw/riscv/virt.c
+> index 1e313e078e..32aa13325e 100644
+> --- a/hw/riscv/virt.c
+> +++ b/hw/riscv/virt.c
+> @@ -485,6 +485,11 @@ static const RiscvRpmiServiceConfig virt_rpmi_services[] = {
+>           .compatible = "riscv,rpmi-system-reset",
+>           .service_group = RPMI_SRVGRP_SYSTEM_RESET,
+>       },
+> +    {
+> +        .node_name = "hsm",
+> +        .compatible = "riscv,rpmi-hsm",
+> +        .service_group = RPMI_SRVGRP_HSM,
+> +    },
+>   };
+>   
+>   static uint32_t virt_rpmi_service_count(void)
 > diff --git a/include/hw/misc/riscv_rpmi.h b/include/hw/misc/riscv_rpmi.h
-> new file mode 100644
-> index 0000000000..c207501405
-> --- /dev/null
+> index 1ab648359d..3a240941cd 100644
+> --- a/include/hw/misc/riscv_rpmi.h
 > +++ b/include/hw/misc/riscv_rpmi.h
-> @@ -0,0 +1,92 @@
+> @@ -42,6 +42,8 @@ struct rpmi_context;
+>   struct rpmi_service_group;
+>   struct rpmi_shmem;
+>   struct rpmi_transport;
+> +struct rpmi_hsm;
+> +typedef struct RiscvRpmiHsmHart RiscvRpmiHsmHart;
+>   
+>   typedef struct RiscvRpmiMachineOps {
+>       void (*system_reset)(void);
+> @@ -82,6 +84,9 @@ struct RiscvRpmiState {
+>       char *platform_info;
+>       const RiscvRpmiMachineOps *machine_ops;
+>       struct rpmi_service_group *sysreset_group;
+> +    struct rpmi_hsm *hsm;
+> +    struct rpmi_service_group *hsm_group;
+> +    RiscvRpmiHsmHart *hsm_harts;
+>       uint32_t *hart_ids;
+>       uint32_t hart_count;
+>       const RiscvRpmiServiceConfig *services;
+> diff --git a/target/riscv/cpu-qom.h b/target/riscv/cpu-qom.h
+> index 61234842e3..f6b6023835 100644
+> --- a/target/riscv/cpu-qom.h
+> +++ b/target/riscv/cpu-qom.h
+> @@ -64,4 +64,20 @@
+>   
+>   OBJECT_DECLARE_CPU_TYPE(RISCVCPU, RISCVCPUClass, RISCV_CPU)
+>   
+> +#ifndef CONFIG_USER_ONLY
 > +/*
-> + * SPDX-License-Identifier: GPL-2.0-or-later
-> + *
-> + * RISC-V RPMI definitions shared by RPMI transport and FDT helpers.
-> + *
-> + * Copyright (c) 2026 Qualcomm Technologies, Inc.
-> + * Author:
-> + *  Subrahmanya Lingappa <subrahmanya.lingappa@oss.qualcomm.com>
+> + * WFI observers persist across entries and exits. Access observers and WFI
+> + * state only on the target CPU thread; use run_on_cpu() to register or remove
+> + * an observer and drain earlier CPU work before freeing its opaque state.
 > + */
-> +
-> +#ifndef HW_MISC_RISCV_RPMI_H
-> +#define HW_MISC_RISCV_RPMI_H
-> +
-> +#include "exec/hwaddr.h"
-> +#include "hw/core/sysbus.h"
-> +#include "qom/object.h"
-> +
-> +#ifdef CONFIG_LIBRPMI
-> +#include "librpmi.h"
-> +#else
-> +enum rpmi_servicegroup_id {
-> +    RPMI_SRVGRP_SYSTEM_RESET = 0x0003,
-> +    RPMI_SRVGRP_SYSTEM_SUSPEND = 0x0004,
-> +    RPMI_SRVGRP_HSM = 0x0005,
-> +};
+> +void riscv_cpu_set_wfi_observer(
+> +    CPUState *cpu,
+> +    void (*observer)(CPUState *cpu, bool entering, void *opaque),
+> +    void *opaque);
+> +void riscv_cpu_handle_wfi(CPUState *cpu);
+> +void riscv_cpu_handle_wfi_resume(CPUState *cpu);
+> +void riscv_cpu_replay_wfi_observer(CPUState *cpu);
+> +void riscv_cpu_set_powered_off(CPUState *cpu, bool powered_off);
 > +#endif
 > +
-> +#define RPMI_QUEUE_SLOT_SIZE 64
-> +/* Minimum queue size: head, tail, and one data slot. */
-> +#define RPMI_DATA_SLOT_SIZE  (3 * RPMI_QUEUE_SLOT_SIZE)
-> +#define RPMI_DBREG_SIZE      0x1000
+>   #endif /* RISCV_CPU_QOM_H */
+> diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
+> index 5a0529fbda..e516a6b98f 100644
+> --- a/target/riscv/cpu.c
+> +++ b/target/riscv/cpu.c
+> @@ -58,6 +58,61 @@ const uint32_t misa_bits[] = {RVI, RVE, RVM, RVA, RVF, RVD, RVV,
+>    */
+>   #define RISCV_CPU_MARCHID 42
+>   
+> +#ifndef CONFIG_USER_ONLY
+> +void riscv_cpu_set_wfi_observer(CPUState *cpu,
+> +                                void (*observer)(CPUState *, bool, void *),
+> +                                void *opaque)
+> +{
+> +    RISCVCPU *rcpu = RISCV_CPU(cpu);
 > +
-> +#define RPMI_ALL_NUM_QUEUES 4
-> +#define RPMI_A2P_NUM_QUEUES 2
-> +#define RPMI_ALL_NUM_REGS   (RPMI_ALL_NUM_QUEUES + 1)
-> +#define RPMI_A2P_NUM_REGS   (RPMI_A2P_NUM_QUEUES + 1)
+> +    g_assert(qemu_cpu_is_self(cpu));
+> +    rcpu->wfi_observer = observer;
+> +    rcpu->wfi_observer_opaque = opaque;
+> +}
 > +
-> +#define TYPE_RISCV_RPMI "riscv-rpmi"
-> +OBJECT_DECLARE_SIMPLE_TYPE(RiscvRpmiState, RISCV_RPMI)
+> +void riscv_cpu_handle_wfi(CPUState *cpu)
+> +{
+> +    RISCVCPU *rcpu = RISCV_CPU(cpu);
 > +
-> +struct rpmi_context;
-> +struct rpmi_service_group;
-> +struct rpmi_shmem;
-> +struct rpmi_transport;
+> +    g_assert(qemu_cpu_is_self(cpu));
+> +    rcpu->wfi_active = true;
+> +    if (rcpu->wfi_observer) {
+> +        rcpu->wfi_observer(cpu, true, rcpu->wfi_observer_opaque);
+> +    }
+> +}
 > +
-> +typedef struct RiscvRpmiServiceConfig {
-> +    const char *node_name;
-> +    const char *compatible;
-> +    enum rpmi_servicegroup_id service_group;
-> +    bool has_mpxy_channel;
-> +    uint32_t mpxy_channel;
-> +} RiscvRpmiServiceConfig;
+> +void riscv_cpu_handle_wfi_resume(CPUState *cpu)
+> +{
+> +    RISCVCPU *rcpu = RISCV_CPU(cpu);
 > +
-> +typedef struct RiscvRpmiConfig {
-> +    hwaddr doorbell_base;
-> +    hwaddr shmem_base;
-> +    hwaddr shmem_size;
-> +    uint32_t a2p_req_size;
-> +    uint32_t p2a_req_size;
-> +    const char *platform_info;
+> +    g_assert(qemu_cpu_is_self(cpu));
+> +    if (!rcpu->wfi_active) {
+> +        return;
+> +    }
+> +    rcpu->wfi_active = false;
+> +    if (rcpu->wfi_observer) {
+> +        rcpu->wfi_observer(cpu, false, rcpu->wfi_observer_opaque);
+> +    }
+> +}
 > +
-> +    const uint32_t *hart_ids;
-> +    uint32_t hart_count;
-> +    const RiscvRpmiServiceConfig *services;
-> +    uint32_t service_count;
-> +} RiscvRpmiConfig;
+> +void riscv_cpu_replay_wfi_observer(CPUState *cpu)
+> +{
+> +    RISCVCPU *rcpu = RISCV_CPU(cpu);
 > +
-> +struct RiscvRpmiState {
-> +    SysBusDevice parent_obj;
+> +    g_assert(qemu_cpu_is_self(cpu));
+> +    if (rcpu->wfi_active && rcpu->wfi_observer) {
+> +        rcpu->wfi_observer(cpu, true, rcpu->wfi_observer_opaque);
+> +    }
+> +}
 > +
-> +    MemoryRegion mmio;
-> +    MemoryRegion shmem;
-> +    uint64_t shmem_base;
-> +    uint64_t shmem_size;
-> +    uint32_t a2p_req_size;
-> +    uint32_t p2a_req_size;
-> +    char *platform_info;
+> +void riscv_cpu_set_powered_off(CPUState *cpu, bool powered_off)
+> +{
+> +    RISCVCPU *rcpu = RISCV_CPU(cpu);
 > +
-> +    uint32_t *hart_ids;
-> +    uint32_t hart_count;
-> +    const RiscvRpmiServiceConfig *services;
-> +    uint32_t service_count;
-> +    uint32_t doorbell;
-> +    struct rpmi_shmem *rpmi_shmem;
-> +    struct rpmi_transport *transport;
-> +    struct rpmi_context *context;
-> +    bool has_shmem;
-> +};
-> +
-> +DeviceState *riscv_rpmi_create(const RiscvRpmiConfig *cfg, Error **errp);
-> +
+> +    qatomic_set(&rcpu->powered_off, powered_off);
+> +}
 > +#endif
+> +
+>   /*
+>    * From vector_helper.c
+>    * Note that vector data is stored in host-endian 64-bit chunks,
+> @@ -967,6 +1022,10 @@ static bool riscv_cpu_has_work(CPUState *cs)
+>   {
+>       RISCVCPU *cpu = RISCV_CPU(cs);
+>       CPURISCVState *env = &cpu->env;
+> +
+> +    if (qatomic_read(&cpu->powered_off)) {
+> +        return false;
+> +    }
+>       /*
+>        * Definition of the WFI instruction requires it to ignore the privilege
+>        * mode and delegation registers, but respect individual enables
+> @@ -988,6 +1047,8 @@ static void riscv_cpu_reset_hold(Object *obj, ResetType type)
+>           mcc->parent_phases.hold(obj, type);
+>       }
+>   #ifndef CONFIG_USER_ONLY
+> +    riscv_cpu_set_powered_off(cs, false);
+> +    cpu->wfi_active = false;
+>       env->misa_mxl = mcc->def->misa_mxl_max;
+>       env->priv = PRV_M;
+>       env->mstatus &= ~(MSTATUS_MIE | MSTATUS_MPRV);
+> diff --git a/target/riscv/cpu.h b/target/riscv/cpu.h
+> index 49a1186bdb..ac79397858 100644
+> --- a/target/riscv/cpu.h
+> +++ b/target/riscv/cpu.h
+> @@ -577,6 +577,13 @@ struct ArchCPU {
+>   
+>       CPURISCVState env;
+>   
+> +#ifndef CONFIG_USER_ONLY
+> +    void (*wfi_observer)(CPUState *, bool, void *);
+> +    void *wfi_observer_opaque;
+> +    bool wfi_active;
+> +    bool powered_off;
+> +#endif
+> +
+>       GDBFeature dyn_csr_feature;
+>       GDBFeature dyn_vreg_feature;
+>   
+> diff --git a/target/riscv/tcg/op_helper.c b/target/riscv/tcg/op_helper.c
+> index f9c79fe6b9..b0fb3c2cf8 100644
+> --- a/target/riscv/tcg/op_helper.c
+> +++ b/target/riscv/tcg/op_helper.c
+> @@ -644,6 +644,10 @@ void HELPER(wfi)(CPURISCVState *env)
+>               return;
+>           }
+>           cs->halted = 1;
+> +#ifndef CONFIG_USER_ONLY
+> +        /* Publish WFI only after QEMU has entered the halted state. */
+> +        riscv_cpu_handle_wfi(cs);
+> +#endif
+>           cs->exception_index = EXCP_HLT;
+>           cpu_loop_exit(cs);
+>       }
+> diff --git a/target/riscv/tcg/tcg-cpu.c b/target/riscv/tcg/tcg-cpu.c
+> index 2a7796c382..2bd198c016 100644
+> --- a/target/riscv/tcg/tcg-cpu.c
+> +++ b/target/riscv/tcg/tcg-cpu.c
+> @@ -305,6 +305,7 @@ const TCGCPUOps riscv_tcg_ops = {
+>       .tlb_fill = riscv_cpu_tlb_fill,
+>       .pointer_wrap = riscv_pointer_wrap,
+>       .cpu_exec_enter = riscv_cpu_exec_enter,
+> +    .leaving_halt = riscv_cpu_handle_wfi_resume,
+>       .cpu_exec_interrupt = riscv_cpu_exec_interrupt,
+>       .cpu_exec_reset = cpu_reset,
+>       .do_interrupt = riscv_cpu_do_interrupt,
 
 
