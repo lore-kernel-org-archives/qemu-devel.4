@@ -1,47 +1,48 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6417606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB107606A336
 	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:17:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=crudebyte.com header.i=@crudebyte.com header.a=rsa-sha256 header.s=kylie header.b=RncnS9qg
+	dkim=pass (4096-bit key) header.d=crudebyte.com header.i=@crudebyte.com header.a=rsa-sha256 header.s=kylie header.b=CY7Nw89R
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgJPY-0000Gb-5L; Wed, 23 Dec 2026 05:17:32 -0500
+	id 1xgJPo-0000Qs-8A; Wed, 23 Dec 2026 05:17:48 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1)
- (envelope-from <3056b2f6089e97f799fe28fa34129b4b38eb50b7@kylie.crudebyte.com>)
- id 1xgJPU-0000G9-9j; Wed, 23 Dec 2026 05:17:28 -0500
+ (envelope-from <ed28ef476730b88dd260f62ce0fb01554baddc28@kylie.crudebyte.com>)
+ id 1xgJPh-0000ID-36; Wed, 23 Dec 2026 05:17:42 -0500
 Received: from kylie.crudebyte.com ([5.189.157.229])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1)
- (envelope-from <3056b2f6089e97f799fe28fa34129b4b38eb50b7@kylie.crudebyte.com>)
- id 1xgJPQ-0006Yx-C4; Wed, 23 Dec 2026 05:17:27 -0500
+ (envelope-from <ed28ef476730b88dd260f62ce0fb01554baddc28@kylie.crudebyte.com>)
+ id 1xgJPd-0006aP-EQ; Wed, 23 Dec 2026 05:17:40 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=crudebyte.com; s=kylie; h=Cc:To:Subject:Date:From:Message-ID:Content-Type:
- Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Content-ID:
- Content-Description; bh=hZlHOpbInSk7ZY7MhLb7xttreXMIctgL0EIoj7P5UsE=; b=RncnS
- 9qg+Y2koXOW2ORX0ILYvLZ5Yo7TRpZftXR+UuwObpa1CPV0sg8PFc7i3WFTl//e7BLV4EmG9rwEen
- 4aa28bV/Z/SbaYQfthLNhbVj57qW1u41gEbmcA2Rv87xL3nphO+b5k1MIT+GTtxcWQLvVS5BFSeGi
- 5WL8GG1D9XEKK+Uwag8WvK1RArsbWRvuGzElRYChFMXZlIs2NsA1MxQTkibopNm09IwfsddXt9VVM
- 0h2YrVv0QZ/PfrPLT0jfnKcvfM7h+eDbjGeJzeRO0ibi5qUli0fX65gjdfKypRmxNw+U+cYMdaKwx
- Na1KFkqVhCRr2rlgtZvFsTwtOdlLp233Cw+RSKSfyl55g3RyW3KL0caPNHBZqBUoWw2gEipSbaAcW
- 6PQtq/GxypqWdBVSWQNq8JZrROvqCE0r1h9IRPrySmtLHFERIQ5wxluoY6r7MtGTEujRu+fLKdG6X
- Z2r7OyAg8xG05Wp/d+/ef+aw2+FFgM/Crr5brUR4oBw6farFMuhn6L06ae1YvV6fU+Ke4PdTpseLv
- fq/k50BiiLlicEvKzyKNOLjk5cLpKgmVowr3hj9WLLoyH/K8/k2ucJzgyF9C0p6n6z1NkY+2cw8fR
- /tPUwXGm2lEzUc79rUuQHGOrwCdp80SVbUetJ42gc6E1/Tzk90eRuRVaziyIos=;
-Message-ID: <cover.1798020584.git.qemu_oss@crudebyte.com>
+ d=crudebyte.com; s=kylie; h=Cc:To:Subject:Date:From:References:In-Reply-To:
+ Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Content-ID:
+ Content-Description; bh=Q7CPz58eDqlNwgVrgwpdIzZWRF58j6VW4F85sBNE4Gc=; b=CY7Nw
+ 89R1hTP0LiAf6OQJM1hdpUKMfcUcHlFwIQMFfOIHixwO8P0WIHnlvUQNfyeGuRYnPeeaTNZTn5ubO
+ TuAUZyf7hOeccKVjrtvBUURfwMOy0KCS+L7fM2zZgHkW3O9rj//2cZnK/lWf79uVMe5dR6GzCLyoY
+ pE5ud65Rw/XLlK0AC/5Yus+lPdJm4FkoiNhIzWeXBv/cf2I6sAD2+5JucgFteOoPCi9MtjLF7/hOd
+ 8N3YsOy8g8bIFYKUKL9m+m9Ixd4wT6Do+NOnv/MxuUsLA4k0LVfF8rD/kV0nFtJzDRMsklUrRvLTw
+ 0LsvfK7wGp3C3Il/5nLFrfgPOQzP/mA2wvqcYc8Uk3l0pwvmpoA1zkmztqV7EY8KnuTQcXTb7VykO
+ 3c/AuROHGqVat3l7SdARCVTlQLfFk76WKRfiaZDw9jc9KhEMr6MTK/KoEkwPoYYN8/4WKa/Bni1gs
+ npEBg2Go8o4GQBu9+3E7reGUfGQzGbeHsB4abpvBLjyAXG7IvlBE9pjxgQOmHflYmZ/XgkYhzPtW4
+ vkEKi8VcsmQoF48V37LgHyzdu8Uq/yhgKBye+FKakFhQIIoU+kCwJdc7bE4Y3wq65MZXFcfjiwMEz
+ SsXyNdznSiwc6gptcqBmQykrzBItx8jjzeBsA+71Ce4Lj2iG0cI1dvh6Wu/0Tc=;
+Message-ID: <ed28ef476730b88dd260f62ce0fb01554baddc28.1798020584.git.qemu_oss@crudebyte.com>
+In-Reply-To: <cover.1798020584.git.qemu_oss@crudebyte.com>
+References: <cover.1798020584.git.qemu_oss@crudebyte.com>
 From: Christian Schoenebeck <qemu_oss@crudebyte.com>
 Date: Wed, 23 Dec 2026 11:09:44 +0100
-Subject: [PULL 0/8] 9p queue 2026-12-23
+Subject: [PULL 2/8] hw/9pfs: make FID type assignment atomic across yields
 To: qemu-devel@nongnu.org
 Cc: qemu-stable@nongnu.org, Greg Kurz <groug@kaod.org>,
- Richard Henderson <richard.henderson@linaro.org>,
- Fabiano Rosas <farosas@suse.de>
+ Richard Henderson <richard.henderson@linaro.org>
 Received-SPF: pass client-ip=5.189.157.229;
- envelope-from=3056b2f6089e97f799fe28fa34129b4b38eb50b7@kylie.crudebyte.com;
+ envelope-from=ed28ef476730b88dd260f62ce0fb01554baddc28@kylie.crudebyte.com;
  helo=kylie.crudebyte.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -61,51 +62,233 @@ List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-The following changes since commit 096b0687e608d8b29fb16768af27c46bb4a44da1:
+Request types that assign a semantic type to an untyped FID, currently:
 
-  Merge tag 'pull-riscv-to-apply-20261222' of https://github.com/alistair23/qemu into staging (2026-12-22 18:48:38 +1100)
+  (Request Type) -> (Handler Function)
+  ==================================
+  - Topen/Tlopen -> v9fs_open()
+  - Tlcreate     -> v9fs_lcreate()
+  - Tcreate      -> v9fs_create()
+  - Txattrwalk   -> v9fs_xattrwalk()
 
-are available in the Git repository at:
+already verify that the FID is untyped (fid_type == P9_FID_NONE) at the
+beginning of their handler, and eventually assign fidp->fid_type once the
+asynchronous fs driver operation(s) succeeded.
 
-  https://github.com/cschoenebeck/qemu.git tags/pull-9p-20261223
+However, as this overall operation spans several thread hops between check
+and type assignment (without re-checking the type), a concurrent request
+that intends to change the type (of the same FID) may cause a race
+condition (TOCTOU), eventually allowing a guest-controlled (union
+V9fsFidOpenState) type confusion.
 
-for you to fetch changes up to 3056b2f6089e97f799fe28fa34129b4b38eb50b7:
+Fix this by introducing an intermediate FID type state P9_FID_PENDING,
+which is assigned early on main thread to temporarily mark the FID as
+"in transition" to its final, real FID type. This prevents other requests
+from concurrently changing the FID type while OTOH distinguishing it
+from a real FID type, which in turn prevents access to undefined union
+payload.
 
-  tests/9p: add FID type atomicity test cases (2026-12-22 20:48:54 +0100)
+Once the overall FID type operation completed successfully on the request
+handler, which may involve several fs driver operations on background
+worker threads, the FID is then assigned its final, real FID type, which
+eventually unlocks access to the FID type dependent union payload by other
+requests.
 
-----------------------------------------------------------------
-9pfs changes:
+This changes the FID state machine from:
 
-- Fix TOCTUA on concurrent FID-type assignments (Gitlab issue #4664).
+  P9_FID_NONE (start) ---> ( P9_FID_FILE |
+                             P9_FID_DIR  |
+                             P9_FID_XATTR )
 
-- Tests: suppress core dumps for tests expected to abort().
+to now:
 
-----------------------------------------------------------------
-Christian Schoenebeck (8):
-      tests/unit/forktest: disable core dumps for expected aborts
-      hw/9pfs: make FID type assignment atomic across yields
-      libqos/virtio: split qvirtqueue_kick into enqueue and notify
-      libqos/virtio: add qvirtqueue_wait_next_used()
-      tests/9p-client: add ability to schedule requests without notifying
-      tests/9p-client: move struct P9Hdr into the client header file
-      tests/9p-client: add v9fs_resp_pop_next_hdr()
-      tests/9p: add FID type atomicity test cases
+  P9_FID_NONE (start) ---> P9_FID_PENDING ---> ( P9_FID_FILE |
+       ^                        |                P9_FID_DIR  |
+       |                        |                P9_FID_XATTR )
+       |                        |
+       +------------------------+
 
- hw/9pfs/9p.c                          | 55 ++++++++++++++++++++--
- hw/9pfs/9p.h                          | 21 +++++++++
- meson.build                           |  2 +
- tests/qtest/libqos/virtio-9p-client.c | 89 ++++++++++++++++++++++++++++++-----
- tests/qtest/libqos/virtio-9p-client.h | 18 +++++++
- tests/qtest/libqos/virtio.c           | 73 +++++++++++++++++++++++++---
- tests/qtest/libqos/virtio.h           |  6 +++
- tests/qtest/virtio-9p-test.c          | 71 ++++++++++++++++++++++++++++
- tests/unit/forktest.h                 | 25 ++++++++++
- 9 files changed, 338 insertions(+), 22 deletions(-)
+The fallback from "pending" to "none" happens if an error occurs during
+the overall FID type assignment operation.
+
+Like before though, there is still no return to "none" once a real FID
+type had been assigned, because the 9p protocol only allows to Tclunk a
+FID which destroys the FID (end of life).
+
+Fixes: d62dbb51f76d ("virtio-9p: Add fidtype so that we can do type specific operation")
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4664
+Reported-by: Ken Hsu <https://gitlab.com/96baws69>
+Reported-by: Rick de Jager <https://gitlab.com/rick219>
+Link: https://lore.kernel.org/qemu-devel/a3c85bddffe1fd4f6d2030f3a475b8d8e25f9f2a.1796153898.git.qemu_oss@crudebyte.com
+Signed-off-by: Christian Schoenebeck <qemu_oss@crudebyte.com>
+---
+ hw/9pfs/9p.c | 55 +++++++++++++++++++++++++++++++++++++++++++++++++---
+ hw/9pfs/9p.h | 21 ++++++++++++++++++++
+ 2 files changed, 73 insertions(+), 3 deletions(-)
+
+diff --git a/hw/9pfs/9p.c b/hw/9pfs/9p.c
+index 730d1279bb..7117a73747 100644
+--- a/hw/9pfs/9p.c
++++ b/hw/9pfs/9p.c
+@@ -672,6 +672,44 @@ static void coroutine_fn virtfs_reset(V9fsPDU *pdu)
+     s->ctx.xattr_fid_count = 0;
+ }
+ 
++/*
++ * Claim a FID type change for a yet untyped FID.
++ *
++ * This function must be called on main thread only. It sets the FID type as
++ * "pending", to prevent further concurrent mutations of the FID type dependent
++ * union payload, until that union payload was fully defined by the request
++ * handler, which may span several thread hops.
++ *
++ * Returns true if the FID type change was claimed successfully, false if a
++ * FID type change has already been claimed or a real FID type assigned.
++ *
++ * Since "pending" is just a transitional state: If the claim succeeded, the
++ * request must then eventually either change to the real FID type once the
++ * overall operation completed successfully, or call v9fs_fid_type_unclaim()
++ * if the overall FID type assignment operation failed for some reason.
++ */
++static bool v9fs_fid_type_claim(V9fsFidState *fidp)
++{
++    if (fidp->fid_type != P9_FID_NONE) {
++        return false;
++    }
++    fidp->fid_type = P9_FID_PENDING;
++    return true;
++}
++
++/*
++ * Drop the previously claimed FID type change. This must be called by the
++ * request handler on error case, i.e. if it failed to assign the final real
++ * FID type.
++ */
++static void v9fs_fid_type_unclaim(V9fsFidState *fidp)
++{
++    /* intentionally inert on real FID types: simplifies error-case handling */
++    if (fidp->fid_type == P9_FID_PENDING) {
++        fidp->fid_type = P9_FID_NONE;
++    }
++}
++
+ #define P9_QID_TYPE_DIR         0x80
+ #define P9_QID_TYPE_SYMLINK     0x02
+ 
+@@ -2153,7 +2191,7 @@ static void coroutine_fn v9fs_open(void *opaque)
+         err = -ENOENT;
+         goto out_nofid;
+     }
+-    if (fidp->fid_type != P9_FID_NONE) {
++    if (!v9fs_fid_type_claim(fidp)) {
+         err = -EINVAL;
+         goto out;
+     }
+@@ -2213,6 +2251,7 @@ static void coroutine_fn v9fs_open(void *opaque)
+     trace_v9fs_open_return(pdu->tag, pdu->id,
+                            qid.type, qid.version, qid.path, iounit);
+ out:
++    v9fs_fid_type_unclaim(fidp);
+     put_fid(pdu, fidp);
+ out_nofid:
+     pdu_complete(pdu, err);
+@@ -2249,7 +2288,7 @@ static void coroutine_fn v9fs_lcreate(void *opaque)
+         err = -ENOENT;
+         goto out_nofid;
+     }
+-    if (fidp->fid_type != P9_FID_NONE) {
++    if (!v9fs_fid_type_claim(fidp)) {
+         err = -EINVAL;
+         goto out;
+     }
+@@ -2282,6 +2321,7 @@ static void coroutine_fn v9fs_lcreate(void *opaque)
+     trace_v9fs_lcreate_return(pdu->tag, pdu->id,
+                               qid.type, qid.version, qid.path, iounit);
+ out:
++    v9fs_fid_type_unclaim(fidp);
+     put_fid(pdu, fidp);
+ out_nofid:
+     pdu_complete(pdu, err);
+@@ -2965,7 +3005,7 @@ static void coroutine_fn v9fs_create(void *opaque)
+         err = -EINVAL;
+         goto out_nofid;
+     }
+-    if (fidp->fid_type != P9_FID_NONE) {
++    if (!v9fs_fid_type_claim(fidp)) {
+         err = -EINVAL;
+         goto out;
+     }
+@@ -3115,6 +3155,7 @@ static void coroutine_fn v9fs_create(void *opaque)
+     trace_v9fs_create_return(pdu->tag, pdu->id,
+                              qid.type, qid.version, qid.path, iounit);
+ out:
++    v9fs_fid_type_unclaim(fidp);
+     put_fid(pdu, fidp);
+ out_nofid:
+    pdu_complete(pdu, err);
+@@ -4075,6 +4116,13 @@ static void coroutine_fn v9fs_xattrwalk(void *opaque)
+         err = -EINVAL;
+         goto out;
+     }
++    /*
++     * This freshly allocated FID is visible to other requests from now on, but
++     * gets its final real type assigned below only after fs background worker
++     * yields. So claim a FID type change right away (nobody else could have
++     * claimed a FID type change at this point yet, so result can be ignored).
++     */
++    v9fs_fid_type_claim(xattr_fidp);
+     v9fs_path_copy(&xattr_fidp->path, &file_fidp->path);
+     if (!v9fs_string_size(&name)) {
+         /*
+@@ -4163,6 +4211,7 @@ static void coroutine_fn v9fs_xattrwalk(void *opaque)
+ out:
+     put_fid(pdu, file_fidp);
+     if (xattr_fidp) {
++        v9fs_fid_type_unclaim(xattr_fidp);
+         put_fid(pdu, xattr_fidp);
+     }
+ out_nofid:
+diff --git a/hw/9pfs/9p.h b/hw/9pfs/9p.h
+index df01d99bad..2cac827089 100644
+--- a/hw/9pfs/9p.h
++++ b/hw/9pfs/9p.h
+@@ -171,6 +171,27 @@ enum {
+     P9_FID_FILE,
+     P9_FID_DIR,
+     P9_FID_XATTR,
++    /*
++     * In transition from "none" to one of the actual FID types above:
++     *
++     * The data semantic (union V9fsFidOpenState access) of a FID object
++     * depends on the FID type. A FID type assignment operation spans from main
++     * thread to fs worker thread(s). This intermediate "pending" state
++     * makes this thread-spanning operation atomic, solving the following
++     * concurrency dilemma:
++     *
++     * - Setting the real FID type early on main thread would allow concurrent
++     *   requests to access yet undefined union payload.
++     *
++     * - Setting the real type late OTOH (directly from "none") after fs worker
++     *   thread(s) completed, would allow concurrent requests to override an
++     *   already (partially or fully) defined union payload.
++     *
++     * Instead, a FID type is therefore first set from "none" -> "pending" on
++     * main thread, and then set from "pending" -> real FID type after required
++     * fs worker thread(s) completed.
++     */
++    P9_FID_PENDING,
+ };
+ 
+ typedef struct V9fsConf
+-- 
+2.47.3
+
 
