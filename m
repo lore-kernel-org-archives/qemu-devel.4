@@ -1,50 +1,50 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 847AC606A333
-	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:18:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58CA1606A681
+	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:18:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=crudebyte.com header.i=@crudebyte.com header.a=rsa-sha256 header.s=kylie header.b=bCHm92Cz
+	dkim=pass (4096-bit key) header.d=crudebyte.com header.i=@crudebyte.com header.a=rsa-sha256 header.s=kylie header.b=Amikx0sJ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgJPz-0000aN-Ew; Wed, 23 Dec 2026 05:17:59 -0500
+	id 1xgJQa-0001AJ-Of; Wed, 23 Dec 2026 05:18:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1)
- (envelope-from <618c08a7f04aec42c5c3e95666a72bde411c5663@kylie.crudebyte.com>)
- id 1xgJPt-0000Vi-Qn
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:17:53 -0500
+ (envelope-from <3056b2f6089e97f799fe28fa34129b4b38eb50b7@kylie.crudebyte.com>)
+ id 1xgJQP-0000yg-Et
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:18:27 -0500
 Received: from kylie.crudebyte.com ([5.189.157.229])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1)
- (envelope-from <618c08a7f04aec42c5c3e95666a72bde411c5663@kylie.crudebyte.com>)
- id 1xgJPr-0006c2-Tg
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:17:53 -0500
+ (envelope-from <3056b2f6089e97f799fe28fa34129b4b38eb50b7@kylie.crudebyte.com>)
+ id 1xgJQN-0006dU-7t
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:18:24 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=crudebyte.com; s=kylie; h=Cc:To:Subject:Date:From:References:In-Reply-To:
  Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Content-ID:
- Content-Description; bh=41tOnxqIw5Yo50JxJyIDfZLQjhMmnCf+E0JnwhdxOjg=; b=bCHm9
- 2CzKMinDmnneLy5Cs41ti1TihEpAc5m3yHRyiPaIAvjYGMx6ffi8Q8wG4DwIOGg+VXVylNrjdRx9g
- YxtQNB4pthZUOaDtxWi1nBP/iWKlez7eOVKIzW9ddYVky9Ls9K03O1+f6J9bjooXNPWlCTVrqgrAN
- UFDpG+3yiNxj68iMUxFQxsKA9lSwXraCNK2/KnhLh7kYNPnQcpikmFKmqMa5Byd5v6r8AbcCVPGuC
- jTntFpzmelSyaTWPkDMs7ZDzJCRbdFuH/LGIdi3isYBU7/sf5sfhBBwUjo5Q5itHbKEShUnMP4qOM
- w/2IVPuLfGRafNDCITOuuYf0tGRzyFk51oxXgyi1+0AjzHz4/k3MbJY9fs2fDBiZnActpQA4/fgSu
- DvX3/VUhMnWnBstE6E8msIG8b25v9Z83e0E+jwFhpa6PPXYyP0CN5y8fkwykF6oRG/qKWZfBm/ByZ
- sdXjntI7QVh1pfg5zgR5JjnCu/tpBlF1pbXaCWvZKoTD2G7ZQm0fHqZnRTZShmE3fUcHjoo5Jp7/L
- wfycgXgY/XOLQPcywmsb9KtWXe+kHZthaQjAhaxbf8G1GEKlOf1SrKwoAKWoYblXQ9ZUrusj2vC1V
- sXHUALpdcpuU3pT9v1g7ruPWmfKcqwVzAWIMMXyrcI7hPgYyLjCbQAoIgmHq8s=;
-Message-ID: <618c08a7f04aec42c5c3e95666a72bde411c5663.1798020584.git.qemu_oss@crudebyte.com>
+ Content-Description; bh=jYnywOiZdv3TT9vPHMoictNMJJ3TZ9jYl66Feepvcto=; b=Amikx
+ 0sJvrRVMoz5NkEoV2mpF3T+hBn2V+fYqnr7pEg78a+Qc1R8Yb2HHrXQiAWYAvOGeM0DLXjGRSSEjC
+ r63lIVjVK1UjtsWckhiyzn6rJnaGsygoNWyWMgSxDX71O55+zuvi8YAfPB6zm+H6cIqnVl6cZLdoH
+ AQpHE6LYkKDKchIG7eZWWEJk8P5Oaxv8ifC0kjOvVsPMTXpH36CE1uvOx6MeyK7sY+V5ZHjv4BnLy
+ n2tXb+HCuLqDGEblWAK6r0Cc4a2Z8C8zka/kskh9pGH+/KA+nvFMso11X79pVgJTQz5VRI7D6h272
+ 3GQxti8+m/GGdNEev3K7nb33GRIacl8FGFclb7j5rU1ck9Kx+1WC4hI1TxxS0r9UBbNr/YZvPd7kr
+ solhM5vavi+t0YA5kYDp+lmoauC33dBuP4LNvmSj/ZlyseC2rtD9jre9SGN5kOmPu6HjpHNo92Os9
+ de7Fc3T1CFg3knqe/KtjxUtosQomw1iyoX9X/pCC1PMSBu0/kwREycIEKeHRCm3i8fC5m4Ev8Fqof
+ Odz/1DbAgNrg7dJRUyzVFV3AyuXzNnHRpuPeUrcEb1PaNhxIY2tgU77D34NuuNv/xtfZuzdFUTWtN
+ URCPhciavxhpg6TDaP4xSxpOIr81I6M3K6SmSSs2HOIBaW5or8PNh3AHEPygBg=;
+Message-ID: <3056b2f6089e97f799fe28fa34129b4b38eb50b7.1798020584.git.qemu_oss@crudebyte.com>
 In-Reply-To: <cover.1798020584.git.qemu_oss@crudebyte.com>
 References: <cover.1798020584.git.qemu_oss@crudebyte.com>
 From: Christian Schoenebeck <qemu_oss@crudebyte.com>
 Date: Wed, 23 Dec 2026 11:09:44 +0100
-Subject: [PULL 4/8] libqos/virtio: add qvirtqueue_wait_next_used()
+Subject: [PULL 8/8] tests/9p: add FID type atomicity test cases
 To: qemu-devel@nongnu.org
 Cc: Greg Kurz <groug@kaod.org>,
  Richard Henderson <richard.henderson@linaro.org>
 Received-SPF: pass client-ip=5.189.157.229;
- envelope-from=618c08a7f04aec42c5c3e95666a72bde411c5663@kylie.crudebyte.com;
+ envelope-from=3056b2f6089e97f799fe28fa34129b4b38eb50b7@kylie.crudebyte.com;
  helo=kylie.crudebyte.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -71,89 +71,139 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-qvirtio_wait_used_elem() only waits for a specific used ring element
-and aborts if a different one completes first, while
-qvirtqueue_get_buf() only checks for a ready element without waiting.
+Add two new test cases:
 
-Therefore add qvirtqueue_wait_next_used(), which waits until the
-device makes at least one element available in the used ring and
-consumes it, regardless of which request it belongs to. It fails if
-the waiting time exceeded the passed timeout.
+  - 'synth/fid_type/atomic_claim'
+  - 'local/fid_type/atomic_claim'
 
-This is a preparatory patch. This new function will be used by the
-subsequently added 9p test case, which collects multiple pending
-responses without any assumption about their arrival order.
+Both actually test the same thing (just on the 'synth' and 'local'
+fs driver backend respectively):
 
-Link: https://lore.kernel.org/qemu-devel/fa8910191d40e76a6efa17cb8876f86f98f395b5.1796153898.git.qemu_oss@crudebyte.com
+  1. Clone an unopened directory FID.
+  2. Send a Tlopen and a Txattrcreate request simultaneously.
+  3. Collect both responses (no matter in which order they arrive).
+
+The core verification is: Tlopen must have won the FID type
+transition race, i.e. it must have been the request that assigned
+the directory type to the FID, while the Txattrcreate request must
+have been rejected (returning a Rlerror response with EINVAL).
+
+Tlopen winning the race is not just the current, coincidental
+behavior of the 9p server implementation, but rather the only valid
+outcome:
+
+  - Tlopen was the first of the two requests sent to 9p server.
+  - 9p server (starts to) handle the requests in the order it
+    receives them.
+  - The atomic FID type transition (fixed by recent previous commit)
+    claims the FID-type change right at the beginning when handling
+    the request.
+
+A different outcome would therefore indicate a broken 9p server, so
+the test intentionally fails in this case.
+
+Link: https://lore.kernel.org/qemu-devel/15a6f996f19ae031f7b05b997465411bf385771a.1796153898.git.qemu_oss@crudebyte.com
 Signed-off-by: Christian Schoenebeck <qemu_oss@crudebyte.com>
 ---
- tests/qtest/libqos/virtio.c | 31 +++++++++++++++++++++++++++++++
- tests/qtest/libqos/virtio.h |  3 +++
- 2 files changed, 34 insertions(+)
+ tests/qtest/virtio-9p-test.c | 71 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
 
-diff --git a/tests/qtest/libqos/virtio.c b/tests/qtest/libqos/virtio.c
-index a2b69c9e92..b9e8f6e89c 100644
---- a/tests/qtest/libqos/virtio.c
-+++ b/tests/qtest/libqos/virtio.c
-@@ -219,6 +219,9 @@ uint8_t qvirtio_wait_status_byte_no_isr(QTestState *qts, QVirtioDevice *d,
-  * @timeout_us: How many microseconds to wait before failing
-  *
-  * This function waits for the next completed request on the used ring.
-+ *
-+ * Unlike qvirtqueue_wait_next_used(), this function is not order-agnostic,
-+ * instead it assumes the next element to match the expected passed @desc_idx.
-  */
- void qvirtio_wait_used_elem(QTestState *qts, QVirtioDevice *d,
-                             QVirtQueue *vq,
-@@ -241,6 +244,34 @@ void qvirtio_wait_used_elem(QTestState *qts, QVirtioDevice *d,
-     }
+diff --git a/tests/qtest/virtio-9p-test.c b/tests/qtest/virtio-9p-test.c
+index 22302bd2f8..97fac58cd7 100644
+--- a/tests/qtest/virtio-9p-test.c
++++ b/tests/qtest/virtio-9p-test.c
+@@ -299,6 +299,73 @@ static void do_readdir_split(QVirtio9P *v9p, uint32_t count)
+     g_free(wnames[0]);
  }
  
-+/*
-+ * qvirtqueue_wait_next_used:
-+ * @desc_idx: A pointer that is filled with the vq->desc[] index of the
-+ *            consumed element, may be NULL
-+ * @len: A pointer that is filled with the length written into the
-+ *       buffer (may be NULL)
-+ * @timeout_us: How many microseconds to wait before failing
-+ *
-+ * Wait until the device makes at least one element available in the
-+ * virtqueue's used ring, and consume it, no matter to which request it
-+ * belongs to.
-+ *
-+ * This is the order-agnostic counterpart of qvirtio_wait_used_elem().
-+ */
-+void qvirtqueue_wait_next_used(QTestState *qts, QVirtQueue *vq,
-+                               uint32_t *desc_idx, uint32_t *len,
-+                               gint64 timeout_us)
++/* verify atomicity of 9p server's FID type assignments */
++static void fs_fid_type_atomic_claim(void *obj, void *data,
++                                     QGuestAllocator *t_alloc)
 +{
-+    gint64 start_time = g_get_monotonic_time();
++    QVirtio9P *v9p = obj;
++    v9fs_set_allocator(t_alloc);
++    P9Req *req_open, *req_xattr;
++    P9Hdr hdr[2];
++    struct V9fsDirent *entries = NULL;
++    uint32_t count, nentries, err;
 +
-+    for (;;) {
-+        if (qvirtqueue_get_buf(qts, vq, desc_idx, len)) {
-+            return;
-+        }
-+        g_assert(g_get_monotonic_time() - start_time <= timeout_us);
++    tattach({ .client = v9p });
++
++    /* clone the root fid */
++    twalk({ .client = v9p, .fid = 0, .newfid = 1, .nwname = 0 });
++
++    /*
++     * By using .noSend = true the following two requests (Tlopen and
++     * Txattrcreate) are scheduled and eventually transmitted simultaneously to
++     * 9p server. This is mandatory for this test, as it is about concurrency
++     * of FID-type assigning requests.
++     */
++    req_open = tlopen({
++        .client = v9p, .fid = 1, .flags = O_RDONLY, .tag = 0, .noSend = true
++    }).req;
++
++    req_xattr = txattrcreate({
++        .client = v9p, .fid = 1, .name = "user.foo", .size = 1, .flags = 0,
++        .tag = 1, .requestOnly = true
++    }).req;
++
++    /*
++     * Collect both responses, whatever order they arrive in, and store them
++     * in the slot named by their request tag.
++     */
++    for (int i = 0; i < 2; i++) {
++        P9Hdr h = v9fs_resp_pop_next_hdr(v9p);
++        g_assert(h.tag == 0 || h.tag == 1); /* one of the two request tags */
++        hdr[h.tag] = h;
 +    }
++
++    /*
++     * Tlopen was sent first and the FID type assignment is atomic, so Tlopen
++     * must have won the race and Txattrcreate must have been rejected. Any
++     * other outcome would indicate a broken FID-type transition by 9p server.
++     */
++    g_assert_cmpint(hdr[0].id, ==, P9_RLOPEN);
++    v9fs_rlopen(req_open, NULL, NULL);
++    g_assert_cmpint(hdr[1].id, ==, P9_RLERROR);
++    v9fs_rlerror(req_xattr, &err);
++    g_assert_cmpint(err, ==, EINVAL);
++
++    /*
++     * As we have a valid open directory FID, let's retrieve some directory
++     * entries (not mandatory for this test case, rather a bonus check).
++     */
++    treaddir({
++        .client = v9p, .fid = 1, .offset = 0, .count = P9_MAX_SIZE - 11,
++        .rreaddir = { .count = &count, .nentries = &nentries,
++                      .entries = &entries }
++    });
++    v9fs_free_dirents(entries);
++
++    /* the FID must be clunkable */
++    tclunk({ .client = v9p, .fid = 1 });
 +}
 +
- void qvirtio_wait_config_isr(QVirtioDevice *d, gint64 timeout_us)
- {
-     d->bus->wait_config_isr_status(d, timeout_us);
-diff --git a/tests/qtest/libqos/virtio.h b/tests/qtest/libqos/virtio.h
-index 2299a86802..89bc2fbed5 100644
---- a/tests/qtest/libqos/virtio.h
-+++ b/tests/qtest/libqos/virtio.h
-@@ -125,6 +125,9 @@ void qvirtio_wait_used_elem(QTestState *qts, QVirtioDevice *d,
-                             uint32_t desc_idx,
-                             uint32_t *len,
-                             gint64 timeout_us);
-+void qvirtqueue_wait_next_used(QTestState *qts, QVirtQueue *vq,
-+                               uint32_t *desc_idx, uint32_t *len,
-+                               gint64 timeout_us);
- void qvirtio_wait_config_isr(QVirtioDevice *d, gint64 timeout_us);
- QVirtQueue *qvirtqueue_setup(QVirtioDevice *d,
-                              QGuestAllocator *alloc, uint16_t index);
+ /*
+  * Test 9p server's xattr FID count limit enforcement.
+  *
+@@ -1114,6 +1181,8 @@ static void register_virtio_9p_test(void)
+                  fs_readdir_split_256,  &opts);
+     qos_add_test("synth/readdir/split_128", "virtio-9p",
+                  fs_readdir_split_128,  &opts);
++    qos_add_test("synth/fid_type/atomic_claim", "virtio-9p",
++                 fs_fid_type_atomic_claim, &opts);
+     qos_add_test("synth/xattr_limit/default", "virtio-9p",
+                  fs_synth_xattr_limit_default, &opts);
+     opts.before = synth_max_xattr_custom_opt;
+@@ -1138,6 +1207,8 @@ static void register_virtio_9p_test(void)
+                  &opts);
+     qos_add_test("local/use_after_unlink", "virtio-9p", fs_use_after_unlink,
+                  &opts);
++    qos_add_test("local/fid_type/atomic_claim", "virtio-9p",
++                 fs_fid_type_atomic_claim, &opts);
+     qos_add_test("local/deep_absolute_path", "virtio-9p",
+                  fs_deep_absolute_path, &opts);
+     qos_add_test("local/xattr_limit/default", "virtio-9p",
 -- 
 2.47.3
 
