@@ -1,123 +1,121 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15FFA606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25524606A31F
 	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 20:44:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=selector2 header.b=gpf0gWps
+	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=selector2 header.b=DV+CUU+i
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgTBY-00027n-Pz; Wed, 23 Dec 2026 15:43:44 -0500
+	id 1xgTBX-00025b-0b; Wed, 23 Dec 2026 15:43:43 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <andrey.drobyshev@virtuozzo.com>)
- id 1xgTBL-0001zO-MK; Wed, 23 Dec 2026 15:43:32 -0500
-Received: from mail-westeuropeazlp170130006.outbound.protection.outlook.com
- ([2a01:111:f403:c201::6] helo=AM0PR02CU008.outbound.protection.outlook.com)
+ id 1xgTBL-0001zQ-Q9; Wed, 23 Dec 2026 15:43:32 -0500
+Received: from mail-northeuropeazlp170120005.outbound.protection.outlook.com
+ ([2a01:111:f403:c200::5] helo=DUZPR83CU001.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <andrey.drobyshev@virtuozzo.com>)
- id 1xgTBI-0003FO-LX; Wed, 23 Dec 2026 15:43:31 -0500
+ id 1xgTBK-0003Tp-6C; Wed, 23 Dec 2026 15:43:31 -0500
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ot/L2gpTXm0tTdlPO9lRyvn6lKCsUqzdp5ZDGR6nOiCMnbzsixhjuUNDAnIeqOmxhROZ8PSfo0uhVaqcLB/oxqRKHpvldVGSZaX2Qbk9XVpqikn8AtwZa1PHoWC2B4HtA5vQe4zuXyTtz3iRo+quZIMpNM8dY50SKcSjdK6QE/BdtymEZJxnU1g6A5GjpVcHxrcpf5CZepRb7CqOhwRmoGweQ6WSjIe0zeMER+5LNrzvCMXE/vHDTUb3lZyuPDB7EoJpT9WsSNC1/eqFzsxeZTonybtqG8SM73soa02P9GpPx4/Nk4xE22BsKhYMx51/kFZRpj+NHw6MAdmY4QMLEw==
+ b=Tms63S2oQTM/3/YCdLsKOrOlwcTiwffUlYn5sNnsK8ZJHpJjgln1Ze5LBQfvV+8UTLsXA2PvaUKWjqTCrlSxlwA5XUkjHORnYm0b398kTXDHepeywi/y83fzSWH8IirvhROU95O7YzH34jT7tjwabgjXd3sVBa10M9x/b6BwRD9/Oy4nFYYa2ewOATqh07mA8EuA4KXv2EuEW53kWd5IkmUWo6POphvfdr+IEDCrTh2yx5+k7VOZEnPpKX0obZ863ho0QLg0LUCBwL60kYwbj39uvGcMhT53gIuzlF4x0WvqfJhWxWx6XZ/yCKrgQG+l59kXqURtAcfWgsX4fLKA0w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=of3E7fpc7Rh88sFP2iayMZWDT7Uol1c0w+8TV7r0rpk=;
- b=aWwsOkfIXRc4+FgdLHmSBXP/KRg57OlQcFph2oEjjn+Y3Ca809lwCk4Fv35pOKuDhERjbBGJ9JDN88yQpUTX3AFLR5WVWs1y41c7zQ9LRGOtHVeA/Ok5dx2+34kO/R0a6iIxQCIDqyAlb04bJt4SsZSTsWESYQZlVcLxPy1cKIEVM4FQohZP1pY2kUlql3GGa/tLSgLR78saL/WgC2/xmkHH/XdUJYG8DN3qy0PlWTVXej5uxpO0NDGrfg/u50Ylh32VZue7EHh4v8h7Xs10Y/lmpISrWEls6QtkxkFboWd9QUW/HcDOIX5oF0cXMEbizLEenrOfYN/2AbwXh3wIGQ==
+ bh=tmlPeRBDqAIz6TlcxlsaEiJGJQOUKxMfWbn7muRMzDs=;
+ b=AbrYSrf6Ksdc37EHoZGz9+oKtqeBwa6tZL2MZOOw7FZ8XyT+JvXihSyk6d2zQqFaHI+T+ev+OYQNvUKZHjUoFSH/80s4CWgzrk2014Q0+y7kMMOoB2JakKkTkktgdrETKoaohXk8ZDtRVOQN4Veexzdv3PWDqhlJBSKzq0BnLGZGV6nGWUUHLQx0YWuCq9jOmzpsLcx+XMEiOPnyw4I7XdG0m25g7Fe5d84+1W8NbgXjS5jPrrVX0LBVEIT18ByDZAoDA9jRGyXGOhCeM4q4Nb80rgL+3j5ZCOAzRByaKnuXSCYk5IxZ82tQlMyQWmy8yOVpQJUPJnUOPW8nr9p86A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=virtuozzo.com; dmarc=pass action=none
  header.from=virtuozzo.com; dkim=pass header.d=virtuozzo.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=virtuozzo.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=of3E7fpc7Rh88sFP2iayMZWDT7Uol1c0w+8TV7r0rpk=;
- b=gpf0gWpsdkdJ34GfzkJbG5WYj5x8r6bcaUlX96umItZKOcYtK9knga4RO/BnsjLpoM5WnDWDVTEAlp116KqCPvWNUy4TGBggCJt/CJ8pyJcAa1N15xNwEEW7sYMadeoNhArmO1Qz5r8Pl8YqfXMIXPcEja9Vc3tl+H/n42IwAT/p7izrOF/46U09z1fenougepbTnoe/ki3SUrJJ25aO8BRmajfAZIuKVAGt/mcLqwCKP0WvAlrhoTXeGc0I+AI8cto+209380ecVQ87+KzTpccvpDRF8Su2db8EehSeksEIg+bwF0ewYueC51EzSX4VTJoEwG530+TcC6BC+VjlQg==
+ bh=tmlPeRBDqAIz6TlcxlsaEiJGJQOUKxMfWbn7muRMzDs=;
+ b=DV+CUU+icTUYy2bms7P62dfCrnueTyQrHzIv7Q3SlvpBa3yIIMmWqJFwuUnUF4u6ri0XUSwVetHzHFVXDfZLEI1h03wtofO4cnrpBTk8kZiSYzdQ8xTmGtOdEQQGY5ElzH2wx6SbzGPi8olPK0VHesnkyxAjAXYzWtOPNLZQTO09qko7zflBeHpM6N7K62sv0+2HqurITHXWMJqcDUjS18oRG4iJBFOyhf63kG+DPk2kjGzWIW3xpzKv44VJtZFHrZ/bTLQ1igZmfYJj1jl6RM7pFn2axX4r4lEl7HL6ajlbaXuKtrxgHVnZAem+bYEnT5XG0M7e1Dn6+QWfckd0AQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=virtuozzo.com;
 Received: from VI0PR08MB10656.eurprd08.prod.outlook.com
- (2603:10a6:800:20a::12) by VI1PR08MB10244.eurprd08.prod.outlook.com with HTTP
- via P2P; Wed, 23 Dec 2026 20:43:24 +0000
+ (2603:10a6:800:20a::12) by GV1PR08MB139180.eurprd08.prod.outlook.com with
+ HTTP via P2P; Wed, 23 Dec 2026 20:43:26 +0000
 Received: from VI0PR08MB10656.eurprd08.prod.outlook.com
  ([fe80::4e37:b189:ddcd:3dd8]) by VI0PR08MB10656.eurprd08.prod.outlook.com
  ([fe80::4e37:b189:ddcd:3dd8%6]) with mapi id 15.21.0731.011; Wed, 23 Dec 2026
- 20:43:24 +0000
+ 20:43:26 +0000
 From: Andrey Drobyshev <andrey.drobyshev@virtuozzo.com>
 To: qemu-block@nongnu.org
-Cc: qemu-devel@nongnu.org, den@openvz.org, stefanha@redhat.com,
- alexander.ivanov@virtuozzo.com, andrey.drobyshev@virtuozzo.com
-Subject: [PATCH 05/10] iotests/parallels-checks: cover a bitmap left behind by
- an old writer
-Date: Wed, 23 Dec 2026 22:42:58 +0200
-Message-ID: <20261223204303.35939-6-andrey.drobyshev@virtuozzo.com>
+Cc: qemu-devel@nongnu.org, kwolf@redhat.com, hreitz@redhat.com,
+ eblake@redhat.com, vsementsov@yandex-team.ru, peterx@redhat.com,
+ farosas@suse.de, andrey.drobyshev@virtuozzo.com, den@openvz.org
+Subject: [PATCH 0/3] block: fix block nodes inactivation order
+Date: Wed, 23 Dec 2026 22:43:14 +0200
+Message-ID: <20261223204317.36139-1-andrey.drobyshev@virtuozzo.com>
 X-Mailer: git-send-email 2.47.1
-In-Reply-To: <20261223204303.35939-1-andrey.drobyshev@virtuozzo.com>
-References: <20261223204303.35939-1-andrey.drobyshev@virtuozzo.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: VI1PR04CA0045.eurprd04.prod.outlook.com
- (2603:10a6:802:2::16) To VI0PR08MB10656.eurprd08.prod.outlook.com
+X-ClientProxiedBy: VI1PR04CA0136.eurprd04.prod.outlook.com
+ (2603:10a6:803:f0::34) To VI0PR08MB10656.eurprd08.prod.outlook.com
  (2603:10a6:800:20a::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: VI0PR08MB10656:EE_|VI1PR08MB10244:EE_
+X-MS-TrafficTypeDiagnostic: VI0PR08MB10656:EE_|GV1PR08MB139180:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: f32ca23e-4bf4-434c-abb5-38267be29c86
-request-id: d84deb48-6f4c-44d8-1f26-08df6135633e
-X-MS-Office365-Filtering-Correlation-Id: d84deb48-6f4c-44d8-1f26-08df6135633e
+client-request-id: afdb72b9-ba0e-4c8d-85d0-c16c96aa854d
+request-id: a4c00593-ab9e-4cca-2e8c-08df613563f5
+X-MS-Office365-Filtering-Correlation-Id: a4c00593-ab9e-4cca-2e8c-08df613563f5
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|52116014|376014|366016|1800799024|23010399003|5023799004|56012099006|261009223027099003|261021121427099003|22082099003|18002099003|261102123227099003|261022105027099003|261022075727099003|261026140227099003|261022115727099003|261028144727099003|261026121527099003|38350700014|10067099003;
-X-Microsoft-Antispam-Message-Info: Xw1IV/zQcNf8U0K9OQjkE3NxqK0Z3kQR5or/ZLkRqYt5a2r2qnszEH+4z43sIODrhetaQa1V51g1Z5StMq6dq9Wb0ZqWd49c/tztiLdjMnjny6j4JqZjM9MMg12XA5n+G/RUpCRtym25MgU1ikScv85Skf9OF1CoYbPN4RtzPEwXceWOKrIAmFn695T04ZS//AS/YzZn8KXL8AmEbg5qPfUJjRTGo7KM3MeDtl8EScfPLJwEkFVy4Qswct/gSC0dBa5dmTQMji4YbNezAfIXdx4AiV9Cyty0a9HerpzDriJE9pAOoMjzZR7pzbdw3ckBD1DjIyo25UOFAuzjDOviGvBcA/iMQYc0YLSaH9sZJ1Xsz3NIjQaGqH3dBYl4J+/RnN5gRs2DiepzOmPTSaoemrKzutBQDYgw+Mx2BlDKqlhr9G31lCKche1oCELeC60QPyMxuizpUvVv0c5KG3Xw/Yl1IZU+/oQctqMppUiR/OHR2jG/S5zXWkZds7//ufxllMQuAbxgsSYtJCDiBMycamB0MG7mCvwEXFUyzVc/I39jqrodb1+D9BjdTxdggy/RmeH1nqZxNmvWlbnhM1259K6+8uZKDWmDCBb+FXhGgPuOMsDLoCSXl9P8KETmxxjh9EYsueT1zFTEmlSWMmpwDjFr1hnByxEpENxI3I26eWRdC+WhW9hree9hUNtqtPfg1WQiaU20wFaFsO/MW+kYJFwLCayMo5mSW7ewgoDD34U=
+ ARA:13230040|1800799024|23010399003|366016|376014|52116014|18002099003|38350700014|10067099003|261022105027099003|261022075727099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261026121527099003|261026140227099003|261028144727099003|56012099006;
+X-Microsoft-Antispam-Message-Info: 5kNrD0wO5k+2BSr3KjQknUWzI8q5NVftguACWUXEVLNZ3xn0aynOMhRBn8xxjepbrFA7yrtviHeUwevaIIM+cZU6yXrhN3uuOORCiZWpIPBMOoc0RzrI3ge+E+UVWhfVPt1HdfXdV++olzteODPIjs+yCO4t8kMb1Q+vwu4kxRkPRWUARfFjdYS8qzXNGGZ22OxNrbjBfKHN7+ujbWdijne+zclFXfTcfKpIaztPfrGJuR1LM//YzXExe2Rnw0vL4Sm4WACo8yDZwt3yL/CgjdBSefbzi9+4sIqHdG23ODQKJsTt0KwzleuWlTbLzco0GASE+Fdmfi/zFJ/lj/zUTe9ynsvi1AI3xY37u8JpUQHG49i6Nn9/VDTdzs4FvlI0jLKg8WmY43TzwnZrSP6ZJPSiPHStQQoM8C+WC5FyuCNdMph2h5vuX8HYdFudUczh2US8bA3muOUJY4rzd/X9Ynn2p7KSJN1lZdAJIBye2sAjtb5EkqWKJI4GnD/RIW/Snr6M5MDUEXsHV6VhT2AEbrUVSYbyYNuD2RZj/opPpr83aCiTxLWXB5JQtMtedpFelHk345hRRRR5uyTKyfA3FzHJM1lhVQOKFuNp52L4LiLX/Qflqe9gE62kASwPQT9b+7DrDtHVnN+0Rt0VPZIA3tUhXvXjJ45y+CBW9nEjvtSkDqYNTQmsHcM2oPk6IRpdx1g2svJupqZ24NzeppTTOVnL9NB/QPcLvtN5EsUWUq0=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(52116014)(376014)(366016)(1800799024)(23010399003)(5023799004)(56012099006)(261009223027099003)(261021121427099003)(22082099003)(18002099003)(261102123227099003)(261022105027099003)(261022075727099003)(261026140227099003)(261022115727099003)(261028144727099003)(261026121527099003)(38350700014)(10067099003);
+ SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(52116014)(18002099003)(38350700014)(10067099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(56012099006);
  DIR:OUT; SFP:1102; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?i6WB3cZ0216Kz9KHD/nvsMeVYtHGeDvCAxjumJlUOQjHg005H13dokzAKr2j?=
- =?us-ascii?Q?SLndXZxRO+9+p55VXnh5flZHw/uy0lTdGFmoGfratV7RCZa8RDO2Q+4a9vNL?=
- =?us-ascii?Q?JE3vN2kMq5Gh8P44nErNhvVFcQ8fPEbi4lysWkS8fw31/HhTxamsW/v4WdHh?=
- =?us-ascii?Q?KNHr8qfFs7kqo8qTmxIlR1llyDxjN4ySMrQUSbRSb1La38iCH8ygq71gsAyA?=
- =?us-ascii?Q?mb/x8rIyIWLNkkMyRWLjLFrsitHr2iXtVIctlS5p20DWlzzwOkTau+wwzUgx?=
- =?us-ascii?Q?sTlflcDFcvbvzCdyhT7jZSgwy6j7FkpjNaeacS4ctxNohNT+lGip9xMUd4ja?=
- =?us-ascii?Q?EMybjZ4pWbdVQCzs0I1uKvtGp7ZvwcS2C1iEYeoSnp51s5ZdDKjTubjeEXJx?=
- =?us-ascii?Q?1ZCgZ5Ss//sng4PMm/pKOQyOe5HeJgYXFuT3HVtUxLdalfC4RnnEstJo+vZ+?=
- =?us-ascii?Q?gdYVUYDxLcfmpSQzUb6lqERsK7Ljs5f7TxZVrbcwmO2MtfdpA7puHHnajjuo?=
- =?us-ascii?Q?fMZb3oQcf2/pTnNh+87Dd7oJbDCvVOp/UChYTj5PyJQMCtEydg2M77gFFnQu?=
- =?us-ascii?Q?IDaMA9kf+vdTnSlTn074crzXE0QZPl2VJnkz8S7zJUIDS44998TsRbfjvVkU?=
- =?us-ascii?Q?IxkGrQawg//f7bpNikT7tKOhgQkKQXfkyeZWax229mJrcxnwjnRYhi+kIAXh?=
- =?us-ascii?Q?IDxlTor1NVE6U+urqG03eOwh/+ztnngKAYYQwAk9ixk6Pjg/gsgzPfHSafPM?=
- =?us-ascii?Q?4IqnE3sHpHQQ/tOVe7Q4ffoSYT7kd1LgZITx9oswS7dyDc95zFV9JVORgcRZ?=
- =?us-ascii?Q?bOBzx53aFow/sy3zjF0Omn+AgbqIaNmPxcInJl++RaoFrBupAqABU5z1Pt8K?=
- =?us-ascii?Q?ZrfwmKHvphTHvC9SW2q9ukjbXDQlBVY14HZoUpla5U+o5u8c3oG0ybMQprHC?=
- =?us-ascii?Q?QQ7llnRmj8Y+bZDlQmGDW+hUmbrHkwbdH1qlqjWk7oOLVSg1Hcajvv0YXC5X?=
- =?us-ascii?Q?OCiw+61E7P59fJ10dhllhH6NuBoKSCvKaGDg3LHQg0+kFs47RNKaYi8HCm3W?=
- =?us-ascii?Q?yzLPs6SQbj7id9nEZ/nMyLwT+sSG95HDyW3ICdin4xQYKBwYxZzsf/Ca0KnH?=
- =?us-ascii?Q?+tja9xwgxb9y/x2Eo+1Hp5jsawuMdm4hOGnKMT2mgQiwbrX78OFzFDxni1UX?=
- =?us-ascii?Q?HNC3OvF2k7speAFXkuKGkwb9I1DEcD93SjYk001hhbN9UQR29NwLsliJlBDT?=
- =?us-ascii?Q?64XM91sFliCBaJDAPnBwDZ3fzsJd1VqpkkU5tt+oo/tUxLq0JnCVHucd49JZ?=
- =?us-ascii?Q?775DpQvdF35eZLFDxG2zSuYR2PDbrnuwg+/JHjrlvAVpqxIHt8Iq6GT7QFDo?=
- =?us-ascii?Q?pSfEdZPElBzMK8d+tALaaH0iZs/OJQ3vm2IiTGCIAZamX9rFUny042hVDdcE?=
- =?us-ascii?Q?7yV6ZqoXwPrhHRGrqgXjwgCUJTyCU+nPg+Aruj15eUiUv6y07nznHhSF6NoQ?=
- =?us-ascii?Q?ulnxARTq9pUZqHTQ3BZd5sxZPgL+AZ0iHNCEsjSeO3cxxEqpY+HPQIMoMCXq?=
- =?us-ascii?Q?bhUE+5vjnRvccQ/ErZDNtdrX4NqvSwm9lMVmyzSUj4vIz4EataU/nfwDYr/4?=
- =?us-ascii?Q?C8rxYE0AVhWQ8UQSUtMJrZN1X2mItU1Q3LyQt4uNMyC3zsi7RIt+ogO2d8H8?=
- =?us-ascii?Q?aRGkHvP5S3UI1m2hVHhLBCYZS72P3vyIHCIRHezMCiRxoB8PvoGE9NpzfII+?=
- =?us-ascii?Q?fb8xS4pryIotiDSZmdRpJXIE239llRQ=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?EQhwBFpYU/2TkeQ6zIJtkgAG3GB1kt0Uzy/XQp0W2LeYCtxanDKFeN55QVL4?=
+ =?us-ascii?Q?X9UIjDZDkZvo3vP+6cwE4dg777kPIFYla7UBsP+yE3b0KrLeX/O12S9ZTbII?=
+ =?us-ascii?Q?mPhyBQTZbwOv0IQFQtog81PtqMr0/L1ZmRpZOc7TL1m9wvjsB1Ahwo1COKQW?=
+ =?us-ascii?Q?GDDnr4dtYCdlxMHgcbCfEZILHNacHG1uanjaSv4v3Q2P0OHPxY3Je0d051bA?=
+ =?us-ascii?Q?K3FPsqH6GjCOMogiJp3jLgka8z5UYOFFF5lSYIP9YycRaChYNQpFYkMFQgeM?=
+ =?us-ascii?Q?FnG1ZGj/80QjLXYAUPfqNCz2fbg7cU15MYrywZS9/vlDl9zkQR+UPEetPnq+?=
+ =?us-ascii?Q?9I4daXeIN/LnPFNGKUtNnQLLYm+/B5qq5HvxFimorUM4adDC1oB04bxaAgCB?=
+ =?us-ascii?Q?aF8Hvc2suNyqw2s7GCm6XmA8ogRg1tuhgXAllCx6HhH6j0ksV+F7Dxu9FPOv?=
+ =?us-ascii?Q?o2RB5iZ34YZKrkzO+MnDvgg6+O7XVQk6ExeFS/VSAxrDIQdly6bBmsaDfO/Q?=
+ =?us-ascii?Q?eiNb9kRyQmGDzGPjgw2n7XqzpXWfTBjLcLU6y/z0+djK0SEIURTWtTKKg4YC?=
+ =?us-ascii?Q?21KeNgLwodb7Mjo3HZdqWBZglOBy8SC51wq/nCeqRXttwa6nIz2+evcDjygx?=
+ =?us-ascii?Q?78lv0inQq4SifVC34WZxvtlxGT8wIKQo71+G7qhG77p2POxsEoDtqKfGDyIa?=
+ =?us-ascii?Q?7Xmsbh09H5foBRbrtCnRFNn+xfDtrENXTczywczTA9r8R48J+Wq4irxp+7y1?=
+ =?us-ascii?Q?EtaBuO4ft3RzcHb+aFB8tHsWSj4+55PPqPV6ybT/aMHDJ/03sne2JavjeN0d?=
+ =?us-ascii?Q?pT1q5X798z/Jnc0tmw1BgORR/oI8N7BzAZELPv23L+R7MwvNLk1c0tq+zvX/?=
+ =?us-ascii?Q?qFwl8JSnynButSIDxEDLleARyCObPeaHUBENsuBjYHPNl3YTkTzbPgCzj/Nt?=
+ =?us-ascii?Q?cunnpG8dm6fpN6DaSG81DcOmR8G1ZMue1u9B0AHTOhdcUSKFx4hayFGGsZfz?=
+ =?us-ascii?Q?FEyrPfIVBhxUEj+PdHpeVlGZZUorK1O3s0JFWebXlOU+VfOpyXLkQ1aI9ZLC?=
+ =?us-ascii?Q?FjO6FlnUETOx3V0G+HxVbEx2DnsVPJu1SwQ8dHwKLzmioKL02pmKRwwTPmrU?=
+ =?us-ascii?Q?sow8jA9WTbU5UH0pLIFRFt4uWObVHa34o+AyGQ1gaW2fgg337k0sQdIrqufZ?=
+ =?us-ascii?Q?N6Fw0DaSs4rCXJL488TbU7wbVAZz/P/ZRPV2q7EeuPT7q+Oy7D7ZB13nc5z9?=
+ =?us-ascii?Q?Wb5wVIIefthQFGqN88CXKlTR0QBi0Dqsn0P1sUQVGlN6tJP64OsF+rbLXdkN?=
+ =?us-ascii?Q?zPlFFrxbpMFd3rrlY0KdWUW1xPEdeV0y0xERbsY/0JGZ7L/2uFnv1A6u8CGl?=
+ =?us-ascii?Q?DLDdZhKMGFcJAVqC0CyAJJY00+gIvAbw4zWJeHTEz8pInEvG1ZXp7ikFBksD?=
+ =?us-ascii?Q?0iqhrK4AM5wsTZ+v0+sD4/zu1MulD4F8PyYefPd6EgZxY4PsC9+Ayb5fA38m?=
+ =?us-ascii?Q?hmPkedB3Hi3GkEJH8/3MYp1bJgqa0pI3oenHWqxlPEnPMdN3MBA2z8Djw/oS?=
+ =?us-ascii?Q?PVCWpWo18hTPg0qVq0UJUF0k/mvlg9pYDsBe3lC4ZfUBO2xeJAbX4rtmxSKI?=
+ =?us-ascii?Q?Kf4/MiPxes17uTzTS71E4+Tzd5dvPQk4VkD1Ytl4WTALdi9Ix7twwbGHft6/?=
+ =?us-ascii?Q?jkxQStn2rwOnV9NyUpPrNLHkhTomoJ0Uf9Qijt9q5s2gZIB6QkeZ8qvLmdUo?=
+ =?us-ascii?Q?BDuiiG1UM4iLccgI8iyjUdSggbukp5E=3D?=
 X-OriginatorOrg: virtuozzo.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d84deb48-6f4c-44d8-1f26-08df6135633e
+X-MS-Exchange-CrossTenant-Network-Message-Id: a4c00593-ab9e-4cca-2e8c-08df613563f5
 X-MS-Exchange-CrossTenant-AuthSource: VI0PR08MB10656.eurprd08.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 20:43:23.8459 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 20:43:25.0050 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 0bc7f26d-0264-416e-a6fc-8352af79c58f
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: IcfwieQsqHKUjKD1g0ev375fjoQY/FxjLOjgqpChsKqNTCM1Gr3LRUCMrgRhxkwvH/WG2EH3iKNNJSULhxPSE51LKCB1NdsAPRJGHGI0Jek=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR08MB10244
-Received-SPF: pass client-ip=2a01:111:f403:c201::6;
+X-MS-Exchange-CrossTenant-UserPrincipalName: Ah6Qa677Yl2sFyBsxqIy67mqkgGWUbs5J9lGleFmYC56wnbgYYhjVi4D//xUdlL7E7WC+WgJBjjrVQONF1t5QIu6r+xx7F0FhqPHkxql3EM=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR08MB139180
+Received-SPF: pass client-ip=2a01:111:f403:c200::5;
  envelope-from=andrey.drobyshev@virtuozzo.com;
- helo=AM0PR02CU008.outbound.protection.outlook.com
+ helo=DUZPR83CU001.outbound.protection.outlook.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -136,96 +134,35 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-QEMU before v11.2.0 ignores the Format Extension of an image opened
-read-write, so its writes are not tracked in the dirty bitmaps stored
-there. It leaves a zero in the in_use field on close. The previous
-commit makes QEMU recognize such an image by that zero.
+These bugs were found when fixing parallels block driver, but turned out
+to be generic code.
 
-Add a regression test. Check that a clean close leaves the closed
-signature and a valid bitmap. Then emulate a writer which does not
-maintain the extension by zeroing in_use, and check that the bitmap is
-reported as inconsistent.
+The 1st overflow bug has a clear reproducer, but I haven't included it into
+iotests as it required lots of disk space (at least 1GB of Format Extension
+cluster, in practice close to 3GB).
 
-Signed-off-by: Andrey Drobyshev <andrey.drobyshev@virtuozzo.com>
----
- tests/qemu-iotests/tests/parallels-checks     | 19 ++++++++++++++
- tests/qemu-iotests/tests/parallels-checks.out | 26 +++++++++++++++++++
- 2 files changed, 45 insertions(+)
+The most interesting is the 2nd patch which flips inactivation order of
+block node and its parents, along with a regression test.
 
-diff --git a/tests/qemu-iotests/tests/parallels-checks b/tests/qemu-iotests/tests/parallels-checks
-index c5493a577f7..e42abce5e65 100755
---- a/tests/qemu-iotests/tests/parallels-checks
-+++ b/tests/qemu-iotests/tests/parallels-checks
-@@ -441,6 +441,25 @@ echo "== guest data was never in doubt =="
- # Clear image
- _make_test_img $SIZE
- 
-+echo "== TEST BITMAP OF AN IMAGE CLOSED BY AN OLD WRITER =="
-+
-+echo "== add a persistent dirty bitmap and dirty it =="
-+$QEMU_IMG bitmap --add -f $IMGFMT "$TEST_IMG" $BITMAP 2>&1 | _filter_testdir
-+{ $QEMU_IO -c "write -P 0x11 0 65536" "$TEST_IMG"; } 2>&1 | _filter_qemu_io | _filter_testdir
-+
-+echo "== a clean close leaves the closed signature, the bitmap is valid =="
-+printf "in_use: 0x%x\n" $(peek_file_le "$TEST_IMG" $INUSE_OFFSET 4)
-+_img_info --format-specific
-+
-+echo "== a writer which knows nothing of the extension leaves a zero =="
-+poke_file "$TEST_IMG" "$INUSE_OFFSET" "\x00\x00\x00\x00"
-+
-+echo "== it has not updated the bitmap, which is marked inconsistent =="
-+_img_info --format-specific
-+
-+# Clear image
-+_make_test_img $SIZE
-+
- echo "== TEST BROKEN EXTENSION OF AN IMAGE WHICH WAS NOT CLOSED =="
- 
- EXT_OFF_OFFSET=56
-diff --git a/tests/qemu-iotests/tests/parallels-checks.out b/tests/qemu-iotests/tests/parallels-checks.out
-index b2218ac52f8..4224d3689c5 100644
---- a/tests/qemu-iotests/tests/parallels-checks.out
-+++ b/tests/qemu-iotests/tests/parallels-checks.out
-@@ -302,6 +302,32 @@ qemu-img: warning: Dropping inconsistent bitmap b2c9e1a4-5d3f-4e8b-9a7c-6f0d1e2b
- read 65536/65536 bytes at offset 0
- 64 KiB, X ops; XX:XX:XX.X (XXX YYY/sec and XXX ops/sec)
- Formatting 'TEST_DIR/t.IMGFMT', fmt=IMGFMT size=4194304
-+== TEST BITMAP OF AN IMAGE CLOSED BY AN OLD WRITER ==
-+== add a persistent dirty bitmap and dirty it ==
-+wrote 65536/65536 bytes at offset 0
-+64 KiB, X ops; XX:XX:XX.X (XXX YYY/sec and XXX ops/sec)
-+== a clean close leaves the closed signature, the bitmap is valid ==
-+in_use: 0x312e3276
-+image: TEST_DIR/t.IMGFMT
-+file format: IMGFMT
-+virtual size: 4 MiB (4194304 bytes)
-+Format specific information:
-+    bitmaps:
-+        [0]:
-+            name: b2c9e1a4-5d3f-4e8b-9a7c-6f0d1e2b3a45
-+            granularity: 65536
-+== a writer which knows nothing of the extension leaves a zero ==
-+== it has not updated the bitmap, which is marked inconsistent ==
-+image: TEST_DIR/t.IMGFMT
-+file format: IMGFMT
-+virtual size: 4 MiB (4194304 bytes)
-+Format specific information:
-+    bitmaps:
-+        [0]:
-+            name: b2c9e1a4-5d3f-4e8b-9a7c-6f0d1e2b3a45
-+            granularity: 65536
-+            inconsistent: true
-+Formatting 'TEST_DIR/t.IMGFMT', fmt=IMGFMT size=4194304
- == TEST BROKEN EXTENSION OF AN IMAGE WHICH WAS NOT CLOSED ==
- == add a persistent dirty bitmap ==
- == a guest write may reuse the extension cluster, so clobber it ==
+Andrey Drobyshev (3):
+  dirty-bitmap: fix multiplication overflow in serialization coverage
+  block: inactivate the driver only after its parents agreed
+  iotests/165: check that bitmap doesn't disappear on failed
+    inactivation
+
+ block.c                    | 30 ++++++++++++++++++++----------
+ block/dirty-bitmap.c       |  8 +++++++-
+ tests/qemu-iotests/165     | 30 ++++++++++++++++++++++++++++++
+ tests/qemu-iotests/165.out |  4 ++--
+ 4 files changed, 59 insertions(+), 13 deletions(-)
+
 -- 
 2.47.1
 
