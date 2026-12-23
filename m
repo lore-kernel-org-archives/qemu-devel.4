@@ -1,39 +1,39 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAEB7606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:35:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 158E6606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:35:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=kz+ztPGT
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=QMyBf/6x
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgJdY-0000kQ-HH; Wed, 23 Dec 2026 05:32:00 -0500
+	id 1xgJdd-0000q0-JE; Wed, 23 Dec 2026 05:32:05 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgJdQ-0000h6-Fm
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:31:53 -0500
-Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgJda-0000nV-CQ
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:32:02 -0500
+Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgJdM-00087X-Vg
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:31:51 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgJdY-00016P-Id
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:32:01 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798021907; bh=Krpi4B17ca8O0xqDRpPIlxjBiFTLv4B0hyIP3/WgMzw=;
+ t=1798021919; bh=2d9SWvztMC87n3N+fTybXooUrzqvz5FDqGJOdrmnzX0=;
  h=X-EA-Auth:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=kz+ztPGTDqunw0rcfIWQRTzi9uVYaBect5jTXq+G1XPEoq1WSho1W+wB52sbPyYww
- XBYyJQe/RFAoYswta7pVqoOfibhKNofIeXIt/bbiGfcD6PN5idflPgoBO89VoORp7n
- cpKDEPd6uTCFGhHtADZ0lvbRf+SBjzAXC62ETwuE=
+ b=QMyBf/6xsPMONzsRftYOA9wjwJlmRhFDcwtXq45RAI4sId/E8NpEk82G8DI5SE8uv
+ dgWy7dUXRUBj8jUUWIs2g6JlqcdzI504fxj/zAcJQwwpks9ntAeFWG797XLuoUQ9it
+ p/PkmBXwVAH/9svQdLbum1+nbyhtnVRGEauyPuDg=
 Received: by be1-7.in.mailobj.net [192.168.91.17] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Wed, 23 Dec 2026 11:31:47 +0100 (CET)
-X-EA-Auth: SZFnbLwQgivlbCMdx+twvG/vBC9i2hFkx9YRgyxrTNViM5kOlBswlrz9zy13O4ycWVzvcZkJ5FRm51UgaP8OaHmSbm5g//mC
+ Wed, 23 Dec 2026 11:31:59 +0100 (CET)
+X-EA-Auth: qRyRrYtP5YHatJUgZWNSyMLttLnbSlnXJtiBLEDVm3UmYPhw+JRLZpDxBj7NaO4rpQJhF9qFPmybLm45F8SjhrF1koqKTC0t
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
 Cc: Richard Henderson <richard.henderson@linaro.org>
-Subject: [PATCH v2 04/23] target/avr: Use 64-bit TB flags
-Date: Wed, 23 Dec 2026 11:31:11 +0100
-Message-ID: <20261223103130.81198-5-philmd@mailo.com>
+Subject: [PATCH v2 07/23] target/i386: Use 64-bit TB flags
+Date: Wed, 23 Dec 2026 11:31:14 +0100
+Message-ID: <20261223103130.81198-8-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261223103130.81198-1-philmd@mailo.com>
 References: <20261223103130.81198-1-philmd@mailo.com>
@@ -41,7 +41,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.11; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -76,36 +76,46 @@ TranslationBlock::flags and TCGTBCPUState::flags are now
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Reviewed-by: Anton Johansson <anjo@rev.ng>
 ---
- target/avr/cpu.c       | 2 +-
- target/avr/translate.c | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ target/i386/tcg/tcg-cpu.c   | 3 ++-
+ target/i386/tcg/translate.c | 4 ++--
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/target/avr/cpu.c b/target/avr/cpu.c
-index 83710f565182..689d3f6ac5f5 100644
---- a/target/avr/cpu.c
-+++ b/target/avr/cpu.c
-@@ -58,7 +58,7 @@ static int avr_cpu_mmu_index(CPUState *cs, bool ifetch)
- static TCGTBCPUState avr_get_tb_cpu_state(CPUState *cs)
+diff --git a/target/i386/tcg/tcg-cpu.c b/target/i386/tcg/tcg-cpu.c
+index 167ff7695ae6..bdfd08107d6a 100644
+--- a/target/i386/tcg/tcg-cpu.c
++++ b/target/i386/tcg/tcg-cpu.c
+@@ -53,7 +53,8 @@ static void x86_cpu_exec_exit(CPUState *cs)
+ static TCGTBCPUState x86_get_tb_cpu_state(CPUState *cs)
  {
-     CPUAVRState *env = cpu_env(cs);
--    uint32_t flags = 0;
-+    uint64_t flags = 0;
+     CPUX86State *env = cpu_env(cs);
+-    uint32_t flags, cs_base;
++    uint64_t flags;
++    uint32_t cs_base;
+     vaddr pc;
  
-     if (env->fullacc) {
-         flags |= TB_FLAGS_FULL_ACCESS;
-diff --git a/target/avr/translate.c b/target/avr/translate.c
-index 3c5760609702..6a4e36f326af 100644
---- a/target/avr/translate.c
-+++ b/target/avr/translate.c
-@@ -2660,7 +2660,7 @@ static bool canonicalize_skip(DisasContext *ctx)
- static void avr_tr_init_disas_context(DisasContextBase *dcbase, CPUState *cs)
+     flags = env->hflags |
+diff --git a/target/i386/tcg/translate.c b/target/i386/tcg/translate.c
+index 719771032ff5..af98125cd718 100644
+--- a/target/i386/tcg/translate.c
++++ b/target/i386/tcg/translate.c
+@@ -122,7 +122,7 @@ typedef struct DisasContext {
+ 
+     CCOp cc_op;  /* current CC operation */
+     int mem_index; /* select memory access functions */
+-    uint32_t flags; /* all execution flags */
++    uint64_t flags; /* all execution flags */
+     int cpuid_features;
+     int cpuid_ext_features;
+     int cpuid_ext2_features;
+@@ -3535,7 +3535,7 @@ static void i386_tr_init_disas_context(DisasContextBase *dcbase, CPUState *cpu)
  {
-     DisasContext *ctx = container_of(dcbase, DisasContext, base);
--    uint32_t tb_flags = ctx->base.tb->flags;
-+    uint64_t tb_flags = ctx->base.tb->flags;
- 
-     ctx->cs = cs;
-     ctx->env = cpu_env(cs);
+     DisasContext *dc = container_of(dcbase, DisasContext, base);
+     CPUX86State *env = cpu_env(cpu);
+-    uint32_t flags = dc->base.tb->flags;
++    uint64_t flags = dc->base.tb->flags;
+     uint32_t cflags = tb_cflags(dc->base.tb);
+     int cpl = (flags >> HF_CPL_SHIFT) & 3;
+     int iopl = (flags >> IOPL_SHIFT) & 3;
 -- 
 2.55.0
 
