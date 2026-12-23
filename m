@@ -1,123 +1,99 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4F8D606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 15:07:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52433606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 15:08:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EQuAPDFF;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ndgwoBs2
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Vby5GRUJ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgNvr-0003QQ-4M; Wed, 23 Dec 2026 10:07:11 -0500
+	id 1xgNx8-00042n-3V; Wed, 23 Dec 2026 10:08:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xgNvp-0003QB-PY
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 10:07:09 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xgNvj-0008OP-Nl
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 10:07:07 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1798038422;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=/BHf9569ilDufGkYIdTBPhXKKyUxDZ0u5MJ/bQedEJw=;
- b=EQuAPDFFpYUa0XQckOxKrtHrtiglx5vE3JTaEwV/LWMr1cGvkDiTFhBVGcB7K6+nj05vN3
- fbyl4+kLErnnB5tlIlquzo7wgtfisHFNHx5c2yzetqD6zLYejB0+vfluBVAPgUUNjk7bCj
- wAVg70LyIPqhyNoyeu4cOQJakjHCJvc=
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com
- [209.85.160.197]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-393-O8ajT_4SMDSY1q8H3Mnz5w-1; Wed, 23 Dec 2026 15:07:00 +0000
-X-MC-Unique: O8ajT_4SMDSY1q8H3Mnz5w-1
-X-Mimecast-MFC-AGG-ID: O8ajT_4SMDSY1q8H3Mnz5w_1798038419
-Received: by mail-qt1-f197.google.com with SMTP id
- d75a77b69052e-560597c981eso18301621cf.1
- for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 07:06:59 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <jim.macarthur@linaro.org>)
+ id 1xgNx5-00042M-SX
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 10:08:27 -0500
+Received: from mail-wm1-x32f.google.com ([2a00:1450:4864:20::32f])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <jim.macarthur@linaro.org>)
+ id 1xgNx4-00047I-21
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 10:08:27 -0500
+Received: by mail-wm1-x32f.google.com with SMTP id
+ 5b1f17b1804b1-4bd88ecdb6cso18583685e9.0
+ for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 07:08:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1798038419; x=1798643219; darn=nongnu.org;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=/BHf9569ilDufGkYIdTBPhXKKyUxDZ0u5MJ/bQedEJw=;
- b=ndgwoBs25S0lSMiJq0FIkNvjhczLyLFpsdrxIw4BoF5bWzqCwV6jiVHCYOzTJCvzc3
- Gka6bPWIkkcN0tIElpN2Ma4OlV/NNZ6p3dzDCpdxt4X9BAireTFBdId1xPnTBrivyB6o
- bhPEOD8Y75uQCnTcHrvVuEaab/tjjwUD2Ri4zYPNFBjJ2qdIrksnc8Hi36ePL9OxV0wJ
- cuBhWQRnIhMx2IG5RMFkTd+13NxHX8HNQhyxaRTo9Tdy7oQJIphbRdICXaw+iOIciJsx
- CWvUq/mQAry7oyK12IJWdIl21y49TGxYme/ApQrff2Sd3pD/ax5oSjZGzX5hoCkw2Agy
- 5jFg==
+ d=linaro.org; s=google; t=1798038503; x=1798643303; darn=nongnu.org;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=nsQed1Zc4ONI79QdOlFRxjjWuKMnl5dvp/qAf4VamUA=;
+ b=Vby5GRUJwvx37hWtV1julw1PFmnvmy6LlNxc5U+KH9ug3o5LWb9doT1WJyEzQnvu9I
+ oixace6dB7Pbq0zGcZmvRthaFALYEPJFq4m/HdkJ2RLydKaA9BbYVoRABQDVoxwncmxh
+ 9SQL0p5EEDZ1LXm8Fs9bu49mTAD3pCJM3pw8Noj6Bv9uy6u4PGPqQ3/41EVC932FUA2H
+ svFF6Rc2+1QZ28EdhXsSQK0nruscg4YucE9Gulqo9cx9xCD6SucUncNJz8LI0tpL/wGP
+ aGTTYyVwp5APcxFnrJTYKmzX6w4Hgl2ROTETnJ3S6Jm1xumQmVPqcCeMP/QWn60g0TRz
+ 7yuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798038419; x=1798643219;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=/BHf9569ilDufGkYIdTBPhXKKyUxDZ0u5MJ/bQedEJw=;
- b=MF/tFy7uw0EcwqW9D3gMXSWbZ/u1VfUYLDwY5jkEU+CsboD5i23EAkihVxMw6Ncwak
- fXjebooVFI0bhGZAAU0QDrqi+NlIFgh6d6iPAdByo0kaPNd7nZwCM6ko7zim9j3srbQl
- cpmIolwxpMJFAUNyb8rTtZ8RG3wnQQoA9u+HSRWzO3sUBvFIK1AuQyal3uUvdcAvhJMH
- 6G8sn42XRwKfN9OuQMaWnfWcpTvONzxmblajDOUlr68cNxLmXnnd8guKq6QwCg/aLPWv
- lhr1PtMAsnG22/GoJfqof3dGdw2cca7nzXvuM6b1Kgl5mAGo4izDnd353MgBecJb3E1Q
- 8qAQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErH2GU+9NtcjuSnxaOelUHkto8IjDiSvBSt+SiqLO7kYSPNHv6jin4tQTXLgRKvfGTpi5V5dS13+cfjW@nongnu.org
-X-Gm-Message-State: AB4q+uH6pt5SrY01Kh9L0CY/+wjcIM1CpPWZFjbpIMLzpCArJil1Lgqo
- WLjGbtFc3cUrVhpM50Ryjbb/RRXUXkuCWl/IiQ8oJ+/wYIVp80Q1HxPE9G96alfkq6q+9Q8OdMn
- ejc18bUKjNDWVEoCm8LIfFl/bJ+eQZw9m9HOKI3Mo8obQeJe/iv8E442D
-X-Gm-Gg: AZFdTZdWPJrM717AoBYiPJ7dYB3Lt73R/KetoQAFRUl2P0sObNXzCoAELYZMP2mSsza
- 8dXC2llL4Z+vrqgQrJnTKYH91S/gYFnyokFS3FOPEKI40sK3kI024jFiR0gTjF6lgve08jEj138
- o/NplsF2/7BwKVkPvh0aSvKDRNDn0BqCxahMTic/kaw4e7TZgHsdD+N0s5QrjEUk6K6Ryrb+Z4f
- t4D40sJ9JWq5JdtaqhCZVlwWPXrcG5RmJm9LZgyyyLNNbuJOtQhRYDNJeMwa2T4vsAyk8HxJFER
- t5n66IW2Ntj6XWODE9Nd/OY+HQepDPA11XG9H55xwzkgW1W2NFHKdfWZggXsm1uLSib9n3z5wvV
- lRMy2Y+Z62mWi1i/ZadnOpjvQcFHNX7tOUf6C3kZuMfqWVFcLwa0m/6E=
-X-Received: by 2002:a05:622a:34f:b0:535:a5fa:ee05 with SMTP id
- d75a77b69052e-5608f4a1d8bmr100903111cf.69.1798038418937; 
- Wed, 23 Dec 2026 07:06:58 -0800 (PST)
-X-Received: by 2002:a05:622a:34f:b0:535:a5fa:ee05 with SMTP id
- d75a77b69052e-5608f4a1d8bmr100901841cf.69.1798038418139; 
- Wed, 23 Dec 2026 07:06:58 -0800 (PST)
-Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
- d75a77b69052e-5606a42bb6csm118727481cf.0.2026.12.23.07.06.57
+ d=1e100.net; s=20260707; t=1798038503; x=1798643303;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=nsQed1Zc4ONI79QdOlFRxjjWuKMnl5dvp/qAf4VamUA=;
+ b=LcjRiIoGw8/GvUdIGfp/yCChqA2jY7Rwgl6b+/biBvUik15AzqRURjDwYz1C3EPsxe
+ OFDD566F3JsGzgjEcE50IWC9oJePSIsu26v/2qmwD6BJAo7+MYZdsJUblw5dX2euZ4v4
+ 3RP5XbM7HMiMthE3ozeiBrsFO8qh6+/ewqOEAckOUJvbag4KzVVDhAoTSxgTdT8CPUz6
+ PsLDOtB4GDd8xbpeAx/Jnl6v02vhcRw1JYMBmOue159Dc74HnWwJs6vwOHwvGQytvwTY
+ 3wP17uCEvDBVZXDdKMErPon1xdtgby46SRK4a14sTBKq+7JTJ+EWrwlpAseMtc2T8mmS
+ tNRw==
+X-Gm-Message-State: AB4q+uHQVv82aDwlcmUo9WyQ3nYJF3CiHu7ZDs2gPFHbesgyH7Hov/Wi
+ ScdwtZ2FbZrKng738ih3W4yP3j/efUfYZ11cRsZ4Xnhphbdgw7a/rCHXbvyauBr4evM=
+X-Gm-Gg: AZFdTZdM8UifQ7vQBADBRqg2ngbGOgdys490iOa1F/b5R592BeB7Djnld9vdbJ1t3T0
+ UfKPcO57UAonCOK5hKuZYVFl8lCC0ZMf9Z68HVQTjMcn0IZItKAd/a7CJjYJ4yFzpOUp0YarIxK
+ nGq8iIecYXTRBf+rTzJPM0Vx7mya7QfXmTrcYFvr62aJ0e/x982u6xarwAK1HpoSAwRo9TNe7Xq
+ KGxI5zy8rc30nYoriprCKuYk8cuWLcQRRw4+MiNZk9SOlE9yGl9vFroaTpBtMj4/8m14Twhm2Ip
+ Cvsu+ohgzyByMauA57xj1RCoq108X5AJkUE1RGlpLFciKLVXZCcThrdUUF8qMLvSpXHyH+rcB3d
+ RrvLrnSHXOgSmwuOUPUVhLGZFdx+0mkzRGM3uVzZEN/2RaGXdZZkuShCCWuUOdIHz+MSGu1VHst
+ uvv951WP/a9DcblIqJNli4sSe2puTamsgzHU/3AgF4fYQE0zzueaqQXwuI1NWq+GIAONhw9xnLn
+ MtbdOUqKWOnZdAqWy9ZNjT1kM4zd21nlwuBoMLA1ToC9kWmoqbHdaLXQ55Gx0imFvQvdAov2byn
+ WYxj99QRot3ebpiqKr4iad+uGmbHlJLRfz0b9srrHCqZfcHtmQUz1Q==
+X-Received: by 2002:a05:600d:8:b0:4bd:b2e4:9892 with SMTP id
+ 5b1f17b1804b1-4bdcf85ea62mr89050435e9.2.1798038502848; 
+ Wed, 23 Dec 2026 07:08:22 -0800 (PST)
+Received: from linaro.org ([2a10:d582:31e:0:66d4:a5ec:4a17:de30])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bdae4f6307sm389376095e9.13.2026.12.23.07.08.22
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 23 Dec 2026 07:06:57 -0800 (PST)
-Date: Wed, 23 Dec 2026 10:06:56 -0500
-From: Peter Xu <peterx@redhat.com>
-To: William Roche <william.roche@oracle.com>
-Cc: "Duan, Zhenzhong" <zhenzhong.duan@intel.com>,
- Philippe =?utf-8?Q?Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- "pbonzini@redhat.com" <pbonzini@redhat.com>,
- "richard.henderson@linaro.org" <richard.henderson@linaro.org>,
- "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
- "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>,
- "david@redhat.com" <david@redhat.com>, Eric Auger <eric.auger@redhat.com>,
- Peter Maydell <peter.maydell@linaro.org>,
- =?utf-8?Q?C=C3=A9dric?= Le Goater <clg@kaod.org>,
- "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- Pierrick Bouvier <pierrick.bouvier@linaro.org>
-Subject: Re: [RFC 0/1] Poisoned memory remapping may corrupt an outstanding I/O
-Message-ID: <ayvjkMhuW9AK7lQ3@zhexu-thinkpadt14gen5.rmtcaon.csb>
-References: <20261212215858.608765-1-william.roche@oracle.com>
- <856eef30-917e-4b75-8f76-f5871f2bc4de@oss.qualcomm.com>
- <DM6PR11MB4010E8AC96D9DBB1D9BD87FC925F2@DM6PR11MB4010.namprd11.prod.outlook.com>
- <f84ce5df-918d-4c96-a12e-9dcdbf67c800@oracle.com>
+ Wed, 23 Dec 2026 07:08:22 -0800 (PST)
+Date: Wed, 23 Dec 2026 15:08:20 +0000
+From: Jim MacArthur <jim.macarthur@linaro.org>
+To: Eric Auger <eauger@redhat.com>
+Cc: qemu-devel@nongnu.org, Eric Auger <eric.auger@redhat.com>,
+ Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
+ Leif Lindholm <leif.lindholm@oss.qualcomm.com>,
+ Gustavo Romero <gromero@redhat.com>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Subject: Re: [PATCH v3 1/2] hw/arm/smmuv3: define Root registers and x-root
+ flag
+Message-ID: <ayvj5GL1dCNjQSIH@linaro.org>
+References: <20261126-jmac-smmu-root-registers-v3-0-b46a8ac59b6d@linaro.org>
+ <20261126-jmac-smmu-root-registers-v3-1-b46a8ac59b6d@linaro.org>
+ <18b5aaf4-e6bb-4622-899a-bc0c7984e7d5@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <f84ce5df-918d-4c96-a12e-9dcdbf67c800@oracle.com>
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=peterx@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -38
-X-Spam_score: -3.9
-X-Spam_bar: ---
-X-Spam_report: (-3.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.106,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+In-Reply-To: <18b5aaf4-e6bb-4622-899a-bc0c7984e7d5@redhat.com>
+Received-SPF: pass client-ip=2a00:1450:4864:20::32f;
+ envelope-from=jim.macarthur@linaro.org; helo=mail-wm1-x32f.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -129,258 +105,124 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 06:10:08PM +0100, William Roche wrote:
-> Thank you very much Duan and Philippe for looking at my description of the
-> problem.
-> 
-> On 12/15/26 09:05, Duan, Zhenzhong wrote:
-> > > From: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-> > > Subject: Re: [RFC 0/1] Poisoned memory remapping may corrupt an outstanding
-> > > I/O
-> > > 
-> > > Hi William,
-> > > 
-> > > On 12/12/26 22:58, âWilliam Roche wrote:
-> > > > From: William Roche <william.roche@oracle.com>
-> > > > 
-> > > > Hello,
-> > > > 
-> > > > I think I have identified a possible corruption bug on the VM reset
-> > > > phase when the VM has a poisoned memory page, and I would like to have
-> > > > your feedback about it:
-> > > > 
-> > > > When the VM memory is impacted by a hardware memory error, Qemu tracks
-> > > > the poison locations, and is able to replace them with a clean memory
-> > > > page on "VM reset". In other words, if the VM is rebooted, the
-> > > > poisoned locations are replaced with new pages, calling
-> > > > kvm_unpoison_all(), so that the VM can run with its full capacity
-> > > > after the reboot.
-> > > > 
-> > > > The sequence is currently:
-> > > >   main_loop_should_exit()
-> > > >      pause_all_vcpus()
-> > > >      qemu_system_reset(reason)
-> > > >          pc_machine_reset()
-> > > >              qemu_devices_reset(reason)
-> > > >                  kvm_unpoison_all()
-> > > >                      qemu_ram_remap() for each poison entry
-> > > > 				[Discards/replaces the affected memory]
-> > > >                  resettable_cold_reset_fn(sysbus)
-> > > >                      device-tree reset traversal
-> > > >                          virtio_pci_reset()
-> > > >                              virtio_bus_reset()
-> > > >                                  virtio_reset()
-> > > >                                      virtio_set_status(vdev, 0)
-> > > > 					[backend stop]
-> > > > 
-> > > > For vhost-scsi, that backend stop path is:
-> > > >    vhost_scsi_set_status()
-> > > >          vhost_scsi_stop()
-> > > >              vhost_scsi_clear_endpoint()
-> > > >                  VHOST_SCSI_CLEAR_ENDPOINT ioctl
-> > > > 			[Kernel disconnects the endpoint
-> > > > 			 and drains outstanding I/O]
-> > > >              vhost_scsi_common_stop()
-> > > >                  vhost_dev_stop()
-> > > > 
-> > > > For kernel vhost-net backed by TAP, it is:
-> > > >    virtio_net_set_status()
-> > > >          virtio_net_vhost_status()
-> > > >              vhost_net_stop()
-> > > >                  vhost_net_stop_one() for each queue pair
-> > > >                      vhost_net_set_backend(fd = -1) for each queue
-> > > >                          VHOST_NET_SET_BACKEND ioctl
-> > > > 				[Kernel detaches and synchronizes
-> > > > 				 backend I/O]
-> > > >                      vhost_dev_stop()
-> > > > 
-> > > > As we can see, Qemu starts to pause all vcpus, so that the system is
-> > > > "suspended" while we replace the memory.
-> > > > But Some IO subsystems can continue to perform IOs even when the vCPUs
-> > > > are suspended.
-> > > > This would be the case for example with vhost_scsi and vhost_net or
-> > > > VFIO.
-> > > > 
-> > > > But we can notice an ordering issue: the devices reset callback is
-> > > > executed ater the kvm_unpoison_all() call.
-> > > 
-> > > I haven't looked at the patch, but this description reminded me a similar
-> > > issue Eric fixed wrt reset ordering rules in general:
-> > > https://lore.kernel.org/qemu-devel/20250218182737.76722-6-
-> > > eric.auger@redhat.com/
-> > > Committed as e39e3f8b8dea (with symptoms description). It seems a related
-> > > precedent. Widening Cc list to developers involved with Eric series.
-> > > 
-> > > > A pending IO operation, referencing a memory area could still be
-> > > > performed after the poisoned memory is fixed/replaced/remapped.
-> > > > So imagine the case where this pending IO would take data from the
-> > > > poisoned page location:
-> > > > 	- Before the remapping, this IO would fail (the failure
-> > > > 	  condition depends on the hardware/software stack used),
-> > > > 	- but after the remapping, the IO could be reading data from the
-> > > > 	  clean page replacing the poisoned one.
-> > > > 	  Getting its data from a valid blank page,
-> > > > 	  and leading to an IO corruption !
-> > > 
-> > > Note while looking at RAMBlockNotifier ("system/ramlist.h"), no callback
-> > > for remap exist so we can not notify it... Can it be an issue with VFIO
-> > > IOMMU after a reset/remap, CPU would use a new page but DMA still access
-> > > the poisoned one?
-> > 
-> > I think this is not worse, at least we don't lead to IO corruption with
-> > VFIO. But yes, we do stick with the poisoned page in VFIO.
-> 
-> 
-> VFIO avoids the corruption on poisoned page, but the situation you describe
-> looks a lot like a separate bug:
-> If the backing page changes while that DMA mapping survives, CPU
-> accesses can reach the replacement page while the device’s IOVA still
-> targets the old page...
-> In other words, after a memory error (that led to a VM crash, for example),
-> the VFIO device memory access may be inconsistent after the reboot.   Isn't
-> it ?
+On Thu, Nov 26, 2026 at 04:22:38PM +0100, Eric Auger wrote:
+> > +static MemTxResult smmu_root_writel(SMMUv3State *s, hwaddr offset,
+> > +                                    uint64_t data, MemTxAttrs attrs)
+> > +{
+> For 64b registers don't you want to handle + 4 offsets too? Same for read? Looks strange you don't have any.
 
-IIUC, unpoison falls into "uncoordinated discard" category (there's the
-counter, ram_block_uncoordinated_discard_disabled_cnt).
+While a full implementation is required to support 32-bit reads and 
+writes to 64-bit registers, this isn't a full implementation, only being 
+accessible if an x-prefix option is supplied. This is why the LOG_UNIMP
+message says unhandled rather than unexpected. There are other rules for
+accessing these which we don't implement (such as the _FAR registers 
+having writes ignored unless FAULT is cleared) which make a complete 
+implementation a lot more complicated.
 
-Which means, I think we should check ram_block_discard_is_disabled() before
-unpoison, and we need to skip if it's disabled.
+> > +    case A_ROOT_IDR0:
+> > +    case A_ROOT_IIDR:
+> > +    case A_ROOT_CR0ACK:
+> > +        /* RO registers, write ignored */
+> > +        return MEMTX_OK;
+> > +    case A_ROOT_TLBI_CTRL:
+> > +        /* Optional, not implemented. Present if IDR0.RGPTM == 1 */
+
+...
+
+> > diff --git a/include/hw/arm/smmuv3-common.h b/include/hw/arm/smmuv3-common.h
+> > index 4609975edf..a8919d5be6 100644
+> > --- a/include/hw/arm/smmuv3-common.h
+> > +++ b/include/hw/arm/smmuv3-common.h
+> > @@ -411,6 +411,36 @@ REG32(EVENTQ_IRQ_CFG2,     0xbc)
+> >  
+> >  #define A_IDREGS           0xfd0
+> >  
+> > +/*
+> > + * SMMUV3_ROOT_REG_OFFSET is implementation dependent. QEMU fixes this at one
+> implementation defined
+> it is named Root Control Page in the spec, right? In the prositive can we use the same terminology here?> + * address for now, but this may need to vary at some point to suit actual
+> > + * hardware implementations.
+> Shouldn't be SMMUV3_ROOT_REG_OFFSET a property then. Why is it set to 0x20000
+> Don't we have other pages inbetwee, optional pages, realm?> + */
+> > +#define SMMUV3_PAGE_SIZE        0x10000
+> > +#define SMMUV3_REGS_SIZE        (2 * SMMUV3_PAGE_SIZE) /* Page 0 and Page 1 */
+> I would add mandatory pages> +#define SMMUV3_ROOT_REG_OFFSET  0x20000
+> so you decide to put the root ctrl page at 0x20000. This is an arbitrary choice for the layout.
+
+Fair point; SMMUV3_ROOT_REG_OFFSET will be removed and replaced with a 
+property for the SMMUv3 in the next patch.
+
+It is, I think, fine to put the Root Control page at offset 0x20000 
+though, and this is what sbsa-ref will do. While the Realm pages are 
+listed before Root in 6.1, O_REALM can be anything before or after the 
+Root Control page by my reading.
 
 > 
-> 
-> > > > Note that I haven't been able to create a test case showing a
-> > > > corruption with this possible race condition.
-> > > > 
-> > > > 
-> > > > The reset callback of a device stops, drains and reinitializes the
-> > > > device.
-> > > > 
-> > > > So I'm suggesting to force a drain and flush of the block I/Os before
-> > > > the page remapping only in the case where a poisoned page needs to be
-> > > > replaced. And the reinitialization, loader and ROM restoration
-> > > > continue to be performed after the memory replacement.
-> > 
-> > kvm_unpoison_all() is called in 'hold' phase, not clear if it's possible
-> > to move outstanding DMA cancelling of those devices to 'enter' phase,
-> > just like we moving vIOMMU reset to 'exit' phase. Not all devices need
-> > to be moved, only those which can do DMA in parallel with reset.
-> 
-> As far as I understand it, a guest vIOMMU can change the situation, and a
-> reset or subsequent guest reconfiguration could cause real DMA unmap and map
-> operations for a memory range. A fresh map could pin the replacement
-> backing, if the replacement has already been done.  But does it already work
-> that way ?
-> 
-> I found the corruption problem with vhost_scsi and vhost_net where the VFIO
-> DMA associated pinned page issue described above is not the same. Here the
-> CPUs see the appropriate pages for both VM access from the vCPU and the
-> virtio device. (So the inconsistency doesn't exist)
-> 
-> But the difficulty is still the same for VFIO and vhost_scsi or vhost_net:
-> We have to drain and flush the pending I/Os, (quiece DMA, DMA mapping
-> removal) before the memory replacement, and we have to reset the devices
-> *after* the replacement, with their possible memory initialization, pining
-> of the NEW memory, new mapping installation, and finally DMA is allowed
-> again.
->  . A preparation step before the memory replacement,
->  . and a new initialization after the memory replacement.
-> 
-> 
-> You are suggesting to create a DMA cancelling into the 'enter' phase, so I
-> guess that this step would be a drain/flush/cancel of the pending I/Os, then
-> a DMA quiece, DMA mapping removal before the current kvm_unpoison_all() call
-> in 'hold' phase.
-> 
-> Unfortunately, QEMU has no single drain, flush, or cancel operation for an
-> arbitrary set of devices.
-> And I don't think that we have a new mapping installation step available in
-> the code. So we would have to implement all the following new steps:
-> 
->  1. drain/flush/cancel of the pending I/Os
->  2. DMA quiece, DMA mapping removal
->  3. new mapping installation, re-allowing DMA
-> 
-> 1 and 2 in 'enter' phase before kvm_unpoison_all() call in 'hold' phase.
-> 3. after kvm_unpoison_all() call and before device reset in 'exit' phase.
-> And all of this, only if a memory page had to be replaced.
-> 
-> Is it what needs to be done ?
-> 
-> I can see 3 possibilities to fix that:
-> 
-> A. maybe a simple method would be a adding a call to vm_stop() that will do
-> the blk_drain and flush, transition all devices to STOP, at the beginning of
-> the existing kvm_unpoison_all(), before the memory remapping (like I'm
-> suggesting in the proposed commit).
-> Of course there is still the unpin/unmap and remap steps that are needed:
-> unpin/unmap between the vm_stop() and memory remapping, and DMA remapping
-> right after the remap (still in the kvm_unpoison_all() function).
-> 
-> 
-> B. On the other hand, a very quick (and inelegant) possibility is to *exit
-> QEMU* in case of a memory remap is needed on VM reset (after an handled
-> poisoning) *and*  VFIO or vhost is used.
+> > +#define SMMUV3_ROOT_PAGE_SIZE   SMMUV3_PAGE_SIZE
+> ROOT_CTRL_PAGE_SIZE would be clearer I think
 
-Better not?  Quitting QEMU without admin quitting it sounds like the same
-as QEMU crash, only if reset..
+Done.
 
-> 
-> 
-> C. Or do you prefer that a set of functions (different from the vm_stop()
-> mechanism) is created of each missing steps ? Maybe a hook attached to each
-> devices (so that it can take into account its specific possibilities).
-> But this looks like a lot more work. Am I wrong on this ?
-> 
-> 
-> Please let me know what direction I should adopt to fix both of these
-> problems:
-> 	- our possible I/O corruption for vhost virtio
-> 	- our DMA unpin,unmap,remap needs for VFIO
+> +
+> > +REG32(ROOT_IDR0,            0x0)
+> > +    FIELD(ROOT_IDR0, ROOT_IMPL,   0,  1)
+> > +    FIELD(ROOT_IDR0, BGTPM,       1,  1)
+> > +    FIELD(ROOT_IDR0, RGPTM,       2,  1)
+> > +    FIELD(ROOT_IDR0, REALM_IMPL,  3,  1)
+> > +    FIELD(ROOT_IDR0, BA_REALM,   22, 10)
+> > +
+> > +REG32(ROOT_IIDR,             0x8)
+> > +REG32(ROOT_CR0,             0x20)
+> > +REG32(ROOT_CR0ACK,          0x24)
+> > +REG64(ROOT_GPT_BASE,        0x28)
+> > +REG64(ROOT_GPT_BASE_CFG,    0x30)
+> > +REG64(ROOT_GPF_FAR,         0x38)
+> > +REG64(ROOT_GPT_CFG_FAR,     0x40)
+> > +REG64(ROOT_TLBI,            0x50)
+> > +REG32(ROOT_TLBI_CTRL,       0x58)
+> > +REG64(ROOT_GPT_BASE2,       0x60)
+> > +REG32(ROOT_GPT_BASE_UPDATE, 0x68)
+> > +REG32(ROOT_GPCBW,           0x70)
+> this one is 64-bit> +
 
-According to reset.rst:
+Good spot, thank you!
 
-  DMA capable devices are expected to cancel all outstanding DMA operations
-  during either 'enter' or 'hold' phases. IOMMUs are expected to reset
-  during the 'exit' phase and this sequencing makes sure no outstanding DMA
-  request will fault.
+> >  /* Commands */
+> >  
+> >  typedef enum SMMUCommandType {
+> > diff --git a/include/hw/arm/smmuv3.h b/include/hw/arm/smmuv3.h
+> > index d39fe8850b..a8b354438c 100644
+> > --- a/include/hw/arm/smmuv3.h
+> > +++ b/include/hw/arm/smmuv3.h
+> > @@ -34,6 +34,18 @@ typedef struct SMMUQueue {
+> >       uint8_t log2size;
+> >  } SMMUQueue;
+> >  
+> > +typedef struct SMMUv3RootRegBank {
+> > +    uint32_t idr0;
+> > +    uint32_t iidr;
+> > +    uint32_t cr0;
+> > +    uint32_t cr0ack;
+> > +    uint64_t gpt_base;
+> > +    uint64_t gpt_base_cfg;
+> > +    uint64_t gpf_far;
+> > +    uint64_t gpt_cfg_far;
+> > +    uint64_t gpt_base2;
+> > +} SMMUv3RootRegBank;
+> > +
+> so we add some regs in the state but we don't update VMStateDescription. What about migration?>  struct SMMUv3State {
 
-It looks to me we can do conditional unpoison in exit() phase, which means
-when VFIO is there unpoison should be no-op and poisoned page will persist.
+As per the previous email, I've now done migration support and this will 
+be in the next patch series.
 
-I'm not sure if there're other things that needs to order against the
-unpoison, though, e.g. if something could use the new mapping, which need
-to happen after unpoison.
+Thanks again for the review.
 
-Thanks,
-
-> 
-> Thanks in advance for your guidance.
-> William.
-> 
-> 
-> > > > The attached Patch forces a vm_stop before the memory remap, takes
-> > > > note of it, and calls vm_prepare_start(false) to trigger the VM
-> > > > state-change and prepare the VM to resume with resume_all_vcpus()
-> > > > (only if vm_stop was used).
-> > > > 
-> > > > Could you please let me know what you think about this possible tiny
-> > > > race condition and more importantly if my fixing approach is correct ?
-> > > > 
-> > > > If not, would you suggest another way to protect I/Os from poisoned
-> > > > memory reset on reboot ?
-> > > > 
-> > > > Thanks in advance for your feedback.
-> > > > William.
-> > 
-> 
-
--- 
-Peter Xu
+Jim
 
