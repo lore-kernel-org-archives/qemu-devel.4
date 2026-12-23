@@ -1,130 +1,132 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8417A606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 09:40:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F34B606A333
+	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 09:40:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EwksE9PF;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Jlek9Gbm
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RpTze5th;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WuQBND/6
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgIoF-0002eA-Ga; Wed, 23 Dec 2026 04:38:59 -0500
+	id 1xgIo3-0002Xp-AT; Wed, 23 Dec 2026 04:38:47 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xgIoD-0002d3-TD
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 04:38:57 -0500
+ id 1xgIo1-0002WN-G8
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 04:38:45 -0500
 Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xgIoA-0001Ge-Sm
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 04:38:57 -0500
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+ id 1xgInz-0001Dj-75
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 04:38:45 -0500
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BN7p6p3513891
- for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 09:38:53 GMT
+ 6BN7p0am4111501
+ for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 09:38:41 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=qcppdkim1; bh=kx+z9yrRCwB
- 4AERgfEYYTYbCw/rtdQDZ7dr3nGev3A8=; b=EwksE9PFREOor7IMVbFKaYUJ+ST
- QrNl59Y+oS35QvGLjF/cb7y5figWmQf7nlag/NeUsFKiIyJSA2uEBRA5j68u3eJ1
- 0jObsKZ8/vuHzAXm4vdKcGx21uG+9ozMvqg/CTnGLzqHUEx2+/WEbLM7gksqlutd
- wWit4yQ+ykU6XgKhtMVTczyWPUU41e0CGRTvQDq/Zy1Tf+xzNezzmtJUVfgL8Efw
- cSl4UKak7glKSaXRBLP07cUrwvmVNEOJtU6xEapX+6PSUTfSa2dqgjdsxblNiJVo
- +3bnNfjKPa+n6EqN+E4xmRP1Pz4ocKQ1dA5JBGwFkg7vgNGYSTZe6RAxqfg==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
- [209.85.222.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqy53jkmm-1
+ :mime-version:references:subject:to; s=qcppdkim1; bh=y60l1rFOXqc
+ Kx0OY2ELQ1KN34kIOulgYGsrqps2p3xM=; b=RpTze5thN8SmjrQXfcZ8O3XMq6+
+ q+k7cl9xa00s4qwSU7iqy/0aCFTcwbtXpLvRQG8171Ra7s6+kwsyf127Yn/0K2D5
+ s+SWeuaGZ6kiRqMiQsJXE2mnWHpktfiAvHmP1AJ0miF1Pu63LqD4Dv4gDpI+36pL
+ rIy6k92YHxjZFbJm2UfSIZKmb7wSK/lhWFfngvWTCutdONX7mu9dsAnrqkjhkvk6
+ LHiPUfkeKCgbBT7quE0vNXWy10qst/B1V3ilpYUYXzaBv9Iu0+ixkZHU4ipQofGD
+ h43+yqAfo/ZQ/VSaYDellvNf8YuA38HvpVdxPOYrHJ23FrROTj7N2+2cvlw==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
+ [209.85.222.200])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqtmqur4x-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 09:38:53 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id
- af79cd13be357-94e09c4d687so244386285a.0
- for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 01:38:53 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 09:38:41 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id
+ af79cd13be357-953314b4437so329591085a.3
+ for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 01:38:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1798018732; x=1798623532; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1798018720; x=1798623520; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=kx+z9yrRCwB4AERgfEYYTYbCw/rtdQDZ7dr3nGev3A8=;
- b=Jlek9GbmNKOMkQfdNyc+mG9BrtSoGZmbNpAf/1muDnduWv5XlB7djRI4sixn78ZDc6
- ISlFH16tBjRHrSoC8R2bJcKKsBQd0VWqmAc3uGV6eJpZ1DAHBvWM0mkXZp+yFMWX04x7
- nda5xmdItGtqPTtejwQPhmU4KZ36ewPvPAf2p3STJ/6rFl0g0V/gYzzoZKlCN3K0UHuU
- lzFzpcMpd3+sVfyI21bC3XOIsm79RUVKF37PZ7jmhUiZh4HumOMFZ6WghKWuj22qzJyT
- yu7iT/mPX1u3FV93ZRz4cAyOvaT4sAYzM6TzxAydG2HrfIc7S94Goav1w1fVcOMixPAo
- x9KQ==
+ bh=y60l1rFOXqcKx0OY2ELQ1KN34kIOulgYGsrqps2p3xM=;
+ b=WuQBND/6BV8B428Oqduq5mnlmQayglCN2jcryZecWrEGqy3W2FMmLTO08sDcyklAga
+ 2z9u2KSVMC1hjAlNBH7vssQ+DXo2dS73vzFhV/FGq6Cmy0hvkJIQJttCdD8+rfsZYFoc
+ ndUFfhGdKb8RFTAywo3ZTOWG4LQSe40SdmWSy6yY0y9hicceek6NXLCDPvEZyFB4h7kn
+ yd1N8WZ1W20TpcHFYV0B4d8Gkw6VvUfNwHKl2omwpartO4hc6onVhYZA7PSaU9bwneff
+ xTssAEdH39KTZc6auBt3evPB3dcD6c1MFSSbYVXXUVeOuke22r7P6U9NzZocUr8vFoIu
+ xnfg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798018732; x=1798623532;
+ d=1e100.net; s=20260707; t=1798018720; x=1798623520;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=kx+z9yrRCwB4AERgfEYYTYbCw/rtdQDZ7dr3nGev3A8=;
- b=hpIVZi9qWU9XW9rxJaLw1xoyU58rwW7oR+Bp60UEzLA7YLJvJEyGSBgtZgIr/sWk2x
- 8RnWryOTFbs6E4YAk2TmSw3zjUmFjTKGfs99XL06E2y0eZCAaRpE8C9eIAnmDXlsca39
- gW2w8IbwMXebGKGFsW+75AgfdAh04qMCIaiLEUtJYw8fCe69IUNqPsHpJlD7Vrp5D3fq
- +Cx0zM0wrNglExJf24FMWGwMj4DchNz+QUB9meA3A5rKHtTxC3qlL2ALS2CaStuI3F+t
- r0+jpffSnKfUbvKWpDE7KbM+SPvzGnGcA86kT1cDDKYTywWw2nI6NCona85wPBk83WhM
- Tzlg==
-X-Gm-Message-State: AB4q+uGcXfgpmNrEL8bIEUglzjOr1fENh0rFP5/aIn9cU3HRFlDCocxL
- qxN25esR/eW1iSYARn1668qqHF/LPNcp1gExK/mOvqI2i/cbfZtZOWWhqfRzp2HW3sU7ajptzc2
- OJ2Owtn76Yq80PXtm5z2ecg+HnkUDxMcQyT5QJFR/kErA5zkqLkkDHMTqiinD9Rhidw==
-X-Gm-Gg: AZFdTZemTYfCFQ+Fows2HgT/SSjLQWd364NpTZE/R0rhXjIdGlk8tSEXsgWX5ONN5na
- S/4+ACg4B1e6HBDhTHIukE7QrWPuMkTZTDx922AvjpUJudT2L4XzcuWd9sSDTugIEJeh5E5Oszp
- 8rZaTuM5dr63fi2awpLS3Hyb9etvUHFDpxO30gJmE1dnnyKYeufbc+PvRe1xuUyJXyxQA7dsLMc
- 1F938zYdnlsB9PLPGTrKvEVlo4zdCrxMA5xtY7LeQ+E+GXQU+AujZ8uyb106EmoZ70HtpbBNLtv
- au2cRz8iYG2x2nQeYygGXHrIT+A9cDQSsRytSuGvq7ZvhAEE/7H3geH/m0I5qT00oaAmPBEQieu
- H8fRaVgmOIXTeekXxT+8Q6RE1+Yt+chk0mC94dMl3EY/g81qBC/sRLD0vi2DlJOqj/e9F5rxIwi
- aGqepxsjhilnj4lvx1+nI=
-X-Received: by 2002:a05:620a:4081:b0:94c:aa27:bbe9 with SMTP id
- af79cd13be357-9562e1ea9b4mr879715785a.57.1798018732332; 
- Wed, 23 Dec 2026 01:38:52 -0800 (PST)
-X-Received: by 2002:a05:620a:4081:b0:94c:aa27:bbe9 with SMTP id
- af79cd13be357-9562e1ea9b4mr879713585a.57.1798018731742; 
- Wed, 23 Dec 2026 01:38:51 -0800 (PST)
+ bh=y60l1rFOXqcKx0OY2ELQ1KN34kIOulgYGsrqps2p3xM=;
+ b=dXBhqASOTX4pmWWCUMmH2m91MFeazDU3BW7R5sgGrmBrGaHxnvQHIkOPw1pDgoOQUP
+ UrVsP/WAUNzksFNeadDFenfduaNgKhCIZ3sClezZ3di6MietZ8l6/Jfuw2NYKor0Q5yJ
+ LS1WHO1M1YxsmKVJNWCgJz5vgXT/tAsjc8Vsm73FytN75cZqzRhBSrea9QgfMeMZblUs
+ uAzsAwaashSDJ7N/p02rxYAOG5Suyc24LoZunWMYee3uc4gp+uAAqaRPW+6ir1vSBS54
+ 1fJMolmoqxAZNQxGZkd8zpSn8Tzq4EQc+J6pqT4eydKHkIApG2n8bENUruhXMPNpJxnU
+ wvDQ==
+X-Gm-Message-State: AB4q+uGRvZRqE6v7POAgQ41GWGiItRB+mdCWfSTSuf7r2si0mjNuCEYb
+ Dtfa1OfL42yVyoUtWuDA2Gagw8295i1JuB2abmG2NmW5vXOYqa4NWWlVitysWxJ1PmrWKIX2ADc
+ wrby0nNdW2oSZVuTNY+KaijgI8Q3N1ofq8P2LOh79USp/iJS61/M/6qyKS7Wv5GNHBA==
+X-Gm-Gg: AZFdTZfUtSkzGQPLrcHoJsyedAbdSfuDmOUJbYYKPRs4++FtGt8M777x5CzzG9oAzg/
+ dSUgN2vDI+mStceP44MFA9wr9JVd6K2cg8iwxHRfB8H4Zvgo9A4Ze7FXnz8GEuXPFfvShvS/4MZ
+ ypjzXa7ZUdbftW+CfJoE6XulNxOhE69Nb2lEpbgXWc95GzXQYzDgq0rBDWft9dKu1OLlfxM7Yvd
+ bbuHhZlXhygtO58YaL8or+dyrQAB5145ObN5+X7nHviFWIS2uhXGYy6SyT+2tDiD2sWULfENK0d
+ ThHoZW0uGHntOwH3tjZhLu3MFGizLzJO33AOS1wugyYYTn+znvNoGmKkm20Ijg+DytiDoVSIkGz
+ Ttz/PTcWLxUdQPvHCCodINzc46v4g+KeBB+5s6CPxj8IPP1oEgw0oUVTykrFKpHno7wwQoB4awc
+ 80TL7ZdPJFpX/DLRooSoU=
+X-Received: by 2002:a05:620a:410f:b0:949:6b0d:7309 with SMTP id
+ af79cd13be357-9562c6c7697mr879205385a.75.1798018720297; 
+ Wed, 23 Dec 2026 01:38:40 -0800 (PST)
+X-Received: by 2002:a05:620a:410f:b0:949:6b0d:7309 with SMTP id
+ af79cd13be357-9562c6c7697mr879202685a.75.1798018719697; 
+ Wed, 23 Dec 2026 01:38:39 -0800 (PST)
 Received: from QCOM-UWl2o8bcGT.qualcomm.com ([191.8.109.223])
  by smtp.gmail.com with ESMTPSA id
- af79cd13be357-951dc34bdb9sm1005054985a.6.2026.12.23.01.38.49
+ af79cd13be357-951dc34bdb9sm1005054985a.6.2026.12.23.01.38.37
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 23 Dec 2026 01:38:51 -0800 (PST)
+ Wed, 23 Dec 2026 01:38:39 -0800 (PST)
 From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 To: qemu-devel@nongnu.org
 Cc: qemu-riscv@nongnu.org, alistair.francis@wdc.com, liwei1518@gmail.com,
  zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com,
  Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
  Palmer Dabbelt <palmer@dabbelt.com>
-Subject: [PATCH 09/12] target/riscv: rewrite vsstatus read/write callbacks
-Date: Wed, 23 Dec 2026 06:38:20 -0300
-Message-ID: <20261223093824.55556-10-daniel.barboza@oss.qualcomm.com>
+Subject: [PATCH 04/12] target/riscv: check mstateen/hstateen CTR before
+ acessing (v)sireg*
+Date: Wed, 23 Dec 2026 06:38:15 -0300
+Message-ID: <20261223093824.55556-5-daniel.barboza@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261223093824.55556-1-daniel.barboza@oss.qualcomm.com>
 References: <20261223093824.55556-1-daniel.barboza@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAzNiBTYWx0ZWRfX9ke6Yp6gtzq6
- KGsXQq2MVHkEBTazhYT3iacthgqsQ5rz226RPofhLaew3ybcAxnMvkgvqFJOtpFD+71zlrOs1NL
- 1E7v1LSiaEURAjGjKYpu3Uj9jNmfkNRypNx+2QRH8niGUeo5wDYUlShIQ4W/l/SdiwTkIF6/Dr7
- TIuk9t0DOhf0gKU8Te+T9GNY52zebAWVqwXlZE0nXVUjsB9ZUI9+CgoB+IEIItthI6/xzWA7MYu
- WG+nIEXtqA8TgTzKkK3ZAea5KF7R5fTXYHFJTSIOd0pIZhWQ5cd0PTFv4p5RI0w7KXSUGzx9hZz
- GR3zW/MAXtZf/NSbB/nRFaFO6KXA+Gucr8bDyyBeDaD0JpENKlLqvu41l801F0bUwyZ4JsaSvIc
- 6aSoF/LFMnTegieeKi6Pia/WQ6I6MPF+fHsFmwASNQkAFgWL12AyK7gvGyHL286w9Irv2bOLHjB
- V4X6Ayt/QEHB3bYSXMA==
-X-Proofpoint-GUID: K7dUAzrSHh7Yq1i2ZXj3S-q4OrqIwjUb
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAzNiBTYWx0ZWRfXw4ijUhBcwzJ1
- bI6G/nfp73A9SVox/6CHjosn/M0T6c4xzqmTpwTxMpgiLBE5McvD1m7z1xlRZp2p5Jwgh3JmvOU
- YbC4MYq7EZf2Lukfh692ezgJHDI4Y9I=
-X-Proofpoint-ORIG-GUID: K7dUAzrSHh7Yq1i2ZXj3S-q4OrqIwjUb
-X-Authority-Analysis: v=2.4 cv=Bt8IUoX5 c=1 sm=1 tr=0 ts=6b2b96ad cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=qIIKOz99e4yQwZhHQXdaRw==:17
+X-Proofpoint-GUID: 9lk3TJD3XScdZdz4jmYJGrYfkRyjHnvw
+X-Authority-Analysis: v=2.4 cv=S+NMU4sP c=1 sm=1 tr=0 ts=6b2b96a1 cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=qIIKOz99e4yQwZhHQXdaRw==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=p0WdMEafAAAA:8
- a=EUspDBNiAAAA:8 a=9bsfgT7YrAR-zHIdMeEA:9 a=IoWCM6iH3mJn3m4BftBB:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=p0WdMEafAAAA:8
+ a=EUspDBNiAAAA:8 a=QPp-lnGk0tLdSP6mLtAA:9 a=vPwIrafqE_kjCjSg:21
+ a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-ORIG-GUID: 9lk3TJD3XScdZdz4jmYJGrYfkRyjHnvw
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAzNiBTYWx0ZWRfX6ja8juwZX5J2
+ uOHUz2563aJL9w14L6TGfZDEQ2tDSoYyDJ10OKUdA17+iqq7WCF9CCQI2/0oQM3TYoZumrXG05S
+ S+K3MHzUXXxS0TeoS2IjntJSuIp9d3E=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAzNiBTYWx0ZWRfX2YGchKmKMbR0
+ h5zrID+NughPmlY070HqpxMuZMczR7H0ga2wIlHcgfMN1V3Ub/At8YY5tYTYT8y7CFjzlopaEPb
+ 5BbjaqGgB2eiGqpw5cjf6f2Sg1mCKN/xfG/pA8YnK2X68Iab8qjD6RLPtTfsiLK1w0zdhwWfkwV
+ kCsQRCOJPvujWnKxPkWM192452AM9MZDg7wgnj7k0Mmhdo5+RJ2HyRWVUcCxBwJWId47Q3F8ba4
+ TpvbQ4gtRLsc/H2yHwV4qct2EY4j2CbPf1gaR+UNemk5gAxqV2gB5ZQHhoEdszzPqVkBLNyWUlc
+ rwUtKVS6AFZyO4foN6HsqwOxNIIx7fAiHCYr7eZ6PvfO6pN1FxeQCKZShI0WrSsS2Qe2Aj4OMFD
+ 1MQ56o90AIV6CpLb+0XximG7ogy27r3oKgC83UW13m6fvARg5hwkbSVttghKM71XTb284dw9Rmu
+ m2NyubBLNbAqD/UbuGQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-23_03,2026-12-22_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 suspectscore=0 spamscore=0 impostorscore=0 adultscore=0
- clxscore=1015 phishscore=0 lowpriorityscore=0 bulkscore=0 priorityscore=1501
+ priorityscore=1501 adultscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0
+ suspectscore=0 phishscore=0 clxscore=1015 impostorscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230036
 Received-SPF: pass client-ip=205.220.168.131;
@@ -155,165 +157,195 @@ X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-write_vsstatus() starts with a full set write mask and then attempts to
-clear the bits that aren't applicable.  Unfortunately it is missing a
-lot of WPRI bits that are being written when they shouldn't.  This is
-particularly bad because these writable WPRI bits in vsstatus are
-spilling into mstatus during riscv_cpu_swap_hypervisor_regs().
+We need to check mstateen.CTR bits before allowing access to
+(v)sireg* when xiselect is on the CTR range (0x200-0x2FF).
 
-Given that vsstatus has the same layout as sstatus, use sstatus r/w mask
-in vsstatus read/write callbacks.
-
-VSSTATUS64_UXL is deleted to make it clearer that we're using the exact
-same bits from SSTATUS, i.e. use SSTATUS64_UXL instead.
+The bug testcase wasn't helpful this time: executing it makes QEMU
+execution hang after a 'mret' and no return code is provided.  AI was
+used to make sense of that, reducing it to a TCG testcase.
 
 AI-used-for: tests
-Fixes: 8747c9eeb2aa ("target/riscv: Add Hypervisor virtual CSRs accesses")
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4787
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4589
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4834
+Fixes: 8b6585219665 ("target/riscv: Add support to access ctrsource, ctrtarget, ctrdata regs.")
 Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 ---
- target/riscv/cpu_bits.h              |   3 -
- target/riscv/tcg/csr.c               |  45 ++++++--
- tests/tcg/riscv64/system/meson.build |   5 +
- tests/tcg/riscv64/test-vsstatus.S    | 152 +++++++++++++++++++++++++++
- 4 files changed, 191 insertions(+), 14 deletions(-)
- create mode 100644 tests/tcg/riscv64/test-vsstatus.S
+ target/riscv/tcg/csr.c                     |  47 ++++--
+ tests/tcg/riscv64/system/meson.build       |   5 +
+ tests/tcg/riscv64/test-ctr-sireg-stateen.S | 170 +++++++++++++++++++++
+ 3 files changed, 213 insertions(+), 9 deletions(-)
+ create mode 100644 tests/tcg/riscv64/test-ctr-sireg-stateen.S
 
-diff --git a/target/riscv/cpu_bits.h b/target/riscv/cpu_bits.h
-index cd2d51da84..36ca758eab 100644
---- a/target/riscv/cpu_bits.h
-+++ b/target/riscv/cpu_bits.h
-@@ -733,9 +733,6 @@ typedef enum {
- #define COUNTEREN_IR         (1 << 2)
- #define COUNTEREN_HPM3       (1 << 3)
- 
--/* vsstatus CSR bits */
--#define VSSTATUS64_UXL       0x0000000300000000ULL
--
- /* Privilege modes */
- #define PRV_U 0
- #define PRV_S 1
 diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
-index 52752f0610..ba81199a9c 100644
+index d4a602a71f..3672cb237d 100644
 --- a/target/riscv/tcg/csr.c
 +++ b/target/riscv/tcg/csr.c
-@@ -5710,27 +5710,50 @@ static RISCVException write_hviprio2h(CPURISCVState *env, int csrno,
- static RISCVException read_vsstatus(CPURISCVState *env, int csrno,
-                                     target_ulong *val)
- {
--    *val = env->vsstatus;
-+    target_ulong mask = riscv_sstatus_rw_mask(env);
-+
-+    if (env->xl != MXL_RV32 || env->debugger) {
-+        mask |= SSTATUS64_UXL;
-+    }
-+
-+    if (riscv_cpu_cfg(env)->ext_zicfilp) {
-+        mask |= SSTATUS_SPELP;
-+    }
-+
-+    if (riscv_cpu_cfg(env)->ext_ssdbltrp) {
-+        mask |= SSTATUS_SDT;
-+    }
-+
-+    *val = add_status_sd(riscv_cpu_sxl(env), env->vsstatus & mask);
-     return RISCV_EXCP_NONE;
- }
+@@ -433,6 +433,7 @@ static bool csrind_or_aia_extensions_present(CPURISCVState *env)
  
- static RISCVException write_vsstatus(CPURISCVState *env, int csrno,
-                                      target_ulong val, uintptr_t ra)
+ /* Forward declaration to minimize diff */
+ static bool xiselect_cd_range(uint16_t isel);
++static bool xiselect_ctr_range(int csrno, uint16_t isel);
+ 
+ static RISCVException csrind_smode(CPURISCVState *env, int csrno)
  {
--    uint64_t mask = (target_ulong)-1;
--    if ((val & VSSTATUS64_UXL) == 0) {
--        mask &= ~VSSTATUS64_UXL;
--    } else {
--        val = riscv_update_xl_field(env, val, VSSTATUS64_UXL, 0);
-+    target_ulong mask = riscv_sstatus_rw_mask(env);
-+
-+    if (env->xl != MXL_RV32 || env->debugger) {
-+        if ((val & SSTATUS64_UXL) != 0) {
-+            mask |= SSTATUS64_UXL;
-+            val = riscv_update_xl_field(env, val, SSTATUS64_UXL, 0);
+@@ -448,6 +449,13 @@ static RISCVException csrind_smode(CPURISCVState *env, int csrno)
+         return RISCV_EXCP_ILLEGAL_INST;
+     }
+ 
++    if (xiselect_ctr_range(csrno, isel)) {
++        RISCVException ret = smstateen_acc_ok(env, 0, SMSTATEEN0_CTR);
++        if (ret != RISCV_EXCP_NONE) {
++            return ret;
 +        }
 +    }
 +
-+    if (riscv_cpu_cfg(env)->ext_zicfilp) {
-+        mask |= SSTATUS_SPELP;
-     }
--    if ((env->henvcfg & HENVCFG_DTE)) {
--        if ((val & SSTATUS_SDT) != 0) {
-+
-+    if (riscv_cpu_cfg(env)->ext_ssdbltrp) {
-+        mask |= SSTATUS_SDT;
-+
-+        if ((env->henvcfg & HENVCFG_DTE) != 0
-+             && (val & SSTATUS_SDT) != 0) {
-             val &= ~SSTATUS_SIE;
-         }
--    } else {
--        val &= ~SSTATUS_SDT;
-     }
--    env->vsstatus = (env->vsstatus & ~mask) | (uint64_t)val;
-+
-+    env->vsstatus = (env->vsstatus & ~mask) | (val & mask);
-     return RISCV_EXCP_NONE;
+     return smode(env, csrno);
  }
  
+@@ -467,6 +475,13 @@ static RISCVException csrind_or_aia_smode(CPURISCVState *env, int csrno)
+             !get_field(env->menvcfg, MENVCFG_CDE)) {
+             return RISCV_EXCP_ILLEGAL_INST;
+         }
++
++        if (xiselect_ctr_range(csrno, isel)) {
++            RISCVException ret = smstateen_acc_ok(env, 0, SMSTATEEN0_CTR);
++            if (ret != RISCV_EXCP_NONE) {
++                return ret;
++            }
++        }
+     }
+ 
+     return smode(env, csrno);
+@@ -506,6 +521,13 @@ static RISCVException csrind_hmode(CPURISCVState *env, int csrno)
+         return RISCV_EXCP_ILLEGAL_INST;
+     }
+ 
++    if (xiselect_ctr_range(csrno, env->vsiselect)) {
++        RISCVException ret = smstateen_acc_ok(env, 0, SMSTATEEN0_CTR);
++        if (ret != RISCV_EXCP_NONE) {
++            return ret;
++        }
++    }
++
+     return hmode(env, csrno);
+ }
+ 
+@@ -515,15 +537,22 @@ static RISCVException csrind_or_aia_hmode(CPURISCVState *env, int csrno)
+         return RISCV_EXCP_ILLEGAL_INST;
+     }
+ 
+-    /*
+-     * vsiselect is shared with this predicate: only vsireg is affected.
+-     * With menvcfg.CDE = 0 the counter range is unimplemented, so the
+-     * access is an illegal instruction regardless of privilege mode.
+-     */
+-    if (csrno == CSR_VSIREG &&
+-        xiselect_cd_range(env->vsiselect) &&
+-        !get_field(env->menvcfg, MENVCFG_CDE)) {
+-        return RISCV_EXCP_ILLEGAL_INST;
++    if (csrno == CSR_VSIREG) {
++        /*
++         * With menvcfg.CDE = 0 the counter range is unimplemented, so the
++         * access is an illegal instruction regardless of privilege mode.
++         */
++        if (xiselect_cd_range(env->vsiselect)
++            && !get_field(env->menvcfg, MENVCFG_CDE)) {
++            return RISCV_EXCP_ILLEGAL_INST;
++        }
++
++        if (xiselect_ctr_range(csrno, env->vsiselect)) {
++            RISCVException ret = smstateen_acc_ok(env, 0, SMSTATEEN0_CTR);
++            if (ret != RISCV_EXCP_NONE) {
++                return ret;
++            }
++        }
+     }
+ 
+     return hmode(env, csrno);
 diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
-index df7346ef77..fabc369e0d 100644
+index f3e3a90e1f..5afdfd3990 100644
 --- a/tests/tcg/riscv64/system/meson.build
 +++ b/tests/tcg/riscv64/system/meson.build
-@@ -241,6 +241,11 @@ tests += {
+@@ -231,6 +231,11 @@ tests += {
      'cflags': cflags,
      'qemu_args': ['-cpu', 'max', qemu_args],
    },
 +
-+  'test-vsstatus.S': {
-+    'cflags': cflags,
++  'test-ctr-sireg-stateen.S': {
++    'cflags': cflags + ['-march=rv64gcvh'],
 +    'qemu_args': ['-cpu', 'max', qemu_args],
 +  },
  }
  
  if 'qemu-system-riscv64' in emulators
-diff --git a/tests/tcg/riscv64/test-vsstatus.S b/tests/tcg/riscv64/test-vsstatus.S
+diff --git a/tests/tcg/riscv64/test-ctr-sireg-stateen.S b/tests/tcg/riscv64/test-ctr-sireg-stateen.S
 new file mode 100644
-index 0000000000..968929e7a7
+index 0000000000..8ef397e3e4
 --- /dev/null
-+++ b/tests/tcg/riscv64/test-vsstatus.S
-@@ -0,0 +1,152 @@
++++ b/tests/tcg/riscv64/test-ctr-sireg-stateen.S
+@@ -0,0 +1,170 @@
 +/*
-+ * Test vsstatus read/write behavior and its effect on mstatus/sstatus
-+ * when entering VS-mode:
++ * Test that sireg/vsireg accesses to CTR entry registers
++ * (siselect/vsiselect in 0x200..0x2ff) honor mstateen0.CTR and
++ * hstateen0.CTR.
 + *
-+ * 1) vsstatus.SD (bit 63) must read as 1 when vsstatus.FS = Dirty.
-+ * 2) M-mode only mstatus bits (TVM, TW, TSR) are WPRI in vsstatus and
-+ *    must read as zero.
-+ * 3) HS-mode writing TVM | TW | TSR in vsstatus and doing sret into
-+ *    VS-mode must not set those bits in mstatus.
-+ * 4) HS-mode writing SXL = 3 | FS = Dirty in vsstatus and doing sret
-+ *    into VS-mode must not change the XLEN: sstatus.SD must still be
-+ *    read from bit 63 in VS-mode.
++ * Smctr, State Enable Access Control:
++ *  - with mstateen0.CTR = 0, below M-mode, sireg access with siselect in
++ *    0x200..0x2ff raises an illegal instruction exception;
++ *  - with mstateen0.CTR = 1 and hstateen0.CTR = 0, VS-mode access to sireg
++ *    (really vsireg) with vsiselect in 0x200..0x2ff raises a virtual
++ *    instruction exception.
 + *
-+ * AI reduced from the reproducer attached to
-+ * https://gitlab.com/qemu-project/qemu/-/work_items/4787.
++ * mstateen0.CSRIND and hstateen0.CSRIND stay 1 so siselect/sireg
++ * themselves are accessible.
++ *
++ * Checks 1 and 3 (sctrctl) are controls that already worked; checks 2
++ * and 4 (sireg) are the actual regression tests. The exit code is the
++ * number of the first failing check, 0 if all pass.
++ *
++ * Reduced from the reproducer attached to
++ * https://gitlab.com/qemu-project/qemu/-/work_items/4834.
 + *
 + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 + * SPDX-License-Identifier: GPL-2.0-or-later
 + */
 +
-+#define MSTATUS_MPP_S       (1 << 11)
-+#define MSTATUS_MPP_M       (3 << 11)
-+#define MSTATUS_SPP         (1 << 8)
-+#define MSTATUS_FS_DIRTY    (3 << 13)
-+#define MSTATUS_TVM_TW_TSR  (7 << 20)
-+#define MSTATUS_SXL_128     (3 << 34)
-+#define HSTATUS_SPV         (1 << 7)
++#define MSTATEEN0       0x30c
++#define HSTATEEN0       0x60c
++#define SCTRCTL         0x14e
++#define SISELECT        0x150
++#define SIREG           0x151
++
++#define STATEEN0_SE0    (1 << 63)
++#define STATEEN0_CSRIND (1 << 60)
++#define STATEEN0_CTR    (1 << 54)
++
++#define CAUSE_ILLEGAL_INST      2
++#define CAUSE_VIRT_INST         22
++
++#define CTR_ENTRY_ISEL  0x200
++
++/* Return to M-mode at \ret after running \target in HS-mode. */
++.macro enter_hs target, ret
++	lla	a0, \ret
++	lla	t0, \target
++	csrw	mepc, t0
++	li	t0, 0x1800
++	csrc	mstatus, t0
++	li	t0, 0x800		/* MPP = S */
++	csrs	mstatus, t0
++	mret
++.endm
++
++/* No trap leaves s2 at -1, which never matches a cause. */
++.macro check n, cause
++	li	t1, \cause
++	li	a0, \n
++	bne	s2, t1, _exit
++.endm
 +
 +	.option	norvc
 +	.text
 +	.global	_start
-+
 +_start:
 +	/* Allow lower privilege modes to access all memory. */
 +	li	t0, -1
@@ -324,96 +356,41 @@ index 0000000000..968929e7a7
 +	lla	t0, m_trap
 +	csrw	mtvec, t0
 +	csrw	medeleg, zero
-+	csrw	hedeleg, zero
++	csrw	mideleg, zero
 +
-+	/* Subtest 1: FS = Dirty in vsstatus must set vsstatus.SD. */
-+	li	t0, MSTATUS_FS_DIRTY
-+	csrw	vsstatus, t0
-+	csrr	t1, vsstatus
-+	srli	t1, t1, 63
-+	li	a0, 1
-+	beqz	t1, _exit
++	/* mstateen0: SE0 and CSRIND set, CTR clear. */
++	li	t0, STATEEN0_SE0 | STATEEN0_CSRIND
++	csrw	MSTATEEN0, t0
 +
-+	/* Subtest 2: TVM | TW | TSR must read as zero from vsstatus. */
-+	li	t0, MSTATUS_TVM_TW_TSR
-+	csrw	vsstatus, t0
-+	csrr	t1, vsstatus
-+	and	t1, t1, t0
-+	li	a0, 2
-+	bnez	t1, _exit
-+	csrw	vsstatus, zero
++	/* Check 1 (control): S-mode sctrctl traps. */
++	li	s2, -1
++	enter_hs s_sctrctl, 1f
++1:	check	1, CAUSE_ILLEGAL_INST
 +
-+	/*
-+	 * Subtest 3: go to HS-mode, write TVM | TW | TSR in vsstatus and
-+	 * sret into VS-mode. The ecall in VS-mode brings us back to M-mode
-+	 * where mstatus is saved in s3 by m_trap.
-+	 */
-+	li	t0, MSTATUS_MPP_S | MSTATUS_SPP
-+	csrw	mstatus, t0
-+	lla	t0, hs_tvm_tw_tsr
-+	csrw	mepc, t0
-+	lla	s10, after_sub3
-+	mret
++	/* Check 2: S-mode sireg with siselect in the CTR range traps. */
++	li	s2, -1
++	enter_hs s_sireg, 1f
++1:	check	2, CAUSE_ILLEGAL_INST
 +
-+hs_tvm_tw_tsr:
-+	li	t0, MSTATUS_TVM_TW_TSR
-+	csrw	vsstatus, t0
-+	li	t0, HSTATUS_SPV
-+	csrw	hstatus, t0
-+	lla	t0, vs_ecall
-+	csrw	sepc, t0
-+	sret
++	/* mstateen0.CTR = 1, hstateen0.CTR = 0. */
++	li	t0, STATEEN0_SE0 | STATEEN0_CSRIND | STATEEN0_CTR
++	csrw	MSTATEEN0, t0
++	li	t0, STATEEN0_SE0 | STATEEN0_CSRIND
++	csrw	HSTATEEN0, t0
 +
-+vs_ecall:
-+	ecall
-+	j	.
++	/* Check 3 (control): VS-mode sctrctl raises a virtual instruction. */
++	li	s2, -1
++	lla	a1, s_sctrctl
++	enter_hs hs_to_vs, 1f
++1:	check	3, CAUSE_VIRT_INST
 +
-+after_sub3:
-+	li	t0, MSTATUS_TVM_TW_TSR
-+	and	t1, s3, t0
-+	li	a0, 3
-+	bnez	t1, _exit
-+
-+	/*
-+	 * Subtest 4: go to HS-mode, write SXL = 3 | FS = Dirty in vsstatus
-+	 * and sret into VS-mode, which reads sstatus.SD.
-+	 */
-+	li	t0, MSTATUS_MPP_S | MSTATUS_SPP
-+	csrw	mstatus, t0
-+	lla	t0, hs_sxl_128
-+	csrw	mepc, t0
-+	lla	s10, after_sub4
-+	mret
-+
-+hs_sxl_128:
-+	li	t0, MSTATUS_SXL_128 | MSTATUS_FS_DIRTY
-+	csrw	vsstatus, t0
-+	li	t0, HSTATUS_SPV
-+	csrw	hstatus, t0
-+	lla	t0, vs_read_sstatus
-+	csrw	sepc, t0
-+	sret
-+
-+vs_read_sstatus:
-+	csrr	s9, sstatus
-+	srli	s9, s9, 63
-+	ecall
-+	j	.
-+
-+after_sub4:
-+	li	a0, 4
-+	beqz	s9, _exit
++	/* Check 4: VS-mode sireg (vsireg) in the CTR range likewise. */
++	li	s2, -1
++	lla	a1, s_sireg
++	enter_hs hs_to_vs, 1f
++1:	check	4, CAUSE_VIRT_INST
 +
 +	li	a0, 0
-+	j	_exit
-+
-+m_trap:
-+	/* Save mstatus, then resume M-mode at s10. */
-+	csrr	s3, mstatus
-+	csrw	mepc, s10
-+	li	t0, MSTATUS_MPP_M
-+	csrs	mstatus, t0
-+	mret
 +
 +/* Exit code in a0. */
 +_exit:
@@ -429,6 +406,48 @@ index 0000000000..968929e7a7
 +	ebreak
 +	srai	zero, zero, 0x7
 +	j	.
++
++/* Code run in S-mode or VS-mode; ecall returns to M-mode at a0. */
++s_sctrctl:
++	csrr	t1, SCTRCTL
++	ecall
++
++s_sireg:
++	li	t0, CTR_ENTRY_ISEL
++	csrw	SISELECT, t0
++	csrr	t1, SIREG
++	ecall
++
++/* HS-mode: sret into VS-mode at a1. */
++hs_to_vs:
++	csrw	sepc, a1
++	li	t0, 0x100
++	csrs	sstatus, t0	/* SPP = S */
++	li	t0, 0x80
++	csrs	hstatus, t0	/* SPV = 1 */
++	sret
++
++/*
++ * ecall from U/S/VS (causes 8-10): return to M-mode at a0.
++ * Anything else: record mcause in s2, skip the instruction and resume
++ * in the same mode.
++ */
++	.balign	4
++m_trap:
++	csrr	t3, mcause
++	addi	t4, t3, -8
++	bltz	t4, 1f
++	addi	t4, t3, -11
++	bgez	t4, 1f
++	li	t0, 0x1800
++	csrs	mstatus, t0	/* MPP = M */
++	csrw	mepc, a0
++	mret
++1:	mv	s2, t3
++	csrr	t4, mepc
++	addi	t4, t4, 4
++	csrw	mepc, t4
++	mret
 +
 +	.data
 +	.balign	16
