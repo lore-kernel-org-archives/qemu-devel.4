@@ -1,144 +1,120 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A36B606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 16:27:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81E45606A338
+	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 16:36:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=selector2 header.b=oILvNoiG
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=G/Ui3czH;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=o1FZwSBn
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgPAW-0003ut-SK; Wed, 23 Dec 2026 11:26:26 -0500
+	id 1xgPJh-0005eQ-1Y; Wed, 23 Dec 2026 11:35:53 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <den@virtuozzo.com>)
- id 1xgPA3-0003sA-AF; Wed, 23 Dec 2026 11:26:00 -0500
-Received: from mail-francesouthazlp170110003.outbound.protection.outlook.com
- ([2a01:111:f403:c207::3] helo=MRWPR03CU001.outbound.protection.outlook.com)
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xgPJI-0005dL-8M
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 11:35:29 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <den@virtuozzo.com>)
- id 1xgP9z-00082T-9R; Wed, 23 Dec 2026 11:25:53 -0500
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jj96IhnwMLHHCEr32DfENX+79ATAcXwhHRWu4ZBXagunW4wtiarB3m/QJEEqHvYMN4631wWkgb07z/Ca51YkOuO/KxV4yV+EJFiA7as04Zq6Tlelzoz8XaqGTTghLeYfJ+X4hskbVyf8IuiCDUub5J2XSZzUXE38PUZyczBDNZC0q/MSb/rglii6CFHiSFq4PfZpAPWTGWHDQ3jBQRskBfQq+PbmrWf+9CACLvOZmpBRHllA10IgMqO4sAHIMBnd/gzfJxzO+i4/bSIFudNLUK8UnzNNRO07zgI4oA0tGyHcNq9Pub0ajb9aQ3CLUM9kMM35bAjxhL1HHBtSQBEP7Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xH8rFeMRZuPsvH27m6AUcGagHbIDz5Y8KEp0BRaszKk=;
- b=UAOImFL4Ik62Oj+TAHHwJc55PjdNBi97m8qGv/rUHAmBWyWOl1wXaj3d1PGJJJCL9fyGxkYJin2Oeydf6rfAYID68NWa+/6BgqXqoHgaePX7M/KJTiIeZWFN56vlm8njQtDQLQLGPh+pgxFLB75wZ2XD8ivImOz6qTWKqzhLZVFuRBjDbv1AcuPq5BylFiOnApLyi22qrWwJbZWzW+P5ZZGljk7LsTQy/Sk+ro7DYRFqm0qPlauOU2UssRAtsV19NtbIUsmYS4bRnI1zzikmqx+bUuG/Q8uPqrf239L4SSzKRNXtE8VBf2p2Cogo8esIT6wNAHk5hmKqroHaShjp6w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=virtuozzo.com; dmarc=pass action=none
- header.from=virtuozzo.com; dkim=pass header.d=virtuozzo.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=virtuozzo.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xH8rFeMRZuPsvH27m6AUcGagHbIDz5Y8KEp0BRaszKk=;
- b=oILvNoiGnkCpMgkMoX0HG2Ycc/z0DFIMdTNX69XyVVOrQqUia9nuoyvfCWRjIbFg+exz/FgbiDL6D05yUpJjQRsWfG1MbORy9NsBlG25xpKWkOFR+xEzu0kSnpfjTCyT3n1X9Ttr/eHBiAiS7yf0n8Rms3wC4I8v8aaFdaYOix/nbCNzqnE+7/EG4Zz5Fa5znHMwAsJ4uipMXqYXhkBJfd6RPL0i3N04ndZ2RbvfXUn8bTXNj7fepqGm8xVawrsHiVh8WrfJojTyMxAj8zgukHn5/tSWkuDsSXPxTVQPtZYDeoD4SHybwFFh+z7q9Ik8AgvFtjvvYxRbgN+xTkiTXw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=virtuozzo.com;
-Received: from AM9PR08MB5892.eurprd08.prod.outlook.com (2603:10a6:20b:2dd::16)
- by DU0PR08MB9129.eurprd08.prod.outlook.com with HTTP via P2P;
- Wed, 23 Dec 2026 16:25:43 +0000
-Received: from AM9PR08MB5892.eurprd08.prod.outlook.com
- ([fe80::94bb:633f:1f55:4bbd]) by AM9PR08MB5892.eurprd08.prod.outlook.com
- ([fe80::94bb:633f:1f55:4bbd%5]) with mapi id 15.21.0731.011; Wed, 23 Dec 2026
- 16:25:43 +0000
-Message-ID: <7a4a1608-fc64-4c88-915b-5179b4750be5@virtuozzo.com>
-Date: Wed, 23 Dec 2026 17:25:42 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] ahci: Check Bus Master before starting DMA/FIS engines
-To: Abhisek Panda <abhisek.panda1@nutanix.com>,
- "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>,
- "qemu-block@nongnu.org" <qemu-block@nongnu.org>,
- "den@openvz.org" <den@openvz.org>, "jsnow@redhat.com" <jsnow@redhat.com>,
- Mark Cave-Ayland <mark.caveayland@nutanix.com>
-Cc: andychiu <andychiu@synology.com>, "Michael S . Tsirkin" <mst@redhat.com>
-References: <20261103053422.615686-1-abhisek.panda1@nutanix.com>
- <736CBD4E-62BD-42E5-866F-9BC93CF7BB4F@nutanix.com>
-Content-Language: en-US
-From: "Denis V. Lunev" <den@virtuozzo.com>
-In-Reply-To: <736CBD4E-62BD-42E5-866F-9BC93CF7BB4F@nutanix.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: VIUP296CA0006.AUTP296.PROD.OUTLOOK.COM
- (2603:10a6:800:34f::13) To AM9PR08MB5892.eurprd08.prod.outlook.com
- (2603:10a6:20b:2dd::16)
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xgPJE-0006cm-Sf
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 11:35:27 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1798043723;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=vjnlJhemCcrQOGCSM3J3N7cFbWkRU+/9Mjz7V+heKhs=;
+ b=G/Ui3czHvvSbPk4aV0uAuQH7OCHQeOXjQi0gEQ7H4kHbPPLbJ+nmT9k8JeiG2n0zYO9+1m
+ ShpRRFq/nMGX/lVL/zoyTB5V/Mn+88/BrU57jB4zrI58PZk4r6MRDSQTf5H858UFKiDBmv
+ yB7qLVbDRc6+GydGUD9WtZoIh8B/dgM=
+Received: from mail-lj1-f198.google.com (mail-lj1-f198.google.com
+ [209.85.208.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-361-p3O9YApAPG6rYuk-RjJf7w-1; Wed, 23 Dec 2026 16:35:21 +0000
+X-MC-Unique: p3O9YApAPG6rYuk-RjJf7w-1
+X-Mimecast-MFC-AGG-ID: p3O9YApAPG6rYuk-RjJf7w_1798043720
+Received: by mail-lj1-f198.google.com with SMTP id
+ 38308e7fff4ca-3adef2bf843so7949741fa.0
+ for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 08:35:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=redhat.com; s=google; t=1798043720; x=1798648520; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=vjnlJhemCcrQOGCSM3J3N7cFbWkRU+/9Mjz7V+heKhs=;
+ b=o1FZwSBn1Itc3N6ELSxO3JT8aehqugktw/qYI0tQb/BesKvNw7OrtcGNdURMMuYM5b
+ zDyRHMr7H03xSgZ1S1ewqLijN1rDjYyUrK+oTd5W1F/4mxpqUzwOarslnWETvS5uPoST
+ bdX38pAjARHr4GclxVoOXELeZxHXpZaQFWF331mmuKPZt7RlvcpvXFmYkCxLJrsRK6kO
+ 6PY4kXq5yiweg/dIoK79DcpPQLoobtnoIG9qXv0hMcWPCoN0y8fhP4ErPiq4I7BB8Js6
+ 00eQUR4TmYDjsu8W2lTpujgc6r204dmFWrBu5hew5PCXxovh7NsbzRWAFl4mTThPZd9L
+ abpw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798043720; x=1798648520;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=vjnlJhemCcrQOGCSM3J3N7cFbWkRU+/9Mjz7V+heKhs=;
+ b=WQsXzTOvThJ6EGeZo+FjXiiI3tS/2Rig2iLBuvZ7Qyg2hAFbTiZH4yaZ1BMc6GN1Yk
+ +OgrzBHGhDXMAS4O70EH4wAGuswA/0U22MAgLCalZX0MLpkKF3Y2aNcap9Tza/POo3cl
+ JBuPWBTYQ6+RuCYsQMJqWQV+POMVuMJW0evsVUt7JJ+e1E0vbhVYiUx3ZeUR6dbIIoWY
+ ZWkNBFE79W2ZJVGThyd/TFH+ys5WTSeMKywe+o3PCCsccu+g5SpTtGQKgNFYqxTwyUm5
+ K/KTbLYcNZ28+Ayo6Yp7u5ONthyi6k1XOUrequC1/KCUdPWGLJsv7RRk9eIUEHtwehe8
+ emoA==
+X-Gm-Message-State: AB4q+uFTsb/1g/LtMdkreDTkuEGxCRdYtXMs1dP/nhtDcxyOpv7eXRM8
+ fqW5fyrNkgemtO2/3b8qy8y9jjiJBS3fyUI2s0A45ubIUugR3HmqZvPbF3mKXSennfC1V46qDwf
+ Rfy5//CchV/ptASbNEnHo/Rz/t5OYhB4jJ6UqwOxgNhY0JZV7p4eQba8l
+X-Gm-Gg: AZFdTZeiLfmXu4iSi2bxyyzAVIRrtCUSr4eHoKroCbXDbuCmD0JbOtrXq9CBNkQnLnz
+ 9WpFCBwkqcaf5zM/MD+4PuErQanlarl1Fj2W93FxiRYvXbOA8WKGUASdCtyLVg2AHcV23k9sugI
+ pVuFVc3wnfoqZ1q6g9Gty5VtBSp9vyknNXP++iiCH0LHPpY+kLijuc/mC4sx3hdT9Puj1lGwijO
+ yIev30HA0EeHMof9M4Ou9kTlDmn/PSROAZvHiUtRw5c4+cvUlOjIq0TOHmuedCXrLJNi2cqLV8r
+ o0YEoDqosxpqebW2tZzCYqrogF2zukKoYgnEDqW+eU9TxN28voMgHOZtFwsVpmZCS2/vKMiUXOc
+ Uc0xILOR2oCtE9ts/NSqHJ4GirjYKY2dj821qK5r6c9R1tlLUZYgUQ3P+3GjG4yW978uUoBqtpm
+ 1hFC9MrO4tq4DDz/YrweEBH0ms1IU=
+X-Received: by 2002:a05:651c:1a22:b0:3b0:2d53:bf96 with SMTP id
+ 38308e7fff4ca-3c253b5ddbcmr13670381fa.4.1798043719802; 
+ Wed, 23 Dec 2026 08:35:19 -0800 (PST)
+X-Received: by 2002:a05:651c:1a22:b0:3b0:2d53:bf96 with SMTP id
+ 38308e7fff4ca-3c253b5ddbcmr13670251fa.4.1798043719347; 
+ Wed, 23 Dec 2026 08:35:19 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
+ ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
+ by smtp.gmail.com with ESMTPSA id
+ 38308e7fff4ca-3bf6ea53ce8sm26410761fa.5.2026.12.23.08.35.17
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 23 Dec 2026 08:35:18 -0800 (PST)
+Message-ID: <fe7166d0-2461-42d0-8ced-c8593ecea4be@redhat.com>
+Date: Wed, 23 Dec 2026 17:35:16 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM9PR08MB5892:EE_|DU0PR08MB9129:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 876d2450-9064-4dd5-b1f3-6b2108995fe9
-request-id: e068962e-237c-422c-c2a8-08df61116464
-X-MS-Office365-Filtering-Correlation-Id: e068962e-237c-422c-c2a8-08df61116464
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|376014|10070799003|366016|1800799024|261021123027099003|261021121427099003|10067099003|261009223027099003|261028144727099003|4143699003|261022105027099003|261026140227099003|261022075727099003|261102123227099003|261026121527099003|56012099006|18002099003|22082099003;
-X-Microsoft-Antispam-Message-Info: sNI4wU33H19eU1xSbe3vf6/kBk5frZfdLP/PAv6gIU2Hqu2X+sLjHw/YlxU0lOOY3GUE0Fi0bMg2e7lDRkmk4/e34TTgxPa8TXfBumvRzXTVN26StQ9adkCXy5U9hHjdLorveSbovqaIEUv/8zvTLh8oFPzRIyJhfkl0s/T7yT3rLNxeEqoTlGfH05qduSsYo1BZcO8Jz4i0vJUs7LhX4pHKngBSvysTsN+p0FS9R42Jsmw+ZAWBiEFBHH96d49iFkAy72YOmbfQEGPI/exd5psSkSi4xRkp7iDBLMdIAogvTQKxvc0KC397TOKZgTJr+5XHgfGroNfAw0ODpL9h5ZFgxcIzne5xfgmT9NEnScARV0rs8CMdgYQ6W6tnnQLgg/jx0usb5R5APhLs5LFGkFSd9miHPM7+mvh9iQTaFMM2r3chiJAm2Qw51/robhtLn/iEWrDWfDeGXpcixLos65QMqinnlciDf4i0NBBmJ1vdOy1JOZZ6Ch0uf6gsoZ6xo7aKBGXphXxMgGUP0gWyCOFzKsn1ssA7nfT1z0CaCnvMTKJ+XSWFv/Koa/VSXVgqtKvZnX/ynqeh/f0OvrPTk50F0CnAdqKZ3twROGi4MLF8phWl7rlgQf9CkPfpEiTD
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(376014)(10070799003)(366016)(1800799024)(261021123027099003)(261021121427099003)(10067099003)(261009223027099003)(261028144727099003)(4143699003)(261022105027099003)(261026140227099003)(261022075727099003)(261102123227099003)(261026121527099003)(56012099006)(18002099003)(22082099003);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?T3JXazlaMlZKdERvMm5oQ3BsbkRHcGtpdVpQTHZpdGx6eW1DRVdVbGtENjBZ?=
- =?utf-8?B?c2FOb1JycmprVEpEcFVvbTJ5bkF2TjlOblhyNm1SMFpwSTlwcXMrdFhlN2tS?=
- =?utf-8?B?Y3RFRldnVWtIY25LeUY5Z0gyZUdoOXcwSHI4SXBGdmdIalI0bXdJazhBdU1o?=
- =?utf-8?B?N1dsRjkyWEhZa0g3Nys5Um5LMEhKV1ZrbEx3ZFQzTkZIaXRJWE1oUnVLUWVL?=
- =?utf-8?B?R1JPUHhqVDdvaWg1SlllVkNabjdld0hhWFhUdmtiSXhVNGhlQmhTWi9jbEVo?=
- =?utf-8?B?ZjVQT0JJcXFJT0podGcrQjFVUlRzUkxFNU9nTllwcUJaNnYvZHFWaVdwZGJo?=
- =?utf-8?B?b2hwdFJJd3pIT3psUkNsdTJYVzFMUk02QUJXQ2swVlRSbnhCZ1BaT1hhaUxM?=
- =?utf-8?B?TmlVcGFoQ2g2WjJ5MUhRL2JLOXlqSzgwc09OSXQvL3VESld6L2o5RTZSeFU0?=
- =?utf-8?B?NkpMZ3N2WlRiQlc2U1djRmtFcWQrYkowZDNIaDZNbWhnY2Q2REQ4VnloSkhr?=
- =?utf-8?B?V2lvSzFONGRCYnBFZlZucjhra2J4UWtlcyttMXROK2FtMXkvc2tzRm1Fa2py?=
- =?utf-8?B?VzA5M1VLL1lKMmVZQ3BNWmgwN3NyVFk5UkxQanpSM0U5LzJSSFNZd0FqaldL?=
- =?utf-8?B?bGlKei93U0ZsYzdTbDByRExPclZVTlRJQ0plbHJIbzdPQmcxYTVFa2JxVG1i?=
- =?utf-8?B?Uk95cXZQUjh4b21IVitacGpCNGFuc0VvcmdKUElRbk53UjErZW5hM1Q5eHRp?=
- =?utf-8?B?a3p0S0t4Z0pGK1BXcXZWRlQ4MXNsbGw3S2VRc3UxdDdkZDFSNGVkVXZnSjNM?=
- =?utf-8?B?eVRxeTRSSkdUZWREcVR5a29rM0Myb1BVaSsxVGVZWGVZMFI0bWpocjFKS0p4?=
- =?utf-8?B?ZDU1cW1nWVlTVzJVT0RwRitYTGtYMW5IWlNWaDBxZHNFUFlPaXhCd0h3ZlNa?=
- =?utf-8?B?cG9tdnp1OFUydWtKekpPZytVNHhSdFlwM0hzSXB5M1pXM1poK2VxRk5la2RI?=
- =?utf-8?B?L0tHNWt6dlhQMkw5OUExUnlaMzBsUG9EcURnUzcxZEpEZzdrYnJyK1JDVXBs?=
- =?utf-8?B?MGJsbnoyQlZIUGNhVHFIbGk0NDNHWmhMdGlDYUJ1djdkL2t2U1R5a1JqR0Ez?=
- =?utf-8?B?VlZyejBISGVTdXg0Q3FGREJ6OVFtdGlqemNTOGpRL2RvNG9hZ3dRZEw2WFFO?=
- =?utf-8?B?WHM3Z3poTkRWdHVTeTJXekVVdnBvN2pIWUJwb3I1OTBsb0o4cjRGOGRDRHp3?=
- =?utf-8?B?TUFYMjM5VEw2dnFNMDRWVktOMUFiSzN6Qks3U3FTeVFUMmhzV1JVcUxka3dE?=
- =?utf-8?B?a2d0KzRwT3JTTVVVcDVNeHBLczJxeTFaMW85Zm9tVnlXbEhKdktlalVQZzNV?=
- =?utf-8?B?RWRTOU1RM0xGRnVWejg0R2NXVmV4OUJ5OGNUaWlHYWJnV0psTU9EQ1BIRys5?=
- =?utf-8?B?ZUdzTUZMRXpraXp3UFd0d1BZTHRKcTQwN2h4Uk51WUlFbmZTRG1SSGNDeW5H?=
- =?utf-8?B?MWtTZ0E5RTFDY2Fib0VSeklhNk1CSmoybTNJd24vbHF4WEs2SjAxZElZYlo0?=
- =?utf-8?B?cnhNazVQS3RLS3dCVzFGT05nbm85TFl1UnJBTmdHQnZTY3dCUFMrcllYWkhR?=
- =?utf-8?B?TVZONWs5SjAwTTBRV2F5S255M1hnWlNHOGk3aE12UVdtZEhlb1BlSVpObWVx?=
- =?utf-8?B?VHZQRG5DWFFEMkFub0cycDhFMGNuR3Z2Y1A1MFVmSldaMnBZNkhFc1grczE2?=
- =?utf-8?B?RUNsN0tvTXdvOXJUUkhGTjNOcjhRNk9TeWYvRFY5cFIwOG5NengvclF4UUdF?=
- =?utf-8?B?bW1lRFZnSFNyZ1Nvek1Pay9QdTNoSFMydGQ0OVJtYVUvUWExV1k4RGkyd2ho?=
- =?utf-8?B?Z2N6ekpEc0F3YXAxK0NKb3VRYnAyWHllcHBkbVlydllqL09uNWtTL3RYc05N?=
- =?utf-8?B?MWJybG4yT21MZlZ2V2RQUWVSWTFIeStKMnMxeTNrd1Z2TTd6RkRxazQxWXdm?=
- =?utf-8?B?bkVWcWpac2RFaDFHQlhuditwY25uQnFpN2JpMUZvbWZtSXBMZ0tkekRCaE9s?=
- =?utf-8?B?QXZzaEY3L2xpanVZZm45SVo1ZzM3OVUxUFBUWXc0Z24rbVdNK1hkTFpYcnZ6?=
- =?utf-8?B?ZVRXa3FmdTJhMm1WL3N6OENCZ3QrbElUYk1ja2swUGFhQTlqamxNcERzbDA4?=
- =?utf-8?B?K3BJM2FjbnM4bmNyK2JIQWtQZFdiaWtGMkZUVjd5QTgzY3V3dGtaM1hkMGNa?=
- =?utf-8?B?UFFPNU92M0Roc2RDYUhZcG1pbXB0VXdTU3I2eGlyZERUaFFKZG5SMVBucFRk?=
- =?utf-8?B?QWZwNzVaMGpFTmJxUXF1TkpHNEdiUW5LV21oRTYwUG9HWWJoV2RHNnJnbUdL?=
- =?utf-8?Q?+vAeZ3eSOGgpV3DJzJUqtXiKJdLHf2drIY9qVroI6hDSP?=
-X-MS-Exchange-AntiSpam-MessageData-1: 0YbcZK7cKIXYDg==
-X-OriginatorOrg: virtuozzo.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e068962e-237c-422c-c2a8-08df61116464
-X-MS-Exchange-CrossTenant-AuthSource: AM9PR08MB5892.eurprd08.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 16:25:43.7699 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0bc7f26d-0264-416e-a6fc-8352af79c58f
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: lFDbiqzDq0crsVDH4V1m4Yrtp/VBo/eESqPS6jQ4LrCXvr7kEjD21U0DqaL1OVy/JAdJdIqGyZmz2JQKa15AuA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR08MB9129
-Received-SPF: pass client-ip=2a01:111:f403:c207::3;
- envelope-from=den@virtuozzo.com;
- helo=MRWPR03CU001.outbound.protection.outlook.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 16/28] hw/arm/smmuv3: Scope configuration invalidation
+ by SEC_SID
+To: Tao Tang <tangtao1634@phytium.com.cn>,
+ Peter Maydell <peter.maydell@linaro.org>, Eric Auger <eric.auger@redhat.com>
+Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org,
+ =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Mostafa Saleh <smostafa@google.com>, Chao Liu <chao.liu@processmission.com>,
+ Chen Baozi <chenbaozi@phytium.com.cn>,
+ Jim MacArthur <jim.macarthur@linaro.org>
+References: <20261215095517.3401069-1-tangtao1634@phytium.com.cn>
+ <20261215101137.3426659-1-tangtao1634@phytium.com.cn>
+Content-Language: en-US
+From: Eric Auger <eauger@redhat.com>
+In-Reply-To: <20261215101137.3426659-1-tangtao1634@phytium.com.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=eauger@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -38
+X-Spam_score: -3.9
+X-Spam_bar: ---
+X-Spam_report: (-3.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.106,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -150,160 +126,215 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/21/26 06:27, Abhisek Panda wrote:
->> On 3 Nov 2026, at 11:04 AM, Abhisek Panda <abhisek.panda1@nutanix.com> wrote:
->>
->> When a Windows guest puts an idle SATA drive into standby, it disables
->> PCI bus mastering on the AHCI controller but fails to clear the port
->> engine bits in the port command register. During post-migration
->> handling, QEMU's ahci_state_post_load function checks only these port
->> engine bits to determine whether to start the engines and map the FIS
->> receive buffer and Command List buffer.
->>
->> Because PCI bus mastering is disabled, DMA access to guest memory is
->> blocked. The consequences of this allocation depend on the bounce
->> buffer budget introduced in commit 637b0aa139 ("softmmu: Support
->> concurrent bounce buffers"), where each PCI device receives a 4 KiB
->> bounce buffer limit:
->>
->> 1. Silent Guest Memory Corruption (Budget Not Exceeded):
->>   To start the engine, QEMU allocates 1024 bytes for the command list
->>   and 256 bytes for the FIS receive buffer (1280 bytes total). With
->>   one or two active drives, mapping requests succeed by allocating
->>   private, zero-filled bounce buffers, allowing migration to
->>   complete cleanly. However, when the guest later resumes the drive
->>   and stops the port engines, unmapping writes those buffers
->>   back to the guest memory regions referenced by PxCLB and PxFB
->>   with zeroes. This leads to silent guest memory corruption.
->>
->> 2. Migration Failure (Budget Exceeded):
->>   When enough ports are active the 4 KiB bounce buffer budget is
->>   exceeded. The mapping call fails (e.g., "bad FIS receive
->>   buffer address") and the destination QEMU aborts migration.
->>
->> To resolve this issue, skip port engine startup in
->> ahci_state_post_load() if PCI bus mastering is disabled. When Windows
->> 10 re-enables bus mastering to access the idle drive, traces
->> show that it explicitly restores the state: it sets the Bus Master bit,
->> rewrites PxCLB and PxFB, toggles PxCMD to restart the engine, and issues
->> a COMRESET. Windows 7 does not hit this path because it does not disable
->> bus mastering during standby.
->>
->> Reported-by: andychiu <andychiu@synology.com>
->> Suggested-by: Michael S. Tsirkin <mst@redhat.com>
->> Suggested-by: John Snow <jsnow@redhat.com>
->> Link: https://lists.gnu.org/archive/html/qemu-devel/2019-09/msg01544.html
->> Signed-off-by: Abhisek Panda <abhisek.panda1@nutanix.com>
->> Tested-by: Denis V. Lunev <den@openvz.org>
->> Reviewed-by: Denis V. Lunev <den@openvz.org>
->> ---
->> hw/ide/ahci.c         | 17 ++++++++++++++---
->> hw/ide/ich.c          |  8 ++++++++
->> include/hw/ide/ahci.h |  1 +
->> 3 files changed, 23 insertions(+), 3 deletions(-)
->>
->> diff --git a/hw/ide/ahci.c b/hw/ide/ahci.c
->> index 86f6297dc9..5f842eff13 100644
->> --- a/hw/ide/ahci.c
->> +++ b/hw/ide/ahci.c
->> @@ -172,6 +172,11 @@ static uint32_t ahci_port_read(AHCIState *s, int port, int offset)
->>     return val;
->> }
->>
->> +static inline int ahci_bus_master_enabled(AHCIState *s)
->> +{
->> +    return !s->bus_master_enabled || s->bus_master_enabled(s);
->> +}
->> +
->> static void ahci_check_irq(AHCIState *s)
->> {
->>     int i;
->> @@ -1625,6 +1630,8 @@ static const IDEDMAOps ahci_dma_ops = {
->>
->> void ahci_init(AHCIState *s, DeviceState *qdev)
->> {
->> +    s->bus_master_enabled = NULL;
->> +
->>     /* XXX BAR size should be 1k, but that breaks, so bump it to 4k for now */
->>     memory_region_init_io(&s->mem, OBJECT(qdev), &ahci_mem_ops, s,
->>                           "ahci", AHCI_MEM_BAR_SIZE);
->> @@ -1792,10 +1799,14 @@ static int ahci_state_post_load(void *opaque, int version_id)
->>             return -1;
->>         }
->>
->> -        /* After a migrate, the DMA/FIS engines are "off" and
->> -         * need to be conditionally restarted */
->> +        /*
->> +         * After a migrate, the DMA/FIS engines are "off" and need to be
->> +         * conditionally restarted. If PCI bus mastering is disabled, leave
->> +         * the engines stopped because DMA is inactive.
->> +         */
->>         pr->cmd &= ~(PORT_CMD_LIST_ON | PORT_CMD_FIS_ON);
->> -        if (ahci_cond_start_engines(ad) != 0) {
->> +        if (ahci_bus_master_enabled(s) &&
->> +            ahci_cond_start_engines(ad) != 0) {
->>             return -1;
->>         }
->>
->> diff --git a/hw/ide/ich.c b/hw/ide/ich.c
->> index b00987f08d..44fd84d04c 100644
->> --- a/hw/ide/ich.c
->> +++ b/hw/ide/ich.c
->> @@ -110,6 +110,13 @@ static void pci_ich9_reset(DeviceState *dev)
->>     ahci_reset(&d->ahci);
->> }
->>
->> +static bool pci_ich9_ahci_bus_master_enabled(AHCIState *s)
->> +{
->> +    AHCIPCIState *d = container_of(s, AHCIPCIState, ahci);
->> +
->> +    return PCI_DEVICE(d)->is_master;
->> +}
->> +
->> static void pci_ich9_ahci_init(Object *obj)
->> {
->>     AHCIPCIState *d = ICH9_AHCI(obj);
->> @@ -117,6 +124,7 @@ static void pci_ich9_ahci_init(Object *obj)
->>     qemu_init_irq_child(obj, "update-irq", &d->irq,
->>                         pci_ich9_ahci_update_irq, d, 0);
->>     ahci_init(&d->ahci, DEVICE(obj));
->> +    d->ahci.bus_master_enabled = pci_ich9_ahci_bus_master_enabled;
->>     d->ahci.irq = &d->irq;
->> }
->>
->> diff --git a/include/hw/ide/ahci.h b/include/hw/ide/ahci.h
->> index cd07b87811..434a6457b5 100644
->> --- a/include/hw/ide/ahci.h
->> +++ b/include/hw/ide/ahci.h
->> @@ -46,6 +46,7 @@ typedef struct AHCIState {
->>     uint32_t ports;
->>     qemu_irq irq;
->>     AddressSpace *as;
->> +    bool (*bus_master_enabled)(struct AHCIState *s);
->> } AHCIState;
->>
->>
->> -- 
->> 2.43.7
->>
-> Hi,
->
-> Just a gentle ping on this v3 patch. Since it has received
-> Reviewed-by and Tested-by tags, please let me know if
-> there is anything else needed from my side to get it
-> queued for a pull request.
->
-> Thanks and warm regards
-> Abhisek Panda
-thanks. doing this now.
 
-Den
+
+On 12/15/26 11:11 AM, Tao Tang wrote:
+> Configuration cache entries are keyed by device and SEC_SID, but command
+> invalidation must also select the matching security state.
+> 
+> Pass the target SEC_SID from the command's SSec field to the existing
+> invalidation helpers. Use the composite key for single-device removal
+> and match SEC_SID when invalidating a range of StreamIDs.
+> Keep full-cache invalidation available for operations that require it.
+> Include the issuing and target SEC_SID values in the affected traces.
+> 
+> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
+> Reviewed-by: Jim MacArthur <jim.macarthur@linaro.org>
+Reviewed-by: Eric Auger <eric.auger@redhat.com>
+
+Eric> ---
+>  include/hw/arm/smmu-common.h |  5 +++--
+>  hw/arm/smmu-common.c         | 41 ++++++++++++++++++++++++------------
+>  hw/arm/smmuv3.c              | 17 ++++++++-------
+>  hw/arm/trace-events          |  8 +++----
+>  4 files changed, 43 insertions(+), 28 deletions(-)
+> 
+> diff --git a/include/hw/arm/smmu-common.h b/include/hw/arm/smmu-common.h
+> index 43c76488d96..6d468a8dc99 100644
+> --- a/include/hw/arm/smmu-common.h
+> +++ b/include/hw/arm/smmu-common.h
+> @@ -277,8 +277,9 @@ void smmu_iotlb_inv_iova(SMMUState *s, int asid, int vmid, dma_addr_t iova,
+>  void smmu_iotlb_inv_ipa(SMMUState *s, int vmid, dma_addr_t ipa, uint8_t tg,
+>                          uint64_t num_pages, uint8_t ttl,
+>                          SMMUSecSID sec_sid);
+> -void smmu_configs_inv_sid_range(SMMUState *s, SMMUSIDRange sid_range);
+> -void smmu_configs_inv_sdev(SMMUState *s, SMMUDevice *sdev);
+> +void smmu_configs_inv_sid_range(SMMUState *s, SMMUSIDRange sid_range,
+> +                                SMMUSecSID sec_sid);
+> +void smmu_configs_inv_sdev(SMMUState *s, SMMUDevice *sdev, SMMUSecSID sec_sid);
+>  /* Unmap the range of all the notifiers registered to any IOMMU mr */
+>  void smmu_inv_notifiers_all(SMMUState *s);
+>  
+> diff --git a/hw/arm/smmu-common.c b/hw/arm/smmu-common.c
+> index 7a7db186286..6148e1555c3 100644
+> --- a/hw/arm/smmu-common.c
+> +++ b/hw/arm/smmu-common.c
+> @@ -303,44 +303,57 @@ static gboolean smmu_hash_remove_by_vmid_ipa(gpointer key, gpointer value,
+>             ((entry->iova & ~info->mask) == info->iova);
+>  }
+>  
+> +typedef struct SMMUConfigInvRangeInfo {
+> +    SMMUSIDRange sid_range;
+> +    SMMUSecSID sec_sid;
+> +} SMMUConfigInvRangeInfo;
+> +
+>  static gboolean
+>  smmu_hash_remove_by_sid_range(gpointer key, gpointer value, gpointer user_data)
+>  {
+> -    SMMUConfigKey *config_key = (SMMUConfigKey *)key;
+> -    SMMUDevice *sdev = config_key->sdev;
+> -    uint32_t sid = smmu_get_sid(sdev);
+> -    SMMUSIDRange *sid_range = (SMMUSIDRange *)user_data;
+> +    SMMUConfigKey *config_key = key;
+> +    SMMUConfigInvRangeInfo *info = user_data;
+> +    uint32_t sid = smmu_get_sid(config_key->sdev);
+>  
+> -    if (sid < sid_range->start || sid > sid_range->end) {
+> +    if (config_key->sec_sid != info->sec_sid ||
+> +        sid < info->sid_range.start || sid > info->sid_range.end) {
+>          return false;
+>      }
+> -    trace_smmu_config_cache_inv(sid);
+> +    trace_smmu_config_cache_inv(config_key->sec_sid, sid);
+>      return true;
+>  }
+>  
+> -void smmu_configs_inv_sid_range(SMMUState *s, SMMUSIDRange sid_range)
+> +void smmu_configs_inv_sid_range(SMMUState *s, SMMUSIDRange sid_range,
+> +                                SMMUSecSID sec_sid)
+>  {
+> +    SMMUConfigInvRangeInfo info = {
+> +        .sid_range = sid_range,
+> +        .sec_sid = sec_sid,
+> +    };
+> +
+>      trace_smmu_configs_inv_sid_range(sid_range.start, sid_range.end);
+>      g_hash_table_foreach_remove(s->configs, smmu_hash_remove_by_sid_range,
+> -                                &sid_range);
+> +                                &info);
+>  }
+>  
+>  static gboolean smmu_hash_remove_by_sdev(gpointer key, gpointer value,
+>                                           gpointer user_data)
+>  {
+> -    SMMUConfigKey *config_key = (SMMUConfigKey *)key;
+> -    SMMUDevice *target = (SMMUDevice *)user_data;
+> +    SMMUConfigKey *config_key = key;
+>  
+> -    if (config_key->sdev != target) {
+> +    if (!smmu_config_key_equal(config_key, user_data)) {
+>          return false;
+>      }
+> -    trace_smmu_config_cache_inv(smmu_get_sid(target));
+> +    trace_smmu_config_cache_inv(config_key->sec_sid,
+> +                                smmu_get_sid(config_key->sdev));
+>      return true;
+>  }
+>  
+> -void smmu_configs_inv_sdev(SMMUState *s, SMMUDevice *sdev)
+> +void smmu_configs_inv_sdev(SMMUState *s, SMMUDevice *sdev, SMMUSecSID sec_sid)
+>  {
+> -    g_hash_table_foreach_remove(s->configs, smmu_hash_remove_by_sdev, sdev);
+> +    SMMUConfigKey key = smmu_get_config_key(sdev, sec_sid);
+> +
+> +    g_hash_table_foreach_remove(s->configs, smmu_hash_remove_by_sdev, &key);
+>  }
+>  
+>  void smmu_iotlb_inv_iova(SMMUState *s, int asid, int vmid, dma_addr_t iova,
+> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
+> index e987ec57f56..aae83660b2f 100644
+> --- a/hw/arm/smmuv3.c
+> +++ b/hw/arm/smmuv3.c
+> @@ -998,12 +998,12 @@ static SMMUTransCfg *smmuv3_get_config(SMMUDevice *sdev, SMMUEventInfo *event,
+>      return cfg;
+>  }
+>  
+> -static void smmuv3_flush_config(SMMUDevice *sdev)
+> +static void smmuv3_flush_config(SMMUDevice *sdev, SMMUSecSID sec_sid)
+>  {
+>      SMMUv3State *s = sdev->smmu;
+>      SMMUState *bc = &s->smmu_state;
+>  
+> -    smmu_configs_inv_sdev(bc, sdev);
+> +    smmu_configs_inv_sdev(bc, sdev, sec_sid);
+>  }
+>  
+>  /* Do translation with TLB lookup. */
+> @@ -1484,12 +1484,12 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+>                  break;
+>              }
+>  
+> -            trace_smmuv3_cmdq_cfgi_ste(sid);
+> +            trace_smmuv3_cmdq_cfgi_ste(sec_sid, ssec, sid);
+>              if (!smmuv3_accel_install_ste(s, sdev, sid, errp)) {
+>                  cmd_error = SMMU_CERROR_ILL;
+>                  break;
+>              }
+> -            smmuv3_flush_config(sdev);
+> +            smmuv3_flush_config(sdev, ssec);
+>  
+>              break;
+>          }
+> @@ -1503,12 +1503,13 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+>              sid_range.start = sid & ~mask;
+>              sid_range.end = sid_range.start + mask;
+>  
+> -            trace_smmuv3_cmdq_cfgi_ste_range(sid_range.start, sid_range.end);
+> +            trace_smmuv3_cmdq_cfgi_ste_range(sec_sid, ssec,
+> +                                             sid_range.start, sid_range.end);
+>              if (!smmuv3_accel_install_ste_range(s, &sid_range, errp)) {
+>                  cmd_error = SMMU_CERROR_ILL;
+>                  break;
+>              }
+> -            smmu_configs_inv_sid_range(bs, sid_range);
+> +            smmu_configs_inv_sid_range(bs, sid_range, ssec);
+>              break;
+>          }
+>          case SMMU_CMD_CFGI_CD:
+> @@ -1530,8 +1531,8 @@ static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+>                  break;
+>              }
+>  
+> -            trace_smmuv3_cmdq_cfgi_cd(sid);
+> -            smmuv3_flush_config(sdev);
+> +            trace_smmuv3_cmdq_cfgi_cd(sec_sid, ssec, sid);
+> +            smmuv3_flush_config(sdev, ssec);
+>              if (!smmuv3_accel_issue_inv_cmd(s, &cmd, sdev, errp)) {
+>                  cmd_error = SMMU_CERROR_ILL;
+>                  break;
+> diff --git a/hw/arm/trace-events b/hw/arm/trace-events
+> index 8a14daa9252..8bf81284010 100644
+> --- a/hw/arm/trace-events
+> +++ b/hw/arm/trace-events
+> @@ -24,7 +24,7 @@ smmu_iotlb_inv_vmid(int sec_sid, int vmid) "IOTLB invalidate sec_sid=%d vmid=%d"
+>  smmu_iotlb_inv_vmid_s1(int sec_sid, int vmid) "IOTLB invalidate S1 sec_sid=%d vmid=%d"
+>  smmu_iotlb_inv_iova(int sec_sid, int asid, uint64_t addr) "IOTLB invalidate sec_sid=%d asid=%d addr=0x%"PRIx64
+>  smmu_configs_inv_sid_range(uint32_t start, uint32_t end) "Config cache INV SID range from 0x%x to 0x%x"
+> -smmu_config_cache_inv(uint32_t sid) "Config cache INV for sid=0x%x"
+> +smmu_config_cache_inv(int sec_sid, uint32_t sid) "Config cache INV sec_sid=%d sid=0x%x"
+>  smmu_inv_notifiers_mr(const char *name) "iommu mr=%s"
+>  smmu_iotlb_lookup_hit(int sec_sid, int asid, int vmid, uint64_t addr, uint32_t hit, uint32_t miss, uint32_t p) "IOTLB cache HIT sec_sid=%d asid=%d vmid=%d addr=0x%"PRIx64" hit=%d miss=%d hit rate=%d"
+>  smmu_iotlb_lookup_miss(int sec_sid, int asid, int vmid, uint64_t addr, uint32_t hit, uint32_t miss, uint32_t p) "IOTLB cache MISS sec_sid=%d asid=%d vmid=%d addr=0x%"PRIx64" hit=%d miss=%d hit rate=%d"
+> @@ -52,9 +52,9 @@ smmuv3_translate_success(const char *n, uint16_t sid, uint64_t iova, uint64_t tr
+>  smmuv3_get_cd(uint64_t addr) "CD addr: 0x%"PRIx64
+>  smmuv3_decode_cd(uint32_t oas) "oas=%d"
+>  smmuv3_decode_cd_tt(int i, uint32_t tsz, uint64_t ttb, uint32_t granule_sz, bool had) "TT[%d]:tsz:%d ttb:0x%"PRIx64" granule_sz:%d had:%d"
+> -smmuv3_cmdq_cfgi_ste(int streamid) "streamid= 0x%x"
+> -smmuv3_cmdq_cfgi_ste_range(int start, int end) "start=0x%x - end=0x%x"
+> -smmuv3_cmdq_cfgi_cd(uint32_t sid) "sid=0x%x"
+> +smmuv3_cmdq_cfgi_ste(int sec_sid, int ssec, int streamid) "cmdq_sec_sid=%d ssec=%d streamid=0x%x"
+> +smmuv3_cmdq_cfgi_ste_range(int sec_sid, int ssec, int start, int end) "cmdq_sec_sid=%d ssec=%d start=0x%x - end=0x%x"
+> +smmuv3_cmdq_cfgi_cd(int sec_sid, int ssec, uint32_t sid) "cmdq_sec_sid=%d ssec=%d sid=0x%x"
+>  smmuv3_config_cache_hit(uint32_t sid, uint32_t hits, uint32_t misses, uint32_t perc) "Config cache HIT for sid=0x%x (hits=%d, misses=%d, hit rate=%d)"
+>  smmuv3_config_cache_miss(uint32_t sid, uint32_t hits, uint32_t misses, uint32_t perc) "Config cache MISS for sid=0x%x (hits=%d, misses=%d, hit rate=%d)"
+>  smmuv3_range_inval(int sec_sid, int vmid, int asid, uint64_t addr, uint8_t tg, uint64_t num_pages, uint8_t ttl, bool leaf, int stage) "sec_sid=%d vmid=%d asid=%d addr=0x%"PRIx64" tg=%d num_pages=0x%"PRIx64" ttl=%d leaf=%d stage=%d"
+
 
