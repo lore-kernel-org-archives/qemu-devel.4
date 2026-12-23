@@ -1,100 +1,99 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25521606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7A6A606A31A
 	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 17:05:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wacqVXPc
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IHKXnTJt
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgPlX-000664-NX; Wed, 23 Dec 2026 12:04:41 -0500
+	id 1xgPmT-0006nn-ED; Wed, 23 Dec 2026 12:05:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xgPj7-0003uU-7W
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 12:02:09 -0500
-Received: from mail-oa1-x31.google.com ([2001:4860:4864:20::31])
+ id 1xgPjG-0003zF-K8
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 12:02:20 -0500
+Received: from mail-oi1-x22e.google.com ([2607:f8b0:4864:20::22e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xgPj0-0005xK-V9
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 12:02:06 -0500
-Received: by mail-oa1-x31.google.com with SMTP id
- 586e51a60fabf-48ed188ee81so1169627fac.1
- for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 09:02:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798045321; cv=none;
+ id 1xgPjC-0006Sa-Nx
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 12:02:17 -0500
+Received: by mail-oi1-x22e.google.com with SMTP id
+ 5614622812f47-5864cc3a8beso1207512b6e.1
+ for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 09:02:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798045334; cv=none;
  d=google.com; s=arc-20260327;
- b=LI4JlCW+6PZS3MYHQmMwX6jPUPQyzHIO+gsHDKhOXR+k3HAfBQSHrH1gRc4XSwMoZw
- ax622FvSb/PLFo8uiJgxUJRo12sg9SY4N52BQCpVwcPyx5tM7m6Nl8Uh9e5zaixAPJ0H
- guwSmiXxG07K3IkfVAEDASa3j3RHiDUvdaAbhvG7fgmQ+yU/FzKTODUcgkmNgD/so15k
- TqFTZFdOW9b2sxigZUHjW2P0b6FwD9df+wz+3gDBnh3s0H9edRRHcwZX/XkJLr84fRU0
- rkLhJecU/KtZpBa3LE3s7ES3Zh/Uh3JknYP9Ua/kXKfQ8IXj8CS5qZH0NmOZFyaDGpGF
- HGHg==
+ b=Vfrim9NOkm55FwUruBQYx+mXTMqC6eLnhJdnGU2B1nMykbkJUjZt6VN6MdGYMBBJXK
+ jS4Vsy4yk4p1E6IjmWXJILgIRQSCeVtLtuHHyhm+l7HXf/uLbCtIvFHMYDONQObGWQyt
+ 6o+gCC2JbibCvjvlh5gAyt0tHsEvJdC0mgshxa6Ui5wiNR7kzxMt2AGxcJDbY0D2qD2D
+ v7ymUsCjGSV3XZQDqQQSWt361hR3+crEBZdA6fwsBxenHVF3t1cNsYRtXA9bIso5/GGr
+ dAPQjECLe2YfCz1jniz2irr9Ivu44YBLVWbjlksUccbG596c+O/vgoHAlNpKCY6LMuwX
+ w4ag==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
- bh=txRgicRcs46qtTP+MmB6dmLqHjZNuB4RSehfWhzZn+U=;
+ bh=TKg1BMXiIMAtObxG+7SbfnAgHjx29a/JgdvNWD3s/LM=;
  fh=/lSRyL5j7O2mVhz9wwvRMq4ZREHqRMk9c2qbr85O+TI=;
- b=mpiIBPlm51nJZtL1gLiihYIEFrICwSXgQLy6gCG3uoTdc3UCRaO5hrONWWqvej+sQu
- WxbfFp/CN2y9PHlXbaBUNPUgU4YBUyoBVe2yLMwbkzRR49TCoJax44LwIHWQbwagusYt
- Drqx/b2eBzn1OhxTMUpw4mGzvlVYN2ysrVszgMMg1nohRDRHWp/tuKdR7zrxZxdlmWD0
- 3s9XN4U73rB0nMvyLjljPODnWDoUCLbpYZpIfHRBfrUnbm6WZTY/DZ1pWv1pDa8MAXDk
- /wdT+TO76c7RKUbzlFmMWVTtddJ/fRFlmeDjGmcFqjw5nndFrhCkEFcWRfC1yKPv7y//
- kHgg==; darn=nongnu.org
+ b=E2F5JKlRf69iJzqNxVBBdrLp008i17e0y0KEDmKgj8I5iz/MGI3+Q6tUiYoZjCL54L
+ zNYMXXbaw69PYTTLSb76dQAjK5U1ISuPtImdZiEm4+cJxC3QkACY2olOHe+y84IzwK/W
+ FDUxGErYCnLhHzjYUFO3t0j9cOroinG9ydbUZT3G7MTcLelm7iZ2Lnh+s0+4RSGmjeE2
+ 0Chw5oaLqRDAKDNrI1YaUhqV8u9q2czdODhV5b7/ihFhIQ3EvzgIU4OzeWlyzIwimeQY
+ 0liMRbbPLpYu1PKzc/qzsrfoAWnYgysLMUb6UWbZ7YCFd5c8zH2nIIVTEjpUV6+yiASN
+ mx5w==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798045321; x=1798650121; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1798045334; x=1798650134; darn=nongnu.org;
  h=content-type:cc:to:subject:message-id:date:from:mime-version:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=txRgicRcs46qtTP+MmB6dmLqHjZNuB4RSehfWhzZn+U=;
- b=wacqVXPcELH3Zi33xFw8LA1Ld9D4SMBXKL1oMupI74LTvQkVg3MGylUmYGUKLPYKws
- Oq1lcUKkUwEbpWv8qCaC8ABIZ5A6zVqQkdLCbzekW/4BZ0mZ9Sy7pJWBX4kfzTPPKYvB
- 3MRiV590AA97AS3SmdAKRQLUOP2uWg1V2On1UKWDBD/tdtRI/Q/iu6Klw2ksyPbWOR1g
- 275/xJc93/Y+/DrXQUcNVk37RxM9k9HB7J6IW9Hj1uMPlvVJJY3RPedHLtRUqoNq/0wC
- rtWnKItRSwIYA9+UDK8CQ9lycRhBbYbX+hvWnoadsYAuLbMC6TCaShAc0iJaCqnwEQ/5
- 5clA==
+ bh=TKg1BMXiIMAtObxG+7SbfnAgHjx29a/JgdvNWD3s/LM=;
+ b=IHKXnTJtU9ze8mPZrxF66OJDH1CJyft6VN89DeE9+peaoU5sDvBnyCAeTaqetAW/Vu
+ LwGmDHchzQNIep62WRhQHyGqdHQbpqzHqF4ztDyLR6tL8+HYtP/se+GJMYshVP87TZ+n
+ BL2Q3nnUhjcvDpeXvh730LMNsaddnoZ/7JJtUCn83IgLWsvbmad99szZ4QRjon10zQHt
+ DvYqaQ6zIRN9t9ASvoVsE1KLDgAgVILt34eU5FGirqgGVx3ywAPG2gwfw2+7vHCqkahv
+ PQWPsWJNgXdLkBUSbMvedSolpQtxUMSYtAVBXzOAM+Cig23m7xmk9wT3pmzDbldliSWb
+ CvJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798045321; x=1798650121;
+ d=1e100.net; s=20260707; t=1798045334; x=1798650134;
  h=content-type:cc:to:subject:message-id:date:from:mime-version
  :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=txRgicRcs46qtTP+MmB6dmLqHjZNuB4RSehfWhzZn+U=;
- b=0UgdjRVOqwM1oUwZNXCCjiaFRXYX0v7OnbDmUTrQSguUtPBl1itOfnilEo79bVcmni
- p3PfWaZw6S/stJRak0A8/S8rdstO/D2S5J6RnQ0i4Cj2oW5rZQOIE3VFPqqtSDR8o0sz
- Y1Wm4fOSQ1x/iuxfPw4ZtVyTHACOGwkc0SnWLtVmGUFm4Lgx14b5cBKuw+q5PnmpG2U+
- 8ZpYadxyvX7d1YqlwCIdBHjraQcm5bQsku7L4E5AuEVM/cBQR5e8vyUGB8an6NkEjm/i
- hMOMyrlyCxRw+R6TaHCx/F/TU00JW4rkuELq5G6WCAK/aWdBTHPsOLDuZOshdRzFVqGF
- Yb6g==
-X-Gm-Message-State: AB4q+uFe0KdcwxcXIS/Qwy8N24q2DlvuhWGRZSb4Qp6StP79t3wZJnK7
- doxEtpWEz/ntQ8bf94u+3ULoSOpILoGC8Tl6M4w9IyfSOjbgfWq6zSwIL9B0uvmGeTye8l3cmPY
- UhhbwvBrKKFusQv8ROy/1Jwb9YfAcBgT4wbWj
-X-Gm-Gg: AZFdTZfb0XBXSiuR0eoERLqIc/W9b+JA9pcKqmpyuQYesPGcRxCjvzu+aHJoyg/OdmF
- 9uceID3Tn4wVNSY95NtatZE/cTcefOaSSJA914reO+xPn4Pr2BndTEcCyPdd6yfEPrV5GUTxk10
- wRbywR8nJ284nwzzFGhLWQp+gEd+DeJTT1Thj5H09vIElG2FpT/yZHk3J0vscHqzjphKDesm0kj
- l3Ox4bGIPzYo+ceXtjceU7s/gZVt15xy0tUnQ9mU3XVbB1Nqu2DocP/Doo3l8c4pHpX+RK0kScH
- c+ULlUtr9Op39oAnNpucKvsT3GA6GMsDMd1W7nMihYur5TGWDlk6vc/atdnQp/EPg81vFLVOWjs
- bhf1WGJ7NVhL4pfVOxxP04MOPBWFSScFw++v1Kdi+5l44wniQGtbmRFz9sfnhKMP+ZIVGvIJdzw
- S+v+kUMQ==
-X-Received: by 2002:a05:6808:150b:b0:53b:f634:83b2 with SMTP id
- 5614622812f47-589975a8f40mr4748062b6e.0.1798045320968; Wed, 23 Dec 2026
- 09:02:00 -0800 (PST)
+ bh=TKg1BMXiIMAtObxG+7SbfnAgHjx29a/JgdvNWD3s/LM=;
+ b=zEvEh06WnQcr5P+yCp4gInXMknfjq0a3m1Ynxs3Yw6yAAidibQwfslylNf0KICIcW9
+ 0ZJwUvsT8bZ53sm57sdyqau1EDg0VBiCOL9ktQzeDTcoBVIDf4LRkYx/vnAI6HeEzRU2
+ jYMbghCnSQRmArDa8hn/17wCrDAbAFvw9QBKMndxd68dg+FW/yNIkPv+46kGGMSmWbu7
+ 8kv+IpO31Mqkci9/OmyYH5PWbA7BYozh5QyCIrYDhskAADswjBnoOrIBlsR2vCC0gqYo
+ x4Swywn+0sUOEPiEPfGwB9RIf/NncMVFcag783xK+MVpIl3QIvlF4hJphsgNZytXTaew
+ LNDg==
+X-Gm-Message-State: AB4q+uExtSaamrYOasJZJfFfFrA7rQq/WFEz0mO4CNRPmyJs9cZReh9u
+ rgkjGkDcgxI2YgJRJuUP6lQdvW0UAtWCffc856qgTKTKKjZFGSdHnEJIobPRjDr34refQEhwgn6
+ WNpZm2AyYb84PX1yGxxosCWX73C7KPKyITbqE
+X-Gm-Gg: AZFdTZfccxCi+GtWImLy3MBxyHZRU2fMK2pg4ZvdNALLNoxr+ytA5pN9GSVUocxSkGz
+ jsdELNLNY/LX/gN3ijZenSnICKwGXXFRcIYxKQFjg2rjGM7J6hkXBJ5tqUt9TAAnyOZ1cR1gsol
+ 0/Xwcr0wNjrxc0euEFMWt1bdt3SjoWolstz0+Y42tZ7yMMtuAIXS0s5+hs+RjlTAYHKce7a92CH
+ SNjG7iB61hsXGrwvrbmIJc9vo8zdeNS2NoTPmAyqqFNdGKeS/NppPp09gQaApAbahmVRY/k9Wr7
+ WTVhb9MW72cAFdWG6Yaki3v2AgBcesOemHiR+EdXWQU4V6/WZ3GyVNFb990VcrD7vJ3PUg1ajq9
+ ACl3HwIrXRNtFAJf6V7v+2nKLP/oNKrXVQl2p5Y/BnOXVa6ASswm67R3rZho=
+X-Received: by 2002:a05:6808:5198:b0:583:50ec:bee1 with SMTP id
+ 5614622812f47-589a2727c15mr5101864b6e.21.1798045333483; Wed, 23 Dec 2026
+ 09:02:13 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 From: TAKANO Mitsuhiro <takano32@gmail.com>
-Date: Thu, 24 Dec 2026 02:01:49 +0900
-X-Gm-Features: Aa3M54qwwCamKe1k1slY-BpajdefwMQ1zzugDj0DqbCnMTVx4CgxXWaVSBUmGo0
-Message-ID: <CAG8L8SqYRaBL=b4t0E5iJSWP3CPZJLGZtKYgV=EJhicni=xGkQ@mail.gmail.com>
-Subject: [PATCH 08/12] linux-user: limit the address buffer to a
- sockaddr_storage
+Date: Thu, 24 Dec 2026 02:02:01 +0900
+X-Gm-Features: Aa3M54qdw_YCKXf9T-nYGnYxbOem-QRzU7tAwpN8HyUilpOASjrZ_uOYFkkoJuc
+Message-ID: <CAG8L8Sq1YGqfj-Xbo=ZoZ_FkBt_8z3O0_y9xT16dUTFjwva2jQ@mail.gmail.com>
+Subject: [PATCH 11/12] linux-user: validate the fd for a zero-length
+ readv/writev
 To: qemu-devel@nongnu.org
 Cc: Helge Deller <deller@gmx.de>, Laurent Vivier <laurent@vivier.eu>, 
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  =?UTF-8?B?QWxleCBCZW5uw6ll?= <alex.bennee@linaro.org>, 
  Richard Henderson <richard.henderson@linaro.org>,
  Michael Tokarev <mjt@tls.msk.ru>, qemu-stable@nongnu.org
-Content-Type: multipart/alternative; boundary="000000000000a57e490663500ce4"
-Received-SPF: pass client-ip=2001:4860:4864:20::31;
- envelope-from=takano32@gmail.com; helo=mail-oa1-x31.google.com
+Content-Type: multipart/alternative; boundary="0000000000006476f00663500d71"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::22e;
+ envelope-from=takano32@gmail.com; helo=mail-oi1-x22e.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -102,7 +101,7 @@ X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HTML_MESSAGE=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -122,312 +121,187 @@ X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---000000000000a57e490663500ce4
+--0000000000006476f00663500d71
 Content-Type: text/plain; charset="UTF-8"
 
-do_accept4(), do_getpeername(), do_getsockname() and do_recvfrom()
-allocate the guest's addrlen bytes on the stack, so a large addrlen
-crashes QEMU.  The kernel never returns an address longer than struct
-sockaddr_storage, so allocate at most that much; the length reported
-back to the guest stays the full one, as in move_addr_to_user().
+lock_iovec() returns NULL with errno left at zero when the vector count
+is zero, and the readv/writev family turns that into a successful return
+without ever entering the kernel.  The kernel checks the file descriptor
+before it looks at the vector, so a read from a write-only descriptor
+fails with EBADF even when iovcnt is zero, while qemu-user reports
+success:
 
-AI-used-for: code, tests
+    fd = open("/dev/null", O_WRONLY);
+    readv(fd, NULL, 0);     /* kernel: -1 EBADF, qemu-user: 0 */
+
+errno cannot be set in lock_iovec() instead: an empty vector is a
+successful no-op on a usable descriptor and only the descriptor decides,
+so the syscall has to be issued for the host to answer.  Return a shared
+empty vector, which is never dereferenced and which unlock_iovec() leaves
+alone, so that every caller reaches the host.
+
+This covers readv, writev, preadv, pwritev, preadv2, pwritev2, vmsplice
+and recvmsg, which all share lock_iovec(); sendmsg already issued the
+syscall for a zero-length vector.
+
+Fixes: f287b2c2d4d2 ("linux-user: Perform more checks on iovec lists")
+
 Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 ---
- linux-user/syscall.c                      | 19 +++++-----
- tests/tcg/multiarch/linux/linux-big-len.c | 43 +++++++++++++++++++++++
- tests/tcg/multiarch/meson.build           |  1 +
- 3 files changed, 52 insertions(+), 11 deletions(-)
- create mode 100644 tests/tcg/multiarch/linux/linux-big-len.c
+ linux-user/syscall.c | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
 diff --git a/linux-user/syscall.c b/linux-user/syscall.c
-index fd07a8efce..763925c4ae 100644
+index 5542c40bc0..9bb9c70783 100644
 --- a/linux-user/syscall.c
 +++ b/linux-user/syscall.c
-@@ -3566,9 +3566,8 @@ static abi_long do_accept4(int fd, abi_ulong
-target_addr,
-         return -TARGET_EFAULT;
-     }
+@@ -3089,6 +3089,13 @@ static void target_to_host_low_high(abi_ulong tlow,
+     *hhigh = (off >> HOST_LONG_BITS / 2) >> HOST_LONG_BITS / 2;
+ }
 
--    addr = alloca(addrlen);
--
--    ret_addrlen = addrlen;
-+    ret_addrlen = MIN(addrlen, sizeof(struct sockaddr_storage));
-+    addr = alloca(ret_addrlen);
-     ret = get_errno(safe_accept4(fd, addr, &ret_addrlen, host_flags));
-     if (!is_error(ret)) {
-         host_to_target_sockaddr(target_addr, addr, MIN(addrlen,
-ret_addrlen));
-@@ -3598,9 +3597,8 @@ static abi_long do_getpeername(int fd, abi_ulong
-target_addr,
-         return -TARGET_EFAULT;
-     }
-
--    addr = alloca(addrlen);
--
--    ret_addrlen = addrlen;
-+    ret_addrlen = MIN(addrlen, sizeof(struct sockaddr_storage));
-+    addr = alloca(ret_addrlen);
-     ret = get_errno(getpeername(fd, addr, &ret_addrlen));
-     if (!is_error(ret)) {
-         host_to_target_sockaddr(target_addr, addr, MIN(addrlen,
-ret_addrlen));
-@@ -3630,9 +3628,8 @@ static abi_long do_getsockname(int fd, abi_ulong
-target_addr,
-         return -TARGET_EFAULT;
-     }
-
--    addr = alloca(addrlen);
--
--    ret_addrlen = addrlen;
-+    ret_addrlen = MIN(addrlen, sizeof(struct sockaddr_storage));
-+    addr = alloca(ret_addrlen);
-     ret = get_errno(getsockname(fd, addr, &ret_addrlen));
-     if (!is_error(ret)) {
-         host_to_target_sockaddr(target_addr, addr, MIN(addrlen,
-ret_addrlen));
-@@ -3739,8 +3736,8 @@ static abi_long do_recvfrom(int fd, abi_ulong msg,
-size_t len, int flags,
-             ret = -TARGET_EINVAL;
-             goto fail;
-         }
--        addr = alloca(addrlen);
--        ret_addrlen = addrlen;
-+        ret_addrlen = MIN(addrlen, sizeof(struct sockaddr_storage));
-+        addr = alloca(ret_addrlen);
-         ret = get_errno(safe_recvfrom(fd, host_msg, len, flags,
-                                       addr, &ret_addrlen));
-     } else {
-diff --git a/tests/tcg/multiarch/linux/linux-big-len.c
-b/tests/tcg/multiarch/linux/linux-big-len.c
-new file mode 100644
-index 0000000000..d0c9019b43
---- /dev/null
-+++ b/tests/tcg/multiarch/linux/linux-big-len.c
-@@ -0,0 +1,43 @@
 +/*
-+ * Test syscalls that take a buffer length from the guest with very
-+ * large lengths.
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
++ * A zero-length vector is handed to the host so that the syscall is still
++ * issued: the kernel validates the file descriptor before it looks at the
++ * vector.  Nothing is ever written to it.
 + */
-+#include <assert.h>
-+#include <errno.h>
-+#include <stdlib.h>
-+#include <sys/mman.h>
-+#include <sys/socket.h>
-+#include <unistd.h>
++static struct iovec empty_iovec;
 +
-+#define BIG_LEN (16 * 1024 * 1024)
-+
-+static void test_sockaddr_len(void *buf)
-+{
-+    socklen_t len;
-+    char c;
-+    int sv[2];
-+
-+    assert(socketpair(AF_UNIX, SOCK_DGRAM, 0, sv) == 0);
-+    len = BIG_LEN;
-+    assert(getsockname(sv[0], buf, &len) == 0);
-+    len = BIG_LEN;
-+    assert(getpeername(sv[0], buf, &len) == 0);
-+    len = BIG_LEN;
-+    assert(recvfrom(sv[0], &c, 1, MSG_DONTWAIT, buf, &len) == -1);
-+    assert(errno == EAGAIN);
-+    close(sv[0]);
-+    close(sv[1]);
-+}
-+
-+int main(void)
-+{
-+    void *buf;
-+
-+    buf = mmap(NULL, BIG_LEN, PROT_READ | PROT_WRITE,
-+               MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+    assert(buf != MAP_FAILED);
-+    test_sockaddr_len(buf);
-+    return EXIT_SUCCESS;
-+}
-diff --git a/tests/tcg/multiarch/meson.build
-b/tests/tcg/multiarch/meson.build
-index f855d8cd99..946b77685f 100644
---- a/tests/tcg/multiarch/meson.build
-+++ b/tests/tcg/multiarch/meson.build
-@@ -51,6 +51,7 @@ tests += {
-   multiarch/'test-xpage-chain.c': {'cflags': ['-lpthread']},
-   multiarch/'testthread.c': {'cflags': ['-lpthread']},
-   multiarch/'threadcount.c': {'cflags': ['-lpthread']},
-+  multiarch/'linux/linux-big-len.c': {},
-   multiarch/'linux/linux-kill-blocked.c': {},
-   multiarch/'linux/linux-msgrcv.c': {},
-   multiarch/'vma-pthread.c': {'cflags': ['-lpthread']},
+ static struct iovec *lock_iovec(int type, abi_ulong target_addr,
+                                 abi_ulong count, int copy)
+ {
+@@ -3100,8 +3107,13 @@ static struct iovec *lock_iovec(int type, abi_ulong
+target_addr,
+     bool bad_address = false;
+
+     if (count == 0) {
+-        errno = 0;
+-        return NULL;
++        /*
++         * There is nothing to lock, but returning an error would skip the
++         * syscall: readv(fd, NULL, 0) on a write-only descriptor fails
+with
++         * EBADF in the kernel, and succeeds when the descriptor is fine,
+so
++         * only the host syscall can produce the right answer.
++         */
++        return &empty_iovec;
+     }
+     if (count > IOV_MAX) {
+         errno = EINVAL;
+@@ -3197,7 +3209,9 @@ static void unlock_iovec(struct iovec *vec, abi_ulong
+target_addr,
+         unlock_user(target_vec, target_addr, 0);
+     }
+
+-    g_free(vec);
++    if (vec != &empty_iovec) {
++        g_free(vec);
++    }
+ }
+
+ static inline int target_to_host_sock_type(int *type)
 
 TAKANO Mitsuhiro <takano32@gmail.com>
 
---000000000000a57e490663500ce4
+--0000000000006476f00663500d71
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"auto">do_accept4(), do_getpeername(), do_getsockname() and do_r=
-ecvfrom()<br>
-allocate the guest&#39;s addrlen bytes on the stack, so a large addrlen<br>
-crashes QEMU.=C2=A0 The kernel never returns an address longer than struct<=
-br>
-sockaddr_storage, so allocate at most that much; the length reported<br>
-back to the guest stays the full one, as in move_addr_to_user().<br>
+<div dir=3D"auto">lock_iovec() returns NULL with errno left at zero when th=
+e vector count<br>
+is zero, and the readv/writev family turns that into a successful return<br=
+>
+without ever entering the kernel.=C2=A0 The kernel checks the file descript=
+or<br>
+before it looks at the vector, so a read from a write-only descriptor<br>
+fails with EBADF even when iovcnt is zero, while qemu-user reports<br>
+success:<br>
 <br>
-AI-used-for: code, tests<br>
+=C2=A0 =C2=A0 fd =3D open(&quot;/dev/null&quot;, O_WRONLY);<br>
+=C2=A0 =C2=A0 readv(fd, NULL, 0);=C2=A0 =C2=A0 =C2=A0/* kernel: -1 EBADF, q=
+emu-user: 0 */<br>
+<br>
+errno cannot be set in lock_iovec() instead: an empty vector is a<br>
+successful no-op on a usable descriptor and only the descriptor decides,<br=
+>
+so the syscall has to be issued for the host to answer.=C2=A0 Return a shar=
+ed<br>
+empty vector, which is never dereferenced and which unlock_iovec() leaves<b=
+r>
+alone, so that every caller reaches the host.<br>
+<br>
+This covers readv, writev, preadv, pwritev, preadv2, pwritev2, vmsplice<br>
+and recvmsg, which all share lock_iovec(); sendmsg already issued the<br>
+syscall for a zero-length vector.<br>
+<br>
+Fixes: f287b2c2d4d2 (&quot;linux-user: Perform more checks on iovec lists&q=
+uot;)<br>
+<br>
 Signed-off-by: TAKANO Mitsuhiro &lt;<a href=3D"mailto:takano32@gmail.com" t=
 arget=3D"_blank" rel=3D"noreferrer">takano32@gmail.com</a>&gt;<br>
 ---<br>
-=C2=A0linux-user/syscall.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 | 19 +++++-----<br>
-=C2=A0tests/tcg/multiarch/linux/linux-big-len.c | 43 ++++++++++++++++++++++=
-+<br>
-=C2=A0tests/tcg/multiarch/meson.build=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0|=C2=A0 1 +<br>
-=C2=A03 files changed, 52 insertions(+), 11 deletions(-)<br>
-=C2=A0create mode 100644 tests/tcg/multiarch/linux/linux-big-len.c<br>
+=C2=A0linux-user/syscall.c | 20 +++++++++++++++++---<br>
+=C2=A01 file changed, 17 insertions(+), 3 deletions(-)<br>
 <br>
 diff --git a/linux-user/syscall.c b/linux-user/syscall.c<br>
-index fd07a8efce..763925c4ae 100644<br>
+index 5542c40bc0..9bb9c70783 100644<br>
 --- a/linux-user/syscall.c<br>
 +++ b/linux-user/syscall.c<br>
-@@ -3566,9 +3566,8 @@ static abi_long do_accept4(int fd, abi_ulong target_a=
-ddr,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return -TARGET_EFAULT;<br>
-=C2=A0 =C2=A0 =C2=A0}<br>
+@@ -3089,6 +3089,13 @@ static void target_to_host_low_high(abi_ulong tlow,<=
+br>
+=C2=A0 =C2=A0 =C2=A0*hhigh =3D (off &gt;&gt; HOST_LONG_BITS / 2) &gt;&gt; H=
+OST_LONG_BITS / 2;<br>
+=C2=A0}<br>
 <br>
--=C2=A0 =C2=A0 addr =3D alloca(addrlen);<br>
--<br>
--=C2=A0 =C2=A0 ret_addrlen =3D addrlen;<br>
-+=C2=A0 =C2=A0 ret_addrlen =3D MIN(addrlen, sizeof(struct sockaddr_storage)=
-);<br>
-+=C2=A0 =C2=A0 addr =3D alloca(ret_addrlen);<br>
-=C2=A0 =C2=A0 =C2=A0ret =3D get_errno(safe_accept4(fd, addr, &amp;ret_addrl=
-en, host_flags));<br>
-=C2=A0 =C2=A0 =C2=A0if (!is_error(ret)) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0host_to_target_sockaddr(target_addr, addr=
-, MIN(addrlen, ret_addrlen));<br>
-@@ -3598,9 +3597,8 @@ static abi_long do_getpeername(int fd, abi_ulong targ=
-et_addr,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return -TARGET_EFAULT;<br>
-=C2=A0 =C2=A0 =C2=A0}<br>
-<br>
--=C2=A0 =C2=A0 addr =3D alloca(addrlen);<br>
--<br>
--=C2=A0 =C2=A0 ret_addrlen =3D addrlen;<br>
-+=C2=A0 =C2=A0 ret_addrlen =3D MIN(addrlen, sizeof(struct sockaddr_storage)=
-);<br>
-+=C2=A0 =C2=A0 addr =3D alloca(ret_addrlen);<br>
-=C2=A0 =C2=A0 =C2=A0ret =3D get_errno(getpeername(fd, addr, &amp;ret_addrle=
-n));<br>
-=C2=A0 =C2=A0 =C2=A0if (!is_error(ret)) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0host_to_target_sockaddr(target_addr, addr=
-, MIN(addrlen, ret_addrlen));<br>
-@@ -3630,9 +3628,8 @@ static abi_long do_getsockname(int fd, abi_ulong targ=
-et_addr,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return -TARGET_EFAULT;<br>
-=C2=A0 =C2=A0 =C2=A0}<br>
-<br>
--=C2=A0 =C2=A0 addr =3D alloca(addrlen);<br>
--<br>
--=C2=A0 =C2=A0 ret_addrlen =3D addrlen;<br>
-+=C2=A0 =C2=A0 ret_addrlen =3D MIN(addrlen, sizeof(struct sockaddr_storage)=
-);<br>
-+=C2=A0 =C2=A0 addr =3D alloca(ret_addrlen);<br>
-=C2=A0 =C2=A0 =C2=A0ret =3D get_errno(getsockname(fd, addr, &amp;ret_addrle=
-n));<br>
-=C2=A0 =C2=A0 =C2=A0if (!is_error(ret)) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0host_to_target_sockaddr(target_addr, addr=
-, MIN(addrlen, ret_addrlen));<br>
-@@ -3739,8 +3736,8 @@ static abi_long do_recvfrom(int fd, abi_ulong msg, si=
-ze_t len, int flags,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0ret =3D -TARGET_EINVAL;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0goto fail;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 addr =3D alloca(addrlen);<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 ret_addrlen =3D addrlen;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 ret_addrlen =3D MIN(addrlen, sizeof(struct soc=
-kaddr_storage));<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 addr =3D alloca(ret_addrlen);<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0ret =3D get_errno(safe_recvfrom(fd, host_=
-msg, len, flags,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0addr, &am=
-p;ret_addrlen));<br>
-=C2=A0 =C2=A0 =C2=A0} else {<br>
-diff --git a/tests/tcg/multiarch/linux/linux-big-len.c b/tests/tcg/multiarc=
-h/linux/linux-big-len.c<br>
-new file mode 100644<br>
-index 0000000000..d0c9019b43<br>
---- /dev/null<br>
-+++ b/tests/tcg/multiarch/linux/linux-big-len.c<br>
-@@ -0,0 +1,43 @@<br>
 +/*<br>
-+ * Test syscalls that take a buffer length from the guest with very<br>
-+ * large lengths.<br>
-+ *<br>
-+ * SPDX-License-Identifier: GPL-2.0-or-later<br>
++ * A zero-length vector is handed to the host so that the syscall is still=
+<br>
++ * issued: the kernel validates the file descriptor before it looks at the=
+<br>
++ * vector.=C2=A0 Nothing is ever written to it.<br>
 + */<br>
-+#include &lt;assert.h&gt;<br>
-+#include &lt;errno.h&gt;<br>
-+#include &lt;stdlib.h&gt;<br>
-+#include &lt;sys/mman.h&gt;<br>
-+#include &lt;sys/socket.h&gt;<br>
-+#include &lt;unistd.h&gt;<br>
++static struct iovec empty_iovec;<br>
 +<br>
-+#define BIG_LEN (16 * 1024 * 1024)<br>
-+<br>
-+static void test_sockaddr_len(void *buf)<br>
-+{<br>
-+=C2=A0 =C2=A0 socklen_t len;<br>
-+=C2=A0 =C2=A0 char c;<br>
-+=C2=A0 =C2=A0 int sv[2];<br>
-+<br>
-+=C2=A0 =C2=A0 assert(socketpair(AF_UNIX, SOCK_DGRAM, 0, sv) =3D=3D 0);<br>
-+=C2=A0 =C2=A0 len =3D BIG_LEN;<br>
-+=C2=A0 =C2=A0 assert(getsockname(sv[0], buf, &amp;len) =3D=3D 0);<br>
-+=C2=A0 =C2=A0 len =3D BIG_LEN;<br>
-+=C2=A0 =C2=A0 assert(getpeername(sv[0], buf, &amp;len) =3D=3D 0);<br>
-+=C2=A0 =C2=A0 len =3D BIG_LEN;<br>
-+=C2=A0 =C2=A0 assert(recvfrom(sv[0], &amp;c, 1, MSG_DONTWAIT, buf, &amp;le=
-n) =3D=3D -1);<br>
-+=C2=A0 =C2=A0 assert(errno =3D=3D EAGAIN);<br>
-+=C2=A0 =C2=A0 close(sv[0]);<br>
-+=C2=A0 =C2=A0 close(sv[1]);<br>
-+}<br>
-+<br>
-+int main(void)<br>
-+{<br>
-+=C2=A0 =C2=A0 void *buf;<br>
-+<br>
-+=C2=A0 =C2=A0 buf =3D mmap(NULL, BIG_LEN, PROT_READ | PROT_WRITE,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0MAP_PRIVATE | MAP_A=
-NONYMOUS, -1, 0);<br>
-+=C2=A0 =C2=A0 assert(buf !=3D MAP_FAILED);<br>
-+=C2=A0 =C2=A0 test_sockaddr_len(buf);<br>
-+=C2=A0 =C2=A0 return EXIT_SUCCESS;<br>
-+}<br>
-diff --git a/tests/tcg/multiarch/meson.build b/tests/tcg/multiarch/meson.bu=
-ild<br>
-index f855d8cd99..946b77685f 100644<br>
---- a/tests/tcg/multiarch/meson.build<br>
-+++ b/tests/tcg/multiarch/meson.build<br>
-@@ -51,6 +51,7 @@ tests +=3D {<br>
-=C2=A0 =C2=A0multiarch/&#39;test-xpage-chain.c&#39;: {&#39;cflags&#39;: [&#=
-39;-lpthread&#39;]},<br>
-=C2=A0 =C2=A0multiarch/&#39;testthread.c&#39;: {&#39;cflags&#39;: [&#39;-lp=
-thread&#39;]},<br>
-=C2=A0 =C2=A0multiarch/&#39;threadcount.c&#39;: {&#39;cflags&#39;: [&#39;-l=
-pthread&#39;]},<br>
-+=C2=A0 multiarch/&#39;linux/linux-big-len.c&#39;: {},<br>
-=C2=A0 =C2=A0multiarch/&#39;linux/linux-kill-blocked.c&#39;: {},<br>
-=C2=A0 =C2=A0multiarch/&#39;linux/linux-msgrcv.c&#39;: {},<br>
-=C2=A0 =C2=A0multiarch/&#39;vma-pthread.c&#39;: {&#39;cflags&#39;: [&#39;-l=
-pthread&#39;]},<br><br><div data-smartmail=3D"gmail_signature">TAKANO Mitsu=
-hiro &lt;<a href=3D"mailto:takano32@gmail.com" target=3D"_blank">takano32@g=
-mail.com</a>&gt;</div></div>
+=C2=A0static struct iovec *lock_iovec(int type, abi_ulong target_addr,<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0abi_ulong count, int copy)<br>
+=C2=A0{<br>
+@@ -3100,8 +3107,13 @@ static struct iovec *lock_iovec(int type, abi_ulong =
+target_addr,<br>
+=C2=A0 =C2=A0 =C2=A0bool bad_address =3D false;<br>
+<br>
+=C2=A0 =C2=A0 =C2=A0if (count =3D=3D 0) {<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 errno =3D 0;<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 return NULL;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 /*<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* There is nothing to lock, but returnin=
+g an error would skip the<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* syscall: readv(fd, NULL, 0) on a write=
+-only descriptor fails with<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* EBADF in the kernel, and succeeds when=
+ the descriptor is fine, so<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* only the host syscall can produce the =
+right answer.<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*/<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 return &amp;empty_iovec;<br>
+=C2=A0 =C2=A0 =C2=A0}<br>
+=C2=A0 =C2=A0 =C2=A0if (count &gt; IOV_MAX) {<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0errno =3D EINVAL;<br>
+@@ -3197,7 +3209,9 @@ static void unlock_iovec(struct iovec *vec, abi_ulong=
+ target_addr,<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0unlock_user(target_vec, target_addr, 0);<=
+br>
+=C2=A0 =C2=A0 =C2=A0}<br>
+<br>
+-=C2=A0 =C2=A0 g_free(vec);<br>
++=C2=A0 =C2=A0 if (vec !=3D &amp;empty_iovec) {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 g_free(vec);<br>
++=C2=A0 =C2=A0 }<br>
+=C2=A0}<br>
+<br>
+=C2=A0static inline int target_to_host_sock_type(int *type)<br><br><div dat=
+a-smartmail=3D"gmail_signature">TAKANO Mitsuhiro &lt;<a href=3D"mailto:taka=
+no32@gmail.com" target=3D"_blank">takano32@gmail.com</a>&gt;</div></div>
 
---000000000000a57e490663500ce4--
+--0000000000006476f00663500d71--
 
