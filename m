@@ -1,39 +1,39 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27837606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:33:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF6AF606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:34:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=ePrpYv18
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=KmsHj8cW
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgJdz-0001j1-EL; Wed, 23 Dec 2026 05:32:27 -0500
+	id 1xgJds-0001Hi-Cw; Wed, 23 Dec 2026 05:32:20 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgJdy-0001ew-26
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:32:26 -0500
-Received: from msg-4.mailo.com ([213.182.54.15] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgJdq-0001AH-6c
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:32:18 -0500
+Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgJdw-0004MR-9v
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:32:25 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgJdo-0003J7-Cb
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:32:17 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798021942; bh=tVbdOqww8gQMcI1H/467+ZO6HD4mOI7EBbEhANWuzUI=;
+ t=1798021935; bh=kJsPczpnqLsxIn36BYbSC3X1dQeuVGtbAegncS/SZOs=;
  h=X-EA-Auth:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=ePrpYv18wkvIbzl5uxIOenUgSypJHJzxcOaxJEn2q5wFOEGPFWHrz6AswWOAPT3x3
- 3u8BvwR697mXksmwRRH0yANXdkD+KP2d1OSMHFIaXXWy4BUnn101Go397VMUuECblg
- +1gO0d48A90QF1vCD2gsCEPHdCjc+ZAkqhqUX39k=
-Received: by be1-7.in.mailobj.net [192.168.91.17] with ESMTP
+ b=KmsHj8cWbfbYhVRyRVMnhSaeXsXxZs2hOwLia36lBe0h7Kk8M6YBPTapyL+XA4AIJ
+ 0958FxO19bw9stPUvz6D5muX8hfRkXVIJOzpo8Kg0iKz5d8s59d0O0GzHkrDURD+IJ
+ mubnZHbFv9DTjFzDL9E0GaX/xTEN8rshms2Z5suU=
+Received: by be1-3.in.mailobj.net [192.168.91.13] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Wed, 23 Dec 2026 11:32:22 +0100 (CET)
-X-EA-Auth: I8WL7/c0AKCv3wQySfBa5Yk9swCM7FzdOuOPirBNU0QSxE3KR1stnn9SBtzIakI78++ym+q+qqLBlA1IqKAqYyPXiJILB+2E
+ Wed, 23 Dec 2026 11:32:14 +0100 (CET)
+X-EA-Auth: 2zQrp0BnSWOE2UZe0LU3dbsYaSgn14CWdPJ9bPDvR7atiPwlAJnY4QIhVQWfEf/kUbDw681bPWlAYN2tb/E0E4n+/HfmSdtW
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
 Cc: Richard Henderson <richard.henderson@linaro.org>
-Subject: [PATCH v2 13/23] target/ppc: Use 64-bit TB flags
-Date: Wed, 23 Dec 2026 11:31:20 +0100
-Message-ID: <20261223103130.81198-14-philmd@mailo.com>
+Subject: [PATCH v2 11/23] target/mips: Use 64-bit TB flags
+Date: Wed, 23 Dec 2026 11:31:18 +0100
+Message-ID: <20261223103130.81198-12-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261223103130.81198-1-philmd@mailo.com>
 References: <20261223103130.81198-1-philmd@mailo.com>
@@ -41,7 +41,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.15; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.12; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -74,24 +74,38 @@ TranslationBlock::flags and TCGTBCPUState::flags are now
 64-bit, use matching types for the values derived from them.
 
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-Reviewed-by: Chinmay Rath <rathc@linux.ibm.com>
+Reviewed-by: Anton Johansson <anjo@rev.ng>
 ---
- target/ppc/translate.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ target/mips/cpu.c           | 2 +-
+ target/mips/tcg/translate.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/target/ppc/translate.c b/target/ppc/translate.c
-index dccae25bb4ec..e7bb0e4d4667 100644
---- a/target/ppc/translate.c
-+++ b/target/ppc/translate.c
-@@ -4996,7 +4996,7 @@ static void ppc_tr_init_disas_context(DisasContextBase *dcbase, CPUState *cs)
+diff --git a/target/mips/cpu.c b/target/mips/cpu.c
+index 324e5989cca1..fb2ece5c9a46 100644
+--- a/target/mips/cpu.c
++++ b/target/mips/cpu.c
+@@ -682,7 +682,7 @@ static int mips_cpu_mmu_index(CPUState *cs, bool ifunc)
+ static TCGTBCPUState mips_get_tb_cpu_state(CPUState *cs)
+ {
+     CPUMIPSState *env = cpu_env(cs);
+-    uint32_t flags = env->hflags & MIPS_HFLAG_TB_MASK;
++    uint64_t flags = env->hflags & MIPS_HFLAG_TB_MASK;
+ 
+ #ifdef CONFIG_USER_ONLY
+     if (!cs->prctl_unalign_sigbus) {
+diff --git a/target/mips/tcg/translate.c b/target/mips/tcg/translate.c
+index bbcccbbb467f..9c76f1bc00ec 100644
+--- a/target/mips/tcg/translate.c
++++ b/target/mips/tcg/translate.c
+@@ -15127,7 +15127,7 @@ static void mips_tr_init_disas_context(DisasContextBase *dcbase, CPUState *cs)
  {
      DisasContext *ctx = container_of(dcbase, DisasContext, base);
-     CPUPPCState *env = cpu_env(cs);
--    uint32_t hflags = ctx->base.tb->flags;
-+    uint64_t hflags = ctx->base.tb->flags;
+     CPUMIPSState *env = cpu_env(cs);
+-    uint32_t tb_flags = ctx->base.tb->flags;
++    uint64_t tb_flags = ctx->base.tb->flags;
  
-     ctx->spr_cb = env->spr_cb;
-     ctx->pr = (hflags >> HFLAGS_PR) & 1;
+     ctx->page_start = ctx->base.pc_first & TARGET_PAGE_MASK;
+     ctx->saved_pc = -1;
 -- 
 2.55.0
 
