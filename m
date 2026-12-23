@@ -1,145 +1,144 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 515E3606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 19:26:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A65B8606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 19:26:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=V0vWgE+m;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=I02DiHdL
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VaIr8Cde;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Wqtxe42P
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgRy9-0002hk-W7; Wed, 23 Dec 2026 14:25:51 -0500
+	id 1xgRxM-0001WX-Ru; Wed, 23 Dec 2026 14:25:00 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xgRxr-0002Qc-N9
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 14:25:33 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+ id 1xgRx7-0001Ks-IM
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 14:24:53 -0500
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xgRxl-0008Eo-TW
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 14:25:30 -0500
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+ id 1xgRx5-0004Dm-Dv
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 14:24:45 -0500
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BNJLmA43697141
- for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 19:25:23 GMT
+ 6BNJLv3N158784
+ for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 19:24:42 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- 8uIQMKX/cEmOnuiB2dR59okRBi1/uubSybGSruvhQOo=; b=V0vWgE+mlGG8jMRC
- 1AiM+Q2fOpGU6DtEsan8ObwEItULwDZxAsuoLSeyQ2SCazraZsZgibA0Bl4rJnnb
- dyIAJvUf1M5zgkV+OIr9l22nZBaI5/SbaggsYRbgiXfGfYovXVxYZdTaTmL2HOis
- MIM1Nsupsonhn/x8FeelvkgL7+IqzwTakLHjZ7XQR9Pj/O1j/Dq2SUunLui/ei+c
- ulqCaBdmFLCDoMdQclQNeyV7hNQSd72h5brEMFEcY07isy6xttaE4kICqFO7F8JO
- 5ISBpAG8mGEJwIxNLfAKDq1Kr6EpHE5ZEJtXOWvqrOXLmgEs5OgB/jbomsYvgSl9
- BfK/dA==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
- [209.85.222.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr9staaex-1
+ Qw5RpB+TPQE8VtOzXsKG8ZECgu7UKMbhF6GKNNkqnzc=; b=VaIr8CdeRuK7GibI
+ jD4cVxqTiwsFBRY7cLNEwFBYq2DXk2gtTztq94GYoxlpIGqg5c1QARW99RUxOKBl
+ GDPUplFlKk8EGbs2g9ultAtBd4nxaLTOSz/sDtdXJdbVTgz9O1loPndYqW53ZcJV
+ g7+IXxhiewVXNWt9zi3brhu9ElN1lfIWQoYe8mHc81zideJ10XtwUxR542lvP3Z3
+ jscBK5aGeXqVkf7+j8SXYMkcfKDb4fqGT/g6nDQxJygGQXMAwCeY2IeRsPfB1lJc
+ bMq6RPEPDmBzTumiB3UxNnZSZVLm91l6bb82rpE3qWz7EkjSf5TQUjtLfbjEuIdV
+ EH/X3w==
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com
+ [209.85.219.71])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr6c5u3n3-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 19:25:23 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id
- af79cd13be357-95306fbeb58so505059185a.0
- for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 11:25:23 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 19:24:41 +0000 (GMT)
+Received: by mail-qv1-f71.google.com with SMTP id
+ 6a1803df08f44-92179251e32so32571096d6.1
+ for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 11:24:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1798053923; x=1798658723; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1798053881; x=1798658681; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=8uIQMKX/cEmOnuiB2dR59okRBi1/uubSybGSruvhQOo=;
- b=I02DiHdLqV9cIkmvoEchcT/en+SdnELlXuwTBjj+3Ad0gykTPUemEsE6bXphyRJ8+g
- +FzKrd7nucoDGOWzudVC3pKlX7ajQpBTNTxRQDv51R+Ag8mCusAjHzW09Uo9tI/4lJKo
- tg5tPXA2rzsqMdfuWRu+Pv5jrVb2iMKTu0oGRKwcN8nnQ4mb3AWCjZKgGYucWeApN+3t
- 43k+fhuhO2ZZfTEpoQ66/FqgsPDc/2dTLsEIbTti3t+QlurOAKAO6zsV8t4shWb9QLtb
- not3JDp8098BOgtMddq+TrWTOeSLUJ1vThcd+l4ifyAVQ7sMI0qc4Eib85MVuip2P80d
- eeXQ==
+ bh=Qw5RpB+TPQE8VtOzXsKG8ZECgu7UKMbhF6GKNNkqnzc=;
+ b=Wqtxe42PdP5Mf0qs69QaiJFMrmj6Oa1mdevA0ghjT8OlWw1hgbBeFwPpSmwsyDS/BR
+ hLaGCgi5YJrZ7Wp3ORXSTKHfK+tnSA5/PRsZoTixoi62kOS7tQmi1g2vx3NKz5sNB5e7
+ n//761R87JnCKq53oqt49/Pj+rO1jnQpTL64VIgKGVaHSp9L0Nq7EvaWh4clgLSbHl83
+ pftY/75mh13RBxS7wifqeCf/q/nv4ZkQ/vzMNbzPBy5fzXQRKxSE3R1s5i9htFWXoJcg
+ c/Jb/DQEC3m4qpYhnx6GcaopkuiXg+9zy447V/rqKY94jppb/J1egOVVm8KtMUKjekPP
+ wfiA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798053923; x=1798658723;
+ d=1e100.net; s=20260707; t=1798053881; x=1798658681;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=8uIQMKX/cEmOnuiB2dR59okRBi1/uubSybGSruvhQOo=;
- b=wpIbRRJLA5e7hdWS6ENt1lZ33+6gSx6GOeuGIfK83Te7sLge25xhfqxYbH9zJfyDXr
- JfeiRefoM25kmc1zSH9IdMUm/3AjHodTGmyofPlaNr8GyzzoVyKaiEcW3lY3eeGgD+hH
- Btdb6c3BZZ/GQ/6tDiWWfPHv7pqylx+jZOeQQrxW6dZn+fUlxH/JjBwVv/GrQGtBzfPG
- 2/F3KNECf6OKFeNMC+sgPgr7aqpD9HJ7RF+e08y7d6T5CyfjHZKrgQ/Auga+oI1WQs7i
- RBOKDTt29vveGfF9wqdcHEuVoUSiFEkVHCAjmmbUwySQ0xn92ZsKlz/gcUFn5C3JBGz7
- iYzw==
+ bh=Qw5RpB+TPQE8VtOzXsKG8ZECgu7UKMbhF6GKNNkqnzc=;
+ b=hdzXlsVbUB/EzXM2LH4Qqx+kFtpnvtGCSt8SoLVdNiHMipobQbqUfd0IXdH9/bkn9R
+ wm+BWmHflrz59LTFQfrABW8pInX/ALQtGGsclo66W6AIEkkVEleKd8R854/lbDHxfqaJ
+ AMBsJSUINT7kqCk+IpBC0cFqHSHkXM5/WIG+anjlYoTDJWojVbyn9TZNcYYebkRWnXIf
+ hmJJgridXOjfYAukQ1aJmMcGZwAnWRF+oWw/muj5z+g22Fb9+FFvhcWxJK5JxL9s4Kh8
+ bTu+ORSMF3MLqmDxKMZgWqyU68NhEpwMiR2B0r6DMjgO77d1ds2X9h+iZGDjHRx8TtUE
+ bVHA==
 X-Forwarded-Encrypted: i=1;
- AL+hErGTm0jnA6tWwuK4LAKR/ITD35JyUe0txS/e+pDwOm3xqMTkTX6GbyggTtp2mEs1dsex5HfmOH4Qce5z@nongnu.org
-X-Gm-Message-State: AB4q+uHyetJrikFyzrjnrNWPW1mXH3GX69jdN7JakO3U2szQuUKEZd5p
- QQGaG77PHkcV2+LRlRWeQd2s7+qa7qHFKtXH0w0oP8tJiIvCoFSFVGQIhmT8+yoSHjoKbgvlxAc
- gm73pVt8E8KBItXidgizRFbLUOdo7ges3AjCh8fImIUqRhlu2pY6xHl5Xww==
-X-Gm-Gg: AZFdTZdDSYXfFGxn1WmNGJr5fPm7JeHjYsw1whzlKIQaQoLQkdXrhvyU1qlovkXvsPf
- bEnBZJSEUxLIsnH6LVaXRS0uW6wcqIWGVyO5Bmr+YXTMCG6Zii0dxNky/AdiN+DZyY7MzVwH2B3
- OGXTNRew1o3mez3womIG70j1hvV4KJ5kl4saL2RSV7vUFmwT2vTHU+gHfZcSdA5vdF5hYNB38N7
- WDjYFVeBX9oPv/LzLozRG079PUgeJL3Gz3x1wbT+5it+/4pD1/vWxYZu9frHeY5Mca/FfAK/Tjz
- 1HpN8tikab7gGALyvdA3SoJXsFj3+GIPAbQl9TFY7i/7xKI+Pgqmf5k6wtO6NIeoGW668IFXLUt
- 7pxsgs9GTIe+6lx4NwNKLIQMTo21URpN3Eez8N4BFjXrhiQKvB6vQM3L6Kb0SKKv6xckk8QBhbB
- DcIcRtU5RqC9lpO4uoX/E8
-X-Received: by 2002:a05:620a:440f:b0:950:fc70:1b67 with SMTP id
- af79cd13be357-95627c1e8acmr1115130885a.4.1798053922488; 
- Wed, 23 Dec 2026 11:25:22 -0800 (PST)
-X-Received: by 2002:a05:620a:440f:b0:950:fc70:1b67 with SMTP id
- af79cd13be357-95627c1e8acmr1115125285a.4.1798053921882; 
- Wed, 23 Dec 2026 11:25:21 -0800 (PST)
+ AL+hErEKSPEQcAme8SiTgxatCVCRUkWBCZ7EehDgmMHK5zdhd7EkF6/KUSNj+vI3zfjVkb+gCtD8LJSXVrqo@nongnu.org
+X-Gm-Message-State: AB4q+uF4VTuSOSmM8nCfa1Os7uW7p04GZcgsy1luvv8nBIDPQKDxOfJY
+ QODqHrGil6/H5RQp4MqTDFMoNPOY72xrL7hnPA/gK6oISgSN99j9iTR/WS/0k1ND8CzfUMCppct
+ UnumLmGfgu1YgS3Tlef2OtILaEzLWE8p6O/eNnkhSAh3XFgbj8K8PUSp8pA==
+X-Gm-Gg: AZFdTZdNVJoYThz9bdydn+0IZkfTz/7UsqYg0QvnYckdjl1frY9umSv4fND5cqHfMmW
+ ZBkMouSx1u8BLvrChHrF6OhErfBSDWoWymRFMr4LxyMyLYzEhkCmM+VpgaA7lnDwsTuawE6MSC7
+ trmQ3pxZkylSyLM5DIV7WEpPdIrOJuZpxkxFFazTxjKvuCnQzs8tv7IrGkcmEcbW1oC13eCr3m+
+ q0At9sAtOqSGL6kh9swrnIIbgTXTFnbduLeG8KfXu2lfM/MQq2z7mlqJjhY/xQlTAzOazmfwKlo
+ jYGfwYT2Adpr7P0dLul/qhQDaGXepTQ819/R3WF7SvR7slO1YBNi6REfhmWxKximqwVOSGGq0w/
+ yZmOx+ifaQrLHf1PusIj8xaj24P4fgf0PFMDbHUioIaTp8f3c8YXnb+e1DlYZ8UJbpDKjH6WIgn
+ GRPfYgeSdoiznd3XDulCeW
+X-Received: by 2002:a05:6214:8309:10b0:924:97ff:b26c with SMTP id
+ 6a1803df08f44-9249fdedee9mr82994086d6.50.1798053880532; 
+ Wed, 23 Dec 2026 11:24:40 -0800 (PST)
+X-Received: by 2002:a05:6214:8309:10b0:924:97ff:b26c with SMTP id
+ 6a1803df08f44-9249fdedee9mr82993796d6.50.1798053880054; 
+ Wed, 23 Dec 2026 11:24:40 -0800 (PST)
 Received: from [192.168.68.102] ([187.101.184.254])
  by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-92490207a86sm82873346d6.37.2026.12.23.11.25.19
+ 6a1803df08f44-9248204e122sm99913706d6.20.2026.12.23.11.24.37
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 23 Dec 2026 11:25:21 -0800 (PST)
-Message-ID: <a9800689-286f-40c8-82b4-9b07019b4b09@oss.qualcomm.com>
-Date: Wed, 23 Dec 2026 16:25:18 -0300
+ Wed, 23 Dec 2026 11:24:39 -0800 (PST)
+Message-ID: <b19d0524-6d15-418d-a3a8-0ef5d52297fb@oss.qualcomm.com>
+Date: Wed, 23 Dec 2026 16:24:36 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v16 09/10] tests/qtest: cover initial RISC-V RPMI services
+Subject: Re: [PATCH v16 04/10] hw/riscv/virt: add opt-in RPMI base support
 To: Subrahmanya Lingappa <subrahmanya.lingappa@oss.qualcomm.com>,
  qemu-devel@nongnu.org
-Cc: qemu-riscv@nongnu.org, Fabiano Rosas <farosas@suse.de>,
- Laurent Vivier <lvivier@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+Cc: qemu-riscv@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>,
  Palmer Dabbelt <palmer@dabbelt.com>,
  Alistair Francis <alistair.francis@wdc.com>, Weiwei Li
  <liwei1518@gmail.com>, Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
  Chao Liu <chao.liu@processmission.com>
 References: <20261113075906.715870-1-subrahmanya.lingappa@oss.qualcomm.com>
- <20261113075906.715870-10-subrahmanya.lingappa@oss.qualcomm.com>
+ <20261113075906.715870-5-subrahmanya.lingappa@oss.qualcomm.com>
 From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 Content-Language: en-US
-In-Reply-To: <20261113075906.715870-10-subrahmanya.lingappa@oss.qualcomm.com>
+In-Reply-To: <20261113075906.715870-5-subrahmanya.lingappa@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA3NSBTYWx0ZWRfXz1BI8b1tk5nk
- q647JcgIq1yJXeTQr5pCzPLzFBfBHgTMbNIDmtjbV+vmRDUtXtk9UU835ww4g/67xfI5qvJ+3IY
- KDtWUg+AqNfw6u1k3e+AIK4Wl9NLK/A=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA3NSBTYWx0ZWRfX6Uvb0VhAWzIg
- JiamtiJ5di7yW4HSI7MYddNkWXmRbt4DZyWlzpYyFFE9L87+jjWVH3M1N+yBzUFwqx8+EYz67aT
- k8Uh3m4+FtK5zftc3CiZhxbf0EPlfi9Rzk0jGwA7xHwPFrMct0USrg4RTFoccp2Y7ypuTy75E0O
- 7cj4QZoyTfsLu4ilZgTWz8bp15w0HW0xSLUuwO26Gw3fONZY3OXbBQm5D26fTTgXHAHaJJ/RcB3
- w76II1bPoN1RL1nDnldClBj7Sc/S/NuwnkZJan5PRsly5e9sYJW/uF3rt7ERfmokHeH2cmdNRjt
- S+Nxl6k1Kwd4BH86/EGeC+/MyMw5sQejCTDIjsUSmxr2aYWBumCxOy86OokrXImZkHIWrbh5PzQ
- jEqSI214Xl0TGsktppG1pgrvk+lzxcKr/SEyQXsfbYu6EV9+qmELfp+6QaNMKDKYgpWjByf/N77
- npytq6tiXE/B+dI2ijg==
-X-Authority-Analysis: v=2.4 cv=Tv1zFzXh c=1 sm=1 tr=0 ts=6b2c2023 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=qAKiuLvaSKVNwkkSVXEQxw==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA3NSBTYWx0ZWRfX3HNcMpSlTBmM
+ gyetL2JrWJ8noPcz9XAQpoV7sHLsvGMk2QnSSb+OhjjjjEOSLFzsKQ4cJWok1h9Gd1EKi2RoKgM
+ htE4aIdHR2M5CDr5IqoBdbLsy8z9zAUnZPGSeKFrkYhJVh5+YLupcmP3BPL5Ubn9tsfsoxhpZlA
+ 2OOeFtFKmBGApk4ULG2Qvc/hN0sQL+YqoHk5P5+n7xvb3UgLC8MeBjYhHrr5Y+cvg5Hle25pBeW
+ IwYPUi3IHo4gc+xVUGGXPNbdOq2dXaF3jS7YHuZDDtdIYo7Psl0YhQivogbZaI1UUoR74jOj5TN
+ yRar2baz+Fg7+ktbCgE2cTW2DopmjOM5ZA1iZekMdMdz+I9PnF5+vQOCKHsyYBkas1Q+Lsu/nC5
+ YW3QQeRQ7tQuemhV4VJJHCNlI8WhJFDkOCni7nR7gNRGI2ai1XKwfT6Jpst+R47D6EhcV5c19Au
+ VjuVmW270BMOVp2AN9g==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA3NSBTYWx0ZWRfX7AXp+6y/M1I5
+ gsNaxy012x5QMdcXN/veZsBHEUvWZ3a1gNgIURfh3VlB8AbBLi1pVOEhNjJUHZk6tKBWLyZGAmN
+ iGFHr2SC5vxmxQOe1bHcfCaUzXwPfKs=
+X-Proofpoint-GUID: 2ODNsmTYzjIjia0zvFRGsCu_14auPJUQ
+X-Authority-Analysis: v=2.4 cv=RbYFmFtv c=1 sm=1 tr=0 ts=6b2c1ff9 cx=c_pps
+ a=UgVkIMxJMSkC9lv97toC5g==:117 a=qAKiuLvaSKVNwkkSVXEQxw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=V6PHPsedBZSd0xcA_ZkA:9 a=QEXdDO2ut3YA:10
- a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-ORIG-GUID: JCbai3uoXaDrrYybsFsrs2F6XXkKVthd
-X-Proofpoint-GUID: JCbai3uoXaDrrYybsFsrs2F6XXkKVthd
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=EUspDBNiAAAA:8 a=QaC23mGSh3G_0Hz8NDYA:9 a=QEXdDO2ut3YA:10
+ a=1HOtulTD9v-eNWfpl4qZ:22
+X-Proofpoint-ORIG-GUID: 2ODNsmTYzjIjia0zvFRGsCu_14auPJUQ
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-23_06,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 spamscore=0 impostorscore=0 clxscore=1015
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 malwarescore=0 phishscore=0
+ spamscore=0 clxscore=1015 adultscore=0 lowpriorityscore=0 phishscore=0
+ priorityscore=1501 malwarescore=0 bulkscore=0 suspectscore=0 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230075
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
+Received-SPF: pass client-ip=205.220.168.131;
+ envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -168,895 +167,219 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 
-On 11/13/2026 4:59 AM, Subrahmanya Lingappa wrote:
-> Add qtests for the RPMI transport plus Base, system reset, HSM, and
-> system suspend service groups.
+On 11/13/2026 4:58 AM, Subrahmanya Lingappa wrote:
+> Add the virt machine rpmi=on/off option and wire the initial RPMI
+> Base transport into machine realization for firmware clients that use RPMI
+> platform management.
 > 
-> The qtest accelerator does not execute a target hart to WFI, so check
-> that stop and suspend remain pending rather than treating the request as
-> immediately complete. Verify that HART_START is denied while stop is
-> pending and that machine reset returns pending HSM state to STARTED before
-> accepting fresh stop and suspend requests.
+> The option remains disabled by default. Enabling it requires a
+> librpmi-enabled TCG build; KVM and builds without librpmi reject the
+> configuration. The RPMI mailbox node is emitted when enabled, while the
+> legacy reset and poweroff nodes remain available until the later service
+> patches select the RPMI reset path.
 > 
-> Check System Suspend resume-address rejection without a suspend event or
-> runstate change. Cover instruction alignment with and without compressed
-> instructions, MMIO and unmapped addresses, RAM-backed addresses, RV32 width
-> rejection for mapped RAM above 4 GiB, and recovery after rejection/reset.
-> Check that an invalid System Suspend hart ID is rejected without a suspend
-> event.
-> 
-> Check the enlarged virt queue ranges in the DT and exercise
-> queue-boundary rejection and wraparound at the last data slot.
-> 
-> Clear active MISA.C through the qtest CSR interface and check
-> resume-address alignment. Remove dumped DTBs before QEMU exit
-> status checks or content assertions can abort the test.
+> Size each A2P queue from one quarter of shared memory after
+> reserving 8 KiB: 30 KiB per queue on virt.
 > 
 > Signed-off-by: Subrahmanya Lingappa <subrahmanya.lingappa@oss.qualcomm.com>
 > ---
 
 Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 
->   MAINTAINERS                   |   1 +
->   tests/qtest/meson.build       |   3 +
->   tests/qtest/riscv-rpmi-test.c | 816 ++++++++++++++++++++++++++++++++++++++++++
->   3 files changed, 820 insertions(+)
->   create mode 100644 tests/qtest/riscv-rpmi-test.c
+>   hw/riscv/Kconfig        |  1 +
+>   hw/riscv/virt.c         | 90 +++++++++++++++++++++++++++++++++++++++++++++++++
+>   include/hw/riscv/virt.h |  3 ++
+>   3 files changed, 94 insertions(+)
 > 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 7f7764b03b..5e56f4eec5 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -381,6 +381,7 @@ F: hw/riscv/
->   F: hw/intc/riscv*
->   F: hw/misc/riscv_rpmi*
->   F: include/hw/misc/riscv_rpmi.h
-> +F: tests/qtest/riscv-rpmi-test.c
->   F: include/hw/char/riscv_htif.h
->   F: include/hw/riscv/
->   F: common-user/host/riscv*
-> diff --git a/tests/qtest/meson.build b/tests/qtest/meson.build
-> index ff4bf9528a..207766bcf6 100644
-> --- a/tests/qtest/meson.build
-> +++ b/tests/qtest/meson.build
-> @@ -317,6 +317,8 @@ qtests_riscv32 = \
+> diff --git a/hw/riscv/Kconfig b/hw/riscv/Kconfig
+> index d89fdfcc86..28d108faf8 100644
+> --- a/hw/riscv/Kconfig
+> +++ b/hw/riscv/Kconfig
+> @@ -49,6 +49,7 @@ config RISCV_VIRT
+>       imply VIRTIO_VGA
+>       imply TEST_DEVICES
+>       imply TPM_TIS_SYSBUS
+> +    imply RISCV_RPMI
+>       select DEVICE_TREE
+>       select RISCV_NUMA
+>       select GOLDFISH_RTC
+> diff --git a/hw/riscv/virt.c b/hw/riscv/virt.c
+> index de1c92463a..8a2ed43029 100644
+> --- a/hw/riscv/virt.c
+> +++ b/hw/riscv/virt.c
+> @@ -46,6 +46,8 @@
+>   #include "hw/intc/riscv_aplic.h"
+>   #include "hw/intc/sifive_plic.h"
+>   #include "hw/misc/sifive_test.h"
+> +#include "hw/misc/riscv_rpmi.h"
+> +#include "hw/riscv/rpmi-fdt.h"
+>   #include "hw/core/platform-bus.h"
+>   #include "chardev/char.h"
+>   #include "system/device_tree.h"
+> @@ -107,6 +109,8 @@ static const MemMapEntry virt_memmap[] = {
+>       /* UART1 supports page isolation from UART0 */
+>       [VIRT_UART1] =        { 0x1000a000,         0x100 },
+>       [VIRT_FW_CFG] =       { 0x10100000,          0x18 },
+> +    [VIRT_RPMI_SHMEM] =   { 0x10200000,       0x20000 },
+> +    [VIRT_RPMI_DOORBELL] = { 0x10230000,        0x1000 },
+>       [VIRT_FLASH] =        { 0x20000000,     0x4000000 },
+>       [VIRT_IMSIC_M] =      { 0x24000000, VIRT_IMSIC_MAX_SIZE },
+>       [VIRT_IMSIC_S] =      { 0x28000000, VIRT_IMSIC_MAX_SIZE },
+> @@ -115,6 +119,10 @@ static const MemMapEntry virt_memmap[] = {
+>       [VIRT_DRAM] =         { 0x80000000,           0x0 },
+>   };
 >   
->   qtests_riscv64 = ['riscv-csr-test'] + \
->     (unpack_edk2_blobs ? ['bios-tables-test'] : []) + \
-> +  (config_all_devices.has_key('CONFIG_RISCV_RPMI') ?
-> +   ['riscv-rpmi-test'] : []) + \
->     (config_all_devices.has_key('CONFIG_IOMMU_TESTDEV') and
->      config_all_devices.has_key('CONFIG_RISCV_IOMMU') ?
->      ['iommu-riscv-test'] : []) + \
-> @@ -442,6 +444,7 @@ qtests = {
->     'pnv-xive2-test': files('pnv-xive2-common.c', 'pnv-xive2-flush-sync.c',
->                             'pnv-xive2-nvpg_bar.c'),
->     'qos-test': [chardev, io, qos_test_ss.apply({}).sources()],
-> +  'riscv-rpmi-test': [files('riscv-rpmi-test.c'), fdt],
->     'tpm-crb-swtpm-test': [io, tpmemu_files],
->     'tpm-crb-test': [io, tpmemu_files],
->     'tpm-tis-swtpm-test': [io, tpmemu_files, 'tpm-tis-util.c'],
-> diff --git a/tests/qtest/riscv-rpmi-test.c b/tests/qtest/riscv-rpmi-test.c
-> new file mode 100644
-> index 0000000000..0831322e24
-> --- /dev/null
-> +++ b/tests/qtest/riscv-rpmi-test.c
-> @@ -0,0 +1,816 @@
-> +/*
-> + * SPDX-License-Identifier: GPL-2.0-or-later
-> + *
-> + * QTests for RISC-V RPMI devices.
-> + *
-> + * Copyright (c) 2026 Qualcomm Technologies, Inc.
-> + * Author:
-> + *  Subrahmanya Lingappa <subrahmanya.lingappa@oss.qualcomm.com>
-> + */
+> +#define VIRT_RPMI_A2P_REQ_SIZE \
+> +    ((virt_memmap[VIRT_RPMI_SHMEM].size - 0x2000) / 4)
+> +#define VIRT_RPMI_P2A_REQ_SIZE 0
 > +
-> +#include "qemu/osdep.h"
-> +#include <glib/gstdio.h>
-> +#include <libfdt.h>
-> +#include "libqtest.h"
-> +#include "qobject/qdict.h"
-> +
-> +#define RPMI_SHMEM_BASE 0x10200000ULL
-> +#define RPMI_DOORBELL_BASE 0x10230000ULL
-> +#define RPMI_SLOT_SIZE 64
-> +#define RPMI_QUEUE_SIZE 0x7800
-> +#define RPMI_QUEUE_DATA_SLOTS (RPMI_QUEUE_SIZE / RPMI_SLOT_SIZE - 2)
-> +
-> +#define RPMI_A2P_HEAD RPMI_SHMEM_BASE
-> +#define RPMI_A2P_TAIL (RPMI_SHMEM_BASE + RPMI_SLOT_SIZE)
-> +#define RPMI_A2P_SLOT0 (RPMI_SHMEM_BASE + 2 * RPMI_SLOT_SIZE)
-> +
-> +#define RPMI_SRVGRP_BASE 0x0001
-> +#define RPMI_SRVGRP_SYSTEM_RESET 0x0003
-> +#define RPMI_SRVGRP_SYSTEM_SUSPEND 0x0004
-> +#define RPMI_SRVGRP_HSM 0x0005
-> +#define RPMI_BASE_SRV_GET_PLATFORM_INFO 0x05
-> +#define RPMI_BASE_SRV_PROBE_SERVICE_GROUP 0x06
-> +#define RPMI_SYSRST_SRV_GET_ATTRIBUTES 0x02
-> +#define RPMI_SYSRST_SRV_SYSTEM_RESET 0x03
-> +#define RPMI_HSM_SRV_GET_HART_STATUS 0x02
-> +#define RPMI_HSM_SRV_GET_HART_LIST 0x03
-> +#define RPMI_HSM_SRV_GET_SUSPEND_TYPES 0x04
-> +#define RPMI_HSM_SRV_GET_SUSPEND_INFO 0x05
-> +#define RPMI_HSM_SRV_HART_START 0x06
-> +#define RPMI_HSM_SRV_HART_STOP 0x07
-> +#define RPMI_HSM_SRV_HART_SUSPEND 0x08
-> +#define RPMI_SYSSUSP_SRV_GET_ATTRIBUTES 0x02
-> +#define RPMI_SYSSUSP_SRV_SYSTEM_SUSPEND 0x03
-> +#define RPMI_MSG_NORMAL_REQUEST 0x00
-> +#define RPMI_MSG_POSTED_REQUEST 0x01
-> +#define RPMI_MSG_ACKNOWLEDGEMENT 0x02
-> +#define RPMI_SYSRST_TYPE_SHUTDOWN 0x00
-> +#define RPMI_SYSRST_TYPE_COLD_REBOOT 0x01
-> +#define RPMI_SYSRST_TYPE_INVALID 0x03
-> +#define RPMI_SYSRST_ATTRS_FLAGS_RESETTYPE 1
-> +#define RPMI_TOKEN 0x55aa
-> +#define RPMI_ERR_NOTSUPP 0xfffffffeU
-> +#define RPMI_ERR_INVALID_PARAM 0xfffffffdU
-> +#define RPMI_ERR_INVALID_ADDR 0xfffffffbU
-> +#define RPMI_ERR_DENIED 0xfffffffcU
-> +#define RPMI_HSM_HART_STATE_STARTED 0x00
-> +#define RPMI_HSM_HART_STATE_STOPPED 0x01
-> +#define RPMI_HSM_HART_STATE_STOP_PENDING 0x03
-> +#define RPMI_HSM_HART_STATE_SUSPENDED 0x04
-> +#define RPMI_HSM_HART_STATE_SUSPEND_PENDING 0x05
-> +#define RPMI_HSM_TEST_START_ADDR 0x80000000ULL
-> +#define RPMI_HSM_TEST_RESUME_ADDR 0x80001000ULL
-> +
-> +#define RPMI_P2A_ACK_BASE (RPMI_SHMEM_BASE + RPMI_QUEUE_SIZE)
-> +#define RPMI_P2A_ACK_HEAD RPMI_P2A_ACK_BASE
-> +#define RPMI_P2A_ACK_TAIL (RPMI_P2A_ACK_BASE + RPMI_SLOT_SIZE)
-> +
-> +static uint64_t rpmi_response_base;
-> +
-> +static uint64_t rpmi_queue_slot(uint64_t queue_base, uint32_t index)
+>   /* PCIe high mmio is fixed for RV32 */
+>   #define VIRT32_HIGH_PCIE_MMIO_BASE  0x300000000ULL
+>   #define VIRT32_HIGH_PCIE_MMIO_SIZE  (4 * GiB)
+> @@ -470,6 +478,35 @@ static void create_fdt_iommu(RISCVVirtState *s, uint16_t bdf)
+>       s->pci_iommu_bdf = bdf;
+>   }
+>   
+> +static RiscvRpmiConfig virt_rpmi_config(RISCVVirtState *s,
+> +                                        const uint32_t *hart_ids,
+> +                                        uint32_t hart_count)
 > +{
-> +    return queue_base + (index + 2) * RPMI_SLOT_SIZE;
-> +}
-> +
-> +static void rpmi_send_request(QTestState *qts, uint16_t service_group,
-> +                              uint8_t service_id, uint8_t request_type,
-> +                              const uint32_t *data, size_t data_words)
-> +{
-> +    uint32_t tail = qtest_readl(qts, RPMI_A2P_TAIL);
-> +    uint64_t slot = rpmi_queue_slot(RPMI_SHMEM_BASE, tail);
-> +    size_t i;
-> +
-> +    qtest_writew(qts, slot, service_group);
-> +    qtest_writeb(qts, slot + 2, service_id);
-> +    qtest_writeb(qts, slot + 3, request_type);
-> +    qtest_writew(qts, slot + 4, data_words * sizeof(*data));
-> +    qtest_writew(qts, slot + 6, RPMI_TOKEN);
-> +
-> +    for (i = 0; i < data_words; i++) {
-> +        qtest_writel(qts, slot + 8 + i * sizeof(*data), data[i]);
-> +    }
-> +
-> +    g_test_message(
-> +        "RPMI_A2P_REQ shmem=0x%016" PRIx64 " doorbell=0x%016" PRIx64
-> +        " group=0x%04x service=0x%02x type=0x%02x data_len=%zu"
-> +        " token=0x%04x a2p_tail=%u slot=0x%016" PRIx64,
-> +        (uint64_t)RPMI_SHMEM_BASE, (uint64_t)RPMI_DOORBELL_BASE,
-> +        service_group, service_id, request_type, data_words * sizeof(*data),
-> +        RPMI_TOKEN, tail, slot);
-> +
-> +    qtest_writel(qts, RPMI_A2P_TAIL, (tail + 1) % RPMI_QUEUE_DATA_SLOTS);
-> +    qtest_writel(qts, RPMI_DOORBELL_BASE, 1);
-> +}
-> +
-> +static uint32_t rpmi_response_word(QTestState *qts, unsigned int word)
-> +{
-> +    return qtest_readl(qts, rpmi_response_base + 8 + word * sizeof(uint32_t));
-> +}
-> +
-> +static void test_rpmi_virt_fdt_service_nodes(void)
-> +{
-> +    static const struct {
-> +        const char *name;
-> +        uint32_t service_group;
-> +    } services[] = {
-> +        { "sysreset", RPMI_SRVGRP_SYSTEM_RESET },
-> +        { "hsm", RPMI_SRVGRP_HSM },
-> +        { "suspend", RPMI_SRVGRP_SYSTEM_SUSPEND },
+> +    return (RiscvRpmiConfig) {
+> +        .doorbell_base = s->memmap[VIRT_RPMI_DOORBELL].base,
+> +        .shmem_base = s->memmap[VIRT_RPMI_SHMEM].base,
+> +        .shmem_size = s->memmap[VIRT_RPMI_SHMEM].size,
+> +        .a2p_req_size = VIRT_RPMI_A2P_REQ_SIZE,
+> +        .p2a_req_size = VIRT_RPMI_P2A_REQ_SIZE,
+> +        .platform_info = "QEMU RISC-V virt RPMI",
+> +        .hart_ids = hart_ids,
+> +        .hart_count = hart_count,
 > +    };
-> +    g_autofree char *dtb_path = NULL;
-> +    g_autofree char *dtb = NULL;
-> +    gsize dtb_size;
-> +    const fdt32_t *prop;
-> +    int mailbox_offset;
-> +    int phandle_len;
-> +    uint32_t mailbox_phandle;
-> +    QDict *response;
-> +    bool read_ok;
-> +    int remove_result;
-> +    QTestState *qts;
-> +
-> +    dtb_path = g_strdup_printf("%s/riscv-rpmi-fdt-%u.dtb",
-> +                               g_get_tmp_dir(), (unsigned)getpid());
-> +    qts = qtest_init("-machine virt,rpmi=on -display none -S");
-> +    response = qtest_qmp(qts, "{ 'execute': 'dumpdtb', 'arguments': "
-> +                              "{ 'filename': %s } }", dtb_path);
-> +
-> +    read_ok = g_file_get_contents(dtb_path, &dtb, &dtb_size, NULL);
-> +    remove_result = g_remove(dtb_path);
-> +    qtest_quit(qts);
-> +    g_assert_true(qdict_haskey(response, "return"));
-> +    qobject_unref(response);
-> +    g_assert_true(read_ok);
-> +    g_assert_cmpint(remove_result, ==, 0);
-> +    g_assert_cmpint(fdt_check_header(dtb), ==, 0);
-> +
-> +    mailbox_offset = fdt_path_offset(dtb, "/soc/mailbox@10200000");
-> +    g_assert_cmpint(mailbox_offset, >=, 0);
-> +    prop = fdt_getprop(dtb, mailbox_offset, "reg", &phandle_len);
-> +    g_assert_nonnull(prop);
-> +    g_assert_cmpint(phandle_len, >=, 8 * sizeof(*prop));
-> +    for (unsigned int queue = 0; queue < 2; queue++) {
-> +        g_assert_cmphex(fdt32_to_cpu(prop[4 * queue + 1]), ==,
-> +                        RPMI_SHMEM_BASE + queue * RPMI_QUEUE_SIZE);
-> +        g_assert_cmphex(fdt32_to_cpu(prop[4 * queue + 3]), ==, RPMI_QUEUE_SIZE);
-> +    }
-> +    prop = fdt_getprop(dtb, mailbox_offset, "phandle", &phandle_len);
-> +    g_assert_nonnull(prop);
-> +    g_assert_cmpint(phandle_len, ==, sizeof(*prop));
-> +    mailbox_phandle = fdt32_to_cpu(*prop);
-> +
-> +    for (size_t i = 0; i < ARRAY_SIZE(services); i++) {
-> +        g_autofree char *service_path =
-> +            g_strdup_printf("/soc/%s", services[i].name);
-> +        int service_offset = fdt_path_offset(dtb, service_path);
-> +        int child_offset = fdt_subnode_offset(dtb, mailbox_offset,
-> +                                              services[i].name);
-> +        int mboxes_len;
-> +
-> +        g_assert_cmpint(service_offset, >=, 0);
-> +        g_assert_cmpint(child_offset, ==, -FDT_ERR_NOTFOUND);
-> +        prop = fdt_getprop(dtb, service_offset, "mboxes", &mboxes_len);
-> +        g_assert_nonnull(prop);
-> +        g_assert_cmpint(mboxes_len, ==, 2 * sizeof(*prop));
-> +        g_assert_cmphex(fdt32_to_cpu(prop[0]), ==, mailbox_phandle);
-> +        g_assert_cmphex(fdt32_to_cpu(prop[1]), ==,
-> +                        services[i].service_group);
-> +    }
-> +
 > +}
 > +
-> +static void test_rpmi_doorbell_unsupported_values(void)
+> +static void create_fdt_rpmi(RISCVVirtState *s, uint32_t *phandle)
 > +{
-> +    const uint32_t values[] = { 0, 2, UINT32_MAX };
-> +    QTestState *qts = qtest_init("-machine virt,rpmi=on");
-> +
-> +    qtest_writew(qts, RPMI_A2P_SLOT0, RPMI_SRVGRP_BASE);
-> +    qtest_writeb(qts, RPMI_A2P_SLOT0 + 2, RPMI_BASE_SRV_GET_PLATFORM_INFO);
-> +    qtest_writew(qts, RPMI_A2P_SLOT0 + 6, RPMI_TOKEN);
-> +    qtest_writel(qts, RPMI_A2P_TAIL, 1);
-> +    for (size_t i = 0; i < ARRAY_SIZE(values); i++) {
-> +        qtest_writel(qts, RPMI_DOORBELL_BASE, values[i]);
-> +        g_assert_cmphex(qtest_readl(qts, RPMI_DOORBELL_BASE), ==, 0);
-> +        g_assert_cmphex(qtest_readl(qts, RPMI_A2P_HEAD), ==, 0);
-> +        g_assert_cmphex(qtest_readl(qts, RPMI_P2A_ACK_TAIL), ==, 0);
-> +    }
-> +    qtest_writel(qts, RPMI_DOORBELL_BASE, 1);
-> +    g_assert_cmphex(qtest_readl(qts, RPMI_A2P_HEAD), ==, 1);
-> +    g_assert_cmphex(qtest_readl(qts, RPMI_P2A_ACK_TAIL), ==, 1);
-> +    qtest_system_reset(qts);
-> +    g_assert_cmphex(qtest_readl(qts, RPMI_DOORBELL_BASE), ==, 0);
-> +    qtest_quit(qts);
-> +}
-> +
-> +static void rpmi_expect_ack(QTestState *qts, uint16_t service_group,
-> +                            uint8_t service_id, uint16_t data_len)
-> +{
-> +    uint32_t head = qtest_readl(qts, RPMI_P2A_ACK_HEAD);
-> +    uint32_t tail = qtest_readl(qts, RPMI_P2A_ACK_TAIL);
-> +
-> +    g_assert_cmphex(tail, !=, head);
-> +    rpmi_response_base = rpmi_queue_slot(RPMI_P2A_ACK_BASE, head);
-> +    g_assert_cmphex(qtest_readw(qts, rpmi_response_base), ==, service_group);
-> +    g_assert_cmphex(qtest_readb(qts, rpmi_response_base + 2), ==,
-> +                    service_id);
-> +    g_assert_cmphex(qtest_readb(qts, rpmi_response_base + 3), ==,
-> +                    RPMI_MSG_ACKNOWLEDGEMENT);
-> +    g_assert_cmphex(qtest_readw(qts, rpmi_response_base + 4), ==, data_len);
-> +    g_assert_cmphex(qtest_readw(qts, rpmi_response_base + 6), ==,
-> +                    RPMI_TOKEN);
-> +    g_test_message(
-> +        "RPMI_P2A_ACK shmem=0x%016" PRIx64
-> +        " group=0x%04x service=0x%02x type=0x%02x data_len=%u"
-> +        " token=0x%04x p2a_head=%u slot=0x%016" PRIx64
-> +        " status=0x%08x",
-> +        (uint64_t)RPMI_SHMEM_BASE, service_group, service_id,
-> +        RPMI_MSG_ACKNOWLEDGEMENT, data_len, RPMI_TOKEN, head,
-> +        rpmi_response_base,
-> +        data_len >= sizeof(uint32_t) ? rpmi_response_word(qts, 0) : 0);
-> +    qtest_writel(qts, RPMI_P2A_ACK_HEAD, (head + 1) % RPMI_QUEUE_DATA_SLOTS);
-> +}
-> +
-> +static void rpmi_send_sysreset(QTestState *qts, uint32_t reset_type,
-> +                               uint8_t request_type)
-> +{
-> +    rpmi_send_request(qts, RPMI_SRVGRP_SYSTEM_RESET,
-> +                      RPMI_SYSRST_SRV_SYSTEM_RESET, request_type,
-> +                      &reset_type, 1);
-> +}
-> +
-> +static void rpmi_expect_qemu_failure(const char *extra_args,
-> +                                     const char *stderr_needle)
-> +{
-> +    g_autoptr(GError) error = NULL;
-> +    g_auto(GStrv) split_args = NULL;
-> +    g_autoptr(GPtrArray) argv = g_ptr_array_new();
-> +    g_autofree char *stderr_data = NULL;
-> +    gint wait_status;
-> +    gboolean spawned;
-> +
-> +    g_assert_true(g_shell_parse_argv(extra_args, NULL, &split_args, &error));
-> +    g_assert_no_error(error);
-> +
-> +    g_ptr_array_add(argv, (gpointer)qtest_qemu_binary(NULL));
-> +    for (char **arg = split_args; *arg; arg++) {
-> +        g_ptr_array_add(argv, *arg);
-> +    }
-> +    g_ptr_array_add(argv, NULL);
-> +
-> +    spawned = g_spawn_sync(NULL, (char **)argv->pdata, NULL,
-> +                           G_SPAWN_STDOUT_TO_DEV_NULL,
-> +                           NULL, NULL, NULL, &stderr_data,
-> +                           &wait_status, &error);
-> +    g_assert_true(spawned);
-> +    g_assert_no_error(error);
-> +    g_assert_true(!WIFEXITED(wait_status) ||
-> +                  WEXITSTATUS(wait_status) != EXIT_SUCCESS);
-> +    g_assert_nonnull(stderr_data);
-> +    g_assert_nonnull(strstr(stderr_data, stderr_needle));
-> +}
-> +
-> +static void test_rpmi_machine_realize_off(void)
-> +{
-> +    QTestState *qts;
-> +
-> +    qts = qtest_init("-machine virt,rpmi=off");
-> +    qtest_quit(qts);
-> +}
-> +
-> +static void test_rpmi_machine_rejects_too_many_harts(void)
-> +{
-> +    rpmi_expect_qemu_failure(
-> +        "-machine virt,rpmi=on -smp 513 -display none -S",
-> +        "max CPUs supported by machine 'virt' is 512");
-> +}
-> +
-> +static void test_rpmi_base_platform_info(void)
-> +{
-> +    static const char expected[] = "QEMU RISC-V virt RPMI";
-> +    QTestState *qts;
-> +    size_t i;
-> +
-> +    qts = qtest_init("-machine virt,rpmi=on");
-> +    rpmi_send_request(qts, RPMI_SRVGRP_BASE,
-> +                      RPMI_BASE_SRV_GET_PLATFORM_INFO,
-> +                      RPMI_MSG_NORMAL_REQUEST, NULL, 0);
-> +
-> +    rpmi_expect_ack(qts, RPMI_SRVGRP_BASE,
-> +                    RPMI_BASE_SRV_GET_PLATFORM_INFO,
-> +                    2 * sizeof(uint32_t) + sizeof(expected));
-> +    g_assert_cmphex(rpmi_response_word(qts, 0), ==, 0);
-> +    g_assert_cmphex(rpmi_response_word(qts, 1), ==, sizeof(expected));
-> +    for (i = 0; i < sizeof(expected); i++) {
-> +        g_assert_cmphex(qtest_readb(qts, rpmi_response_base + 16 + i), ==,
-> +                        expected[i]);
-> +    }
-> +
-> +    qtest_quit(qts);
-> +}
-> +
-> +static void rpmi_probe_group(QTestState *qts, uint32_t service_group,
-> +                             bool present)
-> +{
-> +    rpmi_send_request(qts, RPMI_SRVGRP_BASE,
-> +                      RPMI_BASE_SRV_PROBE_SERVICE_GROUP,
-> +                      RPMI_MSG_NORMAL_REQUEST, &service_group, 1);
-> +
-> +    rpmi_expect_ack(qts, RPMI_SRVGRP_BASE,
-> +                    RPMI_BASE_SRV_PROBE_SERVICE_GROUP,
-> +                    2 * sizeof(uint32_t));
-> +    g_assert_cmphex(rpmi_response_word(qts, 0), ==, 0);
-> +    if (present) {
-> +        g_assert_cmphex(rpmi_response_word(qts, 1), !=, 0);
-> +    } else {
-> +        g_assert_cmphex(rpmi_response_word(qts, 1), ==, 0);
-> +    }
-> +}
-> +
-> +static void test_rpmi_base_probe_service_groups(void)
-> +{
-> +    QTestState *qts;
-> +
-> +    qts = qtest_init("-machine virt,rpmi=on,aia=aplic-imsic");
-> +    rpmi_probe_group(qts, RPMI_SRVGRP_BASE, true);
-> +    qtest_system_reset(qts);
-> +    rpmi_probe_group(qts, RPMI_SRVGRP_SYSTEM_RESET, true);
-> +    qtest_system_reset(qts);
-> +    rpmi_probe_group(qts, RPMI_SRVGRP_HSM, true);
-> +    qtest_system_reset(qts);
-> +    rpmi_probe_group(qts, RPMI_SRVGRP_SYSTEM_SUSPEND, true);
-> +
-> +    qtest_quit(qts);
-> +}
-> +
-> +static void test_rpmi_sysreset_attrs(void)
-> +{
-> +    static const struct {
-> +        uint32_t reset_type;
-> +        uint32_t expected_attrs;
-> +    } cases[] = {
-> +        { RPMI_SYSRST_TYPE_SHUTDOWN, RPMI_SYSRST_ATTRS_FLAGS_RESETTYPE },
-> +        { RPMI_SYSRST_TYPE_COLD_REBOOT, RPMI_SYSRST_ATTRS_FLAGS_RESETTYPE },
-> +        { RPMI_SYSRST_TYPE_INVALID, 0 },
+> +    RiscvRpmiFdtMboxConfig cfg = {
+> +        .shmem_base = s->memmap[VIRT_RPMI_SHMEM].base,
+> +        .doorbell_base = s->memmap[VIRT_RPMI_DOORBELL].base,
+> +        .a2p_req_size = VIRT_RPMI_A2P_REQ_SIZE,
+> +        .p2a_req_size = VIRT_RPMI_P2A_REQ_SIZE,
+> +        .doorbell_size = s->memmap[VIRT_RPMI_DOORBELL].size,
 > +    };
-> +    QTestState *qts;
 > +
-> +    qts = qtest_init("-machine virt,rpmi=on");
-> +    for (size_t i = 0; i < ARRAY_SIZE(cases); i++) {
-> +        if (i) {
-> +            qtest_system_reset(qts);
+> +    riscv_rpmi_fdt_add_mbox(MACHINE(s)->fdt, &cfg, phandle, NULL);
+> +}
+> +
+>   static void finalize_fdt(RISCVVirtState *s)
+>   {
+>       uint32_t phandle = 1, irq_mmio_phandle = 1, msi_pcie_phandle = 1;
+> @@ -506,6 +543,9 @@ static void finalize_fdt(RISCVVirtState *s)
+>                               s->memmap[VIRT_TEST].base,
+>                               s->memmap[VIRT_TEST].size,
+>                               FINISHER_RESET, FINISHER_PASS, true);
+> +    if (s->have_rpmi) {
+> +        create_fdt_rpmi(s, &phandle);
+> +    }
+>   
+>       create_fdt_uarts(s, irq_mmio_phandle);
+>   
+> @@ -739,6 +779,18 @@ static void virt_machine_init(MachineState *machine)
+>           exit(1);
+>       }
+>   
+> +    if (s->have_rpmi) {
+> +#ifndef CONFIG_LIBRPMI
+> +        error_report("RISC-V RPMI support is not compiled in");
+> +        exit(1);
+> +#else
+> +        if (kvm_enabled()) {
+> +            error_report("RISC-V RPMI support is not available with KVM");
+> +            exit(1);
 > +        }
-> +        rpmi_send_request(qts, RPMI_SRVGRP_SYSTEM_RESET,
-> +                          RPMI_SYSRST_SRV_GET_ATTRIBUTES,
-> +                          RPMI_MSG_NORMAL_REQUEST, &cases[i].reset_type, 1);
-> +        rpmi_expect_ack(qts, RPMI_SRVGRP_SYSTEM_RESET,
-> +                        RPMI_SYSRST_SRV_GET_ATTRIBUTES,
-> +                        2 * sizeof(uint32_t));
-> +        g_assert_cmphex(rpmi_response_word(qts, 0), ==, 0);
-> +        g_assert_cmphex(rpmi_response_word(qts, 1), ==,
-> +                        cases[i].expected_attrs);
+> +#endif
 > +    }
 > +
-> +    qtest_quit(qts);
-> +}
+>       /* Initialize sockets */
+>       mmio_irqchip = virtio_irqchip = pcie_irqchip = NULL;
+>       for (i = 0; i < socket_count; i++) {
+> @@ -897,6 +949,21 @@ static void virt_machine_init(MachineState *machine)
+>       /* SiFive Test MMIO device */
+>       sifive_test_create(s->memmap[VIRT_TEST].base);
+>   
+> +    if (s->have_rpmi) {
+> +        MachineClass *mc = MACHINE_GET_CLASS(machine);
+> +        const CPUArchIdList *possible_cpus = mc->possible_cpu_arch_ids(machine);
+> +        g_autofree uint32_t *rpmi_hart_ids =
+> +            g_new0(uint32_t, machine->smp.cpus);
+> +        RiscvRpmiConfig rpmi_cfg;
 > +
-> +static void test_rpmi_sysreset_shutdown(void)
-> +{
-> +    QTestState *qts;
-> +
-> +    qts = qtest_init("-machine virt,rpmi=on");
-> +    rpmi_send_sysreset(qts, RPMI_SYSRST_TYPE_SHUTDOWN,
-> +                       RPMI_MSG_POSTED_REQUEST);
-> +    qtest_qmp_eventwait(qts, "SHUTDOWN");
-> +    qtest_quit(qts);
-> +}
-> +
-> +static void test_rpmi_sysreset_cold_reboot(void)
-> +{
-> +    QTestState *qts;
-> +
-> +    qts = qtest_init("-machine virt,rpmi=on -no-reboot");
-> +    rpmi_send_sysreset(qts, RPMI_SYSRST_TYPE_COLD_REBOOT,
-> +                       RPMI_MSG_POSTED_REQUEST);
-> +    qtest_qmp_eventwait(qts, "SHUTDOWN");
-> +    qtest_quit(qts);
-> +}
-> +
-> +static void test_rpmi_sysreset_invalid_type(void)
-> +{
-> +    QTestState *qts;
-> +
-> +    qts = qtest_init("-machine virt,rpmi=on");
-> +    rpmi_send_sysreset(qts, RPMI_SYSRST_TYPE_INVALID,
-> +                       RPMI_MSG_NORMAL_REQUEST);
-> +
-> +    rpmi_expect_ack(qts, RPMI_SRVGRP_SYSTEM_RESET,
-> +                    RPMI_SYSRST_SRV_SYSTEM_RESET, sizeof(uint32_t));
-> +    g_assert_cmphex(rpmi_response_word(qts, 0), ==,
-> +                    RPMI_ERR_INVALID_PARAM);
-> +
-> +    qtest_quit(qts);
-> +}
-> +
-> +static void test_rpmi_repeated_reset_after_traffic(void)
-> +{
-> +    QTestState *qts;
-> +    uint32_t reset_type = RPMI_SYSRST_TYPE_SHUTDOWN;
-> +
-> +    qts = qtest_init("-machine virt,rpmi=on,aia=aplic-imsic");
-> +    for (uint32_t i = 0; i < 5; i++) {
-> +        rpmi_send_request(qts, RPMI_SRVGRP_SYSTEM_RESET,
-> +                          RPMI_SYSRST_SRV_GET_ATTRIBUTES,
-> +                          RPMI_MSG_NORMAL_REQUEST,
-> +                          &reset_type, 1);
-> +        rpmi_expect_ack(qts, RPMI_SRVGRP_SYSTEM_RESET,
-> +                        RPMI_SYSRST_SRV_GET_ATTRIBUTES,
-> +                        2 * sizeof(uint32_t));
-> +        g_assert_cmphex(rpmi_response_word(qts, 0), ==, 0);
-> +        qtest_system_reset(qts);
-> +    }
-> +    qtest_quit(qts);
-> +}
-> +
-> +static void test_rpmi_reset_clears_transport(void)
-> +{
-> +    QTestState *qts;
-> +
-> +    qts = qtest_init("-machine virt,rpmi=on");
-> +    rpmi_send_sysreset(qts, RPMI_SYSRST_TYPE_INVALID,
-> +                       RPMI_MSG_NORMAL_REQUEST);
-> +    rpmi_expect_ack(qts, RPMI_SRVGRP_SYSTEM_RESET,
-> +                    RPMI_SYSRST_SRV_SYSTEM_RESET, sizeof(uint32_t));
-> +
-> +    qtest_system_reset(qts);
-> +
-> +    g_assert_cmphex(qtest_readl(qts, RPMI_A2P_TAIL), ==, 0);
-> +    g_assert_cmphex(qtest_readl(qts, RPMI_P2A_ACK_TAIL), ==, 0);
-> +    g_assert_cmphex(qtest_readl(qts, RPMI_DOORBELL_BASE), ==, 0);
-> +
-> +    qtest_quit(qts);
-> +}
-> +
-> +static void test_rpmi_doorbell_invalid_access(void)
-> +{
-> +    QTestState *qts;
-> +
-> +    qts = qtest_init("-machine virt,rpmi=on");
-> +    qtest_writeb(qts, RPMI_DOORBELL_BASE, 1);
-> +    qtest_writel(qts, RPMI_DOORBELL_BASE + 4, 1);
-> +    g_assert_cmphex(qtest_readl(qts, RPMI_DOORBELL_BASE), ==, 0);
-> +
-> +    qtest_quit(qts);
-> +}
-> +
-> +static void test_rpmi_queue_bounds(void)
-> +{
-> +    QTestState *qts;
-> +
-> +    qts = qtest_init("-machine virt,rpmi=on");
-> +    qtest_writel(qts, RPMI_A2P_TAIL, RPMI_QUEUE_DATA_SLOTS);
-> +    qtest_writel(qts, RPMI_DOORBELL_BASE, 1);
-> +    g_assert_cmphex(qtest_readl(qts, RPMI_A2P_HEAD), ==, 0);
-> +    g_assert_cmphex(qtest_readl(qts, RPMI_P2A_ACK_TAIL), ==, 0);
-> +
-> +    qtest_system_reset(qts);
-> +    qtest_writel(qts, RPMI_A2P_HEAD, RPMI_QUEUE_DATA_SLOTS - 1);
-> +    qtest_writel(qts, RPMI_A2P_TAIL, RPMI_QUEUE_DATA_SLOTS - 1);
-> +    qtest_writel(qts, RPMI_P2A_ACK_HEAD, RPMI_QUEUE_DATA_SLOTS - 1);
-> +    qtest_writel(qts, RPMI_P2A_ACK_TAIL, RPMI_QUEUE_DATA_SLOTS - 1);
-> +    rpmi_probe_group(qts, RPMI_SRVGRP_BASE, true);
-> +    g_assert_cmphex(qtest_readl(qts, RPMI_A2P_HEAD), ==, 0);
-> +    g_assert_cmphex(qtest_readl(qts, RPMI_A2P_TAIL), ==, 0);
-> +    g_assert_cmphex(qtest_readl(qts, RPMI_P2A_ACK_HEAD), ==, 0);
-> +    g_assert_cmphex(qtest_readl(qts, RPMI_P2A_ACK_TAIL), ==, 0);
-> +
-> +    qtest_quit(qts);
-> +}
-> +
-> +static void test_rpmi_migration_blocked(void)
-> +{
-> +    QTestState *qts;
-> +    QDict *error;
-> +    const char *desc;
-> +
-> +    qts = qtest_init("-machine virt,rpmi=on -S");
-> +    error = qtest_qmp_assert_failure_ref(qts,
-> +        "{ 'execute': 'migrate',"
-> +        "  'arguments': { 'uri': 'exec:cat > /dev/null' } }");
-> +    desc = qdict_get_try_str(error, "desc");
-> +
-> +    g_assert_nonnull(desc);
-> +    g_assert_nonnull(strstr(desc, "non-migratable device"));
-> +    g_assert_nonnull(strstr(desc, "riscv-rpmi"));
-> +
-> +    qobject_unref(error);
-> +    qtest_quit(qts);
-> +}
-> +
-> +static void rpmi_expect_hsm_hart_list(QTestState *qts)
-> +{
-> +    uint32_t start_index = 0;
-> +
-> +    rpmi_send_request(qts, RPMI_SRVGRP_HSM, RPMI_HSM_SRV_GET_HART_LIST,
-> +                      RPMI_MSG_NORMAL_REQUEST, &start_index, 1);
-> +
-> +    rpmi_expect_ack(qts, RPMI_SRVGRP_HSM, RPMI_HSM_SRV_GET_HART_LIST,
-> +                    7 * sizeof(uint32_t));
-> +    g_assert_cmphex(rpmi_response_word(qts, 0), ==, 0);
-> +    g_assert_cmphex(rpmi_response_word(qts, 1), ==, 0);
-> +    g_assert_cmphex(rpmi_response_word(qts, 2), ==, 4);
-> +    g_assert_cmphex(rpmi_response_word(qts, 3), ==, 0);
-> +    g_assert_cmphex(rpmi_response_word(qts, 4), ==, 1);
-> +    g_assert_cmphex(rpmi_response_word(qts, 5), ==, 2);
-> +    g_assert_cmphex(rpmi_response_word(qts, 6), ==, 3);
-> +}
-> +
-> +static void test_rpmi_hsm_hart_list(void)
-> +{
-> +    QTestState *qts;
-> +
-> +    qts = qtest_init("-machine virt,rpmi=on -smp 4");
-> +    rpmi_expect_hsm_hart_list(qts);
-> +
-> +    qtest_quit(qts);
-> +}
-> +
-> +static void test_rpmi_hsm_multi_socket_hart_list(void)
-> +{
-> +    QTestState *qts;
-> +
-> +    qts = qtest_init("-machine virt,rpmi=on "
-> +                     "-smp 4,sockets=2,cores=2,threads=1");
-> +    rpmi_expect_hsm_hart_list(qts);
-> +
-> +    qtest_quit(qts);
-> +}
-> +
-> +static void test_rpmi_hsm_hart_status(void)
-> +{
-> +    QTestState *qts;
-> +    uint32_t hart_id = 3;
-> +
-> +    qts = qtest_init("-machine virt,rpmi=on -smp 4");
-> +    rpmi_send_request(qts, RPMI_SRVGRP_HSM, RPMI_HSM_SRV_GET_HART_STATUS,
-> +                      RPMI_MSG_NORMAL_REQUEST, &hart_id, 1);
-> +
-> +    rpmi_expect_ack(qts, RPMI_SRVGRP_HSM, RPMI_HSM_SRV_GET_HART_STATUS,
-> +                    2 * sizeof(uint32_t));
-> +    g_assert_cmphex(rpmi_response_word(qts, 0), ==, 0);
-> +    g_assert_cmphex(rpmi_response_word(qts, 1), ==,
-> +                    RPMI_HSM_HART_STATE_STARTED);
-> +
-> +    qtest_quit(qts);
-> +}
-> +
-> +static void rpmi_expect_hsm_status(QTestState *qts, uint32_t hart_id,
-> +                                   uint32_t expected_state)
-> +{
-> +    rpmi_send_request(qts, RPMI_SRVGRP_HSM, RPMI_HSM_SRV_GET_HART_STATUS,
-> +                      RPMI_MSG_NORMAL_REQUEST, &hart_id, 1);
-> +    rpmi_expect_ack(qts, RPMI_SRVGRP_HSM, RPMI_HSM_SRV_GET_HART_STATUS,
-> +                    2 * sizeof(uint32_t));
-> +    g_assert_cmphex(rpmi_response_word(qts, 0), ==, 0);
-> +    g_assert_cmphex(rpmi_response_word(qts, 1), ==, expected_state);
-> +}
-> +
-> +static void test_rpmi_hsm_hart_control(void)
-> +{
-> +    QTestState *qts;
-> +    uint32_t hart_id = 1;
-> +    uint32_t stop_request[] = { hart_id };
-> +    uint32_t start_request[] = { hart_id, RPMI_HSM_TEST_START_ADDR, 0 };
-> +    uint32_t suspend_request[] = { hart_id, 0, RPMI_HSM_TEST_RESUME_ADDR, 0 };
-> +    uint32_t start_index = 0;
-> +    uint32_t suspend_type = 0;
-> +
-> +    qts = qtest_init("-machine virt,rpmi=on -smp 2");
-> +    rpmi_send_request(qts, RPMI_SRVGRP_HSM, RPMI_HSM_SRV_GET_SUSPEND_TYPES,
-> +                      RPMI_MSG_NORMAL_REQUEST, &start_index, 1);
-> +    rpmi_expect_ack(qts, RPMI_SRVGRP_HSM, RPMI_HSM_SRV_GET_SUSPEND_TYPES,
-> +                    4 * sizeof(uint32_t));
-> +    g_assert_cmphex(rpmi_response_word(qts, 0), ==, 0);
-> +    g_assert_cmphex(rpmi_response_word(qts, 1), ==, 0);
-> +    g_assert_cmphex(rpmi_response_word(qts, 2), ==, 1);
-> +    g_assert_cmphex(rpmi_response_word(qts, 3), ==, 0);
-> +
-> +    qtest_system_reset(qts);
-> +    rpmi_send_request(qts, RPMI_SRVGRP_HSM, RPMI_HSM_SRV_GET_SUSPEND_INFO,
-> +                      RPMI_MSG_NORMAL_REQUEST, &suspend_type, 1);
-> +    rpmi_expect_ack(qts, RPMI_SRVGRP_HSM, RPMI_HSM_SRV_GET_SUSPEND_INFO,
-> +                    6 * sizeof(uint32_t));
-> +    g_assert_cmphex(rpmi_response_word(qts, 0), ==, 0);
-> +
-> +    qtest_system_reset(qts);
-> +    rpmi_send_request(qts, RPMI_SRVGRP_HSM, RPMI_HSM_SRV_HART_STOP,
-> +                      RPMI_MSG_NORMAL_REQUEST, stop_request,
-> +                      ARRAY_SIZE(stop_request));
-> +    rpmi_expect_ack(qts, RPMI_SRVGRP_HSM, RPMI_HSM_SRV_HART_STOP,
-> +                    sizeof(uint32_t));
-> +    g_assert_cmphex(rpmi_response_word(qts, 0), ==, 0);
-> +    /* The qtest accelerator never runs the target hart to its next WFI. */
-> +    rpmi_expect_hsm_status(qts, hart_id, RPMI_HSM_HART_STATE_STOP_PENDING);
-> +
-> +    rpmi_send_request(qts, RPMI_SRVGRP_HSM, RPMI_HSM_SRV_HART_START,
-> +                      RPMI_MSG_NORMAL_REQUEST, start_request,
-> +                      ARRAY_SIZE(start_request));
-> +    rpmi_expect_ack(qts, RPMI_SRVGRP_HSM, RPMI_HSM_SRV_HART_START,
-> +                    sizeof(uint32_t));
-> +    g_assert_cmphex(rpmi_response_word(qts, 0), ==, RPMI_ERR_DENIED);
-> +
-> +    qtest_system_reset(qts);
-> +    rpmi_expect_hsm_status(qts, hart_id, RPMI_HSM_HART_STATE_STARTED);
-> +    rpmi_send_request(qts, RPMI_SRVGRP_HSM, RPMI_HSM_SRV_HART_STOP,
-> +                      RPMI_MSG_NORMAL_REQUEST, stop_request,
-> +                      ARRAY_SIZE(stop_request));
-> +    rpmi_expect_ack(qts, RPMI_SRVGRP_HSM, RPMI_HSM_SRV_HART_STOP,
-> +                    sizeof(uint32_t));
-> +    g_assert_cmphex(rpmi_response_word(qts, 0), ==, 0);
-> +    rpmi_expect_hsm_status(qts, hart_id, RPMI_HSM_HART_STATE_STOP_PENDING);
-> +
-> +    qtest_quit(qts);
-> +
-> +    qts = qtest_init("-machine virt,rpmi=on -smp 2");
-> +    rpmi_send_request(qts, RPMI_SRVGRP_HSM, RPMI_HSM_SRV_HART_SUSPEND,
-> +                      RPMI_MSG_NORMAL_REQUEST, suspend_request,
-> +                      ARRAY_SIZE(suspend_request));
-> +    rpmi_expect_ack(qts, RPMI_SRVGRP_HSM, RPMI_HSM_SRV_HART_SUSPEND,
-> +                    sizeof(uint32_t));
-> +    g_assert_cmphex(rpmi_response_word(qts, 0), ==, 0);
-> +    /* The qtest accelerator does not execute the target hart to WFI. */
-> +    rpmi_expect_hsm_status(qts, hart_id,
-> +                           RPMI_HSM_HART_STATE_SUSPEND_PENDING);
-> +
-> +    qtest_system_reset(qts);
-> +    rpmi_expect_hsm_status(qts, hart_id, RPMI_HSM_HART_STATE_STARTED);
-> +    rpmi_send_request(qts, RPMI_SRVGRP_HSM, RPMI_HSM_SRV_HART_SUSPEND,
-> +                      RPMI_MSG_NORMAL_REQUEST, suspend_request,
-> +                      ARRAY_SIZE(suspend_request));
-> +    rpmi_expect_ack(qts, RPMI_SRVGRP_HSM, RPMI_HSM_SRV_HART_SUSPEND,
-> +                    sizeof(uint32_t));
-> +    g_assert_cmphex(rpmi_response_word(qts, 0), ==, 0);
-> +    rpmi_expect_hsm_status(qts, hart_id,
-> +                           RPMI_HSM_HART_STATE_SUSPEND_PENDING);
-> +
-> +    qtest_quit(qts);
-> +}
-> +
-> +static void test_rpmi_syssusp_attrs_and_suspend(void)
-> +{
-> +    QTestState *qts;
-> +    uint32_t suspend_type = 0;
-> +    uint32_t suspend_request[] = { 0, 0, 0x80000000, 0 };
-> +
-> +    qts = qtest_init("-machine virt,rpmi=on -smp 1");
-> +    rpmi_send_request(qts, RPMI_SRVGRP_SYSTEM_SUSPEND,
-> +                      RPMI_SYSSUSP_SRV_GET_ATTRIBUTES,
-> +                      RPMI_MSG_NORMAL_REQUEST, &suspend_type, 1);
-> +    rpmi_expect_ack(qts, RPMI_SRVGRP_SYSTEM_SUSPEND,
-> +                    RPMI_SYSSUSP_SRV_GET_ATTRIBUTES,
-> +                    2 * sizeof(uint32_t));
-> +    g_assert_cmphex(rpmi_response_word(qts, 0), ==, 0);
-> +    g_assert_cmphex(rpmi_response_word(qts, 1), ==, 3);
-> +
-> +    qtest_system_reset(qts);
-> +    rpmi_send_request(qts, RPMI_SRVGRP_SYSTEM_SUSPEND,
-> +                      RPMI_SYSSUSP_SRV_SYSTEM_SUSPEND,
-> +                      RPMI_MSG_NORMAL_REQUEST, suspend_request,
-> +                      ARRAY_SIZE(suspend_request));
-> +    rpmi_expect_ack(qts, RPMI_SRVGRP_SYSTEM_SUSPEND,
-> +                    RPMI_SYSSUSP_SRV_SYSTEM_SUSPEND, sizeof(uint32_t));
-> +    g_assert_cmphex(rpmi_response_word(qts, 0), ==, 0);
-> +    qtest_qmp_eventwait(qts, "SUSPEND");
-> +    qtest_qmp_assert_success(qts, "{ 'execute': 'system_wakeup' }");
-> +    qtest_qmp_eventwait(qts, "WAKEUP");
-> +
-> +    qtest_quit(qts);
-> +}
-> +
-> +static void rpmi_expect_syssusp_request(QTestState *qts, uint32_t hart_id,
-> +                                        uint64_t address, uint32_t status)
-> +{
-> +    uint32_t request[] = { hart_id, 0, address, address >> 32 };
-> +    QDict *response;
-> +
-> +    g_test_message("System Suspend hart %" PRIu32 " resume address: 0x%016"
-> +                   PRIx64, hart_id, address);
-> +    rpmi_send_request(qts, RPMI_SRVGRP_SYSTEM_SUSPEND,
-> +                      RPMI_SYSSUSP_SRV_SYSTEM_SUSPEND,
-> +                      RPMI_MSG_NORMAL_REQUEST, request, ARRAY_SIZE(request));
-> +    rpmi_expect_ack(qts, RPMI_SRVGRP_SYSTEM_SUSPEND,
-> +                    RPMI_SYSSUSP_SRV_SYSTEM_SUSPEND, sizeof(uint32_t));
-> +    g_assert_cmphex(rpmi_response_word(qts, 0), ==, status);
-> +    if (status == 0) {
-> +        qtest_qmp_eventwait(qts, "SUSPEND");
-> +        qtest_qmp_assert_success(qts, "{ 'execute': 'system_wakeup' }");
-> +        qtest_qmp_eventwait(qts, "WAKEUP");
-> +    } else {
-> +        /* query-status drains earlier events before checking for SUSPEND. */
-> +        response = qtest_qmp(qts, "{ 'execute': 'query-status' }");
-> +        g_assert_cmpstr(qdict_get_str(qdict_get_qdict(response, "return"),
-> +                                     "status"), ==, "running");
-> +        qobject_unref(response);
-> +        response = qtest_qmp_event_ref(qts, "SUSPEND");
-> +        g_assert_null(response);
-> +    }
-> +}
-> +
-> +static void test_rpmi_syssusp_resume_address(void)
-> +{
-> +    const uint64_t high_ram_addr = 0x100000000ULL;
-> +    QTestState *qts = qtest_init("-machine virt,rpmi=on -smp 1 -m 128M "
-> +                                 "-cpu sifive-u54");
-> +
-> +    rpmi_expect_syssusp_request(qts, 1, 0x80000000, RPMI_ERR_INVALID_PARAM);
-> +    rpmi_expect_syssusp_request(qts, 0, 0x80000001, RPMI_ERR_INVALID_ADDR);
-> +    rpmi_expect_syssusp_request(qts, 0, 0x10000000, RPMI_ERR_INVALID_ADDR);
-> +    rpmi_expect_syssusp_request(qts, 0, 0x88000000, RPMI_ERR_INVALID_ADDR);
-> +    rpmi_expect_syssusp_request(qts, 0, 0x80000002, 0);
-> +    qtest_system_reset(qts);
-> +    rpmi_expect_syssusp_request(qts, 0, 0x80000000, 0);
-> +    qtest_quit(qts);
-> +
-> +    qts = qtest_init("-machine virt,rpmi=on -smp 1 -m 3G -cpu rv32i");
-> +    qtest_writeb(qts, high_ram_addr, 0x5a);
-> +    g_assert_cmphex(qtest_readb(qts, high_ram_addr), ==, 0x5a);
-> +    rpmi_expect_syssusp_request(qts, 0, 0x80000002, RPMI_ERR_INVALID_ADDR);
-> +    rpmi_expect_syssusp_request(qts, 0, high_ram_addr,
-> +                                RPMI_ERR_INVALID_ADDR);
-> +    rpmi_expect_syssusp_request(qts, 0, 0x80000000, 0);
-> +    qtest_quit(qts);
-> +}
-> +
-> +static void test_rpmi_syssusp_active_isa_alignment(void)
-> +{
-> +    const int csr_misa = 0x301;
-> +    const uint64_t misa_c = 1U << 2;
-> +    uint64_t misa = 0;
-> +    QTestState *qts = qtest_init("-machine virt,rpmi=on -smp 1 -m 128M "
-> +                                 "-cpu sifive-u54,x-misa-w=on");
-> +
-> +    qtest_csr_call(qts, "get_csr", 0, csr_misa, &misa);
-> +    g_assert_cmphex(misa & misa_c, ==, misa_c);
-> +    misa &= ~misa_c;
-> +    qtest_csr_call(qts, "set_csr", 0, csr_misa, &misa);
-> +    qtest_csr_call(qts, "get_csr", 0, csr_misa, &misa);
-> +    g_assert_cmphex(misa & misa_c, ==, 0);
-> +    rpmi_expect_syssusp_request(qts, 0, 0x80000002, RPMI_ERR_INVALID_ADDR);
-> +    rpmi_expect_syssusp_request(qts, 0, 0x80000000, 0);
-> +    qtest_quit(qts);
-> +}
-> +
-> +int main(int argc, char **argv)
-> +{
-> +    g_test_init(&argc, &argv, NULL);
-> +
-> +    if (qtest_has_machine("virt")) {
-> +        if (qtest_has_accel("tcg")) {
-> +            qtest_add_func("/riscv/rpmi/syssusp/active-isa-alignment",
-> +                           test_rpmi_syssusp_active_isa_alignment);
+> +        for (i = 0; i < machine->smp.cpus; i++) {
+> +            rpmi_hart_ids[i] = possible_cpus->cpus[i].arch_id;
 > +        }
-> +        qtest_add_func("/riscv/rpmi/syssusp/resume-address",
-> +                       test_rpmi_syssusp_resume_address);
-> +        qtest_add_func("/riscv/rpmi/fdt/service-nodes",
-> +                       test_rpmi_virt_fdt_service_nodes);
-> +        qtest_add_func("/riscv/rpmi/machine/realize-off",
-> +                       test_rpmi_machine_realize_off);
-> +        qtest_add_func("/riscv/rpmi/machine/rejects-too-many-harts",
-> +                       test_rpmi_machine_rejects_too_many_harts);
-> +        qtest_add_func("/riscv/rpmi/base/platform-info",
-> +                       test_rpmi_base_platform_info);
-> +        qtest_add_func("/riscv/rpmi/base/probe-service-groups",
-> +                       test_rpmi_base_probe_service_groups);
-> +        qtest_add_func("/riscv/rpmi/sysreset/attrs",
-> +                       test_rpmi_sysreset_attrs);
-> +        qtest_add_func("/riscv/rpmi/sysreset/shutdown",
-> +                       test_rpmi_sysreset_shutdown);
-> +        qtest_add_func("/riscv/rpmi/sysreset/cold-reboot",
-> +                       test_rpmi_sysreset_cold_reboot);
-> +        qtest_add_func("/riscv/rpmi/sysreset/invalid-type",
-> +                       test_rpmi_sysreset_invalid_type);
-> +        qtest_add_func("/riscv/rpmi/reset/clears-transport",
-> +                       test_rpmi_reset_clears_transport);
-> +        qtest_add_func("/riscv/rpmi/negative/doorbell-invalid-access",
-> +                       test_rpmi_doorbell_invalid_access);
-> +        qtest_add_func("/riscv/rpmi/negative/doorbell-unsupported-values",
-> +                       test_rpmi_doorbell_unsupported_values);
-> +        qtest_add_func("/riscv/rpmi/negative/queue-bounds",
-> +                       test_rpmi_queue_bounds);
-> +        qtest_add_func("/riscv/rpmi/reset/repeated-after-traffic",
-> +                       test_rpmi_repeated_reset_after_traffic);
-> +        qtest_add_func("/riscv/rpmi/migration/blocked",
-> +                       test_rpmi_migration_blocked);
-> +        qtest_add_func("/riscv/rpmi/hsm/hart-list",
-> +                       test_rpmi_hsm_hart_list);
-> +        qtest_add_func("/riscv/rpmi/hsm/multi-socket-hart-list",
-> +                       test_rpmi_hsm_multi_socket_hart_list);
-> +        qtest_add_func("/riscv/rpmi/hsm/hart-status",
-> +                       test_rpmi_hsm_hart_status);
-> +        qtest_add_func("/riscv/rpmi/hsm/hart-control",
-> +                       test_rpmi_hsm_hart_control);
-> +        qtest_add_func("/riscv/rpmi/syssusp/attrs-and-suspend",
-> +                       test_rpmi_syssusp_attrs_and_suspend);
+> +
+> +        rpmi_cfg = virt_rpmi_config(s, rpmi_hart_ids, machine->smp.cpus);
+> +        riscv_rpmi_create(&rpmi_cfg, &error_fatal);
 > +    }
 > +
-> +    return g_test_run();
+>       /* VirtIO MMIO devices */
+>       for (i = 0; i < VIRTIO_COUNT; i++) {
+>           sysbus_create_simple("virtio-mmio",
+> @@ -1050,6 +1117,20 @@ static void virt_set_aclint(Object *obj, bool value, Error **errp)
+>       s->have_aclint = value;
+>   }
+>   
+> +static bool virt_get_rpmi(Object *obj, Error **errp)
+> +{
+> +    RISCVVirtState *s = RISCV_VIRT_MACHINE(obj);
+> +
+> +    return s->have_rpmi;
 > +}
+> +
+> +static void virt_set_rpmi(Object *obj, bool value, Error **errp)
+> +{
+> +    RISCVVirtState *s = RISCV_VIRT_MACHINE(obj);
+> +
+> +    s->have_rpmi = value;
+> +}
+> +
+>   bool virt_is_iommu_sys_enabled(RISCVVirtState *s)
+>   {
+>       return s->iommu_sys == ON_OFF_AUTO_ON;
+> @@ -1166,6 +1247,15 @@ static void virt_machine_class_init(ObjectClass *oc, const void *data)
+>                                             "enable/disable emulating "
+>                                             "ACLINT devices");
+>   
+> +
+> +    object_class_property_add_bool(oc, "rpmi", virt_get_rpmi,
+> +                                   virt_set_rpmi);
+> +    object_class_property_set_description(oc, "rpmi",
+> +                                          "Set on/off to enable/disable "
+> +                                          "RISC-V RPMI devices; requires "
+> +                                          "librpmi and is unavailable with "
+> +                                          "KVM");
+> +
+>       object_class_property_add_str(oc, "aia", virt_get_aia,
+>                                     virt_set_aia);
+>       object_class_property_set_description(oc, "aia",
+> diff --git a/include/hw/riscv/virt.h b/include/hw/riscv/virt.h
+> index 6e4fbf4b64..c9fb118fc8 100644
+> --- a/include/hw/riscv/virt.h
+> +++ b/include/hw/riscv/virt.h
+> @@ -55,6 +55,7 @@ struct RISCVVirtState {
+>   
+>       int fdt_size;
+>       bool have_aclint;
+> +    bool have_rpmi;
+>       RISCVVirtAIAType aia_type;
+>       int aia_guests;
+>       char *oem_id;
+> @@ -82,6 +83,8 @@ enum {
+>       VIRT_VIRTIO,
+>       VIRT_UART1,
+>       VIRT_FW_CFG,
+> +    VIRT_RPMI_SHMEM,
+> +    VIRT_RPMI_DOORBELL,
+>       VIRT_IMSIC_M,
+>       VIRT_IMSIC_S,
+>       VIRT_FLASH,
 
 
