@@ -1,122 +1,120 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EC3B606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:49:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B097606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 13:10:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SreeYlhk;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=OYmGX5Z7
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DfqSwAWE;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=slF40CWm
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgLm8-000663-QZ; Wed, 23 Dec 2026 07:49:04 -0500
+	id 1xgM6X-0002nX-1B; Wed, 23 Dec 2026 08:10:05 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anisinha@redhat.com>)
- id 1xgLkx-0005w7-8S
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 07:47:55 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xgM67-0002mI-8P
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 08:09:40 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anisinha@redhat.com>)
- id 1xgLkq-00023a-M3
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 07:47:46 -0500
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xgM63-0004HD-MP
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 08:09:38 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1798030055;
+ s=mimecast20190719; t=1798031373;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=mMAdpJzWA2qst8MEieKBTN7LC/e0t2onTMZhBZbSFvo=;
- b=SreeYlhkDQo/YRlFYp8JQaNRvUqSNKYWls9cEIxPHUsxnz83s6vRnB7IFqUEqQlDByNuAb
- 0aw7EOVqDxjGgRBbfpi1N3u8QS0I09GCSYKMkwNWd/2I1eeDg0oBDWY43kAFm94ft8+D6H
- Rmm/dW2pcsBLeyq0NVypdA0EDsZab3Q=
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com
- [74.125.82.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=rFKLgJdmVTOfdGJbppEY3YEhg0i6E/8kP+DSkELkotQ=;
+ b=DfqSwAWEF4mxM6xmBuReWgGZ8R42mJmxIzq55Sz+8Bn4sVL39bGT9SqX11uWbcQsIE+VY2
+ uB/+y9eEQgHNOXeLRKKwgxjVYOUDuQ+Hjp5zZIBtpEqRO/1AttPP/XdVMLwF/4cK05xB0b
+ ioyUFHTBFYg47VGCK/22cGYoEWBRbkE=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-421-2qOyOiypNNyrZKsNF-7QZQ-1; Wed, 23 Dec 2026 12:47:33 +0000
-X-MC-Unique: 2qOyOiypNNyrZKsNF-7QZQ-1
-X-Mimecast-MFC-AGG-ID: 2qOyOiypNNyrZKsNF-7QZQ_1798030053
-Received: by mail-dl1-f69.google.com with SMTP id
- a92af1059eb24-1c68ac7feddso2872278c88.0
- for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 04:47:33 -0800 (PST)
+ us-mta-592-psJio80TMqK5O1jFCRwU3g-1; Wed, 23 Dec 2026 13:09:31 +0000
+X-MC-Unique: psJio80TMqK5O1jFCRwU3g-1
+X-Mimecast-MFC-AGG-ID: psJio80TMqK5O1jFCRwU3g_1798031370
+Received: by mail-wr1-f72.google.com with SMTP id
+ ffacd0b85a97d-4efaef411ebso1130283f8f.1
+ for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 05:09:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1798030052; x=1798634852; darn=nongnu.org;
- h=to:references:message-id:content-transfer-encoding:cc:date
- :in-reply-to:from:subject:mime-version:content-type:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=mMAdpJzWA2qst8MEieKBTN7LC/e0t2onTMZhBZbSFvo=;
- b=OYmGX5Z7xROERj9btT5BX4N3PahLfIsZ9cpLX2UvUqlZQRnjEnZUp0cjjhMjFrkTTK
- AppkaKVU0LapU0cerh5YpBaR6dN+ikqXrpwptzOlbl5BqMZbthxI54QmHLle0G9iv0lQ
- IPGcXwy0aF3K7EJ3a+G18VWa29pcPlcWONGhD32XAf3EToV2+a/iIjpUBEGMEiBW60M6
- msoRyRF2psE5gmWEAtbV3HSWX1rcC/6ZuaznqjCWW2g3KSb00cGEoy8cNTxawouZysLI
- yCxsnV8biC88WwY8OQzGAWkbwbBCTcIXr1/bBKBEStlJ/V464nhawM3FZLjb/qYZM90d
- cCTQ==
+ d=redhat.com; s=google; t=1798031370; x=1798636170; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=rFKLgJdmVTOfdGJbppEY3YEhg0i6E/8kP+DSkELkotQ=;
+ b=slF40CWmJZzH4w+Tz+GoD82FAXaEJj+An1AvhgcC5sFIrwlgOJw57xhdXZaZUmy7z8
+ 3tLgXvOHsnSIjt4Vs+rExvVoVw/NM4h9iKjFQqs/EuDMB9HoAFpbQuHdoNeRZNtNF4wf
+ HFgTATh6WP9gTIQKe3Za2UlvprhsxQoqwI3GfYwoyF9TwcUZ+/EoZm7PlqzCzVwhCTUZ
+ W+JDCN4arLk2rGzH3W8uTIy4iOc9BEeZD99nCYWHsQsxXY5PXeuHs0JU68oneO7qbD2m
+ vrMFaHcyKu2MRgY+KkSTcbTg2lbIlCcau5CUJrUlupzq1QwWH09/Q5GZ5sErtRx3V4wb
+ Qx6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798030052; x=1798634852;
- h=to:references:message-id:content-transfer-encoding:cc:date
- :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=mMAdpJzWA2qst8MEieKBTN7LC/e0t2onTMZhBZbSFvo=;
- b=sK1f5Qbhyilcg3dfnpICEZvbuNMXCYYeYNLYjOLeHh5Oa/V/S4hLDEmceZ82Tly+Qw
- 0vSJMosZXfqAimi7tcc2wpja2obyLYfXmXvYtCHoSj355pSz21WtLZq35fGeoAPlzhzu
- B4zRmMTfTxnaPJZID85CN5YbcWVTlf7kN3D3P+YW/9aNTh+vjAY4mdV2vdJxnVCfnSvS
- W9MWIrQWk34cGmO2uwmWUQVPK6gWelvqUO9QYJ3ciG1WGeeFsNNJktsx4gtShlWjJbhd
- MB0P45lSO3oGb1+r6wLc7wovQ5Nn3+zHRs/Mnpq/phxw4byJZriOfrO8fUijXT4/8TNS
- VfiQ==
-X-Gm-Message-State: AB4q+uF4I+6JopvX4ZoeywNy1A5+ASYQTYni0Sk2XCu6zMKLa9LReIPJ
- To4JPuPz3l3c8f3OVxcstTzcqJDAB1lnPMm+HCEoDvI4m1WzOUhoAW451QctE319V58A7gALMKp
- CHczN50lwsopLBIni8dlTnmm/WplfQdirUXo+RYIlXFLy39p3FdWzJwxJ
-X-Gm-Gg: AZFdTZepRUkSKfYtVrt/nG6/LuKrWCmqnf7/WC4rR719HyPXfniO1bBcokU4W9+fepK
- FQjlWrNI/7u9T0dSJ3zKtEtW+xqV3AL8Z/H5JYCFTH1YVWjwXZ9oTM4y2IfJbwQUvBcedSj77tl
- 8yHmtOLXYOp8rLXVuQjMgTPFfQTiM1XkWSJ3YuCsnl1uQcOwZHy/eAU9jlQHfeUhGFTtmxzmzI7
- b1AysY3VvZc1XVjKet0JlHHQXjhlGgAJnI4t0nlxFTYix+p+dtsHoWKmb1d3GU1VNyw551Fycb1
- n/UPGa9w03t8XdQ9ZeTL6J0cxVA8RccDsN7/KcbsdNze7yBvl4ODgkYCnh6GJaKepcXSQHI3cvw
- A2fVwLQxlPqvU0XwwnUi0NtSL/E5eNwfAKgNJL4IsXi2VgX49CYYoHoQpmRl2j8IQLevMfT8SpH
- R/1Qr1cId1ueYm2TzVe/elnp3Azp/HPJwdQ1D74w==
-X-Received: by 2002:a05:7301:9f04:b0:386:9f4c:e07f with SMTP id
- 5a478bee46e88-38b1829e054mr7395960eec.14.1798030052397; 
- Wed, 23 Dec 2026 04:47:32 -0800 (PST)
-X-Received: by 2002:a05:7301:9f04:b0:386:9f4c:e07f with SMTP id
- 5a478bee46e88-38b1829e054mr7395917eec.14.1798030051829; 
- Wed, 23 Dec 2026 04:47:31 -0800 (PST)
-Received: from smtpclient.apple ([106.219.133.207])
+ d=1e100.net; s=20260707; t=1798031370; x=1798636170;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=rFKLgJdmVTOfdGJbppEY3YEhg0i6E/8kP+DSkELkotQ=;
+ b=cjJCze1ydF3c7/4sSy8xMF5nqR5MpuCyd3f6r311O4Z6raay5NVRPd6pqVMka4ru7t
+ UXqW2DXi8yHtydYdxOzB9lwxey0ND3NbzN0sRQ/sgG12dIcfdm8a8MRg4vSwW11T4Kmm
+ mT4c8EGqXfccPhfpmExiSYEOotQLTw1h2pmOZmb6cHfV3gNNPUD8d26FJoFKAF8YxDAO
+ tzVFjUa63dmiyDgOKI1U8Fb+ion95GuMwvEO4RN25gw5nCjNWY29duKs/vQY9BidoUSL
+ JLWWDiCJ+unyIkwXN2/NjV6MXMeCQ3u1lyk7BhBc2d3MIZK2rSqCY7eyYlnaqlE2KeIN
+ gvJw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGRS2q74W5Bi34VDs48155/IfKPo0yyKuEdq54SdOYPo/6w66MuEFRvaGJzARGeJJLodnWpMk2yMPaE@nongnu.org
+X-Gm-Message-State: AB4q+uFFEc4c9xAiqQdd3MAi3zxsCCQ0F5YaSFzOnaCSDiLhY0tBoCNQ
+ Uj9shHK9x+owySw8qKvVx1ovoiaEVc8BsHrvPiJdkDwB4ohVOveK+FkGZSadPtIsc//agV5zHtK
+ 764zeZbIV8Rag+vjf8TSWm2Rm+BGH2DaZTQ+nqrQXBT4076H4nkThnZ3P
+X-Gm-Gg: AZFdTZdKy5eqQHhh0tE26sWPL2AAMHMQSvVtJY1sXzh7dGIzyQdQ9J9eSjyP/vSldeM
+ 4KoouTkNrnZfc20CPka9YjV87yQKXe6rmK8KI/Jy1WC3LZzEkJvzR9nRrZI+0H7bDQoeHq+9/Le
+ vGEDowD2LJI1+GW+j1H/mXowWxlbeZwFKEZaeMulRACUJ0KDJL0e6tKPJtNJO9cBVbHhl2wIs5j
+ F3sDAQ59kkvCF6SdRfMosbykGgpDn4q6AfQT8tCRjspf+dxlPvWbkRbOyl+IPu2TOVe3JKdI9bA
+ Y5rXwWiIPkrpyXoT1M8Z9ptHmF999rz093SllYuoIgrlaljJSEQAAW2KKXusSpT5bxT5yowLO9n
+ icB/VWlVOGpTZ7xNpc+RQ/mcPCFs6DSCMl03BG90RNF9zUDM073IS1X4pu8mDHTw1rlCVe1T3pP
+ EOC7rzw5QHeZI6ls5IaYjAYKzl8Q==
+X-Received: by 2002:a05:6000:41d1:b0:4a7:5115:22c8 with SMTP id
+ ffacd0b85a97d-4f00e1d855cmr10256191f8f.48.1798031370413; 
+ Wed, 23 Dec 2026 05:09:30 -0800 (PST)
+X-Received: by 2002:a05:6000:41d1:b0:4a7:5115:22c8 with SMTP id
+ ffacd0b85a97d-4f00e1d855cmr10256137f8f.48.1798031370074; 
+ Wed, 23 Dec 2026 05:09:30 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
+ ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a366873sm42548977eec.18.2026.12.23.04.47.28
- (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Wed, 23 Dec 2026 04:47:31 -0800 (PST)
-Content-Type: text/plain;
-	charset=utf-8
+ ffacd0b85a97d-4eff9fd21dasm13422876f8f.47.2026.12.23.05.09.28
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 23 Dec 2026 05:09:29 -0800 (PST)
+Message-ID: <ea395dcb-a600-42a1-8dc3-ff8e57bfe0b1@redhat.com>
+Date: Wed, 23 Dec 2026 14:09:27 +0100
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.5\))
-Subject: Re: [PATCH v2] i386/sev: Fix AP launch measurement across
- confidential reset
-From: Ani Sinha <anisinha@redhat.com>
-In-Reply-To: <ynorrog5kzkphc55grml6rvvkt2icphhlgdsvl4rzhclrgtw4l@pms6hohhmind>
-Date: Wed, 23 Dec 2026 18:17:16 +0530
-Cc: qemu-devel <qemu-devel@nongnu.org>, qemu-stable@nongnu.org,
- Paolo Bonzini <pbonzini@redhat.com>, Marcelo Tosatti <mtosatti@redhat.com>,
- Zhao Liu <zhao1.liu@intel.com>, kvm@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <951C0C19-E6AC-40CF-BC8B-09ECAAB62312@redhat.com>
-References: <20261208184129.24960-2-michael.roth@amd.com>
- <18FD7FAC-AC26-4118-AA2E-AE32B7DA96CA@redhat.com>
- <3s5i27z5pr2loimoesm4lsujb3wpcezl263gb64lcilg7zey4q@4vlaze3qrqqf>
- <73E70792-63F3-494D-A41C-F7F453DB92D6@redhat.com>
- <a374aurlqqfuek575f2xdymkqlokdknazef3inl4gdo5qb4w3z@vkhnqaw2biyq>
- <E660E9A5-3B09-4D3F-A62D-29B620287B74@redhat.com>
- <ynorrog5kzkphc55grml6rvvkt2icphhlgdsvl4rzhclrgtw4l@pms6hohhmind>
-To: Michael Roth <michael.roth@amd.com>
-X-Mailer: Apple Mail (2.3864.700.51.1.5)
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=anisinha@redhat.com;
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v5 20/21] target/arm/qmp: implement
+ query-cpu-props-info for KVM
+To: Khushit Shah <khushit.shah@nutanix.com>, qemu-devel@nongnu.org,
+ qemu-arm@nongnu.org, peter.maydell@linaro.org, eric.auger@redhat.com
+Cc: eric.auger.pro@gmail.com, richard.henderson@linaro.org,
+ pbonzini@redhat.com, philmd@oss.qualcomm.com, armbru@redhat.com,
+ eblake@redhat.com, zhao1.liu@intel.com, cohuck@redhat.com,
+ skolothumtho@nvidia.com, mbawa@redhat.com, shaju.abraham@nutanix.com,
+ jsnow@redhat.com, crosa@redhat.com, kvm@vger.kernel.org
+References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
+ <20261208153936.1773531-21-khushit.shah@nutanix.com>
+Content-Language: en-US
+From: Eric Auger <eauger@redhat.com>
+In-Reply-To: <20261208153936.1773531-21-khushit.shah@nutanix.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=eauger@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -38
 X-Spam_score: -3.9
 X-Spam_bar: ---
 X-Spam_report: (-3.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.106,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
  SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -129,65 +127,176 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Khushit,
 
+On 12/8/26 4:39 PM, Khushit Shah wrote:
+> Implement query-cpu-props-info for ARM64/KVM by creating a temporaray
+temporary
 
-> On 21 Dec 2026, at 9:04=E2=80=AFAM, Michael Roth =
-<michael.roth@amd.com> wrote:
->=20
-> On Thu, Dec 17, 2026 at 12:40:33PM +0530, Ani Sinha wrote:
->>=20
->>=20
->>> On 12 Dec 2026, at 4:19=E2=80=AFAM, Michael Roth =
-<michael.roth@amd.com> wrote:
->>>=20
->>> ATM I'm leaning towards just doing this for v3 as a minimal fix for =
-now:
->>>=20
->>> diff --git a/target/i386/sev.c b/target/i386/sev.c
->>> index 80c4263cff..738e7607b5 100644
->>> --- a/target/i386/sev.c
->>> +++ b/target/i386/sev.c
->>> @@ -2137,6 +2137,7 @@ static void sev_handle_reset(Object *obj, =
-ResetType type)
->>>          return;
->>>      }
->>>=20
->>> +    cpu_synchronize_all_post_init();
->>>      sev_add_kernel_loader_hashes(&sev_load_ctx, &error_fatal);
->>>=20
->>> though it's a bit ugly that the kvm_reset_vmfd() sync and the one =
-you're
->>> adding in igvm_reset_hold() become redundant, so let me know if you
->>> think we should do something a bit cleaner.
->>=20
->> Michael, do you want me to send a patch based on the discussion or =
-are you going to?
->=20
-> Some elements of my original patch are still needed for the non-IGVM =
-SEV
-> reset case, so I'll send a small v3 of this series that handles the =
-IGVM
-> reset as discussed, with an additional patch for the non-IGVM case.
->=20
-> I've taken the liberty of adding your SoB as it's the patch you and =
-Gerd
-> tested but let me know if there's any objection.
+> "host" CPU object, applying current machine defaults and finalizing
+> CPU features.
+Why does it apply only on host. Shouldn't it also apply to named models?> 
+> For numeric SYSREG_ properties, report the host-supported value ranges
+> computed by kvm_arm_field_get_supported_values(). For boolean
+> properties, report what the values are supported with the current host
+what values?
 
-Also this patch is 11.2 stable material as well. Fixes a critical issue.
-I look forward to your patch.
+> CPU snapshot.
+> 
+> NOTE: This only give per-field/property supported values and does not
+> imply that all combinations of the supported values are supported. For
+> example, .SVE may say 0 and 1 as supported, while ZFR0 fields also says
+> 0 and 1 as supported. Now, combination of SVE=0 while some ZFR0 field
+> != 0 is obviously not supported.
+> 
+> The final check if the full requested state is supported or not should
+> be done with cpu-model-expansion or the management layer should be smart
+> enough to infer these dependencies.
+> 
+> Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
+> ------------
+> Changes from v4 -> v5:
+> - Now use arm_cpu_apply_machine_defaults() and
+>   kvm_arm_create_init_scratch_vcpu().
+> - Fix aarch64 and kvm-* cpu props handling.
+> ---
+>  target/arm/arm-qmp-cmds.c | 113 ++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 113 insertions(+)
+> 
+> diff --git a/target/arm/arm-qmp-cmds.c b/target/arm/arm-qmp-cmds.c
+> index 9b24bde450..084c3f50e2 100644
+> --- a/target/arm/arm-qmp-cmds.c
+> +++ b/target/arm/arm-qmp-cmds.c
+> @@ -117,6 +117,119 @@ static void arm_cpu_apply_machine_defaults(Object *obj)
+>      }
+>  }
+>  
+> +
+> +CpuPropertyInfoList *qmp_query_cpu_props_info(Error **errp)
+> +{
+> +    CpuPropertyInfoList *head = NULL;
+> +    ObjectPropertyIterator iter;
+> +    ObjectProperty *prop;
+> +    Error *err = NULL;
+> +    ObjectClass *oc;
+> +    Object *obj;
+> +    int fdarray[3];
+> +    int fd = -1;
+> +
+> +    if (!kvm_enabled()) {
+> +        error_setg(errp, "query-cpu-props-info requires KVM");
+> +        return NULL;
+> +    }
+> +
+> +    oc = cpu_class_by_name(TYPE_ARM_CPU, "host");
+> +    if (!oc) {
+> +        error_setg(errp, "The 'host' CPU type is not available");
+> +        return NULL;
+> +    }
+> +
+> +    /* Spin up a scratch "host" vCPU object and walk its QOM properties. */
+> +    obj = object_new_with_class(oc);
+> +
+> +    arm_cpu_apply_machine_defaults(obj);
+> +
+> +    arm_cpu_finalize_features(ARM_CPU(obj), &err);
+> +    if (err) {
+> +        error_propagate(errp, err);
+> +        object_unref(obj);
+> +        return NULL;
+> +    }
+> +
+> +    fd = kvm_arm_create_init_scratch_vcpu(ARM_CPU(obj), fdarray, errp);
+> +    if (fd < 0) {
+> +        goto bail_out;
+> +    }
+> +
+> +    object_property_iter_init(&iter, obj);
+> +    while ((prop = object_property_iter_next(&iter))) {
+> +        CpuPropertyInfo *info;
+> +
+> +        if (g_str_has_prefix(prop->name, "SYSREG_")) {
+> +            const ARM64SysRegField *field = prop->opaque;
+> +            CpuPropertyValueRangeList *ranges = NULL;
+> +            size_t k;
+> +            uint64_t host_val = extract64(ARM_CPU(obj)->isar.idregs[field->index],
+> +                                          field->shift, field->length);
+> +            g_autoptr(GArray) vs = kvm_arm_field_get_supported_values(field,
+> +                                    host_val);
+> +
+> +            info = g_new0(CpuPropertyInfo, 1);
+> +            info->name = g_strdup(prop->name);
+> +            info->type = CPU_PROPERTY_TYPE_NUMBER;
+> +
+> +            for (k = 0; k < vs->len; k++) {
+> +                ArmFieldRange *src = &g_array_index(vs, ArmFieldRange, k);
+> +                CpuPropertyValueRange *r = g_new0(CpuPropertyValueRange, 1);
+> +
+> +                r->min = src->min;
+> +                r->max = src->max;
+> +                QAPI_LIST_PREPEND(ranges, r);
+> +            }
+> +            info->u.number.supported_values = ranges;
+> +        } else if (g_strv_contains(cpu_model_advertised_features, prop->name)) {
+> +            bool cur = object_property_get_bool(obj, prop->name, &error_abort);
+> +            boolList *values = NULL;
+> +            bool support_false;
+> +            bool support_true;
+> +
+> +            info = g_new0(CpuPropertyInfo, 1);
+> +            info->name = g_strdup(prop->name);
+> +            info->type = CPU_PROPERTY_TYPE_BOOLEAN;
+> +
+> +            if (g_str_equal(prop->name, "aarch64")) {
+> +                support_true = true;
+> +                support_false = kvm_arm_aarch32_supported();
+> +            } else if (g_str_equal(prop->name, "kvm-steal-time")) {
+> +                support_false = true;
+> +                support_true = ARM_CPU(obj)->kvm_steal_time != ON_OFF_AUTO_OFF;
+> +            } else if (g_str_has_prefix(prop->name, "kvm-no-adjvtime")) {
+> +                support_false = true;
+> +                support_true = true;
+> +            } else {
+> +                /* Other legacy props, "off" is always supported */
+> +                support_false = true;
+> +                support_true = cur;
+> +            }
+> +
+> +            if (support_false) {
+> +                QAPI_LIST_PREPEND(values, false);
+> +            }
+> +            if (support_true) {
+> +                QAPI_LIST_PREPEND(values, true);
+> +            }
+> +            info->u.boolean.supported_values = values;
+> +        } else {
+> +            continue;
+> +        }
+> +
+> +        QAPI_LIST_PREPEND(head, info);
+> +    }
+> +bail_out:
+> +    if (fd >= 0) {
+> +        kvm_arm_destroy_scratch_host_vcpu(fdarray);
+> +        CPU(obj)->kvm_fd = -1;
+> +    }
+> +    object_unref(obj);
+> +    return head;
+> +}
+> +
+>  CpuModelExpansionInfo *
+>  qmp_query_arm_cpu_model_expansion(CpuModelExpansionType type,
+>                                    CpuModelInfo *model,
 
+Thanks
 
->=20
-> Thanks for the testing/recommendations!
->=20
-> -Mike
->=20
-
+Eric
 
