@@ -1,54 +1,74 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F19B1606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:33:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA170606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:33:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=QJ6wlGo8
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=SdXsGZrg
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgJeZ-0003TO-GN; Wed, 23 Dec 2026 05:33:04 -0500
+	id 1xgJdo-0000xa-6J; Wed, 23 Dec 2026 05:32:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgJeP-0003Ov-GP
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:32:53 -0500
-Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <2799485837@qq.com>)
+ id 1xgJdm-0000vw-2f; Wed, 23 Dec 2026 05:32:14 -0500
+Received: from out203-205-221-192.mail.qq.com ([203.205.221.192])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgJeN-0008Fp-Ot
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:32:53 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798021970; bh=2lhs1wu8TV9HUsrZcxhCZNUla7y5VuVuY9arpiOfhJ8=;
- h=X-EA-Auth:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
- References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=QJ6wlGo8VnTwWPigANx65z4ZUqgqUrCc+vDWBrJL3I273JmRU2QENZYAOizyaduCL
- URm+9P/2EfPM7yomEyHLCLbv47uk7RpTQuLVdEc6Ox98Vqo7Y5s/DNbxjbQcRoeYBW
- e/Xsa7gx4ZHxgfjGH/MhmLcs8YxwLdn9RCVoN18k=
-Received: by be1-8.in.mailobj.net [192.168.91.18] with ESMTP
- via ip-206.mailobj.net [213.182.55.206]
- Wed, 23 Dec 2026 11:32:50 +0100 (CET)
-X-EA-Auth: jgsj9iz5qQNywrCCbfTRZO+eZLjRY4ocvlkwv7N3oWfFvbgpJ2xDF+nrKsQ+N7GjFvMeZjQFqT+er04BsPnAjr71Ihsqhprd
-From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
+ (Exim 4.90_1) (envelope-from <2799485837@qq.com>)
+ id 1xgJdi-00023R-UI; Wed, 23 Dec 2026 05:32:13 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+ t=1798021926; bh=uqmGClCH1Dg3dGKzVmK91dGSNPUVx3IUOIC8cEaUIjM=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=SdXsGZrgE8/XJ/LJ3LJJcLQSME+/cm4y6F2RkB5SdAdGfaXdDFUBRx8v6uiKjD9uM
+ ftESKF7g7uveGeJCs3vvjYWV3VslL36G0/HitfVU2Dhwl9HYmm0WJdEAZspNKOCDX1
+ wm9sAiKFXJtF67JevOQtyLePVbLa/5dexFkIUWXs=
+Received: from localhost.localdomain ([240e:325:6ab:c700:d366:3965:ebb0:83c1])
+ by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+ id 7EF3F40F; Wed, 23 Dec 2026 18:31:47 +0800
+X-QQ-mid: xmsmtpt1798021924t2fglxxkp
+Message-ID: <tencent_AE6AF8A29DE84CBA51F3060A75E991A8630A@qq.com>
+X-QQ-XMAILINFO: M0Kf5GqryI/Or099q2ehhOb3j5ZI9u01q3VA45GucV+yqspAMlWATAH3cZkvKC
+ kBubVgfiWPWRp2SQTxkesJwDxywN5gs0IQebfWZSw7LhNdZ+dLLEMczl4LV1pwfPpcyYmVYF7p+y
+ Awle6IZxtkFjYbW+EbLzFpAuwDc5lHfGVA1/O55vnBYBlSknrpAj+zkkXBVan7fnmWCp7rroy5Ta
+ mx4lmMybHEdHfxnIz2Vitfw3lDfuQKknmgW4Mdc4qwpPWXhLeI9gKAy5jSYrceEtOfEgFFM3vLyu
+ qLuftarTsMcQRkUq519W4AoEMuw4BeoSx54WYMucF+doN3VWrcG8aeP/EpS7HA9rXsGhv6Nx1ifL
+ xvaGCvM8+dKlcPRbJWzOazLF9vADEqB6BkO41clkdZgSWSmQBR+D9ssaqbtMIes0oECuzmUaAdLZ
+ YyfPgp9kqCKi7DjwWnotVTGtav+ts+S3EfLm3hE/TxTTJqOemPL7K+ejmxdgF1DhB2zXK/8IkRPJ
+ MrFNzkhskQrG732DXCT6WUXtLX5N1joQRnPFITJSXDFTQ5HSnKIAxnnlfvQnY6YrBQcqAG0/vwx0
+ qLmCcKkCb2YzdOlNpAvkKqv0HfTaA7vp5VEMYPeqB1E/6HA8RyoxV4YhEgg3TbWGs1VRjHwbpF2W
+ as04VEX4npz87XMkoovixQur72o7BaMy10uXgVNnOeaEfsV3xkpzO+lcJcgPd5uaq84P/2WDyOkN
+ bCXlThla0Hmj4N4Z3lx0WNLMQ0QCCKu7Bx7WrcuAErUq0niaw8hCJoPec3qq7loEhEgkzBlt+FJs
+ f4mS6IuHTZp0/slrk8GGv5OHn02oOfxabXnWIEnEkk2r43dmMJZVYHEry7bwcW8wlaX6tEKD6eAK
+ 326kvlHwTwyGpdfD1UPq9oaaqa4WpIupUIGz3T/nREwahj8hkX5XdlT6cVP7b951f6iFrG0FHDll
+ ty7zlA2YjC/gHvGX8eHqTZcEwgnB+I2hPn3hEcb9r9Df5rVw3xTYbbgBNtZJtJkshMeWhIPeAgud
+ ixhE15fuI5cZBzELDtDc242QWxv9Y/KauG1FNiXwRE5kADtK0qervKZkNM8SBa+d+MK86Cs+WUiX
+ uoL0v5zSDxRaqftXEP0Pdgns6UqvfcsxOBqJBfQT2GQ04v2oc=
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+From: Chunyao Li <2799485837@qq.com>
 To: qemu-devel@nongnu.org
-Cc: Richard Henderson <richard.henderson@linaro.org>
-Subject: [PATCH v2 20/23] target/tricore: Use 64-bit TB flags
-Date: Wed, 23 Dec 2026 11:31:27 +0100
-Message-ID: <20261223103130.81198-21-philmd@mailo.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261223103130.81198-1-philmd@mailo.com>
-References: <20261223103130.81198-1-philmd@mailo.com>
+Cc: qemu-riscv@nongnu.org, palmer@dabbelt.com, alistair.francis@wdc.com,
+ daniel.barboza@oss.qualcomm.com, chao.liu@processmission.com,
+ asrinivasan@oss.tenstorrent.com, Weiwei Li <liwei1518@gmail.com>,
+ LIU Zhiwei <zhiwei_liu@linux.alibaba.com>
+Subject: [PATCH v2 4/5] tests/functional: Test Linux boot on MusePi Pro
+Date: Wed, 23 Dec 2026 18:31:40 +0800
+X-OQ-MSGID: <20261223103141.3534259-4-2799485837@qq.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <tencent_0DA6A1EFC009E4A403B5752056573F492C06@qq.com>
+References: <tencent_0DA6A1EFC009E4A403B5752056573F492C06@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.12; envelope-from=philmd@mailo.com;
- helo=mailo.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+Received-SPF: pass client-ip=203.205.221.192; envelope-from=2799485837@qq.com;
+ helo=out203-205-221-192.mail.qq.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HELO_STATIC_HOST=-0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -61,56 +81,115 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Boot a Linux 6.11.9 kernel from TuxBoot with a Yocto initramfs
+using the OpenSBI firmware bundled with QEMU and the device tree
+generated by QEMU.
 
-TranslationBlock::flags and TCGTBCPUState::flags are now
-64-bit, use matching types for the values derived from them.
+Verify that all eight CPUs come online and that uname -a can
+be executed from the serial console shell.
 
-Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-Reviewed-by: Anton Johansson <anjo@rev.ng>
+Co-developed-by: Yapeng Wang <snowmantin@foxmail.com>
+Signed-off-by: Yapeng Wang <snowmantin@foxmail.com>
+Signed-off-by: Chunyao Li <2799485837@qq.com>
 ---
- target/tricore/cpu.c       | 2 +-
- target/tricore/translate.c | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ MAINTAINERS                                  |  1 +
+ tests/functional/riscv64/meson.build         |  2 ++
+ tests/functional/riscv64/test_spacemit_k1.py | 48 ++++++++++++++++++++++++++++
+ 3 files changed, 51 insertions(+)
 
-diff --git a/target/tricore/cpu.c b/target/tricore/cpu.c
-index fa782f82f00e..b77ad96fe7bb 100644
---- a/target/tricore/cpu.c
-+++ b/target/tricore/cpu.c
-@@ -81,7 +81,7 @@ static TCGTBCPUState tricore_get_tb_cpu_state(CPUState *cs)
+diff --git a/MAINTAINERS b/MAINTAINERS
+index e89ed293a40b75c296425757f719998c3f5a7379..dad819fce42716bdd566b4ae8579a9144adc8ee8 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1922,6 +1922,7 @@ F: hw/riscv/spacemit-k1-machine.c
+ F: hw/riscv/spacemit-k1.c
+ F: include/hw/riscv/spacemit-k1-machine.h
+ F: include/hw/riscv/spacemit-k1.h
++F: tests/functional/riscv64/test_spacemit_k1.py
+ F: tests/qtest/spacemit-k1-test.c
  
-     return (TCGTBCPUState){
-         .pc = env->PC,
--        .flags = FIELD_DP32(0, TB_FLAGS, PRIV, extract32(env->PSW, 10, 2)),
-+        .flags = FIELD_DP64(0, TB_FLAGS, PRIV, extract32(env->PSW, 10, 2)),
-     };
+ RX Machines
+diff --git a/tests/functional/riscv64/meson.build b/tests/functional/riscv64/meson.build
+index 211ea9acfc78201caca966cd096ed065251cd0e9..f62c225a637212402e5cf36d8890040aaac50a7a 100644
+--- a/tests/functional/riscv64/meson.build
++++ b/tests/functional/riscv64/meson.build
+@@ -4,6 +4,7 @@ test_riscv64_timeouts = {
+   'boston' : 120,
+   'k230' : 120,
+   'server_ref' : 120,
++  'spacemit_k1' : 180,
+   'tuxrun' : 120,
  }
  
-diff --git a/target/tricore/translate.c b/target/tricore/translate.c
-index 8cd6b58f66be..7f343d5626e6 100644
---- a/target/tricore/translate.c
-+++ b/target/tricore/translate.c
-@@ -8389,8 +8389,8 @@ static void tricore_tr_init_disas_context(DisasContextBase *dcbase,
-     CPUTriCoreState *env = cpu_env(cs);
-     ctx->mem_idx = cpu_mmu_index(cs, false);
- 
--    uint32_t tb_flags = (uint32_t)ctx->base.tb->flags;
--    ctx->priv = FIELD_EX32(tb_flags, TB_FLAGS, PRIV);
-+    uint64_t tb_flags = ctx->base.tb->flags;
-+    ctx->priv = FIELD_EX64(tb_flags, TB_FLAGS, PRIV);
- 
-     ctx->features = env->features;
-     if (has_feature(ctx, TRICORE_FEATURE_161)) {
--- 
-2.55.0
-
-
+@@ -18,6 +19,7 @@ tests_riscv64_system_thorough = [
+   'k230',
+   'server_ref',
+   'sifive_u',
++  'spacemit_k1',
+   'tt_atlantis',
+   'tuxrun',
+   'milkv_duo',
+diff --git a/tests/functional/riscv64/test_spacemit_k1.py b/tests/functional/riscv64/test_spacemit_k1.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f747402dbe9170021ae7f5b8db638fb6121510f3
+--- /dev/null
++++ b/tests/functional/riscv64/test_spacemit_k1.py
+@@ -0,0 +1,48 @@
++#!/usr/bin/env python3
++#
++# Functional test for the SpacemiT K1 MusePi Pro machine
++#
++# SPDX-License-Identifier: GPL-2.0-or-later
++
++from qemu_test import Asset, QemuSystemTest
++from qemu_test import exec_command_and_wait_for_pattern
++from qemu_test import wait_for_console_pattern
++
++
++class SpacemitK1Test(QemuSystemTest):
++    """Boot a TuxBoot kernel with the default firmware and generated DTB."""
++
++    ASSET_KERNEL = Asset(
++        'https://storage.tuxboot.com/kernels/20241122/6.11.9/riscv64/Image',
++        '174f8bb87f08961e54fa3fcd954a8e31f4645f6d6af4dd43983d5e9841490fb0')
++
++    # Use the same RISC-V userspace as test_k230, bypassing its board init.
++    ASSET_INITRD = Asset(
++        ('https://raw.githubusercontent.com/zevorn/k230-boot-assets/'
++         'c3c32fb46e8307c5063f13e8f367c98bf9273cd1/'
++         'yocto/direct-boot/rootfs.cpio.gz'),
++        '4e1869a99a232ee60324f71f3a9e84a79b03ccabb5b73f8a727c5ff5be5c0914')
++
++    def test_linux_boot(self):
++        self.set_machine('musepi-pro')
++        self.vm.add_args('-kernel', self.ASSET_KERNEL.fetch(),
++                         '-initrd', self.ASSET_INITRD.fetch(),
++                         '-append', 'console=ttyS0,115200 rdinit=/bin/sh',
++                         '-no-reboot')
++        self.vm.set_console()
++        self.vm.launch()
++
++        panic = 'Kernel panic - not syncing'
++        for pattern in ('OpenSBI v',
++                        'Machine model: SpacemiT MusePi Pro',
++                        'SBI implementation ID=0x1',
++                        'smp: Brought up 1 node, 8 CPUs',
++                        '~ #'):
++            wait_for_console_pattern(self, pattern, panic)
++
++        exec_command_and_wait_for_pattern(self, 'uname -a',
++                                         'Linux (none) 6.11.9', panic)
++
++
++if __name__ == '__main__':
++    QemuSystemTest.main()
 
 
