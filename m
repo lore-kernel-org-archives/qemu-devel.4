@@ -1,39 +1,39 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF36B606A333
-	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:33:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6C4E606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:33:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=T0hJYBEg
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=bp9qTLOT
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgJeL-00032S-58; Wed, 23 Dec 2026 05:32:49 -0500
+	id 1xgJdn-0000xA-Kp; Wed, 23 Dec 2026 05:32:15 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgJeI-0002qS-A4
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:32:46 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgJdl-0000vt-VK
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:32:13 -0500
 Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgJeG-00078X-CQ
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:32:46 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgJdk-0002j2-Az
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:32:13 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798021962; bh=BizcIC4nLiAT5p2A0nX6V6ORur96oY+pDZCt/Ps8Qq0=;
+ t=1798021931; bh=Y+Jz4Onp3pBBAPL9SnI19dlrMKp5JK43L7yhovE3ljI=;
  h=X-EA-Auth:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=T0hJYBEgPqeJwSrpxeNnHjoZHCEJ2jxIdEd4B1VL7nmFJUmfYcJWBS3bUPdhYf6lu
- Naju+uMO0cqC5GUIQsNBIjsic5fHXmWO4uIWUrtoZTWMnsJlzORthfpY0sDwV8DE3u
- BeTMcAeXXs024O3edvsDJArCgfSmxSX857kkVkLk=
-Received: by be1-4.in.mailobj.net [192.168.91.14] with ESMTP
+ b=bp9qTLOTEnbLuye5go/d1tCAG4O/iECzgKMQECwiTOh+5Wk6JqEkNbvJEKCsVK+0e
+ EYQFT/IH6A1bLa9sgMozOU6avRP3Z23U4OXREea2LerfXe2RVeuo5uI1hSmrHfHTQn
+ /z6d3wgL9PKlbVmXPF54tgA3gDBitCBzDzR7I6Pc=
+Received: by be1-7.in.mailobj.net [192.168.91.17] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Wed, 23 Dec 2026 11:32:42 +0100 (CET)
-X-EA-Auth: vVtn+roog5WKXTICvpVHcjLhHaEajxMV0viTqS82B/dGrdmEmGv3RNHws4yNOYZrNFvcUpm+0nVPJoNDcFh8qi3bg5RlG6ap
+ Wed, 23 Dec 2026 11:32:11 +0100 (CET)
+X-EA-Auth: I5jWw3FjG8FTXVwBPiNmDvnlCKN8zdOI9Gh13rHLFg2TnI2ppT4o6I2oE04N1FqESL9vzuyWRezr8Qm6G4JF5pZ5BjwaxawQ
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
 Cc: Richard Henderson <richard.henderson@linaro.org>
-Subject: [PATCH v2 18/23] target/sh4: Use 64-bit TB flags
-Date: Wed, 23 Dec 2026 11:31:25 +0100
-Message-ID: <20261223103130.81198-19-philmd@mailo.com>
+Subject: [PATCH v2 10/23] target/microblaze: Use 64-bit TB flags
+Date: Wed, 23 Dec 2026 11:31:17 +0100
+Message-ID: <20261223103130.81198-11-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261223103130.81198-1-philmd@mailo.com>
 References: <20261223103130.81198-1-philmd@mailo.com>
@@ -75,47 +75,34 @@ TranslationBlock::flags and TCGTBCPUState::flags are now
 
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Reviewed-by: Anton Johansson <anjo@rev.ng>
-Reviewed-by: Yoshinori Sato <yoshinori.sato@nifty.com>
 ---
- target/sh4/cpu.c       | 2 +-
- target/sh4/translate.c | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ target/microblaze/translate.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/target/sh4/cpu.c b/target/sh4/cpu.c
-index 17731935779e..90e3e4d52b82 100644
---- a/target/sh4/cpu.c
-+++ b/target/sh4/cpu.c
-@@ -47,7 +47,7 @@ static vaddr superh_cpu_get_pc(CPUState *cs)
- static TCGTBCPUState superh_get_tb_cpu_state(CPUState *cs)
- {
-     CPUSH4State *env = cpu_env(cs);
--    uint32_t flags;
-+    uint64_t flags;
+diff --git a/target/microblaze/translate.c b/target/microblaze/translate.c
+index 8b219afb5dd4..4c869f77f5c0 100644
+--- a/target/microblaze/translate.c
++++ b/target/microblaze/translate.c
+@@ -68,8 +68,8 @@ typedef struct DisasContext {
  
-     flags = env->flags
-             | (env->fpscr & TB_FLAG_FPSCR_MASK)
-diff --git a/target/sh4/translate.c b/target/sh4/translate.c
-index 5729a757f191..0f43a5dced14 100644
---- a/target/sh4/translate.c
-+++ b/target/sh4/translate.c
-@@ -36,7 +36,7 @@
- typedef struct DisasContext {
-     DisasContextBase base;
+     /* Decoder.  */
+     uint32_t ext_imm;
+-    unsigned int tb_flags;
+-    unsigned int tb_flags_to_set;
++    uint64_t tb_flags;
++    uint64_t tb_flags_to_set;
+     int mem_index;
  
--    uint32_t tbflags;  /* should stay unmodified during the TB translation */
-+    uint64_t tbflags;  /* should stay unmodified during the TB translation */
-     uint32_t envflags; /* should stay in sync with env->flags using TCG ops */
-     int memidx;
-     int gbank;
-@@ -2177,7 +2177,7 @@ static void decode_gusa(DisasContext *ctx, CPUSH4State *env)
- static void sh4_tr_init_disas_context(DisasContextBase *dcbase, CPUState *cs)
- {
-     DisasContext *ctx = container_of(dcbase, DisasContext, base);
--    uint32_t tbflags;
-+    uint64_t tbflags;
-     int bound;
- 
-     ctx->tbflags = tbflags = ctx->base.tb->flags;
+     /* Condition under which to jump, including NEVER and ALWAYS. */
+@@ -1668,7 +1668,7 @@ static void mb_tr_translate_insn(DisasContextBase *dcb, CPUState *cs)
+         /*
+          * Finish any return-from branch.
+          */
+-        uint32_t rt_ibe = dc->tb_flags & (DRTI_FLAG | DRTB_FLAG | DRTE_FLAG);
++        uint64_t rt_ibe = dc->tb_flags & (DRTI_FLAG | DRTB_FLAG | DRTE_FLAG);
+         if (unlikely(rt_ibe != 0)) {
+             dc->tb_flags &= ~(DRTI_FLAG | DRTB_FLAG | DRTE_FLAG);
+             if (rt_ibe & DRTI_FLAG) {
 -- 
 2.55.0
 
