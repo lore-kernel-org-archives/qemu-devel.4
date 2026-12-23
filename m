@@ -1,50 +1,50 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BF9A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 847AC606A333
 	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:18:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=crudebyte.com header.i=@crudebyte.com header.a=rsa-sha256 header.s=kylie header.b=LR9+IumZ
+	dkim=pass (4096-bit key) header.d=crudebyte.com header.i=@crudebyte.com header.a=rsa-sha256 header.s=kylie header.b=bCHm92Cz
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgJQN-0000wH-Dk; Wed, 23 Dec 2026 05:18:25 -0500
+	id 1xgJPz-0000aN-Ew; Wed, 23 Dec 2026 05:17:59 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1)
- (envelope-from <68909d2249dbd2327753c451a5d48a651f9f7534@kylie.crudebyte.com>)
- id 1xgJQI-0000pF-DS
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:18:18 -0500
+ (envelope-from <618c08a7f04aec42c5c3e95666a72bde411c5663@kylie.crudebyte.com>)
+ id 1xgJPt-0000Vi-Qn
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:17:53 -0500
 Received: from kylie.crudebyte.com ([5.189.157.229])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1)
- (envelope-from <68909d2249dbd2327753c451a5d48a651f9f7534@kylie.crudebyte.com>)
- id 1xgJQG-0006dH-KT
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:18:18 -0500
+ (envelope-from <618c08a7f04aec42c5c3e95666a72bde411c5663@kylie.crudebyte.com>)
+ id 1xgJPr-0006c2-Tg
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:17:53 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=crudebyte.com; s=kylie; h=Cc:To:Subject:Date:From:References:In-Reply-To:
  Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Content-ID:
- Content-Description; bh=ciVpv8we8cZn8byiZVHTjnc7EhTIwzsVI3Uu6dS9KsE=; b=LR9+I
- umZWSHRLozDtC2BsiC7qvhKqJackxHjL28NXd75ySKdo0IMQCi3mQIvXWW6APDNpLtG1Ib/BzlPhN
- Iw5quEj18t2skn1L/8BPaIgJmNBavdnCuJnq29xkJJSfkngBP1tqWsEd5wv43ljDlZGCQFzegQpZI
- C7MAjlTXUTTzuFwcC/G7qdaeOQdyfrSqLYP1QGeFx2v4jxRwxG8PZTt+9KDvSExzNi9kLsLA19z7+
- ruNhRSBTBPFKj7iPsiS6UHLN63X/oZHFH9YkEVgMy4MTA33UV9V8GojFX74EfEobJwAlbahumxnUU
- N34AEm0TdhbXC5jUNZ/z89aAR6ieO6LcbjTDE5ukZ78vdD0q2aN9ghWyXJIAqvahe6yvqu6f9iVxZ
- +rdRsJNZ1QVoE5ijgZ7jxVlbWwly+/eWJtfxWEI1w3rUEFHE/vVoe6V1pSEhA7mWZCgu0ihNFd7PJ
- 5OXm247PRIl27OODw0iSMqrL9NM2i4LYs/RqDCOZEn3z/yu7oSQBRfGxGU44NHgxxraYDamDYUoRN
- 6QysUsKBLUgLStHttP59jZY+tZYSj3+jwMuzqGObIN/EZxUa0Gd/66ALV8+YRl/Wxb+49fs7u8NJI
- 01bWmVq082SVNuCVwA18P2HcUI6clrgj5QWpxGjKG7ef0SaACVfl7s1ym9pkBc=;
-Message-ID: <68909d2249dbd2327753c451a5d48a651f9f7534.1798020584.git.qemu_oss@crudebyte.com>
+ Content-Description; bh=41tOnxqIw5Yo50JxJyIDfZLQjhMmnCf+E0JnwhdxOjg=; b=bCHm9
+ 2CzKMinDmnneLy5Cs41ti1TihEpAc5m3yHRyiPaIAvjYGMx6ffi8Q8wG4DwIOGg+VXVylNrjdRx9g
+ YxtQNB4pthZUOaDtxWi1nBP/iWKlez7eOVKIzW9ddYVky9Ls9K03O1+f6J9bjooXNPWlCTVrqgrAN
+ UFDpG+3yiNxj68iMUxFQxsKA9lSwXraCNK2/KnhLh7kYNPnQcpikmFKmqMa5Byd5v6r8AbcCVPGuC
+ jTntFpzmelSyaTWPkDMs7ZDzJCRbdFuH/LGIdi3isYBU7/sf5sfhBBwUjo5Q5itHbKEShUnMP4qOM
+ w/2IVPuLfGRafNDCITOuuYf0tGRzyFk51oxXgyi1+0AjzHz4/k3MbJY9fs2fDBiZnActpQA4/fgSu
+ DvX3/VUhMnWnBstE6E8msIG8b25v9Z83e0E+jwFhpa6PPXYyP0CN5y8fkwykF6oRG/qKWZfBm/ByZ
+ sdXjntI7QVh1pfg5zgR5JjnCu/tpBlF1pbXaCWvZKoTD2G7ZQm0fHqZnRTZShmE3fUcHjoo5Jp7/L
+ wfycgXgY/XOLQPcywmsb9KtWXe+kHZthaQjAhaxbf8G1GEKlOf1SrKwoAKWoYblXQ9ZUrusj2vC1V
+ sXHUALpdcpuU3pT9v1g7ruPWmfKcqwVzAWIMMXyrcI7hPgYyLjCbQAoIgmHq8s=;
+Message-ID: <618c08a7f04aec42c5c3e95666a72bde411c5663.1798020584.git.qemu_oss@crudebyte.com>
 In-Reply-To: <cover.1798020584.git.qemu_oss@crudebyte.com>
 References: <cover.1798020584.git.qemu_oss@crudebyte.com>
 From: Christian Schoenebeck <qemu_oss@crudebyte.com>
 Date: Wed, 23 Dec 2026 11:09:44 +0100
-Subject: [PULL 7/8] tests/9p-client: add v9fs_resp_pop_next_hdr()
+Subject: [PULL 4/8] libqos/virtio: add qvirtqueue_wait_next_used()
 To: qemu-devel@nongnu.org
 Cc: Greg Kurz <groug@kaod.org>,
  Richard Henderson <richard.henderson@linaro.org>
 Received-SPF: pass client-ip=5.189.157.229;
- envelope-from=68909d2249dbd2327753c451a5d48a651f9f7534@kylie.crudebyte.com;
+ envelope-from=618c08a7f04aec42c5c3e95666a72bde411c5663@kylie.crudebyte.com;
  helo=kylie.crudebyte.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -71,94 +71,89 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Add function v9fs_resp_pop_next_hdr() to pop the next response header.
+qvirtio_wait_used_elem() only waits for a specific used ring element
+and aborts if a different one completes first, while
+qvirtqueue_get_buf() only checks for a ready element without waiting.
 
-It waits for and consumes the next response that 9p server makes
-available on the client's virtqueue, whatever request it belongs to,
-and returns a copy of that response's 9p header (size, id, tag).
+Therefore add qvirtqueue_wait_next_used(), which waits until the
+device makes at least one element available in the used ring and
+consumes it, regardless of which request it belongs to. It fails if
+the waiting time exceeded the passed timeout.
 
 This is a preparatory patch. This new function will be used by the
-subsequently added 9p test case, which handles two pending responses
-and must not make any assumption about their order of arrival, as
-the exact order is 9p server internal implementation detail that the
-test case should be agnostic about.
+subsequently added 9p test case, which collects multiple pending
+responses without any assumption about their arrival order.
 
-Link: https://lore.kernel.org/qemu-devel/9839b240a9b4def9514be15375133ae739979408.1796153898.git.qemu_oss@crudebyte.com
+Link: https://lore.kernel.org/qemu-devel/fa8910191d40e76a6efa17cb8876f86f98f395b5.1796153898.git.qemu_oss@crudebyte.com
 Signed-off-by: Christian Schoenebeck <qemu_oss@crudebyte.com>
 ---
- tests/qtest/libqos/virtio-9p-client.c | 46 +++++++++++++++++++++++++++
- tests/qtest/libqos/virtio-9p-client.h |  1 +
- 2 files changed, 47 insertions(+)
+ tests/qtest/libqos/virtio.c | 31 +++++++++++++++++++++++++++++++
+ tests/qtest/libqos/virtio.h |  3 +++
+ 2 files changed, 34 insertions(+)
 
-diff --git a/tests/qtest/libqos/virtio-9p-client.c b/tests/qtest/libqos/virtio-9p-client.c
-index 6fad275c96..2089ec9206 100644
---- a/tests/qtest/libqos/virtio-9p-client.c
-+++ b/tests/qtest/libqos/virtio-9p-client.c
-@@ -264,6 +264,52 @@ void v9fs_req_wait_for_reply(P9Req *req, uint32_t *len)
-                            QVIRTIO_9P_TIMEOUT_US);
+diff --git a/tests/qtest/libqos/virtio.c b/tests/qtest/libqos/virtio.c
+index a2b69c9e92..b9e8f6e89c 100644
+--- a/tests/qtest/libqos/virtio.c
++++ b/tests/qtest/libqos/virtio.c
+@@ -219,6 +219,9 @@ uint8_t qvirtio_wait_status_byte_no_isr(QTestState *qts, QVirtioDevice *d,
+  * @timeout_us: How many microseconds to wait before failing
+  *
+  * This function waits for the next completed request on the used ring.
++ *
++ * Unlike qvirtqueue_wait_next_used(), this function is not order-agnostic,
++ * instead it assumes the next element to match the expected passed @desc_idx.
+  */
+ void qvirtio_wait_used_elem(QTestState *qts, QVirtioDevice *d,
+                             QVirtQueue *vq,
+@@ -241,6 +244,34 @@ void qvirtio_wait_used_elem(QTestState *qts, QVirtioDevice *d,
+     }
  }
  
 +/*
-+ * Consume the next response that the 9p server makes available on
-+ * this client's virtqueue, regardless of the order in which the
-+ * related requests were sent or completed.
++ * qvirtqueue_wait_next_used:
++ * @desc_idx: A pointer that is filled with the vq->desc[] index of the
++ *            consumed element, may be NULL
++ * @len: A pointer that is filled with the length written into the
++ *       buffer (may be NULL)
++ * @timeout_us: How many microseconds to wait before failing
 + *
-+ * Returns a copy of the response's 9p header (size, id, tag).
++ * Wait until the device makes at least one element available in the
++ * virtqueue's used ring, and consume it, no matter to which request it
++ * belongs to.
 + *
-+ * Only the response's header is read here, not the entire response body.
++ * This is the order-agnostic counterpart of qvirtio_wait_used_elem().
 + */
-+P9Hdr v9fs_resp_pop_next_hdr(QVirtio9P *v9p)
++void qvirtqueue_wait_next_used(QTestState *qts, QVirtQueue *vq,
++                               uint32_t *desc_idx, uint32_t *len,
++                               gint64 timeout_us)
 +{
-+    QTestState *qts = global_qtest;
-+    uint64_t desc, resp;
-+    uint32_t head;
-+    uint16_t next, flags;
-+    P9Hdr hdr;
++    gint64 start_time = g_get_monotonic_time();
 +
-+    qvirtqueue_wait_next_used(qts, v9p->vq, &head, NULL,
-+                              QVIRTIO_9P_TIMEOUT_US);
-+
-+    /*
-+     * Resolve the chain's response buffer: this client always passes
-+     * requests as two chained, non-indirect descriptors, of which the
-+     * second is the device-writable one (see v9fs_req_enqueue())
-+     */
-+    desc = v9p->vq->desc + (sizeof(struct vring_desc) * head);
-+    flags = qtest_readw(qts, desc + offsetof(struct vring_desc, flags));
-+    g_assert(flags & VRING_DESC_F_NEXT);
-+    g_assert(!(flags & (VRING_DESC_F_WRITE | VRING_DESC_F_INDIRECT)));
-+    next = qtest_readw(qts, desc + offsetof(struct vring_desc, next));
-+
-+    desc = v9p->vq->desc + (sizeof(struct vring_desc) * next);
-+    flags = qtest_readw(qts, desc + offsetof(struct vring_desc, flags));
-+    g_assert(flags & VRING_DESC_F_WRITE);
-+    g_assert(!(flags & VRING_DESC_F_INDIRECT));
-+    resp = qtest_readq(qts, desc);
-+
-+    qtest_memread(qts, resp, &hdr, sizeof(hdr));
-+    hdr.size = ldl_le_p(&hdr.size);
-+    hdr.tag = lduw_le_p(&hdr.tag);
-+    g_assert_cmpuint(hdr.size, >=, sizeof(hdr));
-+    g_assert_cmpuint(hdr.size, <=, P9_MAX_SIZE);
-+
-+    return hdr;
++    for (;;) {
++        if (qvirtqueue_get_buf(qts, vq, desc_idx, len)) {
++            return;
++        }
++        g_assert(g_get_monotonic_time() - start_time <= timeout_us);
++    }
 +}
 +
- void v9fs_req_recv(P9Req *req, uint8_t id)
+ void qvirtio_wait_config_isr(QVirtioDevice *d, gint64 timeout_us)
  {
-     P9Hdr hdr;
-diff --git a/tests/qtest/libqos/virtio-9p-client.h b/tests/qtest/libqos/virtio-9p-client.h
-index 28dec08d85..8236c11ec4 100644
---- a/tests/qtest/libqos/virtio-9p-client.h
-+++ b/tests/qtest/libqos/virtio-9p-client.h
-@@ -705,6 +705,7 @@ P9Req *v9fs_req_init(QVirtio9P *v9p, uint32_t size, uint8_t id,
-                      uint16_t tag);
- void v9fs_req_send(P9Req *req);
- void v9fs_req_wait_for_reply(P9Req *req, uint32_t *len);
-+P9Hdr v9fs_resp_pop_next_hdr(QVirtio9P *v9p);
- void v9fs_req_recv(P9Req *req, uint8_t id);
- void v9fs_req_free(P9Req *req);
- void v9fs_rerror(P9Req *req, uint32_t *err);
+     d->bus->wait_config_isr_status(d, timeout_us);
+diff --git a/tests/qtest/libqos/virtio.h b/tests/qtest/libqos/virtio.h
+index 2299a86802..89bc2fbed5 100644
+--- a/tests/qtest/libqos/virtio.h
++++ b/tests/qtest/libqos/virtio.h
+@@ -125,6 +125,9 @@ void qvirtio_wait_used_elem(QTestState *qts, QVirtioDevice *d,
+                             uint32_t desc_idx,
+                             uint32_t *len,
+                             gint64 timeout_us);
++void qvirtqueue_wait_next_used(QTestState *qts, QVirtQueue *vq,
++                               uint32_t *desc_idx, uint32_t *len,
++                               gint64 timeout_us);
+ void qvirtio_wait_config_isr(QVirtioDevice *d, gint64 timeout_us);
+ QVirtQueue *qvirtqueue_setup(QVirtioDevice *d,
+                              QGuestAllocator *alloc, uint16_t index);
 -- 
 2.47.3
 
