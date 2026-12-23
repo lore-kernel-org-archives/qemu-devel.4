@@ -1,39 +1,39 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9370A606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:32:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E344F606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:33:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=DFqahGoD
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=YVg5nfwz
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgJdR-0000h7-79; Wed, 23 Dec 2026 05:31:53 -0500
+	id 1xgJdk-0000uw-Fv; Wed, 23 Dec 2026 05:32:12 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgJdG-0000ft-Ac
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:31:48 -0500
-Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgJdi-0000st-Aa
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:32:10 -0500
+Received: from msg-4.mailo.com ([213.182.54.15] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgJdC-00077u-5f
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:31:39 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgJdg-00028a-DK
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:32:10 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798021895; bh=V2oZ03iUGtOvhemF2/EnVTlUizLJ+ZYtI9KBDzBkY2Y=;
+ t=1798021927; bh=xjPtHweiNUEIHAcV44Kq4YPiVfUe0yS6Fbx6YqXhQjo=;
  h=X-EA-Auth:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=DFqahGoDBdK1gTECwLAVElEMkE95Ra7lEpaPQYLo16q4a44vdkipbZNhx6mpZsXKf
- 9A0OvfzM2wzbjEMFteWZ+MR0Qnjo6Fxv3+QkcZTQmeWXR0qpa+WBBIFt0pC80hjq7z
- oN9PVE+Xc0Y+8IlBViqE/AWqhrPFonJRMUqQ97Zk=
-Received: by be1-7.in.mailobj.net [192.168.91.17] with ESMTP
+ b=YVg5nfwzzJyJJUzctbIQ9naj5lv3KqQ1KA+E61igjBkZp7JEQxMHRu9dCW0x5HKp3
+ munuekCPBmZnm+640P6irSt9tV4acyMSFpv/zsPyXCTGayZB/vnqSLBS7KWsh+Wg85
+ k056VSe1OIDfvtkAqqH5QGxcCSB1MtOCrII8ikko=
+Received: by be1-8.in.mailobj.net [192.168.91.18] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Wed, 23 Dec 2026 11:31:35 +0100 (CET)
-X-EA-Auth: VUBLn9+9ErLpH1LD9TF7QbjKQYaCEeOBVo0T583Pl0g4cdc+pkBhBLnTc/ECFvFs5lh7EzN4IPDqjHBV0Eya80UBIPs8xWwx
+ Wed, 23 Dec 2026 11:32:07 +0100 (CET)
+X-EA-Auth: AxTO1v8JXSRZL1952Fby54UkRWJkWKxanF6WIbz9B9L/TwsGQUmfSIiBNzEfkGrGQsVfAjFVxxA2uAe9YEVrqYtc9i6sEpX5
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
 Cc: Richard Henderson <richard.henderson@linaro.org>
-Subject: [PATCH v2 01/23] target/arm: Widen CPUARMTBFlags::flags to 64 bits
-Date: Wed, 23 Dec 2026 11:31:08 +0100
-Message-ID: <20261223103130.81198-2-philmd@mailo.com>
+Subject: [PATCH v2 09/23] target/m68k: Use 64-bit TB flags
+Date: Wed, 23 Dec 2026 11:31:16 +0100
+Message-ID: <20261223103130.81198-10-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261223103130.81198-1-philmd@mailo.com>
 References: <20261223103130.81198-1-philmd@mailo.com>
@@ -41,7 +41,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.12; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.15; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -70,70 +70,28 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 
-Use the 64-bit field accessors for TBFLAG_ANY and print the value
-with PRIx64. Prepare for TranslationBlock::flags becoming 64-bit.
+TranslationBlock::flags and TCGTBCPUState::flags are now
+64-bit, use matching types for the values derived from them.
 
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Reviewed-by: Anton Johansson <anjo@rev.ng>
 ---
- target/arm/cpu.h        | 12 ++++++------
- target/arm/tcg/hflags.c |  4 ++--
- 2 files changed, 8 insertions(+), 8 deletions(-)
+ target/m68k/cpu.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/target/arm/cpu.h b/target/arm/cpu.h
-index b2f393f50184..5ee9ebf352fb 100644
---- a/target/arm/cpu.h
-+++ b/target/arm/cpu.h
-@@ -150,7 +150,7 @@ typedef struct ARMPACKey {
- 
- /* See the commentary above the TBFLAG field definitions.  */
- typedef struct CPUARMTBFlags {
+diff --git a/target/m68k/cpu.c b/target/m68k/cpu.c
+index f7d289e591a2..74ac2a177cd5 100644
+--- a/target/m68k/cpu.c
++++ b/target/m68k/cpu.c
+@@ -47,7 +47,7 @@ static vaddr m68k_cpu_get_pc(CPUState *cs)
+ static TCGTBCPUState m68k_get_tb_cpu_state(CPUState *cs)
+ {
+     CPUM68KState *env = cpu_env(cs);
 -    uint32_t flags;
 +    uint64_t flags;
-     uint64_t flags2;
- } CPUARMTBFlags;
  
-@@ -2614,12 +2614,12 @@ FIELD(TBFLAG_A64, MTE0_STORE_ONLY, 48, 1)
- FIELD(TBFLAG_A64, MTX, 49, 2)
- 
- /*
-- * Helpers for using the above. Note that only the A64 accessors use
-- * FIELD_DP64() and FIELD_EX64(), because in the other cases the flags
-- * word either is or might be 32 bits only.
-+ * Helpers for using the above. Note that only the ANY and A64 accessors
-+ * use FIELD_DP64() and FIELD_EX64(), because the A32, M32 and AM32
-+ * fields all fit in 32 bits.
-  */
- #define DP_TBFLAG_ANY(DST, WHICH, VAL) \
--    ((DST).flags = FIELD_DP32((DST).flags, TBFLAG_ANY, WHICH, VAL))
-+    ((DST).flags = FIELD_DP64((DST).flags, TBFLAG_ANY, WHICH, VAL))
- #define DP_TBFLAG_A64(DST, WHICH, VAL) \
-     ((DST).flags2 = FIELD_DP64((DST).flags2, TBFLAG_A64, WHICH, VAL))
- #define DP_TBFLAG_A32(DST, WHICH, VAL) \
-@@ -2629,7 +2629,7 @@ FIELD(TBFLAG_A64, MTX, 49, 2)
- #define DP_TBFLAG_AM32(DST, WHICH, VAL) \
-     ((DST).flags2 = FIELD_DP32((DST).flags2, TBFLAG_AM32, WHICH, VAL))
- 
--#define EX_TBFLAG_ANY(IN, WHICH)   FIELD_EX32((IN).flags, TBFLAG_ANY, WHICH)
-+#define EX_TBFLAG_ANY(IN, WHICH)   FIELD_EX64((IN).flags, TBFLAG_ANY, WHICH)
- #define EX_TBFLAG_A64(IN, WHICH)   FIELD_EX64((IN).flags2, TBFLAG_A64, WHICH)
- #define EX_TBFLAG_A32(IN, WHICH)   FIELD_EX32((IN).flags2, TBFLAG_A32, WHICH)
- #define EX_TBFLAG_M32(IN, WHICH)   FIELD_EX32((IN).flags2, TBFLAG_M32, WHICH)
-diff --git a/target/arm/tcg/hflags.c b/target/arm/tcg/hflags.c
-index c0b47f484e65..7dbc5759d718 100644
---- a/target/arm/tcg/hflags.c
-+++ b/target/arm/tcg/hflags.c
-@@ -753,8 +753,8 @@ static void assert_hflags_rebuild_correctly(CPUARMState *env)
- 
-     if (unlikely(c.flags != r.flags || c.flags2 != r.flags2)) {
-         fprintf(stderr, "TCG hflags mismatch "
--                        "(current:(0x%08x,0x%016" PRIx64 ")"
--                        " rebuilt:(0x%08x,0x%016" PRIx64 ")\n",
-+                        "(current:(0x%016" PRIx64 ",0x%016" PRIx64 ")"
-+                        " rebuilt:(0x%016" PRIx64 ",0x%016" PRIx64 ")\n",
-                 c.flags, c.flags2, r.flags, r.flags2);
-         abort();
-     }
+     flags = (env->macsr >> 4) & TB_FLAGS_MACSR;
+     if (env->sr & SR_S) {
 -- 
 2.55.0
 
