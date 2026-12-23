@@ -1,61 +1,61 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD8A606A334
-	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 06:17:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37AD1606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 06:17:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=EHe1+tsk
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=GN945R+4
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgFes-0003SI-Sl; Wed, 23 Dec 2026 01:17:06 -0500
+	id 1xgFfL-0003Wv-7g; Wed, 23 Dec 2026 01:17:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <amachhiw@linux.ibm.com>)
- id 1xgFeo-0003Rl-Jw; Wed, 23 Dec 2026 01:17:02 -0500
+ id 1xgFfJ-0003Vp-Nl; Wed, 23 Dec 2026 01:17:33 -0500
 Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <amachhiw@linux.ibm.com>)
- id 1xgFel-0007Xx-TT; Wed, 23 Dec 2026 01:17:02 -0500
+ id 1xgFfH-0007Z9-7c; Wed, 23 Dec 2026 01:17:33 -0500
 Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
  by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BN41V2j2393199; Wed, 23 Dec 2026 06:16:55 GMT
+ 6BN41dJV2394193; Wed, 23 Dec 2026 06:17:29 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-transfer-encoding:date:from:message-id:mime-version
- :subject:to; s=pp1; bh=zHx98oi+tXcDghjSaZ8OEQSpTjyQTKnRfiQnthn60
- Ng=; b=EHe1+tsk8P8af6mYXGxnltU3r7XozWp+Gpj0Dfu+KVtZu8c5FZOyjSyWk
- 5p2nsX3580vNEmKZUxPqZsCvezaVTABTlgaBv6ILWGhCBXk0mBZKKnofoqK8WB7x
- KTQgaEKHLLzZ2kMhUev04dy6jQqw+4ReSADtqTNVG7zzv8OXacGJdObpqphCZPH6
- NKiEHV29Qn8bhk2TNodoDhAPiOhNK+3z4fFdt9ltzoluonUQrk2IKjfUi73DoC2N
- NgLHSrlFqtwtjFJAiD9GKYXEvjbm0I6DQ/jtMdQOaw/xVsajqzIO0QL32T/7o9nL
- 9P4TCsIsSLn4z1FEjQB6COxQ20Gig==
-Received: from ppma21.wdc07v.mail.ibm.com
- (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmkgqh8-1
+ :content-transfer-encoding:date:from:in-reply-to:message-id
+ :mime-version:references:subject:to; s=pp1; bh=2DVB2beNFmpX/43LQ
+ DI7s7i9HIQx15LIgOMfNICvUxk=; b=GN945R+4cEF2n27CWZtBQ+eDNlMyE2hIe
+ FSRT7a0xSeeWcxc98RPS9/EYkAltO/hXMnKOkuZlPA4I5L/WC3UZLkxhSd5/T5Mi
+ Pb0erjKSE9JrlTf/46/t4CWa0lBKoG3T1zcs+VNHM3UVd+KRYeGH+gRDLgPJw2UG
+ jGugU3aEaZ0cQILSbmOi/ynnhyLj7Rf6Q35Ed//9KKoXP6vng1bsYsbxMDZ0rLb4
+ UexU7SjyiD5RjJMoWOjFiRIKFu4RkvKelWbjsNIGPqBSE4VWiSq8XmkYu1+LsVkl
+ SB0qZFXqtjooAN9kfi5lQHe8Q2jiawrFYu61LjCgYhjLKlzy8dRKQ==
+Received: from ppma11.dal12v.mail.ibm.com
+ (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmkgqjj-1
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Wed, 23 Dec 2026 06:16:55 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
- by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BN44YSb3258603; Wed, 23 Dec 2026 06:16:54 GMT
-Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
- by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jqs19jtmf-1
+ Wed, 23 Dec 2026 06:17:29 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+ by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BN44Fxc1745223; Wed, 23 Dec 2026 06:17:28 GMT
+Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
+ by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jqw5g20f5-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Wed, 23 Dec 2026 06:16:54 +0000 (GMT)
+ Wed, 23 Dec 2026 06:17:28 +0000 (GMT)
 Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com
  [10.241.53.100])
- by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6BN6Grpg41419280
+ by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 6BN6HRMN28443254
  (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 23 Dec 2026 06:16:53 GMT
+ Wed, 23 Dec 2026 06:17:27 GMT
 Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 16BC758059;
- Wed, 23 Dec 2026 06:16:53 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 8539458058;
+ Wed, 23 Dec 2026 06:17:27 +0000 (GMT)
 Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id BBE2458057;
- Wed, 23 Dec 2026 06:16:47 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 7FC3D58057;
+ Wed, 23 Dec 2026 06:17:22 +0000 (GMT)
 Received: from localhost.localdomain (unknown [9.124.213.52])
  by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
- Wed, 23 Dec 2026 06:16:47 +0000 (GMT)
+ Wed, 23 Dec 2026 06:17:22 +0000 (GMT)
 From: Amit Machhiwal <amachhiw@linux.ibm.com>
 To: Chinmay Rath <rathc@linux.ibm.com>,
  Harsh Prateek Bora <harshpb@linux.ibm.com>,
@@ -68,37 +68,39 @@ Cc: Amit Machhiwal <amachhiw@linux.ibm.com>,
  Nikhil Kumar Singh <nikhilks@linux.ibm.com>,
  Nicholas Piggin <npiggin@gmail.com>, qemu-ppc@nongnu.org,
  qemu-devel@nongnu.org
-Subject: [PATCH 0/5] ppc/pseries: Add Power12 support for TCG pseries guests
-Date: Wed, 23 Dec 2026 11:46:24 +0530
-Message-ID: <20261223061629.35016-1-amachhiw@linux.ibm.com>
+Subject: [PATCH 2/5] target/ppc: Add Power12 exception model
+Date: Wed, 23 Dec 2026 11:46:26 +0530
+Message-ID: <20261223061629.35016-3-amachhiw@linux.ibm.com>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261223061629.35016-1-amachhiw@linux.ibm.com>
+References: <20261223061629.35016-1-amachhiw@linux.ibm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: oYwk7yJVHgIbLR9ywbu7dmuCwi6qrnB0
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAyMSBTYWx0ZWRfX8VyyeLELvu8q
- N1vTXHMFgtjarXQFD1Q0nW1FA+KEkMKR4VWNbOdDdCTQ5YQQ/f4PxnPq6+dIepTstfaDad8JWeH
- By4KNFrQydpFoORA49pyyKe5ixwv6Fw=
-X-Proofpoint-ORIG-GUID: J9HDoEVMH04oe1qAwBKgBc4RS7vv0suJ
-X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b2b6757 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+X-Proofpoint-GUID: S48EWn0V5EBJsLj85VVK_sKHNHP1QsuD
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAyMSBTYWx0ZWRfX6sv/e1kNFRon
+ Q4g8S6raqbL73isq63foneCciKp7aO1S5VbG+zszRoeTAmPrk7XDQS0O8N7ki7LbOw+2IRDMi0C
+ 6stWcVfjTwMV2vFeZZwufPxILz36598=
+X-Proofpoint-ORIG-GUID: zT714YymtFGT2gA9OzQyLlAIoji3pfVD
+X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b2b6779 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=ZHvvM40Q65qUL7crmPIA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAyMSBTYWx0ZWRfXzAlizIChmnhh
- eNZus2LXAtb9/vqaMxMcF5pj7naDkC1ZlJo4NPz3ZeD9aWvjNN0s+wutf8XVn4EZ2ueC6n+Qd9G
- 8ztYBm0zGe1N1tMiKhzHiHimtg5VKd0maMTk8bAy7CaGaub7g31W61WNHqfuAIfiUCe3QngAJU4
- A3U5/sSwIOA/oM67j4JgONbZuW7eRyPInvb2gd6xmuoilpaK+Gp32NhsuRxlrKO1oh5Mxfiamq/
- E25YwRQRgk7SMGPk+dUwDTuluauTEy3BBK/z92meMxHRv5AqEMMfwMAbNWy4My1Jplt0J3aMwOo
- BA0g9fWnNUgfnF1NmJvO+jz0NEz0UVXFHgM5WdVeXt922EU43ojwRzw4z74oEFNE88U+cDlf5tF
- LTlxyhMksAFSAvP8eK4Nsmx3cYUuB6u7LOgReE3wftdVoWxLoPMRJulzaf4Yv+svyzw9GMxQN+n
- jjqN86Q1GgitF3+7dRQ==
+ a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8 a=pJJ8l2ps7t7XghZm5c4A:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAyMSBTYWx0ZWRfX7lSOpTcv2tF5
+ je3pMIK6lqn6/CJTCa6lU05LInU3XeokgNHm1T4SWVxT1rik5GZT8VZAluWlsUb6uZ/tdz6etvR
+ r5vKOsdtfM1u970pe7vw2xugqg7fcUOEisz+30g4P5p46aFOoPgEylLOlzMQX1oTKGFERMItIo/
+ EiRUaIceuys46TmqXFxWyIjXtrp4NIvrVlg2aYVU2B60arquF9RjIJxxzWKL/SkC5begU0V9zwW
+ pzd5X6qxGQp+NoTx9l0EA4AA6WhQ8PoIeoQDQycapsOpJ9eGu5fbcQFm31b1UeTmqC8U6LuhNxs
+ iOx/8br/UAc2Wz4m7J0355NaKYNFTgPkpJKNnV4iNDToec1yzSxUfOMvKuI8XCep9bD+QyzpWZI
+ AR339lHM2uI9VkmL/xq8HeI3TMTbv+/ts4B/YM8YH+pc2l0nS2xHWQ2+1zO2fBqt5MyNK292iZO
+ +zaa8EwnKhqdq853uNw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-23_02,2026-12-22_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1011 impostorscore=0 priorityscore=1501 malwarescore=0
+ phishscore=0 clxscore=1015 impostorscore=0 priorityscore=1501 malwarescore=0
  adultscore=0 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230021
@@ -122,73 +124,93 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds the Power12 processor (ISA 3.2, PVR 0x83) so that a
-pseries guest can be booted with '-cpu power12' under TCG.
+From: Frederic Barrat <fbarrat@linux.ibm.com>
 
-Power12 is modelled the same way Power11 was: it reuses the Power10
-initialisation, and differs from it only by the PVR, the logical PVR,
-the ISA 3.2 PCR compat bit and the ISA 3.2 insns flag.
+Add the POWERPC_EXCP_POWER12 exception model, same as Power10/Power11,
+and handle it wherever the Power11 exception model is handled.
 
-Patch 1 adds PCR_COMPAT_3_20, the logical PVR for ISA 3.2 and the
-"power12" compat mode.
-Patch 2 adds the Power12 exception model and handles it wherever the
-Power11 one is handled.
-Patch 3 adds the Power12 DD1.0 CPU model.
-Patch 4 adds the Power12 sPAPR CPU core type.
-Patch 5 lists Power12 in the pseries documentation.
+Signed-off-by: Frederic Barrat <fbarrat@linux.ibm.com>
+Signed-off-by: Aditya Gupta <adityag@linux.ibm.com>
+Signed-off-by: Amit Machhiwal <amachhiw@linux.ibm.com>
+---
+ target/ppc/cpu.h             | 2 ++
+ target/ppc/cpu_init.c        | 1 +
+ target/ppc/excp_helper.c     | 3 +++
+ target/ppc/tcg-excp_helper.c | 1 +
+ 4 files changed, 7 insertions(+)
 
-Testing:
-========
-1. booted a Linux guest to a login prompt under TCG with
-
-   '-machine pseries -cpu POWER12 -smp 2'
-
-   The guest reports:
-
-   "Power12 (architected) 0x830100 0xf000008", and lscpu/cpuinfo show
-   the PVR as 1.0 (pvr 0083 0100).
-
-2. Also booted the same guest with
-
-   '-machine pseries,max-cpu-compat=power1{0,1} -cpu POWER12'
-
-   which negotiate the Power11 and Power10 logical PVRs (0xf000007 and
-   0xf000006) respectively. A '-cpu power10' boot is unchanged.
-
-3. '-cpu help' lists power12_v1.0 and the power12 alias.
-
-4. 'make check-qtest-ppc64' passes (34/34).
-
-Amit Machhiwal (2):
-  ppc/pseries: Add Power12 cpu type
-  docs/system/ppc: Add Power12 to the pseries supported processors
-
-Frederic Barrat (3):
-  target/ppc: Add Power12 compat mode
-  target/ppc: Add Power12 exception model
-  target/ppc: Add Power12 DD1.0 model
-
- docs/system/ppc/pseries.rst  |  2 ++
- hw/ppc/spapr_cpu_core.c      |  1 +
- target/ppc/compat.c          | 29 +++++++++++------
- target/ppc/cpu-models.c      |  3 ++
- target/ppc/cpu-models.h      |  3 ++
- target/ppc/cpu.h             |  7 ++++-
- target/ppc/cpu_init.c        | 61 ++++++++++++++++++++++++++++++++++++
- target/ppc/cpu_init.h        | 10 ++++++
- target/ppc/excp_helper.c     |  3 ++
- target/ppc/tcg-excp_helper.c |  1 +
- 10 files changed, 109 insertions(+), 11 deletions(-)
-
-
-base-commit: 096b0687e608d8b29fb16768af27c46bb4a44da1
+diff --git a/target/ppc/cpu.h b/target/ppc/cpu.h
+index 8200a9b83230..8b98db5d3277 100644
+--- a/target/ppc/cpu.h
++++ b/target/ppc/cpu.h
+@@ -222,6 +222,8 @@ typedef enum powerpc_excp_t {
+     POWERPC_EXCP_POWER10,
+     /* POWER11 exception model           */
+     POWERPC_EXCP_POWER11,
++    /* POWER12 exception model           */
++    POWERPC_EXCP_POWER12,
+     /* PPE42 exception model            */
+     POWERPC_EXCP_PPE42,
+ } powerpc_excp_t;
+diff --git a/target/ppc/cpu_init.c b/target/ppc/cpu_init.c
+index 7f3036d903ea..b1a2a25c8486 100644
+--- a/target/ppc/cpu_init.c
++++ b/target/ppc/cpu_init.c
+@@ -7684,6 +7684,7 @@ void ppc_cpu_dump_state(CPUState *cs, FILE *f, int flags)
+     case POWERPC_EXCP_POWER8:
+     case POWERPC_EXCP_POWER9:
+     case POWERPC_EXCP_POWER10:
++    case POWERPC_EXCP_POWER12:
+         qemu_fprintf(f, "HSRR0 " TARGET_FMT_lx " HSRR1 " TARGET_FMT_lx "\n",
+                      env->spr[SPR_HSRR0], env->spr[SPR_HSRR1]);
+         break;
+diff --git a/target/ppc/excp_helper.c b/target/ppc/excp_helper.c
+index 76ac41e964d3..80172116eaa4 100644
+--- a/target/ppc/excp_helper.c
++++ b/target/ppc/excp_helper.c
+@@ -1751,6 +1751,7 @@ void powerpc_excp(PowerPCCPU *cpu, int excp)
+     case POWERPC_EXCP_POWER9:
+     case POWERPC_EXCP_POWER10:
+     case POWERPC_EXCP_POWER11:
++    case POWERPC_EXCP_POWER12:
+         powerpc_excp_books(cpu, excp);
+         break;
+     case POWERPC_EXCP_PPE42:
+@@ -2168,6 +2169,7 @@ static int ppc_next_unmasked_interrupt(CPUPPCState *env)
+     case POWERPC_EXCP_POWER9:
+     case POWERPC_EXCP_POWER10:
+     case POWERPC_EXCP_POWER11:
++    case POWERPC_EXCP_POWER12:
+         return p9_next_unmasked_interrupt(env, pending_interrupts, lpcr);
+     default:
+         break;
+@@ -2532,6 +2534,7 @@ static void ppc_deliver_interrupt(CPUPPCState *env, int interrupt)
+     case POWERPC_EXCP_POWER9:
+     case POWERPC_EXCP_POWER10:
+     case POWERPC_EXCP_POWER11:
++    case POWERPC_EXCP_POWER12:
+         return p9_deliver_interrupt(env, interrupt);
+     default:
+         break;
+diff --git a/target/ppc/tcg-excp_helper.c b/target/ppc/tcg-excp_helper.c
+index 6ff24e8b7197..e99255a25b14 100644
+--- a/target/ppc/tcg-excp_helper.c
++++ b/target/ppc/tcg-excp_helper.c
+@@ -270,6 +270,7 @@ void ppc_cpu_do_transaction_failed(CPUState *cs, hwaddr physaddr,
+     case POWERPC_EXCP_POWER9:
+     case POWERPC_EXCP_POWER10:
+     case POWERPC_EXCP_POWER11:
++    case POWERPC_EXCP_POWER12:
+         /*
+          * Machine check codes can be found in processor User Manual or
+          * Linux or skiboot source.
 -- 
 2.54.0 (Apple Git-157)
 
