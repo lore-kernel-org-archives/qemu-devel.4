@@ -1,97 +1,94 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90FFD606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 07:37:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E688606A680
+	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 07:50:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WvdT/8DE
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t4ebJ6d/
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgGtq-00042z-9U; Wed, 23 Dec 2026 02:36:38 -0500
+	id 1xgH6M-0000ba-IB; Wed, 23 Dec 2026 02:49:34 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xgGtp-00042e-Au
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 02:36:37 -0500
-Received: from mail-pl1-x62d.google.com ([2607:f8b0:4864:20::62d])
+ (Exim 4.90_1) (envelope-from <frgnd5433@gmail.com>)
+ id 1xgH6L-0000bM-6u
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 02:49:33 -0500
+Received: from mail-pf1-x42b.google.com ([2607:f8b0:4864:20::42b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xgGtn-00035H-FV
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 02:36:37 -0500
-Received: by mail-pl1-x62d.google.com with SMTP id
- d9443c01a7336-2f3f8e00920so9407675ad.1
- for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 23:36:34 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <frgnd5433@gmail.com>)
+ id 1xgH6J-0006n0-Hu
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 02:49:32 -0500
+Received: by mail-pf1-x42b.google.com with SMTP id
+ d2e1a72fcca58-8e62bd929acso801244b3a.1
+ for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 23:49:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798011394; x=1798616194; darn=nongnu.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=qSEWFTqMTDNX7S3YwBrItJkVO1bBgaehXQLoGmHFhBo=;
- b=WvdT/8DEXXiRnKIok3/VJWPXJ/1A8eyxd8KQaCP8btyDRk1J+e04K2F4FSm5pcficM
- r+JPWSw1BtpW6aVDhxxDTWNFB+/xutBOOKUZOsPpLyStPx45XSc4ie5CFUPh1qkyoU5k
- D1leYK5iou0jlYeh+OnebcP+kG7JLITqk8OdpfWhbdWB4GecGtO5zP9vH3x/Vd6QW9qm
- X8wOsB9DHS4WT2ihMqufA8Vu0mcIYTXyOjnRB4luZsfXSabcfdd6bOFg5RIolLbIbofN
- rvlmLw8/0rq/SoEVNJSWJoAp6LU15ZlEPtyZ9Slzl0BywX8PlbaZubrUaCXPOUlwAk8w
- 4srA==
+ d=gmail.com; s=20260707; t=1798012169; x=1798616969; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=VwcV6QDgAzJ3DylGxa7/fPV+eHs8v0b1Njl7Wvm6aFA=;
+ b=t4ebJ6d/rtG2M45KAnh83jwZSmh86+pCLASC51w2KU0f0u/+u6mONrxy7mzi5XZaaD
+ 5Y2B4BgHrFEWE3thS6b0De3GubfC0/CbASNa1oxjrqKv4MBHyHKqhZyqh+8cPeuKi1RN
+ t4prbFG/cd9/XqMasAGTqEhqiIppgZqKvrnptcc/PgP16ZSSGG+9gV1Hrl04uAFC33/g
+ 1O1uZRLLQPCe7ayxkNrud8XgPhnSz4dYwM9v+0Mh7o7RKuFODPqlMpmSRvRbCXrYrLA+
+ V6peNmV/q9fI01KQ2xDmtIs1Jvs7eWliycySl6S8YP0lFx5g+s0TBSG+Ytz5WbDysWGS
+ V1RA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798011394; x=1798616194;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=qSEWFTqMTDNX7S3YwBrItJkVO1bBgaehXQLoGmHFhBo=;
- b=Cn/wpxAr0I9KT8nZ+Jx4JUr4CuliuZcsbeEfidk6ln+2jhEX8ViJbZLLneX/uWx/f7
- 07ywPDpK5JHQ8YLUou48yO/pjc7VPbivRFBtmIqfV/9R9X/VWT6JAiZ+qmHqGjajeqoH
- H+UyMfDpmkf1XW25IWWnwSFF8aOL7UxQmemMSCzb5KwE/3axK05bnAOt0iv5xdKSmL/R
- v5CMAbg+qtNRWBBXmBQj8f6X/kG32H/pk+IWsJg6j9i/XhEzxzExjFXsFbghjaaXJnR5
- /GTgCnde7loOMxBrajXNo6jH8+n2Umzhm5P273Wq/ryml6bz7Tb2dRTOmQp3IGYPckEc
- rYmQ==
-X-Gm-Message-State: AB4q+uFj45VnCbirSekSd+LwsXLlGBy+P1aqcHJH1PEzAjku8cYgkHx4
- qko9zz1V2MGkF3BfPZjAJGq7HmIAP9UyJvHYr7Mzm25tpagMVlfKFCFNPT8llw==
-X-Gm-Gg: AZFdTZetw7PwoWMkU2ptoWlIJ0bojkwpB0WJfkC9fWG6Fnu2yiVrEF+s/WHpSBMz3BZ
- 4tJHCH0g4UF5haWIj6PDC+JGE3R9cDlO/lGs7aAPFKwxTzUgHjXQ1Up8sG0FWGhPA8N3MwwAiop
- C3k8TSDu5RrUKGCHr1w6sf88BCNZ/+z+YHkpys6C0odETCZEWmnOurDLdFqZ04ze4Zirzb17RMP
- 5t1rPZYHF3ZFSBPn0GR2lfHrvT76L6cs2CSfK+a8aewzgERUL1CuWGu1fbKCMDYkAtj6Z0DoDvZ
- kCDmOVoNOGONmh18fqVdWkjmOEW6p9v53BPxQZLA+dey6sVpvbnw779t/0uW17C9rDSmhGMG74I
- +OiWnvnKBbcw9P69GSbicM7x+TwLAPbfWcSR4j7zzTnF6lBJzEEy/5X7XS89+yfF+pP49VLssZ3
- 1FdbLeNYNbus/805FV4cEcxXLzsDenWRdds5s2XqfGQ8A417XoQQq1oh/zce2uaSls69/qVnjd5
- HCVITwGQPvmadtDw2waRM1SRZEPOW6H3qZuvYTJE8eiBIpgXAU+FrQPltgwxsVXTeKyG5d4GYWz
- fNa6ZBQsElTyULT3E0xR3VTNTz7rHA13ENQerxkAVRZAIpSnSTiObLqhUSGLWS+5z5n9KeV5RHK
- bCQDc/w52n1OQXqZbveLUjoS1PDk5jDs9cLxqH+lgg240sHCymCRS
-X-Received: by 2002:a17:902:cec8:b0:2f7:3e9b:c612 with SMTP id
- d9443c01a7336-2f77225aa94mr31173755ad.28.1798011393551; 
- Tue, 22 Dec 2026 23:36:33 -0800 (PST)
-Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
- [2605:bc80:3010:104:21e:67ff:fefd:7034])
+ d=1e100.net; s=20260707; t=1798012169; x=1798616969;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=VwcV6QDgAzJ3DylGxa7/fPV+eHs8v0b1Njl7Wvm6aFA=;
+ b=1OWhiqPTuUFzvcTNf6hpbXt2N4DE6Zp84KVuqf/v15RNzlWB7DERFW3vi3Y1dm8+bW
+ Y4MNWw88RiaLzhs0IZss971JpDXboTFYmsLbFCOFELaqFncnZkGD0DJciHTGUCcKtq8/
+ yyhPsc977tnJ+4rxWUdwwwspRgzzYJ6W4EN8Wbl1vVxZJgMm4rlq9dgPfP+qzT2FlMPd
+ tndf+WKzP4f1H+DN85EhN73rJiXBXsOLJfPq2aTkhwLdNGHMhD49FfNBhxl84nXqnJkY
+ twsWR2mVIhvPUoqtele6PyVmw5cJt3bXQ8HlgV6oVHQKGoiGbDf0XK8Lgs22hbpX511n
+ 2+iQ==
+X-Gm-Message-State: AB4q+uHCUSnN1WBDlhamY2EuStQk8JybFKFFxlyw3MoFXBDZAQc9gT35
+ Gf/lf/ZvzbumeES71fWmAFMw8a6SH0uSrB/DjXCE8jZU2mazR6jliTbYnYdlAZoB
+X-Gm-Gg: AZFdTZfxxY+npXgoJK7GrqYTeW0Cm4yoYx1xpwmDNkzd3+61VCBw6bpgjGBQYDSxPKg
+ /8nAOVghIgBPnW1RYZK7MEVibCOPURcB5KuSH7gM58ZsxvAH/RuKw8cd+xd75ooHOi089nbDM0v
+ lrQLfdL2N+scc6EXfPkern/zN5px2IYvYU2ovJZ7qBmbEXRzM58gOsDp5/5qltQvgy5Z2JETrfw
+ 4QNm2QV9uEY2yskNeKa9qZCzQArwHwMTDCFooMEWBvpxvecwt8Z6PstqP1d7+7oka8/PxjRAkx0
+ IPK6WI8SvSxJFscWxdCFVOcIZuC9fya0YYTYw7Sa/Vgt2IE9Nu/V5jjZKtChpOjU+NY21Ba2F+8
+ Tfo2+tyuAJDZnfvfeG7anuSILb6q9oquTYL5nPbVyRmFW37vgaErPdV2qGWj0QGhJKEFdq9y6zV
+ UtdNtIgzhp1+vH3CzNEkPk8ccRUyV1N8VAWEfRwdHkI1b9hPjdRBx14zCE7PaqmdCqR7AU+HKOx
+ TgF93irzTN8RbPg32QBfCCirfo5rOqfmPRzUqKZ+vneoibBPMBSzvys6/Es4K8N7130e0DPyuMw
+ 66ULmEbL7zwqwOKTH7x0rR1wE02zQvJVDpY1B9Lz8hx/d6bqEwdI/hrwl6n8eTaV6nQJfSDmVQh
+ dGX+obWVG3OdIBmEK9C+uPgXZXqVd4dEahudGYRxYaotdRVnlDuuMIZN0etlhr+M4ofeTCQ==
+X-Received: by 2002:aa7:88c1:0:b0:8e2:a121:fe2d with SMTP id
+ d2e1a72fcca58-8f274e26541mr4199771b3a.48.1798012169305; 
+ Tue, 22 Dec 2026 23:49:29 -0800 (PST)
+Received: from IDLab.localdomain ([150.107.57.112])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f7882f4b09sm15894525ad.33.2026.12.22.23.36.32
+ d2e1a72fcca58-8f24628fd41sm9967290b3a.50.2026.12.22.23.49.27
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 23:36:33 -0800 (PST)
-From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Wed, 23 Dec 2026 07:36:23 +0000
-Subject: [PATCH 1/3] hw/virtio: validate EVENT_IDX and flags in
- virtio_packed_should_notify
+ Tue, 22 Dec 2026 23:49:28 -0800 (PST)
+From: ccoliu <frgnd5433@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: ccoliu <frgnd5433@gmail.com>, Titus Rwantare <titusr@google.com>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>,
+ Paolo Bonzini <pbonzini@redhat.com>
+Subject: [PATCH] hw/sensor/max34451: fix the STATUS_WORD bit set by
+ max34451_write_data()
+Date: Wed, 23 Dec 2026 15:49:11 +0800
+Message-Id: <20261223074912.2771179-1-frgnd5433@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261223-b4-virtio-fixes-v1-1-f488396448fa@gmail.com>
-References: <20261223-b4-virtio-fixes-v1-0-f488396448fa@gmail.com>
-In-Reply-To: <20261223-b4-virtio-fixes-v1-0-f488396448fa@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
- =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62d;
- envelope-from=aleszlucero@gmail.com; helo=mail-pl1-x62d.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42b;
+ envelope-from=frgnd5433@gmail.com; helo=mail-pf1-x42b.google.com
+X-Spam_score_int: 3
+X-Spam_score: 0.3
+X-Spam_bar: /
+X-Spam_report: (0.3 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
+ DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FORGED_GMAIL_RCVD=1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HK_RANDOM_ENVFROM=0.124,
+ HK_RANDOM_FROM=0.998, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -103,56 +100,91 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Per OASIS VirtIO v1.2 section 2.8.10.1, VRING_PACKED_EVENT_FLAG_DESC
-(0x2) is only valid when VIRTIO_RING_F_EVENT_IDX has been negotiated,
-and flag value 0x3 is reserved.
+In max34451_write_data(), status_word is set with PMBUS_STATUS_CML
+instead of PB_STATUS_CML. However, PMBUS_STATUS_CML is the command
+code of the STATUS_CML register, not the CML fault bit itself, which
+causes other fault bits to be set.
 
-Currently, virtio_packed_should_notify() falls through to
-vring_packed_need_event() without checking VIRTIO_RING_F_EVENT_IDX
-and silently accepts the reserved 0x3 flag value.
+Similar to my patch for pmbus_cml_error() in hw/i2c/pmbus, set only the
+PB_STATUS_CML bit instead of PMBUS_STATUS_CML.
 
-Ignore event suppression offsets when VIRTIO_RING_F_EVENT_IDX is not
-negotiated (notifying unless VRING_PACKED_EVENT_FLAG_DISABLE is set),
-and report a virtio_error() on invalid/reserved event flag values.
+Add a max34451 test to check that a write to a read-only register only
+sets PB_STATUS_CML and PB_CML_FAULT_INVALID_DATA.
 
-Buglink: https://gitlab.com/qemu-project/qemu/-/work_items/5234
-Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+Fixes: 7215456a4fe6 ("hw/misc: add MAX34451 device")
+AI-used-for: code, tests
+Signed-off-by: ccoliu <frgnd5433@gmail.com>
 ---
- hw/virtio/virtio.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ hw/sensor/max34451.c        |  2 +-
+ tests/qtest/max34451-test.c | 20 ++++++++++++++++++++
+ 2 files changed, 21 insertions(+), 1 deletion(-)
 
-diff --git a/hw/virtio/virtio.c b/hw/virtio/virtio.c
-index 70779fbd56..2f1a6bee19 100644
---- a/hw/virtio/virtio.c
-+++ b/hw/virtio/virtio.c
-@@ -2691,10 +2691,17 @@ static bool virtio_packed_should_notify(VirtIODevice *vdev, VirtQueue *vq)
-     v = vq->signalled_used_valid;
-     vq->signalled_used_valid = true;
+diff --git a/hw/sensor/max34451.c b/hw/sensor/max34451.c
+index 9e3ebf72bed..2685a16f7ec 100644
+--- a/hw/sensor/max34451.c
++++ b/hw/sensor/max34451.c
+@@ -559,7 +559,7 @@ static int max34451_write_data(PMBusDevice *pmdev, const uint8_t *buf,
+     case MAX34451_MFR_FW_SERIAL:
+     case MAX34451_MFR_IOUT_AVG:
+         /* Read only commands */
+-        pmdev->pages[index].status_word |= PMBUS_STATUS_CML;
++        pmdev->pages[index].status_word |= PB_STATUS_CML;
+         pmdev->pages[index].status_cml |= PB_CML_FAULT_INVALID_DATA;
+         qemu_log_mask(LOG_GUEST_ERROR,
+                       "%s: writing to read-only register 0x%02x\n",
+diff --git a/tests/qtest/max34451-test.c b/tests/qtest/max34451-test.c
+index 5e0878c9239..11ce8e648d6 100644
+--- a/tests/qtest/max34451-test.c
++++ b/tests/qtest/max34451-test.c
+@@ -23,6 +23,7 @@
+ #define MAX34451_MFR_IOUT_PEAK          0xD5
+ #define MAX34451_MFR_TEMPERATURE_PEAK   0xD6
+ #define MAX34451_MFR_VOUT_MIN           0xD7
++#define MAX34451_MFR_NV_FAULT_LOG       0xDC
  
-+    if (!virtio_vdev_has_feature(vdev, VIRTIO_RING_F_EVENT_IDX)) {
-+        return e.flags != VRING_PACKED_EVENT_FLAG_DISABLE;
-+    }
-+
-     if (e.flags == VRING_PACKED_EVENT_FLAG_DISABLE) {
-         return false;
-     } else if (e.flags == VRING_PACKED_EVENT_FLAG_ENABLE) {
-         return true;
-+    } else if (e.flags != VRING_PACKED_EVENT_FLAG_DESC) {
-+        virtio_error(vdev, "Invalid packed event flags 0x%x", e.flags);
-+        return false;
+ #define DEFAULT_VOUT                    0
+ #define DEFAULT_UV_LIMIT                0
+@@ -338,6 +339,24 @@ static void test_all_pages(void *obj, void *data, QGuestAllocator *alloc)
      }
+ }
  
-     return !v || vring_packed_need_event(vq, vq->used_wrap_counter,
-
++/* test that writing a read-only register only raises a CML fault */
++static void test_ro_write_fault(void *obj, void *data, QGuestAllocator *alloc)
++{
++    QI2CDevice *i2cdev = (QI2CDevice *)obj;
++    uint16_t status_word;
++    uint8_t i2c_byte;
++
++    i2c_set8(i2cdev, PMBUS_PAGE, 0);
++    i2c_set8(i2cdev, PMBUS_CLEAR_FAULTS, 0);
++
++    i2c_set8(i2cdev, MAX34451_MFR_NV_FAULT_LOG, 0);
++    status_word = max34451_i2c_get16(i2cdev, PMBUS_STATUS_WORD);
++    g_assert_cmphex(status_word, ==, PB_STATUS_CML);
++
++    i2c_byte = i2c_get8(i2cdev, PMBUS_STATUS_CML);
++    g_assert_cmphex(i2c_byte, ==, PB_CML_FAULT_INVALID_DATA);
++}
++
+ static void max34451_register_nodes(void)
+ {
+     QOSGraphEdgeOptions opts = {
+@@ -356,5 +375,6 @@ static void max34451_register_nodes(void)
+     qos_add_test("test_ov_faults", "max34451", test_ov_faults, NULL);
+     qos_add_test("test_ot_faults", "max34451", test_ot_faults, NULL);
+     qos_add_test("test_all_pages", "max34451", test_all_pages, NULL);
++    qos_add_test("test_ro_write_fault", "max34451", test_ro_write_fault, NULL);
+ }
+ libqos_init(max34451_register_nodes);
 -- 
-2.53.0
+2.34.1
 
 
