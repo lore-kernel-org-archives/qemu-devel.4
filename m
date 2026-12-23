@@ -1,99 +1,99 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D184C606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 17:05:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B623606A333
+	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 17:05:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cma4ZHVS
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b0M1Ek/8
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgPj7-0003uV-Ey; Wed, 23 Dec 2026 12:02:09 -0500
+	id 1xgPj8-0003vj-9Q; Wed, 23 Dec 2026 12:02:10 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xgPii-0003i2-Ki
+ id 1xgPii-0003i3-Km
  for qemu-devel@nongnu.org; Wed, 23 Dec 2026 12:01:50 -0500
-Received: from mail-ot1-x32e.google.com ([2607:f8b0:4864:20::32e])
+Received: from mail-oi1-x232.google.com ([2607:f8b0:4864:20::232])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xgPib-0002NG-CN
+ id 1xgPib-0001cu-BT
  for qemu-devel@nongnu.org; Wed, 23 Dec 2026 12:01:40 -0500
-Received: by mail-ot1-x32e.google.com with SMTP id
- 46e09a7af769-866668b9765so961499a34.3
- for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 09:01:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798045294; cv=none;
+Received: by mail-oi1-x232.google.com with SMTP id
+ 5614622812f47-5876ee16bb9so1121289b6e.3
+ for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 09:01:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798045289; cv=none;
  d=google.com; s=arc-20260327;
- b=Deo/6YqiUo4SN2ynI4hpAGbP8AgDa/8HIcxBX1qStlYlHvYVtQ4sWG7fO+UAkuGQsS
- +4ZJTOlUPelth4Y9AbQh+ZiWlE13vPyDjrtVXaXudPST4ooqSk8LBog71d15HGR4v2/K
- ULoQC5SXDfT89EtZFauTh2OKETj3bguONVkPuxoDtb9qWR5se/psYbdNseyqA4pZQYlh
- IaF64xC374ks9zufb/704esO9zhALRa+qcoec3bBEWjs/ZS1NiGWzRa0iZa9TkF7+WDZ
- S+/jIDM9ZLQ1wfr3WEPWhhWhWR77MP42p75/EybawjaujUvjaBFcyPcj7ESrLGg82JBR
- +21A==
+ b=BVpUpwNfs+DaizEi7uEchTP5UpnqkJG0PaDZH56GOWknPBw0hqskEEF3OTKi6erODM
+ 8PegD9sUDtl52etK2enK10NleDV6IlEaDzl13ft844Kwg6RkNb6b1+cqpRGbZrOj9Rjg
+ xurKO16XE/FFFfbXTFiTkkq9UJJSASaQ04tG02UyC4k0LFRNiIii1HYApbliluo6+PuB
+ vWpX3ZEf79wt+LEa1bCFVxRxMNLvdIKGek2jOOFamjvvycMDZpdDqj592zZJNK5dmlg4
+ EhV93G5Dbj9rfIvHyr63UrR4VeVoDZ2Iq6tG1a1ep3cnjShaRmr235D9eRakuu+xSf0v
+ jWCQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
- bh=f9REEA/rjwwfVdZUZxfqJDVGYcYCTTsTio2GXtAQ/mU=;
+ bh=R76rX1/409ttPkACSU5TWqleGeJn884LdiJq/TjDEA0=;
  fh=/lSRyL5j7O2mVhz9wwvRMq4ZREHqRMk9c2qbr85O+TI=;
- b=YjURde4AJ0F09O9eCYkvPGZsMiNF9fGX7ez9aqlwqe6SDCqY65xDX+tptth3SHVsH3
- 9F+yy2OPbcM9F8ZSyePM9iWXZa0surbzGizsicCf1vrT9KPw45kfgwGn4GIhaBZ/a1Gp
- xbgnMyOGkhrldUreeXp1WpV57d1CYaf4ZW9e8Vbu4R/VYoh6JJQ+N6Y+2QTQMWRZFeve
- jqvM15bHZDM+sJU5/5JTnMKkS4BSv7Ja3zfrCaq6JQRwzpfCPjNJI86hXHeu8wgOjL/V
- ro5iLK8KfZOpcMGKqa2rEgJGcEFE5QFSjKb3uieqZtgyJY/ZUUEO+3Lv9uvhu/k6DudM
- Hepg==; darn=nongnu.org
+ b=gSLdvebfw4i/k918IqqnPYd4wVBEDfpV4W/ESZnzYaAfAVR7udaPucDP0DWQ5IDfbp
+ ccTE0jS5HXQBIWALx/Mz6hB5c0J6O+9Pd5HPO2WLF5GauD/lRn3H7AaosiFW4xqBja9a
+ gHY7HKlRyECCeeegPG7Nd024/Q2B7aGd1+k0JYbaFjSEsEcLFVHeredlPmI1Xa5UBIbo
+ 4B+W0xkQWpBLpbjyXaC5V9DGgRU9W1uY5XSUr4wkcNaB2vbGwF7APOgy0tWhQ+2COXir
+ RAqqo06OkucMJb9XxhXaqs97fDX2fQy7NMWPpVgPWbwmVf21gKQyX9qCv8M0Wk66lBTR
+ p8Fg==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798045294; x=1798650094; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1798045289; x=1798650089; darn=nongnu.org;
  h=content-type:cc:to:subject:message-id:date:from:mime-version:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=f9REEA/rjwwfVdZUZxfqJDVGYcYCTTsTio2GXtAQ/mU=;
- b=cma4ZHVS95C+Y/L9JBsdvZqNL/cVf0ksdtzDgMrdK+pEhxL2GfE+K97ZBpS141big8
- lbK15gGqltHMZfklkwoa/m+vPhDruOP2dHczaAfh1+SckBkOzHSSY2h+3AJYu3W3wr1D
- duTCINSmuzBTM2lf70TTWrzF7ytJbb1+HCXZUcHj6qWzNwDhnHE6KvD4TvlV3XWrEt+k
- zj+BHPQ81u29ZjWe0zvNf/GdNSbpOrOg/6FhPwq5cFWxumqMNoNfxhls7FXVcnbGyzP0
- tVOKp3zP8R7s9qymXwCLf3hBmwe5iPeR5UDcWSqxlG5KDosGFbbQR2OKOv5zFlSTuMWI
- gN+g==
+ bh=R76rX1/409ttPkACSU5TWqleGeJn884LdiJq/TjDEA0=;
+ b=b0M1Ek/8tz7qCSuUqx7ZVvWmXXpifDRdBU89i2T54lDb4GnwA1vgsbw4d2QAtYyyZq
+ Ea6xtCXWCvnTK+xwg+URMJqWiuQ4hUTbN6VMu/CWCu63uSK9bj39nrsg500tml7WkgR3
+ spgTmF51apWJ0WYzmMa7uTruVP0FJ5NI7JRWGwidunPwVlB19MmpnxikoH4nUQUEa6c5
+ gQKea7B4Y4NP+vZj5w090duKkh6+OeXGPH1C6Pa/O4QUqCy4MKTo5Yr/3OWsvS0qllBQ
+ k+FxfSmocRcKlvRe0MpTQtk8aScry3M11nvunpN3VBrWsnlfDxNRnQKuQQKr7nxcKKER
+ 5RiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798045294; x=1798650094;
+ d=1e100.net; s=20260707; t=1798045289; x=1798650089;
  h=content-type:cc:to:subject:message-id:date:from:mime-version
  :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=f9REEA/rjwwfVdZUZxfqJDVGYcYCTTsTio2GXtAQ/mU=;
- b=apzLohLQn5hIwRUya8L9H0ZwZRlKa8nFZAh4Sg34uEHGEThUa+USONJHbGyVwIOnfD
- xB0fcd8VFwaDSqQC9ihnUM8CazNz/ZQRO1JoLM3v+EkA4lE8Aswsw/oazOAvGmQgnfgK
- 4EKnI8I7QmJA2kqA1rU5i/QDJOVEzfH8Ey+z2dbbinolw8qlnhrlHG/ratP0Xm42YUqa
- eLGCvOCmVLL+G4wYzNz/kDDFEx5/NfheHyJTJ202Nc13csGkfMGu12Y2JuZPScqba4kZ
- d8nseuqRO+Yj20jn9j0z27ldwSz+1JxKeVa/XnzoBsNjEibxEnoXWTm75lvHzZLgswxD
- 9OOA==
-X-Gm-Message-State: AB4q+uE7inqka2qIELFTYB7v6mJrSh5gPSgL1xgid215Zv4sqV7UXTPV
- ia8EdueYymDQpt1xDNPeSPXl1j13uzAHmfzeASyFSgcvRDQBoxx6sgB5ZVoYxqzUq2aQzF4iK34
- Ch151r2viuD6+c9xIV314WBEnQRumrwDX5u1k
-X-Gm-Gg: AZFdTZewBi63XrZcigLynDKrtXqoteQB2CMZKv7m4BIkU/6RjTbxy2wfj7qQUNQIMCB
- QvnThut/E/SF74wtIY7TWfaVJpWDJc5sLN2q80fZrOdd09gb4HCuW2Oog2XivCiFq0Ri2WaNfzj
- BtsttjebXKRS++++HGEPExfd1bJCoj1FRjwRCIZJYelnOyWOU4g5gXWkC/H0nFD9IU4AHhEAc3O
- NW0uHtbR0mKw5PhKNhqP/HcIb4gUkt+Iql2v/RWZvjTlq7Boz9QOUQyT1sQfBEE7bdj+HgwTeBW
- sU5vly02ECNL0SKM2MdxjhI7PtAyeVjUiGDpmjuh5ox6D4KHga+XNpQoLDWqTc3gD1vIUnczQL8
- h4i+B7NtEfugcjx/GNklj48GaT8sMyBTn+yr80GTYGEMvbj/BsmwRFKuZWFA=
-X-Received: by 2002:a05:6808:c236:b0:57f:8573:1da2 with SMTP id
- 5614622812f47-5899b58ecc8mr4703331b6e.1.1798045293811; Wed, 23 Dec 2026
- 09:01:33 -0800 (PST)
+ bh=R76rX1/409ttPkACSU5TWqleGeJn884LdiJq/TjDEA0=;
+ b=oVPaokcygV+nfzU+LotVLpBBNEQqqDi1sfpx8WxPcK3SYEf2Alp1uV+QP3xWk0xLph
+ vu0HcbL+JsJTAlW+ujopaAAMjqWyqlC+dfWRMJdjIieCc/GQwUamq5pYZSTSWLYfjh+l
+ D8+Z9+1kANc6tv7nsqOqKPxVv2lyJy5mWHNHDlAGhIOqp08Uaobwhi54+B+Dc2LU1D3L
+ 0KEE2OQVTjHHbljib9zzx874/tWvY8TRCS4s4DoLcbZiB/1abzvSE5OITzxpqRQS9ziC
+ W/HK8gBGAP5T5rfopyJ/asIHx53vpVMsdBvFcFljx5ke7cL1exXA7S2AiEMO0QJzm2Wv
+ 7v+g==
+X-Gm-Message-State: AB4q+uFB3Kf6hEDlXszCHP9lPo54/I775gbeN+tL7JwfdfstQgCYv8o9
+ 8fK9nS4j4OFN6SIKDWFPkF3BruKEynFAAKkRU+ONvBaOFRIxlFwOullpriTpv/b2NR3QBqy4G6l
+ +y9oWThYNbDj+I1rve8ud36Y5peWtV0IVLP7k
+X-Gm-Gg: AZFdTZeogpgpkMxKVTgEPWCOAN/tw4leuCf8euBjcp0JAzynwaGHOXwTr2TOZoz3c+7
+ MZXxO7cgj+NeQnGxGpMGvpTCey35kowzZ4QZ0+BD68e8u8n2MW48BTfZCMa+kl0/0N+K76BILTd
+ gzlZmZADRlIELgC69k/3wSi6eZ7jIYU+EyRe92vaindN+JWhxP7AkMK9X8FOkgczZ1tD8fHoW6i
+ mPKT+Mu3texbxb5Skag7YzBr5yWWTSoLgQX2URyBggu/gb5Hs0JV+ngtSzDvZ4ZGfdqBpTBx9FY
+ 6/0k1VZfzmn5wzcLEcETx6/zztFITNAHzAi7B9hfSLuY2ajEDjv34WjCcQkvegiqYgXhQPb7GAY
+ L0NGyyBqu0E/lG+7NZe3Dl/lVUt2j1u6zgwfUmkg3jOkAoNe9GxkYWL5mKOM=
+X-Received: by 2002:a05:6808:3082:b0:572:e0b1:18f4 with SMTP id
+ 5614622812f47-589a3ea362emr5985507b6e.20.1798045289085; Wed, 23 Dec 2026
+ 09:01:29 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 From: TAKANO Mitsuhiro <takano32@gmail.com>
-Date: Thu, 24 Dec 2026 02:01:21 +0900
-X-Gm-Features: Aa3M54o_OyVB0ptKsUlGNN-F3q87Z9VyAGeMFyUW3qgi4AXMa57ym7HflJkwXmo
-Message-ID: <CAG8L8SrJFJMm4FEw1Edm+XMJuJYWKXY_UNY3UpMP9OvJrxDPYQ@mail.gmail.com>
-Subject: [PATCH 02/12] linux-user/ppc: put the high word first in 32-bit
- semid64_ds
+Date: Thu, 24 Dec 2026 02:01:16 +0900
+X-Gm-Features: Aa3M54pDVbnUKbWKGp9s12XVfNjnAQZBNotDmJDjv_pMTf8WoR3kSM04269uWag
+Message-ID: <CAG8L8SrSAJp7PmWb590Or=f7x2G1h-A5Xq0+B55DUq3tbZ5VcA@mail.gmail.com>
+Subject: [PATCH 01/12] linux-user: convert ipc_perm mode and __seq by their
+ size
 To: qemu-devel@nongnu.org
 Cc: Helge Deller <deller@gmx.de>, Laurent Vivier <laurent@vivier.eu>, 
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  =?UTF-8?B?QWxleCBCZW5uw6ll?= <alex.bennee@linaro.org>, 
  Richard Henderson <richard.henderson@linaro.org>,
  Michael Tokarev <mjt@tls.msk.ru>, qemu-stable@nongnu.org
-Content-Type: multipart/alternative; boundary="000000000000071f950663500bea"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::32e;
- envelope-from=takano32@gmail.com; helo=mail-ot1-x32e.google.com
+Content-Type: multipart/alternative; boundary="000000000000bf00980663500a61"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::232;
+ envelope-from=takano32@gmail.com; helo=mail-oi1-x232.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -121,264 +121,359 @@ X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---000000000000071f950663500bea
+--000000000000bf00980663500a61
 Content-Type: text/plain; charset="UTF-8"
 
-On 32-bit powerpc the kernel's semid64_ds stores each time as the
-high word followed by the low word.  ppc has no semid64_ds of its own,
-so it uses the generic layout with the low word first, and the time
-that IPC_STAT writes lands in the slot the guest reads as the high
-word; sem_otime and sem_ctime come back as whatever the buffer held.
+target_to_host_ipc_perm() and host_to_target_ipc_perm() choose the
+width of mode and __seq with lists of targets.  s390x is not in the
+list for mode, although its target_ipc_perm has a 32-bit mode, so the
+field is swapped as 16 bits: IPC_STAT shows 0600 as 0x01800000, with
+no permission bits, and IPC_SET stores 0, after which even the owner
+gets EACCES.  xtensa has the same mismatch for both mode and __seq;
+big-endian xtensa breaks the same way, and little-endian xtensa leaves
+the upper half of the guest's field untouched.
 
-Add the powerpc layout to ppc/target_structs.h, as mips, x86_64 and
-xtensa already do.  64-bit powerpc keeps the generic layout.
+Use __get_user() and __put_user(), which take the width from the
+field, so that each target_structs.h decides it.  Only s390x and
+xtensa change; every other target keeps the width the lists chose.
 
-The test skips hppa and 32-bit sparc, which have the same layout as
-32-bit powerpc and the same problem.
-
+Fixes: 55a2b1631fb3 ("linux-user: create target_structs header to place
+ipc_perm and shmid_ds")
+Fixes: a3da8be5126b ("target/xtensa: linux-user: fix sysv IPC structures")
 AI-used-for: code, tests
 Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 ---
- linux-user/ppc/target_structs.h            | 18 ++++++++
- tests/tcg/multiarch/linux/linux-sem-time.c | 48 ++++++++++++++++++++++
- tests/tcg/multiarch/meson.build            |  1 +
- 3 files changed, 67 insertions(+)
- create mode 100644 tests/tcg/multiarch/linux/linux-sem-time.c
+ linux-user/syscall.c            | 24 ++---------
+ tests/tcg/s390x/ipc-perm-mode.c | 76 +++++++++++++++++++++++++++++++++
+ tests/tcg/s390x/meson.build     |  1 +
+ 3 files changed, 81 insertions(+), 20 deletions(-)
+ create mode 100644 tests/tcg/s390x/ipc-perm-mode.c
 
-diff --git a/linux-user/ppc/target_structs.h
-b/linux-user/ppc/target_structs.h
-index 520e32664f..02e7860957 100644
---- a/linux-user/ppc/target_structs.h
-+++ b/linux-user/ppc/target_structs.h
-@@ -57,4 +57,22 @@ struct target_shmid_ds {
-     abi_ulong __unused6;
- };
-
-+#define TARGET_SEMID64_DS
-+
-+/* On 32-bit, the high word of each time comes first. */
-+struct target_semid64_ds {
-+    struct target_ipc_perm sem_perm;
-+#if TARGET_ABI_BITS == 32
-+    abi_ulong __unused1;
-+#endif
-+    abi_ulong sem_otime;
-+#if TARGET_ABI_BITS == 32
-+    abi_ulong __unused2;
-+#endif
-+    abi_ulong sem_ctime;
-+    abi_ulong sem_nsems;
-+    abi_ulong __unused3;
-+    abi_ulong __unused4;
-+};
-+
- #endif
-diff --git a/tests/tcg/multiarch/linux/linux-sem-time.c
-b/tests/tcg/multiarch/linux/linux-sem-time.c
+diff --git a/linux-user/syscall.c b/linux-user/syscall.c
+index 2308163d78..ba93f28c5f 100644
+--- a/linux-user/syscall.c
++++ b/linux-user/syscall.c
+@@ -3883,16 +3883,8 @@ static inline abi_long
+target_to_host_ipc_perm(struct ipc_perm *host_ip,
+     host_ip->gid = tswap32(target_ip->gid);
+     host_ip->cuid = tswap32(target_ip->cuid);
+     host_ip->cgid = tswap32(target_ip->cgid);
+-#if defined(TARGET_ALPHA) || defined(TARGET_MIPS) || defined(TARGET_PPC)
+-    host_ip->mode = tswap32(target_ip->mode);
+-#else
+-    host_ip->mode = tswap16(target_ip->mode);
+-#endif
+-#if defined(TARGET_PPC)
+-    host_ip->__seq = tswap32(target_ip->__seq);
+-#else
+-    host_ip->__seq = tswap16(target_ip->__seq);
+-#endif
++    __get_user(host_ip->mode, &target_ip->mode);
++    __get_user(host_ip->__seq, &target_ip->__seq);
+     unlock_user_struct(target_sd, target_addr, 0);
+     return 0;
+ }
+@@ -3911,16 +3903,8 @@ static inline abi_long
+host_to_target_ipc_perm(abi_ulong target_addr,
+     target_ip->gid = tswap32(host_ip->gid);
+     target_ip->cuid = tswap32(host_ip->cuid);
+     target_ip->cgid = tswap32(host_ip->cgid);
+-#if defined(TARGET_ALPHA) || defined(TARGET_MIPS) || defined(TARGET_PPC)
+-    target_ip->mode = tswap32(host_ip->mode);
+-#else
+-    target_ip->mode = tswap16(host_ip->mode);
+-#endif
+-#if defined(TARGET_PPC)
+-    target_ip->__seq = tswap32(host_ip->__seq);
+-#else
+-    target_ip->__seq = tswap16(host_ip->__seq);
+-#endif
++    __put_user(host_ip->mode, &target_ip->mode);
++    __put_user(host_ip->__seq, &target_ip->__seq);
+     unlock_user_struct(target_sd, target_addr, 1);
+     return 0;
+ }
+diff --git a/tests/tcg/s390x/ipc-perm-mode.c
+b/tests/tcg/s390x/ipc-perm-mode.c
 new file mode 100644
-index 0000000000..383c79817e
+index 0000000000..1b2167aad5
 --- /dev/null
-+++ b/tests/tcg/multiarch/linux/linux-sem-time.c
-@@ -0,0 +1,48 @@
++++ b/tests/tcg/s390x/ipc-perm-mode.c
+@@ -0,0 +1,76 @@
 +/*
-+ * Test that semctl(IPC_STAT) reports sem_otime and sem_ctime.
++ * Test that IPC_STAT and IPC_SET preserve ipc_perm.mode.
++ *
++ * On s390x mode is 32 bits wide; converting it as 16 bits yields 0
++ * on IPC_STAT and stores 0 on IPC_SET.
 + *
 + * SPDX-License-Identifier: GPL-2.0-or-later
 + */
 +#include <assert.h>
-+#include <string.h>
-+#include <sys/utsname.h>
++#include <stddef.h>
 +#include <sys/ipc.h>
++#include <sys/msg.h>
 +#include <sys/sem.h>
-+#include <time.h>
++#include <sys/shm.h>
 +
 +union semun {
 +    int val;
 +    struct semid_ds *buf;
 +};
 +
-+int main(void)
++static void test_shm(void)
 +{
-+    struct sembuf op = { .sem_num = 0, .sem_op = 1, .sem_flg = 0 };
-+    struct semid_ds ds;
-+    union semun arg = { .buf = &ds };
-+    time_t before, after;
-+    struct utsname u;
++    struct shmid_ds ds;
 +    int id;
 +
-+    /*
-+     * hppa and 32-bit sparc put the high word of each time first, like
-+     * 32-bit ppc, but QEMU does not handle them yet.
-+     */
-+    assert(uname(&u) == 0);
-+    if (!strcmp(u.machine, "parisc") || !strcmp(u.machine, "sparc")) {
-+        return 0;
-+    }
++    id = shmget(IPC_PRIVATE, 4096, IPC_CREAT | 0600);
++    assert(id != -1);
++    assert(shmctl(id, IPC_STAT, &ds) == 0);
++    assert((ds.shm_perm.mode & 0777) == 0600);
++    ds.shm_perm.mode = 0640;
++    assert(shmctl(id, IPC_SET, &ds) == 0);
++    assert(shmctl(id, IPC_STAT, &ds) == 0);
++    assert((ds.shm_perm.mode & 0777) == 0640);
++    assert(shmctl(id, IPC_RMID, NULL) == 0);
++}
 +
-+    before = time(NULL);
++static void test_sem(void)
++{
++    struct semid_ds ds;
++    union semun arg = { .buf = &ds };
++    int id;
++
 +    id = semget(IPC_PRIVATE, 1, IPC_CREAT | 0600);
 +    assert(id != -1);
-+    assert(semop(id, &op, 1) == 0);
-+    after = time(NULL);
-+
-+    memset(&ds, 0, sizeof(ds));
 +    assert(semctl(id, 0, IPC_STAT, arg) == 0);
-+    assert(ds.sem_otime >= before && ds.sem_otime <= after);
-+    assert(ds.sem_ctime >= before && ds.sem_ctime <= after);
++    assert((ds.sem_perm.mode & 0777) == 0600);
++    ds.sem_perm.mode = 0640;
++    assert(semctl(id, 0, IPC_SET, arg) == 0);
++    assert(semctl(id, 0, IPC_STAT, arg) == 0);
++    assert((ds.sem_perm.mode & 0777) == 0640);
 +    assert(semctl(id, 0, IPC_RMID) == 0);
++}
++
++static void test_msg(void)
++{
++    struct msqid_ds ds;
++    int id;
++
++    id = msgget(IPC_PRIVATE, IPC_CREAT | 0600);
++    assert(id != -1);
++    assert(msgctl(id, IPC_STAT, &ds) == 0);
++    assert((ds.msg_perm.mode & 0777) == 0600);
++    ds.msg_perm.mode = 0640;
++    assert(msgctl(id, IPC_SET, &ds) == 0);
++    assert(msgctl(id, IPC_STAT, &ds) == 0);
++    assert((ds.msg_perm.mode & 0777) == 0640);
++    assert(msgctl(id, IPC_RMID, NULL) == 0);
++}
++
++int main(void)
++{
++    test_shm();
++    test_sem();
++    test_msg();
 +    return 0;
 +}
-diff --git a/tests/tcg/multiarch/meson.build
-b/tests/tcg/multiarch/meson.build
-index 0f03a06273..7818d24041 100644
---- a/tests/tcg/multiarch/meson.build
-+++ b/tests/tcg/multiarch/meson.build
-@@ -62,6 +62,7 @@ tests += {
-   multiarch/'linux/linux-msgsnd-range.c': {},
-   multiarch/'linux/linux-null-buffer.c': {},
-   multiarch/'linux/linux-pidfd-siginfo.c': {},
-+  multiarch/'linux/linux-sem-time.c': {},
-   multiarch/'linux/linux-shmat-maps.c': {},
-   multiarch/'linux/linux-shmat-null.c': {},
-   multiarch/'linux/linux-sigrtminmax.c': {},
+diff --git a/tests/tcg/s390x/meson.build b/tests/tcg/s390x/meson.build
+index 15a63c7dea..ba759ae58d 100644
+--- a/tests/tcg/s390x/meson.build
++++ b/tests/tcg/s390x/meson.build
+@@ -76,6 +76,7 @@ tests += {
+   'cpacf-pckmo.c': {},
+   'cpacf-prno.c': {},
+   'issue4449.c': {},
++  'ipc-perm-mode.c': {},
+ }
+
+ foreach src: tests_s390x_pgm
+
+base-commit: 096b0687e608d8b29fb16768af27c46bb4a44da1
 
 TAKANO Mitsuhiro <takano32@gmail.com>
 
---000000000000071f950663500bea
+--000000000000bf00980663500a61
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"auto">On 32-bit powerpc the kernel&#39;s semid64_ds stores each=
- time as the<br>
-high word followed by the low word.=C2=A0 ppc has no semid64_ds of its own,=
+<div dir=3D"auto">target_to_host_ipc_perm() and host_to_target_ipc_perm() c=
+hoose the<br>
+width of mode and __seq with lists of targets.=C2=A0 s390x is not in the<br=
+>
+list for mode, although its target_ipc_perm has a 32-bit mode, so the<br>
+field is swapped as 16 bits: IPC_STAT shows 0600 as 0x01800000, with<br>
+no permission bits, and IPC_SET stores 0, after which even the owner<br>
+gets EACCES.=C2=A0 xtensa has the same mismatch for both mode and __seq;<br=
+>
+big-endian xtensa breaks the same way, and little-endian xtensa leaves<br>
+the upper half of the guest&#39;s field untouched.<br>
 <br>
-so it uses the generic layout with the low word first, and the time<br>
-that IPC_STAT writes lands in the slot the guest reads as the high<br>
-word; sem_otime and sem_ctime come back as whatever the buffer held.<br>
+Use __get_user() and __put_user(), which take the width from the<br>
+field, so that each target_structs.h decides it.=C2=A0 Only s390x and<br>
+xtensa change; every other target keeps the width the lists chose.<br>
 <br>
-Add the powerpc layout to ppc/target_structs.h, as mips, x86_64 and<br>
-xtensa already do.=C2=A0 64-bit powerpc keeps the generic layout.<br>
-<br>
-The test skips hppa and 32-bit sparc, which have the same layout as<br>
-32-bit powerpc and the same problem.<br>
-<br>
+Fixes: 55a2b1631fb3 (&quot;linux-user: create target_structs header to plac=
+e ipc_perm and shmid_ds&quot;)<br>
+Fixes: a3da8be5126b (&quot;target/xtensa: linux-user: fix sysv IPC structur=
+es&quot;)<br>
 AI-used-for: code, tests<br>
 Signed-off-by: TAKANO Mitsuhiro &lt;<a href=3D"mailto:takano32@gmail.com" t=
 arget=3D"_blank" rel=3D"noreferrer">takano32@gmail.com</a>&gt;<br>
 ---<br>
-=C2=A0linux-user/ppc/target_structs.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 | 18 ++++++++<br>
-=C2=A0tests/tcg/multiarch/linux/linux-sem-time.c | 48 +++++++++++++++++++++=
+=C2=A0linux-user/syscall.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 | 24 ++=
+---------<br>
+=C2=A0tests/tcg/s390x/ipc-perm-mode.c | 76 ++++++++++++++++++++++++++++++++=
 +<br>
-=C2=A0tests/tcg/multiarch/meson.build=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 |=C2=A0 1 +<br>
-=C2=A03 files changed, 67 insertions(+)<br>
-=C2=A0create mode 100644 tests/tcg/multiarch/linux/linux-sem-time.c<br>
+=C2=A0tests/tcg/s390x/meson.build=C2=A0 =C2=A0 =C2=A0|=C2=A0 1 +<br>
+=C2=A03 files changed, 81 insertions(+), 20 deletions(-)<br>
+=C2=A0create mode 100644 tests/tcg/s390x/ipc-perm-mode.c<br>
 <br>
-diff --git a/linux-user/ppc/target_structs.h b/linux-user/ppc/target_struct=
-s.h<br>
-index 520e32664f..02e7860957 100644<br>
---- a/linux-user/ppc/target_structs.h<br>
-+++ b/linux-user/ppc/target_structs.h<br>
-@@ -57,4 +57,22 @@ struct target_shmid_ds {<br>
-=C2=A0 =C2=A0 =C2=A0abi_ulong __unused6;<br>
-=C2=A0};<br>
-<br>
-+#define TARGET_SEMID64_DS<br>
-+<br>
-+/* On 32-bit, the high word of each time comes first. */<br>
-+struct target_semid64_ds {<br>
-+=C2=A0 =C2=A0 struct target_ipc_perm sem_perm;<br>
-+#if TARGET_ABI_BITS =3D=3D 32<br>
-+=C2=A0 =C2=A0 abi_ulong __unused1;<br>
-+#endif<br>
-+=C2=A0 =C2=A0 abi_ulong sem_otime;<br>
-+#if TARGET_ABI_BITS =3D=3D 32<br>
-+=C2=A0 =C2=A0 abi_ulong __unused2;<br>
-+#endif<br>
-+=C2=A0 =C2=A0 abi_ulong sem_ctime;<br>
-+=C2=A0 =C2=A0 abi_ulong sem_nsems;<br>
-+=C2=A0 =C2=A0 abi_ulong __unused3;<br>
-+=C2=A0 =C2=A0 abi_ulong __unused4;<br>
-+};<br>
-+<br>
-=C2=A0#endif<br>
-diff --git a/tests/tcg/multiarch/linux/linux-sem-time.c b/tests/tcg/multiar=
-ch/linux/linux-sem-time.c<br>
+diff --git a/linux-user/syscall.c b/linux-user/syscall.c<br>
+index 2308163d78..ba93f28c5f 100644<br>
+--- a/linux-user/syscall.c<br>
++++ b/linux-user/syscall.c<br>
+@@ -3883,16 +3883,8 @@ static inline abi_long target_to_host_ipc_perm(struc=
+t ipc_perm *host_ip,<br>
+=C2=A0 =C2=A0 =C2=A0host_ip-&gt;gid =3D tswap32(target_ip-&gt;gid);<br>
+=C2=A0 =C2=A0 =C2=A0host_ip-&gt;cuid =3D tswap32(target_ip-&gt;cuid);<br>
+=C2=A0 =C2=A0 =C2=A0host_ip-&gt;cgid =3D tswap32(target_ip-&gt;cgid);<br>
+-#if defined(TARGET_ALPHA) || defined(TARGET_MIPS) || defined(TARGET_PPC)<b=
+r>
+-=C2=A0 =C2=A0 host_ip-&gt;mode =3D tswap32(target_ip-&gt;mode);<br>
+-#else<br>
+-=C2=A0 =C2=A0 host_ip-&gt;mode =3D tswap16(target_ip-&gt;mode);<br>
+-#endif<br>
+-#if defined(TARGET_PPC)<br>
+-=C2=A0 =C2=A0 host_ip-&gt;__seq =3D tswap32(target_ip-&gt;__seq);<br>
+-#else<br>
+-=C2=A0 =C2=A0 host_ip-&gt;__seq =3D tswap16(target_ip-&gt;__seq);<br>
+-#endif<br>
++=C2=A0 =C2=A0 __get_user(host_ip-&gt;mode, &amp;target_ip-&gt;mode);<br>
++=C2=A0 =C2=A0 __get_user(host_ip-&gt;__seq, &amp;target_ip-&gt;__seq);<br>
+=C2=A0 =C2=A0 =C2=A0unlock_user_struct(target_sd, target_addr, 0);<br>
+=C2=A0 =C2=A0 =C2=A0return 0;<br>
+=C2=A0}<br>
+@@ -3911,16 +3903,8 @@ static inline abi_long host_to_target_ipc_perm(abi_u=
+long target_addr,<br>
+=C2=A0 =C2=A0 =C2=A0target_ip-&gt;gid =3D tswap32(host_ip-&gt;gid);<br>
+=C2=A0 =C2=A0 =C2=A0target_ip-&gt;cuid =3D tswap32(host_ip-&gt;cuid);<br>
+=C2=A0 =C2=A0 =C2=A0target_ip-&gt;cgid =3D tswap32(host_ip-&gt;cgid);<br>
+-#if defined(TARGET_ALPHA) || defined(TARGET_MIPS) || defined(TARGET_PPC)<b=
+r>
+-=C2=A0 =C2=A0 target_ip-&gt;mode =3D tswap32(host_ip-&gt;mode);<br>
+-#else<br>
+-=C2=A0 =C2=A0 target_ip-&gt;mode =3D tswap16(host_ip-&gt;mode);<br>
+-#endif<br>
+-#if defined(TARGET_PPC)<br>
+-=C2=A0 =C2=A0 target_ip-&gt;__seq =3D tswap32(host_ip-&gt;__seq);<br>
+-#else<br>
+-=C2=A0 =C2=A0 target_ip-&gt;__seq =3D tswap16(host_ip-&gt;__seq);<br>
+-#endif<br>
++=C2=A0 =C2=A0 __put_user(host_ip-&gt;mode, &amp;target_ip-&gt;mode);<br>
++=C2=A0 =C2=A0 __put_user(host_ip-&gt;__seq, &amp;target_ip-&gt;__seq);<br>
+=C2=A0 =C2=A0 =C2=A0unlock_user_struct(target_sd, target_addr, 1);<br>
+=C2=A0 =C2=A0 =C2=A0return 0;<br>
+=C2=A0}<br>
+diff --git a/tests/tcg/s390x/ipc-perm-mode.c b/tests/tcg/s390x/ipc-perm-mod=
+e.c<br>
 new file mode 100644<br>
-index 0000000000..383c79817e<br>
+index 0000000000..1b2167aad5<br>
 --- /dev/null<br>
-+++ b/tests/tcg/multiarch/linux/linux-sem-time.c<br>
-@@ -0,0 +1,48 @@<br>
++++ b/tests/tcg/s390x/ipc-perm-mode.c<br>
+@@ -0,0 +1,76 @@<br>
 +/*<br>
-+ * Test that semctl(IPC_STAT) reports sem_otime and sem_ctime.<br>
++ * Test that IPC_STAT and IPC_SET preserve ipc_perm.mode.<br>
++ *<br>
++ * On s390x mode is 32 bits wide; converting it as 16 bits yields 0<br>
++ * on IPC_STAT and stores 0 on IPC_SET.<br>
 + *<br>
 + * SPDX-License-Identifier: GPL-2.0-or-later<br>
 + */<br>
 +#include &lt;assert.h&gt;<br>
-+#include &lt;string.h&gt;<br>
-+#include &lt;sys/utsname.h&gt;<br>
++#include &lt;stddef.h&gt;<br>
 +#include &lt;sys/ipc.h&gt;<br>
++#include &lt;sys/msg.h&gt;<br>
 +#include &lt;sys/sem.h&gt;<br>
-+#include &lt;time.h&gt;<br>
++#include &lt;sys/shm.h&gt;<br>
 +<br>
 +union semun {<br>
 +=C2=A0 =C2=A0 int val;<br>
 +=C2=A0 =C2=A0 struct semid_ds *buf;<br>
 +};<br>
 +<br>
-+int main(void)<br>
++static void test_shm(void)<br>
 +{<br>
-+=C2=A0 =C2=A0 struct sembuf op =3D { .sem_num =3D 0, .sem_op =3D 1, .sem_f=
-lg =3D 0 };<br>
-+=C2=A0 =C2=A0 struct semid_ds ds;<br>
-+=C2=A0 =C2=A0 union semun arg =3D { .buf =3D &amp;ds };<br>
-+=C2=A0 =C2=A0 time_t before, after;<br>
-+=C2=A0 =C2=A0 struct utsname u;<br>
++=C2=A0 =C2=A0 struct shmid_ds ds;<br>
 +=C2=A0 =C2=A0 int id;<br>
 +<br>
-+=C2=A0 =C2=A0 /*<br>
-+=C2=A0 =C2=A0 =C2=A0* hppa and 32-bit sparc put the high word of each time=
- first, like<br>
-+=C2=A0 =C2=A0 =C2=A0* 32-bit ppc, but QEMU does not handle them yet.<br>
-+=C2=A0 =C2=A0 =C2=A0*/<br>
-+=C2=A0 =C2=A0 assert(uname(&amp;u) =3D=3D 0);<br>
-+=C2=A0 =C2=A0 if (!strcmp(u.machine, &quot;parisc&quot;) || !strcmp(u.mach=
-ine, &quot;sparc&quot;)) {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 return 0;<br>
-+=C2=A0 =C2=A0 }<br>
++=C2=A0 =C2=A0 id =3D shmget(IPC_PRIVATE, 4096, IPC_CREAT | 0600);<br>
++=C2=A0 =C2=A0 assert(id !=3D -1);<br>
++=C2=A0 =C2=A0 assert(shmctl(id, IPC_STAT, &amp;ds) =3D=3D 0);<br>
++=C2=A0 =C2=A0 assert((ds.shm_perm.mode &amp; 0777) =3D=3D 0600);<br>
++=C2=A0 =C2=A0 ds.shm_perm.mode =3D 0640;<br>
++=C2=A0 =C2=A0 assert(shmctl(id, IPC_SET, &amp;ds) =3D=3D 0);<br>
++=C2=A0 =C2=A0 assert(shmctl(id, IPC_STAT, &amp;ds) =3D=3D 0);<br>
++=C2=A0 =C2=A0 assert((ds.shm_perm.mode &amp; 0777) =3D=3D 0640);<br>
++=C2=A0 =C2=A0 assert(shmctl(id, IPC_RMID, NULL) =3D=3D 0);<br>
++}<br>
 +<br>
-+=C2=A0 =C2=A0 before =3D time(NULL);<br>
++static void test_sem(void)<br>
++{<br>
++=C2=A0 =C2=A0 struct semid_ds ds;<br>
++=C2=A0 =C2=A0 union semun arg =3D { .buf =3D &amp;ds };<br>
++=C2=A0 =C2=A0 int id;<br>
++<br>
 +=C2=A0 =C2=A0 id =3D semget(IPC_PRIVATE, 1, IPC_CREAT | 0600);<br>
 +=C2=A0 =C2=A0 assert(id !=3D -1);<br>
-+=C2=A0 =C2=A0 assert(semop(id, &amp;op, 1) =3D=3D 0);<br>
-+=C2=A0 =C2=A0 after =3D time(NULL);<br>
-+<br>
-+=C2=A0 =C2=A0 memset(&amp;ds, 0, sizeof(ds));<br>
 +=C2=A0 =C2=A0 assert(semctl(id, 0, IPC_STAT, arg) =3D=3D 0);<br>
-+=C2=A0 =C2=A0 assert(ds.sem_otime &gt;=3D before &amp;&amp; ds.sem_otime &=
-lt;=3D after);<br>
-+=C2=A0 =C2=A0 assert(ds.sem_ctime &gt;=3D before &amp;&amp; ds.sem_ctime &=
-lt;=3D after);<br>
++=C2=A0 =C2=A0 assert((ds.sem_perm.mode &amp; 0777) =3D=3D 0600);<br>
++=C2=A0 =C2=A0 ds.sem_perm.mode =3D 0640;<br>
++=C2=A0 =C2=A0 assert(semctl(id, 0, IPC_SET, arg) =3D=3D 0);<br>
++=C2=A0 =C2=A0 assert(semctl(id, 0, IPC_STAT, arg) =3D=3D 0);<br>
++=C2=A0 =C2=A0 assert((ds.sem_perm.mode &amp; 0777) =3D=3D 0640);<br>
 +=C2=A0 =C2=A0 assert(semctl(id, 0, IPC_RMID) =3D=3D 0);<br>
++}<br>
++<br>
++static void test_msg(void)<br>
++{<br>
++=C2=A0 =C2=A0 struct msqid_ds ds;<br>
++=C2=A0 =C2=A0 int id;<br>
++<br>
++=C2=A0 =C2=A0 id =3D msgget(IPC_PRIVATE, IPC_CREAT | 0600);<br>
++=C2=A0 =C2=A0 assert(id !=3D -1);<br>
++=C2=A0 =C2=A0 assert(msgctl(id, IPC_STAT, &amp;ds) =3D=3D 0);<br>
++=C2=A0 =C2=A0 assert((ds.msg_perm.mode &amp; 0777) =3D=3D 0600);<br>
++=C2=A0 =C2=A0 ds.msg_perm.mode =3D 0640;<br>
++=C2=A0 =C2=A0 assert(msgctl(id, IPC_SET, &amp;ds) =3D=3D 0);<br>
++=C2=A0 =C2=A0 assert(msgctl(id, IPC_STAT, &amp;ds) =3D=3D 0);<br>
++=C2=A0 =C2=A0 assert((ds.msg_perm.mode &amp; 0777) =3D=3D 0640);<br>
++=C2=A0 =C2=A0 assert(msgctl(id, IPC_RMID, NULL) =3D=3D 0);<br>
++}<br>
++<br>
++int main(void)<br>
++{<br>
++=C2=A0 =C2=A0 test_shm();<br>
++=C2=A0 =C2=A0 test_sem();<br>
++=C2=A0 =C2=A0 test_msg();<br>
 +=C2=A0 =C2=A0 return 0;<br>
 +}<br>
-diff --git a/tests/tcg/multiarch/meson.build b/tests/tcg/multiarch/meson.bu=
-ild<br>
-index 0f03a06273..7818d24041 100644<br>
---- a/tests/tcg/multiarch/meson.build<br>
-+++ b/tests/tcg/multiarch/meson.build<br>
-@@ -62,6 +62,7 @@ tests +=3D {<br>
-=C2=A0 =C2=A0multiarch/&#39;linux/linux-msgsnd-range.c&#39;: {},<br>
-=C2=A0 =C2=A0multiarch/&#39;linux/linux-null-buffer.c&#39;: {},<br>
-=C2=A0 =C2=A0multiarch/&#39;linux/linux-pidfd-siginfo.c&#39;: {},<br>
-+=C2=A0 multiarch/&#39;linux/linux-sem-time.c&#39;: {},<br>
-=C2=A0 =C2=A0multiarch/&#39;linux/linux-shmat-maps.c&#39;: {},<br>
-=C2=A0 =C2=A0multiarch/&#39;linux/linux-shmat-null.c&#39;: {},<br>
-=C2=A0 =C2=A0multiarch/&#39;linux/linux-sigrtminmax.c&#39;: {},<br><br><div=
- data-smartmail=3D"gmail_signature">TAKANO Mitsuhiro &lt;<a href=3D"mailto:=
-takano32@gmail.com" target=3D"_blank">takano32@gmail.com</a>&gt;</div></div=
->
+diff --git a/tests/tcg/s390x/meson.build b/tests/tcg/s390x/meson.build<br>
+index 15a63c7dea..ba759ae58d 100644<br>
+--- a/tests/tcg/s390x/meson.build<br>
++++ b/tests/tcg/s390x/meson.build<br>
+@@ -76,6 +76,7 @@ tests +=3D {<br>
+=C2=A0 =C2=A0&#39;cpacf-pckmo.c&#39;: {},<br>
+=C2=A0 =C2=A0&#39;cpacf-prno.c&#39;: {},<br>
+=C2=A0 =C2=A0&#39;issue4449.c&#39;: {},<br>
++=C2=A0 &#39;ipc-perm-mode.c&#39;: {},<br>
+=C2=A0}<br>
+<br>
+=C2=A0foreach src: tests_s390x_pgm<br>
+<br>
+base-commit: 096b0687e608d8b29fb16768af27c46bb4a44da1<br><br><div data-smar=
+tmail=3D"gmail_signature">TAKANO Mitsuhiro &lt;<a href=3D"mailto:takano32@g=
+mail.com" target=3D"_blank">takano32@gmail.com</a>&gt;</div></div>
 
---000000000000071f950663500bea--
+--000000000000bf00980663500a61--
 
