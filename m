@@ -1,39 +1,39 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B04E5606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:32:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CE30606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:32:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=oVt5EKRY
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=aVJPkb7j
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgJdZ-0000lN-5W; Wed, 23 Dec 2026 05:32:01 -0500
+	id 1xgJdv-0001Vf-Td; Wed, 23 Dec 2026 05:32:23 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgJdW-0000jd-1U
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:31:58 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgJdt-0001OE-SB
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:32:22 -0500
 Received: from msg-4.mailo.com ([213.182.54.15] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgJdU-0000je-GA
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:31:57 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgJds-0003oN-7K
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:32:21 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798021915; bh=p4ulwHZ5/BiHDGawMNFkwVDtt6BMvju/zhDNgepgoDI=;
+ t=1798021938; bh=9N3yEYiRi+JBEX8lgriiQ6HQnIAtMEFXYNdRvGsnJSc=;
  h=X-EA-Auth:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=oVt5EKRY2Z0M5/afehUSurSzedEqf8COI6+Rz3gq6J1jBbWqYrWs1FaPobCmIMwTH
- eXdEu/ZYI70vUbkiJVCXU4FFAWBVDERNdoyO5gY4DHSYzkeRTC6SocgRAVUk8Olt8k
- HNtx5eZH9u5vcETf41mRi4TiyCMEupowN0P/UuSU=
-Received: by be1-2.in.mailobj.net [192.168.91.12] with ESMTP
+ b=aVJPkb7jSZIAbYbvRDPwNmGLxc10lqB7TwfzmlB3W6ORGt9eK/lm80sapXU/PDQB2
+ 1cDD9/a6p68Bqe87qDC+rwb4TgOIWgBEj0twpUUPpWlvcC1uDhD7jRuzBcfppQ/18O
+ U31pjH/wRuFZbkd9kTEE25UnGpfVpx60219C/XZc=
+Received: by be1-6.in.mailobj.net [192.168.91.16] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Wed, 23 Dec 2026 11:31:55 +0100 (CET)
-X-EA-Auth: J9R/kiuN/HeOhkTXrhwhuZ8JHmgtWPm3C2vKwvpKYyt7tH3+5PWGinFUH0FZJ1W9oMB/SLZKsO2s56XbrVCT+sYnhlcM6JaM
+ Wed, 23 Dec 2026 11:32:18 +0100 (CET)
+X-EA-Auth: ZGsvR4nN9HcfnGlG8lc8v+OfxikAU0pU+j5aKxWB8lK/0BwZQtt6UGSrrjXQ4aZiHDX9KnpS8zeTcAB1VSUuIikuyP8nwy6g
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
 Cc: Richard Henderson <richard.henderson@linaro.org>
-Subject: [PATCH v2 06/23] target/hppa: Use 64-bit TB flags
-Date: Wed, 23 Dec 2026 11:31:13 +0100
-Message-ID: <20261223103130.81198-7-philmd@mailo.com>
+Subject: [PATCH v2 12/23] target/or1k: Use 64-bit TB flags
+Date: Wed, 23 Dec 2026 11:31:19 +0100
+Message-ID: <20261223103130.81198-13-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261223103130.81198-1-philmd@mailo.com>
 References: <20261223103130.81198-1-philmd@mailo.com>
@@ -76,36 +76,22 @@ TranslationBlock::flags and TCGTBCPUState::flags are now
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Reviewed-by: Anton Johansson <anjo@rev.ng>
 ---
- target/hppa/cpu.c       | 2 +-
- target/hppa/translate.c | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ target/or1k/translate.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/target/hppa/cpu.c b/target/hppa/cpu.c
-index 83104ae0c70f..2e30451f85ad 100644
---- a/target/hppa/cpu.c
-+++ b/target/hppa/cpu.c
-@@ -56,7 +56,7 @@ static vaddr hppa_cpu_get_pc(CPUState *cs)
- static TCGTBCPUState hppa_get_tb_cpu_state(CPUState *cs)
- {
-     CPUHPPAState *env = cpu_env(cs);
--    uint32_t flags = 0;
-+    uint64_t flags = 0;
-     uint64_t cs_base = 0;
-     vaddr pc;
- 
-diff --git a/target/hppa/translate.c b/target/hppa/translate.c
-index 905eda68eab6..a8778097b4ab 100644
---- a/target/hppa/translate.c
-+++ b/target/hppa/translate.c
-@@ -82,7 +82,7 @@ typedef struct DisasContext {
-     TCGv_i64 zero;
- 
-     uint32_t insn;
+diff --git a/target/or1k/translate.c b/target/or1k/translate.c
+index e00ef45b9b76..e656301642d8 100644
+--- a/target/or1k/translate.c
++++ b/target/or1k/translate.c
+@@ -45,7 +45,7 @@
+ typedef struct DisasContext {
+     DisasContextBase base;
+     uint32_t mem_idx;
 -    uint32_t tb_flags;
 +    uint64_t tb_flags;
-     int mmu_idx;
-     int privilege;
-     unsigned goto_tb_idx;
+     uint32_t delayed_branch;
+     uint32_t cpucfgr;
+     uint32_t avr;
 -- 
 2.55.0
 
