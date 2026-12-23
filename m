@@ -1,90 +1,90 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8B75606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 07:37:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90FFD606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 07:37:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PAqiHRFN
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WvdT/8DE
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgGtv-00044g-71; Wed, 23 Dec 2026 02:36:43 -0500
+	id 1xgGtq-00042z-9U; Wed, 23 Dec 2026 02:36:38 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xgGtq-00043D-RJ
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 02:36:38 -0500
-Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629])
+ id 1xgGtp-00042e-Au
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 02:36:37 -0500
+Received: from mail-pl1-x62d.google.com ([2607:f8b0:4864:20::62d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xgGto-0003Dv-EP
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 02:36:38 -0500
-Received: by mail-pl1-x629.google.com with SMTP id
- d9443c01a7336-2f596345d15so8897605ad.1
- for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 23:36:36 -0800 (PST)
+ id 1xgGtn-00035H-FV
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 02:36:37 -0500
+Received: by mail-pl1-x62d.google.com with SMTP id
+ d9443c01a7336-2f3f8e00920so9407675ad.1
+ for <qemu-devel@nongnu.org>; Tue, 22 Dec 2026 23:36:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798011395; x=1798616195; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1798011394; x=1798616194; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=9djVh1uDwcvTdjDu+VJe509zggQy4XFs6vjZf1tGepE=;
- b=PAqiHRFN6ZwMBlNVPkC2sw+QxMhMngXCY1U257fnMmk/8NAJfbeQjvTK55p9g3QWVR
- QUQnH6HT42v85ANOSpSpfF9apVwDh5cdT2zd2MLHOEWNoRFsE7fp+Ao/OzCaM1UB+qek
- Wk5fiZVXU/k1PfhugmtCu82vegv6VKY8y8lUKgeSIrM2vbiDWSeo415sGdGydgsDh8rB
- dD6HGjPpJnDcfA6mN9tSbkEHghQoUbqy6iVGWNeJVtgNw9yBd9Y/oG0jwsOj+BvQ5ek5
- shIvOr0OajdBEsQ1J2nDDyBqfqbgzTVbiTPG5AtARmgYSV7cnGu6kS36D7wvanCh6j6R
- fpsA==
+ bh=qSEWFTqMTDNX7S3YwBrItJkVO1bBgaehXQLoGmHFhBo=;
+ b=WvdT/8DEXXiRnKIok3/VJWPXJ/1A8eyxd8KQaCP8btyDRk1J+e04K2F4FSm5pcficM
+ r+JPWSw1BtpW6aVDhxxDTWNFB+/xutBOOKUZOsPpLyStPx45XSc4ie5CFUPh1qkyoU5k
+ D1leYK5iou0jlYeh+OnebcP+kG7JLITqk8OdpfWhbdWB4GecGtO5zP9vH3x/Vd6QW9qm
+ X8wOsB9DHS4WT2ihMqufA8Vu0mcIYTXyOjnRB4luZsfXSabcfdd6bOFg5RIolLbIbofN
+ rvlmLw8/0rq/SoEVNJSWJoAp6LU15ZlEPtyZ9Slzl0BywX8PlbaZubrUaCXPOUlwAk8w
+ 4srA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798011395; x=1798616195;
+ d=1e100.net; s=20260707; t=1798011394; x=1798616194;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=9djVh1uDwcvTdjDu+VJe509zggQy4XFs6vjZf1tGepE=;
- b=WgCFIzN9sz9uXkUf9NKfOA2hceHmN3pslLDA7cotsCG1snxtlIrBBiXKx5zDadgZIE
- kcBX93z8qUxJEGIzjDwABpPwhvz6KXAv4H1Va1B6f5KL3xIjYl74k7BWP7uxUeV+anxk
- G5Cp9RiktfuP0NDbsa7cUzvimv7DnBbcdT6mz4fg+JBAa+85J5AjifWtQLjjK9w9j/hn
- ohSbsChcZdDzxv/lOfOiHTI4Avls4bqVW+BMw6XI4zh3MuZSOCgfPf3NnE8D7i6Xf+5f
- CF3+qlhBDBjyawZWk15Yv3zAE4zBb0CpXaZLfsHF17qVExZdenS+AfVEuFjl/KttC+KU
- xuKg==
-X-Gm-Message-State: AB4q+uGev39hHrIyKVmap92ufSsAhoh/1fiD0XLLoznCB0hDPNujyg/j
- 1fwrGyFVTG5FPmsKasp/xSztfiRczOiBxS5fIkdoQf8fq50ppdKjsVmc
-X-Gm-Gg: AZFdTZcH4+jh1isa+92q/dipIk54P+cetggXDRggyY6OFc4/UxTK0zVGAz50+nYS2i2
- E0NlO5g5TFng6YJU2g72lTgi5sFC1QIvcx5+LQUR13AqfHjZ/PN7kmmtsLpEyrWti6lbs70W/6b
- Duxyf9opcmtJHeeQ39s6a47081iHer565NegvkowlEIsi+IuPLltP2CU7oLdj1yIGIkIaCk5Xz6
- EhWnwvpoVLlWTiFDTM/yv1UZgLHQqqj6N740H8AIbJtsd4nDdc4J0edARazaRzy/dI2IBGhn48u
- ahMvOpBh9FbbCJtzk8ETu7+Nnbbjgk3EpDyTMwwamqEHjmqhOA11MHZ9/GVKfXXwakU5nlOyH1H
- XGG91v6F6+zDE1A5oj7nOLxBxJ/1kCoGRfITS6iF2+dgAiL6lbevp0kqczeZdPSnAwoUX3+mCVG
- fHg9feXfYm5L8bGfcfzWJ2rkZ7yL92UlUblRynh3L438R+Juj+A31kh7MN0w0CahNSkXuB7hbv1
- Pwoex7yBshm88JvyfJNEBHtN5yBiu33mYb6gppSTqnyAU3WCcGNtZbtdceJ3JpyIWc5qil7n3AC
- ZxoMRC3AphR0NqFDyVHr5C4YEn49r+rwk3vP2DYIHIHRqW0vIUCcsFRDz454rLRH/AUQ1hhUnX/
- WTVZvRrhJj+kL5WwW/Ske+rIp7sjzkwT7NES9p+dqN+GLXslVYuKo
-X-Received: by 2002:a17:902:f651:b0:2f7:6f39:8eaf with SMTP id
- d9443c01a7336-2f7722fde78mr39360465ad.34.1798011395047; 
- Tue, 22 Dec 2026 23:36:35 -0800 (PST)
+ bh=qSEWFTqMTDNX7S3YwBrItJkVO1bBgaehXQLoGmHFhBo=;
+ b=Cn/wpxAr0I9KT8nZ+Jx4JUr4CuliuZcsbeEfidk6ln+2jhEX8ViJbZLLneX/uWx/f7
+ 07ywPDpK5JHQ8YLUou48yO/pjc7VPbivRFBtmIqfV/9R9X/VWT6JAiZ+qmHqGjajeqoH
+ H+UyMfDpmkf1XW25IWWnwSFF8aOL7UxQmemMSCzb5KwE/3axK05bnAOt0iv5xdKSmL/R
+ v5CMAbg+qtNRWBBXmBQj8f6X/kG32H/pk+IWsJg6j9i/XhEzxzExjFXsFbghjaaXJnR5
+ /GTgCnde7loOMxBrajXNo6jH8+n2Umzhm5P273Wq/ryml6bz7Tb2dRTOmQp3IGYPckEc
+ rYmQ==
+X-Gm-Message-State: AB4q+uFj45VnCbirSekSd+LwsXLlGBy+P1aqcHJH1PEzAjku8cYgkHx4
+ qko9zz1V2MGkF3BfPZjAJGq7HmIAP9UyJvHYr7Mzm25tpagMVlfKFCFNPT8llw==
+X-Gm-Gg: AZFdTZetw7PwoWMkU2ptoWlIJ0bojkwpB0WJfkC9fWG6Fnu2yiVrEF+s/WHpSBMz3BZ
+ 4tJHCH0g4UF5haWIj6PDC+JGE3R9cDlO/lGs7aAPFKwxTzUgHjXQ1Up8sG0FWGhPA8N3MwwAiop
+ C3k8TSDu5RrUKGCHr1w6sf88BCNZ/+z+YHkpys6C0odETCZEWmnOurDLdFqZ04ze4Zirzb17RMP
+ 5t1rPZYHF3ZFSBPn0GR2lfHrvT76L6cs2CSfK+a8aewzgERUL1CuWGu1fbKCMDYkAtj6Z0DoDvZ
+ kCDmOVoNOGONmh18fqVdWkjmOEW6p9v53BPxQZLA+dey6sVpvbnw779t/0uW17C9rDSmhGMG74I
+ +OiWnvnKBbcw9P69GSbicM7x+TwLAPbfWcSR4j7zzTnF6lBJzEEy/5X7XS89+yfF+pP49VLssZ3
+ 1FdbLeNYNbus/805FV4cEcxXLzsDenWRdds5s2XqfGQ8A417XoQQq1oh/zce2uaSls69/qVnjd5
+ HCVITwGQPvmadtDw2waRM1SRZEPOW6H3qZuvYTJE8eiBIpgXAU+FrQPltgwxsVXTeKyG5d4GYWz
+ fNa6ZBQsElTyULT3E0xR3VTNTz7rHA13ENQerxkAVRZAIpSnSTiObLqhUSGLWS+5z5n9KeV5RHK
+ bCQDc/w52n1OQXqZbveLUjoS1PDk5jDs9cLxqH+lgg240sHCymCRS
+X-Received: by 2002:a17:902:cec8:b0:2f7:3e9b:c612 with SMTP id
+ d9443c01a7336-2f77225aa94mr31173755ad.28.1798011393551; 
+ Tue, 22 Dec 2026 23:36:33 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f7882f4b09sm15894525ad.33.2026.12.22.23.36.34
+ d9443c01a7336-2f7882f4b09sm15894525ad.33.2026.12.22.23.36.32
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 23:36:34 -0800 (PST)
+ Tue, 22 Dec 2026 23:36:33 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Wed, 23 Dec 2026 07:36:25 +0000
-Subject: [PATCH 3/3] hw/virtio: check descriptor availability in packed
- chain traversal
+Date: Wed, 23 Dec 2026 07:36:23 +0000
+Subject: [PATCH 1/3] hw/virtio: validate EVENT_IDX and flags in
+ virtio_packed_should_notify
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261223-b4-virtio-fixes-v1-3-f488396448fa@gmail.com>
+Message-Id: <20261223-b4-virtio-fixes-v1-1-f488396448fa@gmail.com>
 References: <20261223-b4-virtio-fixes-v1-0-f488396448fa@gmail.com>
 In-Reply-To: <20261223-b4-virtio-fixes-v1-0-f488396448fa@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::629;
- envelope-from=aleszlucero@gmail.com; helo=mail-pl1-x629.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62d;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pl1-x62d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -111,134 +111,46 @@ X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When traversing a chained direct descriptor list in a packed virtqueue,
-virtqueue_packed_read_next_desc() advances the ring index and wraps
-around vq->vring.num without updating the wrap counter or verifying
-that the continuation descriptor is actually available for the current
-wrap phase.
+Per OASIS VirtIO v1.2 section 2.8.10.1, VRING_PACKED_EVENT_FLAG_DESC
+(0x2) is only valid when VIRTIO_RING_F_EVENT_IDX has been negotiated,
+and flag value 0x3 is reserved.
 
-Track the wrap counter across ring wrap in
-virtqueue_packed_read_next_desc() and verify is_desc_avail() on each
-continuation descriptor, reporting virtio_error() if an unavailable
-slot is encountered. Also handle VIRTQUEUE_READ_DESC_ERROR properly in
-virtqueue_packed_get_avail_bytes(), virtqueue_packed_pop(), and
-virtqueue_packed_drop_all().
+Currently, virtio_packed_should_notify() falls through to
+vring_packed_need_event() without checking VIRTIO_RING_F_EVENT_IDX
+and silently accepts the reserved 0x3 flag value.
+
+Ignore event suppression offsets when VIRTIO_RING_F_EVENT_IDX is not
+negotiated (notifying unless VRING_PACKED_EVENT_FLAG_DISABLE is set),
+and report a virtio_error() on invalid/reserved event flag values.
 
 Buglink: https://gitlab.com/qemu-project/qemu/-/work_items/5234
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/virtio/virtio.c | 31 ++++++++++++++++++++++++++++---
- 1 file changed, 28 insertions(+), 3 deletions(-)
+ hw/virtio/virtio.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/hw/virtio/virtio.c b/hw/virtio/virtio.c
-index 5c91dc1594..914ac1e25f 100644
+index 70779fbd56..2f1a6bee19 100644
 --- a/hw/virtio/virtio.c
 +++ b/hw/virtio/virtio.c
-@@ -1403,6 +1403,7 @@ static int virtqueue_packed_read_next_desc(VirtQueue *vq,
-                                            *desc_cache,
-                                            unsigned int max,
-                                            unsigned int *next,
-+                                           bool *wrap_counter,
-                                            bool indirect)
- {
-     /* If this descriptor says it doesn't chain, we're done. */
-@@ -1416,10 +1417,16 @@ static int virtqueue_packed_read_next_desc(VirtQueue *vq,
-             return VIRTQUEUE_READ_DESC_DONE;
-         } else {
-             (*next) -= vq->vring.num;
-+            *wrap_counter ^= 1;
-         }
-     }
+@@ -2691,10 +2691,17 @@ static bool virtio_packed_should_notify(VirtIODevice *vdev, VirtQueue *vq)
+     v = vq->signalled_used_valid;
+     vq->signalled_used_valid = true;
  
-     vring_packed_desc_read(vq->vdev, desc, desc_cache, *next, false);
-+    if (!indirect && !is_desc_avail(desc->flags, *wrap_counter)) {
-+        virtio_error(vq->vdev, "Desc next at %u is not available", *next);
-+        return VIRTQUEUE_READ_DESC_ERROR;
++    if (!virtio_vdev_has_feature(vdev, VIRTIO_RING_F_EVENT_IDX)) {
++        return e.flags != VRING_PACKED_EVENT_FLAG_DISABLE;
 +    }
 +
-     return VIRTQUEUE_READ_DESC_MORE;
- }
- 
-@@ -1451,6 +1458,7 @@ static void virtqueue_packed_get_avail_bytes(VirtQueue *vq,
-         unsigned int i = idx;
-         int rc;
-         unsigned int max = vq->vring.num;
-+        bool chain_wrap_counter = wrap_counter;
- 
-         desc_cache = &caches->desc;
- 
-@@ -1514,9 +1522,13 @@ static void virtqueue_packed_get_avail_bytes(VirtQueue *vq,
-             }
- 
-             rc = virtqueue_packed_read_next_desc(vq, &desc, desc_cache, max,
--                                                 &i, desc_cache ==
-+                                                 &i, &chain_wrap_counter,
-+                                                 desc_cache ==
-                                                  &indirect_desc_cache);
-         } while (rc == VIRTQUEUE_READ_DESC_MORE);
-+        if (rc == VIRTQUEUE_READ_DESC_ERROR) {
-+            goto err;
-+        }
- 
-         if (desc_cache == &indirect_desc_cache) {
-             address_space_cache_destroy(&indirect_desc_cache);
-@@ -1910,6 +1922,7 @@ static void *virtqueue_packed_pop(VirtQueue *vq, size_t sz)
-     VRingPackedDesc desc;
-     uint16_t id;
-     int rc;
-+    bool wrap_counter;
- 
-     address_space_cache_init_empty(&indirect_desc_cache);
- 
-@@ -1929,6 +1942,7 @@ static void *virtqueue_packed_pop(VirtQueue *vq, size_t sz)
+     if (e.flags == VRING_PACKED_EVENT_FLAG_DISABLE) {
+         return false;
+     } else if (e.flags == VRING_PACKED_EVENT_FLAG_ENABLE) {
+         return true;
++    } else if (e.flags != VRING_PACKED_EVENT_FLAG_DESC) {
++        virtio_error(vdev, "Invalid packed event flags 0x%x", e.flags);
++        return false;
      }
  
-     i = vq->last_avail_idx;
-+    wrap_counter = vq->last_avail_wrap_counter;
- 
-     caches = vring_get_region_caches(vq);
-     if (!caches) {
-@@ -2005,9 +2019,13 @@ static void *virtqueue_packed_pop(VirtQueue *vq, size_t sz)
-         }
- 
-         rc = virtqueue_packed_read_next_desc(vq, &desc, desc_cache, max, &i,
-+                                             &wrap_counter,
-                                              desc_cache ==
-                                              &indirect_desc_cache);
-     } while (rc == VIRTQUEUE_READ_DESC_MORE);
-+    if (rc == VIRTQUEUE_READ_DESC_ERROR) {
-+        goto err_undo_map;
-+    }
- 
-     if (desc_cache != &indirect_desc_cache) {
-         /* Buffer ID is included in the last descriptor in the list. */
-@@ -2091,6 +2109,8 @@ static unsigned int virtqueue_packed_drop_all(VirtQueue *vq)
- 
-     while (vq->inuse < vq->vring.num) {
-         unsigned int idx = vq->last_avail_idx;
-+        bool wrap_counter = vq->last_avail_wrap_counter;
-+        int rc;
-         /*
-          * works similar to virtqueue_pop but does not map buffers
-          * and does not allocate any memory.
-@@ -2102,10 +2122,15 @@ static unsigned int virtqueue_packed_drop_all(VirtQueue *vq)
-         }
-         elem.index = desc.id;
-         elem.ndescs = 1;
--        while (virtqueue_packed_read_next_desc(vq, &desc, desc_cache,
--                                               vq->vring.num, &idx, false)) {
-+        while ((rc = virtqueue_packed_read_next_desc(vq, &desc, desc_cache,
-+                                                     vq->vring.num, &idx,
-+                                                     &wrap_counter, false)) ==
-+               VIRTQUEUE_READ_DESC_MORE) {
-             ++elem.ndescs;
-         }
-+        if (rc == VIRTQUEUE_READ_DESC_ERROR) {
-+            break;
-+        }
-         /*
-          * immediately push the element, nothing to unmap
-          * as both in_num and out_num are set to 0.
+     return !v || vring_packed_need_event(vq, vq->used_wrap_counter,
 
 -- 
 2.53.0
