@@ -1,51 +1,51 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49224606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:18:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F504606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:18:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=crudebyte.com header.i=@crudebyte.com header.a=rsa-sha256 header.s=kylie header.b=M/eNKdb4
+	dkim=pass (4096-bit key) header.d=crudebyte.com header.i=@crudebyte.com header.a=rsa-sha256 header.s=kylie header.b=hFsJ+atI
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgJPr-0000Uj-Af; Wed, 23 Dec 2026 05:17:51 -0500
+	id 1xgJQI-0000pX-SS; Wed, 23 Dec 2026 05:18:19 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1)
- (envelope-from <9d39f6a22ef0a4a057b6036bc84b1f6abcf9df1a@kylie.crudebyte.com>)
- id 1xgJPo-0000RB-5n
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:17:48 -0500
+ (envelope-from <66c854c2ba13c743feb8fb8faf5a87720524be8d@kylie.crudebyte.com>)
+ id 1xgJQ9-0000iM-Eq
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:18:10 -0500
 Received: from kylie.crudebyte.com ([5.189.157.229])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1)
- (envelope-from <9d39f6a22ef0a4a057b6036bc84b1f6abcf9df1a@kylie.crudebyte.com>)
- id 1xgJPm-0006bI-8v
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:17:47 -0500
+ (envelope-from <66c854c2ba13c743feb8fb8faf5a87720524be8d@kylie.crudebyte.com>)
+ id 1xgJQ7-0006cs-3X
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 05:18:08 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=crudebyte.com; s=kylie; h=Cc:To:Subject:Date:From:References:In-Reply-To:
  Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Content-ID:
- Content-Description; bh=IQDguq9FupFLzhNQYpee3Px69Am+gUjE0KJnGu5GU/4=; b=M/eNK
- db46oDr9kQU0d9/IOS9S83WDJ/+u03vNxeD32ojqFwEjwXoaKVGxRpsMpMd28zbP4uwpxpUInv+Nr
- jcNtf7Qksh3yDTgJjpvtdwQWItGp+UXO5kUlm0eh9I5+vDW3JPDyDV3WUj49CvoodphzQsOjXGWYr
- 3RCVNpoAVYuxIegvTBAdJHcJtcLR6AIMau7mNeOqZEtt8jCnT8ThYqzClaEUChKmzLJuW8YF0U1tH
- wbbzYsCXExl/yQzWMGhq0aenWLbE85Rdvwdn28Pb295YnZ195QeKkj12ePMEornbezAK4I8hoxHVM
- JBCtd/EUo8VcuPfe3Ov6RWWwiAIoplknpL5jkDqc8t7zhka7cz13WcGTwUXwTahvh9VHTK0dMylio
- B1VT2uoHr/YftNFl+AsjoPbiQdifoeVSu8ALEq4bSHHzUYMKzkmNTwi/4/IiR+1Y8kFO2yBm+dqnd
- NcwdBDiWdoTNCbH2pfWShx+zKw1H7m/MH+iETaZd9AKFmIg8vUb3bMKgT+0RRiHPBivVpPw5g3niy
- bMLHS+Lf+0TIRqkBr70i9o85psauZw4aSToGWoN445ZQJuUuZ6c3+qHNR73cpjMA5ak9o/X0LTKc8
- ysbuMT4WW67EeffVE5DrZXMgbJDKZlZiRB+8S9GvpYxFiwBhqOFjaz5SZiZc5c=;
-Message-ID: <9d39f6a22ef0a4a057b6036bc84b1f6abcf9df1a.1798020584.git.qemu_oss@crudebyte.com>
+ Content-Description; bh=05PxN6mzqOZC6s9C+IYQCPojn2u6BdL+o2uVuDm8MCY=; b=hFsJ+
+ atIDGYrhG2upW2rJdQI7Kj1bE/0omadwHhT7d7omQOL/dF6uBmpwPcf8+qwPMPA06kT/KqsYcSJIB
+ MVRFAAOcSh07HUK4QTSR57K7AYPda0roEiAyxv4NnAGcJEMkN/258Wxny1TkrmHmOsyLOrbqeKwuk
+ LduOhm/85tJ1SwtqzT+gmpmP3c/dFmJZe1jBWqu4U2mDrCo8DJXtka8ssriSmaSvQz8SJw0JnTeav
+ o4tNe4f9FlBWRjPe0qqJlVmERHY80WNm5gB7SbRIB1/m4efAwgwJf6SehjYuE5QXrZ5hHQiBkEg5y
+ 9be12XGdCgpRWlHVgWbPEMAQoX+JgCjrMIFN8dB7RbHKfLlZn3jD1a56ACEMaexCt4JYi62hVzMPj
+ /VB9PvmjhGDnphYs01nOQYtBKlf+t2YswmLiAEwww7XlU2fzCJQeznfp8DTx7NtQUvl0xxCBRwjE1
+ 1UNXYtz7QchZ1dQ5/QgS7tH+RSdpL5lpM3Emru2wKtI+u5Wxr3Mt3Vwit2awSAqWQ1zspVbwSGtoO
+ q6sxX+3c6rsExfIWlmWKx8BD36/QkeqFSZdfJG4AI3GE8k2o7q3nbvbcSZhTKXFLBtkegkinqM+b8
+ X15FNVXqAvpfw9+sh0Iu127IL0in5VmskUiCV7WUSKwjh4d/4acwgBKQCUhhqA=;
+Message-ID: <66c854c2ba13c743feb8fb8faf5a87720524be8d.1798020584.git.qemu_oss@crudebyte.com>
 In-Reply-To: <cover.1798020584.git.qemu_oss@crudebyte.com>
 References: <cover.1798020584.git.qemu_oss@crudebyte.com>
 From: Christian Schoenebeck <qemu_oss@crudebyte.com>
 Date: Wed, 23 Dec 2026 11:09:44 +0100
-Subject: [PULL 3/8] libqos/virtio: split qvirtqueue_kick into enqueue and
- notify
+Subject: [PULL 6/8] tests/9p-client: move struct P9Hdr into the client header
+ file
 To: qemu-devel@nongnu.org
 Cc: Greg Kurz <groug@kaod.org>,
  Richard Henderson <richard.henderson@linaro.org>
 Received-SPF: pass client-ip=5.189.157.229;
- envelope-from=9d39f6a22ef0a4a057b6036bc84b1f6abcf9df1a@kylie.crudebyte.com;
+ envelope-from=66c854c2ba13c743feb8fb8faf5a87720524be8d@kylie.crudebyte.com;
  helo=kylie.crudebyte.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -72,114 +72,55 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Split qvirtqueue_kick() into two functions:
+Move the struct P9Hdr declaration from virtio-9p-client.c into
+virtio-9p-client.h, so that test cases can make use of it as well.
 
-  1. qvirtqueue_enqueue(): add the descriptor chain to the
-     virtqueue's available ring, making it visible to the device,
-     but without notifying it yet.
+This is a preparatory patch, the P9Hdr struct will be used by the
+subsequently added function which provides a popped response's 9p
+header to the caller of the function.
 
-  2. qvirtqueue_notify(): notify the device that there are pending
-     descriptors for it to receive.
-
-qvirtqueue_kick() itself simply becomes a combination of calling
-both of these two new functions, its actual behavior remains
-unchanged.
-
-This is a preparatory patch, the split functions will be used by the
-subsequently added 9p test case, which needs to submit multiple
-requests simultaneously to the 9p server within one single
-virtqueue notification.
-
-Link: https://lore.kernel.org/qemu-devel/b5545df59ae20fb4a4542ced661f3b5207548c17.1796153898.git.qemu_oss@crudebyte.com
+Link: https://lore.kernel.org/qemu-devel/baa5cd66e0b792641e1754f02c5a8cc4bd1bd43f.1796153898.git.qemu_oss@crudebyte.com
 Signed-off-by: Christian Schoenebeck <qemu_oss@crudebyte.com>
 ---
- tests/qtest/libqos/virtio.c | 42 ++++++++++++++++++++++++++++++-------
- tests/qtest/libqos/virtio.h |  3 +++
- 2 files changed, 38 insertions(+), 7 deletions(-)
+ tests/qtest/libqos/virtio-9p-client.c | 6 ------
+ tests/qtest/libqos/virtio-9p-client.h | 7 +++++++
+ 2 files changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/tests/qtest/libqos/virtio.c b/tests/qtest/libqos/virtio.c
-index ccbb325222..a2b69c9e92 100644
---- a/tests/qtest/libqos/virtio.c
-+++ b/tests/qtest/libqos/virtio.c
-@@ -396,22 +396,43 @@ void qvirtqueue_set_avail_idx(QTestState *qts, QVirtioDevice *d,
-     qvirtio_writew(d, qts, vq->avail + 2, idx);
- }
- 
--void qvirtqueue_kick(QTestState *qts, QVirtioDevice *d, QVirtQueue *vq,
--                     uint32_t free_head)
-+/*
-+ * qvirtqueue_enqueue:
-+ * @free_head: head index of descriptor chain to enqueue
-+ *
-+ * Add the descriptor chain at @free_head to the virtqueue's available
-+ * ring, making it visible to the device, but do not notify the device
-+ * about it yet (see qvirtqueue_notify()). This allows simultaneously
-+ * scheduling multiple requests to the device within one single notification.
-+ */
-+void qvirtqueue_enqueue(QTestState *qts, QVirtioDevice *d, QVirtQueue *vq,
-+                        uint32_t free_head)
- {
-     /* vq->avail->idx */
-     uint16_t idx = qvirtio_readw(d, qts, vq->avail + 2);
--    /* vq->used->flags */
--    uint16_t flags;
--    /* vq->used->avail_event */
--    uint16_t avail_event;
- 
-     /* vq->avail->ring[idx % vq->size] */
-     qvirtio_writew(d, qts, vq->avail + 4 + (2 * (idx % vq->size)), free_head);
- 
-     qvirtqueue_set_avail_idx(qts, d, vq, idx + 1);
-+}
- 
--    /* Must read after idx is updated */
-+/*
-+ * qvirtqueue_notify:
-+ *
-+ * Tell the device about pending requests that were already enqueued on this
-+ * virtqueue (see qvirtqueue_enqueue()).
-+ */
-+void qvirtqueue_notify(QTestState *qts, QVirtioDevice *d, QVirtQueue *vq)
-+{
-+    /* vq->avail->idx of the last enqueued element */
-+    uint16_t idx = qvirtio_readw(d, qts, vq->avail + 2) - 1;
-+    /* vq->used->flags */
-+    uint16_t flags;
-+    /* vq->used->avail_event */
-+    uint16_t avail_event;
-+
-+    /* Must read after avail idx was updated (e.g. by qvirtqueue_enqueue()) */
-     flags = qvirtio_readw(d, qts, vq->used);
-     avail_event = qvirtio_readw(d, qts, vq->used + 4 +
-                                 sizeof(struct vring_used_elem) * vq->size);
-@@ -423,6 +444,13 @@ void qvirtqueue_kick(QTestState *qts, QVirtioDevice *d, QVirtQueue *vq,
+diff --git a/tests/qtest/libqos/virtio-9p-client.c b/tests/qtest/libqos/virtio-9p-client.c
+index 6a8c442da6..6fad275c96 100644
+--- a/tests/qtest/libqos/virtio-9p-client.c
++++ b/tests/qtest/libqos/virtio-9p-client.c
+@@ -181,12 +181,6 @@ void v9fs_string_read(P9Req *req, uint16_t *len, char **string)
      }
  }
  
-+void qvirtqueue_kick(QTestState *qts, QVirtioDevice *d, QVirtQueue *vq,
-+                     uint32_t free_head)
-+{
-+    qvirtqueue_enqueue(qts, d, vq, free_head);
-+    qvirtqueue_notify(qts, d, vq);
-+}
+-typedef struct {
+-    uint32_t size;
+-    uint8_t id;
+-    uint16_t tag;
+-} QEMU_PACKED P9Hdr;
+-
+ P9Req *v9fs_req_init(QVirtio9P *v9p, uint32_t size, uint8_t id,
+                      uint16_t tag)
+ {
+diff --git a/tests/qtest/libqos/virtio-9p-client.h b/tests/qtest/libqos/virtio-9p-client.h
+index d0725c1915..28dec08d85 100644
+--- a/tests/qtest/libqos/virtio-9p-client.h
++++ b/tests/qtest/libqos/virtio-9p-client.h
+@@ -24,6 +24,13 @@
+ /* Max size of a T-message or R-message */
+ #define P9_MAX_SIZE (32 * 1024)
+ 
++/* size[4] id[1] tag[2] */
++typedef struct {
++    uint32_t size;
++    uint8_t id;
++    uint16_t tag;
++} QEMU_PACKED P9Hdr;
 +
- /*
-  * qvirtqueue_get_buf:
-  * @desc_idx: A pointer that is filled with the vq->desc[] index, may be NULL
-diff --git a/tests/qtest/libqos/virtio.h b/tests/qtest/libqos/virtio.h
-index f17be0b9b6..2299a86802 100644
---- a/tests/qtest/libqos/virtio.h
-+++ b/tests/qtest/libqos/virtio.h
-@@ -145,6 +145,9 @@ uint32_t qvirtqueue_add_indirect(QTestState *qts, QVirtQueue *vq,
-                                  QVRingIndirectDesc *indirect);
- void qvirtqueue_set_avail_idx(QTestState *qts, QVirtioDevice *d,
-                               QVirtQueue *vq, uint16_t idx);
-+void qvirtqueue_enqueue(QTestState *qts, QVirtioDevice *d, QVirtQueue *vq,
-+                        uint32_t free_head);
-+void qvirtqueue_notify(QTestState *qts, QVirtioDevice *d, QVirtQueue *vq);
- void qvirtqueue_kick(QTestState *qts, QVirtioDevice *d, QVirtQueue *vq,
-                      uint32_t free_head);
- bool qvirtqueue_get_buf(QTestState *qts, QVirtQueue *vq, uint32_t *desc_idx,
+ typedef struct {
+     QTestState *qts;
+     QVirtio9P *v9p;
 -- 
 2.47.3
 
