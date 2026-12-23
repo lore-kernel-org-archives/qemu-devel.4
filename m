@@ -1,143 +1,111 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DB72606A333
-	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 09:40:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60C55606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 09:42:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XzTDS2xG;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kvm2nKqM
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iEmNUU4l;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=AY9tgMhs
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgIo8-0002aw-E6; Wed, 23 Dec 2026 04:38:52 -0500
+	id 1xgIr6-0008OG-Px; Wed, 23 Dec 2026 04:41:56 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xgIo7-0002aN-Ct
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 04:38:51 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ (Exim 4.90_1) (envelope-from <mst@redhat.com>) id 1xgIr5-0008O1-7O
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 04:41:55 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xgIo5-0001FU-Oi
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 04:38:51 -0500
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BN7p6812100253
- for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 09:38:48 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=qcppdkim1; bh=gLCg6JBshOj
- +VAab1ty4dy9AenUIoMwEIdCKbs/Lt+Q=; b=XzTDS2xG2M1PFxwNNOmUSnyTh2y
- FCUNH7XxEO44oD+i7VzSEq4jNWQmIu8kdOykcLPdrXjBc4H6Fr88WwdT6Wyu5ROc
- eiDYoVZqU0fXaA7D1FfeCAFlQxJMnGW1Yv31zdFRYRDQcpZgTZAsp4qxmzPXo/5r
- xyyGycn45nqjnOQoiLtCySUDyPJzrZ2Kaay9o46Ehfw89yesgXELQZvVQDlowSTe
- e6BrIGA3+TRph04wqQxJ1hhwfxmLdNo4/4v0jhoKe0vARQItVHZ3wh57AWZOo+JO
- W2Xn+7UXMSoJZVixLPmZXXqfw+EetK8romMGuim7E0yvvjf1eOuCcxJfnHw==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
- [209.85.222.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqwacb1un-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 09:38:48 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id
- af79cd13be357-9525571f5ccso398705785a.3
- for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 01:38:48 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <mst@redhat.com>) id 1xgIr3-0003Fc-5R
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 04:41:54 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1798018912;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=nZIFwDWWjL7zBvMP/pYXigDhc/q2jZnNPYyw5e3pHmM=;
+ b=iEmNUU4lm0I8+BnRnG7qmFPt5+IInJ3KQuEN/lbiWLm+VI0h7DHWpIlE/YDizZMHjdEgUj
+ q3Q9kieF5vb+FpPFBifs9BJF3b853ryG4Wrc/JVfSv4CohzBBZpCvkIi+WiUPoWtaCHT6E
+ Ch3Svnu76l+XpfwQBvC1jDzmYQnap0s=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-340-2ScgFWAYMbiIo2PXa4l7hg-1; Wed, 23 Dec 2026 09:41:50 +0000
+X-MC-Unique: 2ScgFWAYMbiIo2PXa4l7hg-1
+X-Mimecast-MFC-AGG-ID: 2ScgFWAYMbiIo2PXa4l7hg_1798018909
+Received: by mail-wm1-f71.google.com with SMTP id
+ 5b1f17b1804b1-4a1fdde384cso9635845e9.3
+ for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 01:41:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1798018727; x=1798623527; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=gLCg6JBshOj+VAab1ty4dy9AenUIoMwEIdCKbs/Lt+Q=;
- b=kvm2nKqM6282WbSTeuxsSdmnTGKV7NFfAvwtqGdMTQIpVkWsF3dwLsVuUFm+Zf/7g0
- 20PYUjDahcgYZ6pJUsWn8CqjKL4tbEr8bPd1urY/YZtbA7zKrVlUBkjmJF8rNhQk6L2D
- ZRf7AdfuE7D13WtZgWdRbssG/OuEZN/McWYyzFmlomD+dBwwth+oMMEvul2+ZkYKIYWq
- WsKeYk6M6mvmmWxzRwd59fSXBYyzwO90h2feTz6KjVO2P54+wIVSJHNjIxi7ECVdlzMs
- isF7J182wD69UHjwZP4sxa5EZ5VcsPZanMmpgzEHZB7rBPWZaXEra+AuW7palYvIZcd6
- LyCw==
+ d=redhat.com; s=google; t=1798018909; x=1798623709; darn=nongnu.org;
+ h=in-reply-to:content-transfer-encoding:content-disposition
+ :content-type:mime-version:references:message-id:subject:cc:to:from
+ :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=nZIFwDWWjL7zBvMP/pYXigDhc/q2jZnNPYyw5e3pHmM=;
+ b=AY9tgMhsN9aAbGa0455EekHDRXVjxh0RWJOcKQsyDJjhgoY578LWvOeKTWVCetBwBl
+ NTfibZHrJweS3efXUvbN65T0vVmswmHgwPVe1LN5UIgdGI2MrCagVVXQAYu8kUoazZ6g
+ eU3UlEgVVXC41KmxAEiwzLnipIeYeewOMmLytRL2TW6ov9m5xcJEySoGHcnFV2ESMNlc
+ EDzwjePT87hBZVT/EXK4fF1hM5Bh7OM9gj2OdwXkYpPN3fsqqBooU9fEraM6dHwaB3YV
+ tvhCjiaTjLlalKwPIKNQTG+Ujp8En0rcA1qtVyPJsg2tddgY+PFm5EvO860TW5s50nMM
+ 8CHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798018727; x=1798623527;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=gLCg6JBshOj+VAab1ty4dy9AenUIoMwEIdCKbs/Lt+Q=;
- b=R0JDwgJSyxwqSuHfHTvNwIKFDoK6DawszzfeWIsD7+4CCy9TRd9oM/DxidvuoeAews
- DrbaDNsSLyQJqaZtRS27/sFE8v787njsgbc1T6HKwvE7QGaGCgtsF9kQ+SRBDZxZf+lt
- umsKj/2UNt0AtozuKbJPlYFj3q7en/i842K+LzmBiiXMZY/JjCMWDIS2Dh42PL6D/sSM
- ez62V/7dJdk80FB3llOaEMwkhGd6tfKwpXWkvLyyngGA1mqT99z5OUDiT7NJ0F9TiPJ7
- rqFlRD7yZSSpMfPevkLpx3v9D/jRTwOqKmDN+6jMamXFKPyrQNSPj6G9AO4dnAVzAKLA
- SVtA==
-X-Gm-Message-State: AB4q+uFLpxSMawlmd69L8J4nAyF2nPkjRD+8Ll5IOIB6TJplq8rFsz/m
- 7rjq2o0uVNgLxW/KkhZ/On4hT24JDm7GZmolnMtQM09p8Kq6nTuydMPHsMxawZLYnfQz30cFeaz
- Ij27Dk4AzK38f3kVbEC0gKa3Uoq/BqVP7MVuaEl/NkM7ioms9+PDJllSCOwSyMCziFg==
-X-Gm-Gg: AZFdTZf3nt34uqv9in7RvDrISmYBcrD/rcH4l8kJH5nT/wGuwtcMBmiCkjgMM5sNEtv
- ZADqSA3+PCMPeY3DH7TCI9Jw7uvIUiHSzXTaI7Qbcnnibt21XnMOiiFvXCtlJhJUz0TgEXDPHfs
- 8awl6Q0yas2Ygy9gBTYQlZd6O05fgoL0uzubhbspwK5r+2iuNbkpg+Nxd7WtBNs+Mr8LX7u28YD
- Dz1mDYkJ67toKRCThRwwbv8V0ph62Mdp8US6SKLzTL00YRCsR1e6ZOrTuviX8PEx2LykQYg5+/U
- CtlqghoL4zqGWkAOOKLPw4Av8pT355aVro77qXV/y2IbkKfErufy4h01a43ZQhlvDdJZ9yZg49R
- CUtg0Azvd1uLASmnIBmwudy6BnOYJwrDHPYmkQbG4IcVDq4yM6Pv1JMNQ4Umz4Bm39doqQHTIgp
- zlwJtpvTUyp7GNCzhH0O4=
-X-Received: by 2002:a05:620a:414f:b0:94c:978e:6776 with SMTP id
- af79cd13be357-9562c003ffcmr856545185a.77.1798018727230; 
- Wed, 23 Dec 2026 01:38:47 -0800 (PST)
-X-Received: by 2002:a05:620a:414f:b0:94c:978e:6776 with SMTP id
- af79cd13be357-9562c003ffcmr856542285a.77.1798018726800; 
- Wed, 23 Dec 2026 01:38:46 -0800 (PST)
-Received: from QCOM-UWl2o8bcGT.qualcomm.com ([191.8.109.223])
+ d=1e100.net; s=20260707; t=1798018909; x=1798623709;
+ h=in-reply-to:content-transfer-encoding:content-disposition
+ :content-type:mime-version:references:message-id:subject:cc:to:from
+ :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=nZIFwDWWjL7zBvMP/pYXigDhc/q2jZnNPYyw5e3pHmM=;
+ b=IvJ3vTztQLofxNhRQyDMLKfKR6rySR4CNXPPF2nYSi9wFCj+zE5+Nd/BFqiohmYWp8
+ D9+d3kZaySFrQ1FXXmlEO1fyDsgfroUu85MZqOiIlephtCrdqzQpq9kJRjD+IBNcyiKj
+ w5LPDSpOEODWtBGSssI9sB4QVd8/L30FV8ShGiYsKMD9aX9YkLyq7IapR/+bUMzFKH4r
+ TXXmWCvMqG7fU/3RmxMaCIo+F0HH+vOmYPntDn1XqrAhZhP18jokEbWZXVEcf8stjL9T
+ k4kLdTiWkjYRcsQytX+arAD2hNJ48G07YN8WPtSpTXcTKu/g53LQvfZaXhpGVFaFXhpj
+ NhPg==
+X-Gm-Message-State: AB4q+uHg9VrapUIRZytFWUKJvOwBHyticQtHDgLKOM/5wyiRjvx+YhK4
+ qQR21B517MNulx0WupbqT9QzsXElrrQOvgd24AwZev5BbVdBZP6I1isepUueNiIb9XbFzwg6dZo
+ 8eBjq+duX6kDVsIJ+ZXkebigJDgyZYNP8InT9EwHIxrBnLIwiSaeT3JtqDnmASasO
+X-Gm-Gg: AZFdTZdBjupx38riooUrHRcRHdfjyNjOKCsYhh0QYT/2+Vv8k2sJCRP1ARZYz1+ZsoZ
+ gYT/2mhhvqMbWpo0DWnpyei6Hq2KfuEZ++v8qJvFaqGIImNqdF2yMPng69AL/QidqDroFCyZel8
+ pd/Z0YpXQeF5RnVkt/KBVMEheT90Fg/8oz6uJaYG3En+RCERsl9+UMe/4NsuF4qn52pF2FI53Iy
+ LRdXErPGnhd7uIv755/XPl580i+HLw5c9eZJrDcHkuiIsV3wbzMLXko+5aPrIwh0YKTlh3An2eD
+ wjGw3s8vltI0VtYKMZieIqSMPiSKexyhfJ6Mj7lrrSILY9LSetRzC1rpZHbaWkdeMp4v8GK0XEG
+ 6Nmn67pBBqKXB0gG5wNZpOB845NJXPWygY+qgguzQSbv171jlCKRdoQ==
+X-Received: by 2002:a05:600c:a47:b0:4bb:e7e2:ad1b with SMTP id
+ 5b1f17b1804b1-4bdcf8b79d0mr97757325e9.6.1798018908418; 
+ Wed, 23 Dec 2026 01:41:48 -0800 (PST)
+X-Received: by 2002:a05:600c:a47:b0:4bb:e7e2:ad1b with SMTP id
+ 5b1f17b1804b1-4bdcf8b79d0mr97756535e9.6.1798018907575; 
+ Wed, 23 Dec 2026 01:41:47 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
  by smtp.gmail.com with ESMTPSA id
- af79cd13be357-951dc34bdb9sm1005054985a.6.2026.12.23.01.38.44
+ ffacd0b85a97d-4eedde09e1asm24493348f8f.5.2026.12.23.01.41.46
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 23 Dec 2026 01:38:46 -0800 (PST)
-From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-To: qemu-devel@nongnu.org
-Cc: qemu-riscv@nongnu.org, alistair.francis@wdc.com, liwei1518@gmail.com,
- zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- Palmer Dabbelt <palmer@dabbelt.com>
-Subject: [PATCH 07/12] target/riscv: remove mstateen0.P1P13 from rv64 write
- mask
-Date: Wed, 23 Dec 2026 06:38:18 -0300
-Message-ID: <20261223093824.55556-8-daniel.barboza@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261223093824.55556-1-daniel.barboza@oss.qualcomm.com>
-References: <20261223093824.55556-1-daniel.barboza@oss.qualcomm.com>
+ Wed, 23 Dec 2026 01:41:47 -0800 (PST)
+Date: Wed, 23 Dec 2026 04:41:44 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Oscar Alejandro =?iso-8859-1?Q?S=E1nchez?= Lucero <aleszlucero@gmail.com>
+Cc: qemu-devel@nongnu.org
+Subject: Re: [PATCH 3/3] hw/virtio: check descriptor availability in packed
+ chain traversal
+Message-ID: <20261223044005-mutt-send-email-mst@kernel.org>
+References: <20261223-b4-virtio-fixes-v1-0-f488396448fa@gmail.com>
+ <20261223-b4-virtio-fixes-v1-3-f488396448fa@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: 9T2mY5o7GUhNZLQMEsyy8nOQRFXluPZJ
-X-Authority-Analysis: v=2.4 cv=dqZOmFg4 c=1 sm=1 tr=0 ts=6b2b96a8 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=qIIKOz99e4yQwZhHQXdaRw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=p0WdMEafAAAA:8
- a=EUspDBNiAAAA:8 a=6K7xJKWNKd2ZCgWhSCIA:9 a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAzNiBTYWx0ZWRfX2bOJI1r0hbdB
- TCQ1E0MRsaPQ1rkVTIoHVWtktYE0WhEANRGwsoq1Bs/QSONlWXC/e+Xzm8N1beXXvGe+rb7Agfp
- HlXapKKWwO+wXk0tlEg6n0AociM6t7ZZm4jFL8ZSm5U+DY2JPplcHLzfQ8OeKINC1E9B3Aa36wx
- EMhwhXLwT95nWYBaNklkgu3qIscSUWCJZwoXs//SbGcbqjVUj0WYwh0NB/G7dhV32J/Yrkr4BOX
- 95rXQb9ur6bBOrIOIu263tvFJZJffqumVq/fKQOssusgZ3+bxWRZkZDIsYB9yNd+/pbNSutv0Il
- oRlWqscm4frONxfQ57KrEmAVWdqPvtt3P23BFrggGGzw+XO/7f+WEWdbceVvmLpmQH73nQja6KP
- mGAMPNKFTboAi5vH9scHwfXuL31k+1qW2gVShTZerLEHf2BBcZNgxV6Cl/KaYI/mSZQMMtN5Oc1
- hcmnZa/FHucdzB9A/uQ==
-X-Proofpoint-ORIG-GUID: 9T2mY5o7GUhNZLQMEsyy8nOQRFXluPZJ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAzNiBTYWx0ZWRfX1xQG0YaPo+3/
- 6h6J2RWTV6r9Z2xnxh+brZNIT3qQcDaMdaRh4wQY2VBlROk2Oxbwt+rXSJOBdHQquoBW4EhiZIs
- Pb1CV5A/lABznS2ne5VOuQ1vn08SWIk=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_03,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 malwarescore=0 spamscore=0 phishscore=0 adultscore=0
- priorityscore=1501 suspectscore=0 bulkscore=0 clxscore=1015
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612230036
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+In-Reply-To: <20261223-b4-virtio-fixes-v1-3-f488396448fa@gmail.com>
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=mst@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -38
+X-Spam_score: -3.9
+X-Spam_bar: ---
+X-Spam_report: (-3.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.106,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -149,61 +117,154 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Priv spec says:
+On Wed, Dec 23, 2026 at 07:36:25AM +0000, Oscar Alejandro Sánchez Lucero wrote:
+> When traversing a chained direct descriptor list in a packed virtqueue,
+> virtqueue_packed_read_next_desc() advances the ring index and wraps
+> around vq->vring.num without updating the wrap counter or verifying
+> that the continuation descriptor is actually available for the current
+> wrap phase.
 
-"The P1P13 bit in mstateen0 controls access to the hedelegh introduced
-by Privileged Specification Version 1.13."
+So?
 
-And
+> Track the wrap counter across ring wrap in
+> virtqueue_packed_read_next_desc() and verify is_desc_avail() on each
+> continuation descriptor, reporting virtio_error() if an unavailable
+> slot is encountered. Also handle VIRTQUEUE_READ_DESC_ERROR properly in
+> virtqueue_packed_get_avail_bytes(), virtqueue_packed_pop(), and
+> virtqueue_packed_drop_all().
 
-"When XLEN=32, hedelegh is a 32-bit read/write register that aliases
-bits 63:32 of hedeleg. Register hedelegh does not exist when XLEN=64."
+commit log should look like this:
 
-I.e. bit mstateen0.P1P13 is read only zero for rv64.  And, for rv32, it
-it writable if priv_spec_1.13 and on RVH being present (without RVH we
-don't have hedelegh).
 
-Fixes: 7750e1065635 ("target/riscv: Add 'P1P13' bit in SMSTATEEN0")
-Fixes: bd97e076606a ("target/riscv: fix RV32 stateen CSR handling")
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4495
-Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
----
- target/riscv/tcg/csr.c | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+Currently.... so.... but .... as a result .... .
+To fix, ..... now .... so .... .
 
-diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
-index e4f35a81fb..e1043bfa20 100644
---- a/target/riscv/tcg/csr.c
-+++ b/target/riscv/tcg/csr.c
-@@ -3889,10 +3889,6 @@ static RISCVException write_mstateen0(CPURISCVState *env, int csrno,
-     }
- 
-     if (riscv_cpu_mxl(env) == MXL_RV64) {
--        if (env->priv_ver >= PRIV_VERSION_1_13_0) {
--            wr_mask |= SMSTATEEN0_P1P13;
--        }
--
-         if (riscv_cpu_cfg(env)->ext_smaia ||
-             riscv_cpu_cfg(env)->ext_smcsrind) {
-             wr_mask |= SMSTATEEN0_SVSLCT;
-@@ -3948,7 +3944,7 @@ static RISCVException write_mstateen0h(CPURISCVState *env, int csrno,
- {
-     uint64_t wr_mask = SMSTATEEN_STATEEN | SMSTATEEN0_HSENVCFG;
- 
--    if (env->priv_ver >= PRIV_VERSION_1_13_0) {
-+    if (riscv_has_ext(env, RVH) && env->priv_ver >= PRIV_VERSION_1_13_0) {
-         wr_mask |= SMSTATEEN0_P1P13;
-     }
- 
--- 
-2.43.0
 
+> Buglink: https://gitlab.com/qemu-project/qemu/-/work_items/5234
+> Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+> ---
+>  hw/virtio/virtio.c | 31 ++++++++++++++++++++++++++++---
+>  1 file changed, 28 insertions(+), 3 deletions(-)
+> 
+> diff --git a/hw/virtio/virtio.c b/hw/virtio/virtio.c
+> index 5c91dc1594..914ac1e25f 100644
+> --- a/hw/virtio/virtio.c
+> +++ b/hw/virtio/virtio.c
+> @@ -1403,6 +1403,7 @@ static int virtqueue_packed_read_next_desc(VirtQueue *vq,
+>                                             *desc_cache,
+>                                             unsigned int max,
+>                                             unsigned int *next,
+> +                                           bool *wrap_counter,
+>                                             bool indirect)
+>  {
+>      /* If this descriptor says it doesn't chain, we're done. */
+> @@ -1416,10 +1417,16 @@ static int virtqueue_packed_read_next_desc(VirtQueue *vq,
+>              return VIRTQUEUE_READ_DESC_DONE;
+>          } else {
+>              (*next) -= vq->vring.num;
+> +            *wrap_counter ^= 1;
+>          }
+>      }
+>  
+>      vring_packed_desc_read(vq->vdev, desc, desc_cache, *next, false);
+> +    if (!indirect && !is_desc_avail(desc->flags, *wrap_counter)) {
+> +        virtio_error(vq->vdev, "Desc next at %u is not available", *next);
+> +        return VIRTQUEUE_READ_DESC_ERROR;
+> +    }
+> +
+>      return VIRTQUEUE_READ_DESC_MORE;
+>  }
+>  
+> @@ -1451,6 +1458,7 @@ static void virtqueue_packed_get_avail_bytes(VirtQueue *vq,
+>          unsigned int i = idx;
+>          int rc;
+>          unsigned int max = vq->vring.num;
+> +        bool chain_wrap_counter = wrap_counter;
+>  
+>          desc_cache = &caches->desc;
+>  
+> @@ -1514,9 +1522,13 @@ static void virtqueue_packed_get_avail_bytes(VirtQueue *vq,
+>              }
+>  
+>              rc = virtqueue_packed_read_next_desc(vq, &desc, desc_cache, max,
+> -                                                 &i, desc_cache ==
+> +                                                 &i, &chain_wrap_counter,
+> +                                                 desc_cache ==
+>                                                   &indirect_desc_cache);
+>          } while (rc == VIRTQUEUE_READ_DESC_MORE);
+> +        if (rc == VIRTQUEUE_READ_DESC_ERROR) {
+> +            goto err;
+> +        }
+>  
+>          if (desc_cache == &indirect_desc_cache) {
+>              address_space_cache_destroy(&indirect_desc_cache);
+> @@ -1910,6 +1922,7 @@ static void *virtqueue_packed_pop(VirtQueue *vq, size_t sz)
+>      VRingPackedDesc desc;
+>      uint16_t id;
+>      int rc;
+> +    bool wrap_counter;
+>  
+>      address_space_cache_init_empty(&indirect_desc_cache);
+>  
+> @@ -1929,6 +1942,7 @@ static void *virtqueue_packed_pop(VirtQueue *vq, size_t sz)
+>      }
+>  
+>      i = vq->last_avail_idx;
+> +    wrap_counter = vq->last_avail_wrap_counter;
+>  
+>      caches = vring_get_region_caches(vq);
+>      if (!caches) {
+> @@ -2005,9 +2019,13 @@ static void *virtqueue_packed_pop(VirtQueue *vq, size_t sz)
+>          }
+>  
+>          rc = virtqueue_packed_read_next_desc(vq, &desc, desc_cache, max, &i,
+> +                                             &wrap_counter,
+>                                               desc_cache ==
+>                                               &indirect_desc_cache);
+>      } while (rc == VIRTQUEUE_READ_DESC_MORE);
+> +    if (rc == VIRTQUEUE_READ_DESC_ERROR) {
+> +        goto err_undo_map;
+> +    }
+>  
+>      if (desc_cache != &indirect_desc_cache) {
+>          /* Buffer ID is included in the last descriptor in the list. */
+> @@ -2091,6 +2109,8 @@ static unsigned int virtqueue_packed_drop_all(VirtQueue *vq)
+>  
+>      while (vq->inuse < vq->vring.num) {
+>          unsigned int idx = vq->last_avail_idx;
+> +        bool wrap_counter = vq->last_avail_wrap_counter;
+> +        int rc;
+>          /*
+>           * works similar to virtqueue_pop but does not map buffers
+>           * and does not allocate any memory.
+> @@ -2102,10 +2122,15 @@ static unsigned int virtqueue_packed_drop_all(VirtQueue *vq)
+>          }
+>          elem.index = desc.id;
+>          elem.ndescs = 1;
+> -        while (virtqueue_packed_read_next_desc(vq, &desc, desc_cache,
+> -                                               vq->vring.num, &idx, false)) {
+> +        while ((rc = virtqueue_packed_read_next_desc(vq, &desc, desc_cache,
+> +                                                     vq->vring.num, &idx,
+> +                                                     &wrap_counter, false)) ==
+> +               VIRTQUEUE_READ_DESC_MORE) {
+>              ++elem.ndescs;
+>          }
+> +        if (rc == VIRTQUEUE_READ_DESC_ERROR) {
+> +            break;
+> +        }
+>          /*
+>           * immediately push the element, nothing to unmap
+>           * as both in_num and out_num are set to 0.
+> 
+> -- 
+> 2.53.0
+> 
 
