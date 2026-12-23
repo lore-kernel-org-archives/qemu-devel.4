@@ -1,94 +1,99 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FF8D606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 20:12:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E9B0606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 20:16:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=eb224zqQ
+	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=rEkRwUxH
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgSgh-0004yv-CV; Wed, 23 Dec 2026 15:11:51 -0500
+	id 1xgSl6-0005s8-Uv; Wed, 23 Dec 2026 15:16:24 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alex@amutable.com>) id 1xgSgc-0004xP-1J
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 15:11:47 -0500
-Received: from mail-wr1-x42d.google.com ([2a00:1450:4864:20::42d])
+ (Exim 4.90_1) (envelope-from <alex@amutable.com>) id 1xgSl2-0005rY-Cg
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 15:16:20 -0500
+Received: from mail-wr1-x42f.google.com ([2a00:1450:4864:20::42f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <alex@amutable.com>) id 1xgSgY-00073G-FD
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 15:11:45 -0500
-Received: by mail-wr1-x42d.google.com with SMTP id
- ffacd0b85a97d-4ee39ea767aso1791454f8f.1
- for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 12:11:41 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <alex@amutable.com>) id 1xgSl0-000361-IH
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 15:16:20 -0500
+Received: by mail-wr1-x42f.google.com with SMTP id
+ ffacd0b85a97d-4efc3dab70bso1261511f8f.3
+ for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 12:16:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1798056700; x=1798661500;
+ d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1798056975; x=1798661775;
  darn=nongnu.org; 
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=IDD+Ie6O+aA7C5RObzklnHwXbkqUhvs+7adeHO/FYe4=;
- b=eb224zqQdl3wsynMLwgP7U0OzY6GrKua//qTh/eMPxpgPmIIv4VDaf2nGI4QR1YQvE
- fviKuyZxFkPE7eKUw1mQ3zw4pJEzqR/8GH1h5dSFqTLSBjaQ6rBo3lIG/xNZCZsDKmFy
- 6MlwWjchJiss3/UHfKadiRJMi4Q85QJWm9XjqqzNk/MGdDGbqx/l1reNxY1aYv2C2WER
- 7rSRtOPVPUI4YD8IW8e2PAu20JLzxXAkR7+u1qdg7edXN0WH9eLQkhQhjcfwa0h1XlOc
- 2A3x9eCg/A7x1/JYK2jLkZtrtITlBKdIS2mwldX+LjGfvFo0oobSZZHxOaNPYKyffy34
- UKkg==
+ h=mime-version:user-agent:content-transfer-encoding:content-type
+ :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=3qjo5HElBuRdaoGJU050JPutI0Nt2qO+TTDIbzm6W30=;
+ b=rEkRwUxHZpKiPD3N4UPU5GoT8HKRPkOc7erFZAdkRROmOyXESup1ZHnl9OsQFW86fe
+ Og+wss/K39wuZMa8nzJQ/z1vlGE34GJWa3o1fuAreRt3j6VAGgiAIQpCFuJkHPb2TRZP
+ EFT1M+bBtQ0OXTwly35JZmqUB8CwowmHIEL9+gDdYRPa4JYp+jQt5QllhIdxkap07BzS
+ HrfoUvvMHbQfhfudIHy7E0abwCQFFdyiXvVp3T9O3Lk9tNn52GFWpTCC6IHrd1P0oiqP
+ 6RKywWcq1s26ebco8drz1+/jQVp1lK4kv2Eb2SJX7+lJGLofeIAn4qTZXmTzpUbR0G4u
+ XYag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798056700; x=1798661500;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=IDD+Ie6O+aA7C5RObzklnHwXbkqUhvs+7adeHO/FYe4=;
- b=BI1yjkfSRr+kCL7/uSap+JT3ac54c+zPRBnNTxWiuNpMXiNSXnVrhoJVC7yjOlL2LA
- R/ERL3gd09mXrKc5caHCkeZ3xj4Hw7seJxFOFxJMaG61KZuMUfiSSreCCbSNySkrhuYq
- TJIP7SuE8Ew3Sel5Xh3p5rB5Trv5zyDaVR5WsFuunyV1eg+lKjnE0pfvo9ENHf+egYUX
- J0gZDw4YHDsxkoMA/Mi/I+yoMXmHrWzMtoyeivVT5d6hbfSHqMQ+T9R33Sk+ixRRSd+D
- 1FHW4bDJD5fVL1Cflx9pLOKNw/6C4yrZA4SxPp9majnKAXk8ZSH9NmDYAS715Qiq2TNl
- bDww==
-X-Gm-Message-State: AB4q+uGDqrFIAWOai8rsuLwZ4A2JRxL/6/d/szM2/q5G5ChKNNVbaEji
- 4REY10yU19uFBwIYSTyS8DZK31mTfw2OtRVxZsDC6SsiIb0C2ZwJKFbb84s6F+gIdXdRDMde14u
- bwVqLniSr
-X-Gm-Gg: AZFdTZd2WVac9/Xz3UMcUSjbFuTljeVORDz62UsvkvlkNll5THN5bUPF8Z9V3ZPFQne
- dve4uHbzDheWi+FlbV2KsNvwP+wpEu2mMX5UUikadZrpgzIUUzynY1G1R3tKE6b5HxUfqSoimTm
- BEIvl8fhUG7iLVZ0w5ksznSi65W3ezu24rYZUET4St3TWSDLzfsZ8OimEEDK3nnFk1Gt3f1ksuI
- H5syTVyKZzYwvb1i5BGqe8nzVVt4thi0RlLAIlUcfAV+RoS9v9gkPl6NojBe47WHzVC7orT9ho9
- Cck+Uwp/XVdTXi4+6BuYu3Xlk5IWIXX0AW0nozUfRhhSTLq+pnCzPlqONUWH42HaFEbfvClhSma
- HDfsk5Z36Fd6y17w8UJjoBwKOYSLMSeJE2+RXqjD4BSqHxm0cPDWFEbznYyAUAcuupYXUM7vLUb
- MItWEEy80CuaBMk1zeeCpwvQkxmqEpndC2vvVBv1L97LkqZRKYmB92GRhnTQLvlt0Tg9EpLUB3h
- 9tMqKMY4K21dCZQzSoP0Y9ZLf7aYd119lRPNkQLyjKeDIfS84Hb9N51H8NXO98JwrYgIVy5Y3lr
- 7oUT05pTH2ebrZHH5nA+Qx4dJwobWOACofZLsAwn9Ndl2mKDkgqWf5D/m4dE49zTbwbwdpiAkDu
- 0aZJvdaklKxsa55kiE60fFMJgLLn+WrABOR8E3A==
-X-Received: by 2002:a05:6000:200c:b0:4ef:e7b4:1438 with SMTP id
- ffacd0b85a97d-4effb74f116mr14031554f8f.0.1798056700134; 
- Wed, 23 Dec 2026 12:11:40 -0800 (PST)
-Received: from alex-t14g7.lan
+ d=1e100.net; s=20260707; t=1798056975; x=1798661775;
+ h=mime-version:user-agent:content-transfer-encoding:content-type
+ :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=3qjo5HElBuRdaoGJU050JPutI0Nt2qO+TTDIbzm6W30=;
+ b=sgPZVa8iu/wnrVNiMXcesKUXpSpont+hoMxWHxX01LhdGb1CvNL8Zh1XFfmWWRTClH
+ yQrOaf3FWsLJffBGtewYgb0j7vvJJBDAqbvzinpX7u63wZY4PlNO/rkehmmbxIi4ZycO
+ S7I5gKWoe38SMP0H3eUDf8n/1oe/2n+g6oMVlCBClFzIIvdZsmSGvZLSGMIfuwBFjAqx
+ 9krZ+03UiLGnI3DV4NOQvdPH6MfrUKmEsDapr9fTkR3IDyVmOhQOJR8IvklaETYQFcan
+ mxHflcobwRqn8+bOlBEYu61PS3mQtp3EqCJc3U86a47Z+jsPcmR55IE0P7CxkEEUlrzP
+ kC5g==
+X-Gm-Message-State: AB4q+uFiz2pmGZX1y33mECe42sFdBzO77J3lnH6tLu+0bRw4W0J03kLw
+ 1d6V+6l2YDUGnshKYOcp86CqPPmh0x3+LC9wOi3mDpAkd5wN0/fOt0/1N8p2BOY5l/6ZvqJZyPr
+ mTYCGQiu3
+X-Gm-Gg: AZFdTZfJjkQj+1o70YgPiU2WoazF+L3oqZ7TkcbI0WFM+fY1RLExZ//AC9UxymcupM+
+ WZVUpG4AVepi0RirTzzDjXMuZFJXIUujStfYODghnsT5XNoi9wRZ8cd5++83Sw/cK4uLGkoHdzz
+ i3kq+1kHbW2N24PZrxwtOGRomOBW9V1yAB+4gqVE/8iixCIbvkuA3bsdKH6PIqb+dzJZr8Bi9au
+ SeicNPbplTY6wALKzMM/MQqBdYGvEdSso6nhjtrBbIF09mJTbiUOCFpZ+yvPUOeooW/fKTgo1YL
+ 5Ot2TJVJzxI+dKUMqFEgsjIzy7xw2ZS5w0uvl33bA4wsuIccrI/MyafleW1kGCIrGKjljsqlt6E
+ IeQxSUFtgEnvC6Z3Sj2IbNSzj73q5KGF5ZvK/KnyJxAIRNazVPs+QYnjDa29NLgMOgI9YrGwMSC
+ pvfwVE4lVOdB0vOb/vQuKlIARZR41Cczvkjld9m6fXicbZDGckaQTrNYcABkAMSSF2iu2B39kWG
+ 4zaaY2Ikgbe75+Q/gsHfaHeZ1abG6P7pG1H1qTD7CGBtcauQNPvFfEA0FQhv2rGyGG+BfKhTTRq
+ cA3XO3YbCYk+CfYgFMg36DHakoqXTMaPX/NcK78GuXGU7FwrxwqynZyeXKHX+BIlDFP8L6SJrgG
+ dzjcC/vn31lyXNLb8oL9AphoZkOAYsSP+cOD9UJG3UKDR0iCsdqRfoeZe3n/TIeT/w53Ns7uXwA
+ WnYA==
+X-Received: by 2002:a5d:5d0b:0:b0:4a2:edb3:5d45 with SMTP id
+ ffacd0b85a97d-4effe8b8e27mr12318377f8f.41.1798056975390; 
+ Wed, 23 Dec 2026 12:16:15 -0800 (PST)
+Received: from ?IPv6:2003:cf:5713:9e00:56a8:9d84:6219:f903?
  (p200300cf57139e0056a89d846219f903.dip0.t-ipconnect.de.
  [2003:cf:5713:9e00:56a8:9d84:6219:f903])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4f13ea1423fsm7904060f8f.0.2026.12.23.12.11.39
+ ffacd0b85a97d-4effb00e476sm13077412f8f.41.2026.12.23.12.16.14
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 23 Dec 2026 12:11:39 -0800 (PST)
+ Wed, 23 Dec 2026 12:16:14 -0800 (PST)
+Message-ID: <1607f9506977d007fa43a0b4530d102b8187cc79.camel@amutable.com>
+Subject: Re: [PATCH] hw/nvme: clean aer_reqs on controller reset
 From: Alexander Mikhalitsyn <alex@amutable.com>
 To: qemu-devel@nongnu.org
-Cc: Jesper Devantier <foss@defmacro.it>, qemu-block@nongnu.org,
- =?UTF-8?q?St=C3=A9phane=20Graber?= <stgraber@stgraber.org>,
- Keith Busch <kbusch@kernel.org>, Klaus Jensen <its@irrelevant.dk>,
- Alexander Mikhalitsyn <alex@amutable.com>, qemu-stable@nongnu.org
-Subject: [PATCH] hw/nvme: remove assert on empty or full CQ after
- nvme_post_cqes
-Date: Wed, 23 Dec 2026 21:11:38 +0100
-Message-ID: <20261223201138.195023-1-alex@amutable.com>
-X-Mailer: git-send-email 2.47.3
+Cc: Keith Busch <kbusch@kernel.org>, Jesper Devantier <foss@defmacro.it>, 
+ =?ISO-8859-1?Q?St=E9phane?= Graber	 <stgraber@stgraber.org>,
+ qemu-block@nongnu.org, Klaus Jensen <its@irrelevant.dk>, 
+ qemu-stable@nongnu.org
+Date: Wed, 23 Dec 2026 21:16:14 +0100
+In-Reply-To: <20261223184334.176298-1-alex@amutable.com>
+References: <20261223184334.176298-1-alex@amutable.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::42d;
- envelope-from=alex@amutable.com; helo=mail-wr1-x42d.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::42f;
+ envelope-from=alex@amutable.com; helo=mail-wr1-x42f.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
 X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -100,55 +105,66 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-For some reason I assumed that after nvme_post_cqes() we can get
-either:
-- completely empty cq->req_list (all CQEs were written to guest's
-                                 memory)
-- non-empty cq->req_list with nvme_cq_full(cq)
+On Wed, 2026-12-23 at 19:43 +0100, Alexander Mikhalitsyn wrote:
+> We should clean n->aer_reqs upon NVMe controller reset, because
+> at this point SQ/CQs are freed and n->aer_reqs contains a bunch
+> of invalid pointers to NvmeRequest objects.
+>=20
+> This wasn't a problem, until I've added a migration code, now
+> when restore is issued on a machine with non-clean state, migration
+> code fails with assertion:
+> vmstate.c:312: vmstate_load_next: Assertion '!auto_alloc || *pptr =3D=3D
+> NULL' failed
+>=20
+> While at it, I've also added a trivial change to ensure consistency
+> between number of elements in n->aer_queue and n->aer_queued counter.
+>=20
+> Cc: qemu-stable@nongnu.org
 
-This is not correct. In fact, after nvme_post_cqes() run, some
-cq->req_list entries can be left (if pci_dma_write() fails).
+Oh, I forgot:
 
-Let's correct my comment and also remove that assertion.
-
-Cc: qemu-stable@nongnu.org
 Fixes: 9d378cab537d ("hw/nvme: add basic live migration support")
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5164
-Signed-off-by: Alexander Mikhalitsyn <alex@amutable.com>
----
- hw/nvme/ctrl.c | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/hw/nvme/ctrl.c b/hw/nvme/ctrl.c
-index 5755aad1fa..386e41384a 100644
---- a/hw/nvme/ctrl.c
-+++ b/hw/nvme/ctrl.c
-@@ -10341,7 +10341,7 @@ static bool nvme_ctrl_pre_save(void *opaque, Error **errp)
-         }
- 
-         qemu_bh_cancel(cq->bh);
--        /* this should empty cq->req_list unless CQ is full */
-+        /* try to empty cq->req_list */
-         nvme_post_cqes(cq);
- 
-         trace_pci_nvme_pre_save_cq_req_check(n, i,
-@@ -10350,8 +10350,6 @@ static bool nvme_ctrl_pre_save(void *opaque, Error **errp)
-         if (!QTAILQ_EMPTY(&cq->req_list)) {
-             NvmeRequest *req;
- 
--            assert(nvme_cq_full(cq));
--
-             QTAILQ_FOREACH(req, &cq->req_list, entry) {
-                 trace_pci_nvme_pre_save_cq_unposted_cqe(
-                                             n, i, nvme_cid(req),
--- 
-2.47.3
-
+> Related: https://gitlab.com/qemu-project/qemu/-/work_items/5197
+> Signed-off-by: Alexander Mikhalitsyn <alex@amutable.com>
+> ---
+> =C2=A0hw/nvme/ctrl.c | 4 +++-
+> =C2=A01 file changed, 3 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/hw/nvme/ctrl.c b/hw/nvme/ctrl.c
+> index 5755aad1fa..2dcad507c7 100644
+> --- a/hw/nvme/ctrl.c
+> +++ b/hw/nvme/ctrl.c
+> @@ -8129,6 +8129,7 @@ static void nvme_ctrl_reset(NvmeCtrl *n,
+> NvmeResetType rst)
+> =C2=A0=C2=A0=C2=A0=C2=A0 while (!QTAILQ_EMPTY(&n->aer_queue)) {
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 NvmeAsyncEvent *event =
+=3D QTAILQ_FIRST(&n->aer_queue);
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 QTAILQ_REMOVE(&n->aer_qu=
+eue, event, entry);
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 n->aer_queued--;
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 g_free(event);
+> =C2=A0=C2=A0=C2=A0=C2=A0 }
+> =C2=A0
+> @@ -8145,8 +8146,9 @@ static void nvme_ctrl_reset(NvmeCtrl *n,
+> NvmeResetType rst)
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
+> =C2=A0=C2=A0=C2=A0=C2=A0 }
+> =C2=A0
+> -=C2=A0=C2=A0=C2=A0 n->aer_queued =3D 0;
+> +=C2=A0=C2=A0=C2=A0 assert(n->aer_queued =3D=3D 0);
+> =C2=A0=C2=A0=C2=A0=C2=A0 n->aer_mask =3D 0;
+> +=C2=A0=C2=A0=C2=A0 memset(n->aer_reqs, 0, sizeof(NvmeRequest *) * (n->pa=
+rams.aerl +
+> 1));
+> =C2=A0=C2=A0=C2=A0=C2=A0 n->outstanding_aers =3D 0;
+> =C2=A0=C2=A0=C2=A0=C2=A0 n->qs_created =3D false;
+> =C2=A0
 
