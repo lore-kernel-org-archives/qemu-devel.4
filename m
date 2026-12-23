@@ -1,99 +1,100 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EACFE606A31A
-	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 17:08:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C75C5606A31A
+	for <qemu-devel@archiver.kernel.org>; Wed, 23 Dec 2026 17:08:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W0g4n/R8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rEsMAnkq
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgPmc-0007OO-Di; Wed, 23 Dec 2026 12:05:46 -0500
+	id 1xgPl2-0005ES-9P; Wed, 23 Dec 2026 12:04:08 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xgPjB-0003wm-1g
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 12:02:13 -0500
-Received: from mail-ot1-x333.google.com ([2607:f8b0:4864:20::333])
+ id 1xgPj1-0003qA-7o
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 12:02:03 -0500
+Received: from mail-oi1-x233.google.com ([2607:f8b0:4864:20::233])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xgPj8-0006Rq-KA
- for qemu-devel@nongnu.org; Wed, 23 Dec 2026 12:02:12 -0500
-Received: by mail-ot1-x333.google.com with SMTP id
- 46e09a7af769-866259bd6eeso1398476a34.0
- for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 09:02:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798045329; cv=none;
+ id 1xgPit-0005C2-A7
+ for qemu-devel@nongnu.org; Wed, 23 Dec 2026 12:01:57 -0500
+Received: by mail-oi1-x233.google.com with SMTP id
+ 5614622812f47-4e4a4d77e5bso1364710b6e.0
+ for <qemu-devel@nongnu.org>; Wed, 23 Dec 2026 09:01:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798045314; cv=none;
  d=google.com; s=arc-20260327;
- b=XaPRV/HnsePOuoNKxw85qu7mVYASPbOBDc8aG6EMlLeDPvEsMSdxH1eNtuCuE2YSeh
- vHdgTUC+RP4G5sM5mOzNVM2Ez6hhPewgijTTwX8e6+ih39SXF5atqmwXwpeHTi610hGs
- D8LHUH+H3kgm3ZiIMn3gks8iZHDbcC00RAwT5eWTGdjXhRF2X6ilTqZLOo9bY3HywVxF
- lLxFFYCEg79jRFJH8XvFg3Yor1x5qsEjZijWHatQWNF/jqgyskbhXLGYZxG9wwZjWq2F
- nLeO2o6OfLlzXfaoViY9HeSd7+2Z1hMTQLTz/uW3YcCWFMfWCYmCkym6lYMQQ+nmbYHg
- G3DQ==
+ b=QFnxMtD8FR/VtubNMkJ56ggiWKcAXHwVznqOPnFcAEs3xw6jhUCc8bUanNn2z1Qy6j
+ H9ia4X5F4ditZexoNQxef9/AAJ9MVrxO0RkdaONZ4HbxKS1Av6QuG5T2dn35g2JuAAgi
+ 5NjkZQgrjUSC/+RmvH4dWYHHVwxXb0i1SKiSVfeUxr0mFc0SW+6t+wU/h8CVW2ZfvchB
+ UR+uN/wCHWzPdFXToUx8N8leblFrAuL6GOI/au4XtfceZQzQC5RMDgbWs20U9o+xSVjV
+ Vo8PfgtzU3mVxxfTVIOCPVQYC1IBi+JmvnFuMsw/q5L+Ywq5+/Qx6ducy7sr1GBfoh5p
+ fMYg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
- bh=PFSvoaTtHr2Giqxt/7WTf+z+0q+u7INwRaSf3fyj7zM=;
+ bh=Q9/ZIWdN7psHI0IOU8XeZCOS+8QVWwxNZhNQVzNMH2w=;
  fh=/lSRyL5j7O2mVhz9wwvRMq4ZREHqRMk9c2qbr85O+TI=;
- b=dwU6yi+HgaNRTfPlv+VSvU66g2CpmIIATlvezFd3AHKnO1LoDgjNyelhrX5xc6L500
- n9ZXtgUfbhmhw4s41QzyY/OxVHjpI3+Frzi94Fynfc5+ixzurbwpNOMltzcRG5rsqGCM
- JKTYbtr6zfywNf2rrtOgff6vc67cbCf/R8QKPFx4dkGXq+to56U1hAWrigZxyrwjd9/I
- tsKCwgzJBZCbr8xbSDIqOy8KWzAO8qiGNjTlS2nOS8ilhD73VmTvpB0wkxSwgQyxh1f5
- 5k0a3DJt/H3MOnavB3EQPvCVJnqmMCM9X4YTxzvGHfLiYLuXlb+B9MFEJBSW1uw73Uup
- /lwQ==; darn=nongnu.org
+ b=DsksXEKz7NviUQnvVIvjAgN1Ve/X402s72pjY2kF22NsBl+kC9VNRYbs4EYRf7xuqN
+ 6tD6otc7UZnf8f1Qm2eQ/KMzSFGSk2atImDXH2pZ9X0Wzp2EzhCtCrTGchOovwJsWiA9
+ Adn919P/h2hIU3+keqHCBIso4YhhyGNQknQ6T8GM6mUjeASZ0eQb4wmQ9xP2ywvEbbsF
+ gDDCsMMEq99DdIFqR0NCMmLJjltfTHryFTlq5CJltd++uvmkhZTAbvg87uWIMJ5nxtAL
+ Y1SmQ6ty+G/RKYaP5oMl9N4fBo4rkarNKitRM0LoaggMWJ6Orkv03n1djkDQuxJd30w5
+ 84yg==; darn=nongnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798045329; x=1798650129; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1798045314; x=1798650114; darn=nongnu.org;
  h=content-type:cc:to:subject:message-id:date:from:mime-version:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=PFSvoaTtHr2Giqxt/7WTf+z+0q+u7INwRaSf3fyj7zM=;
- b=W0g4n/R803luaCfzqEykb+ps0cTUCRtDeS6FW1laBgp+rHxQVRDIIpATBNpughgRmk
- hhK49Cf27g7GzLLafyfUxUVHXuEWYd/Y1uAWBC4sDatGJjcO4dEyHT0hBcP39+orG0tn
- L36AjhHMPYzdOHKh2wnjp0OYuVUR7FTMVmHHi8kErjNfQ7SmEoVqpDwaLdVPucxEeoZc
- 0S+01sCcic5gz4IFD8GLxHfaH/eWaWFC8JWPVdw2DyWcZ9NXpX2KdgjlHVy9jkDs350q
- yevnoQWJKg35vm7vp22C4p94JCpR1/Y8+KrFaRnaVKoTwvT1i81q0nFf2gSWEJ7E1aMy
- V6Wg==
+ bh=Q9/ZIWdN7psHI0IOU8XeZCOS+8QVWwxNZhNQVzNMH2w=;
+ b=rEsMAnkqgEWRNHBr0WPEGtEBQRULZ6XnJdUhIqwBihoRQ0jjzoIcSi8hUP7QZqLwWj
+ 7q9QrMW6A38sRf+zQi8IujcAb/RWwAPvrRovYYr5tErkdNq1+S+NVHpg9FinAlCKcRej
+ gGA/t1TfqyfU0072PePzAkm7MjjAabHQ2h0Jj0Scuh3dny/u/CbVl1N1JiTkuCW2/78z
+ VizbLIFOLNhGfhFxfB7rlF6GXpzk68wDzqL5es7e34VDFMd0n4mo+AtFR/sLWB1PMMFO
+ twdLceCDK30w1yaWqHHFSl6QFZV04ovS6tAbyIIRxj6uJwGpiFIXzIYfoLzWCG6AWJXe
+ pHAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798045329; x=1798650129;
+ d=1e100.net; s=20260707; t=1798045314; x=1798650114;
  h=content-type:cc:to:subject:message-id:date:from:mime-version
  :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=PFSvoaTtHr2Giqxt/7WTf+z+0q+u7INwRaSf3fyj7zM=;
- b=OfDIodZYqpAv2vS+iJjQhlNPi4xBhjVTBcx5ry7nUmMB7QSeD/QjMIDTd4Ofg9UDdR
- r/B90y2pM5wwC/coHk8BotzmwaQQS35NdC1RPKSN0MIQGhU9fd1JW2tV7qncVpa3FwLe
- AvaAxK3rI3J8qQJEDjzQMgPrMT+HtC5U4VS6+ynIb4BHjIfojmPNzeN+6Hx15eugGJET
- HRiqUIhUTSHePd2A5f1lTsu2Hfc7R8BB5DjtEx6ExfxAjGerbNo61SdJ0uJ/Z+WBIFq3
- +uQw99QvMZIA+ibh/QRUQNRcI4nxsdPAkwByJPZPANUg2+JPLnjnJA229N8dbMIIEbGG
- dbBA==
-X-Gm-Message-State: AB4q+uFF8hYq2/yWQypyA0xVva5y//s0ameDLm8uaVUe8eW659Z2nYx1
- 0U7zMLlO4WfQhKERHikLQq3m1D+2ZijJass9N+lvRmm2gbLv+vIP4iWTrZLV2GN9IIL9oazRLnU
- dUwThX8+usnyY/GcB3PqLBN5mOyRf/GA+1BQr
-X-Gm-Gg: AZFdTZeVZOHBGPoHWMf41FwtfuhrBPQbySdUe9Kzi+60gQBbA4JZgTT75jQ+pdgmwDj
- sIuScy3S6qqEZ/4cInsEcwvQBIdnBjf6hIZeT7rrcekOa+8MAPcAFT5yPDJCEKULqIJESyYeGKG
- Aqey3utoxutlsK4JXZVtFxUD8ltOU5q2YKj450EU5mWhLAeybdwBgPqW6yuwjwG/9lOofAj73C/
- NkZiPKHX+26NKiiZmtYtfEC6lCEjk2ePoBojO95e63AQ/NAK68Ov5rNz/b+KVMpb+SGdmDi+EEr
- qO3gEEYQw7U55CnvEIsDOuw3VJO5CqYjG6HmiVfpEzDdjjCtVHsOgKT124o2w+yioAhy5kVVz9+
- JTDm0txcBEZGUczCqgGeVxY4EdcSOzVxakXuU/6ABge22sexaamoh8YAsbp4=
-X-Received: by 2002:a05:6808:4f23:b0:57f:5bae:3ca0 with SMTP id
- 5614622812f47-589a2a29c4fmr4519773b6e.21.1798045329144; Wed, 23 Dec 2026
- 09:02:09 -0800 (PST)
+ bh=Q9/ZIWdN7psHI0IOU8XeZCOS+8QVWwxNZhNQVzNMH2w=;
+ b=HJkwOIXrAA7R5uaXix+RBxXXDjw69fcW1AbYw9eEEKoRN3R9ok9j3CZPaYGaceDuJg
+ Gsj73XD9GRC35Z3/OUC4g+5xsQqeA8FQmFo4J92x8o4gn5U+hxMfFsVvZPQ9g7kJHFUj
+ +ygMiLbKgp9MmVItuduChEfM+2u0zukgAbFrG5LURJeOZkgcCYdPv3jxrHCPB809D9L+
+ 1c3AdgO1c3/UEXhAhHWigKvg3EjWUVw11byeVNUrdVcRiJvPLvwcWGWWCF2sEzJdvxQh
+ 8ehgxUVeVx3ou9BfZDWcbDgiZoP561bP3MXTbAacdbFkSxFfu3Oq5HOUwSRuXJtRaTpp
+ 3zrQ==
+X-Gm-Message-State: AB4q+uGeqrM1LNH0VvrZHzobAbbzGZRuxYFJmF8wC5Jh4kEHd4JgrvWk
+ 9olCGtp3MeUiTp5cJxIGjzlJE2hZ1i2AcA+BQgIrFZzyAfUHPnCqBYsk2kNu5SKy2S4WVrw/7Cs
+ B3fNNWWpJYSkKUDP4Vt6ZD0WDkEOcj0MosOxx
+X-Gm-Gg: AZFdTZcm6208D8OKTx1nSwYv+CeVUzonImjBXYbtt1bd6qqJtWO6zbvAuM45KIXzMRo
+ g4Wfbdef+OPyw5w1ppQ/ods9sR9CFYh7GiwsQHmMW7KHDYPINVSLbdXQJeWK4qG7Fya9ouuy1N5
+ KsozvugJdotcRnww5rFF2nwBDX7VHhqknG8iNTYwmE5i/xecoDPX+dSZR8uGXdTucsfg9rX/UxE
+ 72EK9HcxJGCXsotFc4Wr4Rg/rV7lvcD9LCpk3JtpiNoIoWX/FyzAu2rTtyub54SW+4gyGofZl/s
+ seGGs3QTtDsVSw2VyQvzxkRW/mm70fvKRb7ggXF89wrEvfNirRdNDZRJpCQz7dNH51w7ZLmZ8Xm
+ YJvcFyJUpsu5fLxA5hElrUKDQWPpuBZeX6VFkRXtmakG90NKkaZukoDCjH9s5KYYUIeqNHE2lV1
+ lpB0Bm
+X-Received: by 2002:a05:6808:2f18:b0:571:a186:d69c with SMTP id
+ 5614622812f47-589a04985b5mr4307543b6e.3.1798045313822; Wed, 23 Dec 2026
+ 09:01:53 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 From: TAKANO Mitsuhiro <takano32@gmail.com>
-Date: Thu, 24 Dec 2026 02:01:57 +0900
-X-Gm-Features: Aa3M54pnzc3XQY3dOsbhMV6jekd4S_SiGRPOgaTi6E3e7CGvrY0APvoYXZdFliM
-Message-ID: <CAG8L8SpcaXjtOiJc=k7vfgwmz791zW+w=D0JhkSTE3ArfnWEMQ@mail.gmail.com>
-Subject: [PATCH 10/12] linux-user: allocate the pollfd array of poll/ppoll on
- the heap
+Date: Thu, 24 Dec 2026 02:01:40 +0900
+X-Gm-Features: Aa3M54owWWVYPRa133G06H5FMLeXKzUiZ96VOcCMOO5VqZFzs3i9uzAWJizNaIc
+Message-ID: <CAG8L8Sre5Lr8OF+HraiEv7UVaV83dXJOX0q5n2XtH4zkD_itDQ@mail.gmail.com>
+Subject: [PATCH 06/12] linux-user: limit msg_namelen to a sockaddr_storage in
+ sendmsg/recvmsg
 To: qemu-devel@nongnu.org
 Cc: Helge Deller <deller@gmx.de>, Laurent Vivier <laurent@vivier.eu>, 
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  =?UTF-8?B?QWxleCBCZW5uw6ll?= <alex.bennee@linaro.org>, 
  Richard Henderson <richard.henderson@linaro.org>,
  Michael Tokarev <mjt@tls.msk.ru>, qemu-stable@nongnu.org
-Content-Type: multipart/alternative; boundary="00000000000022411a0663500d2d"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::333;
- envelope-from=takano32@gmail.com; helo=mail-ot1-x333.google.com
+Content-Type: multipart/alternative; boundary="0000000000003875c40663500ca4"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::233;
+ envelope-from=takano32@gmail.com; helo=mail-oi1-x233.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -121,217 +122,174 @@ X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---00000000000022411a0663500d2d
+--0000000000003875c40663500ca4
 Content-Type: text/plain; charset="UTF-8"
 
-do_ppoll() allocates nfds struct pollfd on the stack, so a large nfds
-crashes QEMU instead of returning EINVAL from the host poll() when it
-is above RLIMIT_NOFILE.  Allocate the array with g_try_new() instead,
-and fail with ENOMEM if that fails.
+do_sendrecvmsg_locked() allocates msg_namelen bytes on the stack, so
+a large msg_namelen crashes QEMU.  The kernel returns EINVAL for a
+negative length and otherwise cuts it down to the size of struct
+sockaddr_storage in __copy_msghdr(); do the same.
 
-Michael Tokarev posted a broader rewrite of do_ppoll() that also
-removes this alloca() in 2023; it was not merged.
-
-Cc: Michael Tokarev <mjt@tls.msk.ru>
 AI-used-for: code, tests
 Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 ---
- linux-user/syscall.c                      |  9 ++++++---
- tests/tcg/multiarch/linux/linux-big-len.c | 17 +++++++++++++++++
- 2 files changed, 23 insertions(+), 3 deletions(-)
+ linux-user/syscall.c                         |  7 +++++++
+ tests/tcg/multiarch/linux/linux-socket-len.c | 22 ++++++++++++++++++++
+ 2 files changed, 29 insertions(+)
 
 diff --git a/linux-user/syscall.c b/linux-user/syscall.c
-index 9f3f89897f..5542c40bc0 100644
+index 6161413585..9cb156f6ce 100644
 --- a/linux-user/syscall.c
 +++ b/linux-user/syscall.c
-@@ -1546,11 +1546,10 @@ static abi_long do_ppoll(abi_long arg1, abi_long
-arg2, abi_long arg3,
- {
-     struct target_pollfd *target_pfd;
-     unsigned int nfds = arg2;
--    struct pollfd *pfd;
-+    g_autofree struct pollfd *pfd = NULL;
-     unsigned int i;
-     abi_long ret;
+@@ -3352,6 +3352,13 @@ static abi_long do_sendrecvmsg_locked(int fd, struct
+target_msghdr *msgp,
 
--    pfd = NULL;
-     target_pfd = NULL;
-     if (nfds) {
-         if (nfds > (INT_MAX / sizeof(struct target_pollfd))) {
-@@ -1562,7 +1561,11 @@ static abi_long do_ppoll(abi_long arg1, abi_long
-arg2, abi_long arg3,
-             return -TARGET_EFAULT;
-         }
-
--        pfd = alloca(sizeof(struct pollfd) * nfds);
-+        pfd = g_try_new(struct pollfd, nfds);
-+        if (!pfd) {
-+            unlock_user(target_pfd, arg1, 0);
-+            return -TARGET_ENOMEM;
+     if (msgp->msg_name) {
+         msg.msg_namelen = tswap32(msgp->msg_namelen);
++        if ((int)msg.msg_namelen < 0) {
++            ret = -TARGET_EINVAL;
++            goto out2;
 +        }
-         for (i = 0; i < nfds; i++) {
-             pfd[i].fd = tswap32(target_pfd[i].fd);
-             pfd[i].events = tswap16(target_pfd[i].events);
-diff --git a/tests/tcg/multiarch/linux/linux-big-len.c
-b/tests/tcg/multiarch/linux/linux-big-len.c
-index b8f6190b3b..c44c7442d9 100644
---- a/tests/tcg/multiarch/linux/linux-big-len.c
-+++ b/tests/tcg/multiarch/linux/linux-big-len.c
-@@ -7,9 +7,11 @@
- #define _GNU_SOURCE
- #include <assert.h>
- #include <errno.h>
-+#include <poll.h>
- #include <sched.h>
- #include <stdlib.h>
- #include <sys/mman.h>
-+#include <sys/resource.h>
- #include <sys/socket.h>
- #include <unistd.h>
-
-@@ -40,6 +42,20 @@ static void test_affinity_len(void *buf)
-     assert(sched_setaffinity(0, BIG_LEN, buf) == 0);
++        /* Like the kernel, ignore any bytes past a sockaddr_storage. */
++        msg.msg_namelen = MIN(msg.msg_namelen,
++                              sizeof(struct sockaddr_storage));
+         msg.msg_name = alloca(msg.msg_namelen+1);
+         ret = target_to_host_sockaddr(fd, msg.msg_name,
+                                       tswapal(msgp->msg_name),
+diff --git a/tests/tcg/multiarch/linux/linux-socket-len.c
+b/tests/tcg/multiarch/linux/linux-socket-len.c
+index adf065bac6..fac934ff4c 100644
+--- a/tests/tcg/multiarch/linux/linux-socket-len.c
++++ b/tests/tcg/multiarch/linux/linux-socket-len.c
+@@ -28,12 +28,34 @@ static void test_addr_len(int fd)
+     assert(errno == EINVAL);
  }
 
-+static void test_poll_nfds(void *buf)
++static void test_msg_namelen(int fd)
 +{
-+    struct rlimit rl;
++    struct sockaddr_un addr;
++    struct iovec iov = { .iov_base = "x", .iov_len = 1 };
++    struct msghdr msg = {
++        .msg_name = &addr,
++        .msg_namelen = BIG_LEN,
++        .msg_iov = &iov,
++        .msg_iovlen = 1,
++    };
 +
-+    /* The kernel rejects more fds than RLIMIT_NOFILE. */
-+    assert(getrlimit(RLIMIT_NOFILE, &rl) == 0);
-+    if (rl.rlim_cur > 1024) {
-+        rl.rlim_cur = 1024;
-+        assert(setrlimit(RLIMIT_NOFILE, &rl) == 0);
-+    }
-+    assert(poll(buf, BIG_LEN / sizeof(struct pollfd), 0) == -1);
++    /*
++     * The kernel cuts the length down to a sockaddr_storage, which is
++     * still too long for a sockaddr_un.
++     */
++    memset(&addr, 0, sizeof(addr));
++    addr.sun_family = AF_UNIX;
++    assert(sendmsg(fd, &msg, MSG_DONTWAIT) == -1);
 +    assert(errno == EINVAL);
 +}
 +
  int main(void)
  {
-     void *buf;
-@@ -49,5 +65,6 @@ int main(void)
-     assert(buf != MAP_FAILED);
-     test_sockaddr_len(buf);
-     test_affinity_len(buf);
-+    test_poll_nfds(buf);
+     int sv[2];
+
+     assert(socketpair(AF_UNIX, SOCK_DGRAM, 0, sv) == 0);
+     test_addr_len(sv[0]);
++    test_msg_namelen(sv[0]);
+     close(sv[0]);
+     close(sv[1]);
      return EXIT_SUCCESS;
- }
 
 TAKANO Mitsuhiro <takano32@gmail.com>
 
---00000000000022411a0663500d2d
+--0000000000003875c40663500ca4
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"auto">do_ppoll() allocates nfds struct pollfd on the stack, so =
-a large nfds<br>
-crashes QEMU instead of returning EINVAL from the host poll() when it<br>
-is above RLIMIT_NOFILE.=C2=A0 Allocate the array with g_try_new() instead,<=
-br>
-and fail with ENOMEM if that fails.<br>
+<div dir=3D"auto">do_sendrecvmsg_locked() allocates msg_namelen bytes on th=
+e stack, so<br>
+a large msg_namelen crashes QEMU.=C2=A0 The kernel returns EINVAL for a<br>
+negative length and otherwise cuts it down to the size of struct<br>
+sockaddr_storage in __copy_msghdr(); do the same.<br>
 <br>
-Michael Tokarev posted a broader rewrite of do_ppoll() that also<br>
-removes this alloca() in 2023; it was not merged.<br>
-<br>
-Cc: Michael Tokarev &lt;<a href=3D"mailto:mjt@tls.msk.ru" target=3D"_blank"=
- rel=3D"noreferrer">mjt@tls.msk.ru</a>&gt;<br>
 AI-used-for: code, tests<br>
 Signed-off-by: TAKANO Mitsuhiro &lt;<a href=3D"mailto:takano32@gmail.com" t=
 arget=3D"_blank" rel=3D"noreferrer">takano32@gmail.com</a>&gt;<br>
 ---<br>
 =C2=A0linux-user/syscall.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 |=C2=A0 9 ++++++---<br>
-=C2=A0tests/tcg/multiarch/linux/linux-big-len.c | 17 +++++++++++++++++<br>
-=C2=A02 files changed, 23 insertions(+), 3 deletions(-)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0|=C2=A0 7 +++++++<br>
+=C2=A0tests/tcg/multiarch/linux/linux-socket-len.c | 22 +++++++++++++++++++=
++<br>
+=C2=A02 files changed, 29 insertions(+)<br>
 <br>
 diff --git a/linux-user/syscall.c b/linux-user/syscall.c<br>
-index 9f3f89897f..5542c40bc0 100644<br>
+index 6161413585..9cb156f6ce 100644<br>
 --- a/linux-user/syscall.c<br>
 +++ b/linux-user/syscall.c<br>
-@@ -1546,11 +1546,10 @@ static abi_long do_ppoll(abi_long arg1, abi_long ar=
-g2, abi_long arg3,<br>
-=C2=A0{<br>
-=C2=A0 =C2=A0 =C2=A0struct target_pollfd *target_pfd;<br>
-=C2=A0 =C2=A0 =C2=A0unsigned int nfds =3D arg2;<br>
--=C2=A0 =C2=A0 struct pollfd *pfd;<br>
-+=C2=A0 =C2=A0 g_autofree struct pollfd *pfd =3D NULL;<br>
-=C2=A0 =C2=A0 =C2=A0unsigned int i;<br>
-=C2=A0 =C2=A0 =C2=A0abi_long ret;<br>
+@@ -3352,6 +3352,13 @@ static abi_long do_sendrecvmsg_locked(int fd, struct=
+ target_msghdr *msgp,<br>
 <br>
--=C2=A0 =C2=A0 pfd =3D NULL;<br>
-=C2=A0 =C2=A0 =C2=A0target_pfd =3D NULL;<br>
-=C2=A0 =C2=A0 =C2=A0if (nfds) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (nfds &gt; (INT_MAX / sizeof(struct ta=
-rget_pollfd))) {<br>
-@@ -1562,7 +1561,11 @@ static abi_long do_ppoll(abi_long arg1, abi_long arg=
-2, abi_long arg3,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return -TARGET_EFAULT;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
-<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 pfd =3D alloca(sizeof(struct pollfd) * nfds);<=
-br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 pfd =3D g_try_new(struct pollfd, nfds);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!pfd) {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 unlock_user(target_pfd, arg1, 0)=
-;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -TARGET_ENOMEM;<br>
+=C2=A0 =C2=A0 =C2=A0if (msgp-&gt;msg_name) {<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0msg.msg_namelen =3D tswap32(msgp-&gt;msg_=
+namelen);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 if ((int)msg.msg_namelen &lt; 0) {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 ret =3D -TARGET_EINVAL;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 goto out2;<br>
 +=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0for (i =3D 0; i &lt; nfds; i++) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0pfd[i].fd =3D tswap32(targe=
-t_pfd[i].fd);<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0pfd[i].events =3D tswap16(t=
-arget_pfd[i].events);<br>
-diff --git a/tests/tcg/multiarch/linux/linux-big-len.c b/tests/tcg/multiarc=
-h/linux/linux-big-len.c<br>
-index b8f6190b3b..c44c7442d9 100644<br>
---- a/tests/tcg/multiarch/linux/linux-big-len.c<br>
-+++ b/tests/tcg/multiarch/linux/linux-big-len.c<br>
-@@ -7,9 +7,11 @@<br>
-=C2=A0#define _GNU_SOURCE<br>
-=C2=A0#include &lt;assert.h&gt;<br>
-=C2=A0#include &lt;errno.h&gt;<br>
-+#include &lt;poll.h&gt;<br>
-=C2=A0#include &lt;sched.h&gt;<br>
-=C2=A0#include &lt;stdlib.h&gt;<br>
-=C2=A0#include &lt;sys/mman.h&gt;<br>
-+#include &lt;sys/resource.h&gt;<br>
-=C2=A0#include &lt;sys/socket.h&gt;<br>
-=C2=A0#include &lt;unistd.h&gt;<br>
-<br>
-@@ -40,6 +42,20 @@ static void test_affinity_len(void *buf)<br>
-=C2=A0 =C2=A0 =C2=A0assert(sched_setaffinity(0, BIG_LEN, buf) =3D=3D 0);<br=
->
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 /* Like the kernel, ignore any bytes past a so=
+ckaddr_storage. */<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 msg.msg_namelen =3D MIN(msg.msg_namelen,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 sizeof(struct sockaddr_storage));<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0msg.msg_name =3D alloca(msg.msg_namelen+1=
+);<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0ret =3D target_to_host_sockaddr(fd, msg.m=
+sg_name,<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0tswapal(m=
+sgp-&gt;msg_name),<br>
+diff --git a/tests/tcg/multiarch/linux/linux-socket-len.c b/tests/tcg/multi=
+arch/linux/linux-socket-len.c<br>
+index adf065bac6..fac934ff4c 100644<br>
+--- a/tests/tcg/multiarch/linux/linux-socket-len.c<br>
++++ b/tests/tcg/multiarch/linux/linux-socket-len.c<br>
+@@ -28,12 +28,34 @@ static void test_addr_len(int fd)<br>
+=C2=A0 =C2=A0 =C2=A0assert(errno =3D=3D EINVAL);<br>
 =C2=A0}<br>
 <br>
-+static void test_poll_nfds(void *buf)<br>
++static void test_msg_namelen(int fd)<br>
 +{<br>
-+=C2=A0 =C2=A0 struct rlimit rl;<br>
++=C2=A0 =C2=A0 struct sockaddr_un addr;<br>
++=C2=A0 =C2=A0 struct iovec iov =3D { .iov_base =3D &quot;x&quot;, .iov_len=
+ =3D 1 };<br>
++=C2=A0 =C2=A0 struct msghdr msg =3D {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 .msg_name =3D &amp;addr,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 .msg_namelen =3D BIG_LEN,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 .msg_iov =3D &amp;iov,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 .msg_iovlen =3D 1,<br>
++=C2=A0 =C2=A0 };<br>
 +<br>
-+=C2=A0 =C2=A0 /* The kernel rejects more fds than RLIMIT_NOFILE. */<br>
-+=C2=A0 =C2=A0 assert(getrlimit(RLIMIT_NOFILE, &amp;rl) =3D=3D 0);<br>
-+=C2=A0 =C2=A0 if (rl.rlim_cur &gt; 1024) {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 rl.rlim_cur =3D 1024;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 assert(setrlimit(RLIMIT_NOFILE, &amp;rl) =3D=
-=3D 0);<br>
-+=C2=A0 =C2=A0 }<br>
-+=C2=A0 =C2=A0 assert(poll(buf, BIG_LEN / sizeof(struct pollfd), 0) =3D=3D =
--1);<br>
++=C2=A0 =C2=A0 /*<br>
++=C2=A0 =C2=A0 =C2=A0* The kernel cuts the length down to a sockaddr_storag=
+e, which is<br>
++=C2=A0 =C2=A0 =C2=A0* still too long for a sockaddr_un.<br>
++=C2=A0 =C2=A0 =C2=A0*/<br>
++=C2=A0 =C2=A0 memset(&amp;addr, 0, sizeof(addr));<br>
++=C2=A0 =C2=A0 addr.sun_family =3D AF_UNIX;<br>
++=C2=A0 =C2=A0 assert(sendmsg(fd, &amp;msg, MSG_DONTWAIT) =3D=3D -1);<br>
 +=C2=A0 =C2=A0 assert(errno =3D=3D EINVAL);<br>
 +}<br>
 +<br>
 =C2=A0int main(void)<br>
 =C2=A0{<br>
-=C2=A0 =C2=A0 =C2=A0void *buf;<br>
-@@ -49,5 +65,6 @@ int main(void)<br>
-=C2=A0 =C2=A0 =C2=A0assert(buf !=3D MAP_FAILED);<br>
-=C2=A0 =C2=A0 =C2=A0test_sockaddr_len(buf);<br>
-=C2=A0 =C2=A0 =C2=A0test_affinity_len(buf);<br>
-+=C2=A0 =C2=A0 test_poll_nfds(buf);<br>
-=C2=A0 =C2=A0 =C2=A0return EXIT_SUCCESS;<br>
-=C2=A0}<br><br><div data-smartmail=3D"gmail_signature">TAKANO Mitsuhiro &lt=
-;<a href=3D"mailto:takano32@gmail.com" target=3D"_blank">takano32@gmail.com=
-</a>&gt;</div></div>
+=C2=A0 =C2=A0 =C2=A0int sv[2];<br>
+<br>
+=C2=A0 =C2=A0 =C2=A0assert(socketpair(AF_UNIX, SOCK_DGRAM, 0, sv) =3D=3D 0)=
+;<br>
+=C2=A0 =C2=A0 =C2=A0test_addr_len(sv[0]);<br>
++=C2=A0 =C2=A0 test_msg_namelen(sv[0]);<br>
+=C2=A0 =C2=A0 =C2=A0close(sv[0]);<br>
+=C2=A0 =C2=A0 =C2=A0close(sv[1]);<br>
+=C2=A0 =C2=A0 =C2=A0return EXIT_SUCCESS;<br><br><div data-smartmail=3D"gmai=
+l_signature">TAKANO Mitsuhiro &lt;<a href=3D"mailto:takano32@gmail.com" tar=
+get=3D"_blank">takano32@gmail.com</a>&gt;</div></div>
 
---00000000000022411a0663500d2d--
+--0000000000003875c40663500ca4--
 
