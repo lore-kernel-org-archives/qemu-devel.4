@@ -1,85 +1,84 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC2F6606A33A
-	for <qemu-devel@archiver.kernel.org>; Thu, 24 Dec 2026 12:31:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF6D606A322
+	for <qemu-devel@archiver.kernel.org>; Thu, 24 Dec 2026 12:31:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gcOU+LUW
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NSfmTsKJ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xghyR-0005Yo-NC; Thu, 24 Dec 2026 07:31:11 -0500
+	id 1xghyU-0005Zi-Is; Thu, 24 Dec 2026 07:31:15 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xghxz-0005Xd-9w
- for qemu-devel@nongnu.org; Thu, 24 Dec 2026 07:30:43 -0500
+ id 1xghy3-0005Xx-CZ
+ for qemu-devel@nongnu.org; Thu, 24 Dec 2026 07:31:04 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xghxw-000078-J9
- for qemu-devel@nongnu.org; Thu, 24 Dec 2026 07:30:42 -0500
+ id 1xghy1-0000jU-GX
+ for qemu-devel@nongnu.org; Thu, 24 Dec 2026 07:30:47 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1798115437;
+ s=mimecast20190719; t=1798115444;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=DrOjOJOox9P6Q4kC+b5Km0AJ4fJc9GKZF4926IUOYq8=;
- b=gcOU+LUWX5D/LaErnV9K+QvyTYqu1q2xhUd5GKnmaxaKJqNfrvhVkwUH8+/jx0va7Tewbg
- ZF1WruX0MqeXB0qsuSrdrRCFZ8hXW+EecYJRk+07ccoGA20saVOue0PtOZ8AfjLAL3zzxJ
- E95ed76V5y26XC6RfeBAI90Y+bBsZpU=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=m05Qb8lwb/cNj+Y2SURk7deunifWcKvhcsk6uKgD7cw=;
+ b=NSfmTsKJG7p+culMwCHhPnoNxV0aw3Z/wXPlX+FjkvRk+NTn9YSCSa/RCUoltIg0n3mGqu
+ JiND/KXXFE3Q9nWD40DUHNUrTjOfgfTKlGJnj/p7HItzM/aPELriXKlxf98kgFoYo69BBg
+ 1esjHHOkn99lxPG6Xzovj4mJAgmDCjo=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-103-g4vvyjf_O4i5sCixwdbNFw-1; Thu,
- 24 Dec 2026 12:30:35 +0000
-X-MC-Unique: g4vvyjf_O4i5sCixwdbNFw-1
-X-Mimecast-MFC-AGG-ID: g4vvyjf_O4i5sCixwdbNFw_1798115435
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-553-QhY6q9fBMC-Xp7_HLDWyHQ-1; Thu,
+ 24 Dec 2026 12:30:43 +0000
+X-MC-Unique: QhY6q9fBMC-Xp7_HLDWyHQ-1
+X-Mimecast-MFC-AGG-ID: QhY6q9fBMC-Xp7_HLDWyHQ_1798115442
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id C9F4D19560B4
- for <qemu-devel@nongnu.org>; Thu, 24 Dec 2026 12:30:34 +0000 (UTC)
+ by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 191BB1955F49
+ for <qemu-devel@nongnu.org>; Thu, 24 Dec 2026 12:30:42 +0000 (UTC)
 Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
- by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 96DF21955E80; Thu, 24 Dec 2026 12:30:33 +0000 (UTC)
+ by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id B121230000E7; Thu, 24 Dec 2026 12:30:40 +0000 (UTC)
 From: =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-Subject: [PATCH 0/2] hw/input/virtio-input-hid: add horizontal scroll
-Date: Thu, 24 Dec 2026 16:30:28 +0400
-Message-Id: <20261224-hscroll-v1-0-5d71d8d68bf7@redhat.com>
+Date: Thu, 24 Dec 2026 16:30:30 +0400
+Subject: [PATCH 2/2] hw/input/virtio-input-hid: add horizontal scroll support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQqDMBBG4asM/9pAHKTaXKV0UZOJjoiWTFsE8
- e6ldfkW39thUlQMgXYU+ajpuiBQXRHi+FgGcZoQCOz5UjM3brRY1nl23ZVTm33KXeNREZ5Fsm7
- /0+1+tr37SeLrx3EcXxtMcIprAAAA
-X-Change-ID: 20261224-hscroll-892d7f0df840
+Message-Id: <20261224-hscroll-v1-2-5d71d8d68bf7@redhat.com>
+References: <20261224-hscroll-v1-0-5d71d8d68bf7@redhat.com>
+In-Reply-To: <20261224-hscroll-v1-0-5d71d8d68bf7@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: "Michael S. Tsirkin" <mst@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
  =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1178;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2403;
  i=marcandre.lureau@redhat.com; h=from:subject:message-id;
- bh=NQjjyGVm5CeF2TNU4sUcrCU0GMtSeN7wqONrhW+D+zQ=;
- b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrLRBmWlEhXyVe6IrA65QUy35zebvQipySsFt4X
- zv0l1K+/16JAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCay0QZgAKCRDa6OEJdZac
- 5WMTEACKet+ifhXVSwVScQpuOMJ7NTvTht0IJvpEXCBupi+tvNnEwDAxUnjReYgd/s/R2PfDfXH
- Hx7eIedXYBRFm5ek8znAFcti5BbtQaTZyWktw70ZLidWZtSaNJPDi1ydgU/dXgE3NK3j/VR7OWe
- H6wwQQqSUEVio3RuWsD3da3iH9lziAMyp1tfY8jg92xVcCOL1mu5RHkLbDv2c0Buviyz1JgJ2EU
- kbhDH7A0oL53psRdGkORPToY0DTjmg/oiJrElYqCQSVOuynAjbmouHveNVn/5i8zB12beKkOGZY
- aVKTVlteX/lJ1APx9E2MsqXEC8BUrN7WSHmETqZBje7ebp6EuF7o2DtS/X5pt0l2hByODRl5nma
- Ta9jszcmkfHqcQgPyusrbFaJIZ9meIT5FxDh4AITxC6PdBIahvNPEDU6tCntXy0KuSnlJXGMGMB
- 9hwMotLFEgcYNX2N/4RsneXQNSxv4S/O9nYdUf1AI2bdWR0Q0GpKbE6EXFfYiIH7HF7oefh31mC
- 5SjgKqpY0oZ0PgQ8qbk6Ly06+v6EbnI30IL4dRXA/fiTIBF+VdvEmdl11wJdnFGXkFAnmKqHyc6
- Ox9/gx7kOAbM40NQ5LIlGOL81W2PQExGDt6LfPGmupcG9csg6ngn+frP3QjAEYTxWMrXk5PKw3R
- LSeM7hp5cTxKT1g==
+ bh=OrOHgDipIeqI1zg3FNNLEkEXDjT2g69wq6Tloa3r8oo=;
+ b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrLRBn+X3mm2/ylT8J1LT0A5axLHnqx6GlF73tO
+ +WZAg4/oyiJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCay0QZwAKCRDa6OEJdZac
+ 5XCyEAC6Kj45NTtZhMzFR9mvGmnHq9pdhNUVpXS7MipAO9SZMSar6E6upjVtpTkeMl0nHV/WFRo
+ zJpsmYa00WWXw8INu1ttRxW/c9y7+awunUxAV2Cg3cgmEZme3trI9b36eg9K/1ZR4Kl2x6olTs7
+ xv6qik2tjim9/26b/0jpBCmmCUILL4awJqcmbhzV/1caXH53g2oG6pHxbDGgwmE7kHXGP2zTWK5
+ /ZhREx7olxp+yrF41qonHxDSaz4n1+zWVZp5LKk7pw+gib9C6n6zWUUMy0l5cJ2V1c6Uad7H1sQ
+ IaznI38JVgBfiXtp+HtJH6NxoJgi+wtsfmDvc2LOGHDzooHpJb4kx//hF43wQN7KHUO9BH6Sc6K
+ hDdOim7rNOlbn5OkfzC9Fqa+ZwcYib5CKUT0dYKAkf4WUOb7u3KODEdaujRaXPYAErMeFS6p8IE
+ 9gdQAwBLqgyDaGbLWcRrNaY8u6cjgL16x8rNYRtnkhU/gov4ubcCI7G2IzPuua4BEDog5Ywf3jo
+ jk9AT2G5x9HEXWIxL//iCc/bg2ARdoTgH5HPqXeTUo4r8j1zo4F5kr4lp35U/eKDKUW1BwhVx/M
+ XLnT+75NjcmRQab66CPUsGmU3AhZDeRcrmD4NGkf0bqP42YtJbtKxg+X36+CjStBEN1CbEXrkeq
+ BqbJkjkp2ImDgFw==
 X-Developer-Key: i=marcandre.lureau@redhat.com; a=openpgp;
  fpr=87A9BD933F87C606D276F62DDAE8E10975969CE5
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 Received-SPF: pass client-ip=170.10.129.124;
  envelope-from=marcandre.lureau@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
@@ -109,34 +108,62 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The first patch stops vertical wheel button releases from falling through
-to the legacy button keymap and generating spurious BTN_GEAR_* events,
-while preserving the existing EV_KEY capability bitmap.
+Map INPUT_BUTTON_WHEEL_LEFT and INPUT_BUTTON_WHEEL_RIGHT press events to
+EV_REL / REL_HWHEEL events (-1 and +1 respectively), matching the Linux
+input event convention, and advertise REL_HWHEEL in the EV_REL capability
+bitmap of virtio-mouse and virtio-tablet devices.
 
-The second patch maps the left/right wheel buttons to REL_HWHEEL and
-advertises horizontal scrolling on virtio-mouse and virtio-tablet.  The
-REL_HWHEEL bit fits in the existing EV_REL bitmap, so the virtio config
-size and migration layout remain unchanged.
+REL_HWHEEL (0x06) fits in the existing 2-byte EV_REL bitmap alongside
+REL_WHEEL (0x08), so the virtio config size and migration layout remain
+unchanged. No compat code added, even if the device reports different
+capabilities.
 
-Note that with vdagent, the input is routed to spice guest agent by
-default, which doesn't handle horizontal scroll, you must set mouse=off.
-
-Tested with dbus display & Windows drivers.
-
+AI-used-for: code
 Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 ---
-Marc-André Lureau (2):
-      hw/input/virtio-input-hid: ignore wheel button releases
-      hw/input/virtio-input-hid: add horizontal scroll support
+ hw/input/virtio-input-hid.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
- hw/input/virtio-input-hid.c | 30 ++++++++++++++++++++----------
- 1 file changed, 20 insertions(+), 10 deletions(-)
----
-base-commit: 096b0687e608d8b29fb16768af27c46bb4a44da1
-change-id: 20261224-hscroll-892d7f0df840
+diff --git a/hw/input/virtio-input-hid.c b/hw/input/virtio-input-hid.c
+index 37e259c2ad61..351aca02ef7a 100644
+--- a/hw/input/virtio-input-hid.c
++++ b/hw/input/virtio-input-hid.c
+@@ -103,6 +103,15 @@ static void virtio_input_handle_event(DeviceState *dev, QemuConsole *src,
+                     evt->btn.button == INPUT_BUTTON_WHEEL_UP ? 1 : -1);
+                 virtio_input_send(vinput, &event);
+             }
++        } else if (evt->btn.button == INPUT_BUTTON_WHEEL_LEFT ||
++                   evt->btn.button == INPUT_BUTTON_WHEEL_RIGHT) {
++            if (evt->btn.down) {
++                event.type  = cpu_to_le16(EV_REL);
++                event.code  = cpu_to_le16(REL_HWHEEL);
++                event.value = cpu_to_le32(
++                    evt->btn.button == INPUT_BUTTON_WHEEL_RIGHT ? 1 : -1);
++                virtio_input_send(vinput, &event);
++            }
+         } else if (keymap_button[evt->btn.button]) {
+             event.type  = cpu_to_le16(EV_KEY);
+             event.code  = cpu_to_le16(keymap_button[evt->btn.button]);
+@@ -347,7 +356,7 @@ static struct virtio_input_config virtio_mouse_config[] = {
+         .subsel    = EV_REL,
+         .size      = 2,
+         .u.bitmap  = {
+-            (1 << REL_X) | (1 << REL_Y),
++            (1 << REL_X) | (1 << REL_Y) | (1 << REL_HWHEEL),
+             (1 << (REL_WHEEL - 8))
+         },
+     },
+@@ -409,7 +418,7 @@ static struct virtio_input_config virtio_tablet_config[] = {
+         .subsel    = EV_REL,
+         .size      = 2,
+         .u.bitmap  = {
+-            0,
++            (1 << REL_HWHEEL),
+             (1 << (REL_WHEEL - 8))
+         },
+     },{
 
-Best regards,
---  
-Marc-André Lureau <marcandre.lureau@redhat.com>
+-- 
+2.56.1.663.g77904e546de3
 
 
