@@ -1,86 +1,86 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27C59606A31A
-	for <qemu-devel@archiver.kernel.org>; Thu, 24 Dec 2026 21:30:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98DBA606A31A
+	for <qemu-devel@archiver.kernel.org>; Thu, 24 Dec 2026 21:32:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Vo+rtaZL;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rF5VnLb4
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dtdM+qvc;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=OO3XK2/V
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgqOH-0006sY-Hy; Thu, 24 Dec 2026 16:30:25 -0500
+	id 1xgqPs-0007Gk-JP; Thu, 24 Dec 2026 16:32:04 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xgqO2-0006jb-9y
- for qemu-devel@nongnu.org; Thu, 24 Dec 2026 16:30:13 -0500
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xgqPq-0007GL-TX
+ for qemu-devel@nongnu.org; Thu, 24 Dec 2026 16:32:02 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xgqNx-0000cs-MO
- for qemu-devel@nongnu.org; Thu, 24 Dec 2026 16:30:08 -0500
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xgqPp-00063N-1H
+ for qemu-devel@nongnu.org; Thu, 24 Dec 2026 16:32:02 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1798147804;
+ s=mimecast20190719; t=1798147919;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  in-reply-to:in-reply-to:references:references;
- bh=yRREImj/wXSySTbcPpXOk4QCL/4JGefXEfMJUmLhdYA=;
- b=Vo+rtaZLSux1a4GqwD7m4XnRuRjAKeyakq19QR4Ts8mS9yyeTuW9R7iZAJReFO+oY6EGsS
- ns1DkJ5b/0FwYeAqRpWpmUkVJYSpHohOJKhNB8fUn+DCw4b9mli0LjfkZmgTzxtE2UYe7X
- RxYvcyn6OmA8YdgBYPfp6KOMOEhR+gk=
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
- [209.85.222.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=ohAtYJlhyOyWeerV+W4o2HVDC2lwV2htsqS5zUpf9fc=;
+ b=dtdM+qvcYpEbtCNx4ViAy9gjC1DMoKXb8kBsZb1YsTXBD7m7R2ruealRX29UmtoIbmbTxQ
+ HCu9GzFL7H7wjV2maMsvm2deIUJjiFgC1jDaYcfU/B+USss8vvwU8/VbJb0ufQgApZ2IjE
+ J8Bo+RxHEGd/DZJ8ArMjzH29hSQsA+s=
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com
+ [209.85.219.71]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-479-_vUZyPGxOQuOuSwdi6HrAg-1; Thu, 24 Dec 2026 21:30:02 +0000
-X-MC-Unique: _vUZyPGxOQuOuSwdi6HrAg-1
-X-Mimecast-MFC-AGG-ID: _vUZyPGxOQuOuSwdi6HrAg_1798147802
-Received: by mail-qk1-f199.google.com with SMTP id
- af79cd13be357-953314b4437so610056585a.3
- for <qemu-devel@nongnu.org>; Thu, 24 Dec 2026 13:30:02 -0800 (PST)
+ us-mta-685-IyLSVwuGOEiu_6KAokdpYQ-1; Thu, 24 Dec 2026 21:31:57 +0000
+X-MC-Unique: IyLSVwuGOEiu_6KAokdpYQ-1
+X-Mimecast-MFC-AGG-ID: IyLSVwuGOEiu_6KAokdpYQ_1798147917
+Received: by mail-qv1-f71.google.com with SMTP id
+ 6a1803df08f44-9264e1e1959so40501386d6.0
+ for <qemu-devel@nongnu.org>; Thu, 24 Dec 2026 13:31:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1798147802; x=1798752602; darn=nongnu.org;
+ d=redhat.com; s=google; t=1798147917; x=1798752717; darn=nongnu.org;
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=yRREImj/wXSySTbcPpXOk4QCL/4JGefXEfMJUmLhdYA=;
- b=rF5VnLb4ABR48ZFPtwg01r8fZ5idTwHBAqOxiZFSkbyyWebAA9FPK5cpUemLiQ5ClG
- BEtFpGh8fEeYjJD27sAgGN0Jv3KPRg2mWJtFZ/p3z/uzCIeC36Rl4crWjOsBSdUfNVDO
- EW3hXv6HmuKgsJVdzSAvalsJG0bLdo791K+vHzS7XHUGD5+ls4HYXdInu9eqRaTo5ISP
- 1oIUBJ0K3yEKiIX+gB4dQ41y9lXglokHut2DhlioPKB9jzz86U13QEDVDsRfi1d4In4h
- 0tdGCFEyAjdrJunPU99wMbFsjNfoMkrvLWeH9PHf1a3yJy0pvmiVrBJKcMsyAVcBSCD9
- vaNQ==
+ bh=ohAtYJlhyOyWeerV+W4o2HVDC2lwV2htsqS5zUpf9fc=;
+ b=OO3XK2/V+O8cMlBDu4OETPLnTzBWyO1qb5n4t0VknAjfgHnO/Aq8IbXZ8zdUQiRhSq
+ KqyoJ4k2OF3y212fmkvAGpRLm3FfSXk68SHzw7zE3dKn0eTcw1NQ2fWagFzIkb1JedZp
+ 4qWQKF91tTYFDEty47MbxguzoK5BiMzwR1M426kABqCZPbjRpXa6hwrwiT38dtjKt+sK
+ Zif96rzgZ2z+CthbjMMfQ+FOPcjwMg8aqhfTS+dZ4TpLnVbu2+NvTRhpJ8A1++234ucZ
+ nnqnY2841rw36Pd+708KRmysSuZC4FoiOemY+FTnwyCk/rD+KlW4vYBkPjz1ea+DWbSf
+ ixdA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798147802; x=1798752602;
+ d=1e100.net; s=20260707; t=1798147917; x=1798752717;
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=yRREImj/wXSySTbcPpXOk4QCL/4JGefXEfMJUmLhdYA=;
- b=XEw/Wa0Na2KZjOZ2+18TIO+msKlAButGl/pqAFoiNmk0qir7dS6ipkbmOizHS2Z3I3
- NmRqyRfEDxbpSJ/rjhEUQhuIwBfu3KoxKjWvTXiJRqb7JmcOfohSefHpGJT4FXOwC1db
- Jjh6WhDCBTh3zvTrr+ewJ/cNw3ApTyTBNICS0fV5A6kMKOg5gRINYDEUJqCPdpT0LJou
- jdN+KXOP4w3bcsyiSqT42shbzpRIZh9fp2PaXsxBYsYsO2xD2eUpxx+LXByKXqksYsu5
- jFmHLqb3Ulfj3Qy4U+XyoopyjkSF3g7PRLbDD1Jrsc0ZN7phSP+J7qfGo+UQf+AX9VaC
- C4wA==
-X-Gm-Message-State: AB4q+uHiBxYR1iSHRhY1rSCORuQQUr19ZvmJ8huAfYgPTlUVrMHh29Wt
- Hrj05nZ76j1g7JqtqqlL3s0rAWei44z8ocWFCwRhpwKwrTq38XWeJapV1wVrNotECpVCZi4p3rg
- cq8AjUtLmyrrV0TCMTBtTHp9kN02gx/oWoHJC34XjweleafFwxnLb0npi
-X-Gm-Gg: AZFdTZddJSGlju87JvOcAQzUFDONRa4KnBm+9k2h1pFE5KleFjOoT5TwbarSrOGUcda
- sRsBAeN4SzuX+8qfFzm3PCnTPlQxAF24Sp19vupEaXRppO1N+LbxRqRSS183GIKew29S4xfwmaa
- h1vmhmzSqNsY1hJ20AlllIrP5AO4jxMcQrpw5p4dKsbtjnJs8BBZC+8V2iNoEUn0w3iCWqmiDod
- XPiJnj2hV626KgxjH69gbgJCU1ZQ0t5EeKktsbYT2UZOtedmOGw83+N+Yd4S93CXGgBMVDql78V
- hgCGjfn5BC+oquU/piHRXN6YxKysF1KlUZOviMcfKZinh2r27Xx8198qJ9P/oGXLdGr0odMrmDi
- ZcvxFPpp4tPvHvg22VmGSD54Gy0mNQCZ0oaGnsP2wa6oubGzLmrBzKqk=
-X-Received: by 2002:a05:620a:4109:b0:949:75de:b222 with SMTP id
- af79cd13be357-9562b3666afmr1867192485a.26.1798147801828; 
- Thu, 24 Dec 2026 13:30:01 -0800 (PST)
-X-Received: by 2002:a05:620a:4109:b0:949:75de:b222 with SMTP id
- af79cd13be357-9562b3666afmr1867185585a.26.1798147800969; 
- Thu, 24 Dec 2026 13:30:00 -0800 (PST)
+ bh=ohAtYJlhyOyWeerV+W4o2HVDC2lwV2htsqS5zUpf9fc=;
+ b=nMWgP/xdG1vfEQcnmxBSEvMPrM6GtKQajGh1/eSJYp8a/cs82h/UKtzDeifQtKW01D
+ haZCmUOECDkHZSurUr1jJlcFSFcR7cbwyn7yftwoWunm0gQAkDDquXCge/t/nKeIMFu4
+ /L0jGS3DfURpKZbv22XyKzpNtPn3/VdoCRytPMNOpZGIanSQsNJSKeilGtMNGFIsoUhg
+ r42cqTCBVK5ALM3XZh4p0weIeyX7Gpp+Q2edwtf+JPpZecMWjtRf9ESGdvl+CReRbhrn
+ QNHzrukzFIBdHU5Zukw/ANq9N8LtYEqKO+YMJRvVVs+ZqH/W0iQY1M23ITpqRNdQIUzz
+ 2/fQ==
+X-Gm-Message-State: AB4q+uHF2NXX9gz/ag3wod51wvLqcKVE4wa9W2R6b84d3IDmjVkm66+e
+ TAjg/+3qPpOx2jnYVcGhtIcS2ioxvGo4Oe9O/gq8PEcRafH7fDKCrik/T2aKXic72G8uAYz9iqB
+ pp1w6blOaIeKrAwnib+TY/9aYuIJEhwcxYMfJILFIwMKs0PVIZ/MPmlP/
+X-Gm-Gg: AZFdTZcCYrTCQNSX7uj4WH/cARTXyUYvO3mjkLWNegMDtTMYCP/p38wDboRicGZ6bAl
+ ozLiCadXViMfKS2k3SthAlcki9frfM+Iu+aJQyEukJREW9nGjsdXUjflAmh3Lk/2dCTanFwyU3J
+ dXcLUz996AfKE5mxXIyDCgim8RvYSpAaXMX9Bn52ukYnFRU88WYDMlC1znWHV0hLCAIhwn9uoYr
+ iimNHpcp6Yr6Sodv3IYRGNjonVTzz4yOFvznJYHZSbJ5oTXfxbigDnVqUBh6/qTcCGBuR9DhzH6
+ F3PNea+eAoh8YnAlxPqujsiyq7AQ5V3BiELGF8u1uovAbLcVvm6Xfj08mGDTvj7+6TD30WFOj/A
+ r5/Lw4AcCQ0CNwNr40r8FyHS/QX4YV7adq6OG9iB6pZb3Z3WCsOnSJwM=
+X-Received: by 2002:ad4:5cc9:0:b0:926:6023:3344 with SMTP id
+ 6a1803df08f44-926602333fdmr33001946d6.49.1798147916847; 
+ Thu, 24 Dec 2026 13:31:56 -0800 (PST)
+X-Received: by 2002:ad4:5cc9:0:b0:926:6023:3344 with SMTP id
+ 6a1803df08f44-926602333fdmr33000766d6.49.1798147915459; 
+ Thu, 24 Dec 2026 13:31:55 -0800 (PST)
 Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
- af79cd13be357-95323cac1a0sm1221414085a.37.2026.12.24.13.30.00
+ 6a1803df08f44-9249900e86esm99658186d6.12.2026.12.24.13.31.54
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 13:30:00 -0800 (PST)
-Date: Thu, 24 Dec 2026 16:29:59 -0500
+ Thu, 24 Dec 2026 13:31:54 -0800 (PST)
+Date: Thu, 24 Dec 2026 16:31:53 -0500
 From: Peter Xu <peterx@redhat.com>
 To: Dongli Zhang <dongli.zhang@oracle.com>
 Cc: qemu-devel@nongnu.org, david@kernel.org, imammedo@redhat.com,
@@ -90,16 +90,16 @@ Cc: qemu-devel@nongnu.org, david@kernel.org, imammedo@redhat.com,
  eric.auger@redhat.com, zhenzhong.duan@intel.com, mst@redhat.com,
  cohuck@redhat.com, pbonzini@redhat.com, armbru@redhat.com,
  eblake@redhat.com
-Subject: Re: [PATCH 16/21] migration/cpr-luo: enable cpr-luo mode for target
- side retrieval
-Message-ID: <ay2O11L2Bk_jAm8-@zhexu-thinkpadt14gen5.rmtcaon.csb>
+Subject: Re: [PATCH 19/21] monitor/qmp: close LUO session when resuming
+ source QEMU
+Message-ID: <ay2PSZH7-6-C2Ipk@zhexu-thinkpadt14gen5.rmtcaon.csb>
 References: <20261012235727.398133-1-dongli.zhang@oracle.com>
- <20261012235727.398133-17-dongli.zhang@oracle.com>
+ <20261012235727.398133-20-dongli.zhang@oracle.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261012235727.398133-17-dongli.zhang@oracle.com>
+In-Reply-To: <20261012235727.398133-20-dongli.zhang@oracle.com>
 Received-SPF: pass client-ip=170.10.129.124; envelope-from=peterx@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -41
@@ -127,236 +127,45 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Oct 12, 2026 at 11:56:12PM +0000, Dongli Zhang wrote:
-> As with cpr-exec and cpr-transfer, call the cpr-luo APIs to retrieve the
-> LUO session and its state memfd before device creation. After loading the
-> LUO CPR state, retrieve the preserved file descriptors by token.
-> 
-> Finish the LUO session after the incoming migration successfully loads.
-> 
-> Accept "-incoming cpr-luo:defer" for deferred incoming migration and
-> "-incoming cpr-luo:<URI>" to start an incoming migration immediately.
+On Mon, Oct 12, 2026 at 11:56:15PM +0000, Dongli Zhang wrote:
+> After a successful cpr-luo migration, the source QEMU remains paused and
+> keeps the LUO session open for the upcoming kexec. If the user instead
+> resumes the source QEMU with the cont command, close the LUO session
+> before restarting the VM.
 > 
 > Signed-off-by: Dongli Zhang <dongli.zhang@oracle.com>
 > ---
-> The mode management in existing code may need cleanup. There are
-> duplicate cpr_set_incoming_mode(). There are unnecessary call of
-> migrate_mode().
+>  monitor/qmp-cmds.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
 > 
->  include/migration/cpr.h  |  2 ++
->  migration/cpr-luo-stub.c | 10 ++++++++++
->  migration/cpr-luo.c      | 35 +++++++++++++++++++++++++++++++++++
->  migration/cpr.c          | 24 ++++++++++++++++++++----
->  migration/migration.c    |  2 ++
->  system/vl.c              |  9 +++++++++
->  6 files changed, 78 insertions(+), 4 deletions(-)
-> 
-> diff --git a/include/migration/cpr.h b/include/migration/cpr.h
-> index 62426bd3e0..96529ab3a1 100644
-> --- a/include/migration/cpr.h
-> +++ b/include/migration/cpr.h
-> @@ -95,5 +95,7 @@ bool cpr_luo_persist_state(int session_fd, QEMUFile *f, Error **errp);
->  bool cpr_luo_preserve_fds(Error **errp);
->  bool cpr_luo_retrieve_fds(Error **errp);
->  bool cpr_luo_save(QEMUFile *f, Error **errp);
-> +QEMUFile *cpr_luo_load(Error **errp);
-> +void cpr_luo_incoming_finish(void);
->  void cpr_luo_abort(void);
->  #endif
-> diff --git a/migration/cpr-luo-stub.c b/migration/cpr-luo-stub.c
-> index 04a5bd816a..22a7037c20 100644
-> --- a/migration/cpr-luo-stub.c
-> +++ b/migration/cpr-luo-stub.c
-> @@ -59,6 +59,16 @@ bool cpr_luo_save(QEMUFile *f, Error **errp)
->      return cpr_luo_unsupported(errp);
->  }
+> diff --git a/monitor/qmp-cmds.c b/monitor/qmp-cmds.c
+> index 7525a88e04..fc66618c47 100644
+> --- a/monitor/qmp-cmds.c
+> +++ b/monitor/qmp-cmds.c
+> @@ -32,6 +32,7 @@
+>  #include "qapi/type-helpers.h"
+>  #include "hw/mem/memory-device.h"
+>  #include "hw/intc/intc.h"
+> +#include "migration/cpr.h"
+>  #include "migration/misc.h"
 >  
-> +QEMUFile *cpr_luo_load(Error **errp)
-> +{
-> +    cpr_luo_unsupported(errp);
-> +    return NULL;
-> +}
-> +
-> +void cpr_luo_incoming_finish(void)
-> +{
-> +}
-> +
->  void cpr_luo_abort(void)
->  {
->  }
-> diff --git a/migration/cpr-luo.c b/migration/cpr-luo.c
-> index 1d112e7865..d9aba3bfc5 100644
-> --- a/migration/cpr-luo.c
-> +++ b/migration/cpr-luo.c
-> @@ -261,6 +261,41 @@ fail:
->      return false;
->  }
->  
-> +QEMUFile *cpr_luo_load(Error **errp)
-> +{
-> +    char name[LIVEUPDATE_SESSION_NAME_LENGTH];
-> +    int session_fd;
-> +
-> +    if (!cpr_luo_session_name(name, errp)) {
-> +        return NULL;
-> +    }
-> +
-> +    session_fd = cpr_luo_retrieve_session(name, errp);
-> +    if (session_fd < 0) {
-> +        return NULL;
-> +    }
-> +
-> +    cpr_state.luo_session_fd = session_fd;
-> +    return cpr_luo_input(session_fd, errp);
-> +}
-> +
-> +void cpr_luo_incoming_finish(void)
-> +{
-> +    struct liveupdate_session_finish finish = { .size = sizeof(finish) };
-> +    int session_fd = cpr_state.luo_session_fd;
-> +
-> +    if (cpr_get_incoming_mode() != MIG_MODE_CPR_LUO || session_fd < 0) {
-> +        return;
-> +    }
-> +
-> +    if (ioctl(session_fd, LIVEUPDATE_SESSION_FINISH, &finish) < 0) {
-> +        warn_report("failed to finish LUO session: %s", strerror(errno));
-> +    }
-> +
-> +    close(session_fd);
-> +    cpr_state.luo_session_fd = -1;
-> +}
-> +
->  void cpr_luo_abort(void)
->  {
->      int session_fd = cpr_state.luo_session_fd;
-> diff --git a/migration/cpr.c b/migration/cpr.c
-> index b91f2fdcd7..fdbb684798 100644
-> --- a/migration/cpr.c
-> +++ b/migration/cpr.c
-> @@ -391,11 +391,15 @@ bool cpr_state_load(MigrationChannel *channel, Error **errp)
->          mode = MIG_MODE_CPR_TRANSFER;
->          cpr_set_incoming_mode(mode);
->          f = cpr_transfer_input(channel, errp);
-> +    } else if (cpr_get_incoming_mode() == MIG_MODE_CPR_LUO) {
-> +        mode = MIG_MODE_CPR_LUO;
-> +        f = cpr_luo_load(errp);
->      } else {
->          return true;
->      }
-> +
->      if (!f) {
-> -        return false;
-> +        goto fail;
->      }
->  
->      trace_cpr_state_load(MigMode_str(mode));
-> @@ -405,23 +409,28 @@ bool cpr_state_load(MigrationChannel *channel, Error **errp)
->      if (v != QEMU_CPR_FILE_MAGIC) {
->          error_setg(errp, "Not a migration stream (bad magic %x)", v);
->          qemu_fclose(f);
-> -        return false;
-> +        goto fail;
->      }
->      v = qemu_get_be32(f);
->      if (v != QEMU_CPR_FILE_VERSION) {
->          error_setg(errp, "Unsupported migration stream version %d", v);
->          qemu_fclose(f);
-> -        return false;
-> +        goto fail;
->      }
->  
->      if (!vmstate_load_vmsd(f, cpr_state_vmsd(mode), &cpr_state, 1, errp)) {
->          qemu_fclose(f);
-> -        return false;
-> +        goto fail;
->      }
->  
->      if (migrate_mode() == MIG_MODE_CPR_EXEC) {
->          /* Set cloexec to prevent fd leaks from fork until the next cpr-exec */
->          cpr_exec_unpreserve_fds();
-> +    } else if (mode == MIG_MODE_CPR_LUO) {
-> +        if (!cpr_luo_retrieve_fds(errp)) {
-> +            qemu_fclose(f);
-> +            goto fail;
-> +        }
->      }
->  
->      /*
-> @@ -431,6 +440,13 @@ bool cpr_state_load(MigrationChannel *channel, Error **errp)
->      cpr_state_file = f;
->  
->      return true;
-> +
-> +fail:
-> +    if (mode == MIG_MODE_CPR_LUO) {
+>  NameInfo *qmp_query_name(Error **errp)
+> @@ -113,6 +114,12 @@ void qmp_cont(Error **errp)
+>              error_propagate(errp, local_err);
+>              return;
+>          }
+> +        /*
+> +         * If the user resumes the source QEMU after a completed cpr-luo
+> +         * migration, close the LUO session fd. This is a nop for other
+> +         * migration modes or regular operation.
+> +         */
 > +        cpr_luo_abort();
-> +    }
-> +
-> +    return false;
+
+Let's try to not hard-code cpr; would a vmstate notifier work?
+
+>          vm_start();
+>      }
 >  }
->  
->  void cpr_state_close(void)
-> diff --git a/migration/migration.c b/migration/migration.c
-> index c8055a1d98..7c2bb982a5 100644
-> --- a/migration/migration.c
-> +++ b/migration/migration.c
-> @@ -687,6 +687,8 @@ static void process_incoming_migration_bh(void *opaque)
->  
->      dirty_bitmap_mig_before_vm_start();
->  
-> +    cpr_luo_incoming_finish();
-> +
->      if (runstate_is_live(migration_get_target_runstate())) {
->          if (autostart) {
->              /*
-> diff --git a/system/vl.c b/system/vl.c
-> index 468a9fc247..b40f4803e1 100644
-> --- a/system/vl.c
-> +++ b/system/vl.c
-> @@ -1840,12 +1840,21 @@ static void incoming_option_parse(const char *str)
->  {
->      MigrationChannelType type = MIGRATION_CHANNEL_TYPE_MAIN;
->      MigrationChannel *channel;
-> +    const char *uri;
->      Visitor *v;
->  
->      if (!strcmp(str, "defer")) {
->          channel = NULL;
->      } else if (migrate_is_uri(str)) {
->          migrate_uri_parse(str, &channel, &error_fatal);
-> +    } else if (strstart(str, "cpr-luo:", &uri)) {
-
-IMHO this is pretty ugly, adding more hack into qemu cmdline.
-
-I wonder if we can stick with the CPR channel here too, even if you really
-need no channel, but this session's token 1.
-
-One thing we can do is adding a new transport to MigrationAddressType,
-let's call it LUO_SESSION.  It only has a name.  Note: this will correlate
-to my other UUID reply previously, so let's see if we can get rid of UUID.
-
-When migration happens, we should migrate with two channels, the main
-channel as usual a file, but cpr channel (for cpr-luo) should be a
-transport LUO_SESSION, which includes the session name to be used.
-
-Then on incoming side, use two channels two, reuse the cpr-channel, reuse
-LUO_SESSION for channel type.  Then incoming side will know whenever the
-CPR channel is LUO_SESSION type it must be a cpr-luo incoming migration
-(cpr-transfer only use socket+unix).
-
-Would that be much cleaner?
-
-> +        cpr_set_incoming_mode(MIG_MODE_CPR_LUO);
-> +        if (!strcmp(uri, "defer")) {
-> +            channel = NULL;
-> +            str = "defer";
-> +        } else {
-> +            migrate_uri_parse(uri, &channel, &error_fatal);
-> +        }
->      } else {
->          v = qobject_input_visitor_new_str(str, "channel-type", &error_fatal);
->          visit_type_MigrationChannel(v, NULL, &channel, &error_fatal);
 > -- 
 > 2.43.5
 > 
