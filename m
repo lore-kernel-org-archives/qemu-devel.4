@@ -1,90 +1,92 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 031E2606A320
-	for <qemu-devel@archiver.kernel.org>; Thu, 24 Dec 2026 09:41:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF2BC606A31F
+	for <qemu-devel@archiver.kernel.org>; Thu, 24 Dec 2026 09:41:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPx5A7SP
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q4qykawj
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgfJW-00066I-TQ; Thu, 24 Dec 2026 04:40:46 -0500
+	id 1xgfJW-00065v-1T; Thu, 24 Dec 2026 04:40:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xgfJU-00065a-MQ
+ id 1xgfJU-00065c-Qa
  for qemu-devel@nongnu.org; Thu, 24 Dec 2026 04:40:44 -0500
-Received: from mail-pl1-x631.google.com ([2607:f8b0:4864:20::631])
+Received: from mail-pf1-x42c.google.com ([2607:f8b0:4864:20::42c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xgfJT-0005lZ-1X
+ id 1xgfJS-0005hd-R7
  for qemu-devel@nongnu.org; Thu, 24 Dec 2026 04:40:44 -0500
-Received: by mail-pl1-x631.google.com with SMTP id
- d9443c01a7336-2f7a7d28898so7788915ad.0
- for <qemu-devel@nongnu.org>; Thu, 24 Dec 2026 01:40:42 -0800 (PST)
+Received: by mail-pf1-x42c.google.com with SMTP id
+ d2e1a72fcca58-8c70c2ab5a2so1363067b3a.3
+ for <qemu-devel@nongnu.org>; Thu, 24 Dec 2026 01:40:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798105241; x=1798710041; darn=nongnu.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=HCnn2CwpqKUXHtZtLb5cshL3aNlTe0XiEKpCjXndJdE=;
- b=vPx5A7SPOSuIVzTkc+GwnCvm/+s206KagkgXfADQaxQPtV/fXYk166cik0tT21I9J0
- y6ChYmrDp2R7aaLJDNEdLmdMUEMROlUlKHEQ7AYKeUEbqtxPzWeY/UBXBa4JKHNxJHQw
- oxxITn00BJJVRztE3BbjsOsn50nzPF2v52g/Fy+f4kooicDfI9kKfZxVITWuTmq2NPdE
- WUEabP8QvX/6QZv2a/AdTsz69a6zSLAutzXa+4aI2a2R/RGuF67OyMPak4FJbIY+3UEC
- XxBRRbpqyb6F+aPLhg4FJI5ocKAu8KIn0BjmzYvB68UcSMx0tjextLVo8ddC1/R0O8Qs
- mstA==
+ d=gmail.com; s=20260707; t=1798105240; x=1798710040; darn=nongnu.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=WawMGJlR7kOtZwySRWrBev3s3FomZWpeHAW15MUtOPc=;
+ b=Q4qykawjpKwON7yakBzQdn9MKjFwqgveI67WEn9fqTwY4TeWmV6XDRvuB/LiI9g8de
+ FSPnu/nNcrdoieUjcIfIkl6WZ+Ky9yOPEODo7GdqKYl+1UYnOXIxX+dXGvGqGMjghbKt
+ MsN5CM7Iouw0WOEUo8V/gbJ5NM+GUtH2PHBb2siORZ9p8ZD5Usixz6wrUySVFPLMu0RZ
+ pulLLz+Eh3mXNjS3k3DAr42wQYuexlL1SGH3jBjM6oAZjTWRRf4e0csqpA4MTNnayzGQ
+ vEDa+eyExOEbMYGp/D8DTKJzkbKt4OjjkLsi9HDpY6up6NsXlwgbxfWSsk/ZyHI5z5Rp
+ AEBA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798105241; x=1798710041;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=HCnn2CwpqKUXHtZtLb5cshL3aNlTe0XiEKpCjXndJdE=;
- b=mzMLa33RfbsqNVu3nPweS/4kJngPLuWNZrjL8WEs3obLZAlXJ2qFLsGgaN7rCdUvj6
- BDDoW0KAt5YKcBncsSBLT0SNKYeC/R3PCwtd1RI3P9oy4GfohjQK+ZgbNHbavj52sZMn
- 7WHkBffXbvArhY0926+nnb2uWmTwO78huVCBZ6NHs5d7Y41LQqLRVhcuL20NQiWVnZ//
- SztXfDykyqVixFITelqnRpZcluyW63TSpQ9c1/+V5Wj7ybJJIfNaHSGdCMh4ZxZJMSyL
- 3Z4OkMytpFKDx7eGHRjgpz85PghycgDHJDDEr1lT25p/XasGcq0zuU5ktkClCowpt5cY
- nYHg==
-X-Gm-Message-State: AB4q+uG4W1Zyo2HV5giDa2TUWeKDL4o1L05kkV01mI0oZbCIe3BVo6l6
- VVrFOuFWfR1p40IzKxhp1TmdkM6LaM0YtFEi5d8lLKNVi6uDMPLqh383L+pMog==
-X-Gm-Gg: AZFdTZc66cUF9FcyE3UxxbgIzXK9gGtQlLnrgzWBonVetF/TVOtSTtgjcpvCegpANce
- aPak5ApMGqUpt31J5/5Fe5JsT/F6krI05oqxRnf5L8oJUVrODSD22zYDvo+0Oowo8VzIOCEWG+K
- OAF55xU3CTD65wy2JTDhg7rizCoo7Y302WekN3SPwfMaaGMrfAxXRTdNm9+V7NLA2ObG+1L3FnX
- Sna6t6OsBWQS3e+JnJDwoJrx5rEPgcXAlBCgo/41oHuzBl3JeKcRkqtHKsjag/67u2Ak9HLRPEg
- IYcuLCeSeT3dF2tjHy4IlmRZMwmk6McH025kkd1owF/+Ila48eNEDyCLQAa2RB9bzMU4ed3u6l6
- mgNhGo43ptD5YujpgfGfWBByCEJlEszHORi+8Kv4oj7ARqHJr4g5u4huXVlEtH2VvLy8ZHXf+T4
- oq1t+8RlY4ooFSPycr/RjdOjNYTATZ0qw6aG1AIOs2YOViAkW13NTRb4LAGKcjAzZVjxvRTzdkP
- 8fkX6+I1ocuDlcFdXuqYb1E7h/VR6CQZnpOSgvzZNg7x69zhVa8Eh3Nm5LzZDf+H9aamxPFgDPh
- Lw+oY8ILfCPBkKTfYaXWJ4WJvGRY+b2wiuziLGUOVHWBh/1dlNIWnc9Aa3AnpUo6R/7O+XQuR6K
- p+xrlmeV7C9CfJME4YXYN2ayPtyjDVU9QZbDyHmRLWbDRzfUajYAo
-X-Received: by 2002:a17:90b:4c90:b0:3b9:c2b0:864f with SMTP id
- 98e67ed59e1d1-3bbbb7c8b8amr7909892a91.51.1798105241195; 
- Thu, 24 Dec 2026 01:40:41 -0800 (PST)
+ d=1e100.net; s=20260707; t=1798105240; x=1798710040;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=WawMGJlR7kOtZwySRWrBev3s3FomZWpeHAW15MUtOPc=;
+ b=ADk2Bz/CGV0rX1zhR4+6Z+LC2oKqcmM8GLuRBwkWwEB8g7y46hJ0m0IOuRU8DT1Hbf
+ 9OSUpweRevt8I6kBGK6R5efYlrhIDe3XgyjoaE0imsswmIbKD26I/Z+Eft2cL0hilQXs
+ GIJHfiyrn0PnPPU9s6G13cYDO/k0UEkNDiWJbP3Z5HC1H7HVK6eR4v/q1xY3BcpEsgEo
+ HujwgcJasVgZAkxbipOVnV3Jck0YZ08ua+q9NItPlohNiH/XlYRwmdrRUC1VFTOwxVQf
+ qa5xSLGqIRlUmfDJgeQES+2iMzYjZfqrtz0pOTFi4AGtcihCGLO8Ln5TPQFtbc9LMmMy
+ HGUg==
+X-Gm-Message-State: AB4q+uHqV9IFS7mpTx0AIMWvqajKbKGvti+3QgJxTtr5EShk9Qqqarsx
+ Y+UKdsFdNvEOUXUxHUJGzPJe9FjbMFg+PFTPrd27KJ/HqIf0LotBXOr1
+X-Gm-Gg: AZFdTZdn61dyu5qiB1I+IqcEsBlktZzPLyob6PpTZc0nrhKyQokTNR/5AUzoQ8Yt7zz
+ 9ouH8MPa61Qu8ps586m03s3j1mp1EMsMgp7QxjE5HtKXF9dv+QcSUlkWQDpRTvvsrHWmuV8wJT6
+ meuu4xxA7tPtKeujzQ83UUN5NSIHykjZMELnvam66BQz5zsfMlAfqwft0cFIL9mg/Ijj32a+VmZ
+ 5xL2EZZv43aVOobIAUo/hGr1ovNShEDWwLbNtopl3rettHGwb66WR53S56lFHRqtLZ04ynXn7KE
+ pdjbRrbl1gUK09FJUZ1LNWxLtCQFGIEc9wPSeeZS5YUmkm427/BCIldMAurt1YjmBNTDZbX7EYs
+ WPlr08Gg6MSaQ4G3ezqD+ZCg85WfMvHzAA7tnQ7mu/Sv4xY1CZVzBVAqif6JAcFk1DLEgYUdvwu
+ yPBq5WOc2bRZ4WGNubfR9DlRuQphCtDdjTNTIHXuQRemUoPcMu3Qff6uJj6HBNEIjtPrBwUtb2E
+ WU0iiNE4m6NVlPTot14JQG4WuZzet5BoN7XWbv6Ej9UMJ3vNYxp07Xqmm6aYa/2Vh0BtPdQRIQ5
+ 11cyrmGTyoXcKsWH+16PW/3HX10iPpKyXpZ9nRgUfwnzLLDahJyvw2cTOJtYGU4E8f1XhsIGre7
+ lGG1jImI/BQ/NyXItRpcRFY/tnzaUG/C5+PMPRPilqYpabWTB7j/KFb7mAaJZtf53RraeRAGlj2
+ 0=
+X-Received: by 2002:a17:90b:3c84:b0:3ba:c5e7:94ea with SMTP id
+ 98e67ed59e1d1-3bbbb4b9309mr6342128a91.46.1798105240359; 
+ Thu, 24 Dec 2026 01:40:40 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org.
  [2605:bc80:3010:104:21e:67ff:fefd:7034])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b9a6b229c3sm27600133a91.7.2026.12.24.01.40.40
+ 98e67ed59e1d1-3b9a6b229c3sm27600133a91.7.2026.12.24.01.40.39
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 01:40:40 -0800 (PST)
+ Thu, 24 Dec 2026 01:40:39 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Thu, 24 Dec 2026 09:40:25 +0000
-Subject: [PATCH v2 1/3] hw/virtio: validate EVENT_IDX and flags in
- virtio_packed_should_notify
+Subject: [PATCH v2 0/3] packed virtqueue validation fixes
+Date: Thu, 24 Dec 2026 09:40:24 +0000
+Message-Id: <20261224-b4-virtio-fixes-v2-0-3ba57d4dc0d0@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261224-b4-virtio-fixes-v2-1-3ba57d4dc0d0@gmail.com>
-References: <20261224-b4-virtio-fixes-v2-0-3ba57d4dc0d0@gmail.com>
-In-Reply-To: <20261224-b4-virtio-fixes-v2-0-3ba57d4dc0d0@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNwQ6CMBBEf4Xs2TW0VAKe/A/DoZQF1gglbW00h
+ H+34Nnjy8ybWcGTY/JwzVZwFNmznRPIUwZm1PNAyF1ikLkshZQFtgoju8AWe36TR7pQa0wtpC4
+ 6SNbi6AiSdG9+7F/tg0zYZ/bGyD5Y9zkuo9h7/9ejwBx7VVVFXSpV9fo2TJqfZ2MnaLZt+wJfc
+ fbGwAAAAA==
+X-Change-ID: 20261223-b4-virtio-fixes-e5ebcc912a3d
 To: qemu-devel@nongnu.org
 Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
  =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::631;
- envelope-from=aleszlucero@gmail.com; helo=mail-pl1-x631.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42c;
+ envelope-from=aleszlucero@gmail.com; helo=mail-pf1-x42c.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -111,45 +113,45 @@ X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Currently, virtio_packed_should_notify() evaluates event suppression
-offsets without checking if VIRTIO_RING_F_EVENT_IDX was negotiated,
-and falls through on the reserved 0x3 flag value. As a result, a driver
-can unintentionally suppress device interrupts when event_idx is off,
-or pass invalid flags without triggering an error.
+This series fixes three descriptor validation and event notification bugs
+in packed virtqueues:
 
-To fix this, skip the offset evaluation if the feature bit is missing
-(notifying unless disabled) and report an error on unexpected flag values.
+1/3 Validate VIRTIO_RING_F_EVENT_IDX negotiation and reject invalid/reserved
+    event suppression flags in virtio_packed_should_notify().
+
+2/3 Reject combined F_INDIRECT | F_NEXT flags and nested F_INDIRECT
+    entries in packed VQs.
+
+3/3 Track the wrap counter across ring wrap and verify descriptor
+    availability via is_desc_avail() when traversing direct descriptor
+    chains in virtqueue_packed_read_next_desc().
+
+A note: While the linked issue also mentions enforcing indirect table size <=
+vq->vring.num, that check is intentionally omitted here to stay consistent
+with virtqueue_split_pop() and avoid breaking existing drivers that use
+indirect tables larger than the queue size.
 
 Buglink: https://gitlab.com/qemu-project/qemu/-/work_items/5234
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- hw/virtio/virtio.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+Changes in v2:
+- Improve commit descriptions and cover letter to clarify motivation and guest error impact (Michael S. Tsirkin).
+- Link to v1: https://lore.kernel.org/qemu-devel/20261223-b4-virtio-fixes-v1-0-f488396448fa@gmail.com
 
-diff --git a/hw/virtio/virtio.c b/hw/virtio/virtio.c
-index 70779fbd56..2f1a6bee19 100644
---- a/hw/virtio/virtio.c
-+++ b/hw/virtio/virtio.c
-@@ -2691,10 +2691,17 @@ static bool virtio_packed_should_notify(VirtIODevice *vdev, VirtQueue *vq)
-     v = vq->signalled_used_valid;
-     vq->signalled_used_valid = true;
- 
-+    if (!virtio_vdev_has_feature(vdev, VIRTIO_RING_F_EVENT_IDX)) {
-+        return e.flags != VRING_PACKED_EVENT_FLAG_DISABLE;
-+    }
-+
-     if (e.flags == VRING_PACKED_EVENT_FLAG_DISABLE) {
-         return false;
-     } else if (e.flags == VRING_PACKED_EVENT_FLAG_ENABLE) {
-         return true;
-+    } else if (e.flags != VRING_PACKED_EVENT_FLAG_DESC) {
-+        virtio_error(vdev, "Invalid packed event flags 0x%x", e.flags);
-+        return false;
-     }
- 
-     return !v || vring_packed_need_event(vq, vq->used_wrap_counter,
+---
+Oscar Alejandro Sánchez Lucero (3):
+      hw/virtio: validate EVENT_IDX and flags in virtio_packed_should_notify
+      hw/virtio: reject invalid indirect descriptor flags in packed rings
+      hw/virtio: verify availability when walking chained packed descriptors
 
--- 
-2.53.0
+ hw/virtio/virtio.c | 60 +++++++++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 57 insertions(+), 3 deletions(-)
+---
+base-commit: 096b0687e608d8b29fb16768af27c46bb4a44da1
+change-id: 20261223-b4-virtio-fixes-e5ebcc912a3d
+
+Best regards,
+--  
+Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 
