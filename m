@@ -1,195 +1,120 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECF2D606A31A
-	for <qemu-devel@archiver.kernel.org>; Thu, 24 Dec 2026 11:32:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FE83606A31A
+	for <qemu-devel@archiver.kernel.org>; Thu, 24 Dec 2026 11:39:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=proofpoint20171006 header.b=sHFEdpAp;
-	dkim=pass (2048-bit key, unprotected) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=selector1 header.b=WjXXD29P
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IIHzzDHl;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=H940I8EX
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgh3q-00018e-4O; Thu, 24 Dec 2026 06:32:42 -0500
+	id 1xghA2-0002Vx-AF; Thu, 24 Dec 2026 06:39:08 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <khushit.shah@nutanix.com>)
- id 1xgh2x-0000ur-9M; Thu, 24 Dec 2026 06:31:49 -0500
-Received: from mx0a-002c1b01.pphosted.com ([148.163.151.68])
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xgh9i-0002UQ-Gx
+ for qemu-devel@nongnu.org; Thu, 24 Dec 2026 06:38:51 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <khushit.shah@nutanix.com>)
- id 1xgh2t-0001Ke-EZ; Thu, 24 Dec 2026 06:31:46 -0500
-Received: from pps.filterd (m0127840.ppops.net [127.0.0.1])
- by mx0a-002c1b01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BO94HYa3485112; Thu, 24 Dec 2026 03:31:38 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com; h=
- cc:content-id:content-transfer-encoding:content-type:date:from
- :in-reply-to:message-id:mime-version:references:subject:to; s=
- proofpoint20171006; bh=r23vPZig0M9JQsCUcBMFiogBVxqSWB0WHq3E8KrS1
- EA=; b=sHFEdpApdGMXuYWOxEDq8HpUPB7/3WIr/N0tKeQs3b+SMigVImNmu6SFO
- YEd2bQCFdddHYjP3+L4KmdvoqNJVy0oUrH/Wt+z/l8bPzRnjDwwPe9Y1jxlxqmHL
- vnbu+cxLve4q8T6afwwsidffBGDAqOsG0Eb2BF9SMuvlErWb9eateOtKA2qOIDHv
- 1qgYDxoRaT/gQutABKArsnpfqdK3xaEn2rpPV9FqnHTsub7MlMaekeEcdkeOxvZn
- 35DAYRMMlDSAxwZ75lyyMAfdg6QiUS9nvQDA8myOQeMkXoiwEmdNoIoAhIrxq69s
- F02jA5JcSYxzSeMz2gKlK1RL0wzyg==
-Received: from byapr05cu005.outbound.protection.outlook.com
- (mail-westusazon11020131.outbound.protection.outlook.com [52.101.85.131])
- by mx0a-002c1b01.pphosted.com (PPS) with ESMTPS id 4jqx2rcb3w-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Thu, 24 Dec 2026 03:31:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=U6l6Xa1Rs+hgn2K71fRNq7yNW2WLmJ93s7hG8usBY6rN2KZR4swRb1jsjg2tEb91iS3gQgsqyPluoKYZ9wz0cWaqIjfZHlf3JmVrya7rFhknU8jOe2LslzHx7QNBxHHNFDPsWePY+NwtBPtk37Cypx/AFe+xiYKY/cuWGeceSnEUlstRRBthE2IJJe6aC/2S1W0hF9afOuztKLhFKOPqGCgQz4jywYsFrZUmRgwUzxO53WrSC70XqkM1UJfb0WuL9C+XqZS3f1sVrXxNAwrpoMOGK8QQ6m/MtE/uUab/CfiIPMt9YlK2gP9UupU5wshdSIR1DJDwGQuBc64TK2tWGA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=r23vPZig0M9JQsCUcBMFiogBVxqSWB0WHq3E8KrS1EA=;
- b=L3BbhUBQRjN+LA0gaypVc5nrC7/B1y2uH/VKaizTaFsJBuOAjWrYRmwOlf2A6XYzkH/XKQDEB5c/+sb5E2rzwycBlxg2bGT3Fho0pQWBfmnUsNKFNu1/sxaHpxvoax7vzezhuYSzoKKg5gSV05svxFZ1865P3lcwEhyhD8SaEwOotECl6vkc3Xanc0MBjy9FizDYNSG8joHqjtuPhbmpveOEN58JaQ9VHAixDGDfbrfgQ01+tpWCq2/8XOnalP2o6eKb9gy+v3zycP54M83TlOdfumclK0nrE9mI2sqv2qH1PnMHPrU/wQj/+KMVJGBHbPPEzX7HdIA95ltVYBMzTw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nutanix.com; dmarc=pass action=none header.from=nutanix.com;
- dkim=pass header.d=nutanix.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=r23vPZig0M9JQsCUcBMFiogBVxqSWB0WHq3E8KrS1EA=;
- b=WjXXD29P5xhZJRVQsERq1NFGdthqkV1yA46OP/JrWSvW4VEOADmj/nlTIK32qn6j2KGrpkRSNRBaqB9NDOD0Vw8EPjxW1vQoN5bub0m6lmJJZBRy87TphCcegU2QzdBYspYpmfgqDP08PGdSpmpbf6mzR5i5EKF1Efd4JVVoRgH6vFxTXBLwH9RmdMba/aql0yQ/GplYn8LiyIMHqwAKTHC81SAkCBi6mesX6Vmu3GV6AhlqA2alQoO2DKtHMusDQtNKEWElmogClzfYC94wuhFPb0SmxEIOL6sDcaN1fs+5UGJl2kKE4QpMcZk+cUW+tWCUWdRWfcMPIRuL61xj2w==
-Received: from SA2PR02MB7564.namprd02.prod.outlook.com (2603:10b6:806:146::23)
- by CH0PR02MB7946.namprd02.prod.outlook.com (2603:10b6:610:103::22)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
- 2026 11:31:35 +0000
-Received: from SA2PR02MB7564.namprd02.prod.outlook.com
- ([fe80::1ea5:acb6:ebe1:e1c4]) by SA2PR02MB7564.namprd02.prod.outlook.com
- ([fe80::1ea5:acb6:ebe1:e1c4%4]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
- 11:31:35 +0000
-From: Khushit Shah <khushit.shah@nutanix.com>
-To: Eric Auger <eric.auger@redhat.com>
-CC: "eric.auger.pro@gmail.com" <eric.auger.pro@gmail.com>,
- "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>, "qemu-arm@nongnu.org"
- <qemu-arm@nongnu.org>,
- "peter.maydell@linaro.org" <peter.maydell@linaro.org>,
- Shaju Abraham <shaju.abraham@nutanix.com>, "richard.henderson@linaro.org"
- <richard.henderson@linaro.org>,
- "pbonzini@redhat.com" <pbonzini@redhat.com>,
- "skolothumtho@nvidia.com" <skolothumtho@nvidia.com>,
- "philmd@oss.qualcomm.com" <philmd@oss.qualcomm.com>, "armbru@redhat.com"
- <armbru@redhat.com>, "mbawa@redhat.com" <mbawa@redhat.com>,
- "cohuck@redhat.com" <cohuck@redhat.com>
-Subject: Re: [PATCH v11 00/20] kvm/arm: Introduce a customizable aarch64 KVM
- host model
-Thread-Topic: [PATCH v11 00/20] kvm/arm: Introduce a customizable aarch64 KVM
- host model
-Thread-Index: AQHdg0lI8lG2yB5wxke9XNlr/2cU0LdsLgoA
-Date: Thu, 24 Dec 2026 11:31:35 +0000
-Message-ID: <302CF6BE-E8BE-49C7-B6A2-AB1DB52985A0@nutanix.com>
-References: <20261203171020.2594683-1-eric.auger@redhat.com>
-In-Reply-To: <20261203171020.2594683-1-eric.auger@redhat.com>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nutanix.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: SA2PR02MB7564:EE_|CH0PR02MB7946:EE_
-x-ms-office365-filtering-correlation-id: 0f47d254-5fef-4329-97df-08df61b17778
-x-proofpoint-crosstenant: true
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|261223233116899003|23010399003|1800799024|366016|376014|7416014|22082099003|18002099003|10067099003|38070700021|261026140227099003|261026135527099003|261026130827099003|261026121527099003|261022115727099003|261022105027099003|261021133027099003|261022113327099003|261028144727099003|261021130227099003|261021135927099003|261021123027099003|261021121427099003|261102123227099003|261022075727099003|261009221727099003|261009223027099003|261009220027099003|261009221227099003|261009223327099003|6133799003|56012099006|4133799003|3023799007;
-x-microsoft-antispam-message-info: mGM6ujsYqsGddvRsfCY5Vy4EMEUMPuVXW1vwdl2Nla1pOnVOHnlN8DWEUwOIs1JudRSR1iSLFw71UIR/iXo4w/Sn/Inan76LccMjIyK1QgPa3ZYdkEzGXAbVPdu7tkc74qFFOyGU3duq4OGMAb6SxKY3JziEujVHV57xcKVzXUvSCfQ0GMo/3QmhKt4uqPxTgHdZqHie8djgxJbulwiTjsYQ3I6BYzTJDdKEFiz0pTc/+rTNgoFKUh+BbBm2oYsoSHbDlMs5wpVOgxztQB5c4p4ffq+w9srzPSf5XF91iPPV1X/3XuR76mtIoq6RiyWy3E8zU1zrJqobgjAgDHMyowDN6sS9DQElAN0gpgPnX6kWMizheToOBpIfJne+/dIAa6JKMfTY5AjiTIvnA/8XPtW0cVU8zIZuNRB+IwrVnMmmHiOB+aA79RXjUY4oI9XOXGooCZ3u7cOIPUajktx/6IBE+c2Nbw4UuZFvhQezdwe394IctABjnhJE4uRVveoBTOA2Tg2zwKp0KUlUXBl8454gu2AwO0UjgOry+8TCWErb5+9YeS49V1C4y06NiRLy5ZX2uh0rJh70VGMX+HQes1Iljc9H5PA4lqMN6QB8gN1zJCWjFLoQmZTjhDG0P0R9HxbRudr8hGBaA16Ny7x34jjALYcQhx2mZbZ0dqAXMLF+V2++VL/9M2bqY0b1UwU4uPS4ljerULFJaOgAfWrhWsK21fidQuv9/zxaCeJFCK4=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:SA2PR02MB7564.namprd02.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(261223233116899003)(23010399003)(1800799024)(366016)(376014)(7416014)(22082099003)(18002099003)(10067099003)(38070700021)(261026140227099003)(261026135527099003)(261026130827099003)(261026121527099003)(261022115727099003)(261022105027099003)(261021133027099003)(261022113327099003)(261028144727099003)(261021130227099003)(261021135927099003)(261021123027099003)(261021121427099003)(261102123227099003)(261022075727099003)(261009221727099003)(261009223027099003)(261009220027099003)(261009221227099003)(261009223327099003)(6133799003)(56012099006)(4133799003)(3023799007);
- DIR:OUT; SFP:1102; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?NE9jTmtiQXMyZFl3STNMVHk1ZXFsR3Z1cFdweGJyL2VQTFBWUzRpUDFRV2ZZ?=
- =?utf-8?B?K0V0dG1YejBPeFZGWGZKb1BiSVdqWklScGhZSVR4RzVtVWVBcU05OU1WaC93?=
- =?utf-8?B?M2d5Vjk2L1Baa1pSUzg4M2FERk5hajZDV2xHVGZLaUptaDFpTyt2V0VweW4v?=
- =?utf-8?B?d0tvb3l6VWVUYXRSQWsvSFNGcGpJanBYaHY4Y0NGcGg1c0ZOTWphQXlUYi9p?=
- =?utf-8?B?NnpLVjZld0kxaisvcVRRY1lWc05xOHJtNXZlQjBjZEUyNXh3QW5NbldPZkVu?=
- =?utf-8?B?RDFPUWNLT1NmdVg5WnBDMEFKSng2SXl1QWY4cXJRK0l3c3ZlRnFTSUl0ckk3?=
- =?utf-8?B?bXBqTVRJWG1WVHJXcVlyalVRNjVUaXljSVBvN0xVT0Vmc05MZXZxRkVQek01?=
- =?utf-8?B?ak1yY09Ia1dLbSt2YnRVdGtsVW1UM3lqbC85ZjA4UkZvQTZLN2loTERuRWdB?=
- =?utf-8?B?SUtON1o5VitPMDNROUdtdlYxaGY5Y245YlNKNnFBWmVzbEZhdWdvVVoxZXNp?=
- =?utf-8?B?Sm45bFVTWWk0S1lUUDM3UmhnZ0Yya0xZNlRPL1NVNTkvTWl2QitsVFQvOVFt?=
- =?utf-8?B?UitYUzZHNEp4SDZmdWxXNFdBQ3d5bnA5THpPZXlZNnhlbVVhaFM5aXRoVkhF?=
- =?utf-8?B?MzI3Vm1CbWwwL3RsR1gzRlBCQ0RPS1RzTEwxVU5sLytmOXJZczhJenp3SklI?=
- =?utf-8?B?VUJSMms3MGlqUjBvdFlBSjhHMTJnSSt4T2dlVnYrbzhmQWJDa0hwaVBiemty?=
- =?utf-8?B?RTRidG9BK0VvSHFMQU1kS1ZteWVhMms1VXlZazlDcjg0MmJiSnBHeWdSVnBz?=
- =?utf-8?B?MElpMWNYZ0JzdG0yWGY4QlFZZHRWazhycExnMEt6eExlNFBjYys0R1RDdHZk?=
- =?utf-8?B?eXIvUUxLM1VPcGp2UnF6dGdjWnZPdHlCV3ZTbzFYUHJLWk9JMXB1RUhFRmpp?=
- =?utf-8?B?dkJoSWRTZmE0V05PRlJwVzk1VHlralBzalRDZy9KMzNpM011VXlEQW1ldXFy?=
- =?utf-8?B?UWZPUzhJbzZqTTN5bDczTjZxcjZuUUFON042SnFJeTIxS1dUeFdXcXhpV3ov?=
- =?utf-8?B?eUQxMTNpZVdmRDN4SnloWm9ldzJKV294WnVnVzZxODBYc2dEY0w2SDFJamtl?=
- =?utf-8?B?QVJlSkxyVDEvcEpYbklUZVpvWFhUTGVXSTNzbGpKUTdlK0ZkNUYrNytCSi9v?=
- =?utf-8?B?OEloMnhCNURMUDg3cEt1NmVMYzNoMCtWdlVBRHhTYWxYeUhBUDNibFVzOCtR?=
- =?utf-8?B?a2lscVBwTk9WUWYzNlAvdGxPSDlXazdCNGx6MGsrYkM5MlpNSHRydmY5UGNB?=
- =?utf-8?B?ZEtxMjVNYUc4NUNQYzNtbXhDalpaVEpuTk1BMW1kdEdMTWZsRElyVFpBQkFk?=
- =?utf-8?B?Q3BWQUdkVng0TVIvVnM3YzQwYmtSVU05ZmpMQ2dmc09Ec0Y4cnkreVFDUDky?=
- =?utf-8?B?b2Evd1RYVnBHc1lHSGY3WFZhcUwzSlV1ZU5McVhEem14V0sxMGM0VXBBQVZG?=
- =?utf-8?B?S2hOTDdiK3REbFArZU1abklMSmpBcHZ0bjdkcXRhQk92S3ZBdEQyZmdYcVAz?=
- =?utf-8?B?TnltbmZjYkt1Rkg4UHVrY2FYbkovb3ZKcHdHVHJyNHBiaGN2RUVJblAyQzhk?=
- =?utf-8?B?NE9FczNIV3lDb1pIMnB1Nys2cTRZVmxxeGFhQmFXaXlid0R2djRRenJLSW50?=
- =?utf-8?B?MWpabHN3cVhNRnB0eElaWnF5MGlyVklJV1Z1ODViMERvRldpOUg0dGxTR3lS?=
- =?utf-8?B?blBMdHBORExLN1hXSVJBMTEyZXdhaHFYczJoeXJ4MUk5K0lsOE9GbERZaXBV?=
- =?utf-8?B?QUtvK0E2aGFMVDY1ZHU0MFVkZ2N2UE8xTjRQTnRuMGxieTVYTHRxTHRjQVdJ?=
- =?utf-8?B?djBrcStEUyt0YW9DbnNwbitLelpXckgwWXZ6M1RzSmYvY1J0eTZQSjVZcm5y?=
- =?utf-8?B?YW8xQXZmSXFIdWN6Ull4VGRabVB4NTFNZ3NXTHhvTmZmcnBNR2V5ZFlmdHhG?=
- =?utf-8?B?STlhbEVJdWZXZ3lLYzh0QmZyQ0hxSFZUNzJ2V3A4dXlXQzhZWThyaUt6QVZy?=
- =?utf-8?B?UHhyVnFSTmNYMXcxWkRKaGFsMXFSME5mYW8wLzYyV0pPOHNjNmV6ZWVzdXll?=
- =?utf-8?B?VnpuK2ZEUXhMcm9TbUtTWFFDTzNUQjlBK2ROR05tMml4MmxoVEZ0aU4xNXVC?=
- =?utf-8?B?UVFaQWNHVzJ1YmQxNUZDQ2lMVXowaFFJZVhYa0FoRXpZVXljR0xwTUZHWndu?=
- =?utf-8?B?a1hGcWpERWgrYkVEN1lwVzNZMC94UVlVdjJjRkNmNjVBM0lyN3BhNzBBUGt3?=
- =?utf-8?B?YmFONCtaUEU0WGhxMTkzOHpBdlB1NElMMnFsNWJ2NnlTR0VBdTFzU290OFFx?=
- =?utf-8?Q?NxwL09g2D5AQNZNw=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <FF5BFA609C327E4B8342B525BE80C967@namprd02.prod.outlook.com>
-Content-Transfer-Encoding: base64
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xgh9d-0004tM-TF
+ for qemu-devel@nongnu.org; Thu, 24 Dec 2026 06:38:44 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1798112320;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=GmmCfzSqNxe4DagBhYQOcJ0Dm0DiEP+I1OuwirjSmD4=;
+ b=IIHzzDHlxxOXiCDX2ODaG4ggpWg4SUgTrCJrNZQHocUdblzrMZZISmrlJk2oCTlv4yHQCP
+ vnyPtvNQNsv1qAhPH8c7/qw88cBfy1PtLbBMfdiv7fZPIi+r1YHetezKAekMCP1j1pswN5
+ 6qiRcfebw/Gtrtk9OZaSzcms9+6Xnlo=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-711-WzoH2pjzNdyPvBbeNqVDmg-1; Thu, 24 Dec 2026 11:38:38 +0000
+X-MC-Unique: WzoH2pjzNdyPvBbeNqVDmg-1
+X-Mimecast-MFC-AGG-ID: WzoH2pjzNdyPvBbeNqVDmg_1798112317
+Received: by mail-wm1-f72.google.com with SMTP id
+ 5b1f17b1804b1-4bc070a980bso14293295e9.1
+ for <qemu-devel@nongnu.org>; Thu, 24 Dec 2026 03:38:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=redhat.com; s=google; t=1798112317; x=1798717117; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=GmmCfzSqNxe4DagBhYQOcJ0Dm0DiEP+I1OuwirjSmD4=;
+ b=H940I8EXcJErO6lqdRyMsqUcQvY1mrmd9qbM71w36nl4SXSX4TBLUeLQI8gCB0OsKb
+ Mc4FjPvy/wYQt4SYmjSDW9HpVU/26ca3S/HTyPcI3rj4AM7fXe6K6iaEYInKfBad78O0
+ JjVZwwrutHAQPjqiN9pnSBjnWID+c1DFCmpaR30JV102vatXhiMd69RBKiTf87KZ2jTc
+ mJYeQWS1h/T268RE+qD0M/eOxd5C/RbjOCJ6UNS9gyQ/Bz/GZbUVIahnVUrGYs5XD+h5
+ 3nrdvTpN4U68bwWd2hfjxOjj4MHNHqqiKcwFutx7eDNs2Awa1V9b99ZffAPjRQjm4mPd
+ HHNA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798112317; x=1798717117;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=GmmCfzSqNxe4DagBhYQOcJ0Dm0DiEP+I1OuwirjSmD4=;
+ b=D+SY3Spv0B1AO54GvjZtn+jxKzREqQ9686nLYW4kj7oy95hTvXWeZC+m3N49QFXx3x
+ X5iij/kktMy3zTb1NfKuMXU4G7AjJUeLq1usJxY+mFfqurSVegk3MqK5ayjjmNQFT8gj
+ DPtg1urqxglbS8ejwu5XsCjeZUcZepbVfXVGS9t7mSyvY2StVnRn0c0xnlKua6a39fGa
+ E5t4yC2Gl222IWVJC6yFhrmi6xStMHn27imuzG12WUj6YAnZ4NXPoWsIQkZNfgnBwSpY
+ jqEIP7L5m9ZZe+4yV26dD4FVXozGPu0KUE/vbwOB61tIot2r/SoY3eN3XvFhQUG1QenM
+ CFHg==
+X-Gm-Message-State: AB4q+uEmpBafYf8nNWDadQxQSSAicXcSN9s5X3qULXQX5zoFJenh/f6V
+ UVNpXT20EbtYbM0wluu2siQmDrVUhoW3+3FiR52cB/k2CAeeLp2Hj2qki65/6Wp+F13Tu62DL6R
+ kedW2qn+5xDIeL4bXs+B6Wt2FEBdtBhpjWyY5b19iJw5gDuOAYxwUgXgU
+X-Gm-Gg: AZFdTZfXwUu/RZrEmkBVCko9So/nrJHEagREPg85pHRUAMOScVT8yr/eEqK7yoJjuWj
+ YZs8NN4IqRVv7CqqbkR0bUZZxAMX4CbdfPfG42j0CwwSL7h0UAbSH4/C7aRjszWoC980mH9T3nz
+ 0+2MbjfTu8B7lIzZarR5/33wf4kW6IIRkvvvDtC0xCEwTHqvQRMOmmmYNxBALouzFRciPXFjTMH
+ MN+VrHHlv7sx2yGWwxceEp5ahkVyJl1nRmWNwyC5Ci51a7wqf+V7BMKhYvysEie7Qvqa9KogQ4I
+ QgRGo83WMv/Wh9AzT86tt9YNHXZmVrKm5SFmDB88kM8rwoyCShKp/XiwAUZFJzJupvsSE6kJiSn
+ r5Ke65POS50xL5E1SYtt87W1CrzpmJ4Pqr37hHsnB4V8fbXoN/ErQgxQT05aYD0qL/vfQh+Oput
+ 1NfJugxrjTHhDWl40cDd6VGk29tC0=
+X-Received: by 2002:a05:600c:3492:b0:4a2:677:ad8e with SMTP id
+ 5b1f17b1804b1-4bdcf8e56famr161329735e9.34.1798112316972; 
+ Thu, 24 Dec 2026 03:38:36 -0800 (PST)
+X-Received: by 2002:a05:600c:3492:b0:4a2:677:ad8e with SMTP id
+ 5b1f17b1804b1-4bdcf8e56famr161329305e9.34.1798112316445; 
+ Thu, 24 Dec 2026 03:38:36 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
+ ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4eee1cceeb6sm34947554f8f.49.2026.12.24.03.38.35
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Thu, 24 Dec 2026 03:38:35 -0800 (PST)
+Message-ID: <9263c0d7-48e1-49ae-a848-c520dfeca3ad@redhat.com>
+Date: Thu, 24 Dec 2026 12:38:34 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: jO0VgPbxImqhlw9b73zek87a0AszHfQ7Fn9luxAKiufsuf5JInHAptnYTFI8S1g5Nd29DdOWSg++WxW6PDJI0IiQzVYmJ2dsREHR3Y4pi99eTCemoRlEdeSZIKoJ/UszsIdZqYIrkvr0j6O7cJqfQCvoFO+03yBMFQ3LaoBe6bop0MdDfLuoXrj/AVHwGXNqFHGnheBvErFiA18x36o/0hcsHTvINotPTu9HnI4BSmEX2HJdCcevuccwJbSjk9zCQ/GVe4Xl9CWnB1oL8dk6iYl5WW3fXGmAQSl3D04jMtZk4mvi2X+l8qGDA496/rxyTZO+KbjFmtNYfDAkSYVHpQ==
-X-OriginatorOrg: nutanix.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SA2PR02MB7564.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0f47d254-5fef-4329-97df-08df61b17778
-X-MS-Exchange-CrossTenant-originalarrivaltime: 24 Dec 2026 11:31:35.1272 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: bb047546-786f-4de1-bd75-24e5b6f79043
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: quD3u1VtgcFGa4rds1oVfKYRzhCNUBid/A1wZKbGa86HojXsjiNEHmw3Pq0HxI1/GgVS7SAU3GpI2Tov5Zvq+Gap+hzhJaQ8J9Xz8vUEAok=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH0PR02MB7946
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA0NSBTYWx0ZWRfX3s8ot0rZmKYD
- 6+j9im340fIF5cHgq1zFF/Tf/hToGSNQsIx+a+1Vb3dNATK5RXi5uai1z5Wd/CHQRTejdSObJzU
- +u/f11haCN0PqiVlqkKhB36Nh0LKzok=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA0NSBTYWx0ZWRfX3X/eYYFaVpoT
- KS7H1MyqMs2akH8KQBp0+8EOV/mNdyjhzjBPDHM/wQKC4Slz8mOjSecCFNwXQA7t/InWUg9POa8
- x+YicmV5wJVzdos+xLbcK3duM8r4V0+ZHc8Rb3cyJd0oRhyTVDS5wl3t2uy5XvsO7zYMraJOdck
- kbFtxrr2VLPaAQYgyLYwuq2jztja8pYr7JjfUu+v1a7JANxjwEsaahUO9yyqpjbZhU1onVJG2Cx
- 56ozGbp5DxXhUdCcDBrCOQYSWFpKlDOGCcv8cblv/SGeUKIVktJ21LC9TThGkMtrMVUzZ6Puc5+
- awXicqEjs3J9KIIlFN6AgkxgEvW5ey15ozETIpskJFhg4Uj1VUfo+iATGbp4IKNZ2IKfcFq9bbg
- 60i0NcR4OFs0Hrp5TbluxahtYKIdWe9WFEskf/ofagKufpq114xAlapMqPUPhkXUhZfhVpMyl1k
- eilqteekqx/MIPJzmJg==
-X-Authority-Analysis: v=2.4 cv=BOsmP1QG c=1 sm=1 tr=0 ts=6b2d029a cx=c_pps
- a=/Z3c8qHbY2P/IDgIPrWVhw==:117 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=0kUYKlekyDsA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=VofLwUrZ8Iiv6rRUPXIb:22 a=_-M8LpHI31CeLmyZm6wg:22 a=NEAV23lmAAAA:8
- a=20KFwNOVAAAA:8 a=eZT2yAwhVKMkDdCNLl0A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: jMiLYU9VwndDoNxhUw4LizsHD-F5qSh5
-X-Proofpoint-GUID: jMiLYU9VwndDoNxhUw4LizsHD-F5qSh5
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_03,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Reason: safe
-Received-SPF: pass client-ip=148.163.151.68;
- envelope-from=khushit.shah@nutanix.com; helo=mx0a-002c1b01.pphosted.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 23/28] hw/arm/smmuv3: Select sec-sid from PCI property
+ and validate SECURE_IMPL
+To: Tao Tang <tangtao1634@phytium.com.cn>,
+ Peter Maydell <peter.maydell@linaro.org>, Eric Auger <eric.auger@redhat.com>
+Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org,
+ =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Mostafa Saleh <smostafa@google.com>, Chao Liu <chao.liu@processmission.com>,
+ Chen Baozi <chenbaozi@phytium.com.cn>,
+ Jim MacArthur <jim.macarthur@linaro.org>
+References: <20261215095517.3401069-1-tangtao1634@phytium.com.cn>
+ <20261215101356.3430424-1-tangtao1634@phytium.com.cn>
+Content-Language: en-US
+From: Eric Auger <eauger@redhat.com>
+In-Reply-To: <20261215101356.3430424-1-tangtao1634@phytium.com.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=eauger@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -38
 X-Spam_score: -3.9
 X-Spam_bar: ---
 X-Spam_report: (-3.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.106,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -201,150 +126,266 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-DQoNCj4gT24gMyBEZWMgMjAyNiwgYXQgMTA6MzjigK9QTSwgRXJpYyBBdWdlciA8ZXJpYy5hdWdl
-ckByZWRoYXQuY29tPiB3cm90ZToNCj4gDQo+ICEtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tfA0KPiAgQ0FVVElPTjogRXh0
-ZXJuYWwgRW1haWwNCj4gDQo+IHwtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tIQ0KPiANCj4gVGhpcyBzZXJpZXMgZW5oYW5j
-ZXMgdGhlIGN1cnJlbnQgaG9zdCBLVk0gbW9kZWwgd2l0aCBjYXBhYmlsaXR5IHRvDQo+IHNldCB3
-cml0YWJsZSBJRCByZWcgZmllbGRzLg0KPiANCj4gU2luY2UgdjYuNyBrZXJuZWwsIEtWTS9hcm0g
-YWxsb3dzIHRoZSB1c2Vyc3BhY2UgdG8gb3ZlcndyaXRlIHRoZSB2YWx1ZXMNCj4gb2YgYSBzdWJz
-ZXQgb2YgSUQgcmVncy4gVGhlIGxpc3Qgb2Ygd3JpdGFibGUgZmllbGRzIGNvbnRpbnVlcyB0byBn
-cm93Lg0KPiBUaGUgZmVhdHVyZSBJRCByYW5nZSBpcyBkZWZpbmVkIGFzIHRoZSBBQXJjaDY0IFN5
-c3RlbSByZWdpc3RlciBzcGFjZQ0KPiB3aXRoIG9wMD09Mywgb3AxPT17MCwgMSwgM30sIENSbj09
-MCwgQ1JtPT17MC03fSwgb3AyPT17MC03fS4NCj4gDQo+IFRoZSBlbmQgZ29hbCBpcyB0byBnZXQg
-bW9yZSBmbGV4aWJpbGl0eSB3aGVuIG1pZ3JhdGluZyBndWVzdHMNCj4gYmV0d2VlbiBkaWZmZXJl
-bnQgaG9zdCBoYXJkd2FyZS4gVGhpcyBzZXJpZXMgaXMgYSBwcmVyZXF1aXNpdGUgZm9yDQo+IGFh
-cmNoNjQgbmFtZWQgdmNwdSBtb2RlbHMuDQo+IA0KPiBRRU1VIHJldHJpZXZlcyB0aGUgd3JpdGFi
-bGUgSUQgZmllbGRzIGZyb20gS1ZNIFVBUEkgYW5kDQo+IG1hdGNoIHRoZW0gYWdhaW5zdCBhIGdl
-bmVyYXRlZCBkZXNjcmlwdGlvbiBvZiBJRCByZWdzIGFuZCB0aGVpcg0KPiBuYW1lZCBmaWVsZHMg
-dGhhdCBzdGVtIGZyb20gQUFSQ0hNUlMgUmVnaXN0ZXJzLmpzb24gZmlsZS4NCj4gQ3VycmVudCBk
-ZXNjcmlwdGlvbiBpcyBiYXNlZCBvbiBsYXRlc3QgMjAyNi0wMyBlZGl0aW9uLg0KPiBUaGUgY29u
-dGVudCBvZiB0aGUgZ2VuZXJhdGVkIGZpbGVzIHdhcyBjb21wYXJlZCBhZ2FpbnN0IGtlcm5lbA0K
-PiBsaW51eC9hcmNoL2FybTY0L3Rvb2xzL3N5c3JlZyBmaWxlLiBJdCBpcyBub3Qgc3RyYWlnaHRm
-b3J3YXJkDQo+IHRvIGhhdmUgdW5pdCB0ZXN0cyBmb3IgcHl0aG9uIHNjcmlwdHMgYXMgdGhlcmUg
-YXJlIG1hbnkgY2FzZXMgZm9yDQo+IGZpZWxkIGV4dHJhY3Rpb24uDQo+IA0KPiBGb3IgZWFjaCB3
-cml0YWJsZSBuYW1lZCBmaWVsZCBhIHVpbnQ2NCBwcm9wZXJ0eSBpcyBjcmVhdGVkDQo+IGZvbGxv
-d2luZyB0aGUgIlNZU1JFR188UkVHPl88RklFTEQ+IiBuYW1pbmcgY29udmVudGlvbi4gUkVHIGFu
-ZA0KPiBGSUVMRCBuYW1lcyBhcmUgdGhvc2UgZGVzY3JpYmVkIGluIEFSTSBBUk0gUmVmZXJlbmNl
-IG1hbnVhbC4NCj4gDQo+IFNZU1JFRyBwcm9wZXJ0aWVzIGFyZSBhcHBsaWVkIGF0IHRoZSBlbmQg
-b2YgdGhlIGluaXRpYWxpemF0aW9uDQo+IGNoYWluLCBhZnRlciBsZWdhY3kgY29tcG9zaXRlIG9w
-dGlvbnMgKHN2ZSwgcGF1dGgsIC4uLikuIFRoZXkNCj4gZG8gbm90IHN1YnN0aXR1dGUgdG8gdGhl
-bSBiZWNhdXNlIGxlZ2FjeSBvcHRpb25zIGRvIG1vcmUgdGhhbg0KPiBqdXN0IGNoYW5naW5nIHRo
-ZSB2YWx1ZSBvZiBJRCByZWdpc3RlcnMuIFRoZXkgbWF5IGFsc28gaW50ZXJhY3QNCj4gd2l0aCBL
-Vk0gdG8gaW5pdCB0aGUgdmNwdSB3aXRoIHNwZWNpZmljIGZlYXR1cmVzIG9yIHNldCBzb21lDQo+
-IFZNIGNhcGFiaWxpdGllcy4gU1lTUkVHIHByb3BlcnRpZXMganVzdCBhZmZlY3QgdGhlIGNvcnJl
-c3BvbmRpbmcNCj4gSUQgcmVnaXN0ZXIgZmllbGQuIFNvbWUgY2hlY2tzIGFyZSBwZXJmb3JtZWQg
-dG8gbWFrZSBzdXJlIHRoZWlyDQo+IHZhbHVlIGlzIG5vdCBpbmNvbnNpc3RlbnQgd2l0aCBsZWdh
-Y3kgY29tcG9zaXRlIG9wdGlvbnMuDQo+IA0KPiBUaGUgbGlzdCBvZiBTWVNSRUcgcHJvcGVydGll
-cyBjYW4gYmUgcmV0cmlldmVkIHRocm91Z2ggdGhlIHFtcA0KPiBtb25pdG9yIHVzaW5nIHF1ZXJ5
-LWNwdS1tb2RlbC1leHBhbnNpb24uIFRoZXkgcmV0dXJuIHRoZSBjdXJyZW50DQo+IHZhbHVlIGZv
-ciB0aGUgY29ycmVzcG9uZGluZyBmaWVsZC4gVGhlIHFtcCBjb21tYW5kIGFsc28gYWxsb3dzIHRv
-DQo+IHRlc3QgIHNldHRpbmcgbmV3IHZhbHVlcy4gSW4gc3RhdGljIG1vZGUsIHRoZXkgYXJlIHRl
-c3RlZCBhdCBxZW11DQo+IGxldmVsIG9ubHksIGFnYWluc3QgZmllbGQgbGVuZ3RoLCBhcmNoIGVu
-dW0gdmFsdWVzIGlmIGFueSBhbmQNCj4gY29uc2lzdGVuY3kgd2l0aCBsZWdhY3kgY29tcG9zaXRl
-IG9wdGlvbnMuIFdpdGggZnVsbCBleHBhbnNpb24sDQo+IHRoZSB2YWx1ZXMgYXJlIHRlc3RlZCBh
-Z2FpbnN0IEtWTSB1c2luZyBhIHNjcmF0Y2ggdmNwdSBpbml0aWFsaXplZA0KPiB3aXRoIHRoZSBy
-aWdodCBsZWdhY3kgY29tcG9zaXRlIHByb3BlcnR5IHZhbHVlcy4NCj4gDQo+IENvbm5pZSAmIEVy
-aWMNCj4gDQo+IFRoaXMgc2VyaWVzIGNhbiBiZSBmb3VuZCBhdDoNCj4gaHR0cHM6Ly91cmxkZWZl
-bnNlLnByb29mcG9pbnQuY29tL3YyL3VybD91PWh0dHBzLTNBX19naXRodWIuY29tX2VhdWdlcl9x
-ZW11X3RyZWVfYXJtLTJEY3B1LTJEbW9kZWwtMkR2MTEmZD1Ed0lEQWcmYz1zODgzR3BVQ09DaEtP
-SGlvY1l0R2NnJnI9UEdXTXlpZ25BME5pRG1UbHlQN3ZPVEhvekJ3c19WTjg2eXJWbVNNa0JwMCZt
-PXZLWmdSR0NFOXBQSll3aFBCcko4V2o5NkpyZDRFbHdJQjZKR08xdS1UdDRmUGF6dWcyazF3Ukct
-LXFpbEdNMnImcz1zN25qUlpZcE14S2RDekpOSE1xZlc2eEhqRG9vNVZnZXJTdHBEYjFmNkNRJmU9
-IA0KPiANCj4gSGlzdG9yeToNCj4gLS0tLS0tLS0NCj4gdjEwIC0+IHYxMToNCj4gLSByZWJhc2Ug
-b24gdG9wIG9mIHYxMS4yIHNpbmNlIHNvbWUgcHJlcmVxdWlzaXRlIHBhdGNoZXMNCj4gIGxhbmRl
-ZCB0aGVyZQ0KPiAtIGNwdS0+aXNhci5pZHJlZ3MgYXJlIG5vIG1vcmUgaW5pdGlhbGl6ZWQgZnJv
-bSBtYXggc2NyYXRjaA0KPiAgdmNwdSBhbmQgdGhleSByZWZsZWN0IHRoZSB2YWx1ZXMgZnJvbSB0
-aGUgdmNwdSBpbml0aWFsaXplZA0KPiAgd2l0aCB0aGUgcHJvcGVyIHZjcHUgaW5pdCBmZWF0dXJl
-cy4NCj4gLSBrdm1fYXJtX292ZXJyaWRlX2lkcmVnX2ZpZWxkIHJlcGxhY2VkIGJ5IGt2bV9hcm1f
-c2V0X2lkcmVnX2ZpZWxkDQo+ICB3aGljaCB0YWtlcyBhIHZjcHUgZGlyZWN0bHkgYW5kIHJldHVy
-bnMgdGhlIGFwcGxpZWQgdmFsdWUgKHJlLXJlYWQpDQo+IC0gcmVvcmRlcmluZyBvZiBnZXR0ZXIg
-YW5kIHNldHRlcg0KPiAtIHdlIGRvIG5vdCBoaWRlIG5vbiB5ZXQgd3JpdGFibGUgcHJvcHMgdGhh
-dCBhcmUga25vd24gdG8gY29uZmxpY3QNCj4gIHdpdGggbGVnYWN5IGNvbXBvc2l0ZSBvcHRpb25z
-DQo+IC0gcmVtb3ZhbCBvZiB3cml0YWJsZS1vbmx5IHN0dWZmIGJlY2F1c2UgaXQgZG9lcyBub3Qg
-YmVsb25nIHRvDQo+ICB0aGF0IHNlcmllcyBhbmQgYW55d2F5IHN1cHBvcnRpbmcgcHJvcHMgZm9y
-IG5vbiB3cml0YWJsZSBmaWVsZHMNCj4gIHJlcXVpcmVzIG90aGVyIHNldHRlcnMNCj4gDQo+IHY5
-IC0+IHYxMDoNCj4gYWRkcmVzc2VkIGFsbCBLaHVzaGl0J3MgY29tbWVudHMvc3VnZ2VzdGlvbnMu
-IEhlcmUgaXMgdGhlDQo+IGxpc3Qgb2YgbWFpbiBjaGFuZ2VzLg0KPiANCj4gLSBNSURSLCBSRVZJ
-RElSLCBNUElEUiBzdG9yYWdlIG1vdmUgKHRoaXMgbWF5IGJlIHNlbnQgYXMgYQ0KPiAgc2VwYXJh
-dGUgcHJlcmVxdWlzaXRlIHNlcmllcykNCj4gLSByZWJhc2Ugb24gZGVtdXggcmVnaXN0ZXIgaGFu
-ZGxlciB0aGF0IGhhcyBqdXN0IGxhbmRlZA0KPiAgLSB1cGRhdGUgdGhlIGpzb24gZXh0cmFjdG9y
-IGFjY29yZGluZ2x5DQo+IC0gR2VuZXJhdGUgY29uZGl0aW9uYWwgZW51bSB2YWx1ZXMNCj4gLSBy
-ZW9yZ2FuaXplIHNjcmlwdCBwYXRjaGVzIHRvIGhhdmUgdGhlIGdlbmVyYXRlZCBoZWFkZXINCj4g
-IGluIHRoZSBzYW1lIHBhdGNoIHdoaWNoIGlzIG11Y2ggZWFzaWVyIHRvIG1haW50YWluDQo+IC0g
-TmV3IG1hY3JvIHRvIGVuY29kZSBhcmNoIGVudW0gdmFsdWUgYW5kIFZhbHVlUmFuZ2VzIHdoaWNo
-DQo+ICBnaXZlcyBhIG11Y2ggbW9yZSBjb21wYWN0IGhlYWRlci4gQWxzbyBlbmFibGVkIHRvIHJl
-bW92ZQ0KPiAgY2hlY2stcGF0Y2ggZXJyb3INCj4gLSBQdXQgYSBtYXhpbXVtIG9mIGNvZGUgaW4g
-Y3B1NjQuYyBpbnN0ZWFkIG9mIGt2bS5jIHRvDQo+ICBwYXZlIHRoZSB3YXkgZm9yIG90aGVyIGFj
-Y2VsZXJhdGlvbiBzdXBwb3J0LiBBbHNvDQo+ICBjaGFuZ2VkIHRoZSBjb25zaXN0ZW5jeSBjaGVj
-ayBoYW5kbGluZyBieSBza2lwcGluZyBwb3RlbnRpYWwNCj4gIG5ldyBwcm9wcyB0aGF0IGFyZSBr
-bm93biB0byBjb2xsaWRlIHdpdGggbGVnYWN5IGNvbXBvc2l0ZSBvcHRpb25zDQo+IC0gYWRkIHdy
-aXRhYmxlX29ubHkgcGFyYW0gdG8gcGF2ZSB0aGUgd2F5IGZvciBleHBvc2luZyBhbGwgZmllbGRz
-DQo+ICBhcyBwcm9wcw0KPiAtIGZpeGVzIGluIHRoZSBxbXAgZXhwYW5zaW9uIGNvZGUNCj4gDQo+
-IA0KPiBDb3JuZWxpYSBIdWNrICgzKToNCj4gIHRhcmdldC9hcm0va3ZtOiBSZXRyaWV2ZSB3cml0
-YWJsZSBJRCByZWcgbWFwDQo+ICBhcm0tcW1wLWNtZHM6IGludHJvc3BlY3Rpb24gZm9yIElEIHJl
-Z2lzdGVyIHByb3BzDQo+ICBhcm0vY3B1LWZlYXR1cmVzOiBEb2N1bWVudCBJRCByZWcgcHJvcGVy
-dGllcw0KPiANCj4gRXJpYyBBdWdlciAoMTYpOg0KPiAgdGFyZ2V0L2FybS9jcHUtc3lzcmVncy5o
-LmluYzogVXBkYXRlIHdpdGggYXV0b21hdGljIGdlbmVyYXRpb24NCj4gIGFybS9jcHU6IEFkZCBp
-bmZyYSB0byBoYW5kbGUgZ2VuZXJhdGVkIElEIHJlZ2lzdGVyIGRlZmluaXRpb25zDQo+ICB0YXJn
-ZXQvYXJtL2NwdS1pZHJlZ3MuaC5pbmM6IEdlbmVyYXRlIHdpdGggc2NyaXB0DQo+ICB0YXJnZXQv
-YXJtL2NwdS1pZHJlZ3MuaC5pbmM6IEdlbmVyYXRlIGVudW0gdmFsdWVzDQo+ICB0YXJnZXQvYXJt
-L2NwdS1pZHJlZ3MuaC5pbmM6IEdlbmVyYXRlIHJlc2VydmVkIGZpZWxkcw0KPiAgdGFyZ2V0L2Fy
-bS9jcHUtZmVhdHVyZXMuaDogUmVtb3ZlIFNFQkVQIGFuZCBUTUUNCj4gIGFybS9rdm06IFN5bmMg
-aXNhci5pZHJlZ3NbXSB3aXRoIGFsbCB3cml0YWJsZSBob3N0IElEIHJlZ3Mgb24gdmNwdQ0KPiAg
-ICBpbml0DQo+ICB0YXJnZXQvYXJtL2NwdTY0OiBBZGQgcHJvcGVydGllcyBmb3Igd3JpdGFibGUg
-SURSZWcgZmllbGRzDQo+ICB0YXJnZXQvYXJtL2t2bTogSW1wbGVtZW50IFNZU1JFRyBwcm9wZXJ0
-eSBnZXR0ZXINCj4gIHRhcmdldC9hcm0vY3B1NjQ6IEludHJvZHVjZSBhcm1fY3B1X2FwcGx5X3N5
-c3JlZ19wcm9wcw0KPiAgdGFyZ2V0L2FybS9rdm06IEludHJvZHVjZSBrdm1fYXJtX3NldF9pZHJl
-Z19maWVsZCBoZWxwZXINCj4gIHRhcmdldC9hcm0va3ZtOiBBcHBseSBTWVNSRUcgcHJvcHMNCj4g
-IHRhcmdldC9hcm0va3ZtOiBBZGQgY29uc2lzdGVuY3kgY2hlY2tpbmcgZm9yIFNZU1JFRyBwcm9w
-cw0KPiAgdGFyZ2V0L2FybS9rdm06IEltcGxlbWVudCBTWVNSRUcgcHJvcGVydHkgc2V0dGVyDQpI
-aSwgDQoNCkkgc3VnZ2VzdCBjaGFuZ2luZyB0aGUgY29tbWl0IG9yZGVyIHRvIG1heWJlIHNvbWV0
-aGluZyBsaWtlOg0KDQp0YXJnZXQvYXJtL2NwdTY0OiBBZGQgcHJvcGVydGllcyBmb3Igd3JpdGFi
-bGUgSURSZWcgZmllbGRzDQp0YXJnZXQvYXJtL2t2bTogSW1wbGVtZW50IFNZU1JFRyBwcm9wZXJ0
-eSBnZXR0ZXINCnRhcmdldC9hcm0va3ZtOiBJbXBsZW1lbnQgU1lTUkVHIHByb3BlcnR5IHNldHRl
-cg0KdGFyZ2V0L2FybS9rdm06IEFkZCBjb25zaXN0ZW5jeSBjaGVja2luZyBmb3IgU1lTUkVHIHBy
-b3BzDQp0YXJnZXQvYXJtL2NwdTY0OiBJbnRyb2R1Y2UgYXJtX2NwdV9hcHBseV9zeXNyZWdfcHJv
-cHMNCnRhcmdldC9hcm0va3ZtOiBJbnRyb2R1Y2Uga3ZtX2FybV9zZXRfaWRyZWdfZmllbGQgaGVs
-cGVyDQp0YXJnZXQvYXJtL2t2bTogQXBwbHkgU1lTUkVHIHByb3BzDQoNCkl0IHdhcyBhIGxpdHRs
-ZSBkaWZmaWN1bHQgdG8gZm9sbG93IHRoZSBjdXJyZW50IG9yZGVyLg0KDQpUaGFua3MsDQpLaHVz
-aGl0DQo+ICB0YXJnZXQvYXJtL2NwdTY0OiBBZGQgaGVscGVyIHRvIHRlc3QgU1lTUkVHIHByb3Bz
-IGFnYWluc3QgYSBzY3JhdGNoDQo+ICAgIHZjcHUNCj4gIHRhcmdldC9hcm0va3ZtOiBJbnRyb2R1
-Y2Uga3ZtX2FybV9jcmVhdGVfaW5pdF9zY3JhdGNoX3ZjcHUoKQ0KPiANCj4gU2hhanUgQWJyYWhh
-bSAoMSk6DQo+ICB0YXJnZXQvYXJtL2NwdV9pZHJlZ3M6IEdlbmVyYXRlIHRhYmxlcyBmb3IgQXJt
-NjQgSUQgcmVnaXN0ZXJzIGFuZA0KPiAgICBmaWVsZHMNCj4gDQo+IGRvY3Mvc3lzdGVtL2FybS9j
-cHUtZmVhdHVyZXMucnN0ICAgICAgICAgICAgICB8ICAxMTEgKy0NCj4gdGFyZ2V0L2FybS9jcHUt
-ZmVhdHVyZXMuaCAgICAgICAgICAgICAgICAgICAgIHwgICAgMiAtDQo+IHRhcmdldC9hcm0vY3B1
-LWlkcmVncy5oICAgICAgICAgICAgICAgICAgICAgICB8ICAgNzggKw0KPiB0YXJnZXQvYXJtL2Nw
-dS5oICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgfCAgICA3ICstDQo+IHRhcmdldC9hcm0v
-a3ZtX2FybS5oICAgICAgICAgICAgICAgICAgICAgICAgICB8ICAgMjIgKy0NCj4gdGFyZ2V0L2Fy
-bS9jcHUtaWRyZWdzLmguaW5jICAgICAgICAgICAgICAgICAgIHwgMTU0OSArKysrKysrKysrKysr
-KysrKw0KPiB0YXJnZXQvYXJtL2NwdS1zeXNyZWdzLmguaW5jICAgICAgICAgICAgICAgICAgfCAg
-IDEwICsNCj4gdGFyZ2V0L2FybS9hcm0tcW1wLWNtZHMuYyAgICAgICAgICAgICAgICAgICAgIHwg
-IDE2MCArLQ0KPiB0YXJnZXQvYXJtL2NwdS1pZHJlZ3MuYyAgICAgICAgICAgICAgICAgICAgICAg
-fCAgIDkzICsNCj4gdGFyZ2V0L2FybS9jcHUuYyAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-IHwgICAgNSArLQ0KPiB0YXJnZXQvYXJtL2NwdTY0LmMgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgfCAgMzI0ICsrKysNCj4gdGFyZ2V0L2FybS9rdm0tc3R1Yi5jICAgICAgICAgICAgICAgICAg
-ICAgICAgIHwgICAxNiArDQo+IHRhcmdldC9hcm0va3ZtLmMgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICB8ICAyMDggKystDQo+IHNjcmlwdHMvYWFyY2g2NF9zeXNyZWdfaGVscGVycy5weSAg
-ICAgICAgICAgICB8ICAxMTggKysNCj4gLi4uL3VwZGF0ZS1hYXJjaDY0LWNwdS1zeXNyZWctcHJv
-cGVydGllcy5weSAgIHwgIDMzMSArKysrDQo+IHNjcmlwdHMvdXBkYXRlLWFhcmNoNjQtY3B1LXN5
-c3JlZ3MtaGVhZGVyLnB5ICB8ICAgNTkgKw0KPiB0YXJnZXQvYXJtL21lc29uLmJ1aWxkICAgICAg
-ICAgICAgICAgICAgICAgICAgfCAgICAxICsNCj4gdGFyZ2V0L2FybS90cmFjZS1ldmVudHMgICAg
-ICAgICAgICAgICAgICAgICAgIHwgICAgOSArDQo+IDE4IGZpbGVzIGNoYW5nZWQsIDMwNjkgaW5z
-ZXJ0aW9ucygrKSwgMzQgZGVsZXRpb25zKC0pDQo+IGNyZWF0ZSBtb2RlIDEwMDY0NCB0YXJnZXQv
-YXJtL2NwdS1pZHJlZ3MuaA0KPiBjcmVhdGUgbW9kZSAxMDA2NDQgdGFyZ2V0L2FybS9jcHUtaWRy
-ZWdzLmguaW5jDQo+IGNyZWF0ZSBtb2RlIDEwMDY0NCB0YXJnZXQvYXJtL2NwdS1pZHJlZ3MuYw0K
-PiBjcmVhdGUgbW9kZSAxMDA2NDQgc2NyaXB0cy9hYXJjaDY0X3N5c3JlZ19oZWxwZXJzLnB5DQo+
-IGNyZWF0ZSBtb2RlIDEwMDY0NCBzY3JpcHRzL3VwZGF0ZS1hYXJjaDY0LWNwdS1zeXNyZWctcHJv
-cGVydGllcy5weQ0KPiBjcmVhdGUgbW9kZSAxMDA3NTUgc2NyaXB0cy91cGRhdGUtYWFyY2g2NC1j
-cHUtc3lzcmVncy1oZWFkZXIucHkNCj4gDQo+IC0tIA0KPiAyLjU2LjENCj4gDQoNCg==
+Hi Tao,
+
+On 12/15/26 11:13 AM, Tao Tang wrote:
+> Read each PCI device's sec-sid property in smmu-common and cache the
+> corresponding SEC_SID in SMMUDevice::sec_sid, defaulting to Non-secure
+> when the property is unset. Refresh the cached value when a replacement
+> device reuses the same BDF.
+> 
+> Add a SMMUv3-specific compatibility check through
+> PCIIOMMUOps.supports_address_space(). Reject sec-sid=secure when
+> SMMU_S_IDR1.SECURE_IMPL is 0 or SMMUv3 acceleration is enabled.
+> Initialize the ID registers before the parent attaches the SMMU so
+> PCI can check devices registered before attachment. Use the checked
+> setup path for machine-created SMMUs as well. Propagate errors through
+> errp so incompatible PCI hotplug requests fail without terminating QEMU.
+> 
+> Typically, SEC_SID is a system-defined attribute (e.g. sideband or tied-off)
+> rather than something a PCIe endpoint can freely toggle in pre-RME scenario.
+> So this PCI sec-sid property is used as a static platform/testing knob to
+> drive the SMMU bank selection.
+> 
+> Signed-off-by: Tao Tang <tangtao1634@phytium.com.cn>
+> Reviewed-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
+> ---
+>  include/hw/arm/smmu-common.h |  6 ++++++
+>  hw/arm/smmu-common.c         | 39 +++++++++++++++++++++++++++++++++---
+>  hw/arm/smmuv3-accel.c        |  2 +-
+>  hw/arm/smmuv3.c              | 31 +++++++++++++++++++++++++++-
+>  4 files changed, 73 insertions(+), 5 deletions(-)
+> 
+> diff --git a/include/hw/arm/smmu-common.h b/include/hw/arm/smmu-common.h
+> index 076db405160..e961472370d 100644
+> --- a/include/hw/arm/smmu-common.h
+> +++ b/include/hw/arm/smmu-common.h
+> @@ -133,6 +133,7 @@ typedef struct SMMUDevice {
+>      void               *smmu;
+>      PCIBus             *bus;
+>      int                devfn;
+> +    SMMUSecSID         sec_sid;
+>      IOMMUMemoryRegion  iommu;
+>      AddressSpace       as;
+>      uint32_t           cfg_cache_hits;
+> @@ -203,6 +204,8 @@ struct SMMUBaseClass {
+>      /*< public >*/
+>  
+>      DeviceRealize parent_realize;
+> +    bool (*validate_sec_sid)(struct SMMUState *s, SMMUSecSID sec_sid,
+> +                            int bus_num, int devfn, Error **errp);
+>  
+>  };
+>  
+> @@ -220,6 +223,9 @@ SMMUPciBus *smmu_get_sbus(SMMUState *s, PCIBus *bus);
+>  /* Initialize SMMUDevice handle associated to a SMMUPciBus */
+>  void smmu_init_sdev(SMMUState *s, SMMUDevice *sdev, PCIBus *bus, int devfn);
+>  
+> +bool smmu_supports_address_space(PCIBus *bus, void *opaque, int devfn,
+> +                                Error **errp);
+> +
+>  static inline bool smmu_sec_sid_is_secure(SMMUSecSID sec_sid)
+>  {
+>      return sec_sid == SMMU_SEC_SID_S;
+> diff --git a/hw/arm/smmu-common.c b/hw/arm/smmu-common.c
+> index beff5d6288b..d7e5fa73fa4 100644
+> --- a/hw/arm/smmu-common.c
+> +++ b/hw/arm/smmu-common.c
+> @@ -21,6 +21,7 @@
+>  #include "exec/target_page.h"
+>  #include "hw/core/cpu.h"
+>  #include "hw/pci/pci_bridge.h"
+> +#include "hw/pci/pci_device.h"
+>  #include "hw/core/qdev-properties.h"
+>  #include "qapi/error.h"
+>  #include "qemu/jhash.h"
+> @@ -1031,14 +1032,41 @@ SMMUPciBus *smmu_find_smmu_pcibus(SMMUState *s, uint8_t bus_num)
+>      return NULL;
+>  }
+>  
+> +static SMMUSecSID smmu_parse_pci_sec_sid(PCIDevice *pdev)
+> +{
+> +    if (!pdev || !pdev->sec_sid ||
+> +        !strcmp(pdev->sec_sid, "non-secure")) {
+> +        return SMMU_SEC_SID_NS;
+> +    }
+> +
+> +    assert(!strcmp(pdev->sec_sid, "secure"));
+> +    return SMMU_SEC_SID_S;
+> +}
+> +
+> +bool smmu_supports_address_space(PCIBus *bus, void *opaque, int devfn,
+> +                                Error **errp)
+> +{
+> +    SMMUState *s = opaque;
+> +    SMMUBaseClass *sbc = ARM_SMMU_GET_CLASS(s);
+> +    int bus_num = pci_bus_num(bus);
+> +    PCIDevice *pdev = pci_find_device(bus, bus_num, devfn);
+> +    SMMUSecSID sec_sid = smmu_parse_pci_sec_sid(pdev);
+> +
+> +    return !sbc->validate_sec_sid ||
+> +           sbc->validate_sec_sid(s, sec_sid, bus_num, devfn, errp);
+> +}
+> +
+>  void smmu_init_sdev(SMMUState *s, SMMUDevice *sdev, PCIBus *bus, int devfn)
+>  {
+>      static unsigned int index;
+>      g_autofree char *name = g_strdup_printf("%s-%d-%d", s->mrtypename, devfn,
+>                                              index++);
+> +    PCIDevice *pdev = pci_find_device(bus, pci_bus_num(bus), devfn);
+I am afraid using the bus number at this location is unsafe.
+
+See the comment before smmu_find_smmu_pcibus():
+
+"At the time the SMMUPciBus is created (smmu_find_add_as), the bus
+ numbers may not be always initialized yet."
+
+That's why it is not used anywhere here. 
+
+> +
+>      sdev->smmu = s;
+>      sdev->bus = bus;
+>      sdev->devfn = devfn;
+> +    sdev->sec_sid = smmu_parse_pci_sec_sid(pdev);
+>  
+>      memory_region_init_iommu(&sdev->iommu, sizeof(sdev->iommu),
+>                               s->mrtypename, OBJECT(s), name, UINT64_MAX);
+> @@ -1064,18 +1092,23 @@ static AddressSpace *smmu_find_add_as(PCIBus *bus, void *opaque, int devfn)
+>  {
+>      SMMUState *s = opaque;
+>      SMMUPciBus *sbus = smmu_get_sbus(s, bus);
+> -    SMMUDevice *sdev;
+> +    SMMUDevice *sdev = sbus->pbdev[devfn];
+>  
+> -    sdev = sbus->pbdev[devfn];
+>      if (!sdev) {
+>          sdev = sbus->pbdev[devfn] = g_new0(SMMUDevice, 1);
+>          smmu_init_sdev(s, sdev, bus, devfn);
+> +    } else {
+> +        /* A replacement device at the same BDF may have a new SEC_SID. */
+> +        PCIDevice *pdev = pci_find_device(bus, pci_bus_num(bus), devfn);
+> +
+> +        sdev->sec_sid = smmu_parse_pci_sec_sid(pdev);
+>      }
+>  
+>      return &sdev->as;
+>  }
+>  
+>  static const PCIIOMMUOps smmu_ops = {
+> +    .supports_address_space = smmu_supports_address_space,
+>      .get_address_space = smmu_find_add_as,
+>  };
+>  
+> @@ -1171,7 +1204,7 @@ static void smmu_base_realize(DeviceState *dev, Error **errp)
+>                  return;
+>              }
+>          } else {
+> -            pci_setup_iommu(pci_bus, s->iommu_ops, s);
+> +            pci_setup_iommu_checked(pci_bus, s->iommu_ops, s, errp);
+here is the reason you exported it.
+
+By the way I don't understand that check. I though we needed to check the devices only on the arm-smmuv3 case, which is the smmu_per_bus case.
+
+
+>          }
+>          return;
+>      }
+> diff --git a/hw/arm/smmuv3-accel.c b/hw/arm/smmuv3-accel.c
+> index 6fac9420cdf..5a0a689ebc9 100644
+> --- a/hw/arm/smmuv3-accel.c
+> +++ b/hw/arm/smmuv3-accel.c
+> @@ -899,7 +899,7 @@ static bool smmuv3_accel_supports_as(PCIBus *bus, void *opaque, int devfn,
+>          }
+>          return false;
+>      }
+> -    return true;
+> +    return smmu_supports_address_space(bus, opaque, devfn, errp);
+why do you need that change. I though accel smmu was not supporting secure mode.
+
+>  }
+>  /*
+>   * Find or add an address space for the given PCI device.
+> diff --git a/hw/arm/smmuv3.c b/hw/arm/smmuv3.c
+> index 1fd2bed0f23..eda4b67105e 100644
+> --- a/hw/arm/smmuv3.c
+> +++ b/hw/arm/smmuv3.c
+> @@ -1434,6 +1434,32 @@ static inline bool smmu_hw_secure_implemented(SMMUv3State *s)
+>      return FIELD_EX32(s->bank[SMMU_SEC_SID_S].idr[1], S_IDR1, SECURE_IMPL);
+>  }
+>  
+> +static bool smmuv3_validate_sec_sid(SMMUState *bs, SMMUSecSID sec_sid,
+> +                                    int bus_num, int devfn, Error **errp)
+> +{
+> +    SMMUv3State *s = ARM_SMMUV3(bs);
+> +
+> +    if (!smmu_sec_sid_is_secure(sec_sid)) {
+> +        return true;
+> +    }
+> +
+> +    if (s->accel) {
+> +        error_setg(errp, "PCI device %02x:%02x.%x: sec-sid=secure "
+> +                   "is not supported with SMMUv3 acceleration",
+> +                   bus_num, PCI_SLOT(devfn), PCI_FUNC(devfn));
+> +        return false;
+> +    }
+> +
+> +    if (!smmu_hw_secure_implemented(s)) {
+> +        error_setg(errp, "PCI device %02x:%02x.%x: sec-sid=secure "
+> +                   "requires S_IDR1.SECURE_IMPL=1",
+> +                   bus_num, PCI_SLOT(devfn), PCI_FUNC(devfn));
+> +        return false;
+> +    }
+> +
+> +    return true;
+> +}
+> +
+>  static int smmuv3_cmdq_consume(SMMUv3State *s, Error **errp, SMMUSecSID sec_sid)
+>  {
+>      SMMUState *bs = ARM_SMMU(s);
+> @@ -2392,6 +2418,8 @@ static void smmu_realize(DeviceState *d, Error **errp)
+>          }
+>      }
+>  
+> +    /* PCI may check existing devices against S_IDR1 during attachment. */
+> +    smmuv3_init_id_regs(s);
+this looks weird to have the SMMU state initialized before the parent
+
+>      c->parent_realize(d, &local_err);
+>      if (local_err) {
+>          error_propagate(errp, local_err);
+> @@ -2408,7 +2436,6 @@ static void smmu_realize(DeviceState *d, Error **errp)
+>      sysbus_init_mmio(dev, &sys->iomem);
+>  
+>      smmu_init_irq(s, dev);
+> -    smmuv3_init_id_regs(s);
+>  }
+>  
+>  static const VMStateDescription vmstate_smmuv3_queue = {
+> @@ -2522,6 +2549,7 @@ static void smmuv3_class_init(ObjectClass *klass, const void *data)
+>      DeviceClass *dc = DEVICE_CLASS(klass);
+>      ResettableClass *rc = RESETTABLE_CLASS(klass);
+>      SMMUv3Class *c = ARM_SMMUV3_CLASS(klass);
+> +    SMMUBaseClass *sbc = ARM_SMMU_CLASS(klass);
+>  
+>      dc->vmsd = &vmstate_smmuv3;
+>      resettable_class_set_parent_phases(rc, NULL, NULL, smmu_reset_exit,
+> @@ -2531,6 +2559,7 @@ static void smmuv3_class_init(ObjectClass *klass, const void *data)
+>      device_class_set_props(dc, smmuv3_properties);
+>      dc->hotpluggable = false;
+>      dc->user_creatable = true;
+> +    sbc->validate_sec_sid = smmuv3_validate_sec_sid;
+>  
+>      object_class_property_set_description(klass, "accel",
+>          "Enable SMMUv3 accelerator support. Allows host SMMUv3 to be "
+
+Eric
+
 
