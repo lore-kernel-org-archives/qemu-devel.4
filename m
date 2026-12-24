@@ -1,86 +1,86 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98DBA606A31A
-	for <qemu-devel@archiver.kernel.org>; Thu, 24 Dec 2026 21:32:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A52B606A33B
+	for <qemu-devel@archiver.kernel.org>; Thu, 24 Dec 2026 21:35:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dtdM+qvc;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=OO3XK2/V
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cdG9GwT3;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=qM35TOfb
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgqPs-0007Gk-JP; Thu, 24 Dec 2026 16:32:04 -0500
+	id 1xgqSv-0007hD-9E; Thu, 24 Dec 2026 16:35:14 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xgqPq-0007GL-TX
- for qemu-devel@nongnu.org; Thu, 24 Dec 2026 16:32:02 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xgqSk-0007gp-SS
+ for qemu-devel@nongnu.org; Thu, 24 Dec 2026 16:35:04 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xgqPp-00063N-1H
- for qemu-devel@nongnu.org; Thu, 24 Dec 2026 16:32:02 -0500
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xgqSd-0000KJ-Mh
+ for qemu-devel@nongnu.org; Thu, 24 Dec 2026 16:34:58 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1798147919;
+ s=mimecast20190719; t=1798148094;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  in-reply-to:in-reply-to:references:references;
- bh=ohAtYJlhyOyWeerV+W4o2HVDC2lwV2htsqS5zUpf9fc=;
- b=dtdM+qvcYpEbtCNx4ViAy9gjC1DMoKXb8kBsZb1YsTXBD7m7R2ruealRX29UmtoIbmbTxQ
- HCu9GzFL7H7wjV2maMsvm2deIUJjiFgC1jDaYcfU/B+USss8vvwU8/VbJb0ufQgApZ2IjE
- J8Bo+RxHEGd/DZJ8ArMjzH29hSQsA+s=
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com
- [209.85.219.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=LcQWdWqkUvS037lbjUAEqVhWih5DTEo9pfbKTRMmMYw=;
+ b=cdG9GwT3fHmvbGvlrNvsphFQzyqxwzTxwKlEL/vshsJtIggPAiHDrEFoOpGWNIprDeqdlq
+ njgfKafv1EyXeUybWCqJjBkErTuWIB7gaxl7lrA5UaHVIXjIG9eLlD7/zbqqCBp7m70RAN
+ cZqyhLxdGAg+32ELCs3s+vGZTe0hzxk=
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
+ [209.85.222.199]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-685-IyLSVwuGOEiu_6KAokdpYQ-1; Thu, 24 Dec 2026 21:31:57 +0000
-X-MC-Unique: IyLSVwuGOEiu_6KAokdpYQ-1
-X-Mimecast-MFC-AGG-ID: IyLSVwuGOEiu_6KAokdpYQ_1798147917
-Received: by mail-qv1-f71.google.com with SMTP id
- 6a1803df08f44-9264e1e1959so40501386d6.0
- for <qemu-devel@nongnu.org>; Thu, 24 Dec 2026 13:31:57 -0800 (PST)
+ us-mta-464-pMue38SsOeqz_RjI4kJxxw-1; Thu, 24 Dec 2026 21:34:52 +0000
+X-MC-Unique: pMue38SsOeqz_RjI4kJxxw-1
+X-Mimecast-MFC-AGG-ID: pMue38SsOeqz_RjI4kJxxw_1798148092
+Received: by mail-qk1-f199.google.com with SMTP id
+ af79cd13be357-9545d18b186so843694685a.2
+ for <qemu-devel@nongnu.org>; Thu, 24 Dec 2026 13:34:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1798147917; x=1798752717; darn=nongnu.org;
+ d=redhat.com; s=google; t=1798148092; x=1798752892; darn=nongnu.org;
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=ohAtYJlhyOyWeerV+W4o2HVDC2lwV2htsqS5zUpf9fc=;
- b=OO3XK2/V+O8cMlBDu4OETPLnTzBWyO1qb5n4t0VknAjfgHnO/Aq8IbXZ8zdUQiRhSq
- KqyoJ4k2OF3y212fmkvAGpRLm3FfSXk68SHzw7zE3dKn0eTcw1NQ2fWagFzIkb1JedZp
- 4qWQKF91tTYFDEty47MbxguzoK5BiMzwR1M426kABqCZPbjRpXa6hwrwiT38dtjKt+sK
- Zif96rzgZ2z+CthbjMMfQ+FOPcjwMg8aqhfTS+dZ4TpLnVbu2+NvTRhpJ8A1++234ucZ
- nnqnY2841rw36Pd+708KRmysSuZC4FoiOemY+FTnwyCk/rD+KlW4vYBkPjz1ea+DWbSf
- ixdA==
+ bh=LcQWdWqkUvS037lbjUAEqVhWih5DTEo9pfbKTRMmMYw=;
+ b=qM35TOfbhA8Wud3SUFzNVIf2SF5m/IcgwucqEWQ8Ciim2MP6YrvPhE5zP+Af8LAq6Z
+ lDuyJZv44idyuF8XwD9INcrHCuC0nLZKtND/6Rj3VXLa3EzQhQsFua7g4PBwulZDYgXq
+ 687HBWnHm4rW0aqkL18ePFJq85s9Hi4EXMMnkrtvlr0F1UGE7YYG+yEMLYivjXSrCB8m
+ IVBIbBQFvk7aXl0L4PLpkUv6mqtTEjtEECfZrAXM3X37upCotqltH+ZW948j8TkRlR58
+ 5f2QnXKaRvfyWmMu+QpSpDgcPb24btsKcneV1OQTLDo3+ES97ugpyyiZgwPJ7LtZMoZL
+ N8Lg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798147917; x=1798752717;
+ d=1e100.net; s=20260707; t=1798148092; x=1798752892;
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=ohAtYJlhyOyWeerV+W4o2HVDC2lwV2htsqS5zUpf9fc=;
- b=nMWgP/xdG1vfEQcnmxBSEvMPrM6GtKQajGh1/eSJYp8a/cs82h/UKtzDeifQtKW01D
- haZCmUOECDkHZSurUr1jJlcFSFcR7cbwyn7yftwoWunm0gQAkDDquXCge/t/nKeIMFu4
- /L0jGS3DfURpKZbv22XyKzpNtPn3/VdoCRytPMNOpZGIanSQsNJSKeilGtMNGFIsoUhg
- r42cqTCBVK5ALM3XZh4p0weIeyX7Gpp+Q2edwtf+JPpZecMWjtRf9ESGdvl+CReRbhrn
- QNHzrukzFIBdHU5Zukw/ANq9N8LtYEqKO+YMJRvVVs+ZqH/W0iQY1M23ITpqRNdQIUzz
- 2/fQ==
-X-Gm-Message-State: AB4q+uHF2NXX9gz/ag3wod51wvLqcKVE4wa9W2R6b84d3IDmjVkm66+e
- TAjg/+3qPpOx2jnYVcGhtIcS2ioxvGo4Oe9O/gq8PEcRafH7fDKCrik/T2aKXic72G8uAYz9iqB
- pp1w6blOaIeKrAwnib+TY/9aYuIJEhwcxYMfJILFIwMKs0PVIZ/MPmlP/
-X-Gm-Gg: AZFdTZcCYrTCQNSX7uj4WH/cARTXyUYvO3mjkLWNegMDtTMYCP/p38wDboRicGZ6bAl
- ozLiCadXViMfKS2k3SthAlcki9frfM+Iu+aJQyEukJREW9nGjsdXUjflAmh3Lk/2dCTanFwyU3J
- dXcLUz996AfKE5mxXIyDCgim8RvYSpAaXMX9Bn52ukYnFRU88WYDMlC1znWHV0hLCAIhwn9uoYr
- iimNHpcp6Yr6Sodv3IYRGNjonVTzz4yOFvznJYHZSbJ5oTXfxbigDnVqUBh6/qTcCGBuR9DhzH6
- F3PNea+eAoh8YnAlxPqujsiyq7AQ5V3BiELGF8u1uovAbLcVvm6Xfj08mGDTvj7+6TD30WFOj/A
- r5/Lw4AcCQ0CNwNr40r8FyHS/QX4YV7adq6OG9iB6pZb3Z3WCsOnSJwM=
-X-Received: by 2002:ad4:5cc9:0:b0:926:6023:3344 with SMTP id
- 6a1803df08f44-926602333fdmr33001946d6.49.1798147916847; 
- Thu, 24 Dec 2026 13:31:56 -0800 (PST)
-X-Received: by 2002:ad4:5cc9:0:b0:926:6023:3344 with SMTP id
- 6a1803df08f44-926602333fdmr33000766d6.49.1798147915459; 
- Thu, 24 Dec 2026 13:31:55 -0800 (PST)
+ bh=LcQWdWqkUvS037lbjUAEqVhWih5DTEo9pfbKTRMmMYw=;
+ b=e9kiDnQmfBbcXWt0rzKQ93JeMjJLiwms3Bu+OI4j3rwUw5VkjicPTJagxL+szB4Qdy
+ EyCPRAIFM7Hjygv7+N41uaC6XjMeiLMIDmIETmEuMtZrzzIfghx2d4Zdydq7E4zghzwp
+ lfxhS52ZjlRX6SD1n4KselTcr3Sn+2XwCA8DJb3eiVxonvGYUlLQOZ55hC6sU6Aluj0K
+ WgX3M/niHYnIF1fNcFdev+tg5Ou5pX4StLLtoE/Kxw70STMSy9atrKOeXDvq6/mYazSs
+ X/AoF2D6Z0TBeNQmLPHsr53/OCacOK8J9WNP1T/l0Q7VzZVs25H1TteDplvFXm86g1iT
+ ZM4A==
+X-Gm-Message-State: AB4q+uGbGLjv13zmysZv7F632eeNLFdiDTKCky7WvXjBQwe5iqF5GlqW
+ 1Z20DUcTJNYjD8LtsWoYnh7GsAGzuP6YKjy+9qC9tPjU208t5+FcYlkacsfQFvLhzgGEqWwCBC3
+ GwnTNE8KDavdIEbTCm2sQUj3CkZjf7Ws4CC8ELTkv4Gxi8YMSg9p9881F
+X-Gm-Gg: AZFdTZfws3n5pLGn3Qy356rwk/KoHvBfIPDQeYCjNsyNpzxWO3kwnZjN8f96SUrA75o
+ RMjgD9hlZgXI6DJgGbK5O2PQTwFf9rHsVe+PonqADSsd8cgzTfVjvMxjYJ54x1Qwd6pyzxBoODN
+ tf42sYO5G7SCIbXQ0xYpAOOHsUlvnaI/zVklaWUSGoHKeqN7GAG3868jBeFa2dkQTPGz1g+WLMB
+ roRGBwRhsjYgYm9JCa8Oe5bPs/clU361ITYHgVHOMKt2tGCuucRzh3SARcVUQ8EqxGbLNYTJSdv
+ Z6810Uo2G2DOugAl8aWvoo31kP4DgUoriX9RBca1G7yRc4q+adr5+vi0PRxunnPofR6qXyIRgj2
+ ybpitgs+SEWnFu4+/h9EIOnKbQdoJ/OCcF+BGdobzwMIXt4bQttdc7Hs=
+X-Received: by 2002:a05:620a:294c:b0:952:77e1:1d8a with SMTP id
+ af79cd13be357-9562c003dbdmr1775671385a.78.1798148092146; 
+ Thu, 24 Dec 2026 13:34:52 -0800 (PST)
+X-Received: by 2002:a05:620a:294c:b0:952:77e1:1d8a with SMTP id
+ af79cd13be357-9562c003dbdmr1775668185a.78.1798148091637; 
+ Thu, 24 Dec 2026 13:34:51 -0800 (PST)
 Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-9249900e86esm99658186d6.12.2026.12.24.13.31.54
+ af79cd13be357-953c0e2c424sm1105274385a.17.2026.12.24.13.34.50
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 13:31:54 -0800 (PST)
-Date: Thu, 24 Dec 2026 16:31:53 -0500
+ Thu, 24 Dec 2026 13:34:51 -0800 (PST)
+Date: Thu, 24 Dec 2026 16:34:49 -0500
 From: Peter Xu <peterx@redhat.com>
 To: Dongli Zhang <dongli.zhang@oracle.com>
 Cc: qemu-devel@nongnu.org, david@kernel.org, imammedo@redhat.com,
@@ -90,24 +90,24 @@ Cc: qemu-devel@nongnu.org, david@kernel.org, imammedo@redhat.com,
  eric.auger@redhat.com, zhenzhong.duan@intel.com, mst@redhat.com,
  cohuck@redhat.com, pbonzini@redhat.com, armbru@redhat.com,
  eblake@redhat.com
-Subject: Re: [PATCH 19/21] monitor/qmp: close LUO session when resuming
- source QEMU
-Message-ID: <ay2PSZH7-6-C2Ipk@zhexu-thinkpadt14gen5.rmtcaon.csb>
+Subject: Re: [PATCH 05/21] migration/cpr-luo: require a non-null machine UUID
+Message-ID: <ay2P-QP2H-Klq6JL@zhexu-thinkpadt14gen5.rmtcaon.csb>
 References: <20261012235727.398133-1-dongli.zhang@oracle.com>
- <20261012235727.398133-20-dongli.zhang@oracle.com>
+ <20261012235727.398133-6-dongli.zhang@oracle.com>
+ <ay2GNCoUHLuFEUyq@zhexu-thinkpadt14gen5.rmtcaon.csb>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261012235727.398133-20-dongli.zhang@oracle.com>
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=peterx@redhat.com;
+In-Reply-To: <ay2GNCoUHLuFEUyq@zhexu-thinkpadt14gen5.rmtcaon.csb>
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=peterx@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -41
 X-Spam_score: -4.2
 X-Spam_bar: ----
 X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.435,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
  SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -127,48 +127,73 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Oct 12, 2026 at 11:56:15PM +0000, Dongli Zhang wrote:
-> After a successful cpr-luo migration, the source QEMU remains paused and
-> keeps the LUO session open for the upcoming kexec. If the user instead
-> resumes the source QEMU with the cont command, close the LUO session
-> before restarting the VM.
+On Thu, Dec 24, 2026 at 03:53:08PM -0500, Peter Xu wrote:
+> On Mon, Oct 12, 2026 at 11:56:01PM +0000, Dongli Zhang wrote:
+> > As we are going to use the QEMU machine UUID to identify a LUO session,
+> > reject cpr-luo when the machine UUID is not explicitly set or is the nil
+> > UUID.
+> > 
+> > Validate this when cpr-luo mode is selected and also immediately before
+> > starting migration.
+> > 
+> > (qemu) migrate_set_parameter mode cpr-luo
+> > Error: cpr-luo requires a non-null machine UUID
+> > 
+> > So far, this commit has no effect because migrate_mode_is_cpr() does not
+> > include cpr-luo. Add cpr-luo to migrate_mode_is_cpr() in a later commit,
+> > when cpr-luo is fully supported.
+> > 
+> > Signed-off-by: Dongli Zhang <dongli.zhang@oracle.com>
+> > ---
+> > There is a duplicate check for cpr-exec mode. I may remove it and send the
+> > change as an independent patchset.
+> > 
+> >  include/system/system.h | 2 ++
+> >  migration/migration.c   | 6 ++++++
+> >  migration/options.c     | 6 ++++++
+> >  system/globals.c        | 5 +++++
+> >  4 files changed, 19 insertions(+)
+> > 
+> > diff --git a/include/system/system.h b/include/system/system.h
+> > index 03a2d0e900..bd3fd24cbc 100644
+> > --- a/include/system/system.h
+> > +++ b/include/system/system.h
+> > @@ -13,6 +13,8 @@ extern const char *qemu_name;
+> >  extern QemuUUID qemu_uuid;
+> >  extern bool qemu_uuid_set;
+> >  
+> > +bool qemu_machine_uuid_is_set(void);
+> > +
+> >  const char *qemu_get_vm_name(void);
+> >  
+> >  /* Exit notifiers will run with BQL held. */
+> > diff --git a/migration/migration.c b/migration/migration.c
+> > index fab7949fe1..6a51f212ca 100644
+> > --- a/migration/migration.c
+> > +++ b/migration/migration.c
+> > @@ -2090,6 +2090,12 @@ static bool migrate_prepare(MigrationState *s, bool resume, Error **errp)
+> >              error_setg(errp, "Parameter 'cpr-exec-command' required for cpr-exec");
+> >              return false;
+> >          }
+> > +
+> > +        if (migrate_mode() == MIG_MODE_CPR_LUO &&
+> > +            !qemu_machine_uuid_is_set()) {
+> > +            error_setg(errp, "cpr-luo requires a non-null machine UUID");
+> > +            return false;
+> > +        }
 > 
-> Signed-off-by: Dongli Zhang <dongli.zhang@oracle.com>
-> ---
->  monitor/qmp-cmds.c | 7 +++++++
->  1 file changed, 7 insertions(+)
+> Firstly, if below check works (UUID is never dynamically set), then this
+> one is redundant and dead code, needs removal on its own.
 > 
-> diff --git a/monitor/qmp-cmds.c b/monitor/qmp-cmds.c
-> index 7525a88e04..fc66618c47 100644
-> --- a/monitor/qmp-cmds.c
-> +++ b/monitor/qmp-cmds.c
-> @@ -32,6 +32,7 @@
->  #include "qapi/type-helpers.h"
->  #include "hw/mem/memory-device.h"
->  #include "hw/intc/intc.h"
-> +#include "migration/cpr.h"
->  #include "migration/misc.h"
->  
->  NameInfo *qmp_query_name(Error **errp)
-> @@ -113,6 +114,12 @@ void qmp_cont(Error **errp)
->              error_propagate(errp, local_err);
->              return;
->          }
-> +        /*
-> +         * If the user resumes the source QEMU after a completed cpr-luo
-> +         * migration, close the LUO session fd. This is a nop for other
-> +         * migration modes or regular operation.
-> +         */
-> +        cpr_luo_abort();
+> The other more general question is, is it a good idea to build the session
+> id based on guest uuid.  I believe guest uuid is visible to the guest, it
+> means the guest can see some global resource of the host...
+> 
+> If we make this session ID explicitly set by QMP migration parameter it
+> might be easier, then remove dependency of qemu uuid altogether.
 
-Let's try to not hard-code cpr; would a vmstate notifier work?
-
->          vm_start();
->      }
->  }
-> -- 
-> 2.43.5
-> 
+Just a follow up comment: please see the other replies, I think migration
+parameter won't work for cpr.. but a new transport would.
 
 -- 
 Peter Xu
