@@ -1,97 +1,65 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B9F7606A31A
-	for <qemu-devel@archiver.kernel.org>; Thu, 24 Dec 2026 12:31:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE547606A31A
+	for <qemu-devel@archiver.kernel.org>; Thu, 24 Dec 2026 12:38:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=D4y8w6uc
+	dkim=pass (2048-bit key, unprotected) header.d=hengyijiyuan-com.20200927.dkim.feishu.cn header.i=@hengyijiyuan-com.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=T3IxU0q8
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xghyV-0005aC-MW; Thu, 24 Dec 2026 07:31:15 -0500
+	id 1xgi50-0007Fv-95; Thu, 24 Dec 2026 07:37:58 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xghy2-0005Xv-L5
- for qemu-devel@nongnu.org; Thu, 24 Dec 2026 07:31:04 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xghy0-0000bf-El
- for qemu-devel@nongnu.org; Thu, 24 Dec 2026 07:30:46 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1798115443;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=jtUT7f/qn4WbiSsqN7oC9wrnFggoE8hwSF3DTLOwP6g=;
- b=D4y8w6ucSc6u/uBP5Da4QuyipK4VmDaCe+qd5mMfCYzL6PXhilIP2rYsCEQOckDieLUaGo
- xwnGFesyVZHXjp/WTT9RuAbA4b7ZVT2vjQQ7iMWoiyMK+oDk2QFo9Sa4F4mBqsszpPJq5w
- ntdqKG2rNFYp9L98F2wzYqoNu8UDxW4=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-471-eLxphQEnP8mMpBLx1aJgcA-1; Thu,
- 24 Dec 2026 12:30:39 +0000
-X-MC-Unique: eLxphQEnP8mMpBLx1aJgcA-1
-X-Mimecast-MFC-AGG-ID: eLxphQEnP8mMpBLx1aJgcA_1798115438
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 30DF7195608E
- for <qemu-devel@nongnu.org>; Thu, 24 Dec 2026 12:30:38 +0000 (UTC)
-Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com
- [10.4.224.30])
- by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 0ACD21956088; Thu, 24 Dec 2026 12:30:36 +0000 (UTC)
-From: =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-Date: Thu, 24 Dec 2026 16:30:29 +0400
-Subject: [PATCH 1/2] hw/input/virtio-input-hid: ignore wheel button
- releases
+ (Exim 4.90_1) (envelope-from <yaobohu@hengyijiyuan.com>)
+ id 1xghHo-0005Tn-Hj
+ for qemu-devel@nongnu.org; Thu, 24 Dec 2026 06:47:10 -0500
+Received: from va-2-51.ptr.blmpb.com ([209.127.231.51])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <yaobohu@hengyijiyuan.com>)
+ id 1xghHh-0005Dj-2V
+ for qemu-devel@nongnu.org; Thu, 24 Dec 2026 06:47:08 -0500
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=hengyijiyuan-com.20200927.dkim.feishu.cn; t=1798112808;
+ h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=XFH9f6VYGDzNNlKaYHORoKo0Yin2LLlY4f420I7X044=;
+ b=T3IxU0q8mbAFNoj3eMteD395TPOgUo7jwcfQhkFQuzd9bE7WF9s/Q5smGwYVzfLNw2Kncz
+ UbLbBuLfN+cq66wrVjyFhfnslqe5CBOWdOPFQeuT7XUZEfKwtf7NRMgxiIATC1DBpVL2gD
+ ItfurnAzhwvzHmFz8sAtxsRBl/x6/QAao5L+12jutZ3PKShOwQoiKOMIJeBQriZ0Yp9hR5
+ BwIfWvbKb/Imhh7rM7EuXUKJ70Jrs+QINvL5oOuhuwmtXY/ne80v7eZbLLKVKKxhe2BoZP
+ 2XUe7ZRKIyKKgkcO8SWonCjlMwYLEOK6dJT0DOii4t/sO/cOpmec82hUmjyJxw==
+Received: from YB ([183.15.151.123]) by smtp.feishu.cn with ESMTPS;
+ Thu, 24 Dec 2026 19:46:45 +0800
+To: <qemu-devel@nongnu.org>
+Subject: [PATCH] hw/riscv/xiangshan_kmh: Add virtio-mmio transports
+Content-Type: text/plain; charset=UTF-8
+Cc: <qemu-riscv@nongnu.org>, <wangran@bosc.ac.cn>, 
+ <alistair.francis@wdc.com>, "huyaobo" <yaobohu@hengyijiyuan.com>, 
+ "Pierrick Bouvier" <pierrick.bouvier@oss.qualcomm.com>, 
+ "Palmer Dabbelt" <palmer@dabbelt.com>, "Weiwei Li" <liwei1518@gmail.com>, 
+ "Daniel Henrique Barboza" <daniel.barboza@oss.qualcomm.com>, 
+ "LIU Zhiwei" <zhiwei_liu@linux.alibaba.com>, 
+ "Chao Liu" <chao.liu@processmission.com>
+Message-Id: <20261224114617.186616-1-yaobohu@hengyijiyuan.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261224-hscroll-v1-1-5d71d8d68bf7@redhat.com>
-References: <20261224-hscroll-v1-0-5d71d8d68bf7@redhat.com>
-In-Reply-To: <20261224-hscroll-v1-0-5d71d8d68bf7@redhat.com>
-To: qemu-devel@nongnu.org
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2609;
- i=marcandre.lureau@redhat.com; h=from:subject:message-id;
- bh=xM5v0iB8kfF37hbmgsdNgpJSn3ty+AJ/XxgDcrPCwb4=;
- b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrLRBnx358UYKg7NtIyYOgEJM7oIJLwXM+PLSKH
- bu21La09zWJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCay0QZwAKCRDa6OEJdZac
- 5fx+EACaCMQM2udMs5mnaJcAqP6qfN5waBU7l2y1o7bNeGRBAOlohKK5+Sn01+7y0JPQI4xadma
- 4jk0MAw1jgaqTHZndoGZgsLXl9Hy5e4KtqbEnox0bq0rtuSqw/8yTW9XIjkXHFhw8MVrSmROXue
- 4NPW1r6uEJz4+VXH/Mwe+DRGAV2NMAH39dl+Ib7CqFbutUAH/0q71Izj/N/dkTP+BkaJjoK8UAJ
- oOPhxFsu/MN5YfNuXH2eABoXQAU9wq8Ue/iNn3EYmnZ6S+yv0rfjDsd9WO9MeAVm2naZbLgRvZH
- TX+XKZs4Gmg9OuBg3hxIu7RmD4HOai898rjHAXCegyyBeridv/ATF+PfqGDzzjgAgu8ulwuzR/O
- dLsN9fJoWVc8Shr58BW0HPAqZigiUmUOCo09EtVCVY4SijH/MB4croNq6nS+zL8CDnMIEcLj4gE
- XD1NGPWurHzuAEcMw3fpixCG0+BaQ5ZEo8e1O23At77Qm/+y++hSvSQDtKfp9fgMbzBxNZUdUwH
- fcmWF7eC2aHsr/dpQqJ5UO9h9fLFGskj3FF8qz4WvH1Oxi8ZwOAjd02VPxYflpnoR8fBaj+UNJX
- q2CyKFymQ6RM19YtPK7uIrU31YvNvL2ugrCC6BeAYgp25vmH0ZAuAbMfX5Mqe/RSIQmUN8mLZZN
- 59e6tFscbOcX89w==
-X-Developer-Key: i=marcandre.lureau@redhat.com; a=openpgp;
- fpr=87A9BD933F87C606D276F62DDAE8E10975969CE5
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
-Received-SPF: pass client-ip=170.10.129.124;
- envelope-from=marcandre.lureau@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -8
-X-Spam_score: -0.9
-X-Spam_bar: /
-X-Spam_report: (-0.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.435,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+Mime-Version: 1.0
+X-Original-From: huyaobo <yaobohu@hengyijiyuan.com>
+X-Mailer: git-send-email 2.53.0
+X-Lms-Return-Path: <lba+26b2d0626+1aa77a+nongnu.org+yaobohu@hengyijiyuan.com>
+From: "huyaobo" <yaobohu@hengyijiyuan.com>
+Date: Thu, 24 Dec 2026 19:46:17 +0800
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=209.127.231.51;
+ envelope-from=yaobohu@hengyijiyuan.com; helo=va-2-51.ptr.blmpb.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Thu, 24 Dec 2026 07:37:53 -0500
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,66 +70,116 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The wheel-button keymap dates from 55a1d80a4103, when wheel buttons
-were reported as EV_KEY/BTN_GEAR_* events. f4924974c7c7 added
-EV_REL/REL_WHEEL reporting for presses but kept the keymap for machine
-types with wheel-axis=false. With wheel-axis=true, the release fell
-through to the keymap, so a press/release pair produced a REL_WHEEL
-event followed by a spurious BTN_GEAR_* key release.
+Add virtio-mmio support as this machine has no block device, and
+it boot os by opensbi payload, but the opensbi can only add one payload
+so there is no way to test opensbi-->edk-->kernel chain.
 
-bb8f84727fa6 removed the compatibility mode but kept the keymap entries.
-Preserve the existing EV_KEY capability bitmap, and consume wheel button
-releases without emitting an event.
-
-Note that the BTN_GEAR_* entries must remain in keymap_button[] even
-though they are no longer used for wheel events. The array also feeds
-virtio_input_extend_config(), which builds the EV_KEY capability bitmap;
-removing them would change the bitmap and the virtio config size.
-
-Fixes: f4924974c7c7 ("virtio-input: send rel-wheel events for wheel buttons")
-AI-used-for: code
-Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
+Signed-off-by: huyaobo <yaobohu@hengyijiyuan.com>
 ---
- hw/input/virtio-input-hid.c | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ docs/system/riscv/xiangshan-kunminghu.rst |  1 +
+ hw/riscv/xiangshan_kmh.c                  | 21 +++++++++++++++++++++
+ include/hw/riscv/xiangshan_kmh.h          |  6 ++++++
+ 3 files changed, 28 insertions(+)
 
-diff --git a/hw/input/virtio-input-hid.c b/hw/input/virtio-input-hid.c
-index 38c338d836c0..37e259c2ad61 100644
---- a/hw/input/virtio-input-hid.c
-+++ b/hw/input/virtio-input-hid.c
-@@ -94,14 +94,15 @@ static void virtio_input_handle_event(DeviceState *dev, QemuConsole *src,
-         virtio_input_send(vinput, &event);
-         break;
-     case INPUT_EVENT_KIND_BTN:
--        if ((evt->btn.button == INPUT_BUTTON_WHEEL_UP ||
--             evt->btn.button == INPUT_BUTTON_WHEEL_DOWN) &&
--            evt->btn.down) {
--            event.type  = cpu_to_le16(EV_REL);
--            event.code  = cpu_to_le16(REL_WHEEL);
--            event.value = cpu_to_le32(evt->btn.button == INPUT_BUTTON_WHEEL_UP
--                                      ? 1 : -1);
--            virtio_input_send(vinput, &event);
-+        if (evt->btn.button == INPUT_BUTTON_WHEEL_UP ||
-+            evt->btn.button == INPUT_BUTTON_WHEEL_DOWN) {
-+            if (evt->btn.down) {
-+                event.type  = cpu_to_le16(EV_REL);
-+                event.code  = cpu_to_le16(REL_WHEEL);
-+                event.value = cpu_to_le32(
-+                    evt->btn.button == INPUT_BUTTON_WHEEL_UP ? 1 : -1);
-+                virtio_input_send(vinput, &event);
-+            }
-         } else if (keymap_button[evt->btn.button]) {
-             event.type  = cpu_to_le16(EV_KEY);
-             event.code  = cpu_to_le16(keymap_button[evt->btn.button]);
-
+diff --git a/docs/system/riscv/xiangshan-kunminghu.rst b/docs/system/riscv/xiangshan-kunminghu.rst
+index 46e7ceeda0..1c6c8db6b5 100644
+--- a/docs/system/riscv/xiangshan-kunminghu.rst
++++ b/docs/system/riscv/xiangshan-kunminghu.rst
+@@ -18,6 +18,7 @@ The ``xiangshan-kunminghu`` machine supports the following devices:
+ * Incoming MSI Controller (IMSIC)
+ * Advanced Platform-Level Interrupt Controller (APLIC)
+ * 1 UART
++* 8 virtio-mmio transports
+ 
+ Boot options
+ ------------
+diff --git a/hw/riscv/xiangshan_kmh.c b/hw/riscv/xiangshan_kmh.c
+index a234c5f352..81abcd8eb8 100644
+--- a/hw/riscv/xiangshan_kmh.c
++++ b/hw/riscv/xiangshan_kmh.c
+@@ -38,9 +38,11 @@
+ #include "hw/intc/riscv_aplic.h"
+ #include "hw/intc/riscv_imsic.h"
+ #include "hw/core/qdev-properties.h"
++#include "hw/core/sysbus.h"
+ #include "hw/riscv/boot.h"
+ #include "hw/riscv/xiangshan_kmh.h"
+ #include "hw/riscv/riscv_hart.h"
++#include "hw/virtio/virtio-mmio.h"
+ #include "system/system.h"
+ 
+ static const MemMapEntry xiangshan_kmh_memmap[] = {
+@@ -51,6 +53,9 @@ static const MemMapEntry xiangshan_kmh_memmap[] = {
+     [XIANGSHAN_KMH_APLIC_S] =      { 0x31120000,        0x4000 },
+     [XIANGSHAN_KMH_IMSIC_M] =      { 0x3A800000,       0x10000 },
+     [XIANGSHAN_KMH_IMSIC_S] =      { 0x3B000000,       0x80000 },
++    [XIANGSHAN_KMH_VIRTIO] =       { 0x10001000,
++                                     XIANGSHAN_KMH_VIRTIO_COUNT *
++                                     XIANGSHAN_KMH_VIRTIO_SIZE },
+     [XIANGSHAN_KMH_DRAM] =         { 0x80000000,           0x0 },
+ };
+ 
+@@ -102,6 +107,7 @@ static void xiangshan_kmh_soc_realize(DeviceState *dev, Error **errp)
+     const MemMapEntry *memmap = xiangshan_kmh_memmap;
+     MemoryRegion *system_memory = get_system_memory();
+     uint32_t num_harts = ms->smp.cpus;
++    int i;
+ 
+     qdev_prop_set_uint32(DEVICE(&s->cpus), "num-harts", num_harts);
+     qdev_prop_set_uint32(DEVICE(&s->cpus), "hartid-base", 0);
+@@ -117,6 +123,21 @@ static void xiangshan_kmh_soc_realize(DeviceState *dev, Error **errp)
+                    qdev_get_gpio_in(s->irqchip, XIANGSHAN_KMH_UART0_IRQ),
+                    115200, serial_hd(0), DEVICE_LITTLE_ENDIAN);
+ 
++    /* virtio-mmio */
++    for (i = 0; i < XIANGSHAN_KMH_VIRTIO_COUNT; i++) {
++        DeviceState *vdev = qdev_new(TYPE_VIRTIO_MMIO);
++        SysBusDevice *sbd = SYS_BUS_DEVICE(vdev);
++
++        qdev_prop_set_bit(vdev, "force-legacy", false);
++        sysbus_realize_and_unref(sbd, &error_fatal);
++        sysbus_connect_irq(sbd, 0,
++                           qdev_get_gpio_in(s->irqchip,
++                           XIANGSHAN_KMH_VIRTIO_IRQ_BASE + i));
++        sysbus_mmio_map(sbd, 0,
++                        memmap[XIANGSHAN_KMH_VIRTIO].base +
++                        i * XIANGSHAN_KMH_VIRTIO_SIZE);
++    }
++
+     /* CLINT */
+     riscv_aclint_swi_create(system_memory,
+                             memmap[XIANGSHAN_KMH_CLINT].base,
+diff --git a/include/hw/riscv/xiangshan_kmh.h b/include/hw/riscv/xiangshan_kmh.h
+index 5a5af93dff..e8918c0435 100644
+--- a/include/hw/riscv/xiangshan_kmh.h
++++ b/include/hw/riscv/xiangshan_kmh.h
+@@ -49,13 +49,19 @@ enum {
+     XIANGSHAN_KMH_APLIC_S,
+     XIANGSHAN_KMH_IMSIC_M,
+     XIANGSHAN_KMH_IMSIC_S,
++    XIANGSHAN_KMH_VIRTIO,
+     XIANGSHAN_KMH_DRAM,
+ };
+ 
+ enum {
+     XIANGSHAN_KMH_UART0_IRQ = 10,
++    XIANGSHAN_KMH_VIRTIO_IRQ_BASE = 20,
+ };
+ 
++/* virtio-mmio: 8 slots, 0x200 bytes each */
++#define XIANGSHAN_KMH_VIRTIO_COUNT 8
++#define XIANGSHAN_KMH_VIRTIO_SIZE  0x200
++
+ /* Indicating Timebase-freq (1MHZ) */
+ #define XIANGSHAN_KMH_CLINT_TIMEBASE_FREQ 1000000
+ 
 -- 
-2.56.1.663.g77904e546de3
-
+2.53.0
 
