@@ -1,38 +1,39 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 362FA606A31A
-	for <qemu-devel@archiver.kernel.org>; Thu, 24 Dec 2026 16:27:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF596606A31A
+	for <qemu-devel@archiver.kernel.org>; Thu, 24 Dec 2026 16:27:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=OdHN25rI
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=AXNN4uQ4
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgldU-0004NR-77; Thu, 24 Dec 2026 11:25:48 -0500
+	id 1xglcr-00042A-GO; Thu, 24 Dec 2026 11:25:09 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgldS-0004N1-NF
- for qemu-devel@nongnu.org; Thu, 24 Dec 2026 11:25:46 -0500
-Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xglcq-00041e-0K
+ for qemu-devel@nongnu.org; Thu, 24 Dec 2026 11:25:08 -0500
+Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgldR-0003aQ-5m
- for qemu-devel@nongnu.org; Thu, 24 Dec 2026 11:25:46 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xglcn-0005Mf-Uw
+ for qemu-devel@nongnu.org; Thu, 24 Dec 2026 11:25:07 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798129544; bh=t8WO+gCxj/JGKYMr6WS8KP2bpdKhbbeTNb+xQNUrgG4=;
+ t=1798129503; bh=E9fruTXVNGguYTz6wp2Sju7BXfrrOLUD4YAzdZSp3UE=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=OdHN25rIQbMGDN1wLK7S+Y37qPXmrvy4XGXLZ4RY1mCQs8o9EJskQojO2zeb7VuA+
- qWqwrJzztmrcP3mqms3xeFVrjrHka9PxxX3Ern6SlFldykIGWqslbGdmaHLKxytDzj
- MfO+r9+0FVJRiRrqLV2ElfhH4H4B+3mtAJryoyAA=
-Received: by be1-6.in.mailobj.net [192.168.91.16] with ESMTP
+ b=AXNN4uQ4dse5K22wAXTQ2V0xNUr48mM3MTf2p+RQiKeyykrT3BbWlPNCpU2WeMpts
+ o4Tt4dRl9X41mVCMyqP8Kdaku7EFmf+Mp5SH1aPtdbB5hkQltMbQRCiyA9bXVihsLn
+ biTh2LwBi1b5jQcXubghCQhDriYCQ/W4HeHWDcD8=
+Received: by be1-3.in.mailobj.net [192.168.91.13] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Thu, 24 Dec 2026 17:25:43 +0100 (CET)
-X-EA-Auth: 20a8aza0k6wL1JQaXGmhY5Lk5g6BvttmwInionXiofQiBpAFVvOHZy//gJwW0KxUppvgp8VriZU7tDxpeEw64tIqGa4RTDId
+ Thu, 24 Dec 2026 17:25:03 +0100 (CET)
+X-EA-Auth: 0Nm9GpgmX5Iab0T7CLtKcp4J/ffUPhnIyTmBC5d6ixvFA0Mu/9EQZp44saxvBCDNBwglGF6s5tt8w6KL7PoZD5SQS1JiqZg5
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 12/14] linux-user/aarch64: Use CLAMP() in gcs_new_stack()
-Date: Thu, 24 Dec 2026 17:24:51 +0100
-Message-ID: <20261224162454.29493-13-philmd@mailo.com>
+Subject: [PULL 02/14] target/loongarch: Constify CPULoongArchState for various
+ cpu_*() getters
+Date: Thu, 24 Dec 2026 17:24:41 +0100
+Message-ID: <20261224162454.29493-3-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261224162454.29493-1-philmd@mailo.com>
 References: <20261224162454.29493-1-philmd@mailo.com>
@@ -40,7 +41,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.11; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -69,47 +70,87 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 
-The following macro calls are exactly equivalent to GLib CLAMP()
-macro when low <= high, and for no other bounds:
-
-  - MIN(MAX(x, low), high)
-  - MAX(MIN(x, high), low)
-
-Here this is the case because TARGET_PAGE_SIZE <= 2 GiB. Prefer
-CLAMP for clarity. Convert using the following coccinelle spatch
-script:
-
-    @@
-    expression v, low, high;
-    @@
-    (
-    - MIN(MAX(v, low), high)
-    + CLAMP(v, low, high)
-    |
-    - MAX(MIN(v, high), low)
-    + CLAMP(v, low, high)
-    )
+Add the const qualifier to CPULoongArchState when
+the argument is accessed without modification.
 
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
-Message-ID: <20261207105836.99185-4-philmd@oss.qualcomm.com>
+Reviewed-by: Marc-André Lureau <marcandre.lureau@redhat.com>
+Reviewed-by: Bibo Mao <maobibo@loongson.cn>
+Message-ID: <20260901095229.72018-12-philmd@oss.qualcomm.com>
 ---
- linux-user/aarch64/target_prctl.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ target/loongarch/cpu.h       | 12 +++++-------
+ target/loongarch/internals.h |  2 +-
+ target/loongarch/cpu.c       |  4 ++--
+ 3 files changed, 8 insertions(+), 10 deletions(-)
 
-diff --git a/linux-user/aarch64/target_prctl.h b/linux-user/aarch64/target_prctl.h
-index d91e75d60d31..448acb5e8d88 100644
---- a/linux-user/aarch64/target_prctl.h
-+++ b/linux-user/aarch64/target_prctl.h
-@@ -240,7 +240,7 @@ static abi_long gcs_alloc(abi_ulong hint, abi_ulong size)
- static abi_ulong gcs_new_stack(TaskState *ts)
- {
-     /* Use guest_stack_size as a proxy for RLIMIT_STACK. */
--    abi_ulong size = MIN(MAX(guest_stack_size / 2, TARGET_PAGE_SIZE), 2 * GiB);
-+    abi_ulong size = CLAMP(guest_stack_size / 2, TARGET_PAGE_SIZE, 2 * GiB);
-     abi_ulong base = gcs_alloc(0, size);
+diff --git a/target/loongarch/cpu.h b/target/loongarch/cpu.h
+index 8dae4e12cf01..068a6300e521 100644
+--- a/target/loongarch/cpu.h
++++ b/target/loongarch/cpu.h
+@@ -508,10 +508,8 @@ struct LoongArchCPUClass {
+ #define MMU_USER_IDX     MMU_PLV_USER
+ #define MMU_DA_IDX       4
  
-     if (base == -1) {
+-static inline CPUSysState *env_sys(CPULoongArchState *env)
+-{
+-    return &env->sys_states[env->vm_level];
+-}
++/* A macro, so that the result is const when @env is */
++#define env_sys(env) (&(env)->sys_states[(env)->vm_level])
+ 
+ static inline void set_sys(CPULoongArchState *env, int vm_level)
+ {
+@@ -525,16 +523,16 @@ static inline CPUTimerState *env_timer(CPULoongArchState *env)
+     return &env->sys_states[0].timer_state;
+ }
+ 
+-static inline bool is_la64(CPULoongArchState *env)
++static inline bool is_la64(const CPULoongArchState *env)
+ {
+     return FIELD_EX32(env->cpucfg[1], CPUCFG1, ARCH) == CPUCFG1_ARCH_LA64;
+ }
+ 
+-static inline bool is_va32(CPULoongArchState *env)
++static inline bool is_va32(const CPULoongArchState *env)
+ {
+     /* VA32 if !LA64 or VA32L[1-3] */
+     bool va32 = !is_la64(env);
+-    CPUSysState *sys = env_sys(env);
++    const CPUSysState *sys = env_sys(env);
+     uint64_t plv = FIELD_EX64(sys->CSR_CRMD, CSR_CRMD, PLV);
+     if (plv >= 1 && (FIELD_EX64(sys->CSR_MISC, CSR_MISC, VA32) & (1 << plv))) {
+         va32 = true;
+diff --git a/target/loongarch/internals.h b/target/loongarch/internals.h
+index bc32bba7f750..fa7eab4a5c92 100644
+--- a/target/loongarch/internals.h
++++ b/target/loongarch/internals.h
+@@ -38,7 +38,7 @@ void cpu_loongarch_timer_cb(void *opaque);
+ uint64_t cpu_loongarch_get_timer_counter(CPUTimerState *timer);
+ uint64_t cpu_loongarch_get_timer_ticks(CPUTimerState *timer);
+ void cpu_loongarch_set_timer_config(CPUTimerState *timer, uint64_t value);
+-bool cpu_loongarch_hw_interrupts_pending(CPULoongArchState *env);
++bool cpu_loongarch_hw_interrupts_pending(const CPULoongArchState *env);
+ #endif /* !CONFIG_USER_ONLY */
+ 
+ const char *loongarch_exception_name(int exception);
+diff --git a/target/loongarch/cpu.c b/target/loongarch/cpu.c
+index 1f3022265a71..87dcb75512f5 100644
+--- a/target/loongarch/cpu.c
++++ b/target/loongarch/cpu.c
+@@ -104,11 +104,11 @@ void loongarch_cpu_set_irq(void *opaque, int irq, int level)
+ }
+ 
+ /* Check if there is pending and not masked out interrupt */
+-bool cpu_loongarch_hw_interrupts_pending(CPULoongArchState *env)
++bool cpu_loongarch_hw_interrupts_pending(const CPULoongArchState *env)
+ {
+     uint32_t pending;
+     uint32_t status;
+-    CPUSysState *sys = env_sys(env);
++    const CPUSysState *sys = env_sys(env);
+ 
+     pending = FIELD_EX64(sys->CSR_ESTAT, CSR_ESTAT, IS);
+     status  = FIELD_EX64(sys->CSR_ECFG, CSR_ECFG, LIE);
 -- 
 2.55.0
 
