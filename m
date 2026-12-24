@@ -1,71 +1,72 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FF2F606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28180606A338
 	for <qemu-devel@archiver.kernel.org>; Thu, 24 Dec 2026 17:36:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jma5NccS
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zwhBbPDQ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgmj8-0003st-Ha; Thu, 24 Dec 2026 12:35:43 -0500
+	id 1xgmjH-0003uT-7j; Thu, 24 Dec 2026 12:35:51 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <danielpaziyski@gmail.com>)
- id 1xgmj1-0003sG-4b
- for qemu-devel@nongnu.org; Thu, 24 Dec 2026 12:35:36 -0500
-Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
+ id 1xgmjC-0003tp-5m
+ for qemu-devel@nongnu.org; Thu, 24 Dec 2026 12:35:46 -0500
+Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <danielpaziyski@gmail.com>)
- id 1xgmiz-0004S4-C6
- for qemu-devel@nongnu.org; Thu, 24 Dec 2026 12:35:34 -0500
-Received: by mail-wm1-x32a.google.com with SMTP id
- 5b1f17b1804b1-4bd8323bf3fso2285795e9.2
- for <qemu-devel@nongnu.org>; Thu, 24 Dec 2026 09:35:32 -0800 (PST)
+ id 1xgmjA-0005Xm-Fp
+ for qemu-devel@nongnu.org; Thu, 24 Dec 2026 12:35:45 -0500
+Received: by mail-wm1-x333.google.com with SMTP id
+ 5b1f17b1804b1-4bd87fca09dso1289695e9.0
+ for <qemu-devel@nongnu.org>; Thu, 24 Dec 2026 09:35:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798133731; x=1798738531; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=5hfm03ptJ4rhP22TdE1s5l5sNc57nLQnZLqasPZNMrU=;
- b=jma5NccSW/roamW2wM2/Z874Nrpss36SsMQ2MCFnDeFn7gGzniRcAQhmoXDP2tkZhT
- Helb0pcAwe2uCeBXdXfKuZa6n3+WPOl1BYu7cDvP8fzKF+nZbf1eulL7V34oEBum6dO6
- 63vvwJg+ToWNoMwo32u6gReQoGoZ3vKb9klON1gztivB6+FOkpgFXW+FCvzfXfpLllO7
- WMYk2flGkm/INFafofYl7eTR+De3dAdnFhzbkcUpBsvW3laWvbQYRWOyvPXJlrgjiV7Q
- 95lGeMYqFKtp8XZRWvls8rs4omPkY4FZtiEuJymR/q/X978GC/8zYLsZXSpIS6rqXi/b
- S8Wg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798133731; x=1798738531;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1798133743; x=1798738543; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=5hfm03ptJ4rhP22TdE1s5l5sNc57nLQnZLqasPZNMrU=;
- b=vuOhxmpRiSTH0GOqQWeEBnhk9knHJ6HC4E3TMuNz3RaYXikDJUY2epuhkNnsZbLRbC
- kPx8mr3Ds4EyD/ceAcNwreLaVgzl0kqU6p22vgUF7o5TTcylveF7RGdYWtSQTldfMfgM
- UTKtDEVEE9sU7wDq4aEshKKSAhBIkJsyjR5qvKvV/JAGQ6T4CRQiGRHRzChjD1gPfwcD
- FfUp6S7E32kutvoE8whp56pPagcLwd3t1G8xoJ7eu99jF2ThAklV8mc3Ln/t0CQziPpD
- 5vHy7MpQEgEj+6Ne9VduDVqEpAmf+I+AkJGztE4vUvLFb6yixS3BnubQEYjQ8qLX8pVQ
- SxWw==
+ bh=cSzdxheljyVhAQdx2ruiGejA+/+yqOTg2cuzcezOEKE=;
+ b=zwhBbPDQc2mcXa1v0Ze69s8ae+IsbN69mlWY6Hl0M1FT3U2f/w8od0jegs4rv3Pq0b
+ 4TsHKe514P8MLz2WvDnRnwf1LS7yJQSpC+Sxh3YkxFltlRcWd+tXDImmwhmZmBtk+SY7
+ p+WTgZ3vJlf7MVpaKi5weHpV6/632l6kZES+LQUOtOOVjnugcn/mmJaHti9vt+9vAUC+
+ gs0gsFbKSz5OjBjaUefAoInGopQw8Nu/WmlOCPOLxSda5hnuNY+3iCmbMsJPlDvtQAcL
+ KGfxIusXiO4zSNTgDojbRKxjmJ3UCp56G2xKkcAB7BtEa8zXFXKPX/mDjqwBi89Wirqd
+ 1Krw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798133743; x=1798738543;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=cSzdxheljyVhAQdx2ruiGejA+/+yqOTg2cuzcezOEKE=;
+ b=GyTJTABpNB54bK3W4fBjiqDXNcg9qQOC/n+vAYUBgYNduuevXpuRWXZeoPgX2aCpDf
+ He4vbxirMhUbjs5E1pgOFdJNZf6f8TQhj3W5/9lQLTGVTCjMGUyNzexwGwmJnRn982rD
+ s68FMjaOIk3X87bMzX3rZN9d4XNnxC43cQoKu9hS1/BIBULSKrSfqN7TifU6Ky6MYRpv
+ a3Kn0mZ2/Y5/v+GEPtY3NFubOCtGqIINNgc+eFuS1WI6kIC/H/ZpCAevKaYMyfo9/khZ
+ e2SaHZAJJOcgFhINvOiA2hqdRyRza2/UyPxd9dT73sbaYZAXdiPbpGI7Syc0RNrpYums
+ XC7Q==
 X-Forwarded-Encrypted: i=1;
- AL+hErGAVMkHtO+7f4TNcIy8LUD2Z+AKHOx4UOTwPnAHq/8TpyRd/vYE1CC3q4jmI4KYQgZl5WQjvALL5ZJ+@nongnu.org
-X-Gm-Message-State: AB4q+uHZV3X6a1+grZBs5kzt7IZxPEFDv46NF024Xr+xbnCMHVhaes7J
- gXKCAeaZEdHDPWi7ezlqFPVygyphg8yC5D4kw3/xpX4uXDXbkJDNGtW8
-X-Gm-Gg: AZFdTZd5XVcVP+HiBWF3S5RkJUfY9+hQFCRUE/GUVVDqytZkjrvDkfhqQ868D9diedv
- Exbc7Pr3YFLDy0B97m2HAP5XybogClZkakZHVAHQdCJ+IlMWnXmqdo0KW6Pwk4b+qD9kS86qRB1
- aCUe/iK+HFF7bpHIcMQGMgGitVxKKlgvB+MiEajIXPQPfjOPvkPX7bV1Irf4uMXJhG259ecNLJD
- WY3oJebAMkkpdUx2zZqeRNVKGWb/doZFKE1eyXeZ8Xdp/Ld7mJ0GxFRYV6XMfAVJ08ahDpdOMSQ
- 32YTOIfHCtW/V/Wg7PzErblk4SzzwyBJufDjUUcs/A2rQACCNvPW1lWAgTTjA9SRoNMqIxlZeCL
- 7DoV2vLT+tK3BjehCFspgYi4mgOjJrGRgVtMDpdkynInDW5C70z26Ju+HRfhbjv0d9SEkB20/26
- SoL8MMBvHvYWs9THyyAX4g74GHB3jrkb31QTvYDbx9vdDblDFP+wBHJ8K8DffWOyrsQjRoavNtN
- dnMdui473niKzpZvBTUv7Gfqq52U3wDBPwnfd/REcjybfSsNi9e30F1d3/SIabLFzyJYhAsbhFh
- KW/7Np9z2cUpzqD1CyzJXE9ozAlmiZ43AVAT0CHZQmOn+wLAv0wVzG2Ae5iLEWKDrINMlfwKqXx
- EfesOVbcKuDHZbQJcjpACXHW29u8=
-X-Received: by 2002:a05:600c:8b74:b0:4bc:3a46:f6f2 with SMTP id
- 5b1f17b1804b1-4bdcf88f4ccmr162311825e9.1.1798133730829; 
- Thu, 24 Dec 2026 09:35:30 -0800 (PST)
+ AL+hErEUHNm29KV1L/P9NbY558120InKdrEB71x5qUH4eBjde07Z+TzExWCp+4trAPOLQ/ekS+yDJJyBiMdJ@nongnu.org
+X-Gm-Message-State: AB4q+uFHFgfuTYzWzMpm9SG/gpbzReTr9L1uxJ2yXKvERsRp6rwg3Uha
+ ttBfpjufSqucuiVVAx95mKJvNoLgG3+VfAXIhm82N5BjZsbCAjkI8/7s
+X-Gm-Gg: AZFdTZfK7tlAZZCzLk30si/06kgsZVlH8Us/3Hn0/0l5lX9lQw+jLzamoFRis1Mrk38
+ xfhU10nPhs8lucv+b/PELHMI3zUBiNaadV8BvsvhWo/DIJdfwm9W/ttdy0cpl7y2V8MjH7HwgnA
+ FpnMAcIbDUUpGe4ogYs4t1Qo8VxekwITP7MQ3SAQGv1AsdF6r67UVHWp1V9N8nvz9K2XNH0R27T
+ GK64gfhgIc6drlIj0xSFtzBQYGCcWpM1tNGyVNh31HXbD9BMJzqE6EMpjEG+RI8/j04dG5huFcq
+ tm5GUHYoE/7PTGKOXF+5e04DNld9LFgwM2nXByUokLfNN3e8LXZUVlmmD1xy0+64HtT9Kh0Ed/F
+ jvgKC3sqswgGTCD8eW6qKMFTc/AOd7JY9fd2VJ1fD3QwM+QzRQTo4g8iuTw5qps4EqMdJvJzOqG
+ bjL410ECblNj9ba99P8IyshAab8Csq9cTnxRHc0AVcL/NRt7c6BKM30DKwk+jhyzEjp2/de30uO
+ wuIXp4enJJJpQT3rrX6/PbODxvWdTUlsoMmC9AeOA0kg/DNraOxTHHM+Z6A+6LZb8xgox591grx
+ znAfSbOWJvwuVN2P3McdJAWywLZfEopi3WQWiO4pjUqUH6roGCGFZRkzgKqP9K1wvUrK1RUzwox
+ J+y7xBg==
+X-Received: by 2002:a05:600c:4930:b0:4bb:6c01:de9c with SMTP id
+ 5b1f17b1804b1-4bdcf89498fmr114105595e9.2.1798133742750; 
+ Thu, 24 Dec 2026 09:35:42 -0800 (PST)
 Received: from AtiePC ([79.112.134.226]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdb5d788e9sm311555995e9.5.2026.12.24.09.35.29
+ 5b1f17b1804b1-4bdb5d788e9sm311555995e9.5.2026.12.24.09.35.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 09:35:30 -0800 (PST)
+ Thu, 24 Dec 2026 09:35:42 -0800 (PST)
 From: Daniel Paziyski <danielpaziyski@gmail.com>
 To: Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
@@ -74,15 +75,18 @@ To: Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>,
 Cc: Daniel Paziyski <danielpaziyski@gmail.com>,
  Paolo Bonzini <pbonzini@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
  Darren Kenny <darren.kenny@oracle.com>
-Subject: [PATCH 1/2] libqos/qgraph: allow qobject extra_device_opts
-Date: Thu, 24 Dec 2026 18:35:16 +0100
-Message-ID: <20261224173518.217121-1-danielpaziyski@gmail.com>
+Subject: [PATCH 2/2] docs/qgraph: document existence of qobject passing to
+ extra_device_opts
+Date: Thu, 24 Dec 2026 18:35:17 +0100
+Message-ID: <20261224173518.217121-2-danielpaziyski@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261224173518.217121-1-danielpaziyski@gmail.com>
+References: <20261224173518.217121-1-danielpaziyski@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::32a;
- envelope-from=danielpaziyski@gmail.com; helo=mail-wm1-x32a.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::333;
+ envelope-from=danielpaziyski@gmail.com; helo=mail-wm1-x333.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -109,99 +113,58 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some devices (e.g. vfio-user-pci) require as arguments a qobject, because the
-types of some of its properties are not primitive and cannot be expressed as
-regular QEMU properties. Modify libqos, qos-test and qos-fuzz so that on QEMU
-command line construction, if a qobject is provided to a CONSUMED_BY edge's
-extra_device_opts, the -device argument is built properly.
+A qobject can now be passed to a CONSUMED_BY edge's extra_device_opts, to be
+able to specify parameters for devices which take non-primitive properties.
 
 Signed-off-by: Daniel Paziyski <danielpaziyski@gmail.com>
 ---
- tests/qtest/fuzz/qos_fuzz.c | 11 +++++++++--
- tests/qtest/libqos/qgraph.c | 15 ++++++++++++---
- tests/qtest/qos-test.c      | 11 +++++++++--
- 3 files changed, 30 insertions(+), 7 deletions(-)
+ docs/devel/testing/qgraph.rst | 11 ++++++++---
+ tests/qtest/libqos/qgraph.h   |  5 ++++-
+ 2 files changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/tests/qtest/fuzz/qos_fuzz.c b/tests/qtest/fuzz/qos_fuzz.c
-index 9ea6b1aef0..46cb753f14 100644
---- a/tests/qtest/fuzz/qos_fuzz.c
-+++ b/tests/qtest/fuzz/qos_fuzz.c
-@@ -132,8 +132,15 @@ static void walk_path(QOSGraphNode *orig_path, int len)
- 
-         /* append node command line + previous edge command line */
-         if (path->command_line && etype == QEDGE_CONSUMED_BY) {
--            g_string_append(cmd_line, path->command_line);
--            g_string_append(cmd_line, after_device_str->str);
-+            if (after_device_str->str[0] == '{') {
-+                g_string_append_printf(cmd_line,
-+                                       "-device '{\"driver\": \"%s\", %s'",
-+                                       path->qemu_name ?: path->name,
-+                                       after_device_str->str + 1);
-+            } else {
-+                g_string_append(cmd_line, path->command_line);
-+                g_string_append(cmd_line, after_device_str->str);
-+            }
-             g_string_truncate(after_device_str, 0);
-         }
- 
-diff --git a/tests/qtest/libqos/qgraph.c b/tests/qtest/libqos/qgraph.c
-index 2029bf9804..5291a83415 100644
---- a/tests/qtest/libqos/qgraph.c
-+++ b/tests/qtest/libqos/qgraph.c
-@@ -33,7 +33,9 @@ struct QOSGraphEdge {
-     void *arg;                /* just for QEDGE_CONTAINS
-                                * and QEDGE_CONSUMED_BY */
-     char *extra_device_opts;  /* added to -device option, "," is
--                               * automatically added
-+                               * automatically added. If it starts
-+                               * with '{', it is a qobject, and the
-+                               * "driver" argument is added automatically.
-                                */
-     char *before_cmd_line;    /* added before node cmd_line */
-     char *after_cmd_line;     /* added after -device options */
-@@ -97,11 +99,18 @@ static void add_edge(const char *source, const char *dest,
- 
-     edge->before_cmd_line =
-         opts->before_cmd_line ? g_strconcat(" ", opts->before_cmd_line, NULL) : NULL;
--    edge->extra_device_opts =
--        opts->extra_device_opts ? g_strconcat(",", opts->extra_device_opts, NULL) : NULL;
-     edge->after_cmd_line =
-         opts->after_cmd_line ? g_strconcat(" ", opts->after_cmd_line, NULL) : NULL;
- 
-+    if (opts->extra_device_opts) {
-+        if (opts->extra_device_opts[0] == '{') {
-+            edge->extra_device_opts = g_strdup(opts->extra_device_opts);
-+        } else {
-+            edge->extra_device_opts = g_strconcat(",", opts->extra_device_opts,
-+                                                  NULL);
-+        }
-+    }
-+
-     QSLIST_INSERT_HEAD(list, edge, edge_list);
- }
- 
-diff --git a/tests/qtest/qos-test.c b/tests/qtest/qos-test.c
-index 50fa0ceef3..ed4301c411 100644
---- a/tests/qtest/qos-test.c
-+++ b/tests/qtest/qos-test.c
-@@ -261,8 +261,15 @@ static void walk_path(QOSGraphNode *orig_path, int len)
- 
-         /* append node command line + previous edge command line */
-         if (path->command_line && etype == QEDGE_CONSUMED_BY) {
--            g_string_append(cmd_line, path->command_line);
--            g_string_append(cmd_line, after_device_str->str);
-+            if (after_device_str->str[0] == '{') {
-+                g_string_append_printf(cmd_line,
-+                                       "-device '{\"driver\": \"%s\", %s'",
-+                                       path->qemu_name ?: path->name,
-+                                       after_device_str->str + 1);
-+            } else {
-+                g_string_append(cmd_line, path->command_line);
-+                g_string_append(cmd_line, after_device_str->str);
-+            }
-             g_string_truncate(after_device_str, 0);
-         }
- 
+diff --git a/docs/devel/testing/qgraph.rst b/docs/devel/testing/qgraph.rst
+index ca63d1ea98..305e3c4089 100644
+--- a/docs/devel/testing/qgraph.rst
++++ b/docs/devel/testing/qgraph.rst
+@@ -107,14 +107,19 @@ There are three types of command line arguments:
+ - ``after node``   : added as additional argument to the node name.
+   This argument is added optionally when creating edges,
+   by setting the parameter ``after_cmd_line`` and
+-  ``extra_edge_opts`` in ``QOSGraphEdgeOptions``.
++  ``extra_device_opts`` in ``QOSGraphEdgeOptions``.
+   The framework automatically adds
+-  a comma before ``extra_edge_opts``,
++  a comma before ``extra_device_opts``,
+   because it is going to add attributes
+   after the destination node pointed by
+   the edge containing these options, and automatically
+   adds a space before ``after_cmd_line``, because it
+-  adds an additional device, not an attribute.
++  adds an additional device, not an attribute. As a special
++  case, if ``extra_device_opts`` starts with a '{', then this
++  means that the parameters are to be passed in qobject style
++  as it is done in QMP, and not as regular QEMU options, and the
++  framework will add as the "driver" argument the node's name or
++  QEMU name, as necessary.
+ - ``before node``  : added as additional argument to the node name.
+   This argument is added optionally when creating edges,
+   by setting the parameter ``before_cmd_line`` in
+diff --git a/tests/qtest/libqos/qgraph.h b/tests/qtest/libqos/qgraph.h
+index 81fbfdd0e2..20892573ba 100644
+--- a/tests/qtest/libqos/qgraph.h
++++ b/tests/qtest/libqos/qgraph.h
+@@ -56,7 +56,10 @@ typedef void *(*QOSBeforeTest) (GString *cmd_line, void *arg);
+  *                     edge, used to add additional attributes
+  *                     *after* the node command line, the
+  *                     framework automatically prepends ","
+- *                     to this argument.
++ *                     to this argument. If this string begins
++ *                     with a '{', then the options are a qobject,
++ *                     and the "driver" argument is automatically
++ *                     added.
+  * @before_cmd_line: optional additional command line for dest
+  *                   edge, used to add additional attributes
+  *                   *before* the node command line, usually
 -- 
 2.56.1
 
