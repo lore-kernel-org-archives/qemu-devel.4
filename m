@@ -1,75 +1,207 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EB99606A337
-	for <qemu-devel@archiver.kernel.org>; Thu, 24 Dec 2026 13:28:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F7D4606A31A
+	for <qemu-devel@archiver.kernel.org>; Thu, 24 Dec 2026 14:54:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VZHPmBf7
+	dkim=pass (2048-bit key) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=proofpoint20171006 header.b=kfHL86M+;
+	dkim=pass (2048-bit key, unprotected) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=selector1 header.b=p8wxUetw
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgiro-0000Xw-R5; Thu, 24 Dec 2026 08:28:24 -0500
+	id 1xgkC8-0006mN-6w; Thu, 24 Dec 2026 09:53:28 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eashurov@redhat.com>)
- id 1xgirg-0000Wt-9R
- for qemu-devel@nongnu.org; Thu, 24 Dec 2026 08:28:16 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ (Exim 4.90_1) (envelope-from <mark.caveayland@nutanix.com>)
+ id 1xgkC0-0006kI-4E; Thu, 24 Dec 2026 09:53:20 -0500
+Received: from mx0a-002c1b01.pphosted.com ([148.163.151.68])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eashurov@redhat.com>)
- id 1xgirb-0000Qm-VF
- for qemu-devel@nongnu.org; Thu, 24 Dec 2026 08:28:16 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1798118890;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=s/MFFCLV9hn4OjhXRHACGMJnqg834xLe/cZ+epUfGgA=;
- b=VZHPmBf7LFLV5ZhjoEACK7jVAvJf8YNoLu03pTNCr7jGd2h9fzR8YvU07MGE4PV5BIziEu
- zrUmG5d7jp6xpg0zbVl8/AO75ADf5XRSEOJFB2LRjMtT+YDjhuqXbv8Hw/O5yF08QA49uy
- jM7toDz9y+QW1TrjNFigPy6MZI5dy1s=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-84-jcicwCvHNQyQIeeWrJ9xGQ-1; Thu,
- 24 Dec 2026 13:28:08 +0000
-X-MC-Unique: jcicwCvHNQyQIeeWrJ9xGQ-1
-X-Mimecast-MFC-AGG-ID: jcicwCvHNQyQIeeWrJ9xGQ_1798118888
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id CFE95195608C; Thu, 24 Dec 2026 13:28:07 +0000 (UTC)
-Received: from eashurov-thinkpadx1carbongen12.raanaii.csb
- (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
- by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 1E02418001FD; Thu, 24 Dec 2026 13:28:05 +0000 (UTC)
-From: Elizabeth Ashurov <eashurov@redhat.com>
-To: qemu-devel@nongnu.org
-Cc: kkostiuk@redhat.com, michael.roth@amd.com, armbru@redhat.com,
- Elizabeth Ashurov <eashurov@redhat.com>
-Subject: [PATCH v4 1/1] qga: add security info to guest-get-osinfo
-Date: Thu, 24 Dec 2026 15:27:50 +0200
-Message-ID: <20261224132750.461565-2-eashurov@redhat.com>
-In-Reply-To: <20261224132750.461565-1-eashurov@redhat.com>
-References: <20261224132750.461565-1-eashurov@redhat.com>
+ (Exim 4.90_1) (envelope-from <mark.caveayland@nutanix.com>)
+ id 1xgkBw-0007p5-UJ; Thu, 24 Dec 2026 09:53:19 -0500
+Received: from pps.filterd (m0127840.ppops.net [127.0.0.1])
+ by mx0a-002c1b01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BOD3rjU3990335; Thu, 24 Dec 2026 06:52:21 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=
+ proofpoint20171006; bh=c7bWgIy3Un5sgo239ayNnVtKCTWebGpOfDLugMMQg
+ Y0=; b=kfHL86M+iMAOKrf5gNDZXqYamuxNpaJ5ju5Nukw1qDM0K6W5FtCW7c8fq
+ pSLERkEUiNogbIc+NGGTI2UlCZr0jVixbOm4sRtg+/Dy5qGnrdUNU7p/1ZhhJVG5
+ TxHj6U+EmUkc9CkPZZXIKNg7hgSs9XhqEMgjyOD1hDU0PGtMJyTESPEuzSiCOsiN
+ F+2jKf3du6HKfIDay7zNOjIJZZL3cAIDB2wL3vCOL/PcWyi2fvLKJHk+uC8FsQqu
+ GKtQuiIDSlGvYn+N6EBHxWHe8a18+L/3/9ZaHoTvPEa1sq42BasJ6L6Ylge57Q5h
+ 8cM7ZWZ2E6zXzUlCoCVV0RPNAwyrA==
+Received: from ph8pr06cu001.outbound.protection.outlook.com
+ (mail-westus3azon11022085.outbound.protection.outlook.com [40.107.209.85])
+ by mx0a-002c1b01.pphosted.com (PPS) with ESMTPS id 4jqx2rckx5-1
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+ Thu, 24 Dec 2026 06:52:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=EasYlKSQZzdaXb/Lga2BN8ijJPUcjhpvj7P2e7z4cCpmF8mAamaNWPQlQWgmHXqd5gmu7tkIgn9xpx5OLVM+jn717a4DLtIuEuJ4EAIdvHgKKBjLglvmvAWocLtU2/gpMGt3tSleaZMxO+T74pecZhFUerSYnXx3JTVdM1FhT3Hkzx1TqXqZGryWfRv+f2a4NPvguO07E/RNL5sn877yDNxx/MyjcdAopk7UoD7vP6asqB2YLTtgGPDIewMSOsFGZbJOHK4+wn2+HmRr4KTMaKoxhRGrouRyklZXPhezPguyQEX2irxfRVNdZXVFfV1RgoR4kfUYT7U0gPefVdflfQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=c7bWgIy3Un5sgo239ayNnVtKCTWebGpOfDLugMMQgY0=;
+ b=fR+wzUEg8I0SYP3tgx9LTcuHLE6/um+nKw6e5hlW9+Zqfpe09n6nPYfgK1US+HOWYVTsX1LBVEsB1ApOq0S+vRdqUblZwsp4P+Or9aB/EeTbHC5jtGLL1TcljY4tMstgDUOLtgE47QKZBzFZ9S+c1vriMdYpUaSUQhZvOeyTYxEz6lhrcy25RAJPpOPrnQ3AO0NQRoLY4ZhFQvQF30KApVprmr3ZSdLZj3OmS0x90RtAdmmBwDbi20seFWqFn/9zwPArtZriTne1tH5XJMqFsL8iCTu4RE7zf/sTeBK1BALARhd+CNI/T73nG6bhzm67WTcq8q+Ps6/s77uerB5NPA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nutanix.com; dmarc=pass action=none header.from=nutanix.com;
+ dkim=pass header.d=nutanix.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=c7bWgIy3Un5sgo239ayNnVtKCTWebGpOfDLugMMQgY0=;
+ b=p8wxUetwgladGWcS4Woof6P/s+MxUFYNhb0o317sdC07v1TOKsGhZ62XdWW3ZJ8mS3GBakK2wxj8VBjfrBHSHC7MjISXQ3/vmDx7S5H9z9y0AzgGzNg3opyi68sCafFGN3C0pKoHiokwyT7GvLAom24Y1MrmlYixSueSo3aPTnPOvdgjCXqjBNedm8PMMogHagyRKtZahDqL4QsqzquZfUACff3qSYM/iq5Vh26x+Jp2L6YYxZWDzcRzoOle3r/wC0oZb9LYiKxJ4SXu1VNzl5RzKQN0/XGIRxHoxtUNlxrQLWKl0wpdq15nb0kReoVSCl+/LGnWuZXGn18EH/xbmw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nutanix.com;
+Received: from PH0PR02MB7159.namprd02.prod.outlook.com (2603:10b6:510:16::8)
+ by PHXPR02MB11365.namprd02.prod.outlook.com (2603:10b6:510:3cd::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
+ 2026 14:52:19 +0000
+Received: from PH0PR02MB7159.namprd02.prod.outlook.com
+ ([fe80::8e97:bc32:822c:b250]) by PH0PR02MB7159.namprd02.prod.outlook.com
+ ([fe80::8e97:bc32:822c:b250%4]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
+ 14:52:19 +0000
+Message-ID: <75806155-2783-4810-acd3-235da85491f4@nutanix.com>
+Date: Thu, 24 Dec 2026 14:52:08 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: Assignments to DeviceState @id considered suspicious
+To: Markus Armbruster <armbru@pond.sub.org>, qemu-devel@nongnu.org
+Cc: Patrick Leis <venture@google.com>, emmanuel.blot@free.fr,
+ =?UTF-8?Q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>,
+ "Michael S. Tsirkin" <mst@redhat.com>,
+ Peter Maydell <peter.maydell@linaro.org>,
+ Tyrone Ting <kfting@nuvoton.com>, Hao Wu <wuhaotsh@google.com>,
+ Song Gao <17746591750@163.com>, Bibo Mao <maobibo@loongson.cn>,
+ Xianglai Li <lixianglai@loongson.cn>,
+ Jiaxun Yang <jiaxun.yang@flygoat.com>,
+ Richard Henderson <richard.henderson@linaro.org>,
+ Helge Deller <deller@gmx.de>, Bernhard Beschow <shentey@gmail.com>,
+ Palmer Dabbelt <palmer@dabbelt.com>,
+ Alistair Francis <alistair.francis@wdc.com>, Weiwei Li
+ <liwei1518@gmail.com>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Chao Liu <chao.liu@processmission.com>,
+ Yoshinori Sato <yoshinori.sato@nifty.com>,
+ Nicholas Piggin <npiggin@gmail.com>,
+ Harsh Prateek Bora <harshpb@linux.ibm.com>,
+ Amit Machhiwal <amachhiw@linux.ibm.com>,
+ Matthew Rosato <mjrosato@linux.ibm.com>,
+ Farhan Ali <alifm@linux.ibm.com>, Eric Farman <farman@linux.ibm.com>,
+ Ilya Leoshkevich <iii@linux.ibm.com>, David Hildenbrand <david@kernel.org>,
+ Cornelia Huck <cohuck@redhat.com>, Halil Pasic <pasic@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>, qemu-arm@nongnu.org,
+ qemu-ppc@nongnu.org, qemu-riscv@nongnu.org, qemu-s390x@nongnu.org
+References: <20261222-pca954x-id-leak-v1-1-23a982a0e96b@gmail.com>
+ <87zetxwuar.fsf@pond.sub.org>
+Content-Language: en-US
+From: Mark Cave-Ayland <mark.caveayland@nutanix.com>
+In-Reply-To: <87zetxwuar.fsf@pond.sub.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: BYAPR05CA0007.namprd05.prod.outlook.com
+ (2603:10b6:a03:74::44) To PH0PR02MB7159.namprd02.prod.outlook.com
+ (2603:10b6:510:16::8)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=eashurov@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -8
-X-Spam_score: -0.9
-X-Spam_bar: /
-X-Spam_report: (-0.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.435,
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH0PR02MB7159:EE_|PHXPR02MB11365:EE_
+X-MS-Office365-Filtering-Correlation-Id: caaa262c-b99d-419a-fe72-08df61cd8259
+x-proofpoint-crosstenant: true
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|7416014|261223233116899003|23010399003|366016|1800799024|4143699003|56012099006|6133799003|261009223027099003|22082099003|18002099003|260925021311599003|260925021911599003|260925022911599003|261021121427099003|261102123227099003|261028144727099003|261026121527099003|261022105027099003|261022075727099003|261026140227099003|10067099003|41080700001;
+X-Microsoft-Antispam-Message-Info: OkAjY5NNDbRosemzJ8enjgmMydYiNORUYorzVNRvju3WeXf36hEelwAl8DO6JOxpf0RjCYGoTQZUafvjFc0/mG8lz3BX7YYcmY1GMKJxmTnCLCUuvQ8OdfGEqCmVx3BSYMey0TXfJ5r+kjuzO9d3JqnX+oG/+p0xFQ5JNXUlZ8VZIwnUlu6mD4o0ZgFwT3hFjRkZVx/J8MwQYdmobwhcgHo1mplEfTXh1VUZf10VCluLLRWg0qmmykCk/C5cNkVX1CgUrq9HWYnL3dy82V5h+TE5JRMRuKcrZK3aM8Coy278DYFWUTNFS1jjf5XuNfcd0zlg/PGbMZC5DTtIfwxAewrvbLQeRUiwSHF0NSNfGKAAUIr2uABx7X6NBD/I9xSnOBa+J085WwX42fHU3LQt0q/faemTFbgEMacdo+XN59ceNYNhFMAxSzZWjexCwimilQcApSHlsmJqe3GKrDoJip7nzPsNcjzeMdCZXGK/hFLVqlADMz/KpKATIVzkYoepkyBH63hXwPvE/p3q/IdD3pc8IEr+rQBIo6Bs8c7wPui5PrDNJOLr0B/zw6pjXddG+G/bwZdkmoa/BBOceqrVX/VDCPXSv7Iz2BfzUGrU+nxxMqN6hh6UKtk7vSOlCzUKWhPxWuRJHbRIoCuDpbsvvikfpDyXpV6lafbofT/Yy/x6wmN360BmZ+m/jPzqjfdG2TEv1G+LiQUaZ6gh1/3tgGBDuovUom9SviPEfAcr14s=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH0PR02MB7159.namprd02.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(7416014)(261223233116899003)(23010399003)(366016)(1800799024)(4143699003)(56012099006)(6133799003)(261009223027099003)(22082099003)(18002099003)(260925021311599003)(260925021911599003)(260925022911599003)(261021121427099003)(261102123227099003)(261028144727099003)(261026121527099003)(261022105027099003)(261022075727099003)(261026140227099003)(10067099003)(41080700001);
+ DIR:OUT; SFP:1102; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WEU2SnNmWUlrY3FUWXA1WTUrTG1wY0JHR3d3bXJ1ckRHU3ZrOGVmVGgrOEF3?=
+ =?utf-8?B?N1FWaVA0WFRicURma2RVNEhpZjBXcHlYdGFtSDE4S0c3aVFYemtrZk95Skdt?=
+ =?utf-8?B?YUFVRm9CVGFYSm9DanRxdmpOSUN5UmdNNGEvaFUxRUdhQW1sNnRRcU4zeUR3?=
+ =?utf-8?B?cjRhaVFZSVZhVllHZmxwcGw4UlRSUGN0aXpRZ3V6RHFVZ0FMendpRXp4dmVk?=
+ =?utf-8?B?WUs2UHFuRnB2eUxmRTQ3Tm0zYUpvd3BoZmZLcXJSeVRESERiTjUwZCtVdEdE?=
+ =?utf-8?B?YXc4Tjh5ZWxSRC9QeGludDZQd00yWTR6WlVpS2lhTlZ4WXFraENvTzljYWNR?=
+ =?utf-8?B?Tno1T2NkNWZOMFVMTmxxS1dBS1REMXZsUUY5L0RDZ1J1RTR4VVFaVDJEeFhp?=
+ =?utf-8?B?a3RLRFZydEFSVmlRS1VWU05qdnBvMVJTa0FKaDJoWUp6TGwyWXQ5T0VvbDlt?=
+ =?utf-8?B?VFVuc091a3VvRkpVaHhWMXFMdHhhbGM1cjYyd2dtbHJFK0tNMFJ1Q0NuYXhC?=
+ =?utf-8?B?c0llcTJrV0JiN3RnTG5kbDZ0RW9teStGblQ0akV4VHBGcnprVjJCYmlVUEFP?=
+ =?utf-8?B?SzBweVNDSXQ0ZXdRZWMzNFp4RWRsYmpmNDhScGp6Zld1UTVrM3pKSzgxcVJ5?=
+ =?utf-8?B?YklENmJDMG9IZnVtNVdHbzVybk1DR2NEZDBlMWhNN2twOVpBSExxRnNyaWNh?=
+ =?utf-8?B?bzJFc2xPWXNybFlyTzc5UjZGTnVjYUVGbFdrcDUzRDZjYlpuazZzL3NuQlND?=
+ =?utf-8?B?eTBmb21Bb2tyM0pSNDRKUG1JRlMyRkprZDFMcXlEV2FBWjlnNTJNWEN2U1pZ?=
+ =?utf-8?B?aVRFWnFpNUxwZVhnU2gwSVVYVXJzeXQ2Z3greTZKZ1djeUY2bUw1c2RaQ3k0?=
+ =?utf-8?B?UWRWb0dFVVY0d3NudjhWaDlFcTNKZ1RzZEtlTUQxV01qaFNWMGhoK3JWZWZB?=
+ =?utf-8?B?TC8yNXl5TmFWSi9sOHpTakJpSW1CTGhPNU5JcGd2bmNDZXpLRmY1T01YUDV2?=
+ =?utf-8?B?dXVtNzM3Y1R2cmtDbDJuK29PN2xaays1YVlhVStTN1FOaklHWCsrTmRMOWU1?=
+ =?utf-8?B?U0R5NFlCODZzZDhFa0wzY1h4c25sMXQyYmJJTWZzZ211SHpucDFDS3JBZ1cx?=
+ =?utf-8?B?VEhMaXAxZjJxalN1eWlsS3NIRnR4TTlOMk5RNGE0bkF2RnJPVU5zcUlCRlh2?=
+ =?utf-8?B?ZVJKaUFhNVE0VkhoU0UxdVplaGhJczVmT3VmLzRTYTdYV1phN3VxWXprdWpk?=
+ =?utf-8?B?RUJsYUdQMDl3cGJ4eFVPRVhnK1pYSTdqSkt6TFBVYkI3dm1sUnpoU1lyQnMy?=
+ =?utf-8?B?OHlldHJsMzhBWTMrMU5yblFQUkY4NDgySWR0WnZNci9qb3B6N2hiTk5UOGNO?=
+ =?utf-8?B?b0gyd1FtSGVuQVlwb2grNEthblZyN21yNGNiQXNEdWdtMzNGN3hMMGdiWkkx?=
+ =?utf-8?B?a2RKVGliQ2wzRjhJQkV4MUVIck9BdXpHa1VFQXFZcGs0MnVxZ1JacGlybWxh?=
+ =?utf-8?B?WlA0eEQydTBFalc3cUR0d2cvZ3lKRnJaLzRjdFBZdGdGS1d6MXRsZGkyM09J?=
+ =?utf-8?B?a1pBbC9EbS85bk1VWks2TnFmM1pGcFpIOTVNWk9ta0Zza2g1QXI2TGxSbXIw?=
+ =?utf-8?B?YWJhT3ZMZEtuQ3lha1lWZ3o4bnpNb2RBVlVmVmtaUEVSLzVYOVVJOHFaK0dU?=
+ =?utf-8?B?KzE3KzYveVRhTU1IYjdjM1lIM3lqMUFuT2EySzVidUM5RXhIbUs4K21YZHU1?=
+ =?utf-8?B?T3NpcHd3TUFwQWc1bVRSTm1tdEhWbXNXYXFDbTY5NTN4WjRjUXlhZnVPSkFH?=
+ =?utf-8?B?SjU3TnJ6cWZXSFhQc0x2eld4dFVLZGo4ZVFMNGpDdFRFRjUrdWxZbWU4KzVQ?=
+ =?utf-8?B?aUR6SktRWEg1bUhpYm1uRzdUTXJlNzlpSlRkVWVTeDRORGZ0bHhtaEhMdSsv?=
+ =?utf-8?B?RGg3WEk1M0pGTXp3a1RBd1lTVXpMeUtxSTNKK3hzRm5qNkN0aXVpVFZVRVFS?=
+ =?utf-8?B?a2g1dzVvVVRFNjZQUFlYK0svYk9ZZ1MrbUxiYk43Y3JrSmtQdEFMOUZDMW9m?=
+ =?utf-8?B?ZGhSZWh3bTc4My82dXV2VkRVd05WN29HdjM0RjQ2ZlNiN2Y2M2xGM0pWc1RR?=
+ =?utf-8?B?ajRlWmdjSjJySDhMZGd6VXpMRW9xOVJ0LzhyWkE0RUJZWVE3NW5rOHlyYVVF?=
+ =?utf-8?B?SHVxNjlVR0ZyTGpCZmhtTFhIY0M5ZEJrT1VGL0NSazdmMnNrN2E0YS9hZ1FV?=
+ =?utf-8?B?RjRPTDNnQSsrT08zWnVUYTV6TU1CZS84cURWZzErcFdwUFI4R0pWa29XUmNR?=
+ =?utf-8?B?R2FDZVNSd3MxblRPMXFzRFM0NDNCMUJ1VGNOZHRoSXNMRFBRRjZQWG1mY2NQ?=
+ =?utf-8?Q?eYM9LY7IYnv2tL/I=3D?=
+X-Exchange-RoutingPolicyChecked: LvM+vxy+k3kQvgTN3kIdt6Gv0TlHvCKYzVyKkL2u/Gu16jeF9OZMaN/G6lA43KT9bi9xlmDaR+Z3W9gH9mdOwW1n1nCjxD6Z/nZZxWUnQlzutXN3SrE9mYBn3fl6b2nCUnC49xOLYa/zAQaC52zNCE1Z6CR75xuwNKeWS5+WsOfWqWkquYX8qcOnAwaXp0pK7jAZwtIhMJNxuKWqhMtKPl10I8P/1nzIBeQ3SBikWmv18GowNRgoCCOPS0asYemSO++H+tg+eW8EeZbEhNLUZVAgcpEDLVOR1Pfj7pvUHO8rwtn5ObrlLsC0Y75wzw271yn0/hEAiGv0SmKfwDqscQ==
+X-OriginatorOrg: nutanix.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: caaa262c-b99d-419a-fe72-08df61cd8259
+X-MS-Exchange-CrossTenant-AuthSource: PH0PR02MB7159.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 14:52:19.5101 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bb047546-786f-4de1-bd75-24e5b6f79043
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: VzyEPTmqHFAu3sESBT+SRScY73u73HIOiXnwKWDZxWQtFxI4pbDcl0vJzlTssvOxN/FG+9OL3j6qOL1lvPD9HUNhQ6aM/buTXpzRH7nRHQg=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PHXPR02MB11365
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA1OSBTYWx0ZWRfX+IVQlgIdR0QX
+ nLgBF0LW1NsSa/Uyl67B1vA5uM2QOgEHzLuNgYPOepjmZ1bQIm8Yn309F4daKFgG6bARX3iZrlY
+ gmx4HUsIRN/TvFlnK2o3m6YZrR2dqH8=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA1OSBTYWx0ZWRfX5XaacxfH6mlL
+ /9naQ2bg2zXONKL4zKoVilAN40duxaygPZcjqnaz9Iz48VB8IMgExWC4cqSiVx4eoEzeVnVj/zY
+ FFHvTVBr5EHWJ7qe4udyZe3EU5meQqb3qWDSTQL6k5+nIgXrCIR7KSwjaW5xjY3xTyzcBRvIXWh
+ Ku3Zsf4YaclIbD9ugNoziF+vKv7lEKSIkJFSe6h7VDW8BJw7PZPHKspeb26oHddg5L3duD4c41p
+ dq+cABMPL8yOAOWHGynMHalg8e0Tvr7qGn/aRtiNzGQAqV2JvZZLoPJDbmryQSusY2qzZ6MjAJ1
+ tR0AzyTp/X2aXC8IE/D4v5OczVtEjGLXh0K85hVtaoVtgtmVp5G3nW7af49uXudMbcNHhHA5YRV
+ PnB2LuMMpbH0DnYhhWFdB1vMSj9cQ6/W4VCeri2jyoe7TZiy2+sWB59bYYboRdwHenafHADDyKt
+ HVVU2nDfOvMvRgBunPA==
+X-Authority-Analysis: v=2.4 cv=BOsmP1QG c=1 sm=1 tr=0 ts=6b2d31a5 cx=c_pps
+ a=eu4xXFuXQ3Ojp8lTxhUiOw==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+ a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
+ a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=0kUYKlekyDsA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=VofLwUrZ8Iiv6rRUPXIb:22 a=_-M8LpHI31CeLmyZm6wg:22
+ a=P04_VdG9WXt3RuOs_FMA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: wckMHsuCI5aXV2DEy7igN00vLUdHNZyV
+X-Proofpoint-GUID: wckMHsuCI5aXV2DEy7igN00vLUdHNZyV
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-24_04,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Reason: safe
+Received-SPF: pass client-ip=148.163.151.68;
+ envelope-from=mark.caveayland@nutanix.com; helo=mx0a-002c1b01.pphosted.com
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.435,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -81,674 +213,241 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Extend guest-get-osinfo to include security features status
-(VBS, Secure Boot, TPM) in a nested 'security' field.
-OS-specific data (e.g. Windows DeviceGuard) is separated
-using a union to allow future per-OS extensions.
+On 22/12/2026 09:15, Markus Armbruster wrote:
 
-TPM and Secure Boot information are represented as dedicated
-structs (GuestSecurityTPMInfo and GuestSecuritySecureBootInfo).
+> Oscar's patch removes an assignment to DeviceState member @id because it
+> overwrites the user's ID, if any, and leaks it for good measure.
+> 
+> Silently overwriting the user's configuration is always wrong.  But even
+> when there is no overwrite, there is still a name space issue: an ID set
+> by the code can clash with one set by the user.  This makes any
+> assignment to DeviceState ID highly suspicious.
+> 
+> We have quite a few of these.
+> 
+> Here's the one in hw/pci-bridge/pci_expander_bridge.c:
+> 
+>      const char *dev_name = NULL;
+>      [...]
+>      if (dev->qdev.id && *dev->qdev.id) {
+>          dev_name = dev->qdev.id;
+>      }
+> 
+>      ds = qdev_new(type == CXL ? TYPE_PXB_CXL_HOST : TYPE_PXB_HOST);
+>      if (type == PCIE) {
+>          [...]
+>      } else if (type == CXL) {
+>          [...]
+>      } else {
+>          bus = pci_root_bus_new(ds, "pxb-internal", NULL, NULL, 0, TYPE_PXB_BUS);
+>          bds = qdev_new("pci-bridge");
+>          bds->id = g_strdup(dev_name);
+>          qdev_prop_set_uint8(bds, PCI_BRIDGE_DEV_PROP_CHASSIS_NR, pxb->bus_nr);
+>          qdev_prop_set_bit(bds, PCI_BRIDGE_DEV_PROP_SHPC, false);
+> 
+> No leak, because bds->id is still null: @bds is freshly initialzied, and
+> @id is not settable with -global.
+> 
+> However, this results in two devices with the same ID!  info qtree shows
+> them:
+> 
+>      $ qemu-system-x86_64 -nodefaults -display none -S -monitor stdio -device pxb,id=DUPLICATE_ID,bus_nr=1
+>      QEMU 11.2.50 monitor - type 'help' for more information
+>      (qemu) info qtree
+>      bus: main-system-bus
+>        type System
+>        dev: pxb-host, id ""
+>          x-config-reg-migration-enabled = true
+>          bypass-iommu = false
+>          bus: pxb-internal
+>            type pxb-bus
+> --->      dev: pci-bridge, id "DUPLICATE_ID"
+>              chassis_nr = 1 (0x1)
+>              [...]
+>              busnr = 1 (0x1)
+>              class PCI bridge, addr 01:00.0, pci id 1b36:0001 (sub 0000:0000)
+>              bus: DUPLICATE_ID
+>                type PCI
+>        [...]
+>        dev: i440FX-pcihost, id ""
+>          pci-hole64-size = 2147483648 (2 GiB)
+>          below-4g-mem-size = 134217728 (128 MiB)
+>          above-4g-mem-size = 0 (0 B)
+>          x-pci-hole64-fix = true
+>          pci-type = "i440FX"
+>          x-config-reg-migration-enabled = true
+>          bypass-iommu = false
+>          bus: pci.0
+>            type PCI
+> --->      dev: pxb, id "DUPLICATE_ID"
+>              bus_nr = 1 (0x1)
+>              [...]
+>              busnr = 0 (0x0)
+>              class Host bridge, addr 00:02.0, pci id 1b36:0009 (sub 1af4:1100)
+>            [...]
+>        [...]
+> 
+> There's also a qbus with this same ID, which I don't like, but that
+> isn't wrong.
 
-The implementation queries Win32_DeviceGuard and Win32_Tpm via
-WMI, and reads UEFI variables (SecureBoot, SetupMode, AuditMode,
-DeployedMode) through GetFirmwareEnvironmentVariable().
+I'm not convinced that we should even allow devices/buses with duplicate 
+ids at all. From what I can see this is currently enforced when parsing 
+the command line, as opposed to in the qdev core.
 
-Signed-off-by: Elizabeth Ashurov <eashurov@redhat.com>
----
- qga/commands-win32.c | 437 +++++++++++++++++++++++++++++++++++++++++++
- qga/meson.build      |   4 +-
- qga/qapi-schema.json | 135 ++++++++++++-
- 3 files changed, 573 insertions(+), 3 deletions(-)
+I think there is some overlap here with the idea of aliases that has 
+been previously been discussed with Pierrick, Phil and Cédric: Cédric 
+even went as far as posting a series for discussion, although I can't 
+seem to find the link to it here.
 
-diff --git a/qga/commands-win32.c b/qga/commands-win32.c
-index 2bf5581aaa..2e046dfd85 100644
---- a/qga/commands-win32.c
-+++ b/qga/commands-win32.c
-@@ -28,6 +28,7 @@
- #include <wtsapi32.h>
- #include <wininet.h>
- #include <pdh.h>
-+#include <wbemidl.h>
- 
- #include "guest-agent-core.h"
- #include "vss-win32.h"
-@@ -2252,6 +2253,8 @@ static char *ga_get_current_arch(void)
-     return result;
- }
- 
-+static void populate_security_info(GuestOSInfo *osinfo);
-+
- GuestOSInfo *qmp_guest_get_osinfo(Error **errp)
- {
-     Error *local_err = NULL;
-@@ -2289,6 +2292,8 @@ GuestOSInfo *qmp_guest_get_osinfo(Error **errp)
-     info->variant = g_strdup(server ? "server" : "client");
-     info->variant_id = g_strdup(server ? "server" : "client");
- 
-+    populate_security_info(info);
-+
-     return info;
- }
- 
-@@ -2764,3 +2769,435 @@ GuestNetworkRouteList *qmp_guest_network_get_route(Error **errp)
-     g_hash_table_destroy(interface_metric_cache);
-     return head;
- }
-+
-+/*
-+ * WMI GUIDs
-+ */
-+static const GUID qga_CLSID_WbemLocator = {
-+    0x4590f811, 0x1d3a, 0x11d0,
-+    {0x89, 0x1f, 0x00, 0xaa, 0x00, 0x4b, 0x2e, 0x24}
-+};
-+static const GUID qga_IID_IWbemLocator = {
-+    0xdc12a687, 0x737f, 0x11cf,
-+    {0x88, 0x4d, 0x00, 0xaa, 0x00, 0x4b, 0x2e, 0x24}
-+};
-+
-+static IWbemServices *wmi_connect_to_namespace(const wchar_t *namespace_path,
-+                                               Error **errp)
-+{
-+    HRESULT hr;
-+    IWbemLocator *locator = NULL;
-+    IWbemServices *services = NULL;
-+    BSTR bstr_ns = SysAllocString(namespace_path);
-+
-+    if (!bstr_ns) {
-+        error_setg(errp, "failed to allocate WMI namespace string");
-+        return NULL;
-+    }
-+
-+    hr = CoCreateInstance(&qga_CLSID_WbemLocator, NULL, CLSCTX_INPROC_SERVER,
-+                          &qga_IID_IWbemLocator, (LPVOID *)&locator);
-+    if (FAILED(hr)) {
-+        error_setg_win32(errp, hr, "failed to create IWbemLocator");
-+        goto out;
-+    }
-+
-+    hr = locator->lpVtbl->ConnectServer(locator, bstr_ns, NULL, NULL, NULL,
-+                                        0, NULL, NULL, &services);
-+    if (FAILED(hr)) {
-+        error_setg_win32(errp, hr, "failed to connect to WMI namespace");
-+        goto out;
-+    }
-+
-+    hr = CoSetProxyBlanket((IUnknown *)services,
-+                           RPC_C_AUTHN_WINNT, RPC_C_AUTHZ_NONE, NULL,
-+                           RPC_C_AUTHN_LEVEL_CALL,
-+                           RPC_C_IMP_LEVEL_IMPERSONATE,
-+                           NULL, EOAC_NONE);
-+    if (FAILED(hr)) {
-+        error_setg_win32(errp, hr, "failed to set WMI proxy blanket");
-+        services->lpVtbl->Release(services);
-+        services = NULL;
-+    }
-+
-+out:
-+    SysFreeString(bstr_ns);
-+    if (locator) {
-+        locator->lpVtbl->Release(locator);
-+    }
-+    return services;
-+}
-+
-+static IEnumWbemClassObject *wmi_exec_query(IWbemServices *services,
-+                                            const wchar_t *query,
-+                                            Error **errp)
-+{
-+    HRESULT hr;
-+    IEnumWbemClassObject *enumerator = NULL;
-+    BSTR bstr_wql = SysAllocString(L"WQL");
-+    BSTR bstr_query = SysAllocString(query);
-+
-+    if (!bstr_wql || !bstr_query) {
-+        error_setg(errp, "failed to allocate WMI query strings");
-+        goto out;
-+    }
-+
-+    hr = services->lpVtbl->ExecQuery(services, bstr_wql, bstr_query,
-+                                     WBEM_FLAG_RETURN_IMMEDIATELY |
-+                                     WBEM_FLAG_FORWARD_ONLY,
-+                                     NULL, &enumerator);
-+    if (FAILED(hr)) {
-+        error_setg_win32(errp, hr, "WMI query failed");
-+    }
-+
-+out:
-+    SysFreeString(bstr_wql);
-+    SysFreeString(bstr_query);
-+    return enumerator;
-+}
-+
-+static HRESULT wmi_get_property(IWbemClassObject *obj, const wchar_t *name,
-+                                VARIANT *var)
-+{
-+    return obj->lpVtbl->Get(obj, name, 0, var, NULL, NULL);
-+}
-+
-+/* Read a WMI integer property (VT_I4 or VT_UI4). */
-+static bool wmi_get_int_property(IWbemClassObject *obj,
-+                                 const wchar_t *name,
-+                                 int64_t *out)
-+{
-+    VARIANT var;
-+    bool ret = false;
-+
-+    VariantInit(&var);
-+    if (SUCCEEDED(wmi_get_property(obj, name, &var))) {
-+        if (V_VT(&var) == VT_I4) {
-+            *out = V_I4(&var);
-+            ret = true;
-+        } else if (V_VT(&var) == VT_UI4) {
-+            *out = V_UI4(&var);
-+            ret = true;
-+        }
-+    }
-+    VariantClear(&var);
-+    return ret;
-+}
-+
-+/* Read an integer SAFEARRAY WMI property into a QAPI intList. */
-+static bool wmi_safearray_to_int_list(IWbemClassObject *obj,
-+                                      const wchar_t *prop_name,
-+                                      intList **list)
-+{
-+    VARIANT var;
-+    HRESULT hr;
-+    LONG lb, ub, i;
-+    uint32_t *data = NULL;
-+
-+    VariantInit(&var);
-+    hr = wmi_get_property(obj, prop_name, &var);
-+    if (FAILED(hr) || V_VT(&var) == VT_NULL) {
-+        VariantClear(&var);
-+        return false;
-+    }
-+
-+    if (!(V_VT(&var) & VT_ARRAY)) {
-+        VariantClear(&var);
-+        return false;
-+    }
-+
-+    SAFEARRAY *sa = V_ARRAY(&var);
-+    if (FAILED(SafeArrayGetLBound(sa, 1, &lb)) ||
-+        FAILED(SafeArrayGetUBound(sa, 1, &ub))) {
-+        VariantClear(&var);
-+        return false;
-+    }
-+
-+    if (FAILED(SafeArrayAccessData(sa, (void **)&data))) {
-+        VariantClear(&var);
-+        return false;
-+    }
-+
-+    intList **tail = list;
-+    for (i = 0; i <= ub - lb; i++) {
-+        QAPI_LIST_APPEND(tail, (int64_t)data[i]);
-+    }
-+
-+    SafeArrayUnaccessData(sa);
-+    VariantClear(&var);
-+    return true;
-+}
-+
-+/*
-+ * Query Win32_DeviceGuard WMI class for VBS and related properties.
-+ */
-+static void get_device_guard_info(GuestSecurityInfoWindows *info,
-+                                  Error **errp)
-+{
-+    Error *local_err = NULL;
-+    IWbemServices *services = NULL;
-+    IEnumWbemClassObject *enumerator = NULL;
-+    IWbemClassObject *obj = NULL;
-+    ULONG count = 0;
-+    HRESULT hr;
-+    int64_t val;
-+
-+    services = wmi_connect_to_namespace(
-+        L"ROOT\\Microsoft\\Windows\\DeviceGuard", &local_err);
-+    if (!services) {
-+        error_propagate(errp, local_err);
-+        return;
-+    }
-+
-+    enumerator = wmi_exec_query(services,
-+        L"SELECT * FROM Win32_DeviceGuard", &local_err);
-+    if (!enumerator) {
-+        error_propagate(errp, local_err);
-+        goto out;
-+    }
-+
-+    hr = enumerator->lpVtbl->Next(enumerator, WBEM_INFINITE, 1,
-+                                   &obj, &count);
-+    if (FAILED(hr)) {
-+        error_setg_win32(errp, hr, "failed to enumerate Win32_DeviceGuard");
-+        goto out;
-+    }
-+    if (count == 0) {
-+        error_setg(errp, "no Win32_DeviceGuard instance found");
-+        goto out;
-+    }
-+
-+    if (wmi_get_int_property(obj, L"VirtualizationBasedSecurityStatus",
-+                             &val)) {
-+        info->has_vbs_status = true;
-+        info->vbs_status = val;
-+    }
-+
-+    if (wmi_get_int_property(obj, L"CodeIntegrityPolicyEnforcementStatus",
-+                             &val)) {
-+        info->has_code_integrity_policy_enforcement_status = true;
-+        info->code_integrity_policy_enforcement_status = val;
-+    }
-+
-+    if (wmi_get_int_property(obj,
-+                             L"UsermodeCodeIntegrityPolicyEnforcementStatus",
-+                             &val)) {
-+        info->has_usr_cfg_code_integrity_policy_enforcement_status = true;
-+        info->usr_cfg_code_integrity_policy_enforcement_status = val;
-+    }
-+
-+    if (wmi_safearray_to_int_list(obj, L"AvailableSecurityProperties",
-+                                  &info->available_security_properties)) {
-+        info->has_available_security_properties = true;
-+    }
-+
-+    if (wmi_safearray_to_int_list(obj, L"RequiredSecurityProperties",
-+                                  &info->required_security_properties)) {
-+        info->has_required_security_properties = true;
-+    }
-+
-+    if (wmi_safearray_to_int_list(obj, L"SecurityServicesConfigured",
-+                                  &info->security_services_configured)) {
-+        info->has_security_services_configured = true;
-+    }
-+
-+    if (wmi_safearray_to_int_list(obj, L"SecurityServicesRunning",
-+                                  &info->security_services_running)) {
-+        info->has_security_services_running = true;
-+    }
-+
-+    obj->lpVtbl->Release(obj);
-+    obj = NULL;
-+
-+    /* Drain remaining results */
-+    while (true) {
-+        hr = enumerator->lpVtbl->Next(enumerator, WBEM_INFINITE, 1,
-+                                      &obj, &count);
-+        if (FAILED(hr) || count == 0) {
-+            break;
-+        }
-+        obj->lpVtbl->Release(obj);
-+        obj = NULL;
-+    }
-+
-+out:
-+    if (obj) {
-+        obj->lpVtbl->Release(obj);
-+    }
-+    if (enumerator) {
-+        enumerator->lpVtbl->Release(enumerator);
-+    }
-+    if (services) {
-+        services->lpVtbl->Release(services);
-+    }
-+}
-+
-+#define EFI_GLOBAL_VARIABLE_GUID \
-+    "{8be4df61-93ca-11d2-aa0d-00e098032b8c}"
-+
-+/*
-+ * Read a single-byte UEFI variable.  Returns true on success and
-+ * stores the value in *out.  Returns false on failure.
-+ */
-+static bool read_efi_var(const char *name, BYTE *out)
-+{
-+    DWORD ret = GetFirmwareEnvironmentVariableA(
-+        name, EFI_GLOBAL_VARIABLE_GUID, out, sizeof(*out));
-+    return ret != 0;
-+}
-+
-+/*
-+ * Read UEFI Secure Boot variables.  Returns NULL on legacy BIOS
-+ * systems or when the information is unavailable.
-+ */
-+static GuestSecuritySecureBootInfo *get_secure_boot_info(void)
-+{
-+    Error *local_err = NULL;
-+    GuestSecuritySecureBootInfo *sb;
-+    BYTE value = 0;
-+
-+    acquire_privilege(SE_SYSTEM_ENVIRONMENT_NAME, &local_err);
-+    if (local_err) {
-+        g_warning("SecureBoot privilege failed: %s",
-+                  error_get_pretty(local_err));
-+        error_free(local_err);
-+        return NULL;
-+    }
-+
-+    if (!read_efi_var("SecureBoot", &value)) {
-+        DWORD err = GetLastError();
-+        if (err == ERROR_INVALID_FUNCTION) {
-+            return NULL;
-+        }
-+        if (err == ERROR_ENVVAR_NOT_FOUND) {
-+            sb = g_new0(GuestSecuritySecureBootInfo, 1);
-+            sb->enabled = false;
-+            return sb;
-+        }
-+        g_warning("failed to read SecureBoot UEFI variable: 0x%lx", err);
-+        return NULL;
-+    }
-+
-+    sb = g_new0(GuestSecuritySecureBootInfo, 1);
-+    sb->enabled = (value == 1);
-+
-+    if (read_efi_var("SetupMode", &value)) {
-+        sb->has_setup_mode = true;
-+        sb->setup_mode = (value == 1);
-+    }
-+
-+    if (read_efi_var("AuditMode", &value)) {
-+        sb->has_audit_mode = true;
-+        sb->audit_mode = (value == 1);
-+    }
-+
-+    if (read_efi_var("DeployedMode", &value)) {
-+        sb->has_deployed_mode = true;
-+        sb->deployed_mode = (value == 1);
-+    }
-+
-+    return sb;
-+}
-+
-+/*
-+ * Query Win32_Tpm WMI class for TPM presence and version.
-+ * Returns a GuestSecurityTPMInfo on success, or NULL if no TPM
-+ * is found or the namespace is unavailable.
-+ */
-+static GuestSecurityTPMInfo *get_tpm_info(void)
-+{
-+    Error *local_err = NULL;
-+    IWbemServices *services = NULL;
-+    IEnumWbemClassObject *enumerator = NULL;
-+    IWbemClassObject *obj = NULL;
-+    ULONG count = 0;
-+    HRESULT hr;
-+    VARIANT var;
-+    GuestSecurityTPMInfo *tpm = NULL;
-+
-+    services = wmi_connect_to_namespace(
-+        L"ROOT\\CIMV2\\Security\\MicrosoftTpm", &local_err);
-+    if (!services) {
-+        error_free(local_err);
-+        return NULL;
-+    }
-+
-+    enumerator = wmi_exec_query(services,
-+        L"SELECT * FROM Win32_Tpm", &local_err);
-+    if (!enumerator) {
-+        error_free(local_err);
-+        goto out;
-+    }
-+
-+    hr = enumerator->lpVtbl->Next(enumerator, WBEM_INFINITE, 1,
-+                                   &obj, &count);
-+    if (FAILED(hr) || count == 0) {
-+        goto out;
-+    }
-+
-+    tpm = g_new0(GuestSecurityTPMInfo, 1);
-+
-+    /* SpecVersion is "major.minor, revision, errata" e.g. "2.0, 0, 1.59" */
-+    VariantInit(&var);
-+    if (SUCCEEDED(wmi_get_property(obj, L"SpecVersion", &var)) &&
-+        V_VT(&var) == VT_BSTR && V_BSTR(&var)) {
-+        g_autofree char *version =
-+            g_utf16_to_utf8(V_BSTR(&var), -1, NULL, NULL, NULL);
-+        if (version) {
-+            char *dot = strchr(version, '.');
-+            if (dot) {
-+                *dot = '\0';
-+            }
-+            tpm->major_version = g_ascii_strtoll(version, NULL, 10);
-+        }
-+    }
-+    VariantClear(&var);
-+
-+    obj->lpVtbl->Release(obj);
-+    obj = NULL;
-+
-+    /* Drain remaining results */
-+    while (true) {
-+        hr = enumerator->lpVtbl->Next(enumerator, WBEM_INFINITE, 1,
-+                                      &obj, &count);
-+        if (FAILED(hr) || count == 0) {
-+            break;
-+        }
-+        obj->lpVtbl->Release(obj);
-+        obj = NULL;
-+    }
-+
-+out:
-+    if (obj) {
-+        obj->lpVtbl->Release(obj);
-+    }
-+    if (enumerator) {
-+        enumerator->lpVtbl->Release(enumerator);
-+    }
-+    if (services) {
-+        services->lpVtbl->Release(services);
-+    }
-+    return tpm;
-+}
-+
-+static void populate_security_info(GuestOSInfo *osinfo)
-+{
-+    Error *local_err = NULL;
-+    GuestSecurityInfo *info = g_new0(GuestSecurityInfo, 1);
-+
-+    info->os = g_new0(GuestSecurityInfoOs, 1);
-+    info->os->type = GUEST_SECURITY_INFO_TYPE_WINDOWS;
-+
-+    get_device_guard_info(&info->os->u.windows, &local_err);
-+    if (local_err) {
-+        g_warning("DeviceGuard query failed: %s",
-+                  error_get_pretty(local_err));
-+        error_free(local_err);
-+        local_err = NULL;
-+    }
-+
-+    info->secure_boot = get_secure_boot_info();
-+    info->tpm = get_tpm_info();
-+
-+    osinfo->security = info;
-+}
-diff --git a/qga/meson.build b/qga/meson.build
-index 5cc43b87df..f5706439ac 100644
---- a/qga/meson.build
-+++ b/qga/meson.build
-@@ -100,9 +100,9 @@ if host_os == 'freebsd'
- endif
- if host_os == 'windows'
-   qga_libs += ['-lws2_32', '-lwinmm', '-lpowrprof', '-lwtsapi32', '-lwininet', '-liphlpapi', '-lnetapi32',
--               '-lsetupapi', '-lcfgmgr32', '-luserenv', '-lpdh' ]
-+               '-lsetupapi', '-lcfgmgr32', '-luserenv', '-lpdh', '-lole32', '-loleaut32' ]
-   if have_qga_vss
--    qga_libs += ['-lole32', '-loleaut32', '-lshlwapi', '-Wl,--enable-stdcall-fixup']
-+    qga_libs += ['-lshlwapi', '-Wl,--enable-stdcall-fixup']
-     subdir('vss-win32')
-   endif
- endif
-diff --git a/qga/qapi-schema.json b/qga/qapi-schema.json
-index de42dfe77d..1228f62b72 100644
---- a/qga/qapi-schema.json
-+++ b/qga/qapi-schema.json
-@@ -1444,6 +1444,10 @@
- #     * POSIX: as defined by os-release(5)
- #     * Windows: contains string "server" or "client"
- #
-+# @security: Security features status.  Currently populated on Windows
-+#     guests only, with individual features reported when available
-+#     (since 12.0).
-+#
- # .. note:: On POSIX systems the fields @id, @name, @pretty-name,
- #    @version, @version-id, @variant and @variant-id follow the
- #    definition specified in os-release(5).  Refer to the manual page
-@@ -1462,7 +1466,8 @@
-       '*kernel-release': 'str', '*kernel-version': 'str',
-       '*machine': 'str', '*id': 'str', '*name': 'str',
-       '*pretty-name': 'str', '*version': 'str', '*version-id': 'str',
--      '*variant': 'str', '*variant-id': 'str' } }
-+      '*variant': 'str', '*variant-id': 'str',
-+      '*security': 'GuestSecurityInfo' } }
- 
- ##
- # @guest-get-osinfo:
-@@ -1892,3 +1897,131 @@
-   'returns': ['GuestNetworkRoute'],
-   'if': { 'any': ['CONFIG_LINUX', 'CONFIG_WIN32', 'CONFIG_FREEBSD'] }
- }
-+
-+##
-+# @GuestSecurityInfoWindows:
-+#
-+# Windows-specific security features from the Win32_DeviceGuard
-+# WMI class.  All values are raw integers as provided by the
-+# Windows API.  See
-+# https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-virtualization-based-protection-of-code-integrity
-+# for the meaning of each value.
-+#
-+# @vbs-status: Whether VBS is enabled and running.
-+#
-+# @available-security-properties: Relevant security properties
-+#     available for VBS and memory integrity.
-+#
-+# @code-integrity-policy-enforcement-status: Code integrity
-+#     policy enforcement status.
-+#
-+# @required-security-properties: Security properties required
-+#     to enable VBS.
-+#
-+# @security-services-configured: Whether Credential Guard or
-+#     memory integrity is configured.
-+#
-+# @security-services-running: Whether Credential Guard or
-+#     memory integrity is running.
-+#
-+# @usr-cfg-code-integrity-policy-enforcement-status: User-mode
-+#     code integrity policy enforcement status.
-+#
-+# Since: 12.0
-+##
-+{ 'struct': 'GuestSecurityInfoWindows',
-+  'data': {
-+      '*vbs-status': 'int',
-+      '*available-security-properties': ['int'],
-+      '*code-integrity-policy-enforcement-status': 'int',
-+      '*required-security-properties': ['int'],
-+      '*security-services-configured': ['int'],
-+      '*security-services-running': ['int'],
-+      '*usr-cfg-code-integrity-policy-enforcement-status': 'int' } }
-+
-+##
-+# @GuestSecurityInfoType:
-+#
-+# Guest operating system type for security info.
-+#
-+# @windows: Microsoft Windows
-+#
-+# Since: 12.0
-+##
-+{ 'enum': 'GuestSecurityInfoType',
-+  'data': ['windows'] }
-+
-+##
-+# @GuestSecurityInfoOs:
-+#
-+# OS-specific security information.
-+#
-+# @type: guest operating system type
-+#
-+# Since: 12.0
-+##
-+{ 'union': 'GuestSecurityInfoOs',
-+  'base': { 'type': 'GuestSecurityInfoType' },
-+  'discriminator': 'type',
-+  'data': {
-+      'windows': 'GuestSecurityInfoWindows' } }
-+
-+##
-+# @GuestSecurityTPMInfo:
-+#
-+# TPM device information.  The presence of this struct indicates
-+# that a TPM device exists on the guest.
-+#
-+# @major-version: TPM specification major version (e.g. 1 or 2)
-+#
-+# Since: 12.0
-+##
-+{ 'struct': 'GuestSecurityTPMInfo',
-+  'data': {
-+      'major-version': 'int' } }
-+
-+##
-+# @GuestSecuritySecureBootInfo:
-+#
-+# UEFI Secure Boot information.  The presence of this struct
-+# indicates that the guest supports UEFI Secure Boot.
-+#
-+# @enabled: Whether Secure Boot is currently enabled
-+#
-+# @audit-mode: Whether Secure Boot is in audit mode
-+#
-+# @deployed-mode: Whether Secure Boot is in deployed mode
-+#
-+# @setup-mode: Whether Secure Boot is in setup mode
-+#
-+# Since: 12.0
-+##
-+{ 'struct': 'GuestSecuritySecureBootInfo',
-+  'data': {
-+      'enabled': 'bool',
-+      '*audit-mode': 'bool',
-+      '*deployed-mode': 'bool',
-+      '*setup-mode': 'bool' } }
-+
-+##
-+# @GuestSecurityInfo:
-+#
-+# Guest security features status.  Fields are optional; a missing
-+# field means the information is not available on this guest OS.
-+#
-+# @tpm: TPM device information.  Absent if no TPM is present
-+#     or the information is unavailable.
-+#
-+# @secure-boot: UEFI Secure Boot information.  Absent on
-+#     legacy BIOS systems or if unavailable.
-+#
-+# @os: OS-specific security information.  Windows guests report the OS
-+#     type even when Device Guard information is unavailable.
-+#
-+# Since: 12.0
-+##
-+{ 'struct': 'GuestSecurityInfo',
-+  'data': {
-+      '*tpm': 'GuestSecurityTPMInfo',
-+      '*secure-boot': 'GuestSecuritySecureBootInfo',
-+      '*os': 'GuestSecurityInfoOs' } }
+ From previous discussions (details to be finalised), I would envisage 
+it would look something like this:
 
-base-commit: 096b0687e608d8b29fb16768af27c46bb4a44da1
--- 
-2.55.0
+- A new /alias (or /aliases) node at the root of the QOM tree.
+
+- QOM children of /alias are QOM link properties where the name is set
+   to the device id specified on the command line, and the value is the
+   target device.
+
+- Internal devices can assigned an id/alias using qdev_set_id() before
+   realize. This can also allow referencing in-built devices via their
+   id on the command line.
+
+- Add an object_resolve_alias() or similar function that returns the
+   target Object from the id. This can allow for alias lookups to replace
+   some globals e.g. isa_pic.
+
+Obviously this depends upon having unique device ids which is why I 
+figured it was worth mentioning here :)
+
+> Here's the one in hw/arm/virt.c:
+> 
+>      dev = qdev_new(TYPE_PLATFORM_BUS_DEVICE);
+>      dev->id = g_strdup(TYPE_PLATFORM_BUS_DEVICE);
+> 
+> Again no leak, because dev->id is still null.
+> 
+> However, if the user picks the same ID somehow, we again get two devices
+> with the same ID:
+> 
+>      $ qemu-system-aarch64 -nodefaults -display none -S -M virt -monitor stdio -device edu,id=platform-bus-device
+>      QEMU 11.2.50 monitor - type 'help' for more information
+>      (qemu) info qtree
+>      bus: main-system-bus
+>        type System
+> --->  dev: platform-bus-device, id "platform-bus-device"
+>          gpio-out "sysbus-irq" 64
+>          num_irqs = 64 (0x40)
+>          mmio_size = 33554432 (0x2000000)
+>          mmio ffffffffffffffff/0000000002000000
+>        [...]
+>        dev: gpex-pcihost, id ""
+>          [...]
+>          bus: pcie.0
+>            type PCIE
+> --->      dev: edu, id "platform-bus-device"
+>              addr = 01.0
+>              [...]
+>            [...]
+>        [...]
+> 
+> Another one in hw/arm/npcm8xx.c:
+> 
+>      for (i = 0; i < ARRAY_SIZE(s->smbus); i++) {
+>          object_initialize_child(obj, "smbus[*]", &s->smbus[i],
+>                                  TYPE_NPCM7XX_SMBUS);
+>          DEVICE(&s->smbus[i])->id = g_strdup_printf("smbus[%d]", i);
+>      }
+> 
+> Likewise.
+> 
+> And another one in hw/loongarch/virt.c:
+> 
+>      dev = qdev_new(TYPE_PLATFORM_BUS_DEVICE);
+>      dev->id = g_strdup(TYPE_PLATFORM_BUS_DEVICE);
+> 
+> Likewise.
+> 
+> And another one in hw/pci-host/astro.c:
+> 
+>      dev = qdev_new(TYPE_ELROY_PCI_HOST_BRIDGE);
+>      dev->id = g_strdup_printf("elroy%d", num);
+> 
+> Likewise.
+> 
+> And another one in hw/ppc/e500.c:
+> 
+>      dev = qdev_new(TYPE_PLATFORM_BUS_DEVICE);
+>      dev->id = g_strdup(TYPE_PLATFORM_BUS_DEVICE);
+> 
+> Likewise.
+> 
+> And another one in hw/riscv/device-common.c:
+> 
+>      dev = qdev_new(TYPE_PLATFORM_BUS_DEVICE);
+>      dev->id = g_strdup(TYPE_PLATFORM_BUS_DEVICE);
+> 
+> Likewise.
+> 
+> And another two in hw/sh4/sh7750.c:
+> 
+>      dev = qdev_new(TYPE_SH_SERIAL);
+>      dev->id = g_strdup("sci");
+>      [...]
+>      dev = qdev_new(TYPE_SH_SERIAL);
+>      dev->id = g_strdup("scif");
+> 
+> Likewise.
+> 
+> And another one in hw/ppc/spapr_vio.c:
+> 
+>      if (!dev->qdev.id) {
+>          id = spapr_vio_get_dev_name(DEVICE(dev));
+>          dev->qdev.id = id;
+>      }
+> 
+> No leak, because of the guard.
+> 
+> And another one in hw/s390x/s390-pci-bus.c:
+> 
+>          if (!dev->id) {
+>              /* In the case the PCI device does not define an id */
+>              /* we generate one based on the PCI address         */
+>              dev->id = g_strdup_printf("auto_%02x:%02x.%01x",
+>                                        pci_dev_bus_num(pdev),
+>                                        PCI_SLOT(pdev->devfn),
+>                                        PCI_FUNC(pdev->devfn));
+>          }
+
+This one looks odd...
+
+> Likewise.
+> 
+> And another one in hw/riscv/riscv-iommu-pci.c:
+> 
+>      /* Set device id for trace / debug */
+>      DEVICE(iommu)->id = g_strdup_printf("%02x:%02x.%01x",
+>          pci_dev_bus_num(dev), PCI_SLOT(dev->devfn), PCI_FUNC(dev->devfn));
+
+and also this one. It feels like something is either logging or 
+generating a trace event which displays id to identify the device, which 
+probably isn't right - possibly it should be using a bus-related path or 
+QOM path instead?
+
+> I think s->iommu.parent_obj.id is still null here, so no leak, only name
+> space intrusion.
+> 
+> Thoughts?
+
+
+ATB,
+
+Mark.
 
 
