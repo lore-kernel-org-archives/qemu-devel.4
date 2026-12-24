@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 452EB606A31A
-	for <qemu-devel@archiver.kernel.org>; Thu, 24 Dec 2026 16:26:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ABDF606A31A
+	for <qemu-devel@archiver.kernel.org>; Thu, 24 Dec 2026 16:26:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=WKqoULFe
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=BucFQ3v5
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgldX-0004Nq-UU; Thu, 24 Dec 2026 11:25:51 -0500
+	id 1xgldM-0004L8-Dp; Thu, 24 Dec 2026 11:25:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgldW-0004NX-L1
- for qemu-devel@nongnu.org; Thu, 24 Dec 2026 11:25:50 -0500
-Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgldL-0004Kk-7I
+ for qemu-devel@nongnu.org; Thu, 24 Dec 2026 11:25:39 -0500
+Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgldV-0004FR-1d
- for qemu-devel@nongnu.org; Thu, 24 Dec 2026 11:25:50 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xgldJ-0002ML-Kz
+ for qemu-devel@nongnu.org; Thu, 24 Dec 2026 11:25:38 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798129547; bh=22jJhYdK1X4Nl/t1fbihW2b6KzqnmYAhhje2/m2QQ/M=;
+ t=1798129536; bh=DuZV+VSlCP5kZ6SjvPSt9z0ak9/2smXHpv0yA/hsMYA=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=WKqoULFe/dqxla3FFTGfeqbG73rtYEp4bcfe1jsmMXvBDO/c2b9MRV2BSlE+CYAXy
- 8YckEoPmsF+E/CpDv6f9eMyoEKoG139IxrId8athlJdZl0xgzLSKkshCqGTPtCdQ/8
- Xw8oUgkoY0HIJKvbK+vaQ+vuNvPRvzWVAVf2EZ6Y=
-Received: by be1-7.in.mailobj.net [192.168.91.17] with ESMTP
+ b=BucFQ3v5AOdfWcpFMwz+s063wP8YJSsaAMQAFtQcmirfWJQPd6NhzaC4S1ObkoUCB
+ ljSzQXOAwwWtcNnp/SGkFa93hDKUmwFqlnimmkxRtQFHCQBSmZf/bjYf9ApUTSujk3
+ pTDNsST9x93V3Qptlq11SwB2USR1EDfcyODsj0qY=
+Received: by be1-5.in.mailobj.net [192.168.91.15] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Thu, 24 Dec 2026 17:25:47 +0100 (CET)
-X-EA-Auth: pTZ7yatXYE8myDNN+gIPVXqos5wNGkrezphnFkUo0QJbmY2H05r06+2mqF/nrNh3c/vERF5i58CD7cHy5CsvYXKM3m9aKQga
+ Thu, 24 Dec 2026 17:25:36 +0100 (CET)
+X-EA-Auth: RmyBk4y9Ef8PmIO0I0fsYaeabNw7efOUjNFm8wGzU447sB+oKzznZD+h5i2p6Ub7WDH4N6JyOz7QIlI5lV0KrYSk3U2/UsSA
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 13/14] tests/functional: Remove shebang from qemu_test/ports.py
-Date: Thu, 24 Dec 2026 17:24:52 +0100
-Message-ID: <20261224162454.29493-14-philmd@mailo.com>
+Subject: [PULL 10/14] fpu: Use CLAMP() in exp_scalbn()
+Date: Thu, 24 Dec 2026 17:24:49 +0100
+Message-ID: <20261224162454.29493-11-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261224162454.29493-1-philmd@mailo.com>
 References: <20261224162454.29493-1-philmd@mailo.com>
@@ -40,7 +40,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.11; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -69,27 +69,47 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 
-The file is a module which is only imported: it is not executable
-and uses relative imports. It is the only one in qemu_test/ with a
-shebang, remove it to unify qemu_test/.
+The following macro calls are exactly equivalent to GLib CLAMP()
+macro when low <= high, and for no other bounds:
+
+  - MIN(MAX(x, low), high)
+  - MAX(MIN(x, high), low)
+
+Here this is the case because SCALBN_EXP_MIN <= SCALBN_EXP_MAX.
+Prefer CLAMP for clarity. Convert using the following coccinelle
+spatch script:
+
+    @@
+    expression v, low, high;
+    @@
+    (
+    - MIN(MAX(v, low), high)
+    + CLAMP(v, low, high)
+    |
+    - MAX(MIN(v, high), low)
+    + CLAMP(v, low, high)
+    )
 
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-Reviewed-by: Daniel P. Berrangé <berrange@redhat.com>
-Message-Id: <20261211001307.4006-1-philmd@oss.qualcomm.com>
+Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
+Message-ID: <20261207105836.99185-2-philmd@oss.qualcomm.com>
 ---
- tests/functional/qemu_test/ports.py | 2 --
- 1 file changed, 2 deletions(-)
+ fpu/softfloat.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tests/functional/qemu_test/ports.py b/tests/functional/qemu_test/ports.py
-index 81174a615328..395527a721c4 100644
---- a/tests/functional/qemu_test/ports.py
-+++ b/tests/functional/qemu_test/ports.py
-@@ -1,5 +1,3 @@
--#!/usr/bin/env python3
--#
- # Simple functional tests for VNC functionality
- #
- # Copyright 2018, 2024 Red Hat, Inc.
+diff --git a/fpu/softfloat.c b/fpu/softfloat.c
+index bc244a44ffb0..bf22c9d4c532 100644
+--- a/fpu/softfloat.c
++++ b/fpu/softfloat.c
+@@ -612,7 +612,7 @@ static int32_t exp_scalbn(int32_t exp, int32_t scale)
+     if (sadd32_overflow(exp, scale, &exp)) {
+         exp = scale < 0 ? SCALBN_EXP_MIN : SCALBN_EXP_MAX;
+     } else {
+-        exp = MIN(MAX(exp, SCALBN_EXP_MIN), SCALBN_EXP_MAX);
++        exp = CLAMP(exp, SCALBN_EXP_MIN, SCALBN_EXP_MAX);
+     }
+     return exp;
+ }
 -- 
 2.55.0
 
