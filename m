@@ -1,117 +1,92 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13098606A31A
-	for <qemu-devel@archiver.kernel.org>; Thu, 24 Dec 2026 08:40:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F20AC606A322
+	for <qemu-devel@archiver.kernel.org>; Thu, 24 Dec 2026 09:00:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=GaX8NkMW
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LtkaJdbt
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgeMa-00041y-2t; Thu, 24 Dec 2026 03:39:52 -0500
+	id 1xgefk-00075Y-Pi; Thu, 24 Dec 2026 03:59:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <gautam@linux.ibm.com>)
- id 1xgeMY-00041g-Gf; Thu, 24 Dec 2026 03:39:50 -0500
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <gautam@linux.ibm.com>)
- id 1xgeMW-0003eN-KW; Thu, 24 Dec 2026 03:39:50 -0500
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BO5UEUX1441522; Thu, 24 Dec 2026 08:39:44 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-type:date:from:in-reply-to:message-id:mime-version
- :references:subject:to; s=pp1; bh=RqpiOUrqK0DIwE5bL10CxxQJrZTmuW
- cSo1vrN7b1SE0=; b=GaX8NkMWUYC38gaV8JF2ElCPU8CI/ixHQgY6lrmVSxwRHQ
- UTVqI75xrS5SOFVLyy2jucysT56qRVVO5SG/pG0pUEpQWoPD965tayWGoiWOkE0/
- FnwicfacYyYeWlFyUHKDuWoQJA8FxS+Ov/OX/O2No1ORDRetzqq8d/JL5A6FIcSm
- xpNMq6JktuX4l+4Me5XBb6LyI6H/I2D0BjB2LJhVO0wfqgxqrATui6Cq3UXhqHjq
- zELV0m8JN6rOzeq6jG4mEE2NIoO0z1voMSXePTops7ENX3/0VQsG3BMSGCdnyEkA
- NbZCQvRnH2A88WwCML4jVdll4lor5gH9esC9/Djw==
-Received: from ppma11.dal12v.mail.ibm.com
- (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jqeeft0vu-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Thu, 24 Dec 2026 08:39:44 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
- by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BO5YORa3366441; Thu, 24 Dec 2026 08:39:43 GMT
-Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
- by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jqw5g6228-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Thu, 24 Dec 2026 08:39:43 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com
- [10.241.53.103])
- by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6BO8dfZx4981362
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 24 Dec 2026 08:39:41 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 429DD58063;
- Thu, 24 Dec 2026 08:39:41 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id AEC795805E;
- Thu, 24 Dec 2026 08:39:37 +0000 (GMT)
-Received: from li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.ibm.com (unknown
- [9.124.211.170])
- by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTPS;
- Thu, 24 Dec 2026 08:39:37 +0000 (GMT)
-Date: Thu, 24 Dec 2026 14:09:33 +0530
-From: Gautam Menghani <gautam@linux.ibm.com>
-To: Utkarsh Verma <uverma@linux.ibm.com>
-Cc: qemu-devel@nongnu.org, qemu-ppc@nongnu.org,
- Chinmay Rath <rathc@linux.ibm.com>,
- Harsh Prateek Bora <harshpb@linux.ibm.com>,
- Amit Machhiwal <amachhiw@linux.ibm.com>,
- Nicholas Piggin <npiggin@gmail.com>, qemu-stable@nongnu.org
-Subject: Re: [PATCH v2 3/3] spapr: nested: Reject zero length buffer in
- H_GUEST_{GET, SET}_STATE
-Message-ID: <ayzaMNsN_bfO9ty8@li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.ibm.com>
-References: <20261130104850.190510-1-uverma@linux.ibm.com>
- <20261130104850.190510-4-uverma@linux.ibm.com>
+ (Exim 4.90_1) (envelope-from <iush.wrk@gmail.com>)
+ id 1xgefj-00075O-TG
+ for qemu-devel@nongnu.org; Thu, 24 Dec 2026 03:59:39 -0500
+Received: from mail-pl1-x630.google.com ([2607:f8b0:4864:20::630])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <iush.wrk@gmail.com>)
+ id 1xgefi-0003bh-1c
+ for qemu-devel@nongnu.org; Thu, 24 Dec 2026 03:59:39 -0500
+Received: by mail-pl1-x630.google.com with SMTP id
+ d9443c01a7336-2f715bcb8fcso17354355ad.0
+ for <qemu-devel@nongnu.org>; Thu, 24 Dec 2026 00:59:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798102776; x=1798707576; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=+KZo0p513xOu3edKgnRwNfnf8g3GKZVkrjFzhz97BaE=;
+ b=LtkaJdbtWzi8KqQNHuXn/bd8XasF/QVGnifO9G02Udvt/RMbwsj3qWEc5jyD04/ITn
+ J4DQ2Yhca4gzoTmADaUmhw7YOFCrvfrgwXJHl5P7wkBSHJY5D8muiSRO2+WJPg2bDK0a
+ /qpIprAsKrYQBDms7WvWCmLfnO/HZqnK9yBlY1vVjIBEXPfbZbtny8345G1sVwxqk1PK
+ vZjJTgpDJECgLk0dh2/vDc/d83ghhL09zOsUY/I2lQobn8U2Smt8I7C3S41dS6chsUlO
+ FknH2EHzXtm4n8pYJ2l3ideCPYaNeiT+l3mCEve7u0PZWC2vZwI/cN9s7muuOcMwnXcu
+ EUBA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798102776; x=1798707576;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=+KZo0p513xOu3edKgnRwNfnf8g3GKZVkrjFzhz97BaE=;
+ b=ldi1zbpUgyyw/78F8iAA/SwXU48dW6gpjc/97rSgruMzeHX8IKXfoEczLo945UHtvi
+ qKbSKaz15RkcwCueTtI2x7n8j4FSSVeWh3X6/Y9jJ5maPEcO+NswcZ2hs/omCpas1O3d
+ Zu7QfApBADJVdv5rOwPYQhlw7LSJ44L8jdF70b1uxGspuQgQejXJwaBGk7n+4s8r1VNJ
+ Sknzl+hVk8/IofafmEf2uzUWqEwIzzzSmgaXgSKKCrbz9egt57imNon5WUwqdYZMFRDd
+ DidbYUhBrt4Ltv/KhcGZCzKWHqhiyKR2Xn6Gf7axvjD9a/IOm+HZp16zQQd8LJGfYRI/
+ OTdA==
+X-Gm-Message-State: AB4q+uGD61DCyI0mB6VpdA5ggZfj/VJ42zNEnEP5+X1ZEwD9YD9JB89g
+ qplDCu2bBkG/ghahVU4T0M6WPXW6DQda3S6pnbJHRNrQOvuF0qbsvb2sivX3wQ==
+X-Gm-Gg: AZFdTZfD4KrPdL/iFkzRIyLocQH8PRpm8TrTCEILUdXsuv79SSN7EmAjS/a0Pv8zzFH
+ BsO/XpQnZ87bKL8HLHcOf5CpLepqOHXpS/FsHuIgky5J3KIY/U3lNw1REM5lKiteostQa3x7yrv
+ 7xzYcyUM0aAD9oEC8iTulbeJxo+MYOOxb55Hm1aQtnWx/Wrz5zQL7uKZtG2mulaSuMCCwNxKJEA
+ kcJFpTbxuJOZepBs1OjGC60HHk2EMGULiuxkn+/U9CARyDb2HzknSBVORmO447sAaGzYpZnLpOX
+ PCdnzgz/CNGZx3TTAfLSGtdTwA4lq4rshOlb2Jz4dzV0AsO83AjNMHTSeDgDUvYqsISEzzj/BCV
+ hOy4udG5C/lKV+3SdipoVhBJrjCBuAtqHtoUlQ7Ino1ws7jFX8SQJIIT5bSBcRWIIwsusoB3zwf
+ vx5PtVAJh6DcOh6BfFtBAGIzp4HjG+BFoxpeBQFrKOl5M8Og0uQieUxH7RdTbYfZbJFWBFiRH8D
+ T+sKx18Bj6iD/MI7J43p2PBhyenkU1RUSeAB9boLJx81LWDd637rdfuAA1lkIlCTRYssMiw6FON
+ FZr/jj0YB58rIsAmZ+YGpmxpTRP6nDUSoWXP0ldJjxnDkrQu1LV7v9FDaM1y/j53qjDkUIlRNFk
+ rW+D/UbCfT+cYHvcdeb/L2lA+/8h9Qb0RsU/U/WsWv0NR6+8seMu9W7KtfaOGAaFx9iHQ9iajiJ
+ tgo9ju1T4sCUB+qjM=
+X-Received: by 2002:a17:90b:5590:b0:3bb:7b71:4f9 with SMTP id
+ 98e67ed59e1d1-3bbbaeb5c2fmr7736955a91.2.1798102776448; 
+ Thu, 24 Dec 2026 00:59:36 -0800 (PST)
+Received: from t14.dsi.edu.net ([106.51.251.74])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b9a6a30cf5sm28385437a91.2.2026.12.24.00.59.31
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 24 Dec 2026 00:59:36 -0800 (PST)
+From: ahhyoushh <iush.wrk@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: richard.henderson@linaro.org, mark.cave-ayland@ilande.co.uk,
+ atar4qemu@gmail.com, pbonzini@redhat.com, marcandre.lureau@redhat.com,
+ berrange@redhat.com, pierrick.bouvier@oss.qualcomm.com,
+ alex.bennee@linaro.org, ahhyoushh <iush.wrk@gmail.com>
+Subject: [PATCH v2 0/2] target/sparc: Fix directed rounding in FNADD and FNHADD
+Date: Thu, 24 Dec 2026 14:29:05 +0530
+Message-ID: <20261224085907.3257824-1-iush.wrk@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130104850.190510-4-uverma@linux.ibm.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=d9NgWhjE c=1 sm=1 tr=0 ts=6b2cda50 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
- a=69wJf7TsAAAA:8 a=3sQKp07wCIk5eDviupsA:9 a=CjuIK1q_8ugA:10
- a=Fg1AiH1G6rFz08G2ETeA:22
-X-Proofpoint-ORIG-GUID: viPj-bqAoN10mXGjoqrutkROe7MFraIX
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAzMyBTYWx0ZWRfXxbYUqT7+iYMs
- UxhLePmMlLJ7Epiz0qwYHvEXhFjhWPz6+Dyr1KAfa7wGJ4t0HAF0WByLBblTnhv19nNtsDRV2kg
- eqZ13kGFw+JnyZjQc9ruHuj3vW+i3qiF2/Wh2FAd5exq6CTqmc/UWhYzokONd1AHp+vyqgNjY5V
- zcrgtomP6rwOIwU5AZp81MUe2Td4gbiWQviT7CGJqewBYb4Ellk7J/JIXn4Skuyj8rWOtQG/3+3
- SOuhix7TjEaPD0TihoZqjvxlV3EXu+iDPYW5vwU2GLIn6UB0d3Tn3qrgRVqtxDBj9UcIE0cK6bi
- a5unfwZZ7C6lfY0F/RxYDvZyqpXEZsAE4w7wm1FE9Hpxwp8gqVFFhZpt+uJfF7qBwsaWvoLvL1S
- IrE2Jdw5DzdKyVZYl3zMTCr4R3eNCz00/pMeK+OKPTe2MlMZhB7KnSRLLimbMJeXNrXaVvf6oQ4
- bwj3ujf0VUBYZUF67Pg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAzMyBTYWx0ZWRfX2NB6g3gqLWrl
- sXIdIBSEY85Pxcz+PmQGllwzjHTr1BwOrDzlfBJagzOleEMTctvtQGIf/JzNWzPFFgNAfQ/xO5F
- wJj2t/F57RpfS+moq4bfSatMg/OgH8Q=
-X-Proofpoint-GUID: 9uj2Dc47TPWvzTKyJcXV3n78IDJJ5QOu
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 spamscore=0 adultscore=0 lowpriorityscore=0 phishscore=0
- suspectscore=0 priorityscore=1501 bulkscore=0 clxscore=1011 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240033
-Received-SPF: pass client-ip=148.163.156.1; envelope-from=gautam@linux.ibm.com;
- helo=mx0a-001b2d01.pphosted.com
-X-Spam_score_int: -26
-X-Spam_score: -2.7
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::630;
+ envelope-from=iush.wrk@gmail.com; helo=mail-pl1-x630.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -124,65 +99,50 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 04:18:50PM +0530, Utkarsh Verma wrote:
-> From: Amit Machhiwal <amachhiw@linux.ibm.com>
-> 
-> PAPR requires H_GUEST_GET_STATE and H_GUEST_SET_STATE to return H_P5
-> when dataBufferSizeInBytes is 0.  QEMU does not check for it, and
-> address_space_map() returns NULL for a zero length.
-> map_and_getset_state() then jumps to out1 and calls
-> address_space_unmap() on the NULL pointer, so an L1 guest that passes
-> buflen = 0 crashes QEMU:
-> 
->   Program received signal SIGSEGV, Segmentation fault.
->   #0 address_space_unmap (buffer=0x0, len=0, ...) at system/physmem.c:3847
->   #1 map_and_getset_state (...) at hw/ppc/spapr_nested.c:1536
->   #2 h_guest_getset_state (...) at hw/ppc/spapr_nested.c:1592
-> 
-> Return H_P5 for a zero length together with the existing upper bound
-> check.  Also return directly when address_space_map() fails for any
-> other reason, as there is nothing to unmap.
-> 
-> Fixes: 64c43909b297 ("spapr: nested: Introduce H_GUEST_[GET|SET]_STATE hcalls.")
-> Cc: qemu-stable@nongnu.org
-> Signed-off-by: Amit Machhiwal <amachhiw@linux.ibm.com>
-> ---
->  hw/ppc/spapr_nested.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/hw/ppc/spapr_nested.c b/hw/ppc/spapr_nested.c
-> index b636da8dd0..ee922bb133 100644
-> --- a/hw/ppc/spapr_nested.c
-> +++ b/hw/ppc/spapr_nested.c
-> @@ -1549,7 +1549,7 @@ static target_ulong map_and_getset_state(PowerPCCPU *cpu,
->          } else {
->              rc = H_P4;
->          }
-> -        goto out1;
-> +        return rc;
->      }
->  
->      if (len != gsr->len) {
-> @@ -1582,7 +1582,7 @@ static target_ulong h_guest_getset_state(PowerPCCPU *cpu,
->      SpaprMachineStateNestedGuest *guest = NULL;
->  
->      gsr.buf = buf;
-> -    if (buflen > GSB_MAX_BUF_SIZE) {
-> +    if (buflen == 0 || buflen > GSB_MAX_BUF_SIZE) {
->          return H_P5;
->      }
->      gsr.len = buflen;
-> -- 
-> 2.55.0
 
-LGTM
-Reviewed-by: Gautam Menghani <gautam@linux.ibm.com>
+This series fixes incorrect directed rounding in the SPARC VIS3
+FNADD and FNHADD instructions in single and double precision.
+
+Changes since v1:
+- Reuse the FMA helpers for FNADD and remove the unused FNADD helpers.
+- Add a comment explaining the two negation flags and exact cancellation.
+- The test diff is unchanged.
+
+v1: https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04774.html
+
+The regression test fails on unmodified QEMU and passes with
+the fix. All 129 tests in the unit, SoftFloat and SPARC64
+Linux-user suites passed.
+
+
+ahhyoushh (2):
+  target/sparc: Fix directed rounding in FNADD and FNHADD
+  tests/tcg/sparc64: Add FNADD and FNHADD regression tests
+
+ MAINTAINERS                   |   1 +
+ meson_options.txt             |   4 +
+ scripts/meson-buildoptions.sh |   2 +
+ target/sparc/fop_helper.c     |  30 ------
+ target/sparc/helper.h         |   2 -
+ target/sparc/translate.c      |  35 ++++++-
+ tests/tcg/meson.build         |   1 +
+ tests/tcg/sparc64/fnadd.c     | 167 ++++++++++++++++++++++++++++++++++
+ tests/tcg/sparc64/meson.build |  21 +++++
+ 9 files changed, 226 insertions(+), 37 deletions(-)
+ create mode 100644 tests/tcg/sparc64/fnadd.c
+ create mode 100644 tests/tcg/sparc64/meson.build
+
+
+base-commit: 096b0687e608d8b29fb16768af27c46bb4a44da1
+-- 
+2.56.1
 
 
