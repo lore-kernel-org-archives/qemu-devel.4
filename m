@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A28D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41D47606A31F
 	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 03:56:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=5i0KJbJF
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=rq/ZBtkS
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgwNO-0002hd-5y; Thu, 24 Dec 2026 22:53:54 -0500
+	id 1xgwPE-0003vS-GP; Thu, 24 Dec 2026 22:55:48 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNJ-0002fM-8d; Thu, 24 Dec 2026 22:53:49 -0500
-Received: from canpmsgout01.his.huawei.com ([113.46.200.216])
+ id 1xgwNX-0002oX-PS; Thu, 24 Dec 2026 22:54:09 -0500
+Received: from canpmsgout02.his.huawei.com ([113.46.200.217])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNG-0002S1-4c; Thu, 24 Dec 2026 22:53:48 -0500
+ id 1xgwNM-00038q-0s; Thu, 24 Dec 2026 22:54:02 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=lwOT2DoNiMq0ISXGzyNo5SCm6NVYCIrjOk+8bsh4LMc=;
- b=5i0KJbJFus2NYgH/OAufxjlKS/KS2R7uD2OhZ7TPbIFHXDh/u69GEI+5RsuUVy78l0VT+GOVW
- lIe+yPMj72mKIJ++PEjXx3CpO3gIyIoRbeSZ2rjM10xvdgFfY6br/LGd9pEYd99HfkrHAdGdBo4
- BLWhZc/7KIPvEVSddPThBnQ=
+ bh=pLPBwM6exp1PcSF+DJP04pKug68ySt2XQZxtj3wbUKc=;
+ b=rq/ZBtkSFAcPosf1r058AB76HOCFX17tgInYgTvD1U805DQWmNz2R6fSc/FhzZkfD61WksbYW
+ TfysuqzPYjptIU9UzJgdnlWtrmQCFsenWYjGdL6D0msf/fVLpwtg6QRJuTxSEcZa+XbXQjsHGXV
+ xz8m2PeJIov+aYDtNyEefE8=
 Received: from mail.maildlp.com (unknown [172.19.163.104])
- by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jwWy84Wm9z1T4GF;
- Fri, 25 Dec 2026 11:52:00 +0800 (CST)
+ by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jwWxn4qmLzcb4X;
+ Fri, 25 Dec 2026 11:51:41 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id 0D6274057F;
- Fri, 25 Dec 2026 11:53:33 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id 2697A4057F;
+ Fri, 25 Dec 2026 11:53:42 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 25 Dec
- 2026 11:53:32 +0800
+ 2026 11:53:41 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,10 +41,9 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <farosas@suse.de>, <lvivier@redhat.com>, <qemu-arm@nongnu.org>,
  <qemu-devel@nongnu.org>, <mohamed@unpredictable.fr>, <fustini@kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v4 05/32] hw/acpi: Build PPTT rev 3 with cache IDs for MPAM
- cross-references
-Date: Fri, 25 Dec 2026 11:53:22 +0800
-Message-ID: <20261225035349.2810321-6-ruanjinjie@huawei.com>
+Subject: [PATCH v4 22/32] hw/acpi: Add the MPAM ACPI table
+Date: Fri, 25 Dec 2026 11:53:39 +0800
+Message-ID: <20261225035349.2810321-23-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261225035349.2810321-1-ruanjinjie@huawei.com>
 References: <20261225035349.2810321-1-ruanjinjie@huawei.com>
@@ -54,8 +53,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.216;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout01.his.huawei.com
+Received-SPF: pass client-ip=113.46.200.217;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout02.his.huawei.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
@@ -77,167 +76,258 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The MPAM ACPI table points at cache MSCs via a cache_reference that
-is resolved against a PPTT cache node carrying a Cache ID (only
-present in PPTT revision 3, with the Cache ID valid flag).  Without
-it, cache MSCs cannot be associated with caches and are rejected.
+From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 
-Bump the PPTT to revision 3 and give every cache node an ID. The
-encoding is implementation defined, build a 32-bit ID as below:
+Add the DEN0065 MSC node builders and assemble the table when
+vms->mpam is set.
 
-  bits 31:4   index of the first CPU in the cache's topology container
-  bits 3:1    cache level
-  bit 0       set for an instruction cache
+Each node has a fixed 72-byte header plus one 24-byte resource node
+per RIS, with MAX_NRDY_USEC 100.  Interrupt entries use flags 0
+(wired, level; GSIV 0 means not present).  Memory-controller nodes
+locate their MSC by proximity domain, cache-controller nodes by PPTT
+cache id.
 
-The MPAM table builder packs its cache locators the same way, so they
-resolve to the matching PPTT node.
+Walk the QOM tree for the board-created MSCs and emit each as a
+memory-controller or cache-controller node with its MMIO base, wired
+interrupt GSIVs and per-RIS locators.  Per-node instances scope their
+locator to their own NUMA node, single-MSC instances span every memory
+node, and cache nodes carry the PPTT-referencing cache id.
 
-Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
-v3:
-- Put the first CPU of the topology container in the high bits and
-  the cache level and an instruction-cache flag in the low bits.
+v2:
+- Set the author to Jonathan Cameron, as the patch is split and
+  reworked from his RFC; drop his Reviewed-by accordingly.
 ---
- hw/acpi/aml-build.c         | 30 +++++++++++++++++++++---------
- include/hw/acpi/aml-build.h | 10 ++++++++++
- 2 files changed, 31 insertions(+), 9 deletions(-)
+ hw/arm/virt-acpi-build.c | 194 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 194 insertions(+)
 
-diff --git a/hw/acpi/aml-build.c b/hw/acpi/aml-build.c
-index 990abc64cd..028b92dca3 100644
---- a/hw/acpi/aml-build.c
-+++ b/hw/acpi/aml-build.c
-@@ -2185,16 +2185,16 @@ void build_spcr(GArray *table_data, BIOSLinker *linker,
-  * 5.2.29.2 Cache Type Structure (Type 1)
-  */
- static void build_cache_nodes(GArray *tbl, CPUCoreCaches *cache,
--                              uint32_t next_offset)
-+                              uint32_t next_offset, uint32_t cache_id)
- {
--    const uint8_t node_length = 24;
-+    const uint8_t node_length = 28;
-     int start_len = tbl->len;
-     int val;
- 
-     build_append_byte(tbl, 1);                         /* Type 1 - cache */
-     build_append_byte(tbl, node_length);               /* Length */
-     build_append_int_noprefix(tbl, 0, 2);              /* Reserved */
--    build_append_int_noprefix(tbl, 0x7f, 4);           /* Flags */
-+    build_append_int_noprefix(tbl, 0xff, 4);           /* Flags */
-     build_append_int_noprefix(tbl, next_offset, 4);    /* Next Level of Cache */
-     build_append_int_noprefix(tbl, cache->size, 4);    /* Size */
-     build_append_int_noprefix(tbl, cache->sets, 4);    /* Number of sets */
-@@ -2213,6 +2213,7 @@ static void build_cache_nodes(GArray *tbl, CPUCoreCaches *cache,
-     }
-     build_append_byte(tbl, val);                        /* Attributes */
-     build_append_int_noprefix(tbl, cache->linesize, 2); /* Line size */
-+    build_append_int_noprefix(tbl, cache_id, 4);        /* Cache ID (v1) */
-     g_assert(tbl->len == start_len + node_length);
+diff --git a/hw/arm/virt-acpi-build.c b/hw/arm/virt-acpi-build.c
+index 5670d1eca7..89020f57f3 100644
+--- a/hw/arm/virt-acpi-build.c
++++ b/hw/arm/virt-acpi-build.c
+@@ -52,6 +52,7 @@
+ #include "hw/pci/pci_bus.h"
+ #include "hw/pci-host/gpex.h"
+ #include "hw/arm/virt.h"
++#include "hw/arm/mpam.h"
+ #include "hw/intc/arm_gicv3_its_common.h"
+ #include "hw/mem/nvdimm.h"
+ #include "hw/core/platform-bus.h"
+@@ -855,6 +856,194 @@ build_srat(GArray *table_data, BIOSLinker *linker, VirtMachineState *vms)
+     acpi_table_end(linker, &table);
  }
  
-@@ -2230,7 +2231,8 @@ static bool build_caches(GArray *table_data, uint32_t pptt_start,
-                          uint8_t level_high, /* Inclusive */
-                          uint8_t level_low,  /* Inclusive */
-                          uint32_t *data_offset,
--                         uint32_t *instr_offset)
-+                         uint32_t *instr_offset,
-+                         uint32_t base_cpu)
- {
-     uint32_t next_level_offset_data = 0, next_level_offset_instruction = 0;
-     uint32_t this_offset, next_offset = 0;
-@@ -2240,10 +2242,19 @@ static bool build_caches(GArray *table_data, uint32_t pptt_start,
-     /* Walk caches from top to bottom */
-     for (level = level_high; level >= level_low; level--) {
-         for (c = 0; c < num_caches; c++) {
-+            uint32_t cache_id;
-+
-             if (caches[c].level != level) {
-                 continue;
-             }
- 
-+            /*
-+             * MPAM cross-references caches from the MPAM table using
-+             * this id. base_cpu identifies the topology container the
-+             * cache belongs to (the id at which this call was made).
-+             */
-+            cache_id = PPTT_CACHE_ID(caches[c].type, caches[c].level, base_cpu);
-+
-             /* Assume only unified above l1 for now */
-             this_offset = table_data->len - pptt_start;
-             switch (caches[c].type) {
-@@ -2258,7 +2269,7 @@ static bool build_caches(GArray *table_data, uint32_t pptt_start,
-                 next_offset = next_level_offset_instruction;
-                 break;
-             }
--            build_cache_nodes(table_data, &caches[c], next_offset);
-+            build_cache_nodes(table_data, &caches[c], next_offset, cache_id);
-             switch (caches[c].type) {
-             case INSTRUCTION_CACHE:
-                 next_level_offset_instruction = this_offset;
-@@ -2316,7 +2327,7 @@ void build_pptt(GArray *table_data, BIOSLinker *linker, MachineState *ms,
-     uint32_t num_priv = 0;
-     bool cache_at_topo_level;
- 
--    AcpiTable table = { .sig = "PPTT", .rev = 2,
-+    AcpiTable table = { .sig = "PPTT", .rev = 3,
-                         .oem_id = oem_id, .oem_table_id = oem_table_id };
- 
-     acpi_table_begin(&table, table_data);
-@@ -2353,7 +2364,7 @@ void build_pptt(GArray *table_data, BIOSLinker *linker, MachineState *ms,
-             if (cache_at_topo_level) {
-                 build_caches(table_data, pptt_start, num_caches, caches,
-                              top_node, bottom_node, &node_data_offset,
--                             &node_instr_offset);
-+                             &node_instr_offset, n);
-                 priv_rsrc[0] = node_instr_offset;
-                 priv_rsrc[1] = node_data_offset;
-                 if (node_instr_offset || node_data_offset) {
-@@ -2384,7 +2395,8 @@ void build_pptt(GArray *table_data, BIOSLinker *linker, MachineState *ms,
-                 if (cache_at_topo_level) {
-                     build_caches(table_data, pptt_start, num_caches, caches,
-                                  top_cluster, bottom_cluster,
--                                 &cluster_data_offset, &cluster_instr_offset);
-+                                 &cluster_data_offset, &cluster_instr_offset,
-+                                 n);
-                     priv_rsrc[0] = cluster_instr_offset;
-                     priv_rsrc[1] = cluster_data_offset;
-                     if (cluster_instr_offset || cluster_data_offset) {
-@@ -2423,7 +2435,7 @@ void build_pptt(GArray *table_data, BIOSLinker *linker, MachineState *ms,
-             if (cache_at_topo_level) {
-                 build_caches(table_data, pptt_start, num_caches, caches,
-                              top_core, bottom_core, &core_data_offset,
--                             &core_instr_offset);
-+                             &core_instr_offset, n);
-                 priv_rsrc[0] = core_instr_offset;
-                 priv_rsrc[1] = core_data_offset;
-                 num_priv = core_instr_offset == core_data_offset ? 1 : 2;
-diff --git a/include/hw/acpi/aml-build.h b/include/hw/acpi/aml-build.h
-index eaff025d26..f1e293e2d3 100644
---- a/include/hw/acpi/aml-build.h
-+++ b/include/hw/acpi/aml-build.h
-@@ -501,6 +501,16 @@ void build_srat_acpi_generic_port(GArray *table_data, uint32_t node,
- void build_slit(GArray *table_data, BIOSLinker *linker, MachineState *ms,
-                 const char *oem_id, const char *oem_table_id);
- 
 +/*
-+ * PPTT rev 3 Cache ID (ACPI 6.5 Table 5.157): the first CPU of the
-+ * topology container in the high bits, cache level and an
-+ * instruction-cache flag in the low bits.  The MPAM table cache
-+ * locator uses the same encoding.
++ * DEN0065 4.0: an MSC node is a 72-byte fixed header plus one 24-byte
++ * resource node per RIS.  MAX_NRDY_USEC 100 is the default ready-time.
 + */
-+#define PPTT_CACHE_ID(type, level, cpu)                          \
-+    (((uint32_t)(cpu) << 4) | ((uint32_t)(level) << 1) |         \
-+     ((type) == INSTRUCTION_CACHE))
++#define MPAM_MSC_NODE_HDR_LEN    72  /* bytes */
++#define MPAM_MSC_RIS_ENTRY_LEN   24  /* bytes */
++#define MPAM_MSC_MAX_NRDY_USEC  100  /* microseconds */
++/* DEN0065 Table 12 locator types */
++#define MPAM_LOCATOR_TYPE_CACHE     0
++#define MPAM_LOCATOR_TYPE_MEMORY    1
 +
- void build_pptt(GArray *table_data, BIOSLinker *linker, MachineState *ms,
-                 const char *oem_id, const char *oem_table_id,
-                 int num_caches, CPUCoreCaches *caches);
++/*
++ * DEN0065 3.0 Table 5: interrupt flags bit0 = mode (0 level, 1 edge),
++ * bits[2:1] = type (00b wired), bit4 = affinity valid (must be 0 for an
++ * SPI).  The MSC model signals both interrupts level, so flags are 0.
++ * GSIV 0 means the interrupt is not present.
++ */
++static void build_msc_interrupt(GArray *table_data, uint32_t gsiv)
++{
++    build_append_int_noprefix(table_data, gsiv, 4);
++    build_append_int_noprefix(table_data, 0 /* wired, level */, 4);
++}
++
++/*
++ * DEN0065 MSC node: the fixed header plus one resource node per RIS.
++ * The locator type and its per-instance values are the only parts
++ * that differ between the memory-controller and cache-controller
++ * nodes.
++ */
++static void build_msc_controller(GArray *table_data, int identifier,
++                                 hwaddr base_addr, uint32_t mpam_id,
++                                 int num_ris, const uint64_t *ids,
++                                 uint8_t locator_type,
++                                 uint32_t oflow_gsiv, uint32_t err_gsiv)
++{
++    int length = MPAM_MSC_NODE_HDR_LEN + MPAM_MSC_RIS_ENTRY_LEN * num_ris;
++
++    build_append_int_noprefix(table_data, length, 2);
++    /* Interface Type */
++    build_append_int_noprefix(table_data, 0 /* MMIO */, 1);
++    /* Reserved */
++    build_append_int_noprefix(table_data, 0, 1);
++    build_append_int_noprefix(table_data, identifier, 4);
++    build_append_int_noprefix(table_data, base_addr, 8);
++    build_append_int_noprefix(table_data, MPAM_SIZE, 4);
++    /* Overflow interrupt */
++    build_msc_interrupt(table_data, oflow_gsiv);
++    /* Reserved */
++    build_append_int_noprefix(table_data, 0, 4);
++    /* Overflow Int Affinity */
++    build_append_int_noprefix(table_data, 0, 4);
++    /* Error interrupt */
++    build_msc_interrupt(table_data, err_gsiv);
++    /* More reserved */
++    build_append_int_noprefix(table_data, 0, 4);
++    /* Error Int Affinity */
++    build_append_int_noprefix(table_data, 0, 4);
++    /* MAX_NRDY_USEC */
++    build_append_int_noprefix(table_data, MPAM_MSC_MAX_NRDY_USEC, 4);
++    /* Linked Device _HID: zero when no device is linked */
++    build_append_int_noprefix(table_data, 0, 8);
++    /* _UID of the linked device: zero when no device is linked */
++    build_append_int_noprefix(table_data, 0, 4);
++    build_append_int_noprefix(table_data, num_ris, 4);
++    for (int i = 0; i < num_ris; i++) {
++        /* Identifier */
++        build_append_int_noprefix(table_data, mpam_id, 4);
++        /* RIS index */
++        build_append_int_noprefix(table_data, i, 1);
++        /* Reserved1 */
++        build_append_int_noprefix(table_data, 0, 2);
++        /* Locator type */
++        build_append_int_noprefix(table_data, locator_type, 1);
++        /* Locator part 1: proximity domain or PPTT cache id */
++        build_append_int_noprefix(table_data, ids[i], 8);
++        /* Locator part 2 reserved */
++        build_append_int_noprefix(table_data, 0, 4);
++        /* Num functional dependencies */
++        build_append_int_noprefix(table_data, 0, 4);
++    }
++}
++
++struct mpam_stat {
++    MachineState *ms;
++    GArray *table_data;
++    int identifier;
++    uint32_t mpam_id; /* Just needs to be unique */
++};
++
++static uint64_t mpam_msc_get_prop(Object *obj, const char *name)
++{
++    return object_property_get_uint(obj, name, &error_fatal);
++}
++
++static void mpam_add_msc_mem(Object *obj, struct mpam_stat *mpam_s)
++{
++    uint32_t oflow_gsiv = mpam_msc_get_prop(obj, "oflow-gsiv");
++    uint32_t err_gsiv = mpam_msc_get_prop(obj, "err-gsiv");
++    int num_ris = mpam_msc_get_prop(obj, "num-ris");
++    uint32_t node = mpam_msc_get_prop(obj, "node");
++    uint64_t *ids = g_new0(uint64_t, num_ris);
++    SysBusDevice *s = SYS_BUS_DEVICE(obj);
++    MachineState *ms = mpam_s->ms;
++
++    /*
++     * A per-node MSC sets "node" to its NUMA node, which is its only
++     * locator.  A single-MSC instance leaves "node" unset and gets one
++     * locator per memory-bearing node, one RIS each.
++     */
++    if (node != UINT16_MAX) {
++        ids[0] = node;
++    } else {
++        int j = 0;
++
++        for (int i = 0; i < ms->numa_state->num_nodes && j < num_ris; i++) {
++            if (ms->numa_state->nodes[i].node_mem) {
++                ids[j++] = i;
++            }
++        }
++    }
++
++    build_msc_controller(mpam_s->table_data, mpam_s->identifier,
++                         s->mmio[0].addr, mpam_s->mpam_id++, num_ris, ids,
++                         MPAM_LOCATOR_TYPE_MEMORY, oflow_gsiv, err_gsiv);
++    mpam_s->identifier++;
++    g_free(ids);
++}
++
++static void mpam_add_msc_cache(Object *obj, struct mpam_stat *mpam_s)
++{
++    uint8_t cache_level = mpam_msc_get_prop(obj, "cache-level");
++    int step = virt_cpus_per_cache(mpam_s->ms,
++                                   (enum CacheLevelAndType)cache_level);
++    uint8_t cache_type = mpam_msc_get_prop(obj, "cache-type");
++    uint32_t oflow_gsiv = mpam_msc_get_prop(obj, "oflow-gsiv");
++    uint32_t err_gsiv = mpam_msc_get_prop(obj, "err-gsiv");
++    int num_ris = mpam_msc_get_prop(obj, "num-ris");
++    uint16_t cpu = mpam_msc_get_prop(obj, "cpu");
++    uint64_t *ids = g_new0(uint64_t, num_ris);
++    SysBusDevice *s = SYS_BUS_DEVICE(obj);
++
++    /*
++     * One resource node per RIS instance: cache instance i's
++     * first CPU is cpu + i * step, and its locator points at
++     * the matching PPTT cache node.
++     */
++    for (int i = 0; i < num_ris; i++) {
++        ids[i] = PPTT_CACHE_ID(cache_type, cache_level, cpu + i * step);
++    }
++    build_msc_controller(mpam_s->table_data, mpam_s->identifier,
++                         s->mmio[0].addr, mpam_s->mpam_id++, num_ris, ids,
++                         MPAM_LOCATOR_TYPE_CACHE, oflow_gsiv, err_gsiv);
++    mpam_s->identifier++;
++    g_free(ids);
++}
++
++static int mpam_add_msc(Object *obj, void *opaque)
++{
++    struct mpam_stat *mpam_s = opaque;
++
++    if (object_dynamic_cast(obj, TYPE_MPAM_MSC_MEM)) {
++        mpam_add_msc_mem(obj, mpam_s);
++    } else if (object_dynamic_cast(obj, TYPE_MPAM_MSC_CACHE)) {
++        mpam_add_msc_cache(obj, mpam_s);
++    }
++
++    return 0;
++}
++
++static void
++build_mpam(GArray *table_data, BIOSLinker *linker, VirtMachineState *vms)
++{
++    AcpiTable table = {
++        .sig = "MPAM",
++        .rev = 1,
++        .oem_id = vms->oem_id,
++        .oem_table_id = vms->oem_table_id,
++    };
++    struct mpam_stat mpam_s = {
++        .ms = MACHINE(vms),
++        .table_data = table_data,
++    };
++
++    acpi_table_begin(&table, table_data);
++    object_child_foreach_recursive(object_get_root(), mpam_add_msc, &mpam_s);
++    acpi_table_end(linker, &table);
++}
++
+ /*
+  * ACPI spec, Revision 6.5
+  * 5.2.25 Generic Timer Description Table (GTDT)
+@@ -1387,6 +1576,11 @@ void virt_acpi_build(VirtMachineState *vms, AcpiBuildTables *tables)
+     acpi_add_table(table_offsets, tables_blob);
+     build_gtdt(tables_blob, tables->linker, vms, wdt && !has_wdat);
+ 
++    if (vms->mpam) {
++        acpi_add_table(table_offsets, tables_blob);
++        build_mpam(tables_blob, tables->linker, vms);
++    }
++
+     acpi_add_table(table_offsets, tables_blob);
+     {
+         AcpiMcfgInfo mcfg = {
 -- 
 2.34.1
 
