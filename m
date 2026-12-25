@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6FCC606A31F
-	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 03:57:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 014DC606A31A
+	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 03:57:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=bp8m43Wx
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Qbmf9+DO
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgwNm-000318-Ay; Thu, 24 Dec 2026 22:54:18 -0500
+	id 1xgwNl-000312-Ve; Thu, 24 Dec 2026 22:54:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNP-0002kh-Pf; Thu, 24 Dec 2026 22:53:55 -0500
-Received: from canpmsgout09.his.huawei.com ([113.46.200.224])
+ id 1xgwNT-0002nG-HH; Thu, 24 Dec 2026 22:54:01 -0500
+Received: from canpmsgout05.his.huawei.com ([113.46.200.220])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNH-0002LA-HM; Thu, 24 Dec 2026 22:53:55 -0500
+ id 1xgwNJ-0002zB-Ry; Thu, 24 Dec 2026 22:53:59 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=80IHf4zr4Xfr63TUrNzS5tiLyCOb7fQ3Lmc+b3L0FhE=;
- b=bp8m43WxeB56qG3nsDzly4sIkYm6+sIbN7eIXQxgIJFvDkV37qxlaM1s64b6Feb1RfQAqxgBO
- 1ui6CeMYLeCxrWJCv2Ji4AcVqjv9rUYp+XmlyQMUcWjT9WfYGDmPOPA69V9ZrEgJIQIzC9+KwLa
- sXUJiEsyg7KHeZRzXS60PiM=
-Received: from mail.maildlp.com (unknown [172.19.162.92])
- by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jwWxv1pxKz1cyQ1;
- Fri, 25 Dec 2026 11:51:47 +0800 (CST)
+ bh=gRP44suSLDifUJMQ0AOEhYxsPqCNcNciMbftVaU5txI=;
+ b=Qbmf9+DOAMmNzRldBeGTWfw7AKMFj9qW/kp32dQodFkGlnAiOwzMIt1/xueBb2WpcM6f6LaLV
+ QMdb62VhMLXVgTYRyKYuWKMEMJOaF/IzE1GWU7Hhx11K5ZkmdXrWGr3X94BrPB3Y9fIcnvJTE/T
+ whQ4/CPpZ6snWqHq9owVBTU=
+Received: from mail.maildlp.com (unknown [172.19.162.140])
+ by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jwWyJ0Ptmz12LK3;
+ Fri, 25 Dec 2026 11:52:08 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id 6C79B4058F;
- Fri, 25 Dec 2026 11:53:31 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id 7E6A0203AB;
+ Fri, 25 Dec 2026 11:53:40 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 25 Dec
- 2026 11:53:30 +0800
+ 2026 11:53:39 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,9 +41,9 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <farosas@suse.de>, <lvivier@redhat.com>, <qemu-arm@nongnu.org>,
  <qemu-devel@nongnu.org>, <mohamed@unpredictable.fr>, <fustini@kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v4 02/32] target/arm: Add support for MPAM CPU registers
-Date: Fri, 25 Dec 2026 11:53:19 +0800
-Message-ID: <20261225035349.2810321-3-ruanjinjie@huawei.com>
+Subject: [PATCH v4 19/32] hw/arm/virt: Add the mpam machine property
+Date: Fri, 25 Dec 2026 11:53:36 +0800
+Message-ID: <20261225035349.2810321-20-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261225035349.2810321-1-ruanjinjie@huawei.com>
 References: <20261225035349.2810321-1-ruanjinjie@huawei.com>
@@ -53,14 +53,14 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.224;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout09.his.huawei.com
+Received-SPF: pass client-ip=113.46.200.220;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout05.his.huawei.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
 X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -76,293 +76,205 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Add the mpam=on machine property, which enables MSC emulation for the
+virt board.  Alongside the property itself this reserves the MSC MMIO
+window (16 KiB per MSC, 256 slots at 0x0b006000).  MSC creation
+arrives with the later patches.
 
-Add the MPAM system registers for TCG: MPAMIDR_EL1 (RO) reporting 64
-PARTIDs and 4 PMGs, and MPAM0_EL1/MPAM1_EL1.
+The MPAM ACPI table cross-references PPTT cache nodes by Cache ID, so
+with mpam=on and no -smp-cache topology given, the board picks a
+default cache topology (per-core L1/L2, L2 at cluster level when the
+machine has more than one cluster, per-socket L3) that the PPTT and
+the cache MSCs agree on.  The property is documented in
+docs/system/arm/virt.rst.
 
-MPAM1_EL1.MPAMEN is the read-only copy of MPAM2_EL2.MPAMEN when EL2 is
-implemented and EL3 is not, so an EL2 owner controls whether MPAM
-is enabled for EL1. A write to MPAM1_EL1.MPAMEN does not change it.
-
-Advertise FEAT_MPAM via ID_AA64PFR0.MPAM, and MPAM v1.1 via
-ID_AA64PFR1.MPAM_frac, for TCG CPUs.
-
-It is common to support MPAM on CPU cores, but not in the rest of the
-system, so there is little disadvantage in always enabling these.
-
-Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
-Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 ---
-v3:
-- Move MPAMIDR_EL1, MPAM0_EL1 and MPAM1_EL1 from v8_idregs[] into
-  define_mpam_el1_regs(), and register them only when the CPU has
-  FEAT_MPAM.
 v2:
-- MPAMIDR_EL1.HAS_TIDR is 1, so MPAM2_EL2.TIDR traps MPAMIDR_EL1 reads
-  from EL1 to EL2; HAS_HCR stays 0 because the model does not
-  implement MPAM virtualization.
-- Report MPAM v1.1 via ID_AA64PFR1.MPAM_frac.
-- MPAM1_EL1.MPAMEN is a read-only copy of MPAM2_EL2.MPAMEN when EL2 is
-  implemented.
-- Drop ARM_CP_ALIAS and give explicit reset values.
+- A default cache topology is picked when the user did not describe
+  one, so the MPAM table's cache references match the PPTT.
 ---
- target/arm/cpu-features.h |  17 ++++++
- target/arm/cpu.c          |  25 ++++++++-
- target/arm/cpu.h          |   5 ++
- target/arm/helper.c       | 109 ++++++++++++++++++++++++++++++++++++--
- 4 files changed, 149 insertions(+), 7 deletions(-)
+ docs/system/arm/virt.rst | 10 ++++++
+ hw/arm/virt.c            | 75 ++++++++++++++++++++++++++++++++++++++++
+ include/hw/arm/virt.h    |  2 ++
+ 3 files changed, 87 insertions(+)
 
-diff --git a/target/arm/cpu-features.h b/target/arm/cpu-features.h
-index 9c53464051..fb8fa600ae 100644
---- a/target/arm/cpu-features.h
-+++ b/target/arm/cpu-features.h
-@@ -469,6 +469,23 @@ FIELD(MPAM2_EL2, PMG_I, 32, 8)
- FIELD(MPAM2_EL2, PARTID_D, 16, 16)
- FIELD(MPAM2_EL2, PARTID_I, 0, 16)
+diff --git a/docs/system/arm/virt.rst b/docs/system/arm/virt.rst
+index 5f6dd17978..d6cd701c0c 100644
+--- a/docs/system/arm/virt.rst
++++ b/docs/system/arm/virt.rst
+@@ -120,6 +120,16 @@ mte
+   Set ``on``/``off`` to enable/disable emulating a guest CPU which implements the
+   Arm Memory Tagging Extensions. The default is ``off``.
  
-+FIELD(MPAMIDR, PARTID_MAX, 0, 16)
-+FIELD(MPAMIDR, HAS_HCR, 17, 1)
-+FIELD(MPAMIDR, VPMR_MAX, 18, 3)
-+FIELD(MPAMIDR, PMG_MAX, 32, 8)
-+FIELD(MPAMIDR, HAS_ALTSP, 57, 1)
-+FIELD(MPAMIDR, HAS_TIDR, 58, 1)
-+FIELD(MPAMIDR, SP4, 59, 1)
-+FIELD(MPAMIDR, HAS_FORCE_NS, 60, 1)
-+FIELD(MPAMIDR, HAS_SDEFLT, 61, 1)
-+FIELD(MPAM0_EL1, PARTID_D, 16, 16)
-+FIELD(MPAM0_EL1, PMG_D, 40, 8)
-+FIELD(MPAM1_EL1, PARTID_D, 16, 16)
-+FIELD(MPAM1_EL1, PMG_D, 40, 8)
-+FIELD(MPAM1_EL1, PARTID_I, 0, 16)
-+FIELD(MPAM1_EL1, PMG_I, 32, 8)
-+FIELD(MPAM1_EL1, MPAMEN, 63, 1)
++mpam
++  Set ``on``/``off`` to enable/disable the Arm Memory System Resource
++  Partitioning and Monitoring (MPAM) emulation. The default is ``off``.
++  Enabling MPAM adds a set of memory-system components (MSCs) to the machine
++  and describes them in the ACPI MPAM table, so it is only usable with ACPI
++  firmware; a device-tree boot does not describe them. If no ``-smp-cache``
++  topology is given, a default cache topology of per-core L1 and L2 (L2 at
++  cluster level when the machine has more than one cluster) and per-socket L3
++  is assumed so that the MPAM table's cache identifiers match the PPTT.
 +
- FIELD(DBGDEVID1, PCSROFFSET, 0, 4)
- 
- FIELD(MVFR0, SIMDREG, 0, 4)
-diff --git a/target/arm/cpu.c b/target/arm/cpu.c
-index dde03ffdd6..31a96c33d7 100644
---- a/target/arm/cpu.c
-+++ b/target/arm/cpu.c
-@@ -1329,6 +1329,9 @@ static const Property arm_cpu_has_el2_property =
- static const Property arm_cpu_has_el3_property =
-             DEFINE_PROP_BOOL("has_el3", ARMCPU, has_el3, true);
- 
-+static const Property arm_cpu_has_mpam_property =
-+            DEFINE_PROP_BOOL("has_mpam", ARMCPU, has_mpam, false);
-+
- static const Property arm_cpu_has_gcie_property =
-             DEFINE_PROP_BOOL("has_gcie", ARMCPU, has_gcie, false);
- #endif
-@@ -1623,6 +1626,10 @@ static void arm_cpu_post_init(Object *obj)
-     if (arm_feature(&cpu->env, ARM_FEATURE_EL2)) {
-         qdev_property_add_static(DEVICE(obj), &arm_cpu_has_el2_property);
+ highmem
+   Set ``on``/``off`` to enable/disable placing devices and RAM in physical
+   address space above 32 bits. The default is ``on`` for machine types
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 0b11f7e328..b6b85bbb50 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -89,6 +89,7 @@
+ #include "hw/virtio/virtio-md-pci.h"
+ #include "hw/virtio/virtio-iommu.h"
+ #include "hw/char/pl011.h"
++#include "hw/arm/mpam.h"
+ #include "hw/core/cpu.h"
+ #include "hw/cxl/cxl.h"
+ #include "hw/cxl/cxl_host.h"
+@@ -211,6 +212,7 @@ static const MemMapEntry base_memmap[] = {
+     [VIRT_SECURE_GPIO] =        { 0x090b0000, 0x00001000 },
+     [VIRT_ACPI_PCIHP] =         { 0x090c0000, ACPI_PCIHP_SIZE },
+     [VIRT_MMIO] =               { 0x0a000000, 0x00000200 },
++    [VIRT_MPAM_MSC] =           { 0x0b006000, MPAM_SIZE * MPAM_MSC_SLOTS },
+     /* ...repeating for a total of NUM_VIRTIO_TRANSPORTS, each of that size */
+     [VIRT_PLATFORM_BUS] =       { 0x0c000000, 0x02000000 },
+     [VIRT_SECURE_MEM] =         { 0x0e000000, 0x01000000 },
+@@ -2888,6 +2890,45 @@ static void virt_post_cpus_gic_realized(VirtMachineState *vms,
      }
-+
-+    if (arm_feature(&cpu->env, ARM_FEATURE_AARCH64)) {
-+        qdev_property_add_static(DEVICE(obj), &arm_cpu_has_mpam_property);
-+    }
- #endif
+ }
  
-     if (arm_feature(&cpu->env, ARM_FEATURE_PMU)) {
-@@ -2342,8 +2349,22 @@ static void arm_cpu_realizefn(DeviceState *dev, Error **errp)
-         /* FEAT_AMU (Activity Monitors Extension) */
-         FIELD_DP64_IDREG(isar, ID_AA64PFR0, AMU, 0);
-         FIELD_DP32_IDREG(isar, ID_PFR0, AMU, 0);
--        /* FEAT_MPAM (Memory Partitioning and Monitoring Extension) */
--        FIELD_DP64_IDREG(isar, ID_AA64PFR0, MPAM, 0);
-+        /*
-+         * FEAT_MPAM (Memory Partitioning and Monitoring Extension).
-+         * Only advertise it when the machine actually provides the MSCs:
-+         * named CPU models must not gain the feature implicitly.
-+         */
-+        if (cpu->has_mpam) {
-+            /* MPAM v1.1: major 1, minor 1. */
-+            FIELD_DP64_IDREG(isar, ID_AA64PFR0, MPAM, 1);
-+            FIELD_DP64_IDREG(isar, ID_AA64PFR1, MPAM_FRAC, 1);
-+            cpu->isar.mpamidr_el1 =
-+                FIELD_DP64(cpu->isar.mpamidr_el1, MPAMIDR, PARTID_MAX, 63);
-+            cpu->isar.mpamidr_el1 =
-+                FIELD_DP64(cpu->isar.mpamidr_el1, MPAMIDR, PMG_MAX, 3);
-+            cpu->isar.mpamidr_el1 =
-+                FIELD_DP64(cpu->isar.mpamidr_el1, MPAMIDR, HAS_TIDR, 1);
-+        }
-     }
- 
-     /* MPU can be configured out of a PMSA CPU either by setting has-mpu
-diff --git a/target/arm/cpu.h b/target/arm/cpu.h
-index b485ae5150..c8b883b1dd 100644
---- a/target/arm/cpu.h
-+++ b/target/arm/cpu.h
-@@ -759,6 +759,8 @@ typedef struct CPUArchState {
-     struct CPUBreakpoint *cpu_breakpoint[16];
-     struct CPUWatchpoint *cpu_watchpoint[16];
- 
-+    uint64_t mpam0_el1;
-+    uint64_t mpam1_el1;
-     uint64_t mpam2_el2;
- 
-     /* Optional fault info across tlb lookup. */
-@@ -1024,6 +1026,8 @@ struct ArchCPU {
-     bool has_el2;
-     /* CPU has security extension */
-     bool has_el3;
-+    /* CPU advertises FEAT_MPAM (machine must also provide the MSCs) */
-+    bool has_mpam;
-     /* CPU has PMU (Performance Monitor Unit) */
-     bool has_pmu;
-     /* CPU has VFP */
-@@ -1128,6 +1132,7 @@ struct ArchCPU {
-         uint32_t dbgdevid;
-         uint32_t dbgdevid1;
-         uint64_t reset_pmcr_el0;
-+        uint64_t mpamidr_el1;
-         uint64_t idregs[NUM_ID_IDX];
-     } isar;
-     uint32_t reset_fpsid;
-diff --git a/target/arm/helper.c b/target/arm/helper.c
-index b52eaf5da3..86564dc812 100644
---- a/target/arm/helper.c
-+++ b/target/arm/helper.c
-@@ -6554,13 +6554,14 @@ static const ARMCPRegInfo fgwte3_reginfo[] = {
- 
- /*
-  * The emulated PE implements MPAM v1.1 (ID_AA64PFR0_EL1.MPAM == 1 and
-- * ID_AA64PFR1_EL1.MPAM_FRAC == 1).  The alternative PARTID spaces and
-- * MPAM3_EL3 are not implemented (no RME, no EL3 in this model), so
-- * MPAMIDR_EL1 reports HAS_ALTSP and HAS_FORCE_NS as zero and those
-- * fields are RES0.
-+ * ID_AA64PFR1_EL1.MPAM_FRAC == 1).  MPAM2_EL2.TIDR is implemented and
-+ * traps MPAMIDR_EL1 reads from EL1 to EL2 (D24.12.3).  The alternative
-+ * PARTID spaces and MPAM3_EL3 are not implemented (no RME, no EL3 in
-+ * this model), so MPAMIDR_EL1 reports HAS_ALTSP and HAS_FORCE_NS as
-+ * zero and those fields are RES0.
-  */
- #define MPAM2_EL2_VALID_MASK \
--    (R_MPAM2_EL2_MPAMEN_MASK | \
-+    (R_MPAM2_EL2_MPAMEN_MASK | R_MPAM2_EL2_TIDR_MASK | \
-      R_MPAM2_EL2_EnMPAMSM_MASK | \
-      R_MPAM2_EL2_TRAPMPAM0EL1_MASK | R_MPAM2_EL2_TRAPMPAM1EL1_MASK | \
-      R_MPAM2_EL2_PMG_D_MASK | R_MPAM2_EL2_PMG_I_MASK | \
-@@ -6581,6 +6582,103 @@ static const ARMCPRegInfo mpam2_el2_reginfo = {
-     .writefn = mpam2_el2_write, .raw_writefn = raw_write,
- };
- 
-+#define MPAM0_EL1_VALID_MASK \
-+    (R_MPAM0_EL1_PARTID_D_MASK | R_MPAM0_EL1_PMG_D_MASK)
-+
-+#define MPAM1_EL1_VALID_MASK \
-+    (R_MPAM1_EL1_MPAMEN_MASK | R_MPAM1_EL1_PARTID_D_MASK | \
-+     R_MPAM1_EL1_PMG_D_MASK | R_MPAM1_EL1_PARTID_I_MASK | \
-+     R_MPAM1_EL1_PMG_I_MASK)
-+
-+static void mpam0_el1_write(CPUARMState *env, const ARMCPRegInfo *ri,
-+                            uint64_t value)
++static bool is_default_topo_level(MachineState *ms, CacheLevelAndType c)
 +{
-+    raw_write(env, ri, value & MPAM0_EL1_VALID_MASK);
++    return machine_get_cache_topo_level(ms, c) == CPU_TOPOLOGY_LEVEL_DEFAULT;
 +}
 +
 +/*
-+ * D24.12.2: when EL2 is implemented and EL3 is not, MPAM1_EL1 bit [63] is
-+ * architecturally mapped to MPAM2_EL2[63] and is read-only, reading
-+ * MPAM2_EL2.MPAMEN. MPAM2_EL2.MPAMEN is the writable MPAM enable control
-+ * in that case (D21.1.6).
++ * The MPAM ACPI table cross-references PPTT cache nodes by Cache ID.  If the
++ * user did not describe the cache topology, PPTT is built without cache
++ * nodes, so the cache MSCs created below would point at IDs that do not
++ * exist and the guest would fail to probe the whole MPAM device.  Pick a
++ * topology that matches the MSCs the board creates.
 + */
-+static uint64_t mpam1_el1_read(CPUARMState *env, const ARMCPRegInfo *ri)
++static void virt_mpam_default_cache_topo(VirtMachineState *vms)
 +{
-+    uint64_t value = env->mpam1_el1;
++    MachineState *ms = MACHINE(vms);
 +
-+    if (arm_feature(env, ARM_FEATURE_EL2)) {
-+        value = deposit64(value, 63, 1, extract64(env->mpam2_el2, 63, 1));
++    if (!vms->mpam) {
++        return;
 +    }
-+    return value;
-+}
 +
-+static void mpam1_el1_write(CPUARMState *env, const ARMCPRegInfo *ri,
-+                            uint64_t value)
-+{
-+    if (arm_feature(env, ARM_FEATURE_EL2)) {
-+        value = deposit64(value, 63, 1, extract64(env->mpam2_el2, 63, 1));
++    if (!is_default_topo_level(ms, CACHE_LEVEL_AND_TYPE_L1D) ||
++        !is_default_topo_level(ms, CACHE_LEVEL_AND_TYPE_L1I) ||
++        !is_default_topo_level(ms, CACHE_LEVEL_AND_TYPE_L2) ||
++        !is_default_topo_level(ms, CACHE_LEVEL_AND_TYPE_L3)) {
++        return;
 +    }
-+    raw_write(env, ri, value & MPAM1_EL1_VALID_MASK);
++
++    machine_set_cache_topo_level(ms, CACHE_LEVEL_AND_TYPE_L1D,
++                                 CPU_TOPOLOGY_LEVEL_CORE);
++    machine_set_cache_topo_level(ms, CACHE_LEVEL_AND_TYPE_L1I,
++                                 CPU_TOPOLOGY_LEVEL_CORE);
++    machine_set_cache_topo_level(ms, CACHE_LEVEL_AND_TYPE_L2,
++                                 ms->smp.clusters > 1 ?
++                                 CPU_TOPOLOGY_LEVEL_CLUSTER :
++                                 CPU_TOPOLOGY_LEVEL_CORE);
++    machine_set_cache_topo_level(ms, CACHE_LEVEL_AND_TYPE_L3,
++                                 CPU_TOPOLOGY_LEVEL_SOCKET);
 +}
 +
-+static CPAccessResult access_mpamidr(CPUARMState *env,
-+                                      const ARMCPRegInfo *ri, bool isread)
-+{
-+    /* MPAM2_EL2.TIDR: traps MPAMIDR_EL1 reads from EL1 to EL2. */
-+    if (arm_current_el(env) < 2 && arm_is_el2_enabled(env) &&
-+        (env->mpam2_el2 & R_MPAM2_EL2_TIDR_MASK)) {
-+        return CP_ACCESS_TRAP_EL2;
-+    }
-+    return CP_ACCESS_OK;
-+}
-+
-+static CPAccessResult access_mpam1(CPUARMState *env,
-+                                   const ARMCPRegInfo *ri, bool isread)
-+{
-+    if (arm_current_el(env) < 2 && arm_is_el2_enabled(env) &&
-+        (env->mpam2_el2 & R_MPAM2_EL2_TRAPMPAM1EL1_MASK)) {
-+        return CP_ACCESS_TRAP_EL2;
-+    }
-+    return CP_ACCESS_OK;
-+}
-+
-+static CPAccessResult access_mpam0(CPUARMState *env,
-+                                   const ARMCPRegInfo *ri, bool isread)
-+{
-+    if (arm_current_el(env) < 2 && arm_is_el2_enabled(env) &&
-+        (env->mpam2_el2 & R_MPAM2_EL2_TRAPMPAM0EL1_MASK)) {
-+        return CP_ACCESS_TRAP_EL2;
-+    }
-+    return CP_ACCESS_OK;
-+}
-+
-+static void define_mpam_el1_regs(ARMCPU *cpu)
-+{
-+    ARMCPRegInfo mpam_el1_reginfo[] = {
-+        { .name = "MPAMIDR_EL1", .state = ARM_CP_STATE_AA64,
-+          .opc0 = 3, .opc1 = 0, .crn = 0xa, .crm = 4, .opc2 = 4,
-+          .access = PL1_R, .type = ARM_CP_CONST,
-+          .accessfn = access_mpamidr,
-+          .resetvalue = cpu->isar.mpamidr_el1 },
-+        { .name = "MPAM0_EL1", .state = ARM_CP_STATE_AA64,
-+          .opc0 = 3, .opc1 = 0, .crn = 0xa, .crm = 5, .opc2 = 1,
-+          .access = PL1_RW, .accessfn = access_mpam0,
-+          .fieldoffset = offsetof(CPUARMState, mpam0_el1),
-+          .resetvalue = 0,
-+          .writefn = mpam0_el1_write, .raw_writefn = raw_write },
-+        { .name = "MPAM1_EL1", .state = ARM_CP_STATE_AA64,
-+          .opc0 = 3, .opc1 = 0, .crn = 0xa, .crm = 5, .opc2 = 0,
-+          .access = PL1_RW, .accessfn = access_mpam1,
-+          .fieldoffset = offsetof(CPUARMState, mpam1_el1),
-+          .resetvalue = R_MPAM1_EL1_MPAMEN_MASK,
-+          .readfn = mpam1_el1_read,
-+          .writefn = mpam1_el1_write, .raw_writefn = raw_write },
-+    };
-+
-+    define_arm_cp_regs(cpu, mpam_el1_reginfo);
-+}
-+
-+
- void register_cp_regs_for_features(ARMCPU *cpu)
+ static void machvirt_init(MachineState *machine)
  {
-     /* Register all the coprocessor registers based on feature bits */
-@@ -7809,6 +7907,7 @@ void register_cp_regs_for_features(ARMCPU *cpu)
+     VirtMachineState *vms = VIRT_MACHINE(machine);
+@@ -2906,6 +2947,13 @@ static void machvirt_init(MachineState *machine)
  
-     if (cpu_isar_feature(aa64_mpam, cpu)) {
-         define_one_arm_cp_reg(cpu, &mpam2_el2_reginfo);
-+        define_mpam_el1_regs(cpu);
-     }
+     possible_cpus = mc->possible_cpu_arch_ids(machine);
  
-     if (cpu_isar_feature(aa64_sme, cpu)) {
++    /*
++     * Must happen before create_fdt() and the ACPI/PPTT build: the MPAM
++     * table points at PPTT Cache IDs, so a default topology is needed
++     * whenever MPAM is enabled but the user did not describe the caches.
++     */
++    virt_mpam_default_cache_topo(vms);
++
+     /*
+      * In accelerated mode, the memory map is computed earlier in kvm_type()
+      * for Linux, or hvf_get_physical_address_range() for macOS to create a
+@@ -3069,6 +3117,14 @@ static void machvirt_init(MachineState *machine)
+             object_property_set_bool(cpuobj, "has_el2", false, NULL);
+         }
+ 
++        /*
++         * Advertise FEAT_MPAM only when the machine also exposes the
++         * memory-system components it describes.
++         */
++        if (vms->mpam && object_property_find(cpuobj, "has_mpam")) {
++            object_property_set_bool(cpuobj, "has_mpam", true, NULL);
++        }
++
+         if (vmc->no_kvm_steal_time &&
+             object_property_find(cpuobj, "kvm-steal-time")) {
+             object_property_set_bool(cpuobj, "kvm-steal-time", false, NULL);
+@@ -3515,6 +3571,20 @@ static void virt_set_virtio_transports(Object *obj, Visitor *v,
+     vms->virtio_transports = transports;
+ }
+ 
++static bool virt_get_mpam(Object *obj, Error **errp)
++{
++    VirtMachineState *vms = VIRT_MACHINE(obj);
++
++    return vms->mpam;
++}
++
++static void virt_set_mpam(Object *obj, bool value, Error **errp)
++{
++    VirtMachineState *vms = VIRT_MACHINE(obj);
++
++    vms->mpam = value;
++}
++
+ static bool virt_get_dtb_randomness(Object *obj, Error **errp)
+ {
+     VirtMachineState *vms = VIRT_MACHINE(obj);
+@@ -4317,6 +4387,11 @@ static void virt_machine_class_init(ObjectClass *oc, const void *data)
+                                           "guest CPU which implements the ARM "
+                                           "Memory Tagging Extension");
+ 
++    object_class_property_add_bool(oc, "mpam", virt_get_mpam, virt_set_mpam);
++    object_class_property_set_description(oc, "mpam",
++                                          "Set on/off to enable/disable "
++                                          "emulation of MPAM MSCs");
++
+     object_class_property_add_bool(oc, "its", virt_get_its,
+                                    virt_set_its);
+     object_class_property_set_description(oc, "its",
+diff --git a/include/hw/arm/virt.h b/include/hw/arm/virt.h
+index 22e66d1a11..35374c8bfb 100644
+--- a/include/hw/arm/virt.h
++++ b/include/hw/arm/virt.h
+@@ -81,6 +81,7 @@ enum {
+     VIRT_SMMU,
+     VIRT_UART0,
+     VIRT_MMIO,
++    VIRT_MPAM_MSC,
+     VIRT_RTC,
+     VIRT_FW_CFG,
+     VIRT_PCIE,
+@@ -177,6 +178,7 @@ struct VirtMachineState {
+     bool ras;
+     bool mte;
+     bool dtb_randomness;
++    bool mpam;
+     bool second_ns_uart_present;
+     OnOffAuto acpi;
+     VirtGICType gic_version;
 -- 
 2.34.1
 
