@@ -1,90 +1,99 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE26E606A333
-	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 05:45:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AC59606A31A
+	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 06:46:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a5yLXbHe
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=dApaeFkx
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgy6d-0004A6-82; Fri, 25 Dec 2026 00:44:43 -0500
+	id 1xgz3D-0003Gy-HJ; Fri, 25 Dec 2026 01:45:19 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <arisetty@gmail.com>)
- id 1xgy6T-000491-W1
- for qemu-devel@nongnu.org; Fri, 25 Dec 2026 00:44:34 -0500
-Received: from mail-dy1-x132a.google.com ([2607:f8b0:4864:20::132a])
+ (Exim 4.90_1) (envelope-from <qingwei.hu@bytedance.com>)
+ id 1xgz35-0003B7-0o
+ for qemu-devel@nongnu.org; Fri, 25 Dec 2026 01:45:08 -0500
+Received: from mail-pl1-x630.google.com ([2607:f8b0:4864:20::630])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <arisetty@gmail.com>)
- id 1xgy6Q-0004MC-Vu
- for qemu-devel@nongnu.org; Fri, 25 Dec 2026 00:44:32 -0500
-Received: by mail-dy1-x132a.google.com with SMTP id
- 5a478bee46e88-38aa42d64daso5459031eec.0
- for <qemu-devel@nongnu.org>; Thu, 24 Dec 2026 21:44:30 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <qingwei.hu@bytedance.com>)
+ id 1xgz30-0000P7-96
+ for qemu-devel@nongnu.org; Fri, 25 Dec 2026 01:45:06 -0500
+Received: by mail-pl1-x630.google.com with SMTP id
+ d9443c01a7336-2f712c0186cso20629485ad.3
+ for <qemu-devel@nongnu.org>; Thu, 24 Dec 2026 22:44:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798177469; x=1798782269; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=mbWIA+ho/v8wWK96NKhpYkcyTrAFybvIZBmgbwewjh0=;
- b=a5yLXbHe/WGOh85+OZrhHZpBpUpQmQWEm5DuzF8uW/bvXiiGkEhnhBESpD9ILYVCyJ
- qNZXHDVgG5wWLGNPwx4hlHIfGWXIIRK1qS8ARRnYkRDVYPJbdaqICtpnIvmBQctFu4dN
- vO90joeNPY+9LQlLicPQ6nsypVOtFPNY8qJLfgLdFweTrRHNl3DCArTosTx0xzFdU94K
- GuUf738SgBVZu9sFolMBGUz5NQVWp51x/3Li0Z1+4QF/TE/x8jU3QNv3UJewQGdluC96
- P3v1X1AMeNHCE68f674e+TgM9zLgqvJzMdpb27odmr3CfUqOKQNERYDt5I2iqwbyxPx/
- RU9Q==
+ d=bytedance.com; s=google; t=1798181093; x=1798785893; darn=nongnu.org;
+ h=to:references:message-id:content-transfer-encoding:cc:date
+ :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=KvuH74KUF6/CQkYVYvKaqdAv0er3gAqzylK+SGcpFYw=;
+ b=dApaeFkx4AkyvA98kusY1n8a0B53TOD93rKOmbvvTrGGK8zpsqClPztI+HTo5sU/ku
+ zQgRr98Z33S4kVV2s9ntYpUYh9O/GQqLzu6f9N3Enq65WefJbhcL7KqlftwpENcdl4++
+ VKuWQM3Cp9+AuviEZ4sFYqAyGpgwjJLncUozPNRqogdrcaAKINQBIQQDsPoN5AQuL5q+
+ f9xGCLQGU30yUO6SNhyb2nOxsknTQrmPvhjQ7DPba3iy8FnQF70Awil+EXQ8I1QfIkDa
+ QOhB71roHEAneHIptJoVXzaSb+RKL+lmN/zeLgp1AE6OZJu53jy74xex681qtH8ptgsW
+ ue0w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798177469; x=1798782269;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=mbWIA+ho/v8wWK96NKhpYkcyTrAFybvIZBmgbwewjh0=;
- b=v8vvG47pIAu4wn/a0dnlicApRgHQC18MyerltDkVHyGsRZHOJg0TV/hIkYp8J0CG57
- KOVRUCNICgKFUCUaRVmssW+orzMgpVaKfvoFgBG4sviokDyZbW5RWOaaLSck+GNwY8jk
- ghSwcnupzGuXlWmLPrSgOif2R829H4EloJWPilWPP7B8kPvVKB50nCakHrhGCVqgGIHZ
- h7WMO6dP0OxAL2NF/DnO2vqwQTiluI9g+Ma5DUD8Qk91sJY1KmKUJ4JWSJzfygEocB49
- npnKCR1VZS0R2qV7ft+EBCbtdcjFvfw2ZF9pCKwYjuFTLFUe54f4E5PQea+cNQeT9EKU
- 7kAg==
-X-Gm-Message-State: AB4q+uHd8R5+V85MEhbOgrdBXcMSvDEKj/TZDk0mPqh0B5xMVT5GXtLn
- zrtaomlnunjFILJb93cPZdoVqcpbaT0A0Q20JeHmVFnTxh7q6jrnu9Z7aLJB3Q==
-X-Gm-Gg: AZFdTZenT/PejLIlKI0yM15JdL/dCaw+5T0U6wEc76Kj9oZw5kNY04uAjqDMsqK3yd6
- EV2N5G2Y4ocVY+2xVx0MOUrdgtwsZW9N4gegDxmDPbTW9TWjocwlLTGZr11RA9isjtJp4GbG/yv
- kyyHAwSf1bWA7oIVt2SE3NLrjY4GHY3of0sx07fEXTQfTbjhFXh4P8/7Bscx8bdcJaDg8yG2ua1
- hgB0rUzMnPrl+t0q8f3UkDDbXtYETSJApNmNOOX9ilM5SQmUL3lN5V0rttaxb8UFLcimvXqUNQB
- ewSKSQ9vVJqV1ek6cF/jM62zno5lImeS+HUEddP/ElY+6Wa2vIqe+zVFZFv4O/RqAUrwV201kwR
- MQbADKCRM/DJFZuzghkFR1PrUgoPDcVVM7b6AI5EcAQcMtrZWuZbtCK1PzBb/X+xzNjqEec8CEo
- mDuLnDWWbw5cbJbB+2tCTeCgpNEz/wG+EYyKjBEG27IL4S3nfFDsizcrGhCulrOHDTxnsGruiuy
- JxTppu4QewAKta52Rba6os10oTMg5q89sKVcP2QiBGW5sIYuAm5WTvVSck8Q9YZoGrmwtLUNOS6
- fqWte3JOboYn5YOyhp6gU0Tlh71Yt+Foy3c0ehX7IHZYENqulYOyZL+0ssCitLFbPIbcsv1XUXB
- qQhzgFXokiw/XTQ4=
-X-Received: by 2002:a05:7022:b15b:10b0:1b2:42db:8a54 with SMTP id
- a92af1059eb24-1c9b8b325b2mr10066647c88.23.1798177468768; 
- Thu, 24 Dec 2026 21:44:28 -0800 (PST)
-Received: from sjc-mpif4.attlocal.net
- ([2600:1700:38c1:3ae0:a032:f7a4:19f9:4da7])
+ d=1e100.net; s=20260707; t=1798181093; x=1798785893;
+ h=to:references:message-id:content-transfer-encoding:cc:date
+ :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=KvuH74KUF6/CQkYVYvKaqdAv0er3gAqzylK+SGcpFYw=;
+ b=wzf3HXEDxIOAb9TLXVgL9XJdWS+IH4ewRW0jslzgS90F39xddMdBYOarBpU3MFXogC
+ /wS+lqpTeGQviCkH6QqtsWR7bm8Ezl1YkhLjSLiecAxSJ22pON+rSksJzv4tEgaFkyjM
+ KyFenp06QIrdGz6e7bUn0gc5l/5ddasTdyEOP28BZAsZBLYINLqWRX8pG9jKUMn+RqhV
+ EFYbUx5+rImA/4IBsmiO7tPDMl+N4ojcHMLDdKP9Cq66sIOlW8eCxt4LZ60EbyrRex7I
+ io9HZxjv993rY6gOtPyzZOh5p8og5MSSMWWhmhfbFOYEEL+su593biRHadXOR1xlaTA0
+ IvrA==
+X-Gm-Message-State: AB4q+uFwHCX/+pLrn6LhSweEed6yih/6TVFehh6zVZQulAhSuoYl1udU
+ XV9q9VRV0Ry/W1O+KPKgZnBeGL5JspSVQWgWrYqnDt1aB4lj+kpHrFt/W++lkhrgghU=
+X-Gm-Gg: AZFdTZdbce9Xtp3YJIHw3EFIqi9/Wcf2cis4ojrsFXi/TUSZo//nNejMZJoOyJWXM3h
+ SVso1o/ttZRYkaZY3ZlanSKqIdj5bekfBGrHQB5lOYqy3LSiUcyg6JvFfd39JRZjl9qZyCNscMF
+ 10Za9+qCzVh3p8GDMu01pJO77NFfEYMUR/0uuUUa5oMT8KFNxsUDCMIklRPz0qzgGqIOuzs8V9a
+ qb+I+94TpzGm3maZrkZ7bqvfqKy3JdJreWgSz8SkDhxP4ok12/HGZiZvSlLN/yybbRV78z5piCm
+ K3MU/o468WHgIAm78lBWqFOtT7JLMYhj5Uri7JpC7wLNfUjtUJb065KmhU/BuJC7eVqeN9Mzd/Z
+ CcZarpvksKJvHE0LTUyaBQXNS0RkGmiCVNk2WXJQxKL5P73+cdeaFTI/v/rx7OWcFsWKBQ9j4Mn
+ LJ/NbALDWV046Sa6oXz2H66vdPcKe3Bj2DeZ8z2tfJdn8LwvrKxoDi7EbC/NTy2Ytb1UFriBAhg
+ VadZV3dOKa4z192ybsO9E8VVVmhNi7PgHZNCs+dw46M2Y1I/Cwp3e2EtFRaA95r5KTHG5D9GKRs
+ qlv1l1I6ExmOL/8GuhCzL1OJ4/t6k/CGpO16+ZM3eY+fUq577L3XNQMDxkeamVZ0PHOcJyvzWL6
+ ZVYou
+X-Received: by 2002:a17:902:e84b:b0:2e9:5714:608b with SMTP id
+ d9443c01a7336-2f7722c9b9dmr103665075ad.34.1798181092529; 
+ Thu, 24 Dec 2026 22:44:52 -0800 (PST)
+Received: from smtpclient.apple ([203.208.167.151])
  by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1c160d18635sm53733663c88.15.2026.12.24.21.44.28
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Thu, 24 Dec 2026 21:44:28 -0800 (PST)
-From: Chakravarthy Arisetty <arisetty@gmail.com>
-X-Google-Original-From: Chakravarthy Arisetty <carisett@akamai.com>
-To: qemu-devel@nongnu.org
-Cc: stefanb@linux.vnet.ibm.com, armbru@redhat.com, eblake@redhat.com,
- Chakravarthy Arisetty <carisett@akamai.com>
-Subject: [PATCH v2 0/2] tpm: Add query-tpm-health QMP command
-Date: Thu, 24 Dec 2026 21:44:21 -0800
-Message-ID: <20261225054423.7316-1-carisett@akamai.com>
-X-Mailer: git-send-email 2.50.1
+ d9443c01a7336-2f58a52d22fsm126335795ad.75.2026.12.24.22.44.48
+ (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+ Thu, 24 Dec 2026 22:44:52 -0800 (PST)
+Content-Type: text/plain;
+	charset=utf-8
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::132a;
- envelope-from=arisetty@gmail.com; helo=mail-dy1-x132a.google.com
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.300.41.1.7\))
+Subject: Re: [External] [PATCH 1/3] hw/riscv/virt: Add device memory region
+ support
+From: Qingwei Hu <qingwei.hu@bytedance.com>
+In-Reply-To: <d3054602-29a5-4958-93ec-8244bfc2da68@oss.qualcomm.com>
+Date: Fri, 25 Dec 2026 14:44:26 +0800
+Cc: qemu-devel@nongnu.org, qemu-riscv@nongnu.org, palmer@dabbelt.com,
+ alistair.francis@wdc.com, liwei1518@gmail.com,
+ zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com,
+ david@kernel.org, mst@redhat.com, pbonzini@redhat.com
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <85F8A8D6-2C07-4D43-9DF2-C10E2B8BECA9@bytedance.com>
+References: <cover.1798018851.git.qingwei.hu@bytedance.com>
+ <4a47d1acd65839f33b2ae4c7de58dd8479ecf89e.1798018851.git.qingwei.hu@bytedance.com>
+ <d3054602-29a5-4958-93ec-8244bfc2da68@oss.qualcomm.com>
+To: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+X-Mailer: Apple Mail (2.3864.300.41.1.7)
+Received-SPF: pass client-ip=2607:f8b0:4864:20::630;
+ envelope-from=qingwei.hu@bytedance.com; helo=mail-pl1-x630.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -98,56 +107,206 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds a `query-tpm-health` QMP command and implements it for
-the `tpm-emulator` backend so management layers can monitor TPM backend
-peer liveness and in-flight command duration on demand.
+Hi Daniel,
 
-During testing with a SIGSTOP'd swtpm and an in-flight `tpm2_getrandom`
-command in the guest, the QEMU main loop (BQL) blocked inside
-`tpm_emulator_unix_tx_bufs()`, preventing regular QMP commands from
-executing.  Marking `query-tpm-health` as `'allow-oob': true` and
-protecting the tracked state with a dedicated leaf mutex (`health_lock`)
-allows it to remain responsive via `exec-oob` during a hang.
+> On Dec 24, 2026, at 21:16, Daniel Henrique Barboza =
+<daniel.barboza@oss.qualcomm.com> wrote:
+>=20
+>=20
+>=20
+> On 12/23/2026 7:04 AM, Qingwei Hu wrote:
+>> Reserve space for memory devices above DRAM on RV64. Calculate the
+>> 1 GiB-aligned base and the size in virt_get_device_memory_range(),
+>> including 1 GiB of alignment space per slot as on PC.
+>> Have virt_init_device_memory() validate the RAM and device memory
+>> ranges and return the end of memory. Account for slot padding and
+>> base alignment when checking the limit. On RV64, reserve space for
+>> the high PCIe MMIO window within the 56-bit physical address space
+>> and align the window above the returned end address.
+>> AI-used-for: code
+>> Signed-off-by: Qingwei Hu <qingwei.hu@bytedance.com>
+>> ---
+>=20
+> LGTM overall.  A few nits:
+>=20
+>=20
+>>  hw/riscv/Kconfig |  1 +
+>>  hw/riscv/virt.c  | 60 =
+++++++++++++++++++++++++++++++++++++++++++++----
+>>  2 files changed, 57 insertions(+), 4 deletions(-)
+>> diff --git a/hw/riscv/Kconfig b/hw/riscv/Kconfig
+>> index ccdd27d250..8046745f79 100644
+>> --- a/hw/riscv/Kconfig
+>> +++ b/hw/riscv/Kconfig
+>> @@ -56,6 +56,7 @@ config RISCV_VIRT
+>>      select DEVICE_TREE
+>>      select RISCV_NUMA
+>>      select GOLDFISH_RTC
+>> +    select MEM_DEVICE
+>>      select PCI
+>>      select PCI_EXPRESS_GENERIC_BRIDGE
+>>      select PFLASH_CFI01
+>> diff --git a/hw/riscv/virt.c b/hw/riscv/virt.c
+>> index ca4d5bc05b..4a61e1be5b 100644
+>> --- a/hw/riscv/virt.c
+>> +++ b/hw/riscv/virt.c
+>> @@ -19,6 +19,7 @@
+>>   */
+>>    #include "qemu/osdep.h"
+>> +#include "qemu/bitops.h"
+>>  #include "qemu/units.h"
+>>  #include "qemu/error-report.h"
+>>  #include "qemu/guest-random.h"
+>> @@ -57,6 +58,7 @@
+>>  #include "hw/pci/pci.h"
+>>  #include "hw/pci-host/gpex.h"
+>>  #include "hw/display/ramfb.h"
+>> +#include "hw/acpi/acpi.h"
+>>  #include "hw/acpi/aml-build.h"
+>>  #include "qapi/qapi-type-infos-common.h"
+>>  #include "hw/virtio/virtio-iommu.h"
+>> @@ -715,6 +717,55 @@ static void virt_machine_done(Notifier =
+*notifier, void *data)
+>>      }
+>>  }
+>>  +static void virt_get_device_memory_range(RISCVVirtState *s,
+>> +                                         hwaddr *devmem_base,
+>> +                                         ram_addr_t *devmem_size)
+>=20
+> I suggest changing the function to use a MachineState *ms instead of =
+RISCVVIRTState,
+> while adding a new 'hwaddr ram_base' parameter to get the =
+s->memmap[VIRT_DRAM].base
+> val.  It makes the code generic enough to be reused later by other =
+machines.
 
-Testing performed:
-- Idle: `{"exec-oob":"query-tpm-health","id":"h1"}`
-  -> `{"return": [{"id": "tpm0", "alive": true}], "id": "h1"}`
-- Paused swtpm (`kill -STOP`) with guest blocked in `tpm2_getrandom`:
-  -> `{"return": [{"in-flight-ms": 37020, "id": "tpm0", "alive": true}], "id": "h2"}`
-- Killed swtpm (`kill -9`):
-  -> `{"return": [{"id": "tpm0", "alive": false}], "id": "h3"}`
+I=E2=80=99ll make the change in v2.
 
-Changes in v2:
-- Replaced the periodic 5-second `PTM_PING` background timer with
-  on-demand `kill(pid, 0)` liveness checking and `in-flight-ms` timing.
-- Retrieved the swtpm peer PID via `SO_PEERCRED` on the control socket.
-- Dropped the `TPM_HEALTH_CHANGED` event for now to keep the series
-  minimal and avoid guessing arbitrary timeout thresholds.
-- Marked `query-tpm-health` with `'allow-oob': true` so it remains
-  callable when a stalled TPM backend blocks the BQL.
-- Split the series into two patches: QAPI/generic plumbing (Patch 1)
-  and `tpm-emulator` implementation (Patch 2).
+>=20
+>=20
+>> +{
+>> +    MachineState *ms =3D MACHINE(s);
+>> +    ram_addr_t size;
+>> +    hwaddr addr;
+>> +
+>> +    size =3D ms->maxram_size - ms->ram_size;
+>> +    addr =3D ROUND_UP(s->memmap[VIRT_DRAM].base + ms->ram_size, =
+GiB);
+>> +
+>> +    /* Allow for up to 1 GiB alignment per memory slot. */
+>> +    size +=3D ms->ram_slots * GiB;
+>> +
+>> +    *devmem_base =3D addr;
+>> +    *devmem_size =3D size;
+>> +}
+>> +
+>> +static hwaddr virt_init_device_memory(RISCVVirtState *s, hwaddr =
+mem_limit)
+>> +{
+>> +    MachineState *ms =3D MACHINE(s);
+>> +    const hwaddr ram_base =3D s->memmap[VIRT_DRAM].base;
+>> +    hwaddr devmem_base;
+>> +    ram_addr_t devmem_size;
+>> +
+>> +    if (MAX(ms->ram_size, ms->maxram_size) > mem_limit - ram_base) {
+>> +        error_report("maxmem leaves no room for high PCIe MMIO");
+>> +        exit(EXIT_FAILURE);
+>> +    }
+>> +    if (ms->maxram_size <=3D ms->ram_size) {
+>> +        return ram_base + ms->ram_size;
+>> +    }
+>=20
+>=20
+> I am not aware of any case where ms->maxram_size will be smaller than =
+ms->ram_size.
+> Care to give an example?
 
-Chakravarthy Arisetty (2):
-  tpm: Add query-tpm-health QMP command
-  tpm-emulator: Track peer liveness and in-flight command duration
+Here's an example that maxram_size can be smaller than ram_size:
 
- backends/tpm/tpm_backend.c   |  9 +++++
- backends/tpm/tpm_emulator.c  | 65 ++++++++++++++++++++++++++++++++++++
- include/system/tpm_backend.h |  5 +++
- qapi/tpm.json                | 37 ++++++++++++++++++++
- system/tpm.c                 | 16 +++++++++
- 5 files changed, 132 insertions(+)
+qemu-system-riscv64 \
+    -machine virt,memory-backend=3Dram0 \
+    -object memory-backend-ram,id=3Dram0,size=3D1G \
+    -m slots=3D1,maxmem=3D512M \
+    -S -bios none -nodefaults -display none -qmp stdio
 
---
-2.50.1 (Apple Git-155)
+In this case, machine_set_mem() sets maxram_size to 512 MiB. Later,
+qemu_resolve_machine_memdev() sets ram_size to 1 GiB, while maxram_size
+remains at 512 MiB.
+
+This can also happen when the -m option is omitted entirely.
+
+I'd prefer to keep the current checks to account for this case and avoid
+an unsigned underflow in maxram_size - ram_size when calculating the =
+device
+memory size.
+
+Would you prefer to keep these defensive checks or fix the underlying =
+issue
+in the generic memory initialization code?
+
+>=20
+>> +
+>> +    if (ms->ram_slots > ACPI_MAX_RAM_SLOTS) {
+>> +        error_report("Unsupported number of memory slots: %" PRIu64
+>> +                     " (maximum: %d)", ms->ram_slots, =
+ACPI_MAX_RAM_SLOTS);
+>> +        exit(EXIT_FAILURE);
+>> +    }
+>> +
+>> +    virt_get_device_memory_range(s, &devmem_base, &devmem_size);
+>> +    if (devmem_size > mem_limit - devmem_base) {
+>> +        error_report("maxmem and slots leave no room for high PCIe =
+MMIO");
+>> +        exit(EXIT_FAILURE);
+>> +    }
+>> +
+>> +    machine_memory_devices_init(ms, devmem_base, devmem_size);
+>> +    return devmem_base + devmem_size;
+>> +}
+>> +
+>>  static void virt_machine_init(MachineState *machine)
+>>  {
+>>      RISCVVirtState *s =3D RISCV_VIRT_MACHINE(machine);
+>> @@ -877,11 +928,12 @@ static void virt_machine_init(MachineState =
+*machine)
+>>          virt_high_pcie_memmap.base =3D VIRT32_HIGH_PCIE_MMIO_BASE;
+>>          virt_high_pcie_memmap.size =3D VIRT32_HIGH_PCIE_MMIO_SIZE;
+>>      } else {
+>> +        const hwaddr mem_limit =3D BIT_ULL(56) - =
+VIRT64_HIGH_PCIE_MMIO_SIZE;
+>=20
+> Instead of BIT_ULL(56) please add a macro with a meaningful name.
+
+I=E2=80=99ll make the change in v2.
+
+>=20
+>=20
+> Thanks,
+> Daniel
+>> +        hwaddr mem_end =3D virt_init_device_memory(s, mem_limit);
+>> +
+>>          virt_high_pcie_memmap.size =3D VIRT64_HIGH_PCIE_MMIO_SIZE;
+>> -        virt_high_pcie_memmap.base =3D s->memmap[VIRT_DRAM].base +
+>> -                                     machine->ram_size;
+>> -        virt_high_pcie_memmap.base =3D
+>> -            ROUND_UP(virt_high_pcie_memmap.base, =
+virt_high_pcie_memmap.size);
+>> +        virt_high_pcie_memmap.base =3D ROUND_UP(mem_end,
+>> +                                              =
+VIRT64_HIGH_PCIE_MMIO_SIZE);
+>>      }
+>>        /* register system main memory (actual RAM) */
+
+Thanks,
+Qingwei
+
+
 
 
