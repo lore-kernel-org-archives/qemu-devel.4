@@ -1,88 +1,89 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7515606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C478F606A334
 	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 05:45:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hJFycjDR
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tfPRwimb
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgy6f-0004BP-8P; Fri, 25 Dec 2026 00:44:46 -0500
+	id 1xgy6f-0004BD-8J; Fri, 25 Dec 2026 00:44:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <arisetty@gmail.com>)
- id 1xgy6V-00049F-Uf
- for qemu-devel@nongnu.org; Fri, 25 Dec 2026 00:44:37 -0500
-Received: from mail-dl1-x122e.google.com ([2607:f8b0:4864:20::122e])
+ id 1xgy6Y-00049l-H0
+ for qemu-devel@nongnu.org; Fri, 25 Dec 2026 00:44:40 -0500
+Received: from mail-dl1-x122a.google.com ([2607:f8b0:4864:20::122a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <arisetty@gmail.com>)
- id 1xgy6U-0004fN-6J
- for qemu-devel@nongnu.org; Fri, 25 Dec 2026 00:44:35 -0500
-Received: by mail-dl1-x122e.google.com with SMTP id
- a92af1059eb24-1a3c08d6928so3683541c88.0
- for <qemu-devel@nongnu.org>; Thu, 24 Dec 2026 21:44:33 -0800 (PST)
+ id 1xgy6W-0004s1-IX
+ for qemu-devel@nongnu.org; Fri, 25 Dec 2026 00:44:38 -0500
+Received: by mail-dl1-x122a.google.com with SMTP id
+ a92af1059eb24-1bd2ee5cfbdso3116002c88.0
+ for <qemu-devel@nongnu.org>; Thu, 24 Dec 2026 21:44:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798177472; x=1798782272; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1798177475; x=1798782275; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=0u7KGwUc8XpcDuNWPZCl7i+Me2XUJ11B3jzKaxS6qHY=;
- b=hJFycjDREVXnMows8OArXHGDZ729cJqPAJbzmqKbg02R+gjHcDjDzhJVI/UPLXTlEs
- omP97ZG9czNusU3/i/fSFUfsIFjOwpdk40xnd0AVZ1eNAscuQY1t7SRlQQe9gfh6qIki
- ZP32KcaBDV2/SpI0VmdWIqOzMVFRpOd3ML09SqTuZ1lkZ0sG/7MyRvLwapk9y47XQEaG
- yajkvAIHPJUM07c8pnOAOJSmZoMdRvsq7HVoonYFP9qeCmxF6hk0f+mDATGUxNb/XUhB
- VS9PGao0DGLuW4M/aQaYMn8Ti6U5NJ/Ez8aFKVC5G3apsuRKFfacv3o+nsx0kvkYffE5
- MAEQ==
+ bh=9KJaM2EtEpCDZznqbEXWW3Xeui52Hak4HAF8xq4VuaM=;
+ b=tfPRwimbRKzXdFQEUgRDOGZTye2ExVbWsEt9oEwIStBi8rh0O8JGuZSQT4qaQZ1WwN
+ KTRQKnaToYQoxPt9WqmXRN1/YTn3spoOh6PZTh5p4G2ruhs8uJ8JjrUmRalJmqlGnTsD
+ 69+PVcGlVipm8/8dxnrB+jhWVD55XD0y/ZRs49s7V+5cQnY454BxQMWFoL92nh2rdZEi
+ grc86eeetDoSDoKAgxEHKrBSFbZKeViP0qPMWodQLyaLS3mLGCYYCJF8JxIfcEocpL6p
+ mJE1dYEVui/b2QUV2zKfJL0DIOvdlzecrp2MfO+zXL+uaJBrtYaGhPolxtLvHr9DEGSo
+ 18oQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798177472; x=1798782272;
+ d=1e100.net; s=20260707; t=1798177475; x=1798782275;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=0u7KGwUc8XpcDuNWPZCl7i+Me2XUJ11B3jzKaxS6qHY=;
- b=waQnuwLc4F0fu407v07GPckKgCO2/PDKWV4zn4613CxoTo12XlwsE/fyO+R8eOp7ci
- MT783syUzcJn4WJBbR83LeL0GyB1pjCFY5LHCT7N0vowX47hLMPBdOMQnFyXIwN/olX7
- Kz1f1mS6HisHpyltfhsCqbBBJur+OF8061HupgExzpQ/oNMn1iCls+53TMy+lLE/yHB1
- J76B7ZYI8v2tAhz55s0+HQsJ5bJKUBLcMVeQc2SEd4GiNmuFUFf1DPwHGEHAhib2VJcS
- O8g4cLTqpTiaKXe8DlUTVmSx6CRBgReIn3bUmf4MjgG+x/3n1xviyVTt/13uzizXfy3G
- X8Ew==
-X-Gm-Message-State: AB4q+uGXy570hphSZeioYvTCnNPBsih1URh2EHELRk7KEf9v65l7W8mn
- wNAs9IRjMTO/bVAcor/LqMkW6eTYC6IaRSrZrOK+y+27T6cWkGmc6kN+5ACzHg==
-X-Gm-Gg: AZFdTZcvJrmy+nRDQoJb472Unk/gsPvt0R/PkOfr9zSTmwuNnR09JJGdAk96TeBkvX6
- pAZLN0rCSZevEo51pPlTtlO1E0Lpk8xfbewF0n3NfW3oMK/wC6vit3HHp6s9vvBw6Fwza51fm4w
- b5ghC2uWKFdj2btmgot1V11dj06Z9Ca0hcPJWDUC1BXmJvccCP1L//ahSiHafB56l/3ILvJpQdr
- +8Qk7aOL01ZvW2zzbKmwowkF7X+2DYQ2mzUgGfOEn013urSmeDNBKVPM+H7U1rFakzD/foywAxL
- 8a/m9qxQdWxKSg3NMMhGsbsDabILfjrkStom1RF4iVq41STLewudtf9yFlUaww9db3eO7tFrYB9
- +xINe7tLlq8CBMrDtb4hICDUunsbNTUwKbm1L583j1fKFOzhneLe3qWqjQWzrVobLbANfR8c0Iq
- sTam3sozlKkdmQgC6BhpXYELPrpFlGMSqdpcyXTHqfGKv6MuwXOCz0NfMSW6WE60aluvpoYAokb
- FzdnnnU91oWx4WS9QQW5GNM9tZLzJVVV92APpO1zWwo1agNi/BlDn2MymtnREXcKN4Yu9V2A7wS
- TFZQeYslqkZ7gx3cTAZaoFThlQMXWcCgF3SFmgi2b7Qz3PrnAWjP9qocuDcS2SGhHmF7yQzNmr8
- murshexaPHbvaJ1EN9cbI6HeKI+qUOb7l6ZfV
-X-Received: by 2002:a05:701a:cc17:10b0:1b5:bcec:8fa8 with SMTP id
- a92af1059eb24-1c9b731bc51mr10029825c88.23.1798177472364; 
- Thu, 24 Dec 2026 21:44:32 -0800 (PST)
+ bh=9KJaM2EtEpCDZznqbEXWW3Xeui52Hak4HAF8xq4VuaM=;
+ b=QprgFSRrGl5GAHLF0Z7F4F5gAaBfnrffc3fBfJBbEx649CrJBbbEDsEcUrMwCUfWU8
+ QsyDVbt1vuwpEYINiPVNseEeTYubCCeyaDAm+YKYBbJLRtQDTw5ZB6mpONjsbC436VTi
+ j1+bYmfVJ88DeUO17BYm/MaKFJytx1052vpHW1I6oN1+mWo/j4rhmnRwm7CKSKoDPv/y
+ WD8I9Rzfq90KOGL+ujSlHQhhJ6kKPUoDvvtCl9ljmZBLLetowitucw9Atk2VxzaF2mJs
+ eJVXP34xQ+M+QBUJ8EAnw+A5eD/88MynQ3wjxJhJi0jCrbyAvXfqc8CdAeP0TLVwYdO0
+ ocJQ==
+X-Gm-Message-State: AB4q+uHMnDFRf14mMZ0WtLjsxYXwO/u7WJsHbQrJdmTWdLvnD+uf3otK
+ op5jWUdZw5/IyL2dY09G/KMt3CyjF1cRBE2UNi10lDBdPZEfKcamTo66W4bMzw==
+X-Gm-Gg: AZFdTZdcbj0VamLyqTPSC0LXKYk3nD3GEv/SSp5EHY7qnDMgy0o87Qn36Y3GLUtI0ON
+ jpsTKoYfl8QAckqNOZOILhTgIReBP3gqMDqp7zfceWddihgRJQgu/589hFn954zTguw3IRGqCnX
+ ph+SosC/Bt773pIUp1Iam3+fyYbTILmlf2Vs0z0ZKcSK6UUUEEQkJiHsqQGUySfRYg+60k3CQZx
+ +yEsP1dxDMxMQ6tSJwr3FUunsnn9panRGxm10jm6BSQVALfxl7yxYNSDywWcc43VE43juT6eEBE
+ EcsxOIDUeuOdy05gWOgzP/N3ScvWp7cwsv/Ym9BkR17lK0ewdodzEkOiBemQ2Kqm88cXkBf32lP
+ UXyOxT3Vx3gfp7HsHD5MNBMbi51dAsLHwLaSo8gh5vnvC4Ve9XsavCzuDMUJJmv3Qe50kn7Od/9
+ rsUJaLuLikRixP1Q5YCT59W5UlP+Tn9l2xSVnAvI9y1zxdBvXoY2QShJyJF2KfhEhPNhNj36yT+
+ 7L+HhRsIsgrFdk89S0/wazcQF63eWpyaF+CEUt1M/eH3kB0+Ll5W/PAjogc73nLVUo+xQxHym2S
+ LUUvhDeI8fc6JD2KN2o6CXNwDoixqpaNI5CzdpG+duGDQ3uDzIVTLiRdjLcCIOmwGN/qc9VQmFU
+ T5d0wDHaw1dQ56OvV9gGxcWNu57nZvYSLsOuB
+X-Received: by 2002:a05:701b:221a:b0:1c5:d0d1:4e0e with SMTP id
+ a92af1059eb24-1c9b96d1e74mr9240664c88.32.1798177474726; 
+ Thu, 24 Dec 2026 21:44:34 -0800 (PST)
 Received: from sjc-mpif4.attlocal.net
  ([2600:1700:38c1:3ae0:a032:f7a4:19f9:4da7])
  by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1c160d18635sm53733663c88.15.2026.12.24.21.44.31
+ a92af1059eb24-1c160d18635sm53733663c88.15.2026.12.24.21.44.34
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Thu, 24 Dec 2026 21:44:32 -0800 (PST)
+ Thu, 24 Dec 2026 21:44:34 -0800 (PST)
 From: Chakravarthy Arisetty <arisetty@gmail.com>
 X-Google-Original-From: Chakravarthy Arisetty <carisett@akamai.com>
 To: qemu-devel@nongnu.org
 Cc: stefanb@linux.vnet.ibm.com, armbru@redhat.com, eblake@redhat.com,
  Chakravarthy Arisetty <carisett@akamai.com>
-Subject: [PATCH v2 1/2] tpm: Add query-tpm-health QMP command
-Date: Thu, 24 Dec 2026 21:44:22 -0800
-Message-ID: <20261225054423.7316-2-carisett@akamai.com>
+Subject: [PATCH v2 2/2] tpm-emulator: Track peer liveness and in-flight
+ command duration
+Date: Thu, 24 Dec 2026 21:44:23 -0800
+Message-ID: <20261225054423.7316-3-carisett@akamai.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261225054423.7316-1-carisett@akamai.com>
 References: <20261225054423.7316-1-carisett@akamai.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::122e;
- envelope-from=arisetty@gmail.com; helo=mail-dl1-x122e.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::122a;
+ envelope-from=arisetty@gmail.com; helo=mail-dl1-x122a.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -109,140 +110,162 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a query-tpm-health QMP command and a TPMBackendClass->get_health()
-callback so management layers can query TPM backend peer liveness and
-in-flight command duration on demand, without a background polling timer.
+Implement TPMBackendClass->get_health() for the tpm-emulator backend:
 
-Mark the command 'allow-oob': true because a stalled TPM backend blocks
-the main loop (BQL) while handling a request, preventing regular QMP
-commands from executing during the very hang this command is meant to
-diagnose.
+- Retrieve the peer emulator PID via SO_PEERCRED on the control socket
+  (when available) and check liveness on demand with kill(pid, 0).
+- Record cmd_in_flight and cmd_start_ns around request execution to
+  report how long the current TPM command has been running in
+  milliseconds.
+
+Protect this state with a dedicated leaf mutex (health_lock) so
+query-tpm-health can run safely out-of-band without contending with
+tpm_emu->mutex or the BQL.
 
 AI-used-for: code
 Signed-off-by: Chakravarthy Arisetty <carisett@akamai.com>
 ---
- backends/tpm/tpm_backend.c   |  9 +++++++++
- include/system/tpm_backend.h |  5 +++++
- qapi/tpm.json                | 37 ++++++++++++++++++++++++++++++++++++
- system/tpm.c                 | 16 ++++++++++++++++
- 4 files changed, 67 insertions(+)
+ backends/tpm/tpm_emulator.c | 65 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
 
-diff --git a/backends/tpm/tpm_backend.c b/backends/tpm/tpm_backend.c
-index 8cf80043ac..61cdaa66a0 100644
---- a/backends/tpm/tpm_backend.c
-+++ b/backends/tpm/tpm_backend.c
-@@ -204,3 +204,12 @@ static void register_types(void)
- }
+diff --git a/backends/tpm/tpm_emulator.c b/backends/tpm/tpm_emulator.c
+index 0c9e32f36a..ea0cd738ad 100644
+--- a/backends/tpm/tpm_emulator.c
++++ b/backends/tpm/tpm_emulator.c
+@@ -45,6 +45,10 @@
+ #include "chardev/char-fe.h"
+ #include "trace.h"
+ #include "qom/object.h"
++#include <signal.h>
++#include <sys/socket.h>
++#include "io/channel-socket.h"
++#include "chardev/char-socket.h"
  
- type_init(register_types);
+ #define TYPE_TPM_EMULATOR "tpm-emulator"
+ OBJECT_DECLARE_SIMPLE_TYPE(TPMEmulator, TPM_EMULATOR)
+@@ -85,6 +89,13 @@ struct TPMEmulator {
+ 
+     bool relock_storage;
+     VMChangeStateEntry *vmstate;
 +
-+void tpm_backend_get_health(TPMBackend *tb, TPMHealthInfo *info)
-+{
-+    TPMBackendClass *k = TPM_BACKEND_GET_CLASS(tb);
-+
-+    if (k->get_health) {
-+        k->get_health(tb, info);
-+    }
-+}
-diff --git a/include/system/tpm_backend.h b/include/system/tpm_backend.h
-index 01b11f629c..d6ba1dfe34 100644
---- a/include/system/tpm_backend.h
-+++ b/include/system/tpm_backend.h
-@@ -17,6 +17,7 @@
- #include "qemu/option.h"
- #include "system/tpm.h"
- #include "qapi/error.h"
-+#include "qapi/qapi-types-tpm.h"
- 
- #ifdef CONFIG_TPM
- 
-@@ -80,6 +81,8 @@ struct TPMBackendClass {
-     TpmTypeOptions *(*get_tpm_options)(TPMBackend *t);
- 
-     void (*handle_request)(TPMBackend *s, TPMBackendCmd *cmd, Error **errp);
-+
-+    void (*get_health)(TPMBackend *tb, TPMHealthInfo *info);
++    /* Peer liveness & in-flight command tracking */
++    pid_t peer_pid;
++    bool has_peer_pid;
++    bool cmd_in_flight;
++    int64_t cmd_start_ns;
++    QemuMutex health_lock;
  };
  
- /**
-@@ -211,6 +214,8 @@ TPMInfo *tpm_backend_query_tpm(TPMBackend *s);
+ struct tpm_error {
+@@ -271,6 +282,11 @@ static void tpm_emulator_handle_request(TPMBackend *tb, TPMBackendCmd *cmd,
  
- TPMBackend *qemu_find_tpm_be(const char *id);
+     trace_tpm_emulator_handle_request();
  
-+void tpm_backend_get_health(TPMBackend *tb, TPMHealthInfo *info);
++    qemu_mutex_lock(&tpm_emu->health_lock);
++    tpm_emu->cmd_in_flight = true;
++    tpm_emu->cmd_start_ns = qemu_clock_get_ns(QEMU_CLOCK_REALTIME);
++    qemu_mutex_unlock(&tpm_emu->health_lock);
 +
- #endif /* CONFIG_TPM */
- 
- #endif /* TPM_BACKEND_H */
-diff --git a/qapi/tpm.json b/qapi/tpm.json
-index 6d94be656a..36a52e150f 100644
---- a/qapi/tpm.json
-+++ b/qapi/tpm.json
-@@ -177,3 +177,40 @@
- ##
- { 'command': 'query-tpm', 'returns': ['TPMInfo'],
-   'if': 'CONFIG_TPM' }
+     if (tpm_emulator_set_locality(tpm_emu, cmd->locty, errp) < 0 ||
+         tpm_emulator_unix_tx_bufs(tpm_emu, cmd->in, cmd->in_len,
+                                   cmd->out, cmd->out_len,
+@@ -278,6 +294,10 @@ static void tpm_emulator_handle_request(TPMBackend *tb, TPMBackendCmd *cmd,
+         tpm_util_write_fatal_error_response(cmd->out, cmd->out_len,
+                                             TPM_EMULATOR(tb)->tpm_version);
+     }
 +
-+##
-+# @TPMHealthInfo:
-+#
-+# Health and activity information for a TPM backend.
-+#
-+# @id: The TPM backend ID (e.g., "tpm0").
-+#
-+# @alive: Whether the peer emulator process is alive, checked via
-+#     kill(pid, 0).  Omitted if the peer PID is unavailable (for
-+#     example, non-emulator backends or non-Linux hosts).
-+#
-+# @in-flight-ms: How long the current TPM command has been executing,
-+#     in milliseconds.  Omitted if no command is currently in flight.
-+#
-+# Since: 12.0
-+##
-+{ 'struct': 'TPMHealthInfo',
-+  'data': { 'id': 'str',
-+            '*alive': 'bool',
-+            '*in-flight-ms': 'int' },
-+  'if': 'CONFIG_TPM' }
-+
-+##
-+# @query-tpm-health:
-+#
-+# Return health and in-flight command status for all configured TPM
-+# backends.
-+#
-+# Returns: A list of @TPMHealthInfo objects.
-+#
-+# Since: 12.0
-+##
-+{ 'command': 'query-tpm-health',
-+  'returns': ['TPMHealthInfo'],
-+  'allow-oob': true,
-+  'if': 'CONFIG_TPM' }
-diff --git a/system/tpm.c b/system/tpm.c
-index 903b29c043..bcb2bf8cb5 100644
---- a/system/tpm.c
-+++ b/system/tpm.c
-@@ -238,3 +238,19 @@ TpmModelList *qmp_query_tpm_models(Error **errp)
- 
-     return head;
++    qemu_mutex_lock(&tpm_emu->health_lock);
++    tpm_emu->cmd_in_flight = false;
++    qemu_mutex_unlock(&tpm_emu->health_lock);
  }
-+
-+TPMHealthInfoList *qmp_query_tpm_health(Error **errp)
+ 
+ static int tpm_emulator_probe_caps(TPMEmulator *tpm_emu)
+@@ -616,6 +636,27 @@ static int tpm_emulator_block_migration(TPMEmulator *tpm_emu)
+     return 0;
+ }
+ 
++static void tpm_emulator_update_peer_pid(TPMEmulator *tpm_emu)
 +{
-+    TPMBackend *drv;
-+    TPMHealthInfoList *head = NULL, **tail = &head;
++#ifdef SO_PEERCRED
++    Chardev *chr = qemu_chr_fe_get_driver(&tpm_emu->ctrl_chr);
++    if (chr && object_dynamic_cast(OBJECT(chr), TYPE_CHARDEV_SOCKET)) {
++        SocketChardev *s = SOCKET_CHARDEV(chr);
++        QIOChannelSocket *sioc = QIO_CHANNEL_SOCKET(s->ioc);
++        struct ucred cred;
++        socklen_t len = sizeof(cred);
 +
-+    QLIST_FOREACH(drv, &tpm_backends, list) {
-+        TPMHealthInfo *info = g_new0(TPMHealthInfo, 1);
-+
-+        info->id = g_strdup(drv->id);
-+        tpm_backend_get_health(drv, info);
-+        QAPI_LIST_APPEND(tail, info);
++        if (sioc && getsockopt(sioc->fd, SOL_SOCKET, SO_PEERCRED,
++                               &cred, &len) == 0 && cred.pid > 0) {
++            qemu_mutex_lock(&tpm_emu->health_lock);
++            tpm_emu->peer_pid = cred.pid;
++            tpm_emu->has_peer_pid = true;
++            qemu_mutex_unlock(&tpm_emu->health_lock);
++        }
 +    }
-+
-+    return head;
++#endif
 +}
++
+ static int tpm_emulator_prepare_data_fd(TPMEmulator *tpm_emu)
+ {
+     ptm_res res;
+@@ -642,6 +683,8 @@ static int tpm_emulator_prepare_data_fd(TPMEmulator *tpm_emu)
+         goto err_exit;
+     }
+ 
++    tpm_emulator_update_peer_pid(tpm_emu);
++
+     close(fds[1]);
+ 
+     return 0;
+@@ -1039,6 +1082,7 @@ static void tpm_emulator_inst_init(Object *obj)
+     tpm_emu->options = g_new0(TPMEmulatorOptions, 1);
+     tpm_emu->cur_locty_number = ~0;
+     qemu_mutex_init(&tpm_emu->mutex);
++    qemu_mutex_init(&tpm_emu->health_lock);
+     tpm_emu->vmstate =
+         qemu_add_vm_change_state_handler(tpm_emulator_vm_state_change,
+                                          tpm_emu);
+@@ -1086,12 +1130,31 @@ static void tpm_emulator_inst_finalize(Object *obj)
+     tpm_sized_buffer_reset(&state_blobs->permanent);
+     tpm_sized_buffer_reset(&state_blobs->savestate);
+ 
++    qemu_mutex_destroy(&tpm_emu->health_lock);
+     qemu_mutex_destroy(&tpm_emu->mutex);
+     qemu_del_vm_change_state_handler(tpm_emu->vmstate);
+ 
+     vmstate_unregister(NULL, &vmstate_tpm_emulator, obj);
+ }
+ 
++static void tpm_emulator_get_health(TPMBackend *tb, TPMHealthInfo *info)
++{
++    TPMEmulator *tpm_emu = TPM_EMULATOR(tb);
++
++    qemu_mutex_lock(&tpm_emu->health_lock);
++    if (tpm_emu->has_peer_pid) {
++        info->has_alive = true;
++        info->alive = (kill(tpm_emu->peer_pid, 0) == 0 || errno == EPERM);
++    }
++    if (tpm_emu->cmd_in_flight) {
++        int64_t elapsed_ns =
++            qemu_clock_get_ns(QEMU_CLOCK_REALTIME) - tpm_emu->cmd_start_ns;
++        info->has_in_flight_ms = true;
++        info->in_flight_ms = elapsed_ns / 1000000;
++    }
++    qemu_mutex_unlock(&tpm_emu->health_lock);
++}
++
+ static void tpm_emulator_class_init(ObjectClass *klass, const void *data)
+ {
+     TPMBackendClass *tbc = TPM_BACKEND_CLASS(klass);
+@@ -1109,6 +1172,8 @@ static void tpm_emulator_class_init(ObjectClass *klass, const void *data)
+     tbc->get_tpm_options = tpm_emulator_get_tpm_options;
+ 
+     tbc->handle_request = tpm_emulator_handle_request;
++
++    tbc->get_health = tpm_emulator_get_health;
+ }
+ 
+ static const TypeInfo tpm_emulator_info = {
 -- 
 2.50.1 (Apple Git-155)
 
