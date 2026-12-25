@@ -1,76 +1,94 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F5E7606A31A
-	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 04:45:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7515606A32A
+	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 05:45:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=Krtnvdtq
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hJFycjDR
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgxB1-0005Rz-2q; Thu, 24 Dec 2026 23:45:11 -0500
+	id 1xgy6f-0004BP-8P; Fri, 25 Dec 2026 00:44:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <temashking@foxmail.com>)
- id 1xgxB0-0005Rn-4K; Thu, 24 Dec 2026 23:45:10 -0500
-Received: from out203-205-221-155.mail.qq.com ([203.205.221.155])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <temashking@foxmail.com>)
- id 1xgxAx-0007f2-DQ; Thu, 24 Dec 2026 23:45:09 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
- s=s201512; t=1798173901;
- bh=7d++pYdpNPt4ni0xkNelP7scoIiTPX2KzZcs7qcmjYM=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=KrtnvdtqAUxrkzYjJUw/vPRMDD66UHmX+wcmoXIagMENWPfUlS40I10KaMEd/g7cW
- ikaQ3f00udKMsg5mmauzaIAldZIIHLg6e5ymmTkBvuQO6Ue76hHQIfCZHjgiQa0T67
- Y9gvwhz+Qi/PrUeAo9t4SpBxQkErGijmrkTX3QCw=
-Received: from DESKTOP-LFLATRH.localdomain ([113.72.18.103])
- by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
- id B2A8BA99; Fri, 25 Dec 2026 12:44:42 +0800
-X-QQ-mid: xmsmtpt1798173894t6gdxlm9p
-Message-ID: <tencent_7E0F234CD7C7A0AD1CDEBDCB632CA36E0507@qq.com>
-X-QQ-XMAILINFO: Mdj+JNnRVXRTu3uZpKy8bF9Pufe8AIvkYgF/K6lY1CSbPnnTp9rUA8V+ZZ5seV
- 4pjwWMbt+jvgA5Tkck3QXpfQGoFLb5msOofN45vxUDke7aE8i3gRpF7D46F3P6fwYzpKZcu8D/S1
- MgvOrpbIyAJhBXbYtg3AA3sDRaoJkNOKT9aGoC49ScZRll0Cgn2USuEEB6v603Xn9+49bKOJi4lU
- rvkLr+5GW2JbTgiKzhZRJ0h+EZ8b6KKOmnwDmww1B+9/ftPxwiyriXYmkl8tyL5U6W1+OitAXDaR
- hUx7UnezFPA34YkYWqJy6cNIi+iSQyjbuPvt8nrtz8a21EdMVvmAUQ2PAlU9XyW8LI1mbs7kY9b+
- RyB3Yls00xzfWaCxL2/9o6B96GI+8gVAhLN7aWPjbHjFE51wQi16RCwzf4N5gk/I6VNBPHtGBBn6
- 3KyMBaU2MoV0yayjAaYk6eSb88ynJrUzlwEe0Ix18eVzH8z7wkJVkvsdvTit3mV32V1jE8upqr/Y
- XhHdMOwmYN6QI4WOvBygfYQYTzlvYKITWTW4OJx2SdRas7KbXmgltmxEbxU/oyjBQW2k6xnpsHbF
- 815hDQyo/UXZVe1jBbrvA7KxTnH3S4349Y9Gzm1JbD/BZZ92I8qtj9Ky2dIwsBJR3iGhZa5Lnxk+
- I3Aza0vm2ZPcwexnj5An8TOXyZN0EHYe+UwkPLVnTCwSqrchTDrIuDmomuLdgwh1F1DQ87EgezOV
- a3eANhs/bWBuOMvqLMT6hemLjez8Hnc9l1GfYI6ysQu3sE5sVQx9lcYbWa9gb6wOkWFlBYR3Pwty
- gDbsFbEhe8tb83H4tvJCXZ2QL19Q5K01XYU4ez4/n6a1jT6rRUnIsAIQ3LyrMENV/e2W4eupYER9
- BmQMd01P5O+098Hvr+DNG3IIJJIL6PLaOQmIaDLdghkEwN1vS4ZfIXycK1MbR9H+5DzEcpOYHXLQ
- yYnesY5c1g39WKOFibPYsbJx/z7bqAWhmx7B9WvfzoKn5t2PKhBiDxsyImnfvkheZbxNLPRMTrQj
- qqs44j96oyAkSn8iWTO+kW5AOMtcTSUQTb044D5VfnOrzQJecc1IutfTPISZ12LuJJ+3EO0BEjWQ
- E7fowhk0lJsZhKMJy5xZ2wIvHJc+8UeDOWANkvpzv/CIpfZ4hrW/I4SvUTpNhUlI8GtS+O8PV4CU
- Y/Fkoym77C54vKnBN1RGjKevjYvPRUKGooVns=
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-From: Mig Yang <temashking@foxmail.com>
+ (Exim 4.90_1) (envelope-from <arisetty@gmail.com>)
+ id 1xgy6V-00049F-Uf
+ for qemu-devel@nongnu.org; Fri, 25 Dec 2026 00:44:37 -0500
+Received: from mail-dl1-x122e.google.com ([2607:f8b0:4864:20::122e])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <arisetty@gmail.com>)
+ id 1xgy6U-0004fN-6J
+ for qemu-devel@nongnu.org; Fri, 25 Dec 2026 00:44:35 -0500
+Received: by mail-dl1-x122e.google.com with SMTP id
+ a92af1059eb24-1a3c08d6928so3683541c88.0
+ for <qemu-devel@nongnu.org>; Thu, 24 Dec 2026 21:44:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798177472; x=1798782272; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=0u7KGwUc8XpcDuNWPZCl7i+Me2XUJ11B3jzKaxS6qHY=;
+ b=hJFycjDREVXnMows8OArXHGDZ729cJqPAJbzmqKbg02R+gjHcDjDzhJVI/UPLXTlEs
+ omP97ZG9czNusU3/i/fSFUfsIFjOwpdk40xnd0AVZ1eNAscuQY1t7SRlQQe9gfh6qIki
+ ZP32KcaBDV2/SpI0VmdWIqOzMVFRpOd3ML09SqTuZ1lkZ0sG/7MyRvLwapk9y47XQEaG
+ yajkvAIHPJUM07c8pnOAOJSmZoMdRvsq7HVoonYFP9qeCmxF6hk0f+mDATGUxNb/XUhB
+ VS9PGao0DGLuW4M/aQaYMn8Ti6U5NJ/Ez8aFKVC5G3apsuRKFfacv3o+nsx0kvkYffE5
+ MAEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798177472; x=1798782272;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=0u7KGwUc8XpcDuNWPZCl7i+Me2XUJ11B3jzKaxS6qHY=;
+ b=waQnuwLc4F0fu407v07GPckKgCO2/PDKWV4zn4613CxoTo12XlwsE/fyO+R8eOp7ci
+ MT783syUzcJn4WJBbR83LeL0GyB1pjCFY5LHCT7N0vowX47hLMPBdOMQnFyXIwN/olX7
+ Kz1f1mS6HisHpyltfhsCqbBBJur+OF8061HupgExzpQ/oNMn1iCls+53TMy+lLE/yHB1
+ J76B7ZYI8v2tAhz55s0+HQsJ5bJKUBLcMVeQc2SEd4GiNmuFUFf1DPwHGEHAhib2VJcS
+ O8g4cLTqpTiaKXe8DlUTVmSx6CRBgReIn3bUmf4MjgG+x/3n1xviyVTt/13uzizXfy3G
+ X8Ew==
+X-Gm-Message-State: AB4q+uGXy570hphSZeioYvTCnNPBsih1URh2EHELRk7KEf9v65l7W8mn
+ wNAs9IRjMTO/bVAcor/LqMkW6eTYC6IaRSrZrOK+y+27T6cWkGmc6kN+5ACzHg==
+X-Gm-Gg: AZFdTZcvJrmy+nRDQoJb472Unk/gsPvt0R/PkOfr9zSTmwuNnR09JJGdAk96TeBkvX6
+ pAZLN0rCSZevEo51pPlTtlO1E0Lpk8xfbewF0n3NfW3oMK/wC6vit3HHp6s9vvBw6Fwza51fm4w
+ b5ghC2uWKFdj2btmgot1V11dj06Z9Ca0hcPJWDUC1BXmJvccCP1L//ahSiHafB56l/3ILvJpQdr
+ +8Qk7aOL01ZvW2zzbKmwowkF7X+2DYQ2mzUgGfOEn013urSmeDNBKVPM+H7U1rFakzD/foywAxL
+ 8a/m9qxQdWxKSg3NMMhGsbsDabILfjrkStom1RF4iVq41STLewudtf9yFlUaww9db3eO7tFrYB9
+ +xINe7tLlq8CBMrDtb4hICDUunsbNTUwKbm1L583j1fKFOzhneLe3qWqjQWzrVobLbANfR8c0Iq
+ sTam3sozlKkdmQgC6BhpXYELPrpFlGMSqdpcyXTHqfGKv6MuwXOCz0NfMSW6WE60aluvpoYAokb
+ FzdnnnU91oWx4WS9QQW5GNM9tZLzJVVV92APpO1zWwo1agNi/BlDn2MymtnREXcKN4Yu9V2A7wS
+ TFZQeYslqkZ7gx3cTAZaoFThlQMXWcCgF3SFmgi2b7Qz3PrnAWjP9qocuDcS2SGhHmF7yQzNmr8
+ murshexaPHbvaJ1EN9cbI6HeKI+qUOb7l6ZfV
+X-Received: by 2002:a05:701a:cc17:10b0:1b5:bcec:8fa8 with SMTP id
+ a92af1059eb24-1c9b731bc51mr10029825c88.23.1798177472364; 
+ Thu, 24 Dec 2026 21:44:32 -0800 (PST)
+Received: from sjc-mpif4.attlocal.net
+ ([2600:1700:38c1:3ae0:a032:f7a4:19f9:4da7])
+ by smtp.gmail.com with ESMTPSA id
+ a92af1059eb24-1c160d18635sm53733663c88.15.2026.12.24.21.44.31
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Thu, 24 Dec 2026 21:44:32 -0800 (PST)
+From: Chakravarthy Arisetty <arisetty@gmail.com>
+X-Google-Original-From: Chakravarthy Arisetty <carisett@akamai.com>
 To: qemu-devel@nongnu.org
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
- Kevin Wolf <kwolf@redhat.com>, Chao Liu <chao.liu.zevorn@gmail.com>,
- Bin Meng <bin.meng@processmission.com>,
- Tao Tang <tangtao1634@phytium.com.cn>, Mig Yang <temashking@foxmail.com>,
- qemu-stable@nongnu.org
-Subject: [PATCH 1/2] util/main-loop: schedule qemu_notify_bh on iohandler_ctx
-Date: Fri, 25 Dec 2026 12:44:37 +0800
-X-OQ-MSGID: <741f002a3ffab73381231c5ddfa86a330734932d.1798167501.git.temashking@foxmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1798167501.git.temashking@foxmail.com>
-References: <cover.1798167501.git.temashking@foxmail.com>
+Cc: stefanb@linux.vnet.ibm.com, armbru@redhat.com, eblake@redhat.com,
+ Chakravarthy Arisetty <carisett@akamai.com>
+Subject: [PATCH v2 1/2] tpm: Add query-tpm-health QMP command
+Date: Thu, 24 Dec 2026 21:44:22 -0800
+Message-ID: <20261225054423.7316-2-carisett@akamai.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261225054423.7316-1-carisett@akamai.com>
+References: <20261225054423.7316-1-carisett@akamai.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=203.205.221.155;
- envelope-from=temashking@foxmail.com; helo=out203-205-221-155.mail.qq.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::122e;
+ envelope-from=arisetty@gmail.com; helo=mail-dl1-x122e.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HELO_STATIC_HOST=-0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -91,57 +109,141 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-qemu_notify_event() is meant to wake main_loop_wait(), but
-qemu_notify_bh is currently attached to qemu_aio_context.  When another
-thread (such as a vCPU performing synchronous block I/O) calls
-aio_poll(qemu_aio_context, true) while the main loop is entering
-main_loop_wait(), that thread can dispatch qemu_notify_bh and consume
-qemu_aio_context's wakeup before main_loop_wait() sleeps.  A newly armed
-timer or other main-loop event can then be missed indefinitely.
+Add a query-tpm-health QMP command and a TPMBackendClass->get_health()
+callback so management layers can query TPM backend peer liveness and
+in-flight command duration on demand, without a background polling timer.
 
-Create qemu_notify_bh on iohandler_ctx instead, which is polled by
-main_loop_wait() via g_main_context_default() and not polled by
-aio_poll(qemu_aio_context, ...), and guard qemu_notify_event() on
-qemu_notify_bh directly.
+Mark the command 'allow-oob': true because a stalled TPM backend blocks
+the main loop (BQL) while handling a request, preventing regular QMP
+commands from executing during the very hang this command is meant to
+diagnose.
 
-Fixes: edec47cfef96 ("main-loop: fix qemu_notify_event for aio_notify optimization")
-Cc: qemu-stable@nongnu.org
-Signed-off-by: Mig Yang <temashking@foxmail.com>
+AI-used-for: code
+Signed-off-by: Chakravarthy Arisetty <carisett@akamai.com>
 ---
- util/main-loop.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ backends/tpm/tpm_backend.c   |  9 +++++++++
+ include/system/tpm_backend.h |  5 +++++
+ qapi/tpm.json                | 37 ++++++++++++++++++++++++++++++++++++
+ system/tpm.c                 | 16 ++++++++++++++++
+ 4 files changed, 67 insertions(+)
 
-diff --git a/util/main-loop.c b/util/main-loop.c
-index e59af0e270..012fd7aa73 100644
---- a/util/main-loop.c
-+++ b/util/main-loop.c
-@@ -182,7 +182,7 @@ AioContext *qemu_get_aio_context(void)
- 
- void qemu_notify_event(void)
- {
--    if (!qemu_aio_context) {
-+    if (!qemu_notify_bh) {
-         return;
-     }
-     qemu_bh_schedule(qemu_notify_bh);
-@@ -207,7 +207,6 @@ int qemu_init_main_loop(Error **errp)
-         return -EMFILE;
-     }
-     qemu_set_current_aio_context(qemu_aio_context);
--    qemu_notify_bh = qemu_bh_new(notify_event_cb, NULL);
-     gpollfds = g_array_new(FALSE, FALSE, sizeof(GPollFD));
-     src = aio_get_g_source(qemu_aio_context);
-     g_source_set_name(src, "aio-context");
-@@ -217,6 +216,8 @@ int qemu_init_main_loop(Error **errp)
-     g_source_set_name(src, "io-handler");
-     g_source_attach(src, NULL);
-     g_source_unref(src);
-+    qemu_notify_bh = aio_bh_new(iohandler_get_aio_context(),
-+                                notify_event_cb, NULL);
-     return 0;
+diff --git a/backends/tpm/tpm_backend.c b/backends/tpm/tpm_backend.c
+index 8cf80043ac..61cdaa66a0 100644
+--- a/backends/tpm/tpm_backend.c
++++ b/backends/tpm/tpm_backend.c
+@@ -204,3 +204,12 @@ static void register_types(void)
  }
  
+ type_init(register_types);
++
++void tpm_backend_get_health(TPMBackend *tb, TPMHealthInfo *info)
++{
++    TPMBackendClass *k = TPM_BACKEND_GET_CLASS(tb);
++
++    if (k->get_health) {
++        k->get_health(tb, info);
++    }
++}
+diff --git a/include/system/tpm_backend.h b/include/system/tpm_backend.h
+index 01b11f629c..d6ba1dfe34 100644
+--- a/include/system/tpm_backend.h
++++ b/include/system/tpm_backend.h
+@@ -17,6 +17,7 @@
+ #include "qemu/option.h"
+ #include "system/tpm.h"
+ #include "qapi/error.h"
++#include "qapi/qapi-types-tpm.h"
+ 
+ #ifdef CONFIG_TPM
+ 
+@@ -80,6 +81,8 @@ struct TPMBackendClass {
+     TpmTypeOptions *(*get_tpm_options)(TPMBackend *t);
+ 
+     void (*handle_request)(TPMBackend *s, TPMBackendCmd *cmd, Error **errp);
++
++    void (*get_health)(TPMBackend *tb, TPMHealthInfo *info);
+ };
+ 
+ /**
+@@ -211,6 +214,8 @@ TPMInfo *tpm_backend_query_tpm(TPMBackend *s);
+ 
+ TPMBackend *qemu_find_tpm_be(const char *id);
+ 
++void tpm_backend_get_health(TPMBackend *tb, TPMHealthInfo *info);
++
+ #endif /* CONFIG_TPM */
+ 
+ #endif /* TPM_BACKEND_H */
+diff --git a/qapi/tpm.json b/qapi/tpm.json
+index 6d94be656a..36a52e150f 100644
+--- a/qapi/tpm.json
++++ b/qapi/tpm.json
+@@ -177,3 +177,40 @@
+ ##
+ { 'command': 'query-tpm', 'returns': ['TPMInfo'],
+   'if': 'CONFIG_TPM' }
++
++##
++# @TPMHealthInfo:
++#
++# Health and activity information for a TPM backend.
++#
++# @id: The TPM backend ID (e.g., "tpm0").
++#
++# @alive: Whether the peer emulator process is alive, checked via
++#     kill(pid, 0).  Omitted if the peer PID is unavailable (for
++#     example, non-emulator backends or non-Linux hosts).
++#
++# @in-flight-ms: How long the current TPM command has been executing,
++#     in milliseconds.  Omitted if no command is currently in flight.
++#
++# Since: 12.0
++##
++{ 'struct': 'TPMHealthInfo',
++  'data': { 'id': 'str',
++            '*alive': 'bool',
++            '*in-flight-ms': 'int' },
++  'if': 'CONFIG_TPM' }
++
++##
++# @query-tpm-health:
++#
++# Return health and in-flight command status for all configured TPM
++# backends.
++#
++# Returns: A list of @TPMHealthInfo objects.
++#
++# Since: 12.0
++##
++{ 'command': 'query-tpm-health',
++  'returns': ['TPMHealthInfo'],
++  'allow-oob': true,
++  'if': 'CONFIG_TPM' }
+diff --git a/system/tpm.c b/system/tpm.c
+index 903b29c043..bcb2bf8cb5 100644
+--- a/system/tpm.c
++++ b/system/tpm.c
+@@ -238,3 +238,19 @@ TpmModelList *qmp_query_tpm_models(Error **errp)
+ 
+     return head;
+ }
++
++TPMHealthInfoList *qmp_query_tpm_health(Error **errp)
++{
++    TPMBackend *drv;
++    TPMHealthInfoList *head = NULL, **tail = &head;
++
++    QLIST_FOREACH(drv, &tpm_backends, list) {
++        TPMHealthInfo *info = g_new0(TPMHealthInfo, 1);
++
++        info->id = g_strdup(drv->id);
++        tpm_backend_get_health(drv, info);
++        QAPI_LIST_APPEND(tail, info);
++    }
++
++    return head;
++}
 -- 
-2.43.0
+2.50.1 (Apple Git-155)
 
 
