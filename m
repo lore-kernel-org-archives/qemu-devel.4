@@ -1,60 +1,107 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F55606A31A
-	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 02:05:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B07D9606A323
+	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 03:30:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=treblig.org header.i=@treblig.org header.a=rsa-sha256 header.s=bytemarkmx header.b=DDBD3IMw
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vUBaa1nW
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgugI-0007PS-Fj; Thu, 24 Dec 2026 21:05:18 -0500
+	id 1xgvzk-0007YQ-VO; Thu, 24 Dec 2026 22:29:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dg@treblig.org>) id 1xgugG-0007Oz-AQ
- for qemu-devel@nongnu.org; Thu, 24 Dec 2026 21:05:16 -0500
-Received: from mx.treblig.org ([2a00:1098:5b::1])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dg@treblig.org>) id 1xgugE-0006S8-88
- for qemu-devel@nongnu.org; Thu, 24 Dec 2026 21:05:16 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=treblig.org
- ; s=bytemarkmx;
- h=Content-Type:MIME-Version:Message-ID:Subject:From:Date:From
- :Subject; bh=KTtHEo36ET0t742sZGAZDx0V2OyBHn/f3RcxDmc0gXU=; b=DDBD3IMwwMQ0Bdvn
- Oe1sUQbFTVGRrfVzy5yPfA0abc9+bM25M++It5ihza1I8K8IqnRQ0qBwAqknyxPPRDQj8/sHxBU/e
- F7HnZjZ07A86c9C0EGgdvmq+yhY6CLi0GdpPhII2vgEU6JPpwsGHRzwfOzO++eYp+GX3Na37ov8mZ
- n9eHowajzgt/wzhd2TTgGAPdC+DG+Z6wwW/iBBlezJJCpgMZOlh32+hr2hFrRQajoDL8pW4Q236MH
- 3hB83mYafmynFE+vcPxMOlJmOiEoeiNmno4ze6daucyBbE6rJF7xdDcHeJ/nFMw50YswtWI3IuvWO
- GKwUIpdzDlPhU7kGYw==;
-Received: from dg by mx.treblig.org with local (Exim 4.98.2)
- (envelope-from <dg@treblig.org>) id 1xgug9-00000002win-3aJh;
- Fri, 25 Dec 2026 02:05:09 +0000
-Date: Fri, 25 Dec 2026 02:05:09 +0000
-From: "Dr. David Alan Gilbert" <dave@treblig.org>
-To: 54weasels <54weasels@gmail.com>
-Cc: qemu-devel@nongnu.org, laurent@vivier.eu, balaton@eik.bme.hu
-Subject: Re: [PATCH v5 0/6] Implement missing functionality and hooks in m68k
- to support upcoming Sun-3 implementation
-Message-ID: <ay3PVeULX_rzTjJs@gallifrey>
-References: <20260903044626.24453-1-54weasels@gmail.com>
- <ax2X9cSZ1KU1UwIH@gallifrey>
+ (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
+ id 1xgvzi-0007Y6-5k
+ for qemu-devel@nongnu.org; Thu, 24 Dec 2026 22:29:26 -0500
+Received: from mail-pl1-x631.google.com ([2607:f8b0:4864:20::631])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
+ id 1xgvzf-0001vm-Vw
+ for qemu-devel@nongnu.org; Thu, 24 Dec 2026 22:29:25 -0500
+Received: by mail-pl1-x631.google.com with SMTP id
+ d9443c01a7336-2f596345d15so17580145ad.1
+ for <qemu-devel@nongnu.org>; Thu, 24 Dec 2026 19:29:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798169362; x=1798774162; darn=nongnu.org;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=zdmcn9KNyZ9pFt1bViYPXScQPA3u/CwxvEC16JrlmWk=;
+ b=vUBaa1nWUvWO/+kA0Zi7zZXfMz+B4/iLoN9G6trLg6bzkRHd0BL5AUaTMdxDrib58N
+ dfuCLGsR05lU5WDoRIMVuG0EFbAke1HPJAGTh5oDlQtnizPlv4ngp/1ssSq0BhXyd7bY
+ kn5gYMqjc8Y0QAEuDrS7TyF0grE9jPtrCle09Xd8rejVV0tGo1mFdxU+4rKnkz83fP9g
+ YELzkKEnYQ7JYAC7Kh1x2OEFi2W/rYGlwHtHZHHIE/nEyoGOJRDT1HkkIST76cW8AqO2
+ ykRZ+iMGzt0vQEHOntGEzJvr1Yf1/ZzoNObGUmjyNXGMLMGQdynsXakWXGK23tBwtJe9
+ NN4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798169362; x=1798774162;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=zdmcn9KNyZ9pFt1bViYPXScQPA3u/CwxvEC16JrlmWk=;
+ b=xd1QpeBgt3mpSphgZsEPvWMD/Enfc0NAHLjpFHoXKqpikNtIti3EvU8Qe4iSdja1hX
+ 9mZsrHbKWy5ZYd8PEyJoOIBFZLQy5CkoAQlEHGE3P8n3NBEBZAW09TSJRWufuwdO8ma8
+ KL8QKlJgmBI2GlFYwngiT+a34RjBkcuhYbcf/kbEL+bYsvByX4N4LYk4N7sIQUD/wRA/
+ mfcfQh4sMy9ljqFOe7gWdlMKSddZbVXvFoN25tAXjcs+jSZo/efxWPUq/LqT3Q+r+XV5
+ 2AK51F1ALJCkDDjcCiNHgoGrWz13+Mn6gbB86Kl8URJlcQZFu+DhxNGlRmY2ZW1O3Htk
+ ItPA==
+X-Gm-Message-State: AB4q+uHRsrTZBhjv81wTBhJjE00NXtqxLptD5MvaP+j6lJrFnskuCrlH
+ +15+0s8+moI7JOStMA5PPwQRGJTBUGR+jFQVoi7OTTVK1BXn8PuFy6tg
+X-Gm-Gg: AZFdTZfxRsEAZUy5W2px6GJZpXocABp7SZFyDiO9oKodcitsAI2CjcQpVvZSYGcneER
+ PyLGgu3g9BUpCmU5AL8SM3pfYL7X0gSYFZyT26mYLXjwFKmJaCTE9Ke3Zu6zHFKAzIQ1/isQdII
+ HNSMpN4qo3l+ZpMy4ZuicURLsF/pOao3nx0mfFjVLn6gVoIh9lmFmDXZkWk3z/JLULdQGpV4Qw8
+ ADdLfonsCNCSEWIDvB8ZPY+cmCwcjFPJbAFt4KVqH8T5ltPaSvwAv8ftWiKyh9qQ4Lzt67IUr+O
+ KwJqfVxxeZcI2/f/llGEoRYDl7mzen9/sF1+hKLJLlmtNeti0mJDq9aJVjWlA/VJuga521TvnXJ
+ u/kVi/9xHFK8H5yOycEvMazRQFshO9fOttu+pc2LO3dH1THJ4WLSC9x/mwl2Ey8ZuLis1BkG69T
+ EeK+GqQ7y1xCdQayYNndyFjVDI3k22FLl83bnPbpHnxBflyxK3YlP2X/8mVOCAYHw6zkPmHagLJ
+ hH3Q90Vuf2aI3RgMYhMWLfEIG2B9JQZ4DkmcmkGXwIX9evL6bHjOWFOpdff54G83g9MQ5Uam+xi
+ wDE9w19FCobyy0FB+QpaiQ//NpTcy3qkyJRi9KZut1yj90mo1pUIh5SSpTIPT3l2szlF
+X-Received: by 2002:a17:903:181:b0:2f7:1d6e:aa5 with SMTP id
+ d9443c01a7336-2f77236fc2dmr98998305ad.50.1798169361979; 
+ Thu, 24 Dec 2026 19:29:21 -0800 (PST)
+Received: from [127.0.1.1] ([14.19.20.83]) by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f58d8ad179sm125171455ad.67.2026.12.24.19.29.18
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 24 Dec 2026 19:29:21 -0800 (PST)
+From: WX Chen <wxchen0913@gmail.com>
+Date: Fri, 25 Dec 2026 11:29:17 +0800
+Subject: [PATCH RFC] target/riscv: fix mstatus.FS dirty tracking across
+ chained TBs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ax2X9cSZ1KU1UwIH@gallifrey>
-X-Chocolate: 70 percent or better cocoa solids preferably
-X-Operating-System: Linux/6.12.122+deb13-amd64 (x86_64)
-X-Uptime: 02:03:58 up 8 days, 9:48, 3 users, load average: 0.04, 0.10, 0.04
-User-Agent: Mutt/2.2.13 (2024-03-09)
-Received-SPF: pass client-ip=2a00:1098:5b::1; envelope-from=dg@treblig.org;
- helo=mx.treblig.org
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261225-test-riscv-fs-tb-flags-v1-1-716a59b0267a@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAzjLWsC/x2MQQrCMBAAv1L27IJNNVSvgg/wWjxs4qZd0Ci7o
+ RRK/270OAMzKxirsMG5WUF5FpN3rtDuGogT5ZFRHpXB7Z1vnTtiYSuoYnHGZFgCpieNhqnvO3/
+ qKB68hxp/lJMs//EAt+sF7lUGMsaglOP0e77ICits2xcUqx6KhgAAAA==
+X-Change-ID: 20261225-test-riscv-fs-tb-flags-f883693ac466
+To: qemu-devel@nongnu.org
+Cc: Palmer Dabbelt <palmer@dabbelt.com>, 
+ Alistair Francis <alistair.francis@wdc.com>, 
+ Weiwei Li <liwei1518@gmail.com>, 
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 
+ LIU Zhiwei <zhiwei_liu@linux.alibaba.com>, 
+ Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org, 
+ WX Chen <wxchen0913@gmail.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798169358; l=8523;
+ i=wxchen0913@gmail.com; s=20260725; h=from:subject:message-id;
+ bh=fgRjaAojsqaOmriBWvF6ZpWbbywCR2kBPQ22DLwHZdw=;
+ b=ggBF6aoyXDH/UtYr7MIejy7dcWv8Plaz1eLN3DZErqx8kHie4365h5EGnt08VIeZHqIS4WXCo
+ w0C/S+dkEKsBAGnwpJhkqyjLzc/saIJgPDz3KsBXX+C0VZQlNTQdBZP
+X-Developer-Key: i=wxchen0913@gmail.com; a=ed25519;
+ pk=FX63IRxmtz1BCNzHxOOWDPTo8L/D0YUxlIKc1WKi7wo=
+Received-SPF: pass client-ip=2607:f8b0:4864:20::631;
+ envelope-from=wxchen0913@gmail.com; helo=mail-pl1-x631.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -67,79 +114,210 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-* Dr. David Alan Gilbert (dave@treblig.org) wrote:
-> * 54weasels (54weasels@gmail.com) wrote:
-> > This series adds M68020/030-specific features to the m68k target that
-> > are required by the Sun-3 machine (series C) and its PROM/SunOS guests:
-> 
-> Hi,
->   You mention in a later reply that you have a bunch of other patches
-> with SCSI and stuff as well; do you have a Git with them all in?
->   I've just got a couple of my 3/60's running and wouldn't mind
-> trying the disk image out!
+The mstatus.FS field is part of the TB lookup key. FS can change
+during TB execution in several ways:
 
-Just to let you know I was pointed to your git and have it running; very nice!
-It booted into SunOS 4.1.1 from the image I'd taken off my bluescsi
-on real hardware pretty easily.
+  1. Unconditional dirtying on floating-point register writes.
+  2. Conditional dirtying when new floating-point exception flags
+     are set.
 
-Dave
+When a TB contains an instruction that conditionally dirties FS
+and ends with a direct jump, such as JAL, the same exit slot may
+be reached with different FS values across executions.
 
-> Dave
-> 
-> >   1/6: CAAR register stub for 68020/030 cache control
-> >   2/6: fsave/frestore fix for 68881 (non-68040) FPU frames
-> >   3/6: Edge-triggered NMI semantics for Level 7 interrupts
-> >   4/6: Function code extraction during TLB fills
-> >   5/6: Custom MMU intercept hook for Sun-3 transparent translation
-> >   6/6: Physical Bus Error and M68020 Format 0xB stack frames
-> > 
-> > Changes since v4:
-> >   - Added Signed-off-by to all patches.
-> >   - Patch 2/6 (fsave): Addressed Zoltan's review — replaced redundant
-> >     M68040||FPU check with just M68K_FEATURE_FPU, removed unnecessary
-> >     if/else in frestore, moved Context: below --- separator.
-> >   - Patch 3/6 (NMI): Addressed Zoltan's review — nmi_pending cannot be
-> >     replaced by testing pending_level == 7. The flag captures the edge
-> >     transition (level < 7 → 7) required by Motorola's NMI specification,
-> >     while pending_level only reflects the current interrupt level.
-> >     Testing pending_level alone would produce level-triggered behavior,
-> >     firing on every interrupt check rather than once per edge.
-> >   - Rebased on current master.
-> > 
-> > 54weasels (6):
-> >   target/m68k: Add dummy CAAR register
-> >   target/m68k: Fix fsave/frestore for 68881 FPU
-> >   target/m68k: Fix NMI pending for Level 7 interrupts
-> >   target/m68k: Extract Function Codes during TLB fills
-> >   target/m68k: Implement custom MMU intercept hook
-> >   target/m68k: Implement Physical Bus Error and Stack
-> > 
-> >  target/m68k/cpu.c       |   4 +-
-> >  target/m68k/cpu.h       |  21 ++++-
-> >  target/m68k/helper.c    | 130 ++++++++++++++++++++++++++++-
-> >  target/m68k/op_helper.c | 175 ++++++++++++++++++++++++++--------------
-> >  target/m68k/translate.c |  30 ++++---
-> >  5 files changed, 280 insertions(+), 80 deletions(-)
-> > 
-> > -- 
-> > 2.50.1 (Apple Git-155)
-> > 
-> > 
-> -- 
->  -----Open up your eyes, open up your mind, open up your code -------   
-> / Dr. David Alan Gilbert    |       Running GNU/Linux       | Happy  \ 
-> \        dave @ treblig.org |                               | In Hex /
->  \ _________________________|_____ http://www.treblig.org   |_______/
+For example, run the following code twice. On each run, start TB_A
+with FS = Clean, fflags = 0, ft1 = +0.0 and a0 = 0x3f800000.
+
+    TB_A:
+        flt.s   t0, ft0, ft1        # may set FS to Dirty
+        j       TB_B                # direct chaining to TB_B
+
+    TB_B:
+        fmv.w.x ft2, a0
+        csrr    t1, mstatus
+
+On the first run, ft0 holds a quiet NaN. FLT.S sets NV, making FS
+Dirty. TB_A's exit slot is linked to a translation of TB_B that
+assumes FS is Dirty.
+
+On the second run, ft0 holds +0.0. FLT.S sets no new flags, so FS
+remains Clean. The direct link reuses the same translation of TB_B
+without rechecking FS.
+
+This is okay when TB_B assumes that FS is Clean, because in this case,
+mark_fs_dirty() will emit code to set FS to Dirty. The problem is that
+when TB_B assumes that FS is Dirty, mark_fs_dirty() will simply be a
+no-op. As a result, if FS is actually Clean on entry to TB_B, it will
+remain Clean even after FMV.W.X modifies ft2, potentially leading to the
+loss of floating-point state during a context switch.
+
+Fix this by replacing the FS field in the TB lookup key with a single
+FS_ENABLED bit. This way, runtime changes to FS from Initial or Clean
+to Dirty no longer affect the TB lookup key.
+
+In system emulation with the F extension, the first call to
+mark_fs_dirty() in each TB now emits code to set FS to Dirty, even
+if FS is already Dirty on entry. Subsequent calls within the same
+TB remain no-ops.
+
+In system emulation tests, SQLite ran faster and required
+fewer TB translations. However, regressions were also observed. The
+regression was more pronounced in tight loops like the one below:
+
+    loop:
+        fmv.w.x ft0, a0
+        addi    t0, t0, -1
+        bnez    t0, loop
+
+Signed-off-by: WX Chen <wxchen0913@gmail.com>
+---
+SQLite 3.45.1 (RV64GCV)
+  speedtest1 is a benchmark suite in the official SQLite source tree.
+  speedtest1 --memdb --testset main --size N --verify
+  Host: AMD Ryzen AI 9 H 365, pinned to CPU 3
+  Guest: RV64 Linux 6.11.9, TCG, 1 vCPU, 1 GiB, fresh boot per run
+
+  Size   Base median (ms)   Patched median (ms)                      %
+     1              493.8                 425.5                -13.83%
+     5             1368.4                1294.8                 -5.38%
+    10             2526.9                2408.3                 -4.69%
+    25             6246.5                6070.8                 -2.81%
+    50            13183.6               13083.5                 -0.76%
+   100            28392.2               27809.8                 -2.05%
+
+NAS Parallel Benchmarks 3.0 (OpenMP C port, 1 thread)
+
+  Test   Base median (ms)   Patched median (ms)                      %
+  IS.S               87.1                  85.0                 -2.41%
+  CG.W             1660.4                1691.7                 +1.89%
+  LU.S              291.9                 296.8                 +1.68%
+  FT.S              797.2                 809.5                 +1.54%
+  SP.S              423.3                 427.0                 +0.87%
+  MG.S               75.2                  75.3                 +0.13%
+  EP.S             5477.8                5498.6                 +0.38%
+  BT.S              807.1                 811.2                 +0.51%
+
+The tight loop shown above and its variants (RV64 bare metal)
+  FS initially Dirty, 100 million iterations, medians of 12 pairs
+
+  FMV.W.X per iteration   Base (ms)   Patched (ms)        %
+                      1       61.84          80.25  +29.77%
+                      4       80.30          86.02   +7.12%
+                     16      229.11         236.56   +3.25%
+---
+ target/riscv/cpu.h           |  2 +-
+ target/riscv/tcg/tcg-cpu.c   | 24 +++++++++++++++++-------
+ target/riscv/tcg/translate.c |  3 ++-
+ 3 files changed, 20 insertions(+), 9 deletions(-)
+
+diff --git a/target/riscv/cpu.h b/target/riscv/cpu.h
+index d0e2a6584d90bfcef35907b92b3ea477e176e8be..b1d67b7961fdba85b163fad582b3a6148ff74c5a 100644
+--- a/target/riscv/cpu.h
++++ b/target/riscv/cpu.h
+@@ -754,7 +754,7 @@ void cpu_set_exception_base(int vp_index, uint64_t address);
+ #endif
+ 
+ FIELD(TB_FLAGS, MEM_IDX, 0, 3)
+-FIELD(TB_FLAGS, FS, 3, 2)
++FIELD(TB_FLAGS, FS_ENABLED, 3, 1)
+ /* Vector flags */
+ FIELD(TB_FLAGS, VS, 5, 2)
+ FIELD(TB_FLAGS, LMUL, 7, 3)
+diff --git a/target/riscv/tcg/tcg-cpu.c b/target/riscv/tcg/tcg-cpu.c
+index 5834ec1524f1616a8b18a4ce87a46441f8d9a815..93ec9316e956aa6a79dd3a1ca20eaa126eb23f1a 100644
+--- a/target/riscv/tcg/tcg-cpu.c
++++ b/target/riscv/tcg/tcg-cpu.c
+@@ -103,7 +103,8 @@ static TCGTBCPUState riscv_get_tb_cpu_state(CPUState *cs)
+ {
+     CPURISCVState *env = cpu_env(cs);
+     RISCVCPU *cpu = env_archcpu(env);
+-    RISCVExtStatus fs, vs;
++    RISCVExtStatus vs;
++    bool fs_enabled;
+     uint32_t flags = 0;
+     uint64_t ext_flags = 0;
+     bool pm_signext = riscv_cpu_virt_mem_enabled(env, false);
+@@ -156,13 +157,12 @@ static TCGTBCPUState riscv_get_tb_cpu_state(CPUState *cs)
+     }
+ 
+ #ifdef CONFIG_USER_ONLY
+-    fs = EXT_STATUS_DIRTY;
++    fs_enabled = true;
+     vs = EXT_STATUS_DIRTY;
+ #else
+     flags = FIELD_DP32(flags, TB_FLAGS, PRIV, env->priv);
+ 
+     flags |= riscv_env_mmu_index(env, 0);
+-    fs = get_field(env->mstatus, MSTATUS_FS);
+     vs = get_field(env->mstatus, MSTATUS_VS);
+ 
+     if (env->virt_enabled) {
+@@ -171,14 +171,24 @@ static TCGTBCPUState riscv_get_tb_cpu_state(CPUState *cs)
+          * Merge DISABLED and !DIRTY states using MIN.
+          * We will set both fields when dirtying.
+          */
+-        fs = MIN(fs, get_field(env->mstatus_hs, MSTATUS_FS));
+         vs = MIN(vs, get_field(env->mstatus_hs, MSTATUS_VS));
+     }
+ 
+     /* With Zfinx, floating point is enabled/disabled by Smstateen. */
+     if (!riscv_has_ext(env, RVF)) {
+-        fs = (smstateen_acc_ok(env, 0, SMSTATEEN0_FCSR) == RISCV_EXCP_NONE)
+-             ? EXT_STATUS_DIRTY : EXT_STATUS_DISABLED;
++        fs_enabled =
++            (smstateen_acc_ok(env, 0, SMSTATEEN0_FCSR) == RISCV_EXCP_NONE);
++    } else {
++        /*
++         * Only track whether FS is enabled (non-Off), not whether it is
++         * already Dirty.  Instructions that raise FP exceptions can
++         * conditionally dirty FS at runtime via riscv_cpu_check_fflags(),
++         * so assuming FS == Dirty across direct TB chaining is unsound.
++         */
++        fs_enabled = (env->mstatus & MSTATUS_FS) != 0;
++        if (env->virt_enabled) {
++            fs_enabled &= (env->mstatus_hs & MSTATUS_FS) != 0;
++        }
+     }
+ 
+     if ((cpu->cfg.debug || cpu->cfg.ext_sdtrig)
+@@ -187,7 +197,7 @@ static TCGTBCPUState riscv_get_tb_cpu_state(CPUState *cs)
+     }
+ #endif
+ 
+-    flags = FIELD_DP32(flags, TB_FLAGS, FS, fs);
++    flags = FIELD_DP32(flags, TB_FLAGS, FS_ENABLED, fs_enabled);
+     flags = FIELD_DP32(flags, TB_FLAGS, VS, vs);
+     flags = FIELD_DP32(flags, TB_FLAGS, XL, env->xl);
+     flags = FIELD_DP32(flags, TB_FLAGS, AXL, cpu_address_xl(env));
+diff --git a/target/riscv/tcg/translate.c b/target/riscv/tcg/translate.c
+index fdf9c39bef64e717c42f6b4723ddb85a6125432e..1b0a665f58f1da846f740ed11bf3ea6e68552033 100644
+--- a/target/riscv/tcg/translate.c
++++ b/target/riscv/tcg/translate.c
+@@ -1331,7 +1331,8 @@ static void riscv_tr_init_disas_context(DisasContextBase *dcbase, CPUState *cs)
+     ctx->pc_save = ctx->base.pc_first;
+     ctx->priv = FIELD_EX32(tb_flags, TB_FLAGS, PRIV);
+     ctx->mem_idx = FIELD_EX32(tb_flags, TB_FLAGS, MEM_IDX);
+-    ctx->mstatus_fs = FIELD_EX32(tb_flags, TB_FLAGS, FS);
++    ctx->mstatus_fs = FIELD_EX32(tb_flags, TB_FLAGS, FS_ENABLED)
++                      ? EXT_STATUS_INITIAL : EXT_STATUS_DISABLED;
+     ctx->mstatus_vs = FIELD_EX32(tb_flags, TB_FLAGS, VS);
+     ctx->priv_ver = env->priv_ver;
+     ctx->virt_enabled = FIELD_EX32(tb_flags, TB_FLAGS, VIRT_ENABLED);
+
+---
+base-commit: 096b0687e608d8b29fb16768af27c46bb4a44da1
+change-id: 20261225-test-riscv-fs-tb-flags-f883693ac466
+
+Best regards,
 -- 
- -----Open up your eyes, open up your mind, open up your code -------   
-/ Dr. David Alan Gilbert    |       Running GNU/Linux       | Happy  \ 
-\        dave @ treblig.org |                               | In Hex /
- \ _________________________|_____ http://www.treblig.org   |_______/
+WX Chen <wxchen0913@gmail.com>
+
 
