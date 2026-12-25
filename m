@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67C6E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8059C606A31F
 	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 03:56:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=0Yb+Y8zi
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=vvEil+/z
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgwNi-0002uc-4N; Thu, 24 Dec 2026 22:54:14 -0500
+	id 1xgwPE-00040m-Pk; Thu, 24 Dec 2026 22:55:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNP-0002k1-Ar; Thu, 24 Dec 2026 22:53:55 -0500
-Received: from canpmsgout07.his.huawei.com ([113.46.200.222])
+ id 1xgwNW-0002oM-79; Thu, 24 Dec 2026 22:54:07 -0500
+Received: from canpmsgout01.his.huawei.com ([113.46.200.216])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNI-0002Wq-6V; Thu, 24 Dec 2026 22:53:54 -0500
+ id 1xgwNL-0002mB-IC; Thu, 24 Dec 2026 22:54:01 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=gINWUNWQgc4w/J6PjT78DVmtuPeZWs85YNRdKm5beS8=;
- b=0Yb+Y8zibczN1+igy5WxT9Sjp+dotz7iqcqBkwvJPMjffiYtQJ/hTHCpcywnPfuOxPQJ+j5Pu
- 4SyJRArDM/72oz1WphdVpGEzoNwGNFqrSoK1/slOhVsR49S5y7KIQD/SI02Cfh/8gAJOC8DBhQ7
- ZRB/PBTghXb1kFSaihGmJzc=
-Received: from mail.maildlp.com (unknown [172.19.162.92])
- by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jwWxy65y4zLlY6;
- Fri, 25 Dec 2026 11:51:50 +0800 (CST)
+ bh=wZhALAEiWYdiLLJgsYMeqUMnSUnHbYeOjJDAzb48Xyg=;
+ b=vvEil+/z7NQpB9VwPNDqJNK/LcAG41ACXBSPVIaP7qUjZ0jGeH7xsZEs8gsnBQbmc4eZAp6oB
+ GvSA1eMW9JV0vARdWmZxESh8bZquShLomLx2Icw+VcYu3nC2Hfw37jgWsNueVg6YKKUe3/KG5c6
+ 87K0VbOq3P2oQSMtNQ1KsPU=
+Received: from mail.maildlp.com (unknown [172.19.162.140])
+ by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jwWyF3B6zz1T4fj;
+ Fri, 25 Dec 2026 11:52:05 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id 25AF04058F;
- Fri, 25 Dec 2026 11:53:35 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id D0A74203AB;
+ Fri, 25 Dec 2026 11:53:37 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 25 Dec
- 2026 11:53:34 +0800
+ 2026 11:53:37 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,9 +41,9 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <farosas@suse.de>, <lvivier@redhat.com>, <qemu-arm@nongnu.org>,
  <qemu-devel@nongnu.org>, <mohamed@unpredictable.fr>, <fustini@kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v4 09/32] hw/arm/mpam: Add mpam-msc-mem memory-side MSC subtype
-Date: Fri, 25 Dec 2026 11:53:26 +0800
-Message-ID: <20261225035349.2810321-10-ruanjinjie@huawei.com>
+Subject: [PATCH v4 14/32] hw/arm/mpam: Implement MBW bandwidth partitioning
+Date: Fri, 25 Dec 2026 11:53:31 +0800
+Message-ID: <20261225035349.2810321-15-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261225035349.2810321-1-ruanjinjie@huawei.com>
 References: <20261225035349.2810321-1-ruanjinjie@huawei.com>
@@ -53,8 +53,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.222;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout07.his.huawei.com
+Received-SPF: pass client-ip=113.46.200.216;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout01.his.huawei.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
@@ -83,150 +83,243 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 
-Add the mpam-msc-mem subtype, a memory-side MSC.  It advertises the
-identity features every MSC has (the PARTID space, RIS, the ESR
-surface, and PARTID narrowing when the internal space is smaller) and
-no partitioning controls; the bandwidth controls arrive with their
-own patch.
+Implement the memory-bandwidth partitioning controls.  MPAMF_MBW_IDR
+reports the fraction width and the MIN/MAX/PBM/PROP capabilities, and
+the memory subtype advertises HAS_MBW_PART.  The controls and the
+portion bitmap are stored per internal PARTID: writes are masked to
+the implemented fraction and bitmap widths, and reads beyond the
+bitmap width are rejected.
 
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 ---
 v2:
-- Match the IHI 0099 register names, field names and addresses.
+- Set the author to Jonathan Cameron, as the patch is split and
+  reworked from his RFC.
 ---
- hw/arm/mpam.c | 81 ++++++++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 80 insertions(+), 1 deletion(-)
+ hw/arm/mpam.c | 166 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 166 insertions(+)
 
 diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
-index 06c23de6b1..6253d1eda5 100644
+index b795f3ba79..ef7cc0be70 100644
 --- a/hw/arm/mpam.c
 +++ b/hw/arm/mpam.c
-@@ -247,6 +247,10 @@ typedef struct MPAMMSCState {
-     uint8_t num_ris;
- } MPAMMSCState;
+@@ -300,6 +300,19 @@ typedef struct MPAMMSCCacheState {
  
-+typedef struct MPAMMSCMemState {
-+    MPAMMSCState parent;
-+} MPAMMSCMemState;
-+
  DECLARE_INSTANCE_CHECKER(MPAMMSCState, MPAM_MSC_DEVICE, TYPE_MPAM_MSC);
  
- static bool mpam_has_csu_mon(Mpamf *mf)
-@@ -261,6 +265,9 @@ static bool mpam_has_mbwu_mon(Mpamf *mf)
-            FIELD_EX32(mf->msmon_idr, MPAMF_MSMON_IDR, MSMON_MBWU);
- }
- 
-+DECLARE_INSTANCE_CHECKER(MPAMMSCMemState, MPAM_MSC_MEM_DEVICE,
-+                         TYPE_MPAM_MSC_MEM);
++/*
++ * IHI 0099 9.4: a width-reported fraction field occupies the most
++ * significant 'wd' bits of its 16-bit field; the remaining low bits are
++ * RAZ/WI.  Returns the mask of bits software is allowed to set.
++ */
++static uint32_t mpam_fracwd_mask(uint32_t wd)
++{
++    if (wd >= 16) {
++        return 0xffff;
++    }
++    return (uint32_t)MAKE_64BIT_MASK(16 - wd, wd);
++}
 +
- static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
+ static bool mpam_has_csu_mon(Mpamf *mf)
  {
-     MPAMMSCState *s = MPAM_MSC_DEVICE(opaque);
-@@ -379,13 +386,70 @@ static void mpam_msc_realize(DeviceState *dev, Error **errp)
+     return FIELD_EX32(mf->idr, MPAMF_IDR, HAS_MSMON) &&
+@@ -344,6 +357,8 @@ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
+             return 0;
+         }
+         return mpamf->cpor_idr;
++    case A_MPAMF_MBW_IDR:
++        return mpamf->mbw_idr;
+     case A_MPAMF_PARTID_NRW_IDR: {
+         return mpamf->partid_nrw_idr;
+     }
+@@ -368,6 +383,33 @@ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
+         return mpamf->mbwumon_idr;
+     case A_MPAMCFG_PART_SEL:
+         return mpamf->cfg_part_sel;
++    case A_MPAMCFG_MBW_WINWD:
++        /* No accounting window is modelled: reads as zero. */
++        return 0;
++    case A_MPAMCFG_MBW_MIN:
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_MBW_PART) ||
++            !FIELD_EX32(mpamf->mbw_idr, MPAMF_MBW_IDR, HAS_MIN)) {
++            qemu_log_mask(LOG_UNIMP,
++                "MPAM: Unexpected read of MBW_MIN with no MBW_MIN support\n");
++            return 0;
++        }
++        return mpamf->per_nrw_id[nrw_part_sel].cfg_mbw_min;
++    case A_MPAMCFG_MBW_MAX:
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_MBW_PART) ||
++            !FIELD_EX32(mpamf->mbw_idr, MPAMF_MBW_IDR, HAS_MAX)) {
++            qemu_log_mask(LOG_UNIMP,
++                "MPAM: Unexpected read of MBW_MAX with no MBW_MAX support\n");
++            return 0;
++        }
++        return mpamf->per_nrw_id[nrw_part_sel].cfg_mbw_max;
++    case A_MPAMCFG_MBW_PROP:
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_MBW_PART) ||
++            !FIELD_EX32(mpamf->mbw_idr, MPAMF_MBW_IDR, HAS_PROP)) {
++            qemu_log_mask(LOG_UNIMP,
++                "MPAM: Unexpected read of MBW_PROP with no MBW_PROP support\n");
++            return 0;
++        }
++        return mpamf->per_nrw_id[nrw_part_sel].cfg_mbw_prop;
+     case A_MPAMCFG_CPBM0...
+         (A_MPAMCFG_CPBM0 + (MPAM_CPBM_WORDS - 1) * 4):
+     {
+@@ -388,6 +430,28 @@ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
+         }
+         return mpamf->per_nrw_id[nrw_part_sel].cfg_cpbm[array_offset];
+     }
++    case A_MPAMCFG_MBW_PBM0...
++        (A_MPAMCFG_MBW_PBM0 + (MPAM_MBW_PBM_WORDS - 1) * 4):
++    {
++        uint32_t wd = FIELD_EX32(mpamf->mbw_idr, MPAMF_MBW_IDR, BWPBM_WD);
++        uint32_t array_offset;
++
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_MBW_PART) ||
++            !FIELD_EX32(mpamf->mbw_idr, MPAMF_MBW_IDR, HAS_PBM)) {
++            qemu_log_mask(LOG_UNIMP,
++                "MPAM: Unexpected read of MBW_PBM with no MBW_PBM support\n");
++            return 0;
++        }
++
++        array_offset = (offset - A_MPAMCFG_MBW_PBM0) / sizeof(uint32_t);
++        if (array_offset * MPAM_PBM_WORD_BITS >= wd) {
++            qemu_log_mask(LOG_GUEST_ERROR,
++                          "MPAM: MBW_PBM%d out of range (BWPBM_WD %u)\n",
++                          array_offset, wd);
++            return 0;
++        }
++        return mpamf->per_nrw_id[nrw_part_sel].cfg_mbw_pbm[array_offset];
++    }
+     default:
+         qemu_log_mask(LOG_UNIMP, "MPAM: Unexpected read of %lx\n", offset);
+         return 0x0;
+@@ -432,6 +496,66 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
+         mpamf->cfg_part_sel = value & MPAMCFG_PART_SEL_WRITE_MASK;
          return;
      }
-     s->mpamf = g_new0(Mpamf, s->num_ris);
--    mpam_msc_state_init(s);
++    case A_MPAMCFG_MBW_MIN:
++    {
++        uint32_t wd = FIELD_EX32(mpamf->mbw_idr, MPAMF_MBW_IDR, BWA_WD);
++        uint32_t valid;
++
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_MBW_PART) ||
++            !FIELD_EX32(mpamf->mbw_idr, MPAMF_MBW_IDR, HAS_MIN)) {
++            qemu_log_mask(LOG_UNIMP,
++                          "MPAM: Unexpected write to MBW_MIN when not supported\n");
++            return;
++        }
++        valid = mpam_fracwd_mask(wd);
++        if (value & ~valid) {
++            qemu_log_mask(LOG_UNIMP,
++                          "MPAM: Unexpected write to MBW_MIN Mask=%x Value=%lx\n",
++                          valid, value);
++        }
++        mpamf->per_nrw_id[nrw_part_sel].cfg_mbw_min = value & valid;
++        return;
++    }
++    case A_MPAMCFG_MBW_MAX:
++    {
++        uint32_t wd = FIELD_EX32(mpamf->mbw_idr, MPAMF_MBW_IDR, BWA_WD);
++        uint32_t valid;
++
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_MBW_PART) ||
++            !FIELD_EX32(mpamf->mbw_idr, MPAMF_MBW_IDR, HAS_MAX)) {
++            qemu_log_mask(LOG_UNIMP,
++                          "MPAM: Unexpected write to MBW_MAX when not supported\n");
++            return;
++        }
++        valid = mpam_fracwd_mask(wd) | R_MPAMCFG_MBW_MAX_HARDLIM_MASK;
++        if (value & ~valid) {
++            qemu_log_mask(LOG_UNIMP,
++                          "MPAM: Unexpected write to MBW_MAX Mask=%x Value=%lx\n",
++                          valid, value);
++        }
++        mpamf->per_nrw_id[nrw_part_sel].cfg_mbw_max = value & valid;
++        return;
++    }
++    case A_MPAMCFG_MBW_PROP:
++    {
++        uint32_t wd = FIELD_EX32(mpamf->mbw_idr, MPAMF_MBW_IDR, BWA_WD);
++        uint32_t valid;
++
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_MBW_PART) ||
++            !FIELD_EX32(mpamf->mbw_idr, MPAMF_MBW_IDR, HAS_PROP)) {
++            qemu_log_mask(LOG_UNIMP,
++                          "MPAM: Unexpected write to MBW_PROP when not supported\n");
++            return;
++        }
++        valid = mpam_fracwd_mask(wd) | R_MPAMCFG_MBW_PROP_EN_MASK;
++        if (value & ~valid) {
++            qemu_log_mask(LOG_UNIMP,
++                          "MPAM: Unexpected write to MBW_PROP Mask=%x Value=%lx\n",
++                          valid, value);
++        }
++        mpamf->per_nrw_id[nrw_part_sel].cfg_mbw_prop = value & valid;
++        return;
++    }
+     case A_MPAMCFG_CPBM0...
+         (A_MPAMCFG_CPBM0 + (MPAM_CPBM_WORDS - 1) * 4):
+     {
+@@ -456,6 +580,32 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
+         mpamf->per_nrw_id[nrw_part_sel].cfg_cpbm[array_offset] = value & mask;
+         return;
+     }
++    case A_MPAMCFG_MBW_PBM0...
++        (A_MPAMCFG_MBW_PBM0 + (MPAM_MBW_PBM_WORDS - 1) * 4):
++    {
++        uint32_t wd = FIELD_EX32(mpamf->mbw_idr, MPAMF_MBW_IDR, BWPBM_WD);
++        uint32_t array_offset, bit, mask;
++
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_MBW_PART) ||
++            !FIELD_EX32(mpamf->mbw_idr, MPAMF_MBW_IDR, HAS_PBM)) {
++            qemu_log_mask(LOG_UNIMP,
++                          "MPAM: Unexpected write to MBW_PBM when not supported\n");
++            return;
++        }
++        array_offset = (offset - A_MPAMCFG_MBW_PBM0) / sizeof(uint32_t);
++        bit = array_offset * MPAM_PBM_WORD_BITS;
++
++        if (bit >= wd) {
++            qemu_log_mask(LOG_GUEST_ERROR,
++                          "MPAM: MBW_PBM%d out of range (BWPBM_WD %u)\n",
++                          array_offset, wd);
++            return;
++        }
++        mask = (uint32_t)MAKE_64BIT_MASK(0, wd - bit);
++        mpamf->per_nrw_id[nrw_part_sel].cfg_mbw_pbm[array_offset] =
++            value & mask;
++        return;
++    }
+     default:
+         qemu_log_mask(LOG_UNIMP,
+                       "MPAM: Write to unexpected register Addr %lx Value=%lx\n",
+@@ -596,6 +746,22 @@ static void mpam_msc_mem_realize(DeviceState *dev, Error **errp)
+     }
  
-     memory_region_init_io(&s->mr, OBJECT(s), &mpam_msc_ops, s, "mpam_msc",
-                           MPAM_SIZE);
-     sysbus_init_mmio(SYS_BUS_DEVICE(dev), &s->mr);
- }
- 
-+/*
-+ * Fill in the identity registers every MSC implements: the PARTID and
-+ * RIS geometry, the ESR surface and the PARTID narrowing map.  The
-+ * partitioning and monitor IDRs are subtype specific.
-+ */
-+static void mpamf_init_common(MPAMMSCState *s, bool has_extd_esr)
-+{
+     mpamf_init_common(s, true);
++
 +    for (int i = 0; i < s->num_ris; i++) {
 +        Mpamf *mpamf = &s->mpamf[i];
 +
-+        /*
-+         * No implementation-defined IDRs: HAS_IMPL_IDR == 0, so
-+         * NO_IMPL_PART/NO_IMPL_MSMON are RES0 (IHI 0099 9.5).
-+         */
-+        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, PARTID_MAX,
-+                                s->num_partid - 1);
-+        /* PMG partitioning is not modelled: a single PMG (PMG_MAX == 0). */
-+        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, PMG_MAX, 0);
-+        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, EXT, 1);
-+        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_RIS, s->num_ris > 1);
-+        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, RIS_MAX,
-+                                s->num_ris > 1 ? s->num_ris - 1 : 0);
-+        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_ESR, 1);
-+        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_EXTD_ESR,
-+                                has_extd_esr);
-+        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_PARTID_NRW,
-+                                s->num_int_partid < s->num_partid);
++        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_MBW_PART, 1);
 +
-+        mpamf->iidr = FIELD_DP32(mpamf->iidr, MPAMF_IIDR, IMPLEMENTER,
-+                                 MPAM_IIDR_IMPLEMENTER);
-+        mpamf->iidr = FIELD_DP32(mpamf->iidr, MPAMF_IIDR, REVISION, 0);
-+        mpamf->iidr = FIELD_DP32(mpamf->iidr, MPAMF_IIDR, VARIANT, 0);
-+        mpamf->iidr = FIELD_DP32(mpamf->iidr, MPAMF_IIDR, PRODUCT_ID, 'Q');
++        mpamf->mbw_idr = FIELD_DP32(mpamf->mbw_idr, MPAMF_MBW_IDR, BWA_WD, 16);
++        mpamf->mbw_idr = FIELD_DP32(mpamf->mbw_idr, MPAMF_MBW_IDR, HAS_MIN, 1);
++        mpamf->mbw_idr = FIELD_DP32(mpamf->mbw_idr, MPAMF_MBW_IDR, HAS_MAX, 1);
++        mpamf->mbw_idr = FIELD_DP32(mpamf->mbw_idr, MPAMF_MBW_IDR, HAS_PBM, 1);
++        mpamf->mbw_idr = FIELD_DP32(mpamf->mbw_idr, MPAMF_MBW_IDR, HAS_PROP, 1);
 +
-+        mpamf->aidr = FIELD_DP32(mpamf->aidr, MPAMF_AIDR, ARCH_MINOR_REV, 1);
-+        mpamf->aidr = FIELD_DP32(mpamf->aidr, MPAMF_AIDR, ARCH_MAJOR_REV, 1);
-+
-+        if (s->num_int_partid < s->num_partid) {
-+            mpamf->partid_nrw_idr =
-+                FIELD_DP32(mpamf->partid_nrw_idr, MPAMF_PARTID_NRW_IDR,
-+                           INTPARTID_MAX, s->num_int_partid - 1);
-+        }
++        mpamf->mbw_idr = FIELD_DP32(mpamf->mbw_idr, MPAMF_MBW_IDR, WINDWR, 0);
++        mpamf->mbw_idr = FIELD_DP32(mpamf->mbw_idr, MPAMF_MBW_IDR,
++                                    BWPBM_WD, MPAM_MBW_PART);
 +    }
-+}
-+
-+static void mpam_msc_mem_realize(DeviceState *dev, Error **errp)
-+{
-+    MPAMMSCState *s = MPAM_MSC_DEVICE(dev);
-+
-+    mpam_msc_realize(dev, errp);
-+    if (*errp) {
-+        return;
-+    }
-+
-+    mpamf_init_common(s, true);
-+    mpam_msc_state_init(s);
-+}
-+
- static const Property mpam_msc_props[] = {
-     DEFINE_PROP_UINT8("num-ris", MPAMMSCState, num_ris, 1),
-     DEFINE_PROP_UINT32("num-partid", MPAMMSCState, num_partid, 1),
-@@ -403,6 +467,13 @@ static void mpam_msc_init(ObjectClass *klass, const void *data)
-     device_class_set_legacy_reset(dc, mpam_msc_reset);
+     mpam_msc_state_init(s);
  }
  
-+static void mpam_msc_mem_init(ObjectClass *klass, const void *data)
-+{
-+    DeviceClass *dc = DEVICE_CLASS(klass);
-+
-+    dc->realize = mpam_msc_mem_realize;
-+}
-+
- static const TypeInfo mpam_msc_info = {
-     .name = TYPE_MPAM_MSC,
-     .parent = TYPE_SYS_BUS_DEVICE,
-@@ -410,8 +481,16 @@ static const TypeInfo mpam_msc_info = {
-     .class_init = mpam_msc_init
- };
- 
-+static const TypeInfo mpam_msc_mem_info = {
-+    .name = TYPE_MPAM_MSC_MEM,
-+    .parent = TYPE_MPAM_MSC,
-+    .instance_size = sizeof(MPAMMSCMemState),
-+    .class_init = mpam_msc_mem_init
-+};
-+
- static void mpam_register_types(void)
- {
-     type_register_static(&mpam_msc_info);
-+    type_register_static(&mpam_msc_mem_info);
- }
- type_init(mpam_register_types);
 -- 
 2.34.1
 
