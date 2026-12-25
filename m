@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7947606A31A
-	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 03:55:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EB20606A31F
+	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 03:55:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=soOhhREG
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ojF3u3l0
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgwNR-0002mJ-Da; Thu, 24 Dec 2026 22:53:57 -0500
+	id 1xgwNo-00032A-D7; Thu, 24 Dec 2026 22:54:20 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNO-0002iT-3L; Thu, 24 Dec 2026 22:53:54 -0500
-Received: from canpmsgout07.his.huawei.com ([113.46.200.222])
+ id 1xgwNU-0002nR-KX; Thu, 24 Dec 2026 22:54:01 -0500
+Received: from canpmsgout08.his.huawei.com ([113.46.200.223])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNH-0003M6-Ml; Thu, 24 Dec 2026 22:53:53 -0500
+ id 1xgwNK-0003aQ-Gp; Thu, 24 Dec 2026 22:54:00 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=jplUgdVJ8rLvHOEHgDTo0UPaDtny7xC57o4YhEF1gTI=;
- b=soOhhREG8OMZpFeg9dMWF46Mxm2M3eQ/bj+88GFMbNTpwjzANk+j079ZCqXKit06BADA6GX/S
- 5wUj3thPC1Im7nymX78aO7+CBM64rqGGIl5Jvvb46CfTAYXwdYiCk2CkQFAH96bsQiubLwsxap6
- gIwmAXu7/7ALsTWTLlxgvWw=
-Received: from mail.maildlp.com (unknown [172.19.162.92])
- by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jwWy83fhFzLlYN;
- Fri, 25 Dec 2026 11:52:00 +0800 (CST)
+ bh=z5o6UPiN3f8aSyRxgbIk0afMOWK4r2u8EmOaNjQ3SYY=;
+ b=ojF3u3l0vL/foCJMHLvw3iJQ2yFaFa9dnAbCRkvthyg/oCJjMdQrSADYUOfPeSNlv/C9y68PD
+ thx4AMSNMwCJIJM8QMi9k2f8Rsw6qPRntk91jhYKQ4tFPmd8kConaOJnh85ERzCrcSXbOcZSXrO
+ I4u73xF2NiP2yMCz/fW30Ok=
+Received: from mail.maildlp.com (unknown [172.19.163.15])
+ by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jwWyB5bhZzmVXs;
+ Fri, 25 Dec 2026 11:52:02 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id C66414058F;
- Fri, 25 Dec 2026 11:53:44 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id 7690E40586;
+ Fri, 25 Dec 2026 11:53:47 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 25 Dec
- 2026 11:53:44 +0800
+ 2026 11:53:46 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,9 +41,9 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <farosas@suse.de>, <lvivier@redhat.com>, <qemu-arm@nongnu.org>,
  <qemu-devel@nongnu.org>, <mohamed@unpredictable.fr>, <fustini@kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v4 27/32] hw/arm/mpam: Implement CMIN/CASSOC storage
-Date: Fri, 25 Dec 2026 11:53:44 +0800
-Message-ID: <20261225035349.2810321-28-ruanjinjie@huawei.com>
+Subject: [PATCH v4 32/32] qapi: Add MPAM cache introspection schema and stub
+Date: Fri, 25 Dec 2026 11:53:49 +0800
+Message-ID: <20261225035349.2810321-33-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261225035349.2810321-1-ruanjinjie@huawei.com>
 References: <20261225035349.2810321-1-ruanjinjie@huawei.com>
@@ -53,8 +53,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.222;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout07.his.huawei.com
+Received-SPF: pass client-ip=113.46.200.223;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout08.his.huawei.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
@@ -80,143 +80,397 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add MPAMCFG_CMIN and MPAMCFG_CASSOC storage and read/write handling
-per internal PARTID, and advertise HAS_CMIN and HAS_CASSOC (with
-CASSOC_WD) now that the registers exist.  CMIN uses the CMAX width
-(IHI 0099 5.2.4), so both controls encode the same fraction format.
+From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 
-Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Add the query-mpam-cache QMP command: the MpamBm bitmap type, the
+per-RIS MpamRegs register state and the MpamCacheInfo summary of a
+cache MSC.  The stub keeps non-system targets linking; the
+implementation walks the QOM tree for the board-created cache MSCs.
+
+Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+Acked-by: Markus Armbruster <armbru@redhat.com>
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
- hw/arm/mpam.c | 70 ++++++++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 69 insertions(+), 1 deletion(-)
+v3:
+- Bump Since to 12.0.
+- Include the schema directly after misc-arm.json, before
+  misc-i386.json.
+- Make the query-mpam-cache description start with "Return", like the
+  other query commands.
+v2:
+- Drop the dedicated section heading and include the schema after
+  misc-arm.json and misc-i386.json, so the definitions stay in the
+  Miscellanea section.
+- Drop the blank line between @Name: and the introduction, and move the
+  MpamBm member detail from the introduction to @words.
+- Use uint32 for the bitmap words and register fields, uint64 for
+  MPAMF_IDR and MPAMF_ESR.
+- Bump Since: to 11.2.
+- Drop the stray "#lazy" comment and the redundant Returns: text, and
+  remove the optional @level filter.
+- Put the QMP stub in stubs/ so non-ARM targets link.
+- Restore Jonathan Cameron as the author, as in v1: the QMP
+  schema and implementation are derived from his RFC.
+---
+ hw/arm/meson.build         |   2 +-
+ hw/arm/mpam-qapi.c         |  49 +++++++++++++++++
+ hw/arm/mpam.c              |  65 ++++++++++++++++++++++
+ include/hw/arm/mpam.h      |   3 ++
+ qapi/meson.build           |   1 +
+ qapi/mpam.json             | 107 +++++++++++++++++++++++++++++++++++++
+ qapi/qapi-schema.json      |   1 +
+ stubs/meson.build          |   1 +
+ stubs/qmp-arm-mpam.c       |  12 +++++
+ tests/qtest/qmp-cmd-test.c |   1 +
+ 10 files changed, 241 insertions(+), 1 deletion(-)
+ create mode 100644 hw/arm/mpam-qapi.c
+ create mode 100644 qapi/mpam.json
+ create mode 100644 stubs/qmp-arm-mpam.c
 
+diff --git a/hw/arm/meson.build b/hw/arm/meson.build
+index 816786b916..4540603599 100644
+--- a/hw/arm/meson.build
++++ b/hw/arm/meson.build
+@@ -108,7 +108,7 @@ arm_common_ss.add(when: 'CONFIG_RASPI', if_true: files(
+     'bcm2838_peripherals.c',
+     'bcm2838_pcie.c'))
+ arm_common_ss.add(when: 'CONFIG_STRONGARM', if_true: files('strongarm.c'))
+-arm_common_ss.add(when: 'CONFIG_MPAM', if_true: files('mpam.c'))
++arm_common_ss.add(when: 'CONFIG_MPAM', if_true: files('mpam.c', 'mpam-qapi.c'))
+ arm_common_ss.add(when: 'CONFIG_SX1', if_true: files('omap_sx1.c'))
+ arm_common_ss.add(when: 'CONFIG_VERSATILE', if_true: files('versatilepb.c'))
+ arm_common_ss.add(when: 'CONFIG_VEXPRESS', if_true: files('vexpress.c'))
+diff --git a/hw/arm/mpam-qapi.c b/hw/arm/mpam-qapi.c
+new file mode 100644
+index 0000000000..c3e5fee3d7
+--- /dev/null
++++ b/hw/arm/mpam-qapi.c
+@@ -0,0 +1,49 @@
++/*
++ * QEMU MPAM QMP commands
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++#include "qemu/osdep.h"
++#include "qapi/error.h"
++#include "hw/arm/mpam.h"
++#include "qom/object.h"
++#include "qapi/qapi-commands-mpam.h"
++
++typedef struct MPAMQueryState {
++    MpamCacheInfoList **head;
++} MPAMQueryState;
++
++static int mpam_query_cache(Object *obj, void *opaque)
++{
++    MPAMQueryState *state = opaque;
++    MpamCacheInfoList *infolist;
++    MpamCacheInfo *info;
++
++    if (!object_dynamic_cast(obj, TYPE_MPAM_MSC_CACHE)) {
++        return 0;
++    }
++
++    infolist = g_malloc0(sizeof(*infolist));
++    info = g_malloc0(sizeof(*info));
++
++    mpam_cache_fill_info(obj, info);
++
++    infolist->value = info;
++
++    *state->head = infolist;
++    state->head = &infolist->next;
++
++    return 0;
++}
++
++MpamCacheInfoList *qmp_query_mpam_cache(Error **errp)
++{
++    MpamCacheInfoList *head = NULL;
++    MPAMQueryState state = {
++        .head = &head,
++    };
++
++    object_child_foreach_recursive(object_get_root(), mpam_query_cache, &state);
++
++    return head;
++}
 diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
-index 78f81120e0..3ac9793322 100644
+index 77459f63cb..bbf8198941 100644
 --- a/hw/arm/mpam.c
 +++ b/hw/arm/mpam.c
-@@ -285,6 +285,8 @@ typedef struct MpamfPerNrwId {
-     uint32_t cfg_mbw_pbm[MPAM_MBW_PBM_WORDS];
-     uint32_t cfg_pri;
-     uint32_t cfg_cmax;
-+    uint32_t cfg_cmin;
-+    uint32_t cfg_cassoc;
-     uint32_t cfg_mbw_min;
-     uint32_t cfg_mbw_max;
-     uint32_t cfg_mbw_prop;
-@@ -815,6 +817,22 @@ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
-             return 0;
-         }
-         return mpamf->per_nrw_id[nrw_part_sel].cfg_cmax;
-+    case A_MPAMCFG_CMIN:
-+        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CCAP_PART) ||
-+            !FIELD_EX32(mpamf->ccap_idr, MPAMF_CCAP_IDR, HAS_CMIN)) {
-+            qemu_log_mask(LOG_UNIMP,
-+                "MPAM: Unexpected read of CMIN with no CMIN support\n");
-+            return 0;
-+        }
-+        return mpamf->per_nrw_id[nrw_part_sel].cfg_cmin;
-+    case A_MPAMCFG_CASSOC:
-+        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CCAP_PART) ||
-+            !FIELD_EX32(mpamf->ccap_idr, MPAMF_CCAP_IDR, HAS_CASSOC)) {
-+            qemu_log_mask(LOG_UNIMP,
-+                "MPAM: Unexpected read of CASSOC with no CASSOC support\n");
-+            return 0;
-+        }
-+        return mpamf->per_nrw_id[nrw_part_sel].cfg_cassoc;
-     case A_MPAMCFG_MBW_WINWD:
-         /* No accounting window is modelled: reads as zero. */
-         return 0;
-@@ -985,6 +1003,47 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
-         mpamf->per_nrw_id[nrw_part_sel].cfg_cmax = value & valid;
-         return;
-     }
-+    case A_MPAMCFG_CMIN:
-+    {
-+        uint32_t wd, valid;
+@@ -809,6 +809,71 @@ DECLARE_INSTANCE_CHECKER(MPAMMSCMemState, MPAM_MSC_MEM_DEVICE,
+ DECLARE_INSTANCE_CHECKER(MPAMMSCCacheState, MPAM_MSC_CACHE_DEVICE,
+                          TYPE_MPAM_MSC_CACHE);
+ 
++void mpam_cache_fill_info(Object *obj, MpamCacheInfo *info)
++{
++    MPAMMSCCacheState *cs = MPAM_MSC_CACHE_DEVICE(obj);
++    MPAMMSCState *s = MPAM_MSC_DEVICE(obj);
++    MpamRegsList *reg_list = NULL, **r_next = &reg_list;
++    int b;
 +
-+        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CCAP_PART) ||
-+            !FIELD_EX32(mpamf->ccap_idr, MPAMF_CCAP_IDR, HAS_CMIN)) {
-+            qemu_log_mask(LOG_UNIMP,
-+                          "MPAM: Unexpected write to CMIN when not supported\n");
-+            return;
-+        }
-+        /* CMIN uses the same implemented width as CMAX (IHI 0099 5.2.4). */
-+        wd = FIELD_EX32(mpamf->ccap_idr, MPAMF_CCAP_IDR, CMAX_WD);
-+        valid = mpam_fracwd_mask(wd);
-+        if (value & ~valid) {
-+            qemu_log_mask(LOG_UNIMP,
-+                          "MPAM: Unexpected write to CMIN Mask=%x Value=%lx\n",
-+                          valid, value);
-+        }
-+        mpamf->per_nrw_id[nrw_part_sel].cfg_cmin = value & valid;
-+        return;
-+    }
-+    case A_MPAMCFG_CASSOC:
-+    {
-+        uint32_t wd, valid;
++    info->cpu = cs->cpu;
++    info->level = cs->cache_level;
++    info->type = cs->cache_type;
++    for (int i = 0; i < s->num_ris; i++) {
++        MpamRegsList *regs;
++        MpamRegs *r;
++        MpamBmList *bm_list = NULL, **bm_next = &bm_list;
 +
-+        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CCAP_PART) ||
-+            !FIELD_EX32(mpamf->ccap_idr, MPAMF_CCAP_IDR, HAS_CASSOC)) {
-+            qemu_log_mask(LOG_UNIMP,
-+                          "MPAM: Unexpected write to CASSOC when not supported\n");
-+            return;
++        Mpamf *mpamf = &s->mpamf[i];
++
++        r = g_malloc0(sizeof(*r));
++        regs = g_malloc0(sizeof(*regs));
++        regs->value = r;
++
++        *r = (MpamRegs) {
++            .idr = mpamf->idr,
++            .iidr = mpamf->iidr,
++            .aidr = mpamf->aidr,
++            .cpor_idr = mpamf->cpor_idr,
++            .ccap_idr = mpamf->ccap_idr,
++            .mbw_idr = mpamf->mbw_idr,
++            .pri_idr = mpamf->pri_idr,
++            .partid_nrw_idr = mpamf->partid_nrw_idr,
++            .msmon_idr = mpamf->msmon_idr,
++            .csumon_idr = mpamf->csumon_idr,
++            .mbwumon_idr = mpamf->mbwumon_idr,
++            .ecr = s->ecr,
++            .esr = s->esr,
++            .cfg_part_sel = mpamf->cfg_part_sel,
++        };
++
++        for (int p = 0; p < s->num_int_partid; p++) {
++            uint32List *w_list = NULL, **w_next = &w_list;
++            MpamBm *bm = g_malloc0(sizeof(*bm));
++            MpamBmList *bml = g_malloc0(sizeof(*bml));
++
++            bml->value = bm;
++
++            for (b = 0; b < MPAM_CPBM_WORDS; b++) {
++                uint32List *il = g_malloc0(sizeof(*il));
++
++                il->value = mpamf->per_nrw_id[p].cfg_cpbm[b];
++                *w_next = il;
++                w_next = &il->next;
++
++            }
++            *bm_next = bml;
++            bm_next = &bml->next;
++            bm->words = w_list;
 +        }
-+        wd = FIELD_EX32(mpamf->ccap_idr, MPAMF_CCAP_IDR, CASSOC_WD);
-+        valid = mpam_fracwd_mask(wd);
-+        if (value & ~valid) {
-+            qemu_log_mask(LOG_UNIMP,
-+                          "MPAM: Unexpected write to CASSOC Mask=%x Value=%lx\n",
-+                          valid, value);
-+        }
-+        mpamf->per_nrw_id[nrw_part_sel].cfg_cassoc = value & valid;
-+        return;
++        r->cfg_cpbm = bm_list;
++        *r_next = regs;
++        r_next = &regs->next;
 +    }
-     case A_MPAMCFG_MBW_MIN:
-     {
-         uint32_t wd = FIELD_EX32(mpamf->mbw_idr, MPAMF_MBW_IDR, BWA_WD);
-@@ -1227,8 +1286,8 @@ static void mpam_msc_state_init(MPAMMSCState *s)
-     s->mon_sel = 0;
++    info->regs = reg_list;
++
++}
++
+ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
+ {
+     MPAMMSCState *s = MPAM_MSC_DEVICE(opaque);
+diff --git a/include/hw/arm/mpam.h b/include/hw/arm/mpam.h
+index 815c038674..fbea6e5b34 100644
+--- a/include/hw/arm/mpam.h
++++ b/include/hw/arm/mpam.h
+@@ -7,6 +7,7 @@
+ #define _MPAM_H_
  
-     for (int i = 0; i < s->num_ris; i++) {
-+        uint32_t cmax_wd, cassoc_wd, cmax_mask, cassoc_mask;
-         Mpamf *mpamf = &s->mpamf[i];
--        uint32_t cmax_wd, cmax_mask;
+ #include "qom/object.h"
++#include "qapi/qapi-commands-mpam.h"
  
-         memset(mpamf->per_nrw_id, 0, sizeof(MpamfPerNrwId) * s->num_int_partid);
-         memset(mpamf->cfg_intpartid, 0, sizeof(uint32_t) * s->num_partid);
-@@ -1259,7 +1318,9 @@ static void mpam_msc_state_init(MPAMMSCState *s)
-          * entries, not num_partid.
-          */
-         cmax_wd = FIELD_EX32(mpamf->ccap_idr, MPAMF_CCAP_IDR, CMAX_WD);
-+        cassoc_wd = FIELD_EX32(mpamf->ccap_idr, MPAMF_CCAP_IDR, CASSOC_WD);
-         cmax_mask = cmax_wd ? mpam_fracwd_mask(cmax_wd) : 0;
-+        cassoc_mask = cassoc_wd ? mpam_fracwd_mask(cassoc_wd) : 0;
+ #define TYPE_MPAM_MSC_MEM "mpam-msc-mem"
+ #define TYPE_MPAM_MSC_CACHE "mpam-msc-cache"
+@@ -20,4 +21,6 @@
+ /* IHI 0099: MPAMCFG_PART_SEL.RIS is 4 bits. */
+ #define MPAM_MSC_MAX_NUM_RIS 16
  
-         for (int p = 0; p < s->num_int_partid; p++) {
-             MpamfPerNrwId *cfg = &mpamf->per_nrw_id[p];
-@@ -1271,6 +1332,7 @@ static void mpam_msc_state_init(MPAMMSCState *s)
-              */
-             cfg->cfg_cpbm[0] = (uint32_t)MAKE_64BIT_MASK(0, MPAM_CACHE_PART);
-             cfg->cfg_cmax = cmax_mask;
-+            cfg->cfg_cassoc = cassoc_mask;
-             cfg->cfg_mbw_pbm[0] = (uint32_t)MAKE_64BIT_MASK(0, MPAM_MBW_PART);
-             /* MAX/MIN are full bandwidth; HARDLIM stays 0. */
-             cfg->cfg_mbw_max = R_MPAMCFG_MBW_MAX_MAX_MASK;
-@@ -1463,6 +1525,12 @@ static void mpam_msc_cache_realize(DeviceState *dev, Error **errp)
-                                      HAS_CMAX_SOFTLIM, 1);
-         mpamf->ccap_idr = FIELD_DP32(mpamf->ccap_idr, MPAMF_CCAP_IDR,
-                                      NO_CMAX, 0);
-+        mpamf->ccap_idr = FIELD_DP32(mpamf->ccap_idr, MPAMF_CCAP_IDR,
-+                                     HAS_CMIN, 1);
-+        mpamf->ccap_idr = FIELD_DP32(mpamf->ccap_idr, MPAMF_CCAP_IDR,
-+                                     HAS_CASSOC, 1);
-+        mpamf->ccap_idr = FIELD_DP32(mpamf->ccap_idr, MPAMF_CCAP_IDR,
-+                                     CASSOC_WD, 4);
-         mpamf->ccap_idr = FIELD_DP32(mpamf->ccap_idr, MPAMF_CCAP_IDR,
-                                      CMAX_WD, 4);
-     }
++void mpam_cache_fill_info(Object *obj, MpamCacheInfo *info);
++
+ #endif /* _MPAM_H_ */
+diff --git a/qapi/meson.build b/qapi/meson.build
+index 7477953492..57508217ff 100644
+--- a/qapi/meson.build
++++ b/qapi/meson.build
+@@ -42,6 +42,7 @@ qapi_all_modules = [
+   'machine-s390x',
+   'migration',
+   'misc',
++  'mpam',
+   'net',
+   'pragma',
+   'qom',
+diff --git a/qapi/mpam.json b/qapi/mpam.json
+new file mode 100644
+index 0000000000..75e0be3f9a
+--- /dev/null
++++ b/qapi/mpam.json
+@@ -0,0 +1,107 @@
++# -*- Mode: Python -*-
++# vim: filetype=python
++# SPDX-License-Identifier: GPL-2.0-or-later
++
++##
++# @MpamBm:
++#     A bitmap control value, as used by MPAM cache-portion (CPBM) and
++#     memory-bandwidth-portion (MBW_PBM) controls.
++#
++# @words: The bitmap, one 32-bit word per element, least significant
++#     first.
++#
++# Since: 12.0
++##
++{ 'struct': 'MpamBm',
++  'data' : { 'words' : [ 'uint32' ]
++           }
++}
++
++##
++# @MpamRegs:
++#     Per RIS register state of an emulated MPAM Memory System
++#     Component.
++#
++# @idr: MPAMF_IDR, the MPAM features identification register
++#
++# @iidr: MPAMF_IIDR, the MPAM implementer identification register
++#
++# @aidr: MPAMF_AIDR, the MPAM architecture identification register
++#
++# @cpor-idr: MPAMF_CPOR_IDR, cache-portion feature register
++#
++# @ccap-idr: MPAMF_CCAP_IDR, cache-capacity feature register
++#
++# @mbw-idr: MPAMF_MBW_IDR, memory-bandwidth feature register
++#
++# @pri-idr: MPAMF_PRI_IDR, priority feature register
++#
++# @partid-nrw-idr: MPAMF_PARTID_NRW_IDR, PARTID narrowing register
++#
++# @msmon-idr: MPAMF_MSMON_IDR, monitor feature register
++#
++# @csumon-idr: MPAMF_CSUMON_IDR, cache-usage monitor register
++#
++# @mbwumon-idr: MPAMF_MBWUMON_IDR, memory-bandwidth monitor register
++#
++# @ecr: MPAMF_ECR, the error control register
++#
++# @esr: MPAMF_ESR, the error status register
++#
++# @cfg-part-sel: MPAMCFG_PART_SEL, the partition-selection register
++#
++# @cfg-cpbm: The configured cache-portion bitmaps, one per
++#     internal PARTID
++#
++# Since: 12.0
++##
++{ 'struct' : 'MpamRegs',
++  'data' : { 'idr' : 'uint64',
++             'iidr' : 'uint32',
++             'aidr' : 'uint32',
++             'cpor-idr': 'uint32',
++             'ccap-idr': 'uint32',
++             'mbw-idr': 'uint32',
++             'pri-idr': 'uint32',
++             'partid-nrw-idr': 'uint32',
++             'msmon-idr': 'uint32',
++             'csumon-idr': 'uint32',
++             'mbwumon-idr': 'uint32',
++             'ecr': 'uint32',
++             'esr': 'uint64',
++             'cfg-part-sel': 'uint32',
++             'cfg-cpbm': ['MpamBm']
++          }
++}
++
++##
++# @MpamCacheInfo:
++#     Information about an MPAM cache Memory System Component.
++#
++# @cpu: First CPU of the set associated with the cache
++#
++# @level: Level of cache
++#
++# @type: Type of cache
++#
++# @regs: The per RIS register state
++#
++# Since: 12.0
++##
++{ 'struct': 'MpamCacheInfo',
++  'data' : { 'cpu' : 'uint16',
++             'level' : 'uint8',
++             'type' : 'uint8',
++             'regs' : ['MpamRegs']
++           }
++}
++
++##
++# @query-mpam-cache:
++#     Return MpamCacheInfo for all cache-related MSCs
++#
++# Since: 12.0
++##
++{ 'command': 'query-mpam-cache',
++  'returns' : ['MpamCacheInfo'],
++  'allow-preconfig': true }
+diff --git a/qapi/qapi-schema.json b/qapi/qapi-schema.json
+index b93dd68d94..8481e49859 100644
+--- a/qapi/qapi-schema.json
++++ b/qapi/qapi-schema.json
+@@ -65,6 +65,7 @@
+ { 'include': 'yank.json' }
+ { 'include': 'misc.json' }
+ { 'include': 'misc-arm.json' }
++{ 'include': 'mpam.json' }
+ { 'include': 'misc-i386.json' }
+ { 'include': 'audio.json' }
+ { 'include': 'acpi.json' }
+diff --git a/stubs/meson.build b/stubs/meson.build
+index 744fb759a2..59dd7bfa2f 100644
+--- a/stubs/meson.build
++++ b/stubs/meson.build
+@@ -80,6 +80,7 @@ if have_system
+   stub_ss.add(files('win32-kbd-hook.c'))
+   stub_ss.add(files('xen-hw-stub.c'))
+   stub_ss.add(files('qmp-arm-gic.c'))
++  stub_ss.add(files('qmp-arm-mpam.c'))
+   stub_ss.add(files('qmp-i386-rtc.c'))
+   stub_ss.add(files('qmp-i386-sev.c'))
+   stub_ss.add(files('qmp-i386-sgx.c'))
+diff --git a/stubs/qmp-arm-mpam.c b/stubs/qmp-arm-mpam.c
+new file mode 100644
+index 0000000000..12ebd54256
+--- /dev/null
++++ b/stubs/qmp-arm-mpam.c
+@@ -0,0 +1,12 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++
++#include "qemu/osdep.h"
++#include "qapi/error.h"
++#include "qapi/qapi-commands-mpam.h"
++
++
++MpamCacheInfoList *qmp_query_mpam_cache(Error **errp)
++{
++    error_setg(errp, "MPAM is not available on this target");
++    return NULL;
++}
+diff --git a/tests/qtest/qmp-cmd-test.c b/tests/qtest/qmp-cmd-test.c
+index 5138582bb3..7a9de982b9 100644
+--- a/tests/qtest/qmp-cmd-test.c
++++ b/tests/qtest/qmp-cmd-test.c
+@@ -106,6 +106,7 @@ static bool query_is_ignored(const char *cmd)
+         /* Success depends on target-specific build configuration: */
+         "query-pci",              /* CONFIG_PCI */
+         "x-query-virtio",         /* CONFIG_VIRTIO */
++        "query-mpam-cache",       /* CONFIG_MPAM (arm only) */
+         /* Success depends on launching SEV guest */
+         "query-sev-launch-measure",
+         /* Success depends on Host or Hypervisor SEV support */
 -- 
 2.34.1
 
