@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9722A606A31A
-	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 03:56:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 620BD606A31A
+	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 03:56:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=AhYRLxfC
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=xgX4g2J0
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgwNO-0002iU-By; Thu, 24 Dec 2026 22:53:54 -0500
+	id 1xgwNn-00031s-SX; Thu, 24 Dec 2026 22:54:19 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNL-0002gF-61; Thu, 24 Dec 2026 22:53:51 -0500
-Received: from canpmsgout03.his.huawei.com ([113.46.200.218])
+ id 1xgwNW-0002oP-8N; Thu, 24 Dec 2026 22:54:07 -0500
+Received: from canpmsgout12.his.huawei.com ([113.46.200.227])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNG-0003At-A6; Thu, 24 Dec 2026 22:53:50 -0500
+ id 1xgwNK-0003ST-K2; Thu, 24 Dec 2026 22:54:00 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=dE6w9kRRFJ/uq79oO0FazfSFjrlIxIc/wQlC6Kj0nrg=;
- b=AhYRLxfCllkO8GgeZX7FbRga5OAOEqYqXEbI+Lu2QZxaF8IxH9MHZdIXa6nwYtrR5gb+HcRjt
- mVQetZsbXajXSXltPx9xJy/IPOiDmFgrTvbkvM2HnK2Jc3pMn790QQbv64JFuyd1Mv25AVbQShO
- hKMTop6yqXVw4JIX63sq27U=
-Received: from mail.maildlp.com (unknown [172.19.163.0])
- by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jwWxv1qcFzpSwS;
- Fri, 25 Dec 2026 11:51:47 +0800 (CST)
+ bh=7QwyRNw5Kg3V7dp8ISLstR/KKxb6a8uYsS/JfERmzSo=;
+ b=xgX4g2J0xprG7uvIwA7pBcxqU3E1H1B177sic+Omyw9SWMXkNL+gfWhgzpMduym/ulorsWFZ5
+ hKGtp/9gUXKX/U118gr1F4D8ZIhzY70qAwp6fB7E8ij9S/+k0H0PDsnLyhPmu16/xqz9OsGHWnb
+ e/UXGgpUDhDTWR2J+ISvNSE=
+Received: from mail.maildlp.com (unknown [172.19.163.15])
+ by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jwWyM1Qn1znTXV;
+ Fri, 25 Dec 2026 11:52:11 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id A136E40537;
- Fri, 25 Dec 2026 11:53:42 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id D507040586;
+ Fri, 25 Dec 2026 11:53:45 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 25 Dec
- 2026 11:53:41 +0800
+ 2026 11:53:45 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,9 +41,9 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <farosas@suse.de>, <lvivier@redhat.com>, <qemu-arm@nongnu.org>,
  <qemu-devel@nongnu.org>, <mohamed@unpredictable.fr>, <fustini@kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v4 23/32] tests/qtest: Allow MPAM table differences
-Date: Fri, 25 Dec 2026 11:53:40 +0800
-Message-ID: <20261225035349.2810321-24-ruanjinjie@huawei.com>
+Subject: [PATCH v4 29/32] hw/arm/mpam: Add ECR/ESR as MSC-global registers
+Date: Fri, 25 Dec 2026 11:53:46 +0800
+Message-ID: <20261225035349.2810321-30-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261225035349.2810321-1-ruanjinjie@huawei.com>
 References: <20261225035349.2810321-1-ruanjinjie@huawei.com>
@@ -53,14 +53,14 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.218;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout03.his.huawei.com
+Received-SPF: pass client-ip=113.46.200.227;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout12.his.huawei.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
 X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -80,34 +80,131 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add empty expected files for the new MPAM and PPTT tables ahead of the
-MPAM ACPI table test, and list them in
-bios-tables-test-allowed-diff.h as the bios-tables-test process
-requires.  The test case and then the reference blobs follow.
+MPAMF_ECR and MPAMF_ESR are single per-MSC registers (IHI 0099
+4.3), independent of the RIS selection.  Add them at MSC level:
+ECR writes store masked, ESR writes deposit into either half, and
+the extended ESR upper half (guarded on MPAMF_IDR.EXT) is readable.
+Error recording semantics and the interrupt outputs arrive with the
+error reporting patches.
 
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 ---
- tests/data/acpi/aarch64/virt/MPAM.mpam      | 0
- tests/data/acpi/aarch64/virt/PPTT.mpam      | 0
- tests/qtest/bios-tables-test-allowed-diff.h | 2 ++
- 3 files changed, 2 insertions(+)
- create mode 100644 tests/data/acpi/aarch64/virt/MPAM.mpam
- create mode 100644 tests/data/acpi/aarch64/virt/PPTT.mpam
+ hw/arm/mpam.c | 72 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
 
-diff --git a/tests/data/acpi/aarch64/virt/MPAM.mpam b/tests/data/acpi/aarch64/virt/MPAM.mpam
-new file mode 100644
-index 0000000000..e69de29bb2
-diff --git a/tests/data/acpi/aarch64/virt/PPTT.mpam b/tests/data/acpi/aarch64/virt/PPTT.mpam
-new file mode 100644
-index 0000000000..e69de29bb2
-diff --git a/tests/qtest/bios-tables-test-allowed-diff.h b/tests/qtest/bios-tables-test-allowed-diff.h
-index dfb8523c8b..a091c0ef0a 100644
---- a/tests/qtest/bios-tables-test-allowed-diff.h
-+++ b/tests/qtest/bios-tables-test-allowed-diff.h
-@@ -1 +1,3 @@
- /* List of comma-separated changed AML files to ignore */
-+"tests/data/acpi/aarch64/virt/MPAM.mpam",
-+"tests/data/acpi/aarch64/virt/PPTT.mpam",
+diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
+index 30f032cfe0..5ac96db47c 100644
+--- a/hw/arm/mpam.c
++++ b/hw/arm/mpam.c
+@@ -214,6 +214,10 @@ REG64(MPAMF_ESR, 0x00f8)
+     FIELD(MPAMF_ESR, ERRCODE, 24, 4)
+     FIELD(MPAMF_ESR, OVRWR, 31, 1)
+     FIELD(MPAMF_ESR, RIS, 32, 4)
++#define MPAMF_ESR_WRITE_MASK ( \
++    R_MPAMF_ESR_PARTID_MON_MASK | R_MPAMF_ESR_PMG_MASK | \
++    R_MPAMF_ESR_ERRCODE_MASK | R_MPAMF_ESR_OVRWR_MASK | \
++    R_MPAMF_ESR_RIS_MASK)
+ 
+ REG32(MPAMCFG_PART_SEL, 0x0100)
+     FIELD(MPAMCFG_PART_SEL, PARTID_SEL, 0, 16)
+@@ -392,6 +396,14 @@ typedef struct MPAMMSCState {
+     uint32_t num_csu_mon;
+     uint64_t csu_capacity;
+ 
++    /*
++     * MPAMF_ECR / MPAMF_ESR are single per-MSC registers (IHI 0099 4.3),
++     * independent of the RIS selection.  The 64-bit ESR records the RIS
++     * the error was detected against in its top half.
++     */
++    uint32_t ecr;
++    uint64_t esr;
++
+     /*
+      * Wired-interrupt GSIVs the board assigned (INTID = SPI + 32).  Zero
+      * means "no wired interrupt"; the ACPI MPAM table reports them as-is.
+@@ -895,6 +907,27 @@ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
+             return mpamf->err_msi_attr;
+         }
+         g_assert_not_reached();
++    case A_MPAMF_ECR:
++        if (!FIELD_EX64(mpamf->idr, MPAMF_IDR, HAS_ESR)) {
++            qemu_log_mask(LOG_UNIMP,
++                          "MPAM: Unexpected read of ECR with no ESR support\n");
++            return 0;
++        }
++        return s->ecr;
++    case A_MPAMF_ESR:
++        if (!FIELD_EX64(mpamf->idr, MPAMF_IDR, HAS_ESR)) {
++            qemu_log_mask(LOG_UNIMP,
++                          "MPAM: Unexpected read of ESR with no ESR support\n");
++            return 0;
++        }
++        return (uint32_t)s->esr;
++    case A_MPAMF_ESR + 0x4:
++        if (!FIELD_EX64(mpamf->idr, MPAMF_IDR, HAS_ESR) ||
++            !FIELD_EX64(mpamf->idr, MPAMF_IDR, HAS_EXTD_ESR)) {
++            qemu_log_mask(LOG_UNIMP, "MPAM: Unexpected read of extended ESR\n");
++            return 0;
++        }
++        return extract64(s->esr, 32, 32);
+     case A_MPAMCFG_PART_SEL:
+         return mpamf->cfg_part_sel;
+     case A_MPAMCFG_INTPARTID: {
+@@ -1369,6 +1402,43 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
+          * ignored and the snapshot stays permanently ready (NRDY == 0).
+          */
+         return;
++    case A_MPAMF_ECR:
++        if (!FIELD_EX64(mpamf->idr, MPAMF_IDR, HAS_ESR)) {
++            qemu_log_mask(LOG_UNIMP,
++                          "MPAM: Unexpected write to ECR with no ESR support\n");
++            return;
++        }
++        if (value & ~MPAMF_ECR_WRITE_MASK) {
++            qemu_log_mask(LOG_UNIMP,
++                          "MPAM: Unexpected write to ECR Mask=%x Value=%lx\n",
++                          MPAMF_ECR_WRITE_MASK, value);
++        }
++        s->ecr = value & MPAMF_ECR_WRITE_MASK;
++        return;
++    case A_MPAMF_ESR:
++        /*
++         * Software clears an error by writing ERRCODE as zero; writing a
++         * non-zero ERRCODE activates the level error interrupt (8.2).
++         * Bits [30:28] are reserved.
++         */
++        if (!FIELD_EX64(mpamf->idr, MPAMF_IDR, HAS_ESR)) {
++            qemu_log_mask(LOG_UNIMP,
++                          "MPAM: Unexpected write to ESR with no ESR support\n");
++            return;
++        }
++        s->esr = deposit64(s->esr, 0, 32, value & MPAMF_ESR_WRITE_MASK);
++        return;
++    case A_MPAMF_ESR + 0x4:
++        if (!FIELD_EX64(mpamf->idr, MPAMF_IDR, HAS_ESR) ||
++            !FIELD_EX64(mpamf->idr, MPAMF_IDR, HAS_EXTD_ESR)) {
++            qemu_log_mask(LOG_UNIMP,
++                          "MPAM: Unexpected write to extended ESR\n");
++            return;
++        }
++        /* Bits [63:36] are reserved; [35:32] hold RIS. */
++        s->esr = deposit64(s->esr, 32, 32,
++                           value & (MPAMF_ESR_WRITE_MASK >> 32));
++        return;
+     default:
+         qemu_log_mask(LOG_UNIMP,
+                       "MPAM: Write to unexpected register Addr %lx Value=%lx\n",
+@@ -1406,6 +1476,8 @@ static void mpam_msc_state_init(MPAMMSCState *s)
+     s->part_sel = 0;
+     s->internal_part_sel = false;
+     s->mon_sel = 0;
++    s->ecr = 0;
++    s->esr = 0;
+ 
+     for (int i = 0; i < s->num_ris; i++) {
+         uint32_t cmax_wd, cassoc_wd, cmax_mask, cassoc_mask;
 -- 
 2.34.1
 
