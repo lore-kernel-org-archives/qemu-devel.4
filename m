@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EB20606A31F
-	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 03:55:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A40E606A320
+	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 03:55:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ojF3u3l0
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=pvSFEUJq
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgwNo-00032A-D7; Thu, 24 Dec 2026 22:54:20 -0500
+	id 1xgwOb-0003Sd-Pm; Thu, 24 Dec 2026 22:55:17 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNU-0002nR-KX; Thu, 24 Dec 2026 22:54:01 -0500
-Received: from canpmsgout08.his.huawei.com ([113.46.200.223])
+ id 1xgwNR-0002mn-Ua; Thu, 24 Dec 2026 22:53:59 -0500
+Received: from canpmsgout10.his.huawei.com ([113.46.200.225])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNK-0003aQ-Gp; Thu, 24 Dec 2026 22:54:00 -0500
+ id 1xgwNJ-0002iV-5k; Thu, 24 Dec 2026 22:53:57 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=z5o6UPiN3f8aSyRxgbIk0afMOWK4r2u8EmOaNjQ3SYY=;
- b=ojF3u3l0vL/foCJMHLvw3iJQ2yFaFa9dnAbCRkvthyg/oCJjMdQrSADYUOfPeSNlv/C9y68PD
- thx4AMSNMwCJIJM8QMi9k2f8Rsw6qPRntk91jhYKQ4tFPmd8kConaOJnh85ERzCrcSXbOcZSXrO
- I4u73xF2NiP2yMCz/fW30Ok=
-Received: from mail.maildlp.com (unknown [172.19.163.15])
- by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jwWyB5bhZzmVXs;
- Fri, 25 Dec 2026 11:52:02 +0800 (CST)
+ bh=lwO3wBVa44pvGfwY8XvzzKf68RfiXyOl1flUY5Ck1sk=;
+ b=pvSFEUJqndJolkmYQH06Ekgr8NCBF2i6HIFWZg+l3r0ihQn4uqb7NQI5LyMkOGqXio4KYNDEF
+ 310Ee/OoCax9sc8t3sZLiliSTG+aGtIvlm7Bfa8UVhdkDucfID+JarH9Dsp9Onlm1muINhaJ6x0
+ SSiGIQ2/e6W5I7q6YM4aCBY=
+Received: from mail.maildlp.com (unknown [172.19.163.214])
+ by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jwWy35xycz1K9Cx;
+ Fri, 25 Dec 2026 11:51:55 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id 7690E40586;
- Fri, 25 Dec 2026 11:53:47 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id 936754057C;
+ Fri, 25 Dec 2026 11:53:33 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 25 Dec
- 2026 11:53:46 +0800
+ 2026 11:53:32 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,9 +41,10 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <farosas@suse.de>, <lvivier@redhat.com>, <qemu-arm@nongnu.org>,
  <qemu-devel@nongnu.org>, <mohamed@unpredictable.fr>, <fustini@kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v4 32/32] qapi: Add MPAM cache introspection schema and stub
-Date: Fri, 25 Dec 2026 11:53:49 +0800
-Message-ID: <20261225035349.2810321-33-ruanjinjie@huawei.com>
+Subject: [PATCH v4 06/32] tests/data/acpi: Update PPTT expected tables for
+ revision 3
+Date: Fri, 25 Dec 2026 11:53:23 +0800
+Message-ID: <20261225035349.2810321-7-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261225035349.2810321-1-ruanjinjie@huawei.com>
 References: <20261225035349.2810321-1-ruanjinjie@huawei.com>
@@ -53,8 +54,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.223;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout08.his.huawei.com
+Received-SPF: pass client-ip=113.46.200.225;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout10.his.huawei.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
@@ -80,397 +81,124 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Regenerate the expected PPTT tables after the PPTT revision 3 and
+Cache ID changes.
 
-Add the query-mpam-cache QMP command: the MpamBm bitmap type, the
-per-RIS MpamRegs register state and the MpamCacheInfo summary of a
-cache MSC.  The stub keeps non-system targets linking; the
-implementation walks the QOM tree for the board-created cache MSCs.
+The aarch64 virt PPTT.topology table moves to revision 3 and each
+cache structure grows by the 4-byte Cache ID field, so the table
+grows by 24 bytes.  The disassembled diff (abridged):
 
-Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
-Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
-Acked-by: Markus Armbruster <armbru@redhat.com>
+ [000h 0000 004h]                   Signature : "PPTT"
+-[004h 0004 004h]                Table Length : 00000204
+-[008h 0008 001h]                    Revision : 02
+-[009h 0009 001h]                    Checksum : B8
++[004h 0004 004h]                Table Length : 0000021C
++[008h 0008 001h]                    Revision : 03
++[009h 0009 001h]                    Checksum : 4D
+
+ [04Ch 0076 001h]               Subtable Type : 01 [Cache Type]
+-[04Dh 0077 001h]                      Length : 18
++[04Dh 0077 001h]                      Length : 1C
+ [04Eh 0078 002h]                    Reserved : 0000
+-[050h 0080 004h]       Flags (decoded below) : 0000007F
++[050h 0080 004h]       Flags (decoded below) : 000000FF
+                                   Size valid : 1
+                         Number of Sets valid : 1
+                          Associativity valid : 1
+                        Allocation Type valid : 1
+                             Cache Type valid : 1
+                           Write Policy valid : 1
+                              Line Size valid : 1
++                             Cache ID valid : 1
+ ...
+ [062h 0098 002h]                   Line Size : 0040
++[064h 0100 004h]                    Cache ID : 00000004
+
+The other four tables (aarch64 virt PPTT and PPTT.acpihmatvirt,
+loongarch64 virt PPTT and PPTT.topology) describe no caches, so only
+the revision field and the resulting checksum change.
+
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 ---
 v3:
-- Bump Since to 12.0.
-- Include the schema directly after misc-arm.json, before
-  misc-i386.json.
-- Make the query-mpam-cache description start with "Return", like the
-  other query commands.
-v2:
-- Drop the dedicated section heading and include the schema after
-  misc-arm.json and misc-i386.json, so the definitions stay in the
-  Miscellanea section.
-- Drop the blank line between @Name: and the introduction, and move the
-  MpamBm member detail from the introduction to @words.
-- Use uint32 for the bitmap words and register fields, uint64 for
-  MPAMF_IDR and MPAMF_ESR.
-- Bump Since: to 11.2.
-- Drop the stray "#lazy" comment and the redundant Returns: text, and
-  remove the optional @level filter.
-- Put the QMP stub in stubs/ so non-ARM targets link.
-- Restore Jonathan Cameron as the author, as in v1: the QMP
-  schema and implementation are derived from his RFC.
+- Regenerate with the new Cache ID encoding: the first CPU of the
+  topology container in the high bits, cache level and an
+  instruction-cache flag in the low bits.
 ---
- hw/arm/meson.build         |   2 +-
- hw/arm/mpam-qapi.c         |  49 +++++++++++++++++
- hw/arm/mpam.c              |  65 ++++++++++++++++++++++
- include/hw/arm/mpam.h      |   3 ++
- qapi/meson.build           |   1 +
- qapi/mpam.json             | 107 +++++++++++++++++++++++++++++++++++++
- qapi/qapi-schema.json      |   1 +
- stubs/meson.build          |   1 +
- stubs/qmp-arm-mpam.c       |  12 +++++
- tests/qtest/qmp-cmd-test.c |   1 +
- 10 files changed, 241 insertions(+), 1 deletion(-)
- create mode 100644 hw/arm/mpam-qapi.c
- create mode 100644 qapi/mpam.json
- create mode 100644 stubs/qmp-arm-mpam.c
+ tests/data/acpi/aarch64/virt/PPTT              | Bin 96 -> 96 bytes
+ tests/data/acpi/aarch64/virt/PPTT.acpihmatvirt | Bin 176 -> 176 bytes
+ tests/data/acpi/aarch64/virt/PPTT.topology     | Bin 516 -> 540 bytes
+ tests/data/acpi/loongarch64/virt/PPTT          | Bin 96 -> 96 bytes
+ tests/data/acpi/loongarch64/virt/PPTT.topology | Bin 196 -> 196 bytes
+ tests/qtest/bios-tables-test-allowed-diff.h    |   5 -----
+ 6 files changed, 5 deletions(-)
 
-diff --git a/hw/arm/meson.build b/hw/arm/meson.build
-index 816786b916..4540603599 100644
---- a/hw/arm/meson.build
-+++ b/hw/arm/meson.build
-@@ -108,7 +108,7 @@ arm_common_ss.add(when: 'CONFIG_RASPI', if_true: files(
-     'bcm2838_peripherals.c',
-     'bcm2838_pcie.c'))
- arm_common_ss.add(when: 'CONFIG_STRONGARM', if_true: files('strongarm.c'))
--arm_common_ss.add(when: 'CONFIG_MPAM', if_true: files('mpam.c'))
-+arm_common_ss.add(when: 'CONFIG_MPAM', if_true: files('mpam.c', 'mpam-qapi.c'))
- arm_common_ss.add(when: 'CONFIG_SX1', if_true: files('omap_sx1.c'))
- arm_common_ss.add(when: 'CONFIG_VERSATILE', if_true: files('versatilepb.c'))
- arm_common_ss.add(when: 'CONFIG_VEXPRESS', if_true: files('vexpress.c'))
-diff --git a/hw/arm/mpam-qapi.c b/hw/arm/mpam-qapi.c
-new file mode 100644
-index 0000000000..c3e5fee3d7
---- /dev/null
-+++ b/hw/arm/mpam-qapi.c
-@@ -0,0 +1,49 @@
-+/*
-+ * QEMU MPAM QMP commands
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+#include "qemu/osdep.h"
-+#include "qapi/error.h"
-+#include "hw/arm/mpam.h"
-+#include "qom/object.h"
-+#include "qapi/qapi-commands-mpam.h"
-+
-+typedef struct MPAMQueryState {
-+    MpamCacheInfoList **head;
-+} MPAMQueryState;
-+
-+static int mpam_query_cache(Object *obj, void *opaque)
-+{
-+    MPAMQueryState *state = opaque;
-+    MpamCacheInfoList *infolist;
-+    MpamCacheInfo *info;
-+
-+    if (!object_dynamic_cast(obj, TYPE_MPAM_MSC_CACHE)) {
-+        return 0;
-+    }
-+
-+    infolist = g_malloc0(sizeof(*infolist));
-+    info = g_malloc0(sizeof(*info));
-+
-+    mpam_cache_fill_info(obj, info);
-+
-+    infolist->value = info;
-+
-+    *state->head = infolist;
-+    state->head = &infolist->next;
-+
-+    return 0;
-+}
-+
-+MpamCacheInfoList *qmp_query_mpam_cache(Error **errp)
-+{
-+    MpamCacheInfoList *head = NULL;
-+    MPAMQueryState state = {
-+        .head = &head,
-+    };
-+
-+    object_child_foreach_recursive(object_get_root(), mpam_query_cache, &state);
-+
-+    return head;
-+}
-diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
-index 77459f63cb..bbf8198941 100644
---- a/hw/arm/mpam.c
-+++ b/hw/arm/mpam.c
-@@ -809,6 +809,71 @@ DECLARE_INSTANCE_CHECKER(MPAMMSCMemState, MPAM_MSC_MEM_DEVICE,
- DECLARE_INSTANCE_CHECKER(MPAMMSCCacheState, MPAM_MSC_CACHE_DEVICE,
-                          TYPE_MPAM_MSC_CACHE);
- 
-+void mpam_cache_fill_info(Object *obj, MpamCacheInfo *info)
-+{
-+    MPAMMSCCacheState *cs = MPAM_MSC_CACHE_DEVICE(obj);
-+    MPAMMSCState *s = MPAM_MSC_DEVICE(obj);
-+    MpamRegsList *reg_list = NULL, **r_next = &reg_list;
-+    int b;
-+
-+    info->cpu = cs->cpu;
-+    info->level = cs->cache_level;
-+    info->type = cs->cache_type;
-+    for (int i = 0; i < s->num_ris; i++) {
-+        MpamRegsList *regs;
-+        MpamRegs *r;
-+        MpamBmList *bm_list = NULL, **bm_next = &bm_list;
-+
-+        Mpamf *mpamf = &s->mpamf[i];
-+
-+        r = g_malloc0(sizeof(*r));
-+        regs = g_malloc0(sizeof(*regs));
-+        regs->value = r;
-+
-+        *r = (MpamRegs) {
-+            .idr = mpamf->idr,
-+            .iidr = mpamf->iidr,
-+            .aidr = mpamf->aidr,
-+            .cpor_idr = mpamf->cpor_idr,
-+            .ccap_idr = mpamf->ccap_idr,
-+            .mbw_idr = mpamf->mbw_idr,
-+            .pri_idr = mpamf->pri_idr,
-+            .partid_nrw_idr = mpamf->partid_nrw_idr,
-+            .msmon_idr = mpamf->msmon_idr,
-+            .csumon_idr = mpamf->csumon_idr,
-+            .mbwumon_idr = mpamf->mbwumon_idr,
-+            .ecr = s->ecr,
-+            .esr = s->esr,
-+            .cfg_part_sel = mpamf->cfg_part_sel,
-+        };
-+
-+        for (int p = 0; p < s->num_int_partid; p++) {
-+            uint32List *w_list = NULL, **w_next = &w_list;
-+            MpamBm *bm = g_malloc0(sizeof(*bm));
-+            MpamBmList *bml = g_malloc0(sizeof(*bml));
-+
-+            bml->value = bm;
-+
-+            for (b = 0; b < MPAM_CPBM_WORDS; b++) {
-+                uint32List *il = g_malloc0(sizeof(*il));
-+
-+                il->value = mpamf->per_nrw_id[p].cfg_cpbm[b];
-+                *w_next = il;
-+                w_next = &il->next;
-+
-+            }
-+            *bm_next = bml;
-+            bm_next = &bml->next;
-+            bm->words = w_list;
-+        }
-+        r->cfg_cpbm = bm_list;
-+        *r_next = regs;
-+        r_next = &regs->next;
-+    }
-+    info->regs = reg_list;
-+
-+}
-+
- static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
- {
-     MPAMMSCState *s = MPAM_MSC_DEVICE(opaque);
-diff --git a/include/hw/arm/mpam.h b/include/hw/arm/mpam.h
-index 815c038674..fbea6e5b34 100644
---- a/include/hw/arm/mpam.h
-+++ b/include/hw/arm/mpam.h
-@@ -7,6 +7,7 @@
- #define _MPAM_H_
- 
- #include "qom/object.h"
-+#include "qapi/qapi-commands-mpam.h"
- 
- #define TYPE_MPAM_MSC_MEM "mpam-msc-mem"
- #define TYPE_MPAM_MSC_CACHE "mpam-msc-cache"
-@@ -20,4 +21,6 @@
- /* IHI 0099: MPAMCFG_PART_SEL.RIS is 4 bits. */
- #define MPAM_MSC_MAX_NUM_RIS 16
- 
-+void mpam_cache_fill_info(Object *obj, MpamCacheInfo *info);
-+
- #endif /* _MPAM_H_ */
-diff --git a/qapi/meson.build b/qapi/meson.build
-index 7477953492..57508217ff 100644
---- a/qapi/meson.build
-+++ b/qapi/meson.build
-@@ -42,6 +42,7 @@ qapi_all_modules = [
-   'machine-s390x',
-   'migration',
-   'misc',
-+  'mpam',
-   'net',
-   'pragma',
-   'qom',
-diff --git a/qapi/mpam.json b/qapi/mpam.json
-new file mode 100644
-index 0000000000..75e0be3f9a
---- /dev/null
-+++ b/qapi/mpam.json
-@@ -0,0 +1,107 @@
-+# -*- Mode: Python -*-
-+# vim: filetype=python
-+# SPDX-License-Identifier: GPL-2.0-or-later
-+
-+##
-+# @MpamBm:
-+#     A bitmap control value, as used by MPAM cache-portion (CPBM) and
-+#     memory-bandwidth-portion (MBW_PBM) controls.
-+#
-+# @words: The bitmap, one 32-bit word per element, least significant
-+#     first.
-+#
-+# Since: 12.0
-+##
-+{ 'struct': 'MpamBm',
-+  'data' : { 'words' : [ 'uint32' ]
-+           }
-+}
-+
-+##
-+# @MpamRegs:
-+#     Per RIS register state of an emulated MPAM Memory System
-+#     Component.
-+#
-+# @idr: MPAMF_IDR, the MPAM features identification register
-+#
-+# @iidr: MPAMF_IIDR, the MPAM implementer identification register
-+#
-+# @aidr: MPAMF_AIDR, the MPAM architecture identification register
-+#
-+# @cpor-idr: MPAMF_CPOR_IDR, cache-portion feature register
-+#
-+# @ccap-idr: MPAMF_CCAP_IDR, cache-capacity feature register
-+#
-+# @mbw-idr: MPAMF_MBW_IDR, memory-bandwidth feature register
-+#
-+# @pri-idr: MPAMF_PRI_IDR, priority feature register
-+#
-+# @partid-nrw-idr: MPAMF_PARTID_NRW_IDR, PARTID narrowing register
-+#
-+# @msmon-idr: MPAMF_MSMON_IDR, monitor feature register
-+#
-+# @csumon-idr: MPAMF_CSUMON_IDR, cache-usage monitor register
-+#
-+# @mbwumon-idr: MPAMF_MBWUMON_IDR, memory-bandwidth monitor register
-+#
-+# @ecr: MPAMF_ECR, the error control register
-+#
-+# @esr: MPAMF_ESR, the error status register
-+#
-+# @cfg-part-sel: MPAMCFG_PART_SEL, the partition-selection register
-+#
-+# @cfg-cpbm: The configured cache-portion bitmaps, one per
-+#     internal PARTID
-+#
-+# Since: 12.0
-+##
-+{ 'struct' : 'MpamRegs',
-+  'data' : { 'idr' : 'uint64',
-+             'iidr' : 'uint32',
-+             'aidr' : 'uint32',
-+             'cpor-idr': 'uint32',
-+             'ccap-idr': 'uint32',
-+             'mbw-idr': 'uint32',
-+             'pri-idr': 'uint32',
-+             'partid-nrw-idr': 'uint32',
-+             'msmon-idr': 'uint32',
-+             'csumon-idr': 'uint32',
-+             'mbwumon-idr': 'uint32',
-+             'ecr': 'uint32',
-+             'esr': 'uint64',
-+             'cfg-part-sel': 'uint32',
-+             'cfg-cpbm': ['MpamBm']
-+          }
-+}
-+
-+##
-+# @MpamCacheInfo:
-+#     Information about an MPAM cache Memory System Component.
-+#
-+# @cpu: First CPU of the set associated with the cache
-+#
-+# @level: Level of cache
-+#
-+# @type: Type of cache
-+#
-+# @regs: The per RIS register state
-+#
-+# Since: 12.0
-+##
-+{ 'struct': 'MpamCacheInfo',
-+  'data' : { 'cpu' : 'uint16',
-+             'level' : 'uint8',
-+             'type' : 'uint8',
-+             'regs' : ['MpamRegs']
-+           }
-+}
-+
-+##
-+# @query-mpam-cache:
-+#     Return MpamCacheInfo for all cache-related MSCs
-+#
-+# Since: 12.0
-+##
-+{ 'command': 'query-mpam-cache',
-+  'returns' : ['MpamCacheInfo'],
-+  'allow-preconfig': true }
-diff --git a/qapi/qapi-schema.json b/qapi/qapi-schema.json
-index b93dd68d94..8481e49859 100644
---- a/qapi/qapi-schema.json
-+++ b/qapi/qapi-schema.json
-@@ -65,6 +65,7 @@
- { 'include': 'yank.json' }
- { 'include': 'misc.json' }
- { 'include': 'misc-arm.json' }
-+{ 'include': 'mpam.json' }
- { 'include': 'misc-i386.json' }
- { 'include': 'audio.json' }
- { 'include': 'acpi.json' }
-diff --git a/stubs/meson.build b/stubs/meson.build
-index 744fb759a2..59dd7bfa2f 100644
---- a/stubs/meson.build
-+++ b/stubs/meson.build
-@@ -80,6 +80,7 @@ if have_system
-   stub_ss.add(files('win32-kbd-hook.c'))
-   stub_ss.add(files('xen-hw-stub.c'))
-   stub_ss.add(files('qmp-arm-gic.c'))
-+  stub_ss.add(files('qmp-arm-mpam.c'))
-   stub_ss.add(files('qmp-i386-rtc.c'))
-   stub_ss.add(files('qmp-i386-sev.c'))
-   stub_ss.add(files('qmp-i386-sgx.c'))
-diff --git a/stubs/qmp-arm-mpam.c b/stubs/qmp-arm-mpam.c
-new file mode 100644
-index 0000000000..12ebd54256
---- /dev/null
-+++ b/stubs/qmp-arm-mpam.c
-@@ -0,0 +1,12 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+
-+#include "qemu/osdep.h"
-+#include "qapi/error.h"
-+#include "qapi/qapi-commands-mpam.h"
-+
-+
-+MpamCacheInfoList *qmp_query_mpam_cache(Error **errp)
-+{
-+    error_setg(errp, "MPAM is not available on this target");
-+    return NULL;
-+}
-diff --git a/tests/qtest/qmp-cmd-test.c b/tests/qtest/qmp-cmd-test.c
-index 5138582bb3..7a9de982b9 100644
---- a/tests/qtest/qmp-cmd-test.c
-+++ b/tests/qtest/qmp-cmd-test.c
-@@ -106,6 +106,7 @@ static bool query_is_ignored(const char *cmd)
-         /* Success depends on target-specific build configuration: */
-         "query-pci",              /* CONFIG_PCI */
-         "x-query-virtio",         /* CONFIG_VIRTIO */
-+        "query-mpam-cache",       /* CONFIG_MPAM (arm only) */
-         /* Success depends on launching SEV guest */
-         "query-sev-launch-measure",
-         /* Success depends on Host or Hypervisor SEV support */
+diff --git a/tests/data/acpi/aarch64/virt/PPTT b/tests/data/acpi/aarch64/virt/PPTT
+index 15598a9b8a3cc0cdd50bc1f77c73ae0ba728a272..cafd4ee23cb4579234b36bc1b06d1380ac8fafea 100644
+GIT binary patch
+delta 16
+XcmYdD;0g!`2}xjJU|?38$Q1?vAru3R
+
+delta 16
+XcmYdD;0g!`2}xjJU|>?8$Q1?vArk|Q
+
+diff --git a/tests/data/acpi/aarch64/virt/PPTT.acpihmatvirt b/tests/data/acpi/aarch64/virt/PPTT.acpihmatvirt
+index 7b613ddaf4b8cfa13821aa2e835d290077221897..8d560405bc7c557867efa32fef5b579f5709d729 100644
+GIT binary patch
+delta 18
+ZcmdnMxPg%?ARr`U0|NsCGtWe>WdJX(1hoJF
+
+delta 18
+ZcmdnMxPg%?ARr`U0|NsC6YoT>WdJX&1hoJF
+
+diff --git a/tests/data/acpi/aarch64/virt/PPTT.topology b/tests/data/acpi/aarch64/virt/PPTT.topology
+index 4f9472c5f728f3068d1054d5042b85190bdb88da..f6210d4ed21fa146a5f94891f5ffa7d6ecbef851 100644
+GIT binary patch
+literal 540
+zcmZvXF%E)25Jf+NVx^c^T5RDFEG!9FSeQs6g-5XP5EK?(z}~`RSa1}NVW<DYF0RH2
+zWd6L_*_~e$WjX5s;U(MV>z&E=MQ#`Y0BL1Rfr+vomd!mD%z#%{8(;_|;}j8@>uuDp
+znh#N!f=_?<Y60#OrwA#*I}@g*G(+c4{0}O)gL+qK7i1&qyQ`Hw*7&i^&H7BUPyTwR
+z2|Fv+?8EH5v<FP*bLI6Gy0rTE%zk^dK<hK7^nGen?;j}&71rlj+J)WgMi%{HeUHhf
+SX1j4a`yd#2=j2^1w(Jd#nj!%J
+
+literal 516
+zcmZvXy$!-Z4255QAXNNF6ciL!P%r{zlr$7bL?T57U;qX{A_Gt|2qk4ohG7Wa3wP0p
+z#END6^S#(Ein5GDAbe%Ve19@oRpf>i08p-oC9qKR&9aThf)#M<Y6DDw`7DLw2leXq
+zLmd6_hCL38k`!1|$8txPaXnn=XBC{Q-b1-FvMKYYs}()g-e8&2`b^pnU2|HqTCvC?
+zcf+qVz1z0>Vcoy2<qdlSw@IRz6_Zp2=W4%;a%XmzJ6SxyMjmt8PHwetg0c5b_lhN!
+FeE|+Z9RUCU
+
+diff --git a/tests/data/acpi/loongarch64/virt/PPTT b/tests/data/acpi/loongarch64/virt/PPTT
+index 15598a9b8a3cc0cdd50bc1f77c73ae0ba728a272..cafd4ee23cb4579234b36bc1b06d1380ac8fafea 100644
+GIT binary patch
+delta 16
+XcmYdD;0g!`2}xjJU|?38$Q1?vAru3R
+
+delta 16
+XcmYdD;0g!`2}xjJU|>?8$Q1?vArk|Q
+
+diff --git a/tests/data/acpi/loongarch64/virt/PPTT.topology b/tests/data/acpi/loongarch64/virt/PPTT.topology
+index 7fc92984694d2cac7bf867c7fea696e135f8c758..ad5351d62b19df4a84a6a73ace9a6de4238baf3a 100644
+GIT binary patch
+delta 18
+ZcmX@Yc!ZHFARr{<2m=EHv*tvuT>vwZ1tI_d
+
+delta 18
+ZcmX@Yc!ZHFARr{<2m=EHlh#D8T>vwY1tI_d
+
+diff --git a/tests/qtest/bios-tables-test-allowed-diff.h b/tests/qtest/bios-tables-test-allowed-diff.h
+index 5c3ff47748..dfb8523c8b 100644
+--- a/tests/qtest/bios-tables-test-allowed-diff.h
++++ b/tests/qtest/bios-tables-test-allowed-diff.h
+@@ -1,6 +1 @@
+ /* List of comma-separated changed AML files to ignore */
+-"tests/data/acpi/aarch64/virt/PPTT",
+-"tests/data/acpi/aarch64/virt/PPTT.acpihmatvirt",
+-"tests/data/acpi/aarch64/virt/PPTT.topology",
+-"tests/data/acpi/loongarch64/virt/PPTT",
+-"tests/data/acpi/loongarch64/virt/PPTT.topology",
 -- 
 2.34.1
 
