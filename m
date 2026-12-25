@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B135606A31F
-	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 03:54:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38710606A31A
+	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 03:54:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=BThsuIf/
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=j1KHye3/
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgwNe-0002rq-Kq; Thu, 24 Dec 2026 22:54:10 -0500
+	id 1xgwNk-0002zP-PG; Thu, 24 Dec 2026 22:54:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNN-0002hk-B3; Thu, 24 Dec 2026 22:53:53 -0500
-Received: from canpmsgout06.his.huawei.com ([113.46.200.221])
+ id 1xgwNR-0002mc-GS; Thu, 24 Dec 2026 22:53:57 -0500
+Received: from canpmsgout11.his.huawei.com ([113.46.200.226])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNH-0002k9-BU; Thu, 24 Dec 2026 22:53:52 -0500
+ id 1xgwNJ-0002ne-16; Thu, 24 Dec 2026 22:53:57 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=865veTyusp0mkRMgjUS9tdxXVzz5ljAxmBFWuHZ4RNU=;
- b=BThsuIf/0+vUupFed9rKtu3KQVagNwLIRDfEeIefp7BoSK7iBqERrIWBOQKyI5+/JzaXDHvVU
- uTkaSbGYItUHZbqtMwoUOK3XzeUOXQCCBsJiQnATAe+qMlUR+5tdw10knbQkF97Xej5C+DAq59n
- fgah9dBC4LnKG6fS6JJfItQ=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
- by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jwWy42CdJzRhQq;
- Fri, 25 Dec 2026 11:51:56 +0800 (CST)
+ bh=GxvBwZyR9k22NxOMBmN26nDmbDQ4KJkeLKqypffv9qY=;
+ b=j1KHye3/Zh/gpeU/yF9d/NsCiqPbtOnwRO/oJk7Lrn0I1ZDyCYCZscuee8RQzSE96To3v8vJm
+ y2+7XagkiSsAtPZepfDguSDhhtnwZbuIzWKyiOKEN81c83ZLHcse8phPHwlcfgtJSIizuXt6eEA
+ 4T0QThaKAfGd3kLsxXH3sZU=
+Received: from mail.maildlp.com (unknown [172.19.162.92])
+ by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jwWy60g4TzKm64;
+ Fri, 25 Dec 2026 11:51:58 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id 9877F4057F;
- Fri, 25 Dec 2026 11:53:34 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id 43BDC4058F;
+ Fri, 25 Dec 2026 11:53:37 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 25 Dec
- 2026 11:53:33 +0800
+ 2026 11:53:36 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,9 +41,10 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <farosas@suse.de>, <lvivier@redhat.com>, <qemu-arm@nongnu.org>,
  <qemu-devel@nongnu.org>, <mohamed@unpredictable.fr>, <fustini@kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v4 08/32] hw/arm/mpam: Add MPAM MSC base device
-Date: Fri, 25 Dec 2026 11:53:25 +0800
-Message-ID: <20261225035349.2810321-9-ruanjinjie@huawei.com>
+Subject: [PATCH v4 13/32] hw/arm/mpam: Implement CPOR cache portion
+ partitioning
+Date: Fri, 25 Dec 2026 11:53:30 +0800
+Message-ID: <20261225035349.2810321-14-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261225035349.2810321-1-ruanjinjie@huawei.com>
 References: <20261225035349.2810321-1-ruanjinjie@huawei.com>
@@ -53,8 +54,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.221;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout06.his.huawei.com
+Received-SPF: pass client-ip=113.46.200.226;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout11.his.huawei.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
@@ -76,245 +77,167 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 
-Add the mpam-msc sysbus device: the per-RIS register bank, the
-selector state and the device properties the board sets (num-ris,
-num-partid, num-int-partid), the MMIO region and the handlers for the
-identification registers.
-
-The MMIO interface is 32-bit only, as IHI 0099 9.1 only requires
-32-bit MMR accesses to be single-copy atomic; the 64-bit MPAMF_IDR is
-read as two 32-bit halves, with its EXT high half at 0x4.
-
-The base type registers no features; the mpam-msc-mem and
-mpam-msc-cache subtypes assemble their feature IDR fields.  The
-power-on state is shared between realize and reset.
+Implement the cache-portion partitioning control: MPAMF_CPOR_IDR
+reports the CPBM width and the cache subtype advertises HAS_CPOR_PART,
+so software can program the portion bitmap per internal PARTID.  CPBM
+writes are masked to the implemented width, CPBM reads beyond that
+width are rejected, and an MSC without CPOR support ignores the
+accesses.
 
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
- hw/arm/mpam.c | 203 ++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 203 insertions(+)
+v2:
+- Set the author to Jonathan Cameron, as the patch is split and
+  reworked from his RFC.
+---
+ hw/arm/mpam.c | 83 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 83 insertions(+)
 
 diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
-index fcf492cd8d..06c23de6b1 100644
+index 2fa59a209a..b795f3ba79 100644
 --- a/hw/arm/mpam.c
 +++ b/hw/arm/mpam.c
-@@ -212,3 +212,206 @@ REG32(MPAMCFG_MBW_PBM0, 0x2000)
- #define MPAM_CACHE_PART 32
- /* Implementer 0 is reserved for software; product ID 'Q'. */
- #define MPAM_IIDR_IMPLEMENTER 0
-+
-+typedef struct Mpamf {
-+    uint64_t idr;
-+    uint32_t iidr;
-+    uint32_t aidr;
-+    uint32_t cpor_idr;
-+    uint32_t ccap_idr;
-+    uint32_t mbw_idr;
-+    uint32_t pri_idr;
-+    uint32_t partid_nrw_idr;
-+    uint32_t msmon_idr;
-+    uint32_t csumon_idr;
-+    uint32_t mbwumon_idr;
-+    uint32_t err_msi_mpam;
-+    uint32_t err_msi_addr_l;
-+    uint32_t err_msi_addr_h;
-+    uint32_t err_msi_data;
-+    uint32_t err_msi_attr;
-+    uint32_t cfg_part_sel;
-+} Mpamf;
-+
-+typedef struct MPAMMSCState {
-+    SysBusDevice parent_obj;
-+
-+    Mpamf *mpamf;
-+
-+    uint8_t ris;
-+    uint16_t part_sel; /* Technically per ris, but in same reg */
-+    bool internal_part_sel;
-+    struct MemoryRegion mr;
-+    uint32_t num_partid;
-+    uint32_t num_int_partid;
-+    uint8_t num_ris;
-+} MPAMMSCState;
-+
-+DECLARE_INSTANCE_CHECKER(MPAMMSCState, MPAM_MSC_DEVICE, TYPE_MPAM_MSC);
-+
-+static bool mpam_has_csu_mon(Mpamf *mf)
+@@ -266,6 +266,27 @@ typedef struct MPAMMSCState {
+     uint8_t num_ris;
+ } MPAMMSCState;
+ 
++/*
++ * ID narrowing may be in effect.  If it is there is an indirection
++ * table per RIS mapping from part_sel to the internal ID. To make things
++ * more complex, the Partition selection register can directly address
++ * internal IDs. That works for everything other than the ID map itself.
++ * This function pulls the right internal ID out of this complexity
++ * for use in accessing the per_nrw_id structures.
++ */
++static uint32_t mpam_get_nrw_id(MPAMMSCState *s)
 +{
-+    return FIELD_EX32(mf->idr, MPAMF_IDR, HAS_MSMON) &&
-+           FIELD_EX32(mf->msmon_idr, MPAMF_MSMON_IDR, MSMON_CSU);
-+}
-+
-+static bool mpam_has_mbwu_mon(Mpamf *mf)
-+{
-+    return FIELD_EX32(mf->idr, MPAMF_IDR, HAS_MSMON) &&
-+           FIELD_EX32(mf->msmon_idr, MPAMF_MSMON_IDR, MSMON_MBWU);
-+}
-+
-+static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
-+{
-+    MPAMMSCState *s = MPAM_MSC_DEVICE(opaque);
 +    Mpamf *mpamf = &s->mpamf[s->ris];
 +
-+    switch (offset) {
-+    case A_MPAMF_IDR:
-+        return mpamf->idr;
-+    case A_MPAMF_IDR + 0x04:
-+        /* 64-bit MPAMF_IDR (EXT == 1 in this model): the high half. */
-+        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, EXT)) {
-+            return 0;
-+        }
-+        return extract64(mpamf->idr, 32, 32);
-+    case A_MPAMF_IIDR:
-+        return mpamf->iidr;
-+    case A_MPAMF_AIDR:
-+        return mpamf->aidr;
-+    case A_MPAMF_PARTID_NRW_IDR: {
-+        return mpamf->partid_nrw_idr;
++    if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_PARTID_NRW)) {
++        return s->part_sel;
 +    }
-+    case A_MPAMF_MSMON_IDR:
-+        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_MSMON)) {
-+            return 0;
-+        }
-+        return mpamf->msmon_idr;
-+    case A_MPAMF_CSUMON_IDR:
-+        if (!mpam_has_csu_mon(mpamf)) {
++    if (s->internal_part_sel) {
++        return s->part_sel;
++    }
++    return mpamf->cfg_intpartid[s->part_sel];
++}
++
+ typedef struct MPAMMSCMemState {
+     MPAMMSCState parent;
+ } MPAMMSCMemState;
+@@ -301,6 +322,7 @@ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
+ {
+     MPAMMSCState *s = MPAM_MSC_DEVICE(opaque);
+     Mpamf *mpamf = &s->mpamf[s->ris];
++    uint32_t nrw_part_sel = mpam_get_nrw_id(s);
+ 
+     switch (offset) {
+     case A_MPAMF_IDR:
+@@ -315,6 +337,13 @@ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
+         return mpamf->iidr;
+     case A_MPAMF_AIDR:
+         return mpamf->aidr;
++    case A_MPAMF_CPOR_IDR:
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CPOR_PART)) {
 +            qemu_log_mask(LOG_UNIMP,
-+                "MPAM: Unexpected read of CSUMON_IDR with no CSU monitor\n");
++                "MPAM: Unexpected read of CPOR_IDR with no CPOR support\n");
 +            return 0;
 +        }
-+        return mpamf->csumon_idr;
-+    case A_MPAMF_MBWUMON_IDR:
-+        if (!mpam_has_mbwu_mon(mpamf)) {
++        return mpamf->cpor_idr;
+     case A_MPAMF_PARTID_NRW_IDR: {
+         return mpamf->partid_nrw_idr;
+     }
+@@ -339,6 +368,26 @@ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
+         return mpamf->mbwumon_idr;
+     case A_MPAMCFG_PART_SEL:
+         return mpamf->cfg_part_sel;
++    case A_MPAMCFG_CPBM0...
++        (A_MPAMCFG_CPBM0 + (MPAM_CPBM_WORDS - 1) * 4):
++    {
++        uint32_t cpbm_wd = FIELD_EX32(mpamf->cpor_idr, MPAMF_CPOR_IDR, CPBM_WD);
++        uint32_t array_offset = (offset - A_MPAMCFG_CPBM0) / sizeof(uint32_t);
++
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CPOR_PART)) {
 +            qemu_log_mask(LOG_UNIMP,
-+                "MPAM: Unexpected read of MBWUMON_IDR with no MBWU monitor\n");
++                "MPAM: Unexpected read of CPBM with no CPOR support\n");
 +            return 0;
 +        }
-+        return mpamf->mbwumon_idr;
-+    default:
-+        qemu_log_mask(LOG_UNIMP, "MPAM: Unexpected read of %lx\n", offset);
-+        return 0x0;
++
++        if (array_offset * MPAM_PBM_WORD_BITS >= cpbm_wd) {
++            qemu_log_mask(LOG_GUEST_ERROR,
++                          "MPAM: CPBM%d out of range (CPBM_WD %u)\n",
++                          array_offset, cpbm_wd);
++            return 0;
++        }
++        return mpamf->per_nrw_id[nrw_part_sel].cfg_cpbm[array_offset];
 +    }
-+}
+     default:
+         qemu_log_mask(LOG_UNIMP, "MPAM: Unexpected read of %lx\n", offset);
+         return 0x0;
+@@ -350,6 +399,7 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
+ {
+     MPAMMSCState *s = MPAM_MSC_DEVICE(opaque);
+     Mpamf *mpamf = &s->mpamf[s->ris];
++    uint32_t nrw_part_sel = mpam_get_nrw_id(s);
+ 
+     switch (offset) {
+     case A_MPAMCFG_PART_SEL: {
+@@ -382,6 +432,30 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
+         mpamf->cfg_part_sel = value & MPAMCFG_PART_SEL_WRITE_MASK;
+         return;
+     }
++    case A_MPAMCFG_CPBM0...
++        (A_MPAMCFG_CPBM0 + (MPAM_CPBM_WORDS - 1) * 4):
++    {
++        uint32_t cpbm_wd = FIELD_EX32(mpamf->cpor_idr, MPAMF_CPOR_IDR, CPBM_WD);
++        uint32_t array_offset = (offset - A_MPAMCFG_CPBM0) / sizeof(uint32_t);
++        uint32_t bit = array_offset * MPAM_PBM_WORD_BITS;
++        uint32_t mask;
 +
-+static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
-+                               unsigned size)
-+{
-+    switch (offset) {
-+    default:
-+        qemu_log_mask(LOG_UNIMP,
-+                      "MPAM: Write to unexpected register Addr %lx Value=%lx\n",
-+                      offset, value);
-+    }
-+}
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CPOR_PART)) {
++            qemu_log_mask(LOG_UNIMP,
++                          "MPAM: Unexpected write to CPBM when !HAS_CPOR_PART\n");
++            return;
++        }
 +
-+/*
-+ * IHI 0099 B.d 9.1 only requires 32-bit MMR accesses to be single-copy
-+ * atomic.  The interface is therefore 32-bit only: the 64-bit MPAMF_IDR
-+ * is read as two halves, with the high half at offset 0x4 present when
-+ * MPAMF_IDR.EXT is set.
-+ */
-+static const MemoryRegionOps mpam_msc_ops = {
-+    .read = mpam_msc_read_reg,
-+    .write = mpam_msc_write_reg,
-+    .endianness = DEVICE_LITTLE_ENDIAN,
-+    .valid = {
-+        .min_access_size = 4,
-+        .max_access_size = 4,
-+        .unaligned = false,
-+    },
-+    .impl = {
-+        .min_access_size = 4,
-+        .max_access_size = 4,
-+    },
-+};
-+
-+/*
-+ * Power-on state of the MSC, shared between realize and reset.
-+ */
-+static void mpam_msc_state_init(MPAMMSCState *s)
-+{
-+    s->ris = 0;
-+    s->part_sel = 0;
-+    s->internal_part_sel = false;
-+}
-+
-+static void mpam_msc_reset(DeviceState *dev)
-+{
-+    MPAMMSCState *s = MPAM_MSC_DEVICE(dev);
-+
-+    mpam_msc_state_init(s);
-+}
-+
-+static void mpam_msc_realize(DeviceState *dev, Error **errp)
-+{
-+    MPAMMSCState *s = MPAM_MSC_DEVICE(dev);
-+
-+    /* IHI 0099: MPAMCFG_PART_SEL.RIS is 4 bits, so at most 16 RIS. */
-+    if (s->num_ris < 1 || s->num_ris > MPAM_MSC_MAX_NUM_RIS) {
-+        error_setg(errp, "num-ris must be in the range 1..%d",
-+                   MPAM_MSC_MAX_NUM_RIS);
++        if (bit >= cpbm_wd) {
++            qemu_log_mask(LOG_GUEST_ERROR,
++                          "MPAM: CPBM%d out of range (CPBM_WD %u)\n",
++                          array_offset, cpbm_wd);
++            return;
++        }
++        mask = (uint32_t)MAKE_64BIT_MASK(0, cpbm_wd - bit);
++        mpamf->per_nrw_id[nrw_part_sel].cfg_cpbm[array_offset] = value & mask;
 +        return;
 +    }
-+    /* PARTID_MAX is a 16-bit field. */
-+    if (s->num_partid < 1 || s->num_partid > 65536) {
-+        error_setg(errp, "num-partid must be in the range 1..65536");
-+        return;
+     default:
+         qemu_log_mask(LOG_UNIMP,
+                       "MPAM: Write to unexpected register Addr %lx Value=%lx\n",
+@@ -535,6 +609,15 @@ static void mpam_msc_cache_realize(DeviceState *dev, Error **errp)
+     }
+ 
+     mpamf_init_common(s, s->num_ris > 1);
++
++    for (int i = 0; i < s->num_ris; i++) {
++        Mpamf *mpamf = &s->mpamf[i];
++
++        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_CPOR_PART, 1);
++
++        mpamf->cpor_idr = FIELD_DP32(mpamf->cpor_idr, MPAMF_CPOR_IDR, CPBM_WD,
++                                     MPAM_CACHE_PART);
 +    }
-+    if (s->num_int_partid == 0) {
-+        s->num_int_partid = s->num_partid;
-+    }
-+    if (s->num_int_partid > 65536) {
-+        error_setg(errp, "num-int-partid must be <= 65536");
-+        return;
-+    }
-+    s->mpamf = g_new0(Mpamf, s->num_ris);
-+    mpam_msc_state_init(s);
-+
-+    memory_region_init_io(&s->mr, OBJECT(s), &mpam_msc_ops, s, "mpam_msc",
-+                          MPAM_SIZE);
-+    sysbus_init_mmio(SYS_BUS_DEVICE(dev), &s->mr);
-+}
-+
-+static const Property mpam_msc_props[] = {
-+    DEFINE_PROP_UINT8("num-ris", MPAMMSCState, num_ris, 1),
-+    DEFINE_PROP_UINT32("num-partid", MPAMMSCState, num_partid, 1),
-+    DEFINE_PROP_UINT32("num-int-partid", MPAMMSCState, num_int_partid, 0),
-+};
-+
-+static void mpam_msc_init(ObjectClass *klass, const void *data)
-+{
-+    DeviceClass *dc = DEVICE_CLASS(klass);
-+
-+    device_class_set_props(dc, mpam_msc_props);
-+    dc->realize = mpam_msc_realize;
-+    /* Board-internal sysbus devices; not creatable from the command line. */
-+    dc->user_creatable = false;
-+    device_class_set_legacy_reset(dc, mpam_msc_reset);
-+}
-+
-+static const TypeInfo mpam_msc_info = {
-+    .name = TYPE_MPAM_MSC,
-+    .parent = TYPE_SYS_BUS_DEVICE,
-+    .instance_size = sizeof(MPAMMSCState),
-+    .class_init = mpam_msc_init
-+};
-+
-+static void mpam_register_types(void)
-+{
-+    type_register_static(&mpam_msc_info);
-+}
-+type_init(mpam_register_types);
+     mpam_msc_state_init(s);
+ }
+ 
 -- 
 2.34.1
 
