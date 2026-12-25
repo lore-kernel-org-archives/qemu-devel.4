@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5458E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 945FA606A31F
 	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 03:57:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=5V+LeYXV
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=QUD7Wae0
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgwNi-0002vJ-Rn; Thu, 24 Dec 2026 22:54:14 -0500
+	id 1xgwNn-00031h-2P; Thu, 24 Dec 2026 22:54:19 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNP-0002kU-Ku; Thu, 24 Dec 2026 22:53:55 -0500
-Received: from canpmsgout09.his.huawei.com ([113.46.200.224])
+ id 1xgwNS-0002n8-Cf; Thu, 24 Dec 2026 22:53:59 -0500
+Received: from canpmsgout02.his.huawei.com ([113.46.200.217])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNI-0002r3-B3; Thu, 24 Dec 2026 22:53:55 -0500
+ id 1xgwNJ-0002oo-Pr; Thu, 24 Dec 2026 22:53:58 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=oEC8cIXJcReYzhWyNapHTEvNHSEOYPce6slPbKa1jUU=;
- b=5V+LeYXV079TgQDyR3o8O6eWbfOcLz+riuYTecrMwXNmNgyQHCvNUgdqA80h7QUK68XldQP2M
- ywJeVUkVzb9NZ18g9LoCLFRTkhrRxshReXj53p/c7Vxq9U/g6TOA+60ZdO1YgIL1FAsxT/0t09w
- JUcEmoVIV2iAQlhXRE1N7M0=
-Received: from mail.maildlp.com (unknown [172.19.163.163])
- by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jwWy25NPTz1cyQ1;
- Fri, 25 Dec 2026 11:51:54 +0800 (CST)
+ bh=lTOZK7ajlQ47u2sOvEH/4V/Yn8LmVLisaasANRich5I=;
+ b=QUD7Wae0mXaTPPD+dls86o2zOQRig2zJwpZ5f+9dRc1N9CLE9Xdov0LL0xiXZpHbHfP2u+WDD
+ ao2EhyXKf8yJv8pg58pIM5b5V8qUPGJxxTsfAr5mALXB/IrZf1EX7LYth+0spiCUjDSYITm7ax+
+ 49Lnuhc3thwfZpOPYgluSNc=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+ by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jwWxj6gXJzcZyT;
+ Fri, 25 Dec 2026 11:51:37 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id E7F444057A;
+ by mail.maildlp.com (Postfix) with ESMTPS id 6341C40579;
  Fri, 25 Dec 2026 11:53:38 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 25 Dec
- 2026 11:53:38 +0800
+ 2026 11:53:37 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,9 +41,9 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <farosas@suse.de>, <lvivier@redhat.com>, <qemu-arm@nongnu.org>,
  <qemu-devel@nongnu.org>, <mohamed@unpredictable.fr>, <fustini@kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v4 16/32] hw/arm/mpam: Implement CCAP capacity partitioning
-Date: Fri, 25 Dec 2026 11:53:33 +0800
-Message-ID: <20261225035349.2810321-17-ruanjinjie@huawei.com>
+Subject: [PATCH v4 15/32] hw/arm/mpam: Implement PRI priority partitioning
+Date: Fri, 25 Dec 2026 11:53:32 +0800
+Message-ID: <20261225035349.2810321-16-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261225035349.2810321-1-ruanjinjie@huawei.com>
 References: <20261225035349.2810321-1-ruanjinjie@huawei.com>
@@ -53,8 +53,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.224;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout09.his.huawei.com
+Received-SPF: pass client-ip=113.46.200.217;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout02.his.huawei.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
@@ -83,9 +83,10 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 
-Implement the cache-capacity control: MPAMF_CCAP_IDR reports the CMAX
-width and soft-limit support, and MPAMCFG_CMAX is stored per internal
-PARTID, masked to the implemented width.
+Implement the priority partitioning control: MPAMF_PRI_IDR reports the
+implemented INTPRI width, and MPAMCFG_PRI is stored per internal
+PARTID.  The memory-side MSC advertises the same PRI view, so both MSC
+types expose priority controls.
 
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
@@ -94,92 +95,128 @@ Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
 v2:
 - Set the author to Jonathan Cameron, as the patch is split and
-  reworked from his RFC; drop his Reviewed-by accordingly.
+  reworked from his RFC.
 ---
- hw/arm/mpam.c | 45 +++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
+ hw/arm/mpam.c | 71 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
 
 diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
-index 3ed8e8ccd1..4e62aa3e02 100644
+index ef7cc0be70..3ed8e8ccd1 100644
 --- a/hw/arm/mpam.c
 +++ b/hw/arm/mpam.c
-@@ -370,6 +370,13 @@ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
-             return 0;
-         }
+@@ -313,6 +313,19 @@ static uint32_t mpam_fracwd_mask(uint32_t wd)
+     return (uint32_t)MAKE_64BIT_MASK(16 - wd, wd);
+ }
+ 
++/*
++ * IHI 0099 9.6: INTPRI and DSPRI use their least-significant 'wd'
++ * bits, unlike the fraction fields.  Returns the mask of bits software
++ * is allowed to set.
++ */
++static uint32_t mpam_priwd_mask(uint32_t wd)
++{
++    if (wd >= 16) {
++        return 0xffff;
++    }
++    return (uint32_t)MAKE_64BIT_MASK(0, wd);
++}
++
+ static bool mpam_has_csu_mon(Mpamf *mf)
+ {
+     return FIELD_EX32(mf->idr, MPAMF_IDR, HAS_MSMON) &&
+@@ -359,6 +372,13 @@ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
          return mpamf->cpor_idr;
-+    case A_MPAMF_CCAP_IDR:
-+        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CCAP_PART)) {
-+            qemu_log_mask(LOG_UNIMP,
-+                "MPAM: Unexpected read of CCAP_IDR with no CCAP support\n");
-+            return 0;
-+        }
-+        return mpamf->ccap_idr;
      case A_MPAMF_MBW_IDR:
          return mpamf->mbw_idr;
-     case A_MPAMF_PRI_IDR:
-@@ -403,6 +410,14 @@ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
-         return mpamf->mbwumon_idr;
-     case A_MPAMCFG_PART_SEL:
-         return mpamf->cfg_part_sel;
-+    case A_MPAMCFG_CMAX:
-+        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CCAP_PART) ||
-+            FIELD_EX32(mpamf->ccap_idr, MPAMF_CCAP_IDR, NO_CMAX)) {
++    case A_MPAMF_PRI_IDR:
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_PRI_PART)) {
 +            qemu_log_mask(LOG_UNIMP,
-+                "MPAM: Unexpected read of CMAX with no CMAX support\n");
++                "MPAM: Unexpected read of PRI_IDR with no PRI PART support\n");
 +            return 0;
 +        }
-+        return mpamf->per_nrw_id[nrw_part_sel].cfg_cmax;
-     case A_MPAMCFG_MBW_WINWD:
-         /* No accounting window is modelled: reads as zero. */
-         return 0;
-@@ -523,6 +538,28 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
-         mpamf->cfg_part_sel = value & MPAMCFG_PART_SEL_WRITE_MASK;
++        return mpamf->pri_idr;
+     case A_MPAMF_PARTID_NRW_IDR: {
+         return mpamf->partid_nrw_idr;
+     }
+@@ -402,6 +422,13 @@ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
+             return 0;
+         }
+         return mpamf->per_nrw_id[nrw_part_sel].cfg_mbw_max;
++    case A_MPAMCFG_PRI:
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_PRI_PART)) {
++            qemu_log_mask(LOG_UNIMP,
++                "MPAM: Unexpected read of CFG_PRI with no PRI PART support\n");
++            return 0;
++        }
++        return mpamf->per_nrw_id[nrw_part_sel].cfg_pri;
+     case A_MPAMCFG_MBW_PROP:
+         if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_MBW_PART) ||
+             !FIELD_EX32(mpamf->mbw_idr, MPAMF_MBW_IDR, HAS_PROP)) {
+@@ -536,6 +563,31 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
+         mpamf->per_nrw_id[nrw_part_sel].cfg_mbw_max = value & valid;
          return;
      }
-+    case A_MPAMCFG_CMAX:
++    case A_MPAMCFG_PRI:
 +    {
-+        uint32_t wd = FIELD_EX32(mpamf->ccap_idr, MPAMF_CCAP_IDR, CMAX_WD);
-+        uint32_t valid = mpam_fracwd_mask(wd);
++        uint32_t valid = 0, wd;
 +
-+        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CCAP_PART) ||
-+            FIELD_EX32(mpamf->ccap_idr, MPAMF_CCAP_IDR, NO_CMAX)) {
++        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_PRI_PART)) {
 +            qemu_log_mask(LOG_UNIMP,
-+                          "MPAM: Unexpected write to CMAX when not supported\n");
++                          "MPAM: Unexpected write to CFG_PRI when !HAS_PRI_PART\n");
 +            return;
 +        }
-+        if (FIELD_EX32(mpamf->ccap_idr, MPAMF_CCAP_IDR, HAS_CMAX_SOFTLIM)) {
-+            valid |= R_MPAMCFG_CMAX_SOFTLIM_MASK;
++        if (FIELD_EX32(mpamf->pri_idr, MPAMF_PRI_IDR, HAS_INTPRI)) {
++            wd = FIELD_EX32(mpamf->pri_idr, MPAMF_PRI_IDR, INTPRI_WD);
++            valid |= mpam_priwd_mask(wd);
++        }
++        if (FIELD_EX32(mpamf->pri_idr, MPAMF_PRI_IDR, HAS_DSPRI)) {
++            wd = FIELD_EX32(mpamf->pri_idr, MPAMF_PRI_IDR, DSPRI_WD);
++            valid |= mpam_priwd_mask(wd) << 16;
 +        }
 +        if (value & ~valid) {
 +            qemu_log_mask(LOG_UNIMP,
-+                          "MPAM: Unexpected write to CMAX Mask=%x Value=%lx\n",
++                          "MPAM: Unexpected write to CFG_PRI Mask=%x Value=%lx\n",
 +                          valid, value);
 +        }
-+        mpamf->per_nrw_id[nrw_part_sel].cfg_cmax = value & valid;
++        mpamf->per_nrw_id[nrw_part_sel].cfg_pri = value & valid;
 +        return;
 +    }
-     case A_MPAMCFG_MBW_MIN:
+     case A_MPAMCFG_MBW_PROP:
      {
          uint32_t wd = FIELD_EX32(mpamf->mbw_idr, MPAMF_MBW_IDR, BWA_WD);
-@@ -843,6 +880,7 @@ static void mpam_msc_cache_realize(DeviceState *dev, Error **errp)
+@@ -751,6 +803,17 @@ static void mpam_msc_mem_realize(DeviceState *dev, Error **errp)
+         Mpamf *mpamf = &s->mpamf[i];
+ 
+         mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_MBW_PART, 1);
++        /*
++         * Priority partitioning on the memory side too: advertise
++         * HAS_PRI_PART and the same PRI_IDR view as the cache subtype.
++         */
++        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_PRI_PART, 1);
++        mpamf->pri_idr = FIELD_DP32(mpamf->pri_idr, MPAMF_PRI_IDR,
++                                    HAS_INTPRI, 1);
++        mpamf->pri_idr = FIELD_DP32(mpamf->pri_idr, MPAMF_PRI_IDR,
++                                    INTPRI_0_IS_LOW, 1);
++        mpamf->pri_idr = FIELD_DP32(mpamf->pri_idr, MPAMF_PRI_IDR,
++                                    INTPRI_WD, 2);
+ 
+         mpamf->mbw_idr = FIELD_DP32(mpamf->mbw_idr, MPAMF_MBW_IDR, BWA_WD, 16);
+         mpamf->mbw_idr = FIELD_DP32(mpamf->mbw_idr, MPAMF_MBW_IDR, HAS_MIN, 1);
+@@ -780,9 +843,17 @@ static void mpam_msc_cache_realize(DeviceState *dev, Error **errp)
          Mpamf *mpamf = &s->mpamf[i];
  
          mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_CPOR_PART, 1);
-+        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_CCAP_PART, 1);
-         mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_PRI_PART, 1);
++        mpamf->idr = FIELD_DP64(mpamf->idr, MPAMF_IDR, HAS_PRI_PART, 1);
  
          mpamf->cpor_idr = FIELD_DP32(mpamf->cpor_idr, MPAMF_CPOR_IDR, CPBM_WD,
-@@ -854,6 +892,13 @@ static void mpam_msc_cache_realize(DeviceState *dev, Error **errp)
-                                     INTPRI_0_IS_LOW, 1);
-         mpamf->pri_idr = FIELD_DP32(mpamf->pri_idr, MPAMF_PRI_IDR,
-                                     INTPRI_WD, 2);
+                                      MPAM_CACHE_PART);
 +
-+        mpamf->ccap_idr = FIELD_DP32(mpamf->ccap_idr, MPAMF_CCAP_IDR,
-+                                     HAS_CMAX_SOFTLIM, 1);
-+        mpamf->ccap_idr = FIELD_DP32(mpamf->ccap_idr, MPAMF_CCAP_IDR,
-+                                     NO_CMAX, 0);
-+        mpamf->ccap_idr = FIELD_DP32(mpamf->ccap_idr, MPAMF_CCAP_IDR,
-+                                     CMAX_WD, 4);
++        mpamf->pri_idr = FIELD_DP32(mpamf->pri_idr, MPAMF_PRI_IDR,
++                                    HAS_INTPRI, 1);
++        mpamf->pri_idr = FIELD_DP32(mpamf->pri_idr, MPAMF_PRI_IDR,
++                                    INTPRI_0_IS_LOW, 1);
++        mpamf->pri_idr = FIELD_DP32(mpamf->pri_idr, MPAMF_PRI_IDR,
++                                    INTPRI_WD, 2);
      }
      mpam_msc_state_init(s);
  }
