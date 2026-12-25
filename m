@@ -1,75 +1,79 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BFED606A31A
-	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 04:19:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC8FB606A31F
+	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 04:41:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=VNbu9ftE
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=WcnRlxI6
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgwlS-0001Sz-4P; Thu, 24 Dec 2026 23:18:46 -0500
+	id 1xgx7A-00045I-7N; Thu, 24 Dec 2026 23:41:12 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <quintin.kong@foxmail.com>)
- id 1xgwlQ-0001Sp-3N
- for qemu-devel@nongnu.org; Thu, 24 Dec 2026 23:18:44 -0500
-Received: from out203-205-221-247.mail.qq.com ([203.205.221.247])
+ (Exim 4.90_1) (envelope-from <temashking@foxmail.com>)
+ id 1xgwK2-0001yh-1R
+ for qemu-devel@nongnu.org; Thu, 24 Dec 2026 22:50:26 -0500
+Received: from xmbghk7.mail.qq.com ([43.163.128.52])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <quintin.kong@foxmail.com>)
- id 1xgwlM-0000VS-1i
- for qemu-devel@nongnu.org; Thu, 24 Dec 2026 23:18:43 -0500
+ (Exim 4.90_1) (envelope-from <temashking@foxmail.com>)
+ id 1xgwJw-0006QY-JR
+ for qemu-devel@nongnu.org; Thu, 24 Dec 2026 22:50:25 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
- s=s201512; t=1798172310;
- bh=N7+qO9BYs6Qdc/JCNS+5gCiXhJL8KPdAPlKgODg2CFU=;
+ s=s201512; t=1798170610;
+ bh=nXmZYHcc9s46YWdGmxHeaaDiuSI4Kv08DaYUgyufBpU=;
  h=From:To:Cc:Subject:Date;
- b=VNbu9ftEIw1pylB1CAQmO0JhTunwrF1Tx++TfALXBnLWxrJO0aLJfr72JJc5MIFdQ
- bOyx9Io3lgY1Vf8sIdRU9srh02Jf3PO22vcCgYvoWzwuP+l7T1nUNmorM9sDp6pcOK
- U1FestT4jrmYbp/sH44X/0UTwH3RE43V4fCQ3FSI=
-Received: from Dell265.. ([198.137.20.39])
- by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
- id 499912AE; Fri, 25 Dec 2026 12:18:25 +0800
-X-QQ-mid: xmsmtpt1798172305tnf1jp4ih
-Message-ID: <tencent_A9AA9AA64E47B67396A0CA791ECD576FC906@qq.com>
-X-QQ-XMAILINFO: MDCzWA5q8XZfu0ee2AxWqoB5kV2F0orrUB7dT2sNWelFSu8xIav0Gc3lHB1Py5
- MbbJUXAKivhwPPxTSy9JsWBv4wmny6oWDQLV3rGu9LdUvBa4VkJxqVUvTnfyaTYARKkZK4FQ/S6Q
- 48R/XWWMdSXtgCJQbEdER6F3aYGfpgyZZU08x0l9UsjeaUqfhewFCCl8HpvLYrOQjcq+dsRnFkVs
- RE1VNEaCDkjO33syLAXbF1HT6oU1H+StL6zn7FhWr5ZMwTuWNHaK77z07mnfu+gooHWrPtKExATN
- kIgAQuYeLA3/LxmGH+8YeEZb2QadkOBdKEwZai/aq3B95PpyUSGhoPjAKNMm7dQy1VNCuBzxUr5W
- 2l844PC/UAk00BXQ5QqSZs8NJy4o1W7S/FphkyTowrsC6QWEHtMYPJq2Yuq2O3ajS6+CC2fq+5+e
- MQAQ6j1ORWlVjJE8pXja6WqfjAvkCxa85Eb3PgUud9McqcGg+dJky/qwHj4PAcHsCc93iT9lX6SU
- W8ZYfSLkuwps6RBSzDJa+KmxDH9Vh7qoQF1oMOWvZrj+78TnjDtSrxAIasqbjFJx3gDvPP3igTSZ
- gzJPZM73zUtvLKsXwuQxojeh2b/hLEZSS6ETWgV1Dy+LTa+n4pZUd72XDyDW8ypr6RvOGnaqvll1
- 2QIghOFpKN4OOvTUHMH54hqHHz8jeo7t7RCI9ms4d9h/PcKfSyCrkbzq/zMR3jx0Ep7Uas8VEdYQ
- rTBXuiXZz2/Vik2xPn87gCzlVJ7r/CQ7qwNjuD+Mu/bSACE+14LN/yRaHN+CXhDIHRagHbhz+klB
- cnErC08rUgC7pklOneYsjxTrBhuyPnfymuX22qgZP1rJN782Ks2YMyXd7KRYRnxpeUkaja5wH50Q
- vIBurcD39+HAWxDTcNdNbF1BS4uFw8YtQ4IcB+MgazF/0ym3d1gS0s861bq0NGzzY9tciIa5XhgE
- UfC2vkdO+eMx1xG5qgB2Loz8NvO2bJ8waDZOwUJDwUaB4RxC8k0moJpZMoVYB8A04oYTyZ00p7PC
- lQMS2E7+J455Bq81WGHyIhc5tpu2r4aYF0PHycGopJlXGSiKXDay82o3iCZH3Ybm0yKeLxOGta+G
- 2pOCpTHQ8q41vaH70=
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-X-QQ-USESPAMBG: true
-From: Quintin Kong <quintin.kong@foxmail.com>
+ b=WcnRlxI6pdV7MThb6W5RjZRkGkalfidvz+kN6I8p2n8GgMuJH9KLxqMK+whgmOCs7
+ nyJCw2QQY0yXvW1vSEZr/7oicSkAivqKk1S4b0QusKk9u5fBlYOu+85+TpFXqUEF6i
+ EkXSwy+Y7zhcw8+RMIf1vgBOjWitfoNW330iQqZY=
+Received: from DESKTOP-LFLATRH.localdomain ([113.72.18.103])
+ by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
+ id C2587E5D; Fri, 25 Dec 2026 11:48:37 +0800
+X-QQ-mid: xmsmtpt1798170517txsrvd3b1
+Message-ID: <tencent_2A1B966AF78FC735A6D6A3F8161EEFC32506@qq.com>
+X-QQ-XMAILINFO: NgHXPu8ibN06o+2I0c7+wwsb6o+nFPX16OovRR6NLlBfKB1QteUiixAv78XJ8J
+ Qkjw6rIRQAfUJWgWPRGLeQe4+fqYPBswcFSTd63Pt+Ulta7TbcXD/eIsIK6oNEtxqXCFdawsCL/+
+ Bh8PbGB4SPHdDgVccy2JH5wkCZNpx6reTS2dBFDJ92lQQ/eXm4KWdwIKTlL93+3ejBxCpnju1qrl
+ IqvHbtFzrYgZVltrFfgnn5EOE97P1Oy9negEUzPRft+IjuWJKEr9FkVzIou8lpne8/edw60NDvBz
+ 3YQ0uCbAUSzkbN+3yFTE6Sy05/24jNIxC7wvXqYKTyzT2L4pqRaeKf3sJBR5B7i97sewD0D+Fcps
+ jZJ6+dQtQONROvTO/XsCWHUgNkwJfpkIGKXmnahtpEfG1Qev1LLTBcGxz6HGu+XCLMPHABhia/HX
+ SRl7gUdd1kQkFamFw5cOn285Y8YHhk9kNkPnVUWjQFwKUGkMLQBIUxkE7gyK8i1KoZV3XKy70wuT
+ 6nA+hU1aT7YrnIuM3xlDVRk2/wQPPJCfgmp2v84wmL+tMcq7k4sSmfuNKXSYh+QKDNLKSQZs4qPr
+ h97YrwtG3XPDMgXbcj6IYxZkEBCr+LlEUeXYaTNTkOgt1KQbjA/H/MeuSlOQUagoLN/vyhdzm5n2
+ rOOhQeTXztEt6UMllS/ZPdn+M/OcKqmGs+D0zyzOm9HseAH9/AAS+wfqLfNiKoO5Hj/mNHJ3LKZ7
+ gC9jdQBf3td0DGPi8oq1DKvmMfzONlj41/V9AFTu9BYPUgYAJYGqjoo+DVHHQTxES/0O8qjijaeE
+ fnoQugfS8CEsZI/nmEash/zpZy5eiqVyjncWt3mLI0jYEpvcwtOeQIOa+1L5zIxs9vF+z6o38rhc
+ slV8UdxwpSKKAaqwSR8N5uPRJDBr/m9XVTJZ0rgNNNrk9NBbN4frEh1LTQ+lcLm4EnKCbedlVrx3
+ S4UvkLD1NOgb7rSbYgEOSFjPqZEjDwghtSmhmQoNmeYQDn0LH5hUjOygguuP1Nkgti59vrHIfZ8c
+ IuvcQEzyeeje4ShJGV2AIMN1K/8wAUTgWpMh4rl2cWe8g1UDK817KQnOeZFTRcyTcIz8dvyksbYz
+ 41o680sIo0lCaGm50oZ4TppYuewoS7U2WiByyazW9u8XTvS0CX2QvksdblG1/pcdpQD4PUa2lxQa
+ d9AvzGN8lhD421FA==
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+From: Mig Yang <temashking@foxmail.com>
 To: qemu-devel@nongnu.org
-Cc: maobibo@loongson.cn, 17746591750@163.com, laurent@vivier.eu, deller@gmx.de
-Subject: [PATCH] linux-user/loongarch64: Deliver SIGSEGV for failed bounds
- checks
-Date: Thu, 24 Dec 2026 23:18:24 -0500
-X-OQ-MSGID: <20261225041824.852782-1-quintin.kong@foxmail.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+ Kevin Wolf <kwolf@redhat.com>, Chao Liu <chao.liu.zevorn@gmail.com>,
+ Bin Meng <bin.meng@processmission.com>,
+ Tao Tang <tangtao1634@phytium.com.cn>, Mig Yang <temashking@foxmail.com>
+Subject: [PATCH 0/2] util/main-loop: fix missed main-loop wakeups during
+ aio_poll()
+Date: Fri, 25 Dec 2026 11:48:32 +0800
+X-OQ-MSGID: <cover.1798167501.git.temashking@foxmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=203.205.221.247;
- envelope-from=quintin.kong@foxmail.com; helo=out203-205-221-247.mail.qq.com
+Received-SPF: pass client-ip=43.163.128.52;
+ envelope-from=temashking@foxmail.com; helo=xmbghk7.mail.qq.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HELO_STATIC_HOST=-0.001, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Thu, 24 Dec 2026 23:41:02 -0500
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -80,117 +84,57 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a LoongArch64 program fails a bounds check, for example with
-asrtle.d, qemu-loongarch64 delivers SIGSYS. Current Linux delivers SIGSEGV
-with si_code SEGV_BNDERR.
+This two-patch series fixes a lost main-loop wakeup bug that can
+deadlock TCG guests performing synchronous block I/O (such as SD card
+reads/writes via hw/sd/sd.c) while waiting on one-shot timers (such as
+the ARM Generic Timer).
 
-QEMU's cpu_loop() still uses the mapping that Linux had before commit
-c23e7f01cf62 ("LoongArch: Relay BCE exceptions to userland as SIGSEGV with
-si_code=SEGV_BNDERR"). It also reports the PC as the fault address, while
-Linux reports the value that failed the check.
+When the main thread drops the BQL in os_host_main_loop_wait() after
+glib_pollfds_fill() computes an INT64_MAX timeout (clamped to
+INT32_MAX seconds in qemu_poll_ns()), a vCPU thread can rearm a timer
+via qemu_notify_event() and immediately enter
+aio_poll(qemu_aio_context, true) for synchronous blk_pread()/blk_pwrite().
+Because qemu_notify_bh is currently attached to qemu_aio_context, the
+vCPU thread dispatches qemu_notify_bh and clears
+qemu_aio_context->notifier without running main_loop_tlg, leaving the
+main thread sleeping in ppoll() indefinitely until an external fd event
+(such as serial input) arrives.
 
-Send SIGSEGV with SEGV_BNDERR and use CSR_BADV, which already holds the
-checked value, as the fault address. The si_lower and si_upper fields are
-still not filled in.
+Patch 1 moves qemu_notify_bh onto iohandler_ctx (which is polled by
+main_loop_wait() via g_main_context_default() and explicitly excluded
+from aio_poll(qemu_aio_context, ...)).
+Patch 2 adds a deterministic regression test in tests/unit/test-aio.c
+covering both pre-prepare and post-prepare/query states.
 
-I added a regression test that covers asrtle.d, asrtgt.d, ldgt.d and
-ldle.d. It fails on unpatched QEMU and passes with the fix.
+Testing:
+- Before patch 1, the new /aio-gsource/notify-event/aio-poll unit test
+  fails deterministically; with patch 1 applied, the full unit suite
+  passes (meson test --suite unit: 107 ok, 0 fail, 3 skipped).
+- With a freestanding AArch64 guest on `qemu-system-aarch64 -M raspi3b
+  -nic none -drive file=sd.img,if=sd,format=raw` doing 2000 rounds of
+  1 ms ARM Generic Timer WFI -> SDHCI CMD24/CMD17:
+  * Before patch 1: 9/10 runs hung in ppoll(tv_sec=2147483647) with all
+    eventfd-count == 0 (3/5 with -accel tcg,thread=single); sending
+    1 byte on serial immediately broke ppoll() and resumed progress.
+  * After patch 1: 10/10 runs passed on upstream master (and 20/20
+    default TCG + 5/5 single-threaded TCG on 11.1.0), 0 hangs.
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5255
-AI-used-for: code (partial), tests
-Signed-off-by: Quintin Kong <quintin.kong@foxmail.com>
+Mig Yang (2):
+  util/main-loop: schedule qemu_notify_bh on iohandler_ctx
+  tests/unit/test-aio: test qemu_notify_event() vs aio_poll()
 
----
- linux-user/loongarch64/cpu_loop.c |    2 +-
- tests/tcg/loongarch64/meson.build |    1 +
- tests/tcg/loongarch64/test_bce.c  |   45 +++++++++++++++++++++++++++++++++++++
- 3 files changed, 47 insertions(+), 1 deletion(-)
- create mode 100644 tests/tcg/loongarch64/test_bce.c
+ tests/unit/test-aio.c | 53 +++++++++++++++++++++++++++++++++++++++++++
+ util/main-loop.c      |  5 ++--
+ 2 files changed, 56 insertions(+), 2 deletions(-)
 
-diff --git a/linux-user/loongarch64/cpu_loop.c b/linux-user/loongarch64/cpu_loop.c
-index 27d6eef..a2befb9 100644
---- a/linux-user/loongarch64/cpu_loop.c
-+++ b/linux-user/loongarch64/cpu_loop.c
-@@ -95,7 +95,7 @@ void cpu_loop(CPULoongArchState *env)
-             }
-             break;
-         case EXCCODE_BCE:
--            force_sig_fault(TARGET_SIGSYS, TARGET_SI_KERNEL, env->pc);
-+            force_sig_fault(TARGET_SIGSEGV, TARGET_SEGV_BNDERR, sys->CSR_BADV);
-             break;
- 
-         /*
-diff --git a/tests/tcg/loongarch64/meson.build b/tests/tcg/loongarch64/meson.build
-index 152bb1d..9095cdf 100644
---- a/tests/tcg/loongarch64/meson.build
-+++ b/tests/tcg/loongarch64/meson.build
-@@ -12,6 +12,7 @@ foreach t: tcg_tests['multiarch-linux-user']['tests']
- endforeach
- 
- tests += {
-+  'test_bce.c': {},
-   'test_bit.c': {},
-   'test_fclass.c': {},
-   'test_fcsr.c': {},
-diff --git a/tests/tcg/loongarch64/test_bce.c b/tests/tcg/loongarch64/test_bce.c
-new file mode 100644
-index 0000000..ce615fd
---- /dev/null
-+++ b/tests/tcg/loongarch64/test_bce.c
-@@ -0,0 +1,45 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+/* Check the siginfo delivered for LoongArch bounds check exceptions. */
-+#include <setjmp.h>
-+#include <signal.h>
-+#include <stdint.h>
-+#include <stdlib.h>
-+
-+static sigjmp_buf resume;
-+
-+static void handler(int sig, siginfo_t *info, void *context)
-+{
-+    if (sig != SIGSEGV || info->si_code != SEGV_BNDERR ||
-+        (uintptr_t)info->si_addr != 2) {
-+        _Exit(1);
-+    }
-+    siglongjmp(resume, 1);
-+}
-+
-+int main(void)
-+{
-+    struct sigaction sa = { .sa_sigaction = handler, .sa_flags = SA_SIGINFO };
-+
-+    sigemptyset(&sa.sa_mask);
-+    if (sigaction(SIGSEGV, &sa, NULL) || sigaction(SIGSYS, &sa, NULL)) {
-+        return 1;
-+    }
-+
-+    if (sigsetjmp(resume, 1) == 0) {
-+        asm volatile("asrtle.d %0, %1" : : "r"(2L), "r"(1L));
-+        return 1;
-+    }
-+    if (sigsetjmp(resume, 1) == 0) {
-+        asm volatile("asrtgt.d %0, %1" : : "r"(2L), "r"(3L));
-+        return 1;
-+    }
-+    if (sigsetjmp(resume, 1) == 0) {
-+        asm volatile("ldgt.d $zero, %0, %1" : : "r"(2L), "r"(3L));
-+        return 1;
-+    }
-+    if (sigsetjmp(resume, 1) == 0) {
-+        asm volatile("ldle.d $zero, %0, %1" : : "r"(2L), "r"(1L));
-+        return 1;
-+    }
-+    return 0;
-+}
 -- 
 2.43.0
 
