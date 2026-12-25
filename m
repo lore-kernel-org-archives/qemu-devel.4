@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39815606A31A
-	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 03:57:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6FCC606A31F
+	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 03:57:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=TkLmxSWF
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=bp8m43Wx
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgwO0-00036b-JW; Thu, 24 Dec 2026 22:54:34 -0500
+	id 1xgwNm-000318-Ay; Thu, 24 Dec 2026 22:54:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNT-0002nJ-MC; Thu, 24 Dec 2026 22:54:01 -0500
-Received: from canpmsgout06.his.huawei.com ([113.46.200.221])
+ id 1xgwNP-0002kh-Pf; Thu, 24 Dec 2026 22:53:55 -0500
+Received: from canpmsgout09.his.huawei.com ([113.46.200.224])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNK-0003XD-2X; Thu, 24 Dec 2026 22:53:59 -0500
+ id 1xgwNH-0002LA-HM; Thu, 24 Dec 2026 22:53:55 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=r5RlhC0qwvnFxTI18dykIoBWo7dGO/Hzmhy8z+DWg+Q=;
- b=TkLmxSWFWDiVctvDGvOanCdeg3pVARLxXkNqcL4HcC7Sx07hOotPFo7o9VLtI0n8vwaUKNwRb
- ptCNxAWHHxzX9HYh9lvp5vJddYFVkU48ibZcXs/892uyU2fOdMTlR6Zh8sHtoeG3N62nE+cRppZ
- tQS1rW9uj7+2SX2MNqC/sPk=
-Received: from mail.maildlp.com (unknown [172.19.162.140])
- by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jwWyJ4fHfzRhqL;
- Fri, 25 Dec 2026 11:52:08 +0800 (CST)
+ bh=80IHf4zr4Xfr63TUrNzS5tiLyCOb7fQ3Lmc+b3L0FhE=;
+ b=bp8m43WxeB56qG3nsDzly4sIkYm6+sIbN7eIXQxgIJFvDkV37qxlaM1s64b6Feb1RfQAqxgBO
+ 1ui6CeMYLeCxrWJCv2Ji4AcVqjv9rUYp+XmlyQMUcWjT9WfYGDmPOPA69V9ZrEgJIQIzC9+KwLa
+ sXUJiEsyg7KHeZRzXS60PiM=
+Received: from mail.maildlp.com (unknown [172.19.162.92])
+ by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jwWxv1pxKz1cyQ1;
+ Fri, 25 Dec 2026 11:51:47 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id E987A203AB;
- Fri, 25 Dec 2026 11:53:46 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id 6C79B4058F;
+ Fri, 25 Dec 2026 11:53:31 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 25 Dec
- 2026 11:53:46 +0800
+ 2026 11:53:30 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,10 +41,9 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <farosas@suse.de>, <lvivier@redhat.com>, <qemu-arm@nongnu.org>,
  <qemu-devel@nongnu.org>, <mohamed@unpredictable.fr>, <fustini@kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v4 31/32] hw/arm/mpam: Record errors and reject invalid
- configuration writes
-Date: Fri, 25 Dec 2026 11:53:48 +0800
-Message-ID: <20261225035349.2810321-32-ruanjinjie@huawei.com>
+Subject: [PATCH v4 02/32] target/arm: Add support for MPAM CPU registers
+Date: Fri, 25 Dec 2026 11:53:19 +0800
+Message-ID: <20261225035349.2810321-3-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261225035349.2810321-1-ruanjinjie@huawei.com>
 References: <20261225035349.2810321-1-ruanjinjie@huawei.com>
@@ -54,8 +53,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.221;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout06.his.huawei.com
+Received-SPF: pass client-ip=113.46.200.224;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout09.his.huawei.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
@@ -77,247 +76,293 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add MPAMF_ESR error recording with the IHI 0099 Table 7-1
-encodings this model can raise, injected on the check-and-reject
-write paths: Undefined_RIS_PART_SEL / Undefined_RIS_MON_SEL on
-out-of-range selector RIS (the range check also subsumes nonzero
-RIS on an MSC without RIS support), intPARTID_Range on INTERNAL=0
-or out-of-range intPARTID, Monitor_Range on MON_SEL beyond every
-monitor type, and MSMONCFG_ID_RANGE on out-of-range filter PARTID.
-All of these are write paths; normal operation
-raises nothing.  A recorded error overwrites PARTID_MON/PMG/RIS
-and sets OVRWR if a previous error was still latched.
+From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 
-Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Add the MPAM system registers for TCG: MPAMIDR_EL1 (RO) reporting 64
+PARTIDs and 4 PMGs, and MPAM0_EL1/MPAM1_EL1.
+
+MPAM1_EL1.MPAMEN is the read-only copy of MPAM2_EL2.MPAMEN when EL2 is
+implemented and EL3 is not, so an EL2 owner controls whether MPAM
+is enabled for EL1. A write to MPAM1_EL1.MPAMEN does not change it.
+
+Advertise FEAT_MPAM via ID_AA64PFR0.MPAM, and MPAM v1.1 via
+ID_AA64PFR1.MPAM_frac, for TCG CPUs.
+
+It is common to support MPAM on CPU cores, but not in the rest of the
+system, so there is little disadvantage in always enabling these.
+
+Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
- hw/arm/mpam.c | 140 ++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 140 insertions(+)
+v3:
+- Move MPAMIDR_EL1, MPAM0_EL1 and MPAM1_EL1 from v8_idregs[] into
+  define_mpam_el1_regs(), and register them only when the CPU has
+  FEAT_MPAM.
+v2:
+- MPAMIDR_EL1.HAS_TIDR is 1, so MPAM2_EL2.TIDR traps MPAMIDR_EL1 reads
+  from EL1 to EL2; HAS_HCR stays 0 because the model does not
+  implement MPAM virtualization.
+- Report MPAM v1.1 via ID_AA64PFR1.MPAM_frac.
+- MPAM1_EL1.MPAMEN is a read-only copy of MPAM2_EL2.MPAMEN when EL2 is
+  implemented.
+- Drop ARM_CP_ALIAS and give explicit reset values.
+---
+ target/arm/cpu-features.h |  17 ++++++
+ target/arm/cpu.c          |  25 ++++++++-
+ target/arm/cpu.h          |   5 ++
+ target/arm/helper.c       | 109 ++++++++++++++++++++++++++++++++++++--
+ 4 files changed, 149 insertions(+), 7 deletions(-)
 
-diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
-index dca64ff526..77459f63cb 100644
---- a/hw/arm/mpam.c
-+++ b/hw/arm/mpam.c
-@@ -219,6 +219,14 @@ REG64(MPAMF_ESR, 0x00f8)
-     R_MPAMF_ESR_ERRCODE_MASK | R_MPAMF_ESR_OVRWR_MASK | \
-     R_MPAMF_ESR_RIS_MASK)
+diff --git a/target/arm/cpu-features.h b/target/arm/cpu-features.h
+index 9c53464051..fb8fa600ae 100644
+--- a/target/arm/cpu-features.h
++++ b/target/arm/cpu-features.h
+@@ -469,6 +469,23 @@ FIELD(MPAM2_EL2, PMG_I, 32, 8)
+ FIELD(MPAM2_EL2, PARTID_D, 16, 16)
+ FIELD(MPAM2_EL2, PARTID_I, 0, 16)
  
-+/* IHI 0099 Table 7-1: MPAMF_ESR.ERRCODE encodings this model can raise */
-+#define MPAM_ERRCODE_PARTID_SEL_RANGE    1
-+#define MPAM_ERRCODE_MSMONCFG_ID_RANGE   3
-+#define MPAM_ERRCODE_MONITOR_RANGE       5
-+#define MPAM_ERRCODE_INTPARTID_RANGE     6
-+#define MPAM_ERRCODE_UNDEF_RIS_PART_SEL  8
-+#define MPAM_ERRCODE_UNDEF_RIS_MON_SEL  10
++FIELD(MPAMIDR, PARTID_MAX, 0, 16)
++FIELD(MPAMIDR, HAS_HCR, 17, 1)
++FIELD(MPAMIDR, VPMR_MAX, 18, 3)
++FIELD(MPAMIDR, PMG_MAX, 32, 8)
++FIELD(MPAMIDR, HAS_ALTSP, 57, 1)
++FIELD(MPAMIDR, HAS_TIDR, 58, 1)
++FIELD(MPAMIDR, SP4, 59, 1)
++FIELD(MPAMIDR, HAS_FORCE_NS, 60, 1)
++FIELD(MPAMIDR, HAS_SDEFLT, 61, 1)
++FIELD(MPAM0_EL1, PARTID_D, 16, 16)
++FIELD(MPAM0_EL1, PMG_D, 40, 8)
++FIELD(MPAM1_EL1, PARTID_D, 16, 16)
++FIELD(MPAM1_EL1, PMG_D, 40, 8)
++FIELD(MPAM1_EL1, PARTID_I, 0, 16)
++FIELD(MPAM1_EL1, PMG_I, 32, 8)
++FIELD(MPAM1_EL1, MPAMEN, 63, 1)
 +
- REG32(MPAMCFG_PART_SEL, 0x0100)
-     FIELD(MPAMCFG_PART_SEL, PARTID_SEL, 0, 16)
-     FIELD(MPAMCFG_PART_SEL, INTERNAL, 16, 1)
-@@ -478,6 +486,32 @@ static void mpam_msc_update_err_irq(MPAMMSCState *s)
-     qemu_set_irq(s->err_irq, int_en && active);
- }
+ FIELD(DBGDEVID1, PCSROFFSET, 0, 4)
  
-+/*
-+ * Record an error in MPAMF_ESR and raise the error interrupt if enabled.
-+ * PARTID_MON also carries a selector value (e.g. MON_SEL) for the errors
-+ * where Table 7-1 lists "MON_SEL and RIS" as the fields in effect.
-+ */
-+static void mpam_msc_inject_error(MPAMMSCState *s, uint32_t errcode,
-+                                  uint16_t partid_mon, uint8_t pmg,
-+                                  uint8_t ris)
-+{
-+    uint64_t esr = 0;
+ FIELD(MVFR0, SIMDREG, 0, 4)
+diff --git a/target/arm/cpu.c b/target/arm/cpu.c
+index dde03ffdd6..31a96c33d7 100644
+--- a/target/arm/cpu.c
++++ b/target/arm/cpu.c
+@@ -1329,6 +1329,9 @@ static const Property arm_cpu_has_el2_property =
+ static const Property arm_cpu_has_el3_property =
+             DEFINE_PROP_BOOL("has_el3", ARMCPU, has_el3, true);
+ 
++static const Property arm_cpu_has_mpam_property =
++            DEFINE_PROP_BOOL("has_mpam", ARMCPU, has_mpam, false);
 +
-+    if (FIELD_EX64(s->esr, MPAMF_ESR, ERRCODE)) {
-+        esr = FIELD_DP64(esr, MPAMF_ESR, OVRWR, 1);
+ static const Property arm_cpu_has_gcie_property =
+             DEFINE_PROP_BOOL("has_gcie", ARMCPU, has_gcie, false);
+ #endif
+@@ -1623,6 +1626,10 @@ static void arm_cpu_post_init(Object *obj)
+     if (arm_feature(&cpu->env, ARM_FEATURE_EL2)) {
+         qdev_property_add_static(DEVICE(obj), &arm_cpu_has_el2_property);
+     }
++
++    if (arm_feature(&cpu->env, ARM_FEATURE_AARCH64)) {
++        qdev_property_add_static(DEVICE(obj), &arm_cpu_has_mpam_property);
 +    }
-+    esr = FIELD_DP64(esr, MPAMF_ESR, PARTID_MON, partid_mon);
-+    esr = FIELD_DP64(esr, MPAMF_ESR, PMG, pmg);
-+    esr = FIELD_DP64(esr, MPAMF_ESR, ERRCODE, errcode);
-+    esr = FIELD_DP64(esr, MPAMF_ESR, RIS, ris);
-+    s->esr = esr;
+ #endif
+ 
+     if (arm_feature(&cpu->env, ARM_FEATURE_PMU)) {
+@@ -2342,8 +2349,22 @@ static void arm_cpu_realizefn(DeviceState *dev, Error **errp)
+         /* FEAT_AMU (Activity Monitors Extension) */
+         FIELD_DP64_IDREG(isar, ID_AA64PFR0, AMU, 0);
+         FIELD_DP32_IDREG(isar, ID_PFR0, AMU, 0);
+-        /* FEAT_MPAM (Memory Partitioning and Monitoring Extension) */
+-        FIELD_DP64_IDREG(isar, ID_AA64PFR0, MPAM, 0);
++        /*
++         * FEAT_MPAM (Memory Partitioning and Monitoring Extension).
++         * Only advertise it when the machine actually provides the MSCs:
++         * named CPU models must not gain the feature implicitly.
++         */
++        if (cpu->has_mpam) {
++            /* MPAM v1.1: major 1, minor 1. */
++            FIELD_DP64_IDREG(isar, ID_AA64PFR0, MPAM, 1);
++            FIELD_DP64_IDREG(isar, ID_AA64PFR1, MPAM_FRAC, 1);
++            cpu->isar.mpamidr_el1 =
++                FIELD_DP64(cpu->isar.mpamidr_el1, MPAMIDR, PARTID_MAX, 63);
++            cpu->isar.mpamidr_el1 =
++                FIELD_DP64(cpu->isar.mpamidr_el1, MPAMIDR, PMG_MAX, 3);
++            cpu->isar.mpamidr_el1 =
++                FIELD_DP64(cpu->isar.mpamidr_el1, MPAMIDR, HAS_TIDR, 1);
++        }
+     }
+ 
+     /* MPU can be configured out of a PMSA CPU either by setting has-mpu
+diff --git a/target/arm/cpu.h b/target/arm/cpu.h
+index b485ae5150..c8b883b1dd 100644
+--- a/target/arm/cpu.h
++++ b/target/arm/cpu.h
+@@ -759,6 +759,8 @@ typedef struct CPUArchState {
+     struct CPUBreakpoint *cpu_breakpoint[16];
+     struct CPUWatchpoint *cpu_watchpoint[16];
+ 
++    uint64_t mpam0_el1;
++    uint64_t mpam1_el1;
+     uint64_t mpam2_el2;
+ 
+     /* Optional fault info across tlb lookup. */
+@@ -1024,6 +1026,8 @@ struct ArchCPU {
+     bool has_el2;
+     /* CPU has security extension */
+     bool has_el3;
++    /* CPU advertises FEAT_MPAM (machine must also provide the MSCs) */
++    bool has_mpam;
+     /* CPU has PMU (Performance Monitor Unit) */
+     bool has_pmu;
+     /* CPU has VFP */
+@@ -1128,6 +1132,7 @@ struct ArchCPU {
+         uint32_t dbgdevid;
+         uint32_t dbgdevid1;
+         uint64_t reset_pmcr_el0;
++        uint64_t mpamidr_el1;
+         uint64_t idregs[NUM_ID_IDX];
+     } isar;
+     uint32_t reset_fpsid;
+diff --git a/target/arm/helper.c b/target/arm/helper.c
+index b52eaf5da3..86564dc812 100644
+--- a/target/arm/helper.c
++++ b/target/arm/helper.c
+@@ -6554,13 +6554,14 @@ static const ARMCPRegInfo fgwte3_reginfo[] = {
+ 
+ /*
+  * The emulated PE implements MPAM v1.1 (ID_AA64PFR0_EL1.MPAM == 1 and
+- * ID_AA64PFR1_EL1.MPAM_FRAC == 1).  The alternative PARTID spaces and
+- * MPAM3_EL3 are not implemented (no RME, no EL3 in this model), so
+- * MPAMIDR_EL1 reports HAS_ALTSP and HAS_FORCE_NS as zero and those
+- * fields are RES0.
++ * ID_AA64PFR1_EL1.MPAM_FRAC == 1).  MPAM2_EL2.TIDR is implemented and
++ * traps MPAMIDR_EL1 reads from EL1 to EL2 (D24.12.3).  The alternative
++ * PARTID spaces and MPAM3_EL3 are not implemented (no RME, no EL3 in
++ * this model), so MPAMIDR_EL1 reports HAS_ALTSP and HAS_FORCE_NS as
++ * zero and those fields are RES0.
+  */
+ #define MPAM2_EL2_VALID_MASK \
+-    (R_MPAM2_EL2_MPAMEN_MASK | \
++    (R_MPAM2_EL2_MPAMEN_MASK | R_MPAM2_EL2_TIDR_MASK | \
+      R_MPAM2_EL2_EnMPAMSM_MASK | \
+      R_MPAM2_EL2_TRAPMPAM0EL1_MASK | R_MPAM2_EL2_TRAPMPAM1EL1_MASK | \
+      R_MPAM2_EL2_PMG_D_MASK | R_MPAM2_EL2_PMG_I_MASK | \
+@@ -6581,6 +6582,103 @@ static const ARMCPRegInfo mpam2_el2_reginfo = {
+     .writefn = mpam2_el2_write, .raw_writefn = raw_write,
+ };
+ 
++#define MPAM0_EL1_VALID_MASK \
++    (R_MPAM0_EL1_PARTID_D_MASK | R_MPAM0_EL1_PMG_D_MASK)
 +
-+    qemu_log_mask(LOG_GUEST_ERROR,
-+                  "MPAM: error 0x%x partid/mon %u pmg %u ris %u\n",
-+                  errcode, partid_mon, pmg, ris);
-+    mpam_msc_update_err_irq(s);
++#define MPAM1_EL1_VALID_MASK \
++    (R_MPAM1_EL1_MPAMEN_MASK | R_MPAM1_EL1_PARTID_D_MASK | \
++     R_MPAM1_EL1_PMG_D_MASK | R_MPAM1_EL1_PARTID_I_MASK | \
++     R_MPAM1_EL1_PMG_I_MASK)
++
++static void mpam0_el1_write(CPUARMState *env, const ARMCPRegInfo *ri,
++                            uint64_t value)
++{
++    raw_write(env, ri, value & MPAM0_EL1_VALID_MASK);
 +}
 +
- /*
-  * IHI 0099 8.3: the overflow interrupt is signalled while any monitor has
-  * latched OFLOW_STATUS with OFLOW_INTR set; clearing OFLOW_STATUS of all
-@@ -521,9 +555,12 @@ static MpamMbwuMon *mpam_mbwu_mon(MPAMMSCState *s, Mpamf *mf)
-     unsigned mon = FIELD_EX32(s->mon_sel, MSMON_CFG_MON_SEL, MON_SEL);
- 
-     if (mon >= s->num_mbwu_mon) {
-+        unsigned ris = FIELD_EX32(s->mon_sel, MSMON_CFG_MON_SEL, RIS);
++/*
++ * D24.12.2: when EL2 is implemented and EL3 is not, MPAM1_EL1 bit [63] is
++ * architecturally mapped to MPAM2_EL2[63] and is read-only, reading
++ * MPAM2_EL2.MPAMEN. MPAM2_EL2.MPAMEN is the writable MPAM enable control
++ * in that case (D21.1.6).
++ */
++static uint64_t mpam1_el1_read(CPUARMState *env, const ARMCPRegInfo *ri)
++{
++    uint64_t value = env->mpam1_el1;
 +
-         qemu_log_mask(LOG_GUEST_ERROR,
-                       "MPAM: MON_SEL %d out of range (num-mbwu-mon %d)\n",
-                       mon, s->num_mbwu_mon);
-+        mpam_msc_inject_error(s, MPAM_ERRCODE_MONITOR_RANGE, mon, 0, ris);
-         mon = 0;
-     }
-     return &mf->mbwu_mons[mon];
-@@ -689,9 +726,12 @@ static MpamCsuMon *mpam_csu_mon(MPAMMSCState *s, Mpamf *mf)
-     unsigned mon = FIELD_EX32(s->mon_sel, MSMON_CFG_MON_SEL, MON_SEL);
- 
-     if (mon >= s->num_csu_mon) {
-+        unsigned ris = FIELD_EX32(s->mon_sel, MSMON_CFG_MON_SEL, RIS);
-+
-         qemu_log_mask(LOG_GUEST_ERROR,
-                       "MPAM: MON_SEL %d out of range (num-csu-mon %d)\n",
-                       mon, s->num_csu_mon);
-+        mpam_msc_inject_error(s, MPAM_ERRCODE_MONITOR_RANGE, mon, 0, ris);
-         mon = 0;
-     }
-     return &mf->csu_mons[mon];
-@@ -1150,6 +1190,8 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
-             qemu_log_mask(LOG_GUEST_ERROR,
-                           "MPAM: RIS %d out of range (num-ris %d)\n",
-                           ris, s->num_ris);
-+            mpam_msc_inject_error(s, MPAM_ERRCODE_UNDEF_RIS_PART_SEL,
-+                                  partid_sel, 0, ris);
-             return;
-         }
-         /*
-@@ -1181,6 +1223,19 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
-                           "MPAM: Unexpected write to INTPARTID when !HAS_PARTID_NRW\n");
-             return;
-         }
-+        /*
-+         * Table 7-1: writing INTERNAL as zero, or an out-of-range
-+         * intPARTID, raises intPARTID_Range and is not written.
-+         */
-+        if (!FIELD_EX32(value, MPAMCFG_INTPARTID, INTERNAL) ||
-+            int_partid >= s->num_int_partid) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "MPAM: INTPARTID write invalid (value %x, max %d)\n",
-+                          int_partid, s->num_int_partid - 1);
-+            mpam_msc_inject_error(s, MPAM_ERRCODE_INTPARTID_RANGE, int_partid,
-+                                  0, s->ris);
-+            return;
-+        }
- 
-         mpamf->cfg_intpartid[s->part_sel] = int_partid;
-         return;
-@@ -1384,6 +1439,16 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
-         return;
-     }
-     case A_MSMON_CFG_MON_SEL:
-+    {
-+        uint32_t num_mon = MAX(s->num_csu_mon, s->num_mbwu_mon);
-+        uint32_t mon, ris;
-+
-+        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_MSMON)) {
-+            qemu_log_mask(LOG_UNIMP,
-+                          "MPAM: Unexpected write to MON_SEL with no MSMON\n");
-+            return;
-+        }
-+
-         /*
-          * RIS is RES0 unless both the extended IDR and resource
-          * instance selection are implemented.
-@@ -1392,11 +1457,60 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
-             !FIELD_EX64(mpamf->idr, MPAMF_IDR, HAS_RIS)) {
-             value &= ~R_MSMON_CFG_MON_SEL_RIS_MASK;
-         }
-+        mon = FIELD_EX32(value, MSMON_CFG_MON_SEL, MON_SEL);
-+        ris = FIELD_EX32(value, MSMON_CFG_MON_SEL, RIS);
-+
-+        /*
-+         * Check-and-reject (IHI 0099 7.2.9): RIS selects a nonexistent
-+         * resource instance or MON_SEL exceeds every monitor type this
-+         * MSC implements.
-+         */
-+        if (ris >= s->num_ris) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "MPAM: MON_SEL RIS %d out of range (num-ris %d)\n",
-+                          ris, s->num_ris);
-+            mpam_msc_inject_error(s, MPAM_ERRCODE_UNDEF_RIS_MON_SEL,
-+                                  mon, 0, ris);
-+            return;
-+        }
-+        if (mon >= num_mon) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "MPAM: MON_SEL %d out of range (max %d)\n",
-+                          mon, num_mon - 1);
-+            mpam_msc_inject_error(s, MPAM_ERRCODE_MONITOR_RANGE, mon, 0, ris);
-+            return;
-+        }
-         s->mon_sel = value & (R_MSMON_CFG_MON_SEL_MON_SEL_MASK |
-                               R_MSMON_CFG_MON_SEL_RIS_MASK);
-         return;
++    if (arm_feature(env, ARM_FEATURE_EL2)) {
++        value = deposit64(value, 63, 1, extract64(env->mpam2_el2, 63, 1));
 +    }
-     case A_MSMON_CFG_MBWU_FLT:
-     {
-+        uint32_t partid = FIELD_EX32(value, MSMON_CFG_MBWU_FLT, PARTID);
-+        uint32_t pmg = FIELD_EX32(value, MSMON_CFG_MBWU_FLT, PMG);
-+        uint32_t pmg_max = FIELD_EX32(mpamf->idr, MPAMF_IDR, PMG_MAX);
-+        uint32_t ris = FIELD_EX32(s->mon_sel, MSMON_CFG_MON_SEL, RIS);
++    return value;
++}
 +
-+        if (!mpam_has_mbwu_mon(mpamf)) {
-+            qemu_log_mask(LOG_UNIMP,
-+                          "MPAM: Unexpected write to MBWU_FLT with no MBWU monitor\n");
-+            return;
-+        }
-+        if (partid >= s->num_partid) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "MPAM: MBWU_FLT PARTID %d out of range\n", partid);
-+            mpam_msc_inject_error(s, MPAM_ERRCODE_MSMONCFG_ID_RANGE,
-+                                  partid, pmg, ris);
-+            return;
-+        }
-+        if (pmg > pmg_max) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "MPAM: MBWU_FLT PMG %d out of range (max %d)\n",
-+                          pmg, pmg_max);
-+            mpam_msc_inject_error(s, MPAM_ERRCODE_MSMONCFG_ID_RANGE,
-+                                  partid, pmg, ris);
-+            return;
-+        }
-         /*
-          * Only PARTID and a PMG up to PMG_MAX are writable;
-          * HAS_RWBW is not advertised.
-@@ -1466,6 +1580,32 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
-         return;
-     case A_MSMON_CFG_CSU_FLT:
-     {
-+        uint32_t partid = FIELD_EX32(value, MSMON_CFG_CSU_FLT, PARTID);
-+        uint32_t pmg = FIELD_EX32(value, MSMON_CFG_CSU_FLT, PMG);
-+        uint32_t pmg_max = FIELD_EX32(mpamf->idr, MPAMF_IDR, PMG_MAX);
-+        uint32_t ris = FIELD_EX32(s->mon_sel, MSMON_CFG_MON_SEL, RIS);
++static void mpam1_el1_write(CPUARMState *env, const ARMCPRegInfo *ri,
++                            uint64_t value)
++{
++    if (arm_feature(env, ARM_FEATURE_EL2)) {
++        value = deposit64(value, 63, 1, extract64(env->mpam2_el2, 63, 1));
++    }
++    raw_write(env, ri, value & MPAM1_EL1_VALID_MASK);
++}
 +
-+        if (!mpam_has_csu_mon(mpamf)) {
-+            qemu_log_mask(LOG_UNIMP,
-+                          "MPAM: Unexpected write to CSU_FLT with no CSU monitor\n");
-+            return;
-+        }
-+        if (partid >= s->num_partid) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "MPAM: CSU_FLT PARTID %d out of range\n",
-+                          partid);
-+            mpam_msc_inject_error(s, MPAM_ERRCODE_MSMONCFG_ID_RANGE,
-+                                  partid, pmg, ris);
-+            return;
-+        }
-+        if (pmg > pmg_max) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "MPAM: CSU_FLT PMG %d out of range (max %d)\n",
-+                          pmg, pmg_max);
-+            mpam_msc_inject_error(s, MPAM_ERRCODE_MSMONCFG_ID_RANGE,
-+                                  partid, pmg, ris);
-+            return;
-+        }
-         /*
-          * Only PARTID and a PMG up to PMG_MAX are writable;
-          * HAS_XCL is not advertised.
++static CPAccessResult access_mpamidr(CPUARMState *env,
++                                      const ARMCPRegInfo *ri, bool isread)
++{
++    /* MPAM2_EL2.TIDR: traps MPAMIDR_EL1 reads from EL1 to EL2. */
++    if (arm_current_el(env) < 2 && arm_is_el2_enabled(env) &&
++        (env->mpam2_el2 & R_MPAM2_EL2_TIDR_MASK)) {
++        return CP_ACCESS_TRAP_EL2;
++    }
++    return CP_ACCESS_OK;
++}
++
++static CPAccessResult access_mpam1(CPUARMState *env,
++                                   const ARMCPRegInfo *ri, bool isread)
++{
++    if (arm_current_el(env) < 2 && arm_is_el2_enabled(env) &&
++        (env->mpam2_el2 & R_MPAM2_EL2_TRAPMPAM1EL1_MASK)) {
++        return CP_ACCESS_TRAP_EL2;
++    }
++    return CP_ACCESS_OK;
++}
++
++static CPAccessResult access_mpam0(CPUARMState *env,
++                                   const ARMCPRegInfo *ri, bool isread)
++{
++    if (arm_current_el(env) < 2 && arm_is_el2_enabled(env) &&
++        (env->mpam2_el2 & R_MPAM2_EL2_TRAPMPAM0EL1_MASK)) {
++        return CP_ACCESS_TRAP_EL2;
++    }
++    return CP_ACCESS_OK;
++}
++
++static void define_mpam_el1_regs(ARMCPU *cpu)
++{
++    ARMCPRegInfo mpam_el1_reginfo[] = {
++        { .name = "MPAMIDR_EL1", .state = ARM_CP_STATE_AA64,
++          .opc0 = 3, .opc1 = 0, .crn = 0xa, .crm = 4, .opc2 = 4,
++          .access = PL1_R, .type = ARM_CP_CONST,
++          .accessfn = access_mpamidr,
++          .resetvalue = cpu->isar.mpamidr_el1 },
++        { .name = "MPAM0_EL1", .state = ARM_CP_STATE_AA64,
++          .opc0 = 3, .opc1 = 0, .crn = 0xa, .crm = 5, .opc2 = 1,
++          .access = PL1_RW, .accessfn = access_mpam0,
++          .fieldoffset = offsetof(CPUARMState, mpam0_el1),
++          .resetvalue = 0,
++          .writefn = mpam0_el1_write, .raw_writefn = raw_write },
++        { .name = "MPAM1_EL1", .state = ARM_CP_STATE_AA64,
++          .opc0 = 3, .opc1 = 0, .crn = 0xa, .crm = 5, .opc2 = 0,
++          .access = PL1_RW, .accessfn = access_mpam1,
++          .fieldoffset = offsetof(CPUARMState, mpam1_el1),
++          .resetvalue = R_MPAM1_EL1_MPAMEN_MASK,
++          .readfn = mpam1_el1_read,
++          .writefn = mpam1_el1_write, .raw_writefn = raw_write },
++    };
++
++    define_arm_cp_regs(cpu, mpam_el1_reginfo);
++}
++
++
+ void register_cp_regs_for_features(ARMCPU *cpu)
+ {
+     /* Register all the coprocessor registers based on feature bits */
+@@ -7809,6 +7907,7 @@ void register_cp_regs_for_features(ARMCPU *cpu)
+ 
+     if (cpu_isar_feature(aa64_mpam, cpu)) {
+         define_one_arm_cp_reg(cpu, &mpam2_el2_reginfo);
++        define_mpam_el1_regs(cpu);
+     }
+ 
+     if (cpu_isar_feature(aa64_sme, cpu)) {
 -- 
 2.34.1
 
