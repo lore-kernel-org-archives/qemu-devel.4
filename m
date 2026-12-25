@@ -1,107 +1,64 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B07D9606A323
-	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 03:30:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19435606A31A
+	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 03:54:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vUBaa1nW
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=jmjQ1NtH
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgvzk-0007YQ-VO; Thu, 24 Dec 2026 22:29:29 -0500
+	id 1xgwNU-0002mo-2r; Thu, 24 Dec 2026 22:54:01 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
- id 1xgvzi-0007Y6-5k
- for qemu-devel@nongnu.org; Thu, 24 Dec 2026 22:29:26 -0500
-Received: from mail-pl1-x631.google.com ([2607:f8b0:4864:20::631])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
- id 1xgvzf-0001vm-Vw
- for qemu-devel@nongnu.org; Thu, 24 Dec 2026 22:29:25 -0500
-Received: by mail-pl1-x631.google.com with SMTP id
- d9443c01a7336-2f596345d15so17580145ad.1
- for <qemu-devel@nongnu.org>; Thu, 24 Dec 2026 19:29:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798169362; x=1798774162; darn=nongnu.org;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=zdmcn9KNyZ9pFt1bViYPXScQPA3u/CwxvEC16JrlmWk=;
- b=vUBaa1nWUvWO/+kA0Zi7zZXfMz+B4/iLoN9G6trLg6bzkRHd0BL5AUaTMdxDrib58N
- dfuCLGsR05lU5WDoRIMVuG0EFbAke1HPJAGTh5oDlQtnizPlv4ngp/1ssSq0BhXyd7bY
- kn5gYMqjc8Y0QAEuDrS7TyF0grE9jPtrCle09Xd8rejVV0tGo1mFdxU+4rKnkz83fP9g
- YELzkKEnYQ7JYAC7Kh1x2OEFi2W/rYGlwHtHZHHIE/nEyoGOJRDT1HkkIST76cW8AqO2
- ykRZ+iMGzt0vQEHOntGEzJvr1Yf1/ZzoNObGUmjyNXGMLMGQdynsXakWXGK23tBwtJe9
- NN4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798169362; x=1798774162;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=zdmcn9KNyZ9pFt1bViYPXScQPA3u/CwxvEC16JrlmWk=;
- b=xd1QpeBgt3mpSphgZsEPvWMD/Enfc0NAHLjpFHoXKqpikNtIti3EvU8Qe4iSdja1hX
- 9mZsrHbKWy5ZYd8PEyJoOIBFZLQy5CkoAQlEHGE3P8n3NBEBZAW09TSJRWufuwdO8ma8
- KL8QKlJgmBI2GlFYwngiT+a34RjBkcuhYbcf/kbEL+bYsvByX4N4LYk4N7sIQUD/wRA/
- mfcfQh4sMy9ljqFOe7gWdlMKSddZbVXvFoN25tAXjcs+jSZo/efxWPUq/LqT3Q+r+XV5
- 2AK51F1ALJCkDDjcCiNHgoGrWz13+Mn6gbB86Kl8URJlcQZFu+DhxNGlRmY2ZW1O3Htk
- ItPA==
-X-Gm-Message-State: AB4q+uHRsrTZBhjv81wTBhJjE00NXtqxLptD5MvaP+j6lJrFnskuCrlH
- +15+0s8+moI7JOStMA5PPwQRGJTBUGR+jFQVoi7OTTVK1BXn8PuFy6tg
-X-Gm-Gg: AZFdTZfxRsEAZUy5W2px6GJZpXocABp7SZFyDiO9oKodcitsAI2CjcQpVvZSYGcneER
- PyLGgu3g9BUpCmU5AL8SM3pfYL7X0gSYFZyT26mYLXjwFKmJaCTE9Ke3Zu6zHFKAzIQ1/isQdII
- HNSMpN4qo3l+ZpMy4ZuicURLsF/pOao3nx0mfFjVLn6gVoIh9lmFmDXZkWk3z/JLULdQGpV4Qw8
- ADdLfonsCNCSEWIDvB8ZPY+cmCwcjFPJbAFt4KVqH8T5ltPaSvwAv8ftWiKyh9qQ4Lzt67IUr+O
- KwJqfVxxeZcI2/f/llGEoRYDl7mzen9/sF1+hKLJLlmtNeti0mJDq9aJVjWlA/VJuga521TvnXJ
- u/kVi/9xHFK8H5yOycEvMazRQFshO9fOttu+pc2LO3dH1THJ4WLSC9x/mwl2Ey8ZuLis1BkG69T
- EeK+GqQ7y1xCdQayYNndyFjVDI3k22FLl83bnPbpHnxBflyxK3YlP2X/8mVOCAYHw6zkPmHagLJ
- hH3Q90Vuf2aI3RgMYhMWLfEIG2B9JQZ4DkmcmkGXwIX9evL6bHjOWFOpdff54G83g9MQ5Uam+xi
- wDE9w19FCobyy0FB+QpaiQ//NpTcy3qkyJRi9KZut1yj90mo1pUIh5SSpTIPT3l2szlF
-X-Received: by 2002:a17:903:181:b0:2f7:1d6e:aa5 with SMTP id
- d9443c01a7336-2f77236fc2dmr98998305ad.50.1798169361979; 
- Thu, 24 Dec 2026 19:29:21 -0800 (PST)
-Received: from [127.0.1.1] ([14.19.20.83]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f58d8ad179sm125171455ad.67.2026.12.24.19.29.18
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 19:29:21 -0800 (PST)
-From: WX Chen <wxchen0913@gmail.com>
-Date: Fri, 25 Dec 2026 11:29:17 +0800
-Subject: [PATCH RFC] target/riscv: fix mstatus.FS dirty tracking across
- chained TBs
+ (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
+ id 1xgwNO-0002iS-2K; Thu, 24 Dec 2026 22:53:54 -0500
+Received: from canpmsgout02.his.huawei.com ([113.46.200.217])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
+ id 1xgwNH-0002cj-EZ; Thu, 24 Dec 2026 22:53:53 -0500
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+ c=relaxed/relaxed; q=dns/txt; h=From;
+ bh=OlPlFgrux+fNJJqgCaNHnfslRvBRSNhmUy+oeMmrWQI=;
+ b=jmjQ1NtH0TolH3RuEQgWUeRTpWGdzFrxBbEeX8bGYCIatDFLFyjh2KiCOMlc5buD0aB4X509M
+ P+PJr0wMctY34mdevz1JXUgUbLB0JRj3TqCuVIyyctX4UtPbu8Pc7phW5bXn6fIv2W5hrRdYXVH
+ eIhCVz7zTgegrVUZWzqRuuI=
+Received: from mail.maildlp.com (unknown [172.19.162.140])
+ by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jwWxY6WZ2zcZy0;
+ Fri, 25 Dec 2026 11:51:29 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+ by mail.maildlp.com (Postfix) with ESMTPS id 5F2FD203AB;
+ Fri, 25 Dec 2026 11:53:30 +0800 (CST)
+Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 25 Dec
+ 2026 11:53:29 +0800
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
+ <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
+ <pbonzini@redhat.com>, <jonathan.cameron@oss.qualcomm.com>,
+ <armbru@redhat.com>, <michael.roth@amd.com>, <eblake@redhat.com>,
+ <farosas@suse.de>, <lvivier@redhat.com>, <qemu-arm@nongnu.org>,
+ <qemu-devel@nongnu.org>, <mohamed@unpredictable.fr>, <fustini@kernel.org>
+CC: <ruanjinjie@huawei.com>
+Subject: [PATCH v4 00/32] hw/arm/mpam: Add Arm MPAM emulation
+Date: Fri, 25 Dec 2026 11:53:17 +0800
+Message-ID: <20261225035349.2810321-1-ruanjinjie@huawei.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261225-test-riscv-fs-tb-flags-v1-1-716a59b0267a@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAzjLWsC/x2MQQrCMBAAv1L27IJNNVSvgg/wWjxs4qZd0Ci7o
- RRK/270OAMzKxirsMG5WUF5FpN3rtDuGogT5ZFRHpXB7Z1vnTtiYSuoYnHGZFgCpieNhqnvO3/
- qKB68hxp/lJMs//EAt+sF7lUGMsaglOP0e77ICits2xcUqx6KhgAAAA==
-X-Change-ID: 20261225-test-riscv-fs-tb-flags-f883693ac466
-To: qemu-devel@nongnu.org
-Cc: Palmer Dabbelt <palmer@dabbelt.com>, 
- Alistair Francis <alistair.francis@wdc.com>, 
- Weiwei Li <liwei1518@gmail.com>, 
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 
- LIU Zhiwei <zhiwei_liu@linux.alibaba.com>, 
- Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org, 
- WX Chen <wxchen0913@gmail.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798169358; l=8523;
- i=wxchen0913@gmail.com; s=20260725; h=from:subject:message-id;
- bh=fgRjaAojsqaOmriBWvF6ZpWbbywCR2kBPQ22DLwHZdw=;
- b=ggBF6aoyXDH/UtYr7MIejy7dcWv8Plaz1eLN3DZErqx8kHie4365h5EGnt08VIeZHqIS4WXCo
- w0C/S+dkEKsBAGnwpJhkqyjLzc/saIJgPDz3KsBXX+C0VZQlNTQdBZP
-X-Developer-Key: i=wxchen0913@gmail.com; a=ed25519;
- pk=FX63IRxmtz1BCNzHxOOWDPTo8L/D0YUxlIKc1WKi7wo=
-Received-SPF: pass client-ip=2607:f8b0:4864:20::631;
- envelope-from=wxchen0913@gmail.com; helo=mail-pl1-x631.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
+Received-SPF: pass client-ip=113.46.200.217;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout02.his.huawei.com
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -114,210 +71,178 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The mstatus.FS field is part of the TB lookup key. FS can change
-during TB execution in several ways:
+Arm MPAM (Memory System Resource Partitioning and Monitoring) allows
+partitioning and monitoring of memory-system resources.
 
-  1. Unconditional dirtying on floating-point register writes.
-  2. Conditional dirtying when new floating-point exception flags
-     are set.
+This series adds the model for the TCG virt machine, which models
+MPAM v1.1 without the MPAM virtualization option.
 
-When a TB contains an instruction that conditionally dirties FS
-and ends with a direct jump, such as JAL, the same exit slot may
-be reached with different FS values across executions.
+Series layout:
+- target/arm (1-3): MPAM2_EL2/MPAMHCR_EL2, MPAMIDR_EL1, MPAM0/1_EL1 and
+  MPAMSM_EL1, with the EL2 traps.
+- PPTT/ACPI prerequisites (4-6): PPTT revision 3 with cache IDs, needed to
+  resolve the MPAM table's cache_reference against cache nodes.
+- MSC model (7-18): register map and base device, memory-side and cache
+  subtypes, CPOR/MBW/PRI/CCAP controls, PARTID narrowing and error MSI
+  storage.
+- Machine wiring (19-21): the mpam property, implicit node 0 / single
+  memory-MSC handling, MSC creation and interrupt SPIs.
+- The MPAM ACPI table (22).
+- ACPI tests (23-25): allow the new MPAM table differences in
+  bios-tables-test, add the bios-tables-test case, and add the expected
+  MPAM/PPTT tables.
+- Monitors, errors and introspection (26-31): MBWU bandwidth and CSU
+  cache-usage monitors, CMIN/CASSOC storage, MSC-global ECR/ESR, error
+  recording and injection, the error/overflow interrupt outputs.
+- The QMP query-mpam-cache command (32).
 
-For example, run the following code twice. On each run, start TB_A
-with FS = Clean, fflags = 0, ft1 = +0.0 and a0 = 0x3f800000.
+The model implements the architectural register interfaces.  Monitoring
+counters are observable but synthetic: MBWU tracks the configured
+bandwidth control, and CSU occupancy is the cache capacity scaled by the
+CPBM fraction; there is no memory-system performance model.  Cache-MSC
+MBWU follows the linked memory-side bandwidth control when the topology
+has exactly one memory MSC.
 
-    TB_A:
-        flt.s   t0, ft0, ft1        # may set FS to Dirty
-        j       TB_B                # direct chaining to TB_B
+The series derives from Jonathan Cameron's RFC:
+	https://patchew.org/QEMU/20230808115713.2613-1-Jonathan.Cameron@huawei.com/
 
-    TB_B:
-        fmv.w.x ft2, a0
-        csrr    t1, mstatus
+Tested with:
+- AARCH64 and X86_64 builds (the latter for the QAPI stub);
+- Per-patch compilation;
+- MPAM register qtest, bios-tables-test (aarch64 virt), the migration
+  timer test and no-NUMA boot/ACPI table verification on Linux 7.4-rc1;
+- End-to-end guest run on Linux 7.4-rc1. Resctrl mounting, PARTID
+  narrowing, the L3/L2 cache-portion, memory-bandwidth, priority and
+  capacity controls, and the MBWU/CSU monitors all work, with the
+  emulated MSC state matching what the guest driver programmed.
 
-On the first run, ft0 holds a quiet NaN. FLT.S sets NV, making FS
-Dirty. TB_A's exit slot is linked to a translation of TB_B that
-assumes FS is Dirty.
+Changes in v4:
+- Add Reviewed-by tags from Mohamed and Jonathan, Acked-by from Markus.
+- Add a prepare patch that whitelists the new MPAM tables: add empty
+  expected files and bios-tables-test-allowed-diff.h entries, move the
+  expected tables patch after the test patch and drop the entries there
+  (Jonathan).
+- Add the missing v3 changelog to the MBWU patch (Jonathan).
+- v3: https://lore.kernel.org/all/20261216072917.1129052-1-ruanjinjie@huawei.com/
 
-On the second run, ft0 holds +0.0. FLT.S sets no new flags, so FS
-remains Clean. The direct link reuses the same translation of TB_B
-without rechecking FS.
+Changes in v3:
+- Collect Reviewed-by and Tested-by tags.
+- Register the target/arm MPAM registers only when FEAT_MPAM is present.
+- Re-encode the PPTT Cache ID (Drew).
+- Add Cache ID iasl dump result in commit message (Jonathan);
+- Copyright (c) 2023 -> Copyright (c) 2023-2026 (Jonathan).
+- Move the call of mpam_msc_state_init() from the shared parent realize
+  to the more specific ones we have set up the state (Jonathan).
+- Gate mpam_mbw_fraction() on the MBW_PART support and MBW_MAX so that
+  we end up with full bandwidth if neither feature is supported and only
+  take one into account it not (Jonathan).
+- Add a bios-tables-test case (Jonathan).
+- QMP 11.2 -> 12.0, mpam.json rendered after misc-arm.json (Markus)
+- v2: https://lore.kernel.org/all/20261208035813.3983305-1-ruanjinjie@huawei.com/
 
-This is okay when TB_B assumes that FS is Clean, because in this case,
-mark_fs_dirty() will emit code to set FS to Dirty. The problem is that
-when TB_B assumes that FS is Dirty, mark_fs_dirty() will simply be a
-no-op. As a result, if FS is actually Clean on entry to TB_B, it will
-remain Clean even after FMV.W.X modifies ft2, potentially leading to the
-loss of floating-point state during a context switch.
+Changes in v2:
+- Add Reviewed-by.
+- MBWU: add a 1 ms virtual-clock tick so overflow interrupts fire without
+  guest reads (Jonathan).
+- MBWU: 31-bit VALUE and 44/63-bit long-view wrap thresholds, W0C
+  OFLOW_STATUS, OFLOW_INTR_L.
+- Split error-MSI storage from the MSC-global ECR/ESR; add error
+  injection and interrupt wiring.
+- No -numa reuses the normal memory-MSC loop with an implicit node 0
+  (Jonathan).
+- Unify bitmask/constant style and declaration placement; move the
+  instance checker before its first use.
+- Fold review fixes into the patches that introduce the code so no
+  separate cleanup patches (Jonathan).
+- QAPI: keep the schema in Miscellanea, use uint64/uint32/uint16/uint8
+  for the register and identity widths, set Since 11.2, drop the level
+  filter (Markus).
+- Put the QAPI stub in stubs/ so non-ARM targets link (Jonathan).
+- Fix some author issues (Jonathan).
+- Link to v1: https://lore.kernel.org/all/tencent_22E95650AA60C6E59860452C0D61A21F1105@qq.com/
 
-Fix this by replacing the FS field in the TB lookup key with a single
-FS_ENABLED bit. This way, runtime changes to FS from Initial or Clean
-to Dirty no longer affect the TB lookup key.
+Jinjie Ruan (18):
+  target/arm: Add the MPAM2_EL2 register
+  target/arm: Add MPAMSM_EL1 register
+  tests/qtest: Allow PPTT table differences for MPAM
+  hw/acpi: Build PPTT rev 3 with cache IDs for MPAM cross-references
+  tests/data/acpi: Update PPTT expected tables for revision 3
+  hw/arm/mpam: Implement PARTID narrowing
+  hw/arm/virt: Add the mpam machine property
+  hw/arm/virt: Create memory-side MPAM MSCs
+  hw/arm/virt: Create L2/L3 cache MPAM MSCs
+  tests/qtest: Allow MPAM table differences
+  tests/qtest: Add MPAM ACPI table test
+  tests/data/acpi: Add MPAM expected tables
+  hw/arm/mpam: Emulate MBWU bandwidth monitoring
+  hw/arm/mpam: Implement CMIN/CASSOC storage
+  hw/arm/mpam: Emulate CSU cache-usage monitoring
+  hw/arm/mpam: Add ECR/ESR as MSC-global registers
+  hw/arm/mpam: Drive the error and overflow interrupt outputs
+  hw/arm/mpam: Record errors and reject invalid configuration writes
 
-In system emulation with the F extension, the first call to
-mark_fs_dirty() in each TB now emits code to set FS to Dirty, even
-if FS is already Dirty on entry. Subsequent calls within the same
-TB remain no-ops.
+Jonathan Cameron (14):
+  target/arm: Add support for MPAM CPU registers
+  hw/arm/mpam: Add MPAM MSC register map
+  hw/arm/mpam: Add MPAM MSC base device
+  hw/arm/mpam: Add mpam-msc-mem memory-side MSC subtype
+  hw/arm/mpam: Add mpam-msc-cache MSC subtype
+  hw/arm/mpam: Handle MPAMCFG_PART_SEL selection
+  hw/arm/mpam: Add per-RIS partition config storage
+  hw/arm/mpam: Implement CPOR cache portion partitioning
+  hw/arm/mpam: Implement MBW bandwidth partitioning
+  hw/arm/mpam: Implement PRI priority partitioning
+  hw/arm/mpam: Implement CCAP capacity partitioning
+  hw/arm/mpam: Add error MSI register storage
+  hw/acpi: Add the MPAM ACPI table
+  qapi: Add MPAM cache introspection schema and stub
 
-In system emulation tests, SQLite ran faster and required
-fewer TB translations. However, regressions were also observed. The
-regression was more pronounced in tight loops like the one below:
+ docs/system/arm/virt.rst                      |   10 +
+ hw/acpi/aml-build.c                           |   30 +-
+ hw/arm/Kconfig                                |    4 +
+ hw/arm/meson.build                            |    1 +
+ hw/arm/mpam-qapi.c                            |   49 +
+ hw/arm/mpam.c                                 | 2149 +++++++++++++++++
+ hw/arm/virt-acpi-build.c                      |  194 ++
+ hw/arm/virt.c                                 |  247 ++
+ include/hw/acpi/aml-build.h                   |   10 +
+ include/hw/arm/mpam.h                         |   26 +
+ include/hw/arm/virt.h                         |    3 +
+ qapi/meson.build                              |    1 +
+ qapi/mpam.json                                |  107 +
+ qapi/qapi-schema.json                         |    1 +
+ stubs/meson.build                             |    1 +
+ stubs/qmp-arm-mpam.c                          |   12 +
+ target/arm/cpu-features.h                     |   34 +
+ target/arm/cpu.c                              |   25 +-
+ target/arm/cpu.h                              |    8 +
+ target/arm/helper.c                           |  164 ++
+ tests/data/acpi/aarch64/virt/MPAM.mpam        |  Bin 0 -> 324 bytes
+ tests/data/acpi/aarch64/virt/PPTT             |  Bin 96 -> 96 bytes
+ .../data/acpi/aarch64/virt/PPTT.acpihmatvirt  |  Bin 176 -> 176 bytes
+ tests/data/acpi/aarch64/virt/PPTT.mpam        |  Bin 0 -> 220 bytes
+ tests/data/acpi/aarch64/virt/PPTT.topology    |  Bin 516 -> 540 bytes
+ tests/data/acpi/loongarch64/virt/PPTT         |  Bin 96 -> 96 bytes
+ .../data/acpi/loongarch64/virt/PPTT.topology  |  Bin 196 -> 196 bytes
+ tests/qtest/bios-tables-test.c                |   20 +
+ tests/qtest/qmp-cmd-test.c                    |    1 +
+ 29 files changed, 3086 insertions(+), 11 deletions(-)
+ create mode 100644 hw/arm/mpam-qapi.c
+ create mode 100644 hw/arm/mpam.c
+ create mode 100644 include/hw/arm/mpam.h
+ create mode 100644 qapi/mpam.json
+ create mode 100644 stubs/qmp-arm-mpam.c
+ create mode 100644 tests/data/acpi/aarch64/virt/MPAM.mpam
+ create mode 100644 tests/data/acpi/aarch64/virt/PPTT.mpam
 
-    loop:
-        fmv.w.x ft0, a0
-        addi    t0, t0, -1
-        bnez    t0, loop
-
-Signed-off-by: WX Chen <wxchen0913@gmail.com>
----
-SQLite 3.45.1 (RV64GCV)
-  speedtest1 is a benchmark suite in the official SQLite source tree.
-  speedtest1 --memdb --testset main --size N --verify
-  Host: AMD Ryzen AI 9 H 365, pinned to CPU 3
-  Guest: RV64 Linux 6.11.9, TCG, 1 vCPU, 1 GiB, fresh boot per run
-
-  Size   Base median (ms)   Patched median (ms)                      %
-     1              493.8                 425.5                -13.83%
-     5             1368.4                1294.8                 -5.38%
-    10             2526.9                2408.3                 -4.69%
-    25             6246.5                6070.8                 -2.81%
-    50            13183.6               13083.5                 -0.76%
-   100            28392.2               27809.8                 -2.05%
-
-NAS Parallel Benchmarks 3.0 (OpenMP C port, 1 thread)
-
-  Test   Base median (ms)   Patched median (ms)                      %
-  IS.S               87.1                  85.0                 -2.41%
-  CG.W             1660.4                1691.7                 +1.89%
-  LU.S              291.9                 296.8                 +1.68%
-  FT.S              797.2                 809.5                 +1.54%
-  SP.S              423.3                 427.0                 +0.87%
-  MG.S               75.2                  75.3                 +0.13%
-  EP.S             5477.8                5498.6                 +0.38%
-  BT.S              807.1                 811.2                 +0.51%
-
-The tight loop shown above and its variants (RV64 bare metal)
-  FS initially Dirty, 100 million iterations, medians of 12 pairs
-
-  FMV.W.X per iteration   Base (ms)   Patched (ms)        %
-                      1       61.84          80.25  +29.77%
-                      4       80.30          86.02   +7.12%
-                     16      229.11         236.56   +3.25%
----
- target/riscv/cpu.h           |  2 +-
- target/riscv/tcg/tcg-cpu.c   | 24 +++++++++++++++++-------
- target/riscv/tcg/translate.c |  3 ++-
- 3 files changed, 20 insertions(+), 9 deletions(-)
-
-diff --git a/target/riscv/cpu.h b/target/riscv/cpu.h
-index d0e2a6584d90bfcef35907b92b3ea477e176e8be..b1d67b7961fdba85b163fad582b3a6148ff74c5a 100644
---- a/target/riscv/cpu.h
-+++ b/target/riscv/cpu.h
-@@ -754,7 +754,7 @@ void cpu_set_exception_base(int vp_index, uint64_t address);
- #endif
- 
- FIELD(TB_FLAGS, MEM_IDX, 0, 3)
--FIELD(TB_FLAGS, FS, 3, 2)
-+FIELD(TB_FLAGS, FS_ENABLED, 3, 1)
- /* Vector flags */
- FIELD(TB_FLAGS, VS, 5, 2)
- FIELD(TB_FLAGS, LMUL, 7, 3)
-diff --git a/target/riscv/tcg/tcg-cpu.c b/target/riscv/tcg/tcg-cpu.c
-index 5834ec1524f1616a8b18a4ce87a46441f8d9a815..93ec9316e956aa6a79dd3a1ca20eaa126eb23f1a 100644
---- a/target/riscv/tcg/tcg-cpu.c
-+++ b/target/riscv/tcg/tcg-cpu.c
-@@ -103,7 +103,8 @@ static TCGTBCPUState riscv_get_tb_cpu_state(CPUState *cs)
- {
-     CPURISCVState *env = cpu_env(cs);
-     RISCVCPU *cpu = env_archcpu(env);
--    RISCVExtStatus fs, vs;
-+    RISCVExtStatus vs;
-+    bool fs_enabled;
-     uint32_t flags = 0;
-     uint64_t ext_flags = 0;
-     bool pm_signext = riscv_cpu_virt_mem_enabled(env, false);
-@@ -156,13 +157,12 @@ static TCGTBCPUState riscv_get_tb_cpu_state(CPUState *cs)
-     }
- 
- #ifdef CONFIG_USER_ONLY
--    fs = EXT_STATUS_DIRTY;
-+    fs_enabled = true;
-     vs = EXT_STATUS_DIRTY;
- #else
-     flags = FIELD_DP32(flags, TB_FLAGS, PRIV, env->priv);
- 
-     flags |= riscv_env_mmu_index(env, 0);
--    fs = get_field(env->mstatus, MSTATUS_FS);
-     vs = get_field(env->mstatus, MSTATUS_VS);
- 
-     if (env->virt_enabled) {
-@@ -171,14 +171,24 @@ static TCGTBCPUState riscv_get_tb_cpu_state(CPUState *cs)
-          * Merge DISABLED and !DIRTY states using MIN.
-          * We will set both fields when dirtying.
-          */
--        fs = MIN(fs, get_field(env->mstatus_hs, MSTATUS_FS));
-         vs = MIN(vs, get_field(env->mstatus_hs, MSTATUS_VS));
-     }
- 
-     /* With Zfinx, floating point is enabled/disabled by Smstateen. */
-     if (!riscv_has_ext(env, RVF)) {
--        fs = (smstateen_acc_ok(env, 0, SMSTATEEN0_FCSR) == RISCV_EXCP_NONE)
--             ? EXT_STATUS_DIRTY : EXT_STATUS_DISABLED;
-+        fs_enabled =
-+            (smstateen_acc_ok(env, 0, SMSTATEEN0_FCSR) == RISCV_EXCP_NONE);
-+    } else {
-+        /*
-+         * Only track whether FS is enabled (non-Off), not whether it is
-+         * already Dirty.  Instructions that raise FP exceptions can
-+         * conditionally dirty FS at runtime via riscv_cpu_check_fflags(),
-+         * so assuming FS == Dirty across direct TB chaining is unsound.
-+         */
-+        fs_enabled = (env->mstatus & MSTATUS_FS) != 0;
-+        if (env->virt_enabled) {
-+            fs_enabled &= (env->mstatus_hs & MSTATUS_FS) != 0;
-+        }
-     }
- 
-     if ((cpu->cfg.debug || cpu->cfg.ext_sdtrig)
-@@ -187,7 +197,7 @@ static TCGTBCPUState riscv_get_tb_cpu_state(CPUState *cs)
-     }
- #endif
- 
--    flags = FIELD_DP32(flags, TB_FLAGS, FS, fs);
-+    flags = FIELD_DP32(flags, TB_FLAGS, FS_ENABLED, fs_enabled);
-     flags = FIELD_DP32(flags, TB_FLAGS, VS, vs);
-     flags = FIELD_DP32(flags, TB_FLAGS, XL, env->xl);
-     flags = FIELD_DP32(flags, TB_FLAGS, AXL, cpu_address_xl(env));
-diff --git a/target/riscv/tcg/translate.c b/target/riscv/tcg/translate.c
-index fdf9c39bef64e717c42f6b4723ddb85a6125432e..1b0a665f58f1da846f740ed11bf3ea6e68552033 100644
---- a/target/riscv/tcg/translate.c
-+++ b/target/riscv/tcg/translate.c
-@@ -1331,7 +1331,8 @@ static void riscv_tr_init_disas_context(DisasContextBase *dcbase, CPUState *cs)
-     ctx->pc_save = ctx->base.pc_first;
-     ctx->priv = FIELD_EX32(tb_flags, TB_FLAGS, PRIV);
-     ctx->mem_idx = FIELD_EX32(tb_flags, TB_FLAGS, MEM_IDX);
--    ctx->mstatus_fs = FIELD_EX32(tb_flags, TB_FLAGS, FS);
-+    ctx->mstatus_fs = FIELD_EX32(tb_flags, TB_FLAGS, FS_ENABLED)
-+                      ? EXT_STATUS_INITIAL : EXT_STATUS_DISABLED;
-     ctx->mstatus_vs = FIELD_EX32(tb_flags, TB_FLAGS, VS);
-     ctx->priv_ver = env->priv_ver;
-     ctx->virt_enabled = FIELD_EX32(tb_flags, TB_FLAGS, VIRT_ENABLED);
-
----
-base-commit: 096b0687e608d8b29fb16768af27c46bb4a44da1
-change-id: 20261225-test-riscv-fs-tb-flags-f883693ac466
-
-Best regards,
 -- 
-WX Chen <wxchen0913@gmail.com>
+2.34.1
 
 
