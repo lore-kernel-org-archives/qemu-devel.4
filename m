@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BDAD606A31F
-	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 03:56:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9722A606A31A
+	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 03:56:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=0ojn3UGG
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=AhYRLxfC
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgwPI-0004Kn-Qp; Thu, 24 Dec 2026 22:55:52 -0500
+	id 1xgwNO-0002iU-By; Thu, 24 Dec 2026 22:53:54 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNT-0002nF-Cr; Thu, 24 Dec 2026 22:54:00 -0500
-Received: from canpmsgout10.his.huawei.com ([113.46.200.225])
+ id 1xgwNL-0002gF-61; Thu, 24 Dec 2026 22:53:51 -0500
+Received: from canpmsgout03.his.huawei.com ([113.46.200.218])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNK-0003Rw-Ep; Thu, 24 Dec 2026 22:53:59 -0500
+ id 1xgwNG-0003At-A6; Thu, 24 Dec 2026 22:53:50 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=F4J8ONBzQfO/8aDoLoc4qVc3NWzgU9xsx8f4dMKt7UU=;
- b=0ojn3UGGmtxfNDHd22He/GmKqsVU3pyAx1djMGwqnIZHkeG/OSM6dKgpAPdJkN0Rbbbl14CTM
- Htrumf5kFqebrgI/q8b+iRrxvn3SAkqXv1J+6gHqAPVqRTYW6R6HcgoIB3TibRIKE9TsLfVuM5X
- 0C81GaPoLxcL031PDUV6NyI=
-Received: from mail.maildlp.com (unknown [172.19.162.92])
- by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jwWyG0Dksz1K9ZB;
- Fri, 25 Dec 2026 11:52:06 +0800 (CST)
+ bh=dE6w9kRRFJ/uq79oO0FazfSFjrlIxIc/wQlC6Kj0nrg=;
+ b=AhYRLxfCllkO8GgeZX7FbRga5OAOEqYqXEbI+Lu2QZxaF8IxH9MHZdIXa6nwYtrR5gb+HcRjt
+ mVQetZsbXajXSXltPx9xJy/IPOiDmFgrTvbkvM2HnK2Jc3pMn790QQbv64JFuyd1Mv25AVbQShO
+ hKMTop6yqXVw4JIX63sq27U=
+Received: from mail.maildlp.com (unknown [172.19.163.0])
+ by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jwWxv1qcFzpSwS;
+ Fri, 25 Dec 2026 11:51:47 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id BDFD04058F;
- Fri, 25 Dec 2026 11:53:43 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id A136E40537;
+ Fri, 25 Dec 2026 11:53:42 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 25 Dec
- 2026 11:53:43 +0800
+ 2026 11:53:41 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,9 +41,9 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <farosas@suse.de>, <lvivier@redhat.com>, <qemu-arm@nongnu.org>,
  <qemu-devel@nongnu.org>, <mohamed@unpredictable.fr>, <fustini@kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v4 25/32] tests/data/acpi: Add MPAM expected tables
-Date: Fri, 25 Dec 2026 11:53:42 +0800
-Message-ID: <20261225035349.2810321-26-ruanjinjie@huawei.com>
+Subject: [PATCH v4 23/32] tests/qtest: Allow MPAM table differences
+Date: Fri, 25 Dec 2026 11:53:40 +0800
+Message-ID: <20261225035349.2810321-24-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261225035349.2810321-1-ruanjinjie@huawei.com>
 References: <20261225035349.2810321-1-ruanjinjie@huawei.com>
@@ -53,8 +53,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
  kwepemk200008.china.huawei.com (7.202.194.74)
-Received-SPF: pass client-ip=113.46.200.225;
- envelope-from=ruanjinjie@huawei.com; helo=canpmsgout10.his.huawei.com
+Received-SPF: pass client-ip=113.46.200.218;
+ envelope-from=ruanjinjie@huawei.com; helo=canpmsgout03.his.huawei.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
@@ -76,61 +76,38 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the expected MPAM and PPTT tables for the aarch64 virt machine
-with MPAM enabled.  The MPAM table covers the memory-side MSC and the
-L2/L3 cache MSCs using the default MPAM cache topology.  Drop the
-entries for these tables from bios-tables-test-allowed-diff.h now that
-the reference blobs are in place.
+Add empty expected files for the new MPAM and PPTT tables ahead of the
+MPAM ACPI table test, and list them in
+bios-tables-test-allowed-diff.h as the bios-tables-test process
+requires.  The test case and then the reference blobs follow.
 
-Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
-v3:
-- Regenerate with the new Cache ID encoding: the first CPU of the
-  topology container in the high bits, cache level and an
-  instruction-cache flag in the low bits.
----
- tests/data/acpi/aarch64/virt/MPAM.mpam      | Bin 0 -> 324 bytes
- tests/data/acpi/aarch64/virt/PPTT.mpam      | Bin 0 -> 220 bytes
- tests/qtest/bios-tables-test-allowed-diff.h |   2 --
- 3 files changed, 2 deletions(-)
+ tests/data/acpi/aarch64/virt/MPAM.mpam      | 0
+ tests/data/acpi/aarch64/virt/PPTT.mpam      | 0
+ tests/qtest/bios-tables-test-allowed-diff.h | 2 ++
+ 3 files changed, 2 insertions(+)
+ create mode 100644 tests/data/acpi/aarch64/virt/MPAM.mpam
+ create mode 100644 tests/data/acpi/aarch64/virt/PPTT.mpam
 
 diff --git a/tests/data/acpi/aarch64/virt/MPAM.mpam b/tests/data/acpi/aarch64/virt/MPAM.mpam
-index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..476b4db3d3b36cd3b28c78674a330d934e647b4e 100644
-GIT binary patch
-literal 324
-zcmeYbaP)OyWME(vaq@Te2v%^42yj*a0-z8Bhz+6>fEWxOFmQuu2L^_#5D_?e1<ryn
-zQqcGyb6|i4#(>fZKpHH+0Ac=RG&Psd_}I*c*};aUHUY?I0*NIc%)bcYBY_J@Y!DNh
-M`Cv1kPDNG@003bS0RR91
-
-literal 0
-HcmV?d00001
-
+new file mode 100644
+index 0000000000..e69de29bb2
 diff --git a/tests/data/acpi/aarch64/virt/PPTT.mpam b/tests/data/acpi/aarch64/virt/PPTT.mpam
-index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..47f754956a09020edf198a467cc92fed25a5b03e 100644
-GIT binary patch
-literal 220
-zcmWFt2no5vz`($4;pFe^5v<@85#X!<1dKp25F11@h%hh+f@mbbD8s<;AI?``U=Uzn
-z;NW*)U;~LsK-8;1<w0gx05Pf_kOqhz79_bGupXceAYx&5U|_-}$L_$u3{nep2N#eE
-P0kMGqq<#qycK|T}ZjBHD
-
-literal 0
-HcmV?d00001
-
+new file mode 100644
+index 0000000000..e69de29bb2
 diff --git a/tests/qtest/bios-tables-test-allowed-diff.h b/tests/qtest/bios-tables-test-allowed-diff.h
-index a091c0ef0a..dfb8523c8b 100644
+index dfb8523c8b..a091c0ef0a 100644
 --- a/tests/qtest/bios-tables-test-allowed-diff.h
 +++ b/tests/qtest/bios-tables-test-allowed-diff.h
-@@ -1,3 +1 @@
+@@ -1 +1,3 @@
  /* List of comma-separated changed AML files to ignore */
--"tests/data/acpi/aarch64/virt/MPAM.mpam",
--"tests/data/acpi/aarch64/virt/PPTT.mpam",
++"tests/data/acpi/aarch64/virt/MPAM.mpam",
++"tests/data/acpi/aarch64/virt/PPTT.mpam",
 -- 
 2.34.1
 
