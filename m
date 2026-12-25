@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46DEF606A31A
-	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 03:58:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12E6D606A31A
+	for <qemu-devel@archiver.kernel.org>; Fri, 25 Dec 2026 03:58:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ruokh/ar
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Ny6D9Cfc
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xgwNg-0002tw-P2; Thu, 24 Dec 2026 22:54:12 -0500
+	id 1xgwNo-00032C-Gy; Thu, 24 Dec 2026 22:54:20 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNO-0002jE-KK; Thu, 24 Dec 2026 22:53:54 -0500
+ id 1xgwNQ-0002kz-76; Thu, 24 Dec 2026 22:53:56 -0500
 Received: from canpmsgout07.his.huawei.com ([113.46.200.222])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ruanjinjie@huawei.com>)
- id 1xgwNI-0002wS-0k; Thu, 24 Dec 2026 22:53:54 -0500
+ id 1xgwNI-0002Zt-IS; Thu, 24 Dec 2026 22:53:55 -0500
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=XEkrwMHwxNCr8c0gj0GPJvhojlLrxLVD5xBSmA5UtWQ=;
- b=ruokh/arAuG4suXXqcpIPqmPoSBYWLniSkWv6vUJmDeMCoTnxrLY7HbWTAgNqFq0ifmwF9vdf
- FgIKITOhxmW7noqj7+8a15c3xBfob9jg9zumWUBhnJz3AiD7neFA6GWHi7sy4sz+FLSYlyH6Vgu
- K5mRM/0ntZKP5v3yDShKmoY=
+ bh=GrxPR+vmi9Pva9Sn16qLNiavOH+QxHPzyDwWpFa4UgM=;
+ b=Ny6D9Cfc+atcvmVYjy8BKDBmr9EMmtZyv1egGn6LI2bZh7bAtp+NUd/34IAN+5NcgAM4fWk44
+ p/n0cWjQqWC6VNvTnfJBP/d7wCirtScGJuNFSgbWkcubQEdDy/MVOKEoiVpDpfFuoxSpqywC/nR
+ /HMFPc3QcOmgJ2Xh2px4pHg=
 Received: from mail.maildlp.com (unknown [172.19.163.163])
- by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jwWy359tJzLlVT;
- Fri, 25 Dec 2026 11:51:55 +0800 (CST)
+ by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jwWxz36C1zLlVT;
+ Fri, 25 Dec 2026 11:51:51 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
- by mail.maildlp.com (Postfix) with ESMTPS id 0218A4057A;
- Fri, 25 Dec 2026 11:53:40 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id AFAEA4057A;
+ Fri, 25 Dec 2026 11:53:35 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 25 Dec
- 2026 11:53:39 +0800
+ 2026 11:53:35 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <mst@redhat.com>, <imammedo@redhat.com>, <anisinha@redhat.com>,
@@ -41,9 +41,9 @@ To: <peter.maydell@linaro.org>, <pierrick.bouvier@oss.qualcomm.com>,
  <farosas@suse.de>, <lvivier@redhat.com>, <qemu-arm@nongnu.org>,
  <qemu-devel@nongnu.org>, <mohamed@unpredictable.fr>, <fustini@kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v4 18/32] hw/arm/mpam: Implement PARTID narrowing
-Date: Fri, 25 Dec 2026 11:53:35 +0800
-Message-ID: <20261225035349.2810321-19-ruanjinjie@huawei.com>
+Subject: [PATCH v4 10/32] hw/arm/mpam: Add mpam-msc-cache MSC subtype
+Date: Fri, 25 Dec 2026 11:53:27 +0800
+Message-ID: <20261225035349.2810321-11-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261225035349.2810321-1-ruanjinjie@huawei.com>
 References: <20261225035349.2810321-1-ruanjinjie@huawei.com>
@@ -81,189 +81,117 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The MPAMCFG_INTPARTID register (0x600) has been defined but not yet
-handled, so software could not program the request PARTID to internal
-PARTID
-mapping that PARTID narrowing is based on. Add read/write support:
+From: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 
-- Writing MPAMCFG_INTPARTID stores the mapping for the request PARTID
-  selected by MPAMCFG_PART_SEL; reads return the stored mapping.
-- At reset, initialise the map to partid % num_int_partid so the
-  indirection is always in range before software programs it.
-  MBW_MAX also resets
-  to 0xffff (full bandwidth) for every internal PARTID, matching
-  hardware: an unprogrammed PARTID must not read as zero bandwidth.
-- Clamp the narrowing indirection lookup to num_int_partid, and wrap
-  MPAMCFG_PART_SEL writes into the supported PARTID space (the
-  narrowed space for INTERNAL selectors) so software cannot trigger
-  out-of-bounds accesses on the emulated arrays.
+Add the mpam-msc-cache subtype for cache components.  The
+cache-level/cache-type/cpu properties place the MSC in the cache
+topology; the partitioning feature bits arrive with the patches that
+implement the controls.
 
-Software can now exercise PARTID narrowing: several request PARTIDs
-share one internal PARTID's configuration, and the mappings can be
-re-programmed at runtime.
-
-Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
- hw/arm/mpam.c | 99 ++++++++++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 87 insertions(+), 12 deletions(-)
+v2:
+- Match the IHI 0099 register names, field names and addresses.
+---
+ hw/arm/mpam.c | 45 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
 
 diff --git a/hw/arm/mpam.c b/hw/arm/mpam.c
-index 2b338e5f35..e7b63c15fd 100644
+index 6253d1eda5..b3344862f7 100644
 --- a/hw/arm/mpam.c
 +++ b/hw/arm/mpam.c
-@@ -267,24 +267,30 @@ typedef struct MPAMMSCState {
- } MPAMMSCState;
+@@ -251,6 +251,13 @@ typedef struct MPAMMSCMemState {
+     MPAMMSCState parent;
+ } MPAMMSCMemState;
  
- /*
-- * ID narrowing may be in effect.  If it is there is an indirection
-- * table per RIS mapping from part_sel to the internal ID. To make things
-- * more complex, the Partition selection register can directly address
-- * internal IDs. That works for everything other than the ID map itself.
-- * This function pulls the right internal ID out of this complexity
-- * for use in accessing the per_nrw_id structures.
-+ * Resolve a request PARTID onto the internal PARTID that holds its
-+ * configuration.  Without narrowing, both are the same.
-+ */
-+static uint32_t mpam_partid_to_intpartid(MPAMMSCState *s, Mpamf *mf,
-+                                         uint32_t partid)
-+{
-+    if (!FIELD_EX32(mf->idr, MPAMF_IDR, HAS_PARTID_NRW)) {
-+        return partid;
-+    }
-+    return mf->cfg_intpartid[partid % s->num_partid] % s->num_int_partid;
-+}
++typedef struct MPAMMSCCacheState {
++    MPAMMSCState parent;
++    uint8_t cache_level;
++    uint8_t cache_type;
++    uint16_t cpu;
++} MPAMMSCCacheState;
 +
-+/*
-+ * The selector can address request or internal PARTIDs directly; the
-+ * internal form bypasses the narrowing table.
-  */
- static uint32_t mpam_get_nrw_id(MPAMMSCState *s)
- {
-     Mpamf *mpamf = &s->mpamf[s->ris];
+ DECLARE_INSTANCE_CHECKER(MPAMMSCState, MPAM_MSC_DEVICE, TYPE_MPAM_MSC);
  
--    if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_PARTID_NRW)) {
--        return s->part_sel;
--    }
-     if (s->internal_part_sel) {
--        return s->part_sel;
-+        return s->part_sel % s->num_int_partid;
-     }
--    return mpamf->cfg_intpartid[s->part_sel];
-+    return mpam_partid_to_intpartid(s, mpamf, s->part_sel);
+ static bool mpam_has_csu_mon(Mpamf *mf)
+@@ -268,6 +275,9 @@ static bool mpam_has_mbwu_mon(Mpamf *mf)
+ DECLARE_INSTANCE_CHECKER(MPAMMSCMemState, MPAM_MSC_MEM_DEVICE,
+                          TYPE_MPAM_MSC_MEM);
+ 
++DECLARE_INSTANCE_CHECKER(MPAMMSCCacheState, MPAM_MSC_CACHE_DEVICE,
++                         TYPE_MPAM_MSC_CACHE);
++
+ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
+ {
+     MPAMMSCState *s = MPAM_MSC_DEVICE(opaque);
+@@ -450,12 +460,31 @@ static void mpam_msc_mem_realize(DeviceState *dev, Error **errp)
+     mpam_msc_state_init(s);
  }
  
- typedef struct MPAMMSCMemState {
-@@ -438,6 +444,17 @@ static uint64_t mpam_msc_read_reg(void *opaque, hwaddr offset, unsigned size)
-         g_assert_not_reached();
-     case A_MPAMCFG_PART_SEL:
-         return mpamf->cfg_part_sel;
-+    case A_MPAMCFG_INTPARTID: {
-+        /*
-+         * The map is only meaningful for resources that implement
-+         * narrowing; others read as zero.
-+         */
-+        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_PARTID_NRW)) {
-+            return 0;
-+        }
++static void mpam_msc_cache_realize(DeviceState *dev, Error **errp)
++{
++    MPAMMSCState *s = MPAM_MSC_DEVICE(dev);
 +
-+        return mpamf->cfg_intpartid[s->part_sel];
-+    }
-     case A_MPAMCFG_CMAX:
-         if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_CCAP_PART) ||
-             FIELD_EX32(mpamf->ccap_idr, MPAMF_CCAP_IDR, NO_CMAX)) {
-@@ -537,7 +554,9 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
- 
-     switch (offset) {
-     case A_MPAMCFG_PART_SEL: {
-+        uint32_t partid_sel = FIELD_EX32(value, MPAMCFG_PART_SEL, PARTID_SEL);
-         uint32_t ris;
-+        uint32_t limit;
- 
-         if (value & ~MPAMCFG_PART_SEL_WRITE_MASK) {
-             qemu_log_mask(LOG_UNIMP,
-@@ -559,13 +578,39 @@ static void mpam_msc_write_reg(void *opaque, hwaddr offset, uint64_t value,
-                           ris, s->num_ris);
-             return;
-         }
-+        /*
-+         * IHI 0099 7.2.1: the MSC does not check PARTID_SEL on write
-+         * (the first IMPLEMENTATION DEFINED behaviour); the selector
-+         * wraps into the supported PARTID space instead.
-+         */
-+        limit = FIELD_EX32(value, MPAMCFG_PART_SEL, INTERNAL) ?
-+                s->num_int_partid : s->num_partid;
-+
-+        s->part_sel = partid_sel % limit;
-         s->ris = ris;
--        s->part_sel = FIELD_EX32(value, MPAMCFG_PART_SEL, PARTID_SEL);
-         s->internal_part_sel = FIELD_EX32(value, MPAMCFG_PART_SEL, INTERNAL);
-         mpamf = &s->mpamf[s->ris];
-         mpamf->cfg_part_sel = value & MPAMCFG_PART_SEL_WRITE_MASK;
-         return;
-     }
-+    case A_MPAMCFG_INTPARTID:
-+    {
-+        uint32_t int_partid = FIELD_EX32(value, MPAMCFG_INTPARTID, INTPARTID);
-+
-+        if (value & ~MPAMCFG_INTPARTID_WRITE_MASK) {
-+            qemu_log_mask(LOG_UNIMP,
-+                          "MPAM: Unexpected write to INTPARTID Mask=%x Value=%lx\n",
-+                          MPAMCFG_INTPARTID_WRITE_MASK, value);
-+        }
-+        if (!FIELD_EX32(mpamf->idr, MPAMF_IDR, HAS_PARTID_NRW)) {
-+            qemu_log_mask(LOG_UNIMP,
-+                          "MPAM: Unexpected write to INTPARTID when !HAS_PARTID_NRW\n");
-+            return;
-+        }
-+
-+        mpamf->cfg_intpartid[s->part_sel] = int_partid;
++    mpam_msc_realize(dev, errp);
++    if (*errp) {
 +        return;
 +    }
-     case A_MPAMCFG_CMAX:
-     {
-         uint32_t wd = FIELD_EX32(mpamf->ccap_idr, MPAMF_CCAP_IDR, CMAX_WD);
-@@ -762,9 +807,39 @@ static void mpam_msc_state_init(MPAMMSCState *s)
- 
-     for (int i = 0; i < s->num_ris; i++) {
-         Mpamf *mpamf = &s->mpamf[i];
-+        uint32_t cmax_wd, cmax_mask;
- 
-         memset(mpamf->per_nrw_id, 0, sizeof(MpamfPerNrwId) * s->num_int_partid);
-         memset(mpamf->cfg_intpartid, 0, sizeof(uint32_t) * s->num_partid);
-+        /*
-+         * Until software programs the map, wrap each request PARTID onto an
-+         * internal PARTID so the narrowing indirection is always in range.
-+         */
-+        for (int p = 0; p < s->num_partid; p++) {
-+            mpamf->cfg_intpartid[p] = p % s->num_int_partid;
-+        }
-+        /*
-+         * per_nrw_id is indexed by INTERNAL PARTID: it has num_int_partid
-+         * entries, not num_partid.
-+         */
-+        cmax_wd = FIELD_EX32(mpamf->ccap_idr, MPAMF_CCAP_IDR, CMAX_WD);
-+        cmax_mask = cmax_wd ? mpam_fracwd_mask(cmax_wd) : 0;
 +
-+        for (int p = 0; p < s->num_int_partid; p++) {
-+            MpamfPerNrwId *cfg = &mpamf->per_nrw_id[p];
++    mpamf_init_common(s, s->num_ris > 1);
++    mpam_msc_state_init(s);
++}
 +
-+            /*
-+             * IHI 0099 Table 3-8: the default PARTID must be able to
-+             * access all resources after reset.  Apply the same values
-+             * to every internal PARTID so the model is deterministic.
-+             */
-+            cfg->cfg_cpbm[0] = (uint32_t)MAKE_64BIT_MASK(0, MPAM_CACHE_PART);
-+            cfg->cfg_cmax = cmax_mask;
-+            cfg->cfg_mbw_pbm[0] = (uint32_t)MAKE_64BIT_MASK(0, MPAM_MBW_PART);
-+            /* MAX/MIN are full bandwidth; HARDLIM stays 0. */
-+            cfg->cfg_mbw_max = R_MPAMCFG_MBW_MAX_MAX_MASK;
-+            cfg->cfg_mbw_min = R_MPAMCFG_MBW_MIN_MIN_MASK;
-+        }
-     }
+ static const Property mpam_msc_props[] = {
+     DEFINE_PROP_UINT8("num-ris", MPAMMSCState, num_ris, 1),
+     DEFINE_PROP_UINT32("num-partid", MPAMMSCState, num_partid, 1),
+     DEFINE_PROP_UINT32("num-int-partid", MPAMMSCState, num_int_partid, 0),
+ };
+ 
++static const Property mpam_msc_cache_props[] = {
++    DEFINE_PROP_UINT8("cache-level", MPAMMSCCacheState, cache_level, 1),
++    DEFINE_PROP_UINT8("cache-type", MPAMMSCCacheState, cache_type, 1),
++    DEFINE_PROP_UINT16("cpu", MPAMMSCCacheState, cpu, 2),
++};
++
+ static void mpam_msc_init(ObjectClass *klass, const void *data)
+ {
+     DeviceClass *dc = DEVICE_CLASS(klass);
+@@ -474,6 +503,14 @@ static void mpam_msc_mem_init(ObjectClass *klass, const void *data)
+     dc->realize = mpam_msc_mem_realize;
  }
  
++static void mpam_msc_cache_init(ObjectClass *klass, const void *data)
++{
++   DeviceClass *dc = DEVICE_CLASS(klass);
++
++   dc->realize = mpam_msc_cache_realize;
++   device_class_set_props(dc, mpam_msc_cache_props);
++}
++
+ static const TypeInfo mpam_msc_info = {
+     .name = TYPE_MPAM_MSC,
+     .parent = TYPE_SYS_BUS_DEVICE,
+@@ -488,9 +525,17 @@ static const TypeInfo mpam_msc_mem_info = {
+     .class_init = mpam_msc_mem_init
+ };
+ 
++static const TypeInfo mpam_msc_cache_info = {
++    .name = TYPE_MPAM_MSC_CACHE,
++    .parent = TYPE_MPAM_MSC,
++    .instance_size = sizeof(MPAMMSCCacheState),
++    .class_init = mpam_msc_cache_init
++};
++
+ static void mpam_register_types(void)
+ {
+     type_register_static(&mpam_msc_info);
+     type_register_static(&mpam_msc_mem_info);
++    type_register_static(&mpam_msc_cache_info);
+ }
+ type_init(mpam_register_types);
 -- 
 2.34.1
 
