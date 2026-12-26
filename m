@@ -1,50 +1,51 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA961606A31A
-	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:49:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8AB4606A31A
+	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:49:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=aRW81zv3
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=v3e1n4Tv
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhTz1-0005Mq-4o; Sat, 26 Dec 2026 10:46:59 -0500
+	id 1xhTzk-0006li-MZ; Sat, 26 Dec 2026 10:47:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTxu-0002o0-Ie; Sat, 26 Dec 2026 10:45:55 -0500
+ id 1xhTxu-0002nx-Ie; Sat, 26 Dec 2026 10:45:55 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTxq-0005MS-JT; Sat, 26 Dec 2026 10:45:49 -0500
+ id 1xhTxr-00046J-Sq; Sat, 26 Dec 2026 10:45:49 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1798299552; bh=rMUcHY+N64bYzi1gvZVxzQnm6SiO4j0+c/I506jahv0=;
+ t=1798299551; bh=hd9bPIVD/qX3Iz5SrgLtmeIXrJwkJXuYjGIH50594l8=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=aRW81zv3Dif6nfI97OQ2rAglxZIh7YJJVnDYwdDr7VXdA2y+XPl+au1PfB3ozMyXi
- n8heoWDqLm4owMRXt5KVyg8coo+ainoo1qAN0uuAzAeVrwuLs1TXRintgT1+gLH9fd
- BctVyOg9OUK4f0TU8efrM9c74hQNA2BqkEUllvoqUzLkvzFtp6exnOFJrDXXwxNOyq
- LOmeTfeUY8Z1HQfKYcJpB0FFwzzQo8u1zDljF0O/ZngcBUH7tfcpxg4WuTPXOB0Nmq
- 8ubAPigeNDvf9khUNP/s4rDZEdsxyePmDZFfjJE8WMY5YijOOyj1hZtvz0GHXILxJZ
- Dcxa1MEac0seQ==
+ b=v3e1n4TvSNI+CJVPJ55N++6omhsmrtNMguckcwdt4y79C033mVzHlTdaOakR1dF1T
+ x5mm8InRTDNK54b4C1EGv6pO5XEtRu0Xumd8FCiCVwB2UvICXrWrLQAVUbJAXfMG6B
+ hPrn1VTdM8FzH0IVfisY0Abp0THTcWbbydUuPD6B/IHN6RglI+szWBcoFGel1Edhb2
+ uPJssqTShU+giskHrfp/TSDLmnNTizSVs0RK1WuLPaCRcAkiKXzY9dbS4sRP/+tgC/
+ lrzp9Cb+eB2d6dgsPgNMLQ4JL+fVSz4qIuqIJ1yarbxJGo1W/4C/3HmAMyfqA1q58I
+ fb29WdEg5PeyQ==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id D23351F6411;
- Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id D61661F63CE;
+ Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id CFDE14802EC;
- Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id CE7164802BF;
+ Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 41E3E107B3D; Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
+ id CBAA0107AEF; Sat, 26 Dec 2026 18:39:10 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, Xudong Zhang <boxzxd@gmail.com>,
- Peter Maydell <peter.maydell@linaro.org>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-10.0.17 71/92] hw/intc/arm_gicv3: Don't let NS Group 1 NMI
- override higher-priority Secure interrupts
-Date: Sat, 26 Dec 2026 18:37:57 +0300
-Message-ID: <20261226153825.1140725-19-mjt@tls.msk.ru>
+Cc: qemu-stable@nongnu.org, Matt Turner <mattst88@gmail.com>,
+ Richard Henderson <richard.henderson@linaro.org>,
+ Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-11.1.5 77/97] target/alpha: Record masked exceptions in FPCR
+ for /S insns
+Date: Sat, 26 Dec 2026 18:38:25 +0300
+Message-ID: <20261226153849.1140905-21-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
-References: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
+In-Reply-To: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
+References: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -67,152 +68,68 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Xudong Zhang <boxzxd@gmail.com>
+From: Matt Turner <mattst88@gmail.com>
 
-When Two Security States are enabled (GICD_CTLR.DS == 0), a Non-secure
-Group 1 NMI has an effective priority of 0x80, which is lower priority
-than Secure Group 0 and Secure Group 1 interrupts with priority in
-0x00..0x7f.
+The trap qualifiers (/U, /V, /I) control whether an exception traps,
+but the hardware still records every exception in the FPCR status
+bits. Commit 471d493047 ("target-alpha: Set fpcr_exc_status even for
+disabled exceptions") made helper_fp_exc_raise follow this, but in
+helper_fp_exc_raise_s it only added a second "exc &= ~ignore" and left
+the mask in the initializer, so for insns with software completion the
+masked exceptions still never reached env->fpcr.
 
-Previously, icc_highest_active_prio() and icc_highest_active_group()
-returned early as soon as ICC_AP1R_EL1_NMI was set in GICV3_G1NS. If a
-Secure interrupt in 0x00..0x7f preempted an active Non-secure Group 1
-NMI, icc_highest_active_prio() wrongly reported 0x80 (breaking
-ICC_RPR_EL1 and preemption checks) and icc_highest_active_group()
-wrongly returned GICV3_G1NS (causing Secure EOI writes to be ignored
-or to drop the wrong active interrupt).
+Code built with gcc -mieee uses insns without /I (e.g. ADDT/SU,
+DIVT/SUD), so FE_INEXACT was never set. Many of glibc's math tests
+fail because of that, and the narrowing functions such as f32addf64
+return results 1ulp off because their round-to-odd step depends on
+inexact.
 
-In both functions, when GICD_CTLR.DS == 0 and a Non-secure Group 1 NMI
-is active, continue scanning the APR registers so any active Secure
-interrupt with priority < 0x80 takes precedence over the 0x80 NMI,
-while keeping the NMI higher priority than non-NMI interrupts at
-priority >= 0x80 (including ties at 0x80).
+Record all exceptions first and only then apply the ignore mask, as
+helper_fp_exc_raise does. Which exceptions trap is unchanged.
 
+The float_convd and float_convs reference files were generated from
+QEMU before this fix and encode the missing inexact, for example
+reporting OK for conversions that round. Regenerate them. Apart from
+overflowing conversions to an integer, which the next patch fixes, they
+now match an AlphaServer ES47 (EV7) running Linux 7.4-rc1.
+
+Fixes: 471d4930470a ("target-alpha: Set fpcr_exc_status even for disabled exceptions")
 Cc: qemu-stable@nongnu.org
-Fixes: 28cca59c469b ("hw/intc/arm_gicv3: Add NMI handling CPU interface registers")
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5102
-Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
-Message-id: 20261217163247.393488-1-boxzxd@gmail.com
-Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
-Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
-(cherry picked from commit 8bd04290e0fd58dc8b59b51589fa8264172b9c82)
+Reviewed-by: Richard Henderson <richard.henderson@linaro.org>
+Signed-off-by: Matt Turner <mattst88@gmail.com>
+Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
+Message-ID: <20261215-alpha-fpcr-status-s-v7-1-9724d5f78f6c@gmail.com>
+(cherry picked from commit d871bfbf125569da7902215094ae4687500b7343)
+(Mjt: omit changes in tests/tcg/alpha/float_convd.ref tests/tcg/alpha/float_convs.ref
+ which are not present in 11.1)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/hw/intc/arm_gicv3_cpuif.c b/hw/intc/arm_gicv3_cpuif.c
-index 56419a13ff5..fca0cdf02ae 100644
---- a/hw/intc/arm_gicv3_cpuif.c
-+++ b/hw/intc/arm_gicv3_cpuif.c
-@@ -914,21 +914,28 @@ static int icc_highest_active_prio(GICv3CPUState *cs)
-      * in the Active Priority Registers.
-      */
-     int i;
-+    int prio = 0xff;
- 
-     if (cs->nmi_support) {
+diff --git a/target/alpha/fpu_helper.c b/target/alpha/fpu_helper.c
+index 5b7e4bd5eb9..67a550ead8e 100644
+--- a/target/alpha/fpu_helper.c
++++ b/target/alpha/fpu_helper.c
+@@ -86,9 +86,12 @@ void helper_fp_exc_raise(CPUAlphaState *env, uint32_t ignore, uint32_t regno)
+ /* Raise exceptions for ieee fp insns with software completion.  */
+ void helper_fp_exc_raise_s(CPUAlphaState *env, uint32_t ignore, uint32_t regno)
+ {
+-    uint32_t exc = env->error_code & ~ignore;
++    uint32_t exc = env->error_code;
++
++    /* The qualifiers suppress traps, not the recording of exceptions. */
++    env->fpcr |= exc;
++    exc &= ~ignore;
+     if (exc) {
+-        env->fpcr |= exc;
+         exc &= env->fpcr_exc_enable;
          /*
--         * If an NMI is active this takes precedence over anything else
--         * for priority purposes; the NMI bit is only in the AP1R0 bit.
--         * We return here the effective priority of the NMI, which is
--         * either 0x0 or 0x80. Callers will need to check NMI again for
--         * purposes of either setting the RPR register bits or for
--         * prioritization of NMI vs non-NMI.
-+         * If an NMI is active its effective priority is 0x0 for Secure
-+         * Group 1 (or Non-secure Group 1 when GICD_CTLR.DS == 1) and
-+         * 0x80 for Non-secure Group 1 when GICD_CTLR.DS == 0; the NMI
-+         * bit is only in the AP1R0 register. In the DS == 0 Non-secure
-+         * Group 1 case, a Secure interrupt with priority < 0x80 can
-+         * preempt the NMI, so we must still check the APRs. Callers
-+         * will need to check NMI again for purposes of either setting
-+         * the RPR register bits or for prioritization of NMI vs
-+         * non-NMI.
-          */
-         if (cs->icc_apr[GICV3_G1][0] & ICC_AP1R_EL1_NMI) {
-             return 0;
-         }
-         if (cs->icc_apr[GICV3_G1NS][0] & ICC_AP1R_EL1_NMI) {
--            return (cs->gic->gicd_ctlr & GICD_CTLR_DS) ? 0 : 0x80;
-+            if (cs->gic->gicd_ctlr & GICD_CTLR_DS) {
-+                return 0;
-+            }
-+            prio = 0x80;
-         }
-     }
- 
-@@ -939,10 +946,10 @@ static int icc_highest_active_prio(GICv3CPUState *cs)
-         if (!apr) {
-             continue;
-         }
--        return (i * 32 + ctz32(apr)) << (icc_min_bpr(cs) + 1);
-+        return MIN(prio, (i * 32 + ctz32(apr)) << (icc_min_bpr(cs) + 1));
-     }
--    /* No current active interrupts: return idle priority */
--    return 0xff;
-+    /* No current active non-NMI interrupts: return NMI or idle priority */
-+    return prio;
- }
- 
- static uint32_t icc_gprio_mask(GICv3CPUState *cs, int group)
-@@ -1403,13 +1410,17 @@ static int icc_highest_active_group(GICv3CPUState *cs)
-      * we're in UNPREDICTABLE territory.)
-      */
-     int i;
-+    bool ns_nmi_active = false;
- 
-     if (cs->nmi_support) {
-         if (cs->icc_apr[GICV3_G1][0] & ICC_AP1R_EL1_NMI) {
-             return GICV3_G1;
-         }
-         if (cs->icc_apr[GICV3_G1NS][0] & ICC_AP1R_EL1_NMI) {
--            return GICV3_G1NS;
-+            if (cs->gic->gicd_ctlr & GICD_CTLR_DS) {
-+                return GICV3_G1NS;
-+            }
-+            ns_nmi_active = true;
-         }
-     }
- 
-@@ -1417,6 +1428,16 @@ static int icc_highest_active_group(GICv3CPUState *cs)
-         int g0ctz = ctz32(cs->icc_apr[GICV3_G0][i]);
-         int g1ctz = ctz32(cs->icc_apr[GICV3_G1][i]);
-         int g1nsctz = ctz32(cs->icc_apr[GICV3_G1NS][i]);
-+        int minctz = MIN(g0ctz, MIN(g1ctz, g1nsctz));
-+
-+        if (minctz == 32) {
-+            continue;
-+        }
-+
-+        if (ns_nmi_active &&
-+            ((i * 32 + minctz) << (icc_min_bpr(cs) + 1)) >= 0x80) {
-+            return GICV3_G1NS;
-+        }
- 
-         if (g1nsctz < g0ctz && g1nsctz < g1ctz) {
-             return GICV3_G1NS;
-@@ -1424,10 +1445,13 @@ static int icc_highest_active_group(GICv3CPUState *cs)
-         if (g1ctz < g0ctz) {
-             return GICV3_G1;
-         }
--        if (g0ctz < 32) {
--            return GICV3_G0;
--        }
-+        return GICV3_G0;
-+    }
-+
-+    if (ns_nmi_active) {
-+        return GICV3_G1NS;
-     }
-+
-     /* No set active bits? UNPREDICTABLE; return -1 so the caller
-      * ignores the spurious EOI attempt.
-      */
+          * In system mode, the software handler gets invoked
 -- 
 2.47.3
 
