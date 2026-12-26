@@ -1,48 +1,47 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8AB4606A31A
-	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:49:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74E85606A31A
+	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:49:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=v3e1n4Tv
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=K0xypg9N
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhTzk-0006li-MZ; Sat, 26 Dec 2026 10:47:45 -0500
+	id 1xhTyz-0005Cy-26; Sat, 26 Dec 2026 10:46:57 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTxu-0002nx-Ie; Sat, 26 Dec 2026 10:45:55 -0500
+ id 1xhTyk-0004Bk-3J; Sat, 26 Dec 2026 10:46:44 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTxr-00046J-Sq; Sat, 26 Dec 2026 10:45:49 -0500
+ id 1xhTyi-00029N-8i; Sat, 26 Dec 2026 10:46:41 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1798299551; bh=hd9bPIVD/qX3Iz5SrgLtmeIXrJwkJXuYjGIH50594l8=;
+ t=1798299550; bh=cvJ7wTb5/Ag2Jn/MeZ6uCnm/5BpFlncprDwB5ApH1bQ=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=v3e1n4TvSNI+CJVPJ55N++6omhsmrtNMguckcwdt4y79C033mVzHlTdaOakR1dF1T
- x5mm8InRTDNK54b4C1EGv6pO5XEtRu0Xumd8FCiCVwB2UvICXrWrLQAVUbJAXfMG6B
- hPrn1VTdM8FzH0IVfisY0Abp0THTcWbbydUuPD6B/IHN6RglI+szWBcoFGel1Edhb2
- uPJssqTShU+giskHrfp/TSDLmnNTizSVs0RK1WuLPaCRcAkiKXzY9dbS4sRP/+tgC/
- lrzp9Cb+eB2d6dgsPgNMLQ4JL+fVSz4qIuqIJ1yarbxJGo1W/4C/3HmAMyfqA1q58I
- fb29WdEg5PeyQ==
+ b=K0xypg9NiUgdb/EF3xakwkWDrOnTnjinLoBF/lCrfmvnANVp3qiSHRiIbBfmmPCO3
+ 95GhX/fSQcg4Q42QkNUrodZa68In3ZkxLr87QeoJseIJPPLYWa18rkJ+CEA3bSbguC
+ QkgMWxG4nRzXOjfqUq1pbefn4Ccmf8mDiGgbNDbTuoBq+Wf8QmA5FBF1sYm+2UK/R2
+ X10pr8xgN1c1z3auro3Ryk5Ce/GmKnVnQLv0teahRwUuyZhflgm/k7M/0CgwBZcPWT
+ Nbp1rdN9BuDHZ5sA7rp2tqgmnI4X/x+48wCBQbeP3sjR9ILRbz0vyV0Q9OIYVGUGZK
+ y2uyUme357+ng==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id D61661F63CE;
- Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id BAAEA1F63AF;
+ Sat, 26 Dec 2026 18:39:10 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id CE7164802BF;
- Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id 94C084802AB;
+ Sat, 26 Dec 2026 18:39:10 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id CBAA0107AEF; Sat, 26 Dec 2026 18:39:10 +0300 (MSK)
+ id 8F47A107AC7; Sat, 26 Dec 2026 18:39:10 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, Matt Turner <mattst88@gmail.com>,
- Richard Henderson <richard.henderson@linaro.org>,
- Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 77/97] target/alpha: Record masked exceptions in FPCR
- for /S insns
-Date: Sat, 26 Dec 2026 18:38:25 +0300
-Message-ID: <20261226153849.1140905-21-mjt@tls.msk.ru>
+Cc: qemu-stable@nongnu.org, Richard Henderson <richard.henderson@linaro.org>,
+ Peter Maydell <peter.maydell@linaro.org>, Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-11.1.5 57/97] target/arm: Clear elements of vertical element
+ load first
+Date: Sat, 26 Dec 2026 18:38:05 +0300
+Message-ID: <20261226153849.1140905-1-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
 References: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
@@ -68,68 +67,63 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Matt Turner <mattst88@gmail.com>
+From: Richard Henderson <richard.henderson@linaro.org>
 
-The trap qualifiers (/U, /V, /I) control whether an exception traps,
-but the hardware still records every exception in the FPCR status
-bits. Commit 471d493047 ("target-alpha: Set fpcr_exc_status even for
-disabled exceptions") made helper_fp_exc_raise follow this, but in
-helper_fp_exc_raise_s it only added a second "exc &= ~ignore" and left
-the mask in the initializer, so for insns with software completion the
-masked exceptions still never reached env->fpcr.
+Mirror what we do for horizontal loads and clear the lot first,
+filling the active elements afterward.  Fixes the clearing of
+the tail inactive elements.
 
-Code built with gcc -mieee uses insns without /I (e.g. ADDT/SU,
-DIVT/SUD), so FE_INEXACT was never set. Many of glibc's math tests
-fail because of that, and the narrowing functions such as f32addf64
-return results 1ulp off because their round-to-odd step depends on
-inexact.
-
-Record all exceptions first and only then apply the ignore mask, as
-helper_fp_exc_raise does. Which exceptions trap is unchanged.
-
-The float_convd and float_convs reference files were generated from
-QEMU before this fix and encode the missing inexact, for example
-reporting OK for conversions that round. Regenerate them. Apart from
-overflowing conversions to an integer, which the next patch fixes, they
-now match an AlphaServer ES47 (EV7) running Linux 7.4-rc1.
-
-Fixes: 471d4930470a ("target-alpha: Set fpcr_exc_status even for disabled exceptions")
 Cc: qemu-stable@nongnu.org
-Reviewed-by: Richard Henderson <richard.henderson@linaro.org>
-Signed-off-by: Matt Turner <mattst88@gmail.com>
+Fixes: 7390e0e9ab8 ("target/arm: Implement SME LD1, ST1")
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5053
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
-Message-ID: <20261215-alpha-fpcr-status-s-v7-1-9724d5f78f6c@gmail.com>
-(cherry picked from commit d871bfbf125569da7902215094ae4687500b7343)
-(Mjt: omit changes in tests/tcg/alpha/float_convd.ref tests/tcg/alpha/float_convs.ref
- which are not present in 11.1)
+Message-id: 20261203181029.239590-1-richard.henderson@linaro.org
+Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
+Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
+(cherry picked from commit d0dd2d6bdf545bacd8527e54d6c5a76b102572d8)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/target/alpha/fpu_helper.c b/target/alpha/fpu_helper.c
-index 5b7e4bd5eb9..67a550ead8e 100644
---- a/target/alpha/fpu_helper.c
-+++ b/target/alpha/fpu_helper.c
-@@ -86,9 +86,12 @@ void helper_fp_exc_raise(CPUAlphaState *env, uint32_t ignore, uint32_t regno)
- /* Raise exceptions for ieee fp insns with software completion.  */
- void helper_fp_exc_raise_s(CPUAlphaState *env, uint32_t ignore, uint32_t regno)
- {
--    uint32_t exc = env->error_code & ~ignore;
-+    uint32_t exc = env->error_code;
-+
-+    /* The qualifiers suppress traps, not the recording of exceptions. */
-+    env->fpcr |= exc;
-+    exc &= ~ignore;
-     if (exc) {
--        env->fpcr |= exc;
-         exc &= env->fpcr_exc_enable;
-         /*
-          * In system mode, the software handler gets invoked
+diff --git a/target/arm/tcg/sme_helper.c b/target/arm/tcg/sme_helper.c
+index 23bb816b6ab..d426b09d792 100644
+--- a/target/arm/tcg/sme_helper.c
++++ b/target/arm/tcg/sme_helper.c
+@@ -577,8 +577,8 @@ void sme_ld1(CPUARMState *env, void *za, uint64_t *vg,
+ 
+     if (!vertical) {
+         memset(za, 0, reg_max);
+-    } else if (reg_off) {
+-        clr_fn(za, 0, reg_off);
++    } else {
++        clr_fn(za, 0, reg_max);
+     }
+ 
+     set_helper_retaddr(ra);
+@@ -588,8 +588,6 @@ void sme_ld1(CPUARMState *env, void *za, uint64_t *vg,
+         do {
+             if ((pg >> (reg_off & 63)) & 1) {
+                 host_fn(za, reg_off, host + reg_off);
+-            } else if (vertical) {
+-                clr_fn(za, reg_off, esize);
+             }
+             reg_off += esize;
+         } while (reg_off <= reg_last && (reg_off & 63));
+@@ -618,8 +616,6 @@ void sme_ld1(CPUARMState *env, void *za, uint64_t *vg,
+             do {
+                 if ((pg >> (reg_off & 63)) & 1) {
+                     host_fn(za, reg_off, host + reg_off);
+-                } else if (vertical) {
+-                    clr_fn(za, reg_off, esize);
+                 }
+                 reg_off += esize;
+             } while (reg_off & 63);
 -- 
 2.47.3
 
