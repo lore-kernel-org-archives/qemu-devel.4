@@ -1,52 +1,53 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C50A0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D766D606A31F
 	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:50:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=kPo8twf5
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=ifctEaNR
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhTyy-00057o-FU; Sat, 26 Dec 2026 10:46:56 -0500
+	id 1xhTzw-0006tV-9A; Sat, 26 Dec 2026 10:47:59 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTxp-0002hS-2x; Sat, 26 Dec 2026 10:45:46 -0500
+ id 1xhTz7-0005lG-BH; Sat, 26 Dec 2026 10:47:05 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTxn-0003n5-9p; Sat, 26 Dec 2026 10:45:44 -0500
+ id 1xhTz5-0002Ov-HK; Sat, 26 Dec 2026 10:47:05 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1798299552; bh=zlGKc2eeq8b9S6NBIv8ELlAZZ+9TQOT8JwOa5r3oKow=;
+ t=1798299552; bh=jdCx9d41g27NBotaPLZtE9y+75ZudrwZQk+XpeabJYY=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=kPo8twf5XUpyxpCwkhzfEXaFb3sjaGmmtUUmolMmTjaRTVMf2v8lIEtc5NAz+EY7w
- jcI8sxQB2m+LJv1NM2Vb+5wLR4l03v8AIFu8ngnNBUfrOF9xoolKnG/z1Zp6lJy1TD
- 6TkcldjMZ32CeySf0/uZxj7H96a6fGF0ssMxIM4LarfQAc51ohhXtSt8mnjdV82H8q
- MPqJxG49cRxTTlSG3YeDxsrMM0x38MgncTANCQGQo3bE9TZPSLf/HvOc2WQr5NltE+
- iJvHWfX7mc5B4Mu//XhSAKLR5oTXth+mg3q2WNirmosnM9TbmrkqNAFbLQZrTFewE8
- oHXar4Nqm+23g==
+ b=ifctEaNRYctBms2dgr701Y+i5qJkJ9ZX7HUXi/LkXeuVE7CJyDaQEjcE+qrhCGEOU
+ WxephODpSH++l670HVYvY1JWNOeWT7KfgJNDR+PllBTDPdO8amsrtEjIqyThCmQLaf
+ KhlKYV9tECDMneHUDRMAT938vVSaGeg+ZcOdDxAYn9RWWxdZaKQY3nSDrqcXR96NEF
+ Lv4o8L6lS8fhim2qhRG8wlR5X8Kq76x0DgqycNjcK3zByQ4osffNkNGaih4tVIBvMD
+ ciCURF59WGIZsqCLoIFGTULvpRzra8H2KzLRI2cJ8vDTBXl2/5cMvCZTMx103HxlZl
+ YNB2yZVozOGlQ==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id F365A1F641F;
+ by isrv.corpit.ru (Postfix) with ESMTP id 9C0301F63FE;
  Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id F06734802F3;
+ by tsrv.corpit.ru (Postfix) with ESMTP id 983174802E0;
  Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 5839A107B4B; Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
+ id 1D37D107B25; Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, TAKANO Mitsuhiro <takano32@gmail.com>,
- Helge Deller <deller@gmx.de>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-10.0.17 78/92] linux-user: report EFAULT for a NULL
- sysinfo/getitimer buffer
-Date: Sat, 26 Dec 2026 18:38:04 +0300
-Message-ID: <20261226153825.1140725-26-mjt@tls.msk.ru>
+Cc: qemu-stable@nongnu.org, Xudong Zhang <boxzxd@gmail.com>,
+ Peter Maydell <peter.maydell@linaro.org>, Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-10.0.17 59/92] hw/intc/arm_gicv3: enforce Non-secure WI on
+ GICD_INMIR and GICR_INMIR0
+Date: Sat, 26 Dec 2026 18:37:45 +0300
+Message-ID: <20261226153825.1140725-7-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
 References: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
  helo=isrv.corpit.ru
@@ -67,104 +68,71 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: TAKANO Mitsuhiro <takano32@gmail.com>
+From: Xudong Zhang <boxzxd@gmail.com>
 
-Both handlers skip the copy-out when the guest pointer is zero and return
-success, so a caller that forgets the buffer gets an uninitialised result
-instead of the EFAULT the kernel reports for a NULL address.
+When GICD_CTLR.DS == 0, Non-secure writes to GICD_INMIR<n> and GICR_INMIR0
+cleared Secure Group 0 / Secure Group 1 NMI bits instead of treating them as
+WI. Mask Non-secure writes by Group 1 Non-secure bits per Arm IHI 0069H.b
+§12.9.18 and §12.11.17.
 
-Copy unconditionally: a NULL pointer then fails in lock_user_struct() and
-in copy_to_user_timeval() like any other unusable address.
-
-Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
-Signed-off-by: Helge Deller <deller@gmx.de>
-(cherry picked from commit fadeabfa77834f7f0e5150bea30c6f0e52dc2b5f)
+Cc: qemu-stable@nongnu.org
+Fixes: 44ed1e4b9a4d ("hw/intc/arm_gicv3: Implement GICD_INMIR")
+Fixes: 7c79d98d2e4d ("hw/intc/arm_gicv3_redist: Implement GICR_INMIR0")
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5094
+Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
+Message-id: 20261203111104.3402089-1-boxzxd@gmail.com
+Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
+Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
+(cherry picked from commit 49c20bb1d9113029c57b8b7924425ed79e0616d4)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/linux-user/syscall.c b/linux-user/syscall.c
-index e0e3ff441ac..ed98a91577d 100644
---- a/linux-user/syscall.c
-+++ b/linux-user/syscall.c
-@@ -11404,7 +11404,7 @@ static abi_long do_syscall1(CPUArchState *cpu_env, int num, abi_long arg1,
-             struct itimerval value;
+diff --git a/hw/intc/arm_gicv3_dist.c b/hw/intc/arm_gicv3_dist.c
+index d8207acb22c..1e79bc3d414 100644
+--- a/hw/intc/arm_gicv3_dist.c
++++ b/hw/intc/arm_gicv3_dist.c
+@@ -103,12 +103,15 @@ static void gicd_write_bitmap_reg(GICv3State *s, MemTxAttrs attrs,
+      * of its group.
+      */
+     int irq = offset * 8;
++    uint32_t mask;
++    uint32_t *ptr;
  
-             ret = get_errno(getitimer(arg1, &value));
--            if (!is_error(ret) && arg2) {
-+            if (!is_error(ret)) {
-                 if (copy_to_user_timeval(arg2,
-                                          &value.it_interval)
-                     || copy_to_user_timeval(arg2 + sizeof(struct target_timeval),
-@@ -11519,7 +11519,7 @@ static abi_long do_syscall1(CPUArchState *cpu_env, int num, abi_long arg1,
-             struct target_sysinfo *target_value;
-             struct sysinfo value;
-             ret = get_errno(sysinfo(&value));
--            if (!is_error(ret) && arg1)
-+            if (!is_error(ret))
-             {
-                 if (!lock_user_struct(VERIFY_WRITE, target_value, arg1, 0))
-                     return -TARGET_EFAULT;
-diff --git a/tests/tcg/multiarch/linux/linux-null-buffer.c b/tests/tcg/multiarch/linux/linux-null-buffer.c
-index 6246e477070..b099803c574 100644
---- a/tests/tcg/multiarch/linux/linux-null-buffer.c
-+++ b/tests/tcg/multiarch/linux/linux-null-buffer.c
-@@ -1,6 +1,15 @@
- /*
-- * A zero-length getrandom() needs no valid buffer: the kernel never looks at
-- * the pointer, so getrandom(NULL, 0, 0) succeeds.
-+ * Degenerate buffer pointers must behave like they do in the kernel.
-+ *
-+ * A zero-length getrandom() needs no valid buffer: the pointer is never
-+ * used, so getrandom(NULL, 0, 0) succeeds.  A required output buffer, on
-+ * the other hand, must not be silently skipped: sysinfo() and getitimer()
-+ * have to report EFAULT for a NULL pointer.
-+ *
-+ * The NULL cases go through syscall() rather than the libc wrappers: on
-+ * 32-bit x86, for example, getitimer() hands the kernel a local structure
-+ * and copies the result out itself, so it would follow the NULL pointer
-+ * before the kernel's answer could be seen.
-  *
-  * SPDX-License-Identifier: GPL-2.0-or-later
-  */
-@@ -9,11 +18,31 @@
- #include <errno.h>
- #include <stdlib.h>
- #include <sys/random.h>
-+#include <sys/syscall.h>
-+#include <sys/sysinfo.h>
-+#include <sys/time.h>
-+#include <unistd.h>
- 
- int main(void)
- {
-+    char buf[8];
-+    struct itimerval it;
-+    struct sysinfo si;
-+
-+    /* A zero-length request is not rejected for a NULL buffer. */
-     errno = 0;
--    assert(getrandom(NULL, 0, 0) == 0);
-+    assert(syscall(SYS_getrandom, NULL, 0, 0) == 0);
-+
-+    /* A NULL output pointer is reported, not silently skipped. */
-+    errno = 0;
-+    assert(syscall(SYS_sysinfo, NULL) == -1 && errno == EFAULT);
-+    errno = 0;
-+    assert(syscall(SYS_getitimer, ITIMER_REAL, NULL) == -1 && errno == EFAULT);
-+
-+    /* The ordinary calls still work. */
-+    assert(getrandom(buf, sizeof(buf), 0) == sizeof(buf));
-+    assert(sysinfo(&si) == 0);
-+    assert(getitimer(ITIMER_REAL, &it) == 0);
- 
-     return EXIT_SUCCESS;
+     if (irq < GIC_INTERNAL || irq >= s->num_irq) {
+         return;
+     }
+-    val &= mask_group_and_nsacr(s, attrs, maskfn, irq);
+-    *gic_bmp_ptr32(bmp, irq) = val;
++    mask = mask_group_and_nsacr(s, attrs, maskfn, irq);
++    ptr = gic_bmp_ptr32(bmp, irq);
++    *ptr = (*ptr & ~mask) | (val & mask);
+     gicv3_update(s, irq, 32);
  }
+ 
+diff --git a/hw/intc/arm_gicv3_redist.c b/hw/intc/arm_gicv3_redist.c
+index 90b238fac0b..a35d4362dae 100644
+--- a/hw/intc/arm_gicv3_redist.c
++++ b/hw/intc/arm_gicv3_redist.c
+@@ -38,9 +38,9 @@ static int gicr_ns_access(GICv3CPUState *cs, int irq)
+ static void gicr_write_bitmap_reg(GICv3CPUState *cs, MemTxAttrs attrs,
+                                   uint32_t *reg, uint32_t val)
+ {
+-    /* Helper routine to implement writing to a "set" register */
+-    val &= mask_group(cs, attrs);
+-    *reg = val;
++    /* Helper routine to implement writing to a read/write bitmap register */
++    uint32_t mask = mask_group(cs, attrs);
++    *reg = (*reg & ~mask) | (val & mask);
+     gicv3_redist_update(cs);
+ }
+ 
 -- 
 2.47.3
 
