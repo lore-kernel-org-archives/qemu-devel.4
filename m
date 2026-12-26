@@ -1,46 +1,49 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A040A606A329
-	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:41:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71AAC606A31F
+	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:41:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=aVsWKAWe
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=LKzgJ/5B
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhTsw-0000xo-HA; Sat, 26 Dec 2026 10:40:42 -0500
+	id 1xhTt0-0000zd-D2; Sat, 26 Dec 2026 10:40:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTst-0000vo-D4; Sat, 26 Dec 2026 10:40:39 -0500
+ id 1xhTsx-0000yP-Fv; Sat, 26 Dec 2026 10:40:43 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTsr-0001CO-AO; Sat, 26 Dec 2026 10:40:39 -0500
+ id 1xhTsv-0001VY-5d; Sat, 26 Dec 2026 10:40:43 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1798299552; bh=RTKk3AXn5/qNtU0zPr5tKIxU2fqfUAK9FnasdD3xHPI=;
+ t=1798299552; bh=ozPtyw2Q/FNV2ydWS4aur9h11gzvN0/wOjtX8FRuydQ=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=aVsWKAWeSanLjYut3alny6OUPgGCW14SHBELgX+Dw8sAojR4ltwdEUhsjz+FqdvqJ
- uwIgE6+81LKvKvIYdJorQEK0eNmCNram/02FgqbHxE7nAWJ9NGj4MQWhiWd6wZtCGj
- VvgH0xtrSjBONsF4aIxVsM99DrqgLlmwT2ioiW04KIzX7v6vHrpQ465PhCNxDPrCnK
- 7tB1Pjfh4LKH/P0AcusAI95lhgbvq044iUEYPOgDUHxeqCaZ9QMhW1CGymP8RtGQvt
- ex/Y4X7vFeiNC5YfYovblUILDEzWuUDpBewvLCTkUybl7nK+YVBhF1mmm6A/qAyQOG
- NYsZGzRunYb/w==
+ b=LKzgJ/5B3GJLltvAtLz6pU15mbJYZGnaq7M+ZdqCWGw6QziREKdysZk4O6Zwg02S3
+ 98ixokZs51GkrfOrIW5LKZLcghsdVwLsxjj5NffEttEwyWIU0i0DMeEhMVcIutsder
+ 5HDkLeCNxllWFKFZPQfQHdHymX/K5ETlR9lqvi6mcy5ED5hB0i7qQdE4xQG8T9WdMh
+ bMVPClvWvXKjD+WTm480RBpV/dXZhDEHKJIUQjqH1ZUgV6KUyrCFBxKmchrUEZlPJf
+ EgzUgdrbc9xO83dHqAV0HquBlJD4BRnH1x3XVwOGKD1y99uV8h/Ki/sA15tAQ+7dse
+ C0f85Inq8/mzQ==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id ACCDF1F6406;
+ by isrv.corpit.ru (Postfix) with ESMTP id B6CE31F6408;
  Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id AA5A44802E4;
+ by tsrv.corpit.ru (Postfix) with ESMTP id B44FA4802E6;
  Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 29B1C107B2D; Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
+ id 300AA107B31; Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, Ilya Leoshkevich <iii@linux.ibm.com>,
- Thomas Huth <thuth@redhat.com>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-10.0.17 63/92] target/s390x: Fix infinite loop during replay
-Date: Sat, 26 Dec 2026 18:37:49 +0300
-Message-ID: <20261226153825.1140725-11-mjt@tls.msk.ru>
+Cc: qemu-stable@nongnu.org, Peter Maydell <peter.maydell@linaro.org>,
+ Thomas Huth <thuth@redhat.com>,
+ Manos Pitsidianakis <manos.pitsidianakis@linaro.org>,
+ Michael S. Tsirkin <mst@redhat.com>, Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-10.0.17 65/92] util/qemu-timer: Add MemReentrancyGuard to
+ timer_{init, new}_full()
+Date: Sat, 26 Dec 2026 18:37:51 +0300
+Message-ID: <20261226153825.1140725-13-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
 References: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
@@ -73,180 +76,227 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ilya Leoshkevich <iii@linux.ibm.com>
+From: Peter Maydell <peter.maydell@linaro.org>
 
-Replaying even trivial s390x kernels hangs, because:
+Add a MemReentrancyGuard parameter to timer_init_full() and
+timer_new_full(), so callers can specify a guard if they want to.
+Since there are not many direct callers of these two "full" functions
+we add the parameter here rather than having a new function
+timer_init_full_guarded().
 
-- cpu_post_load() fires the TOD timer immediately.
+In a following commit we'll add _guarded() versions of some of the
+simpler timer initialization functions, which are what most callers
+will probably prefer over timer_init_full().
 
-- s390_tod_load() schedules work for firing the TOD timer.
-
-- If rr loop sees work and then timer, we get one timer expiration.
-
-- If rr loop sees timer and then work, we get two timer expirations.
-
-- Record and replay may diverge due to this race.
-
-- In this particular case divergence makes replay loop spin: it sees that
-  TOD timer has expired, but cannot invoke its callback, because there
-  is no recorded CHECKPOINT_CLOCK_VIRTUAL.
-
-- The order in which rr loop sees work and timer depends on whether
-  and when rr loop wakes up during load_snapshot().
-
-- rr loop may wake up after the main thread kicks the CPU and drops
-  the BQL, which may happen if it calls, e.g., qemu_cond_wait_bql().
-
-Firing TOD timer twice is duplicate work, but it was introduced
-intentionally in commit 7c12f710bad6 ("s390x/tcg: rearm the CKC timer
-during migration") in order to avoid dependency on migration order.
-
-The key culprits here are timers that are armed ready expired. They
-break the ordering between timers and CPU work, because they are not
-constrained by instruction execution, thus introducing non-determinism
-and record-replay divergence.
-
-Fix by converting such timer callbacks to CPU work. Also add TOD clock
-updates to the save path, mirroring the load path, in order to have the
-same CHECKPOINT_CLOCK_VIRTUAL during recording and replaying.
-
-Link: https://lore.kernel.org/qemu-devel/20251128133949.181828-1-thuth@redhat.com/
-Signed-off-by: Ilya Leoshkevich <iii@linux.ibm.com>
-Tested-by: Thomas Huth <thuth@redhat.com>
-Message-ID: <20251201215514.1751994-1-iii@linux.ibm.com>
-[thuth: Add SPDX license identifiers to the new stubs files]
-Signed-off-by: Thomas Huth <thuth@redhat.com>
-(cherry picked from commit f098c32db4875bd2c226dd2e8786a9562494214f)
+Cc: qemu-stable@nongnu.org
+Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
+Reviewed-by: Thomas Huth <thuth@redhat.com>
+Reviewed-by: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
+Acked-by: Michael S. Tsirkin <mst@redhat.com>
+Message-id: 20261215190627.3850482-4-peter.maydell@linaro.org
+Message-id: 20261204131946.2175006-4-peter.maydell@linaro.org
+(cherry picked from commit 967aea5313cb5a8409967da0e3734bf7a1829157)
+(Mjt: context fixup in rust/qemu-api/src/timer.rs)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/hw/s390x/tod.c b/hw/s390x/tod.c
-index 6afbb23fc7e..7e2f0f7a601 100644
---- a/hw/s390x/tod.c
-+++ b/hw/s390x/tod.c
-@@ -72,6 +72,11 @@ static void s390_tod_save(QEMUFile *f, void *opaque)
-     qemu_put_byte(f, S390_TOD_CLOCK_VALUE_PRESENT);
-     qemu_put_byte(f, tod.high);
-     qemu_put_be64(f, tod.low);
-+
-+    tdc->set(td, &tod, &err);
-+    if (err) {
-+        warn_report_err(err);
-+    }
+diff --git a/include/block/aio.h b/include/block/aio.h
+index 99ff48420b1..9dddf1db7ec 100644
+--- a/include/block/aio.h
++++ b/include/block/aio.h
+@@ -540,7 +540,7 @@ static inline QEMUTimer *aio_timer_new_with_attrs(AioContext *ctx,
+                                                   int scale, int attributes,
+                                                   QEMUTimerCB *cb, void *opaque)
+ {
+-    return timer_new_full(&ctx->tlg, type, scale, attributes, cb, opaque);
++    return timer_new_full(&ctx->tlg, type, scale, attributes, cb, opaque, NULL);
  }
  
- static int s390_tod_load(QEMUFile *f, void *opaque, int version_id)
-diff --git a/stubs/async-run-on-cpu.c b/stubs/async-run-on-cpu.c
-new file mode 100644
-index 00000000000..b8975bf5a8a
---- /dev/null
-+++ b/stubs/async-run-on-cpu.c
-@@ -0,0 +1,11 @@
-+/*
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+#include "qemu/osdep.h"
-+#include "hw/core/cpu.h"
-+
-+void async_run_on_cpu(CPUState *cpu, run_on_cpu_func func, run_on_cpu_data data)
-+{
-+    abort();
-+}
-diff --git a/stubs/cpus-queue.c b/stubs/cpus-queue.c
-new file mode 100644
-index 00000000000..c59fb76a108
---- /dev/null
-+++ b/stubs/cpus-queue.c
-@@ -0,0 +1,8 @@
-+/*
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+#include "qemu/osdep.h"
-+#include "hw/core/cpu.h"
-+
-+CPUTailQ cpus_queue = QTAILQ_HEAD_INITIALIZER(cpus_queue);
-diff --git a/stubs/meson.build b/stubs/meson.build
-index 8b5387601f4..66d3fd75944 100644
---- a/stubs/meson.build
-+++ b/stubs/meson.build
-@@ -44,6 +44,8 @@ if have_block or have_ga
-   stub_ss.add(files('monitor-internal.c'))
-   stub_ss.add(files('qmp-command-available.c'))
-   stub_ss.add(files('qmp-quit.c'))
-+  stub_ss.add(files('async-run-on-cpu.c'))
-+  stub_ss.add(files('cpus-queue.c'))
- endif
+ /**
+@@ -560,7 +560,7 @@ static inline QEMUTimer *aio_timer_new(AioContext *ctx, QEMUClockType type,
+                                        int scale,
+                                        QEMUTimerCB *cb, void *opaque)
+ {
+-    return timer_new_full(&ctx->tlg, type, scale, 0, cb, opaque);
++    return timer_new_full(&ctx->tlg, type, scale, 0, cb, opaque, NULL);
+ }
  
- if have_block or have_user
-diff --git a/target/s390x/machine.c b/target/s390x/machine.c
-index 3bea6103ffb..f714834a98a 100644
---- a/target/s390x/machine.c
-+++ b/target/s390x/machine.c
-@@ -52,6 +52,10 @@ static int cpu_pre_save(void *opaque)
-         kvm_s390_vcpu_interrupt_pre_save(cpu);
+ /**
+@@ -582,7 +582,7 @@ static inline void aio_timer_init_with_attrs(AioContext *ctx,
+                                              int scale, int attributes,
+                                              QEMUTimerCB *cb, void *opaque)
+ {
+-    timer_init_full(ts, &ctx->tlg, type, scale, attributes, cb, opaque);
++    timer_init_full(ts, &ctx->tlg, type, scale, attributes, cb, opaque, NULL);
+ }
+ 
+ /**
+@@ -602,7 +602,7 @@ static inline void aio_timer_init(AioContext *ctx,
+                                   int scale,
+                                   QEMUTimerCB *cb, void *opaque)
+ {
+-    timer_init_full(ts, &ctx->tlg, type, scale, 0, cb, opaque);
++    timer_init_full(ts, &ctx->tlg, type, scale, 0, cb, opaque, NULL);
+ }
+ 
+ /**
+diff --git a/include/qemu/timer.h b/include/qemu/timer.h
+index 044736da83f..2bffe1100ac 100644
+--- a/include/qemu/timer.h
++++ b/include/qemu/timer.h
+@@ -403,6 +403,8 @@ int64_t timerlistgroup_deadline_ns(QEMUTimerListGroup *tlg);
+  * @attributes: 0, or one or more OR'ed QEMU_TIMER_ATTR_<id> values
+  * @cb: the callback to be called when the timer expires
+  * @opaque: the opaque pointer to be passed to the callback
++ * @reentrancy_guard: A guard set when entering @cb to prevent
++ *    device-reentrancy issues. Optional; NULL for no guard.
+  *
+  * Initialise a timer with the given scale and attributes,
+  * and associate it with timer list for given clock @type in @timer_list_group
+@@ -415,7 +417,8 @@ int64_t timerlistgroup_deadline_ns(QEMUTimerListGroup *tlg);
+ void timer_init_full(QEMUTimer *ts,
+                      QEMUTimerListGroup *timer_list_group, QEMUClockType type,
+                      int scale, int attributes,
+-                     QEMUTimerCB *cb, void *opaque);
++                     QEMUTimerCB *cb, void *opaque,
++                     MemReentrancyGuard *reentrancy_guard);
+ 
+ /**
+  * timer_init:
+@@ -432,7 +435,7 @@ void timer_init_full(QEMUTimer *ts,
+ static inline void timer_init(QEMUTimer *ts, QEMUClockType type, int scale,
+                               QEMUTimerCB *cb, void *opaque)
+ {
+-    timer_init_full(ts, NULL, type, scale, 0, cb, opaque);
++    timer_init_full(ts, NULL, type, scale, 0, cb, opaque, NULL);
+ }
+ 
+ /**
+@@ -494,6 +497,8 @@ static inline void timer_init_ms(QEMUTimer *ts, QEMUClockType type,
+  * @attributes: 0, or one or more OR'ed QEMU_TIMER_ATTR_<id> values
+  * @cb: the callback to be called when the timer expires
+  * @opaque: the opaque pointer to be passed to the callback
++ * @reentrancy_guard: A guard set when entering @cb to prevent
++ *    device-reentrancy issues. Optional; NULL for no guard.
+  *
+  * Create a new timer with the given scale and attributes,
+  * and associate it with timer list for given clock @type in @timer_list_group
+@@ -516,10 +521,12 @@ static inline void timer_init_ms(QEMUTimer *ts, QEMUClockType type,
+ static inline QEMUTimer *timer_new_full(QEMUTimerListGroup *timer_list_group,
+                                         QEMUClockType type,
+                                         int scale, int attributes,
+-                                        QEMUTimerCB *cb, void *opaque)
++                                        QEMUTimerCB *cb, void *opaque,
++                                        MemReentrancyGuard *reentrancy_guard)
+ {
+     QEMUTimer *ts = g_new0(QEMUTimer, 1);
+-    timer_init_full(ts, timer_list_group, type, scale, attributes, cb, opaque);
++    timer_init_full(ts, timer_list_group, type, scale, attributes,
++                    cb, opaque, reentrancy_guard);
+     return ts;
+ }
+ 
+@@ -541,7 +548,7 @@ static inline QEMUTimer *timer_new_full(QEMUTimerListGroup *timer_list_group,
+ static inline QEMUTimer *timer_new(QEMUClockType type, int scale,
+                                    QEMUTimerCB *cb, void *opaque)
+ {
+-    return timer_new_full(NULL, type, scale, 0, cb, opaque);
++    return timer_new_full(NULL, type, scale, 0, cb, opaque, NULL);
+ }
+ 
+ /**
+diff --git a/net/slirp.c b/net/slirp.c
+index 9657e86a841..28273d12571 100644
+--- a/net/slirp.c
++++ b/net/slirp.c
+@@ -218,7 +218,7 @@ static void *net_slirp_timer_new_opaque(SlirpTimerId id,
+     t->cb_opaque = cb_opaque;
+     timer_init_full(&t->timer, NULL, QEMU_CLOCK_VIRTUAL,
+                     SCALE_MS, QEMU_TIMER_ATTR_EXTERNAL,
+-                    net_slirp_timer_cb, t);
++                    net_slirp_timer_cb, t, NULL);
+     return t;
+ }
+ #else
+@@ -228,7 +228,7 @@ static void *net_slirp_timer_new(SlirpTimerCb cb,
+     SlirpTimer *t = g_new(SlirpTimer, 1);
+     timer_init_full(&t->timer, NULL, QEMU_CLOCK_VIRTUAL,
+                     SCALE_MS, QEMU_TIMER_ATTR_EXTERNAL,
+-                    cb, cb_opaque);
++                    cb, cb_opaque, NULL);
+     return t;
+ }
+ #endif
+diff --git a/rust/qemu-api/src/timer.rs b/rust/qemu-api/src/timer.rs
+index f0b04ef95d7..8de7874a1a6 100644
+--- a/rust/qemu-api/src/timer.rs
++++ b/rust/qemu-api/src/timer.rs
+@@ -82,6 +82,7 @@ pub fn init_full<'timer, 'opaque: 'timer, T, F>(
+                 attributes as c_int,
+                 Some(timer_cb),
+                 (opaque as *const T).cast::<c_void>() as *mut c_void,
++                ::core::ptr::null_mut(),
+             )
+         }
      }
- 
-+    if (tcg_enabled()) {
-+        tcg_s390_tod_updated(CPU(cpu), RUN_ON_CPU_NULL);
-+    }
-+
-     return 0;
+diff --git a/tests/unit/ptimer-test-stubs.c b/tests/unit/ptimer-test-stubs.c
+index 8c9407c560a..ddf9b763586 100644
+--- a/tests/unit/ptimer-test-stubs.c
++++ b/tests/unit/ptimer-test-stubs.c
+@@ -37,7 +37,8 @@ bool qtest_allowed;
+ void timer_init_full(QEMUTimer *ts,
+                      QEMUTimerListGroup *timer_list_group, QEMUClockType type,
+                      int scale, int attributes,
+-                     QEMUTimerCB *cb, void *opaque)
++                     QEMUTimerCB *cb, void *opaque,
++                     MemReentrancyGuard *reentrancy_guard)
+ {
+     if (!timer_list_group) {
+         timer_list_group = &main_loop_tlg;
+@@ -48,6 +49,7 @@ void timer_init_full(QEMUTimer *ts,
+     ts->scale = scale;
+     ts->attributes = attributes;
+     ts->expire_time = -1;
++    ts->reentrancy_guard = reentrancy_guard;
  }
  
+ void timer_mod(QEMUTimer *ts, int64_t expire_time)
+diff --git a/ui/input.c b/ui/input.c
+index 147e69c1c3c..f5dd5c5afb9 100644
+--- a/ui/input.c
++++ b/ui/input.c
+@@ -421,7 +421,8 @@ void qemu_input_event_send_key_delay(uint32_t delay_ms)
+     if (!kbd_timer) {
+         kbd_timer = timer_new_full(NULL, QEMU_CLOCK_VIRTUAL,
+                                    SCALE_MS, QEMU_TIMER_ATTR_EXTERNAL,
+-                                   qemu_input_queue_process, &kbd_queue);
++                                   qemu_input_queue_process, &kbd_queue,
++                                   NULL);
+     }
+     if (queue_count < queue_limit) {
+         qemu_input_queue_delay(&kbd_queue, kbd_timer,
 diff --git a/util/qemu-timer.c b/util/qemu-timer.c
-index 788466fe22f..4ed084c9f25 100644
+index 8f99af9cf4e..5484bef6aa0 100644
 --- a/util/qemu-timer.c
 +++ b/util/qemu-timer.c
-@@ -29,6 +29,7 @@
- #include "system/cpu-timers.h"
- #include "system/replay.h"
- #include "system/cpus.h"
-+#include "hw/core/cpu.h"
- 
- #ifdef CONFIG_POSIX
- #include <pthread.h>
-@@ -386,11 +387,40 @@ static void timer_del_locked(QEMUTimerList *timer_list, QEMUTimer *ts)
-     }
+@@ -351,7 +351,8 @@ int qemu_poll_ns(GPollFD *fds, guint nfds, int64_t timeout)
+ void timer_init_full(QEMUTimer *ts,
+                      QEMUTimerListGroup *timer_list_group, QEMUClockType type,
+                      int scale, int attributes,
+-                     QEMUTimerCB *cb, void *opaque)
++                     QEMUTimerCB *cb, void *opaque,
++                     MemReentrancyGuard *reentrancy_guard)
+ {
+     if (!timer_list_group) {
+         timer_list_group = &main_loop_tlg;
+@@ -362,7 +363,7 @@ void timer_init_full(QEMUTimer *ts,
+     ts->scale = scale;
+     ts->attributes = attributes;
+     ts->expire_time = -1;
+-    ts->reentrancy_guard = NULL;
++    ts->reentrancy_guard = reentrancy_guard;
  }
  
-+static void timer_fire(CPUState *cpu, run_on_cpu_data data)
-+{
-+    QEMUTimer *t = data.host_ptr;
-+
-+    t->cb(t->opaque);
-+}
-+
- static bool timer_mod_ns_locked(QEMUTimerList *timer_list,
-                                 QEMUTimer *ts, int64_t expire_time)
- {
-     QEMUTimer **pt, *t;
- 
-+    /*
-+     * Normally during record-replay virtual clock timers and CPU work are
-+     * deterministically ordered. This is because the virtual clock can be
-+     * advanced only by instructions running on a CPU.
-+     *
-+     * A notable exception are timers that are armed already expired. Their
-+     * expiration is not constrained by instruction execution, and, therefore,
-+     * their ordering relative to CPU work is affected by what the
-+     * record-replay thread is doing when they are armed. This introduces
-+     * non-determinism.
-+     *
-+     * Convert such timers to CPU work in order to avoid it.
-+     */
-+    if (replay_mode != REPLAY_MODE_NONE &&
-+        timer_list->clock->type == QEMU_CLOCK_VIRTUAL &&
-+        !(ts->attributes & QEMU_TIMER_ATTR_EXTERNAL) &&
-+        expire_time <= qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL)) {
-+        async_run_on_cpu(first_cpu, timer_fire,
-+                         RUN_ON_CPU_HOST_PTR(ts));
-+        return false;
-+    }
-+
-     /* add the timer in the sorted list */
-     pt = &timer_list->active_timers;
-     for (;;) {
+ void timer_deinit(QEMUTimer *ts)
 -- 
 2.47.3
 
