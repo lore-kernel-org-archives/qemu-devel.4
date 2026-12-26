@@ -1,63 +1,61 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 422CF606A31A
-	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:44:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61165606A31A
+	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:44:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=tcQQ26IT
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=xCHe1vOv
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhTuD-0003Bn-Ca; Sat, 26 Dec 2026 10:42:01 -0500
+	id 1xhTwl-0000pT-82; Sat, 26 Dec 2026 10:44:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTu5-0002yx-II; Sat, 26 Dec 2026 10:41:53 -0500
+ id 1xhTwM-0000TF-Ck; Sat, 26 Dec 2026 10:44:15 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTu3-00042C-Tc; Sat, 26 Dec 2026 10:41:53 -0500
+ id 1xhTwK-0002i5-JE; Sat, 26 Dec 2026 10:44:14 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1798299551; bh=hRQVzoMYBQZpwDiZYyM5yLQHY9Xfzgy0bRlPNe3D3RY=;
+ t=1798299553; bh=CAUEPXsu5R4uLnjNTOiNse14bMsGdBrWNQimMU7LORs=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=tcQQ26ITw2c6lFCiv5tjCi7buczg5qxDE2k23guZpwmei4w9Z06wG/dKqg7rc5qDJ
- 2EGpe1KvDWmnA2m94QYcEOMWN8n5h4o0vSegZyApm1z9MwwwQNByE0YMQgpbG5w/Zw
- g9FNFRUDwEeEh+YhLXbxl6BMQ1bRFwT/C2RKB+0WxXZHR8fyot92cUW1t4Qz13OyXm
- DpDA+J7IT2x9qgila0jjzGHg9e8qMmGu7xOGc/dmlIPYRRJUa3Gtw4Mx01vEkzBuMt
- SkdczIxaNjTQzcp8FV0VcaIedwAphIAvlV/d0d0njk4ZogPC1WuC3joaFrWlzgnDVc
- eHbicZMQClUqw==
+ b=xCHe1vOvvdAqoQVgZYfq4w3f0LDwdMt2tq3glcuthvnMlgpK/Gvq4AUESQjOkrnaM
+ DEoFAOZDryjLgak84r7WXm+ytxoFovOy4jzzFUFSt0hN67nm7t0dcdMMhkNKo5BnN/
+ I9VYWmmtjh+9Kx9r28mK9lYyK198F5Dsr9YIqeJ/K9hRbXvS0MiOG2HgYgalhZRlBn
+ ixW2xpU1oITTOcm1UzdCYoa6Lc7Xp4t2nScJ3KuvldTXJVJqOQlSlhV1o6qEWPwmOZ
+ eXlwVOE+4XyWmV+lk8x+sbLme7ne8zTECOULaJBilpS8coQw0Cj3egGqu0uyRl48dz
+ qyk/SYjmRw2ng==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 3A4631F63B5;
- Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id 28C901F6431;
+ Sat, 26 Dec 2026 18:39:13 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 347E64802AF;
- Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id 264164802FC;
+ Sat, 26 Dec 2026 18:39:13 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 9B4CA107ACF; Sat, 26 Dec 2026 18:39:10 +0300 (MSK)
+ id 7513A107B5D; Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, Mohamed Mediouni <mohamed.mediouni@linaro.org>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Peter Maydell <peter.maydell@linaro.org>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 61/97] hw/intc: gicv2m: disable KVM integration when
- not using KVM
-Date: Sat, 26 Dec 2026 18:38:09 +0300
-Message-ID: <20261226153849.1140905-5-mjt@tls.msk.ru>
+Cc: qemu-stable@nongnu.org, TAKANO Mitsuhiro <takano32@gmail.com>,
+ Helge Deller <deller@gmx.de>, Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-10.0.17 87/92] linux-user: do not write mtype when msgrcv
+ fails
+Date: Sat, 26 Dec 2026 18:38:13 +0300
+Message-ID: <20261226153825.1140725-35-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
-References: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
+In-Reply-To: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
+References: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
  helo=isrv.corpit.ru
-X-Spam_score_int: -3
-X-Spam_score: -0.4
-X-Spam_bar: /
-X-Spam_report: (-0.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- SUBJECT_DRUG_GAP_L=1.561 autolearn=no autolearn_force=no
+X-Spam_score_int: -19
+X-Spam_score: -2.0
+X-Spam_bar: --
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -69,45 +67,132 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,SUBJECT_DRUG_GAP_L,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+From: TAKANO Mitsuhiro <takano32@gmail.com>
 
-Fix an issue where KVM's irqfd code path used
-despite KVM being disabled.
+do_msgrcv() stores host_mb->mtype into the guest's buffer unconditionally,
+so a failed call (EINVAL, E2BIG, ENOMSG, ...) still overwrites the mtype
+field the caller set up, with whatever the uninitialised host buffer
+holds.
 
-Fixes: 9718e4ae3 ("arm_gicv2m: set kvm_gsi_direct_mapping and kvm_msi_via_irqfd_allowed")
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5022
-Signed-off-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
-Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-Message-id: 20261130204811.60370-1-mohamed@unpredictable.fr
-Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
-(cherry picked from commit 9e648b83baa8e52248ceb5a361536670c92b7870)
+Write the mtype only when the host call returned a message, as bsd-user
+already does.
+
+AI-used-for: code, tests
+Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
+Reviewed-by: Helge Deller <deller@gmx.de>
+Signed-off-by: Helge Deller <deller@gmx.de>
+(cherry picked from commit e7ac9cf0354beae56c0533adea7416e98e9944ff)
+(Mjt: drop changes to tests/tcg/multiarch/meson.build, since Makefile
+ in there in <11.2.0 picks up the tests automatically)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/hw/intc/arm_gicv2m.c b/hw/intc/arm_gicv2m.c
-index b343e17ca53..c05ab7860a0 100644
---- a/hw/intc/arm_gicv2m.c
-+++ b/hw/intc/arm_gicv2m.c
-@@ -156,8 +156,10 @@ static void gicv2m_realize(DeviceState *dev, Error **errp)
+diff --git a/linux-user/syscall.c b/linux-user/syscall.c
+index b35174b870f..e73c7320737 100644
+--- a/linux-user/syscall.c
++++ b/linux-user/syscall.c
+@@ -4450,7 +4450,9 @@ static inline abi_long do_msgrcv(int msqid, abi_long msgp,
+         unlock_user(target_mtext, target_mtext_addr, ret);
      }
  
-     msi_nonbroken = true;
--    kvm_gsi_direct_mapping = true;
--    kvm_msi_via_irqfd_allowed = kvm_irqfds_enabled();
-+    if (kvm_enabled()) {
-+        kvm_gsi_direct_mapping = true;
-+        kvm_msi_via_irqfd_allowed = kvm_irqfds_enabled();
+-    target_mb->mtype = tswapal(host_mb->mtype);
++    if (!is_error(ret)) {
++        target_mb->mtype = tswapal(host_mb->mtype);
 +    }
- }
  
- static void gicv2m_init(Object *obj)
+ end:
+     if (target_mb)
+diff --git a/tests/tcg/multiarch/linux/linux-msgrcv.c b/tests/tcg/multiarch/linux/linux-msgrcv.c
+new file mode 100644
+index 00000000000..73ccbe23c0e
+--- /dev/null
++++ b/tests/tcg/multiarch/linux/linux-msgrcv.c
+@@ -0,0 +1,79 @@
++/*
++ * A failed msgrcv() must leave the message type in the guest buffer alone,
++ * and a successful one must fill it in.
++ *
++ * The buffer starts with a marker in mtype.  If msgrcv() fails, the kernel
++ * never touches the user buffer, so the marker has to survive; copying
++ * back whatever the emulator's host-side buffer holds would show up here.
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++#include <assert.h>
++#include <errno.h>
++#include <string.h>
++#include <sys/ipc.h>
++#include <sys/msg.h>
++
++#define MARKER 0x1234
++
++struct msg {
++    long mtype;
++    char mtext[16];
++};
++
++static void init(struct msg *m)
++{
++    memset(m, 0, sizeof(*m));
++    m->mtype = MARKER;
++}
++
++int main(void)
++{
++    struct msg m;
++    int id = msgget(IPC_PRIVATE, IPC_CREAT | 0600);
++
++    assert(id >= 0);
++
++    /* Empty queue. */
++    init(&m);
++    assert(msgrcv(id, &m, sizeof(m.mtext), 0, IPC_NOWAIT) == -1);
++    assert(errno == ENOMSG);
++    assert(m.mtype == MARKER);
++
++    /* Message too long for the buffer, without MSG_NOERROR. */
++    m.mtype = 7;
++    strcpy(m.mtext, "hello");
++    assert(msgsnd(id, &m, sizeof("hello"), 0) == 0);
++    init(&m);
++    assert(msgrcv(id, &m, 2, 0, IPC_NOWAIT) == -1);
++    assert(errno == E2BIG);
++    assert(m.mtype == MARKER);
++
++    /* No message of the requested type. */
++    init(&m);
++    assert(msgrcv(id, &m, sizeof(m.mtext), 8, IPC_NOWAIT) == -1);
++    assert(errno == ENOMSG);
++    assert(m.mtype == MARKER);
++
++    /* A truncated message succeeds and reports its type. */
++    init(&m);
++    assert(msgrcv(id, &m, 2, 0, IPC_NOWAIT | MSG_NOERROR) == 2);
++    assert(m.mtype == 7);
++    assert(memcmp(m.mtext, "he", 2) == 0);
++
++    /* So does an empty one. */
++    m.mtype = 9;
++    assert(msgsnd(id, &m, 0, 0) == 0);
++    init(&m);
++    assert(msgrcv(id, &m, sizeof(m.mtext), 0, IPC_NOWAIT) == 0);
++    assert(m.mtype == 9);
++
++    /* Removed queue. */
++    assert(msgctl(id, IPC_RMID, NULL) == 0);
++    init(&m);
++    assert(msgrcv(id, &m, sizeof(m.mtext), 0, IPC_NOWAIT) == -1);
++    assert(errno == EIDRM || errno == EINVAL);
++    assert(m.mtype == MARKER);
++
++    return 0;
++}
 -- 
 2.47.3
 
