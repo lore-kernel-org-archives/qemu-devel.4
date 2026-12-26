@@ -1,52 +1,53 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CD7C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71A0B606A320
 	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:46:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=dDR/L3R8
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=wlMAjFae
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhTxO-0001in-Gd; Sat, 26 Dec 2026 10:45:18 -0500
+	id 1xhTyS-0003Fu-Kt; Sat, 26 Dec 2026 10:46:24 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTxI-0001U4-Sg; Sat, 26 Dec 2026 10:45:16 -0500
+ id 1xhTwy-00014o-1b; Sat, 26 Dec 2026 10:44:53 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTxG-0002lu-3a; Sat, 26 Dec 2026 10:45:12 -0500
+ id 1xhTws-0002lN-7l; Sat, 26 Dec 2026 10:44:51 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1798299551; bh=MyiT66vPwu+l1wtQXUl1ND+IBLdO0u1bwh/OujtXLic=;
+ t=1798299551; bh=IN68Qj2L9nfKh9eVgG9S82lSUQ+oZsBjN/TkQySzHYc=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=dDR/L3R8dLu7cGFTdq2+XN2eJWdSsMWVA4eIABtHdXWQz4jbwGulMu7UKV/SFVGDx
- 9ehkIovnJTB+xkxHBoMRkmY1I9qbc5BiSQfu6ukxbj1kBuoS4qgugI6GfQdbwq3FkS
- TQOJ1UbrtTXqbKXcoxBvhg7wfCPnJrDmin784sQPyYy1NagnTb43WH/FB7cOIX3Tta
- E5ua0abZAO5p8YYYbwkhmotJ/YYIx88+aMeaKFAGGI4AZSFeuG7CQx78JuHABGkcG3
- pgADr67CBig58u0uIdRxR/JRiJPXX3VDMPwNCZSHOcGC/mQ/ndlKjGrYhRAmACVxmq
- +XV4PtXvA1DGQ==
+ b=wlMAjFae0Jir4bsi5s6aZkJffQOMBi5EEg1KaNY8kKdnA458PQQ0zLdfT2U0Z+huE
+ YPwwTrnluALAoRWNoiLORjXplX5LOM/x7zIvQa1o5Dpcy4W9da0sBokDWIX41cpyqB
+ R8GpvljN2Dn8Vb8cXzSkEsM0xzwGjSSJgz5/MI7H4IGB8lcBRsBPG2OORgR8W8crel
+ 4RmqERrcG8n9piIbX7A07A1FUgeLbGjMJojygYyN4a+iizpE3CFBKsrtG1kRW+IaFZ
+ jiaZd2ayOhB9MFbUDsJunyjd9cjwxejbp3UtIF3q0epIK3QmI6Tal4uAslqasjlgvt
+ VQSWruePCgVxg==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 5C90D1F63BE;
+ by isrv.corpit.ru (Postfix) with ESMTP id 588AF1F63BC;
  Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 5A7B24802B4;
+ by tsrv.corpit.ru (Postfix) with ESMTP id 566294802B3;
  Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id AA1AB107AD9; Sat, 26 Dec 2026 18:39:10 +0300 (MSK)
+ id A71A4107AD7; Sat, 26 Dec 2026 18:39:10 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, Wei Zhang <q1969730106@gmail.com>,
+Cc: qemu-stable@nongnu.org, Xudong Zhang <boxzxd@gmail.com>,
  Peter Maydell <peter.maydell@linaro.org>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 66/97] hw/intc/arm_gic: Pass physical CPU id in
- gic_do_hyp_write()
-Date: Sat, 26 Dec 2026 18:38:14 +0300
-Message-ID: <20261226153849.1140905-10-mjt@tls.msk.ru>
+Subject: [Stable-11.1.5 65/97] hw/intc/arm_gicv3: Enforce RAZ/WI on Non-secure
+ GICR_WAKER accesses when DS=0
+Date: Sat, 26 Dec 2026 18:38:13 +0300
+Message-ID: <20261226153849.1140905-9-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
 References: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
  helo=isrv.corpit.ru
@@ -75,42 +76,46 @@ X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Wei Zhang <q1969730106@gmail.com>
+From: Xudong Zhang <boxzxd@gmail.com>
 
-gic_do_hyp_write() passes id + GIC_NCPU to gic_hyp_write(), even though
-gic_hyp_write() expects a physical CPU index (0 .. GIC_NCPU - 1),
-indexes s->h_hcr[cpu], s->h_apr[cpu], and s->h_lr[lr_idx][cpu] directly,
-and computes vcpu = cpu + GIC_NCPU internally.
+Guard `GICR_WAKER` reads and writes in `hw/intc/arm_gicv3_redist.c` so
+Non-secure accesses are RAZ/WI when `GICD_CTLR.DS == 0`, as required by Arm
+IHI 0069B §8.11.26 (Arm IHI 0069H.b §12.11.42).
 
-As a result, writes through processor-specific GICH windows offset into
-the next list register (GICH_LR<n> lands in GICH_LR<n+1>) and access
-other per-CPU GICH arrays out of bounds.
-
-Pass id directly, matching gic_do_hyp_read().
-
-Cc: qemu-stable@nongnu.org
-Fixes: 527d296f5d236 ("intc/arm_gic: Implement the virtual interface registers")
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5171
-Signed-off-by: Wei Zhang <q1969730106@gmail.com>
-Message-id: 20261214062604.5171-1-q1969730106@gmail.com
+Reproducer: https://gist.github.com/canxin121/dfd77677accc15c852d8e8a69c03919c
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5098
+Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
+Message-id: 20261203174507.165714-1-boxzxd@gmail.com
 Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
 Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
-(cherry picked from commit 392df8488a9f2d4764657501522313783f538ed5)
+(cherry picked from commit 532074529c501c71db402ed416185520dec169b1)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/hw/intc/arm_gic.c b/hw/intc/arm_gic.c
-index 0236f45c3d1..e15a48c2787 100644
---- a/hw/intc/arm_gic.c
-+++ b/hw/intc/arm_gic.c
-@@ -2054,7 +2054,7 @@ static MemTxResult gic_do_hyp_write(void *opaque, hwaddr addr,
-     GICState *s = *backref;
-     int id = (backref - s->backref);
- 
--    return gic_hyp_write(s, id + GIC_NCPU, addr, value, attrs);
-+    return gic_hyp_write(s, id, addr, value, attrs);
- 
- }
- 
+diff --git a/hw/intc/arm_gicv3_redist.c b/hw/intc/arm_gicv3_redist.c
+index a35d4362dae..9a572636af5 100644
+--- a/hw/intc/arm_gicv3_redist.c
++++ b/hw/intc/arm_gicv3_redist.c
+@@ -367,6 +367,10 @@ static MemTxResult gicr_readl(GICv3CPUState *cs, hwaddr offset,
+         *data = 0;
+         return MEMTX_OK;
+     case GICR_WAKER:
++        if (!attrs.secure && !(cs->gic->gicd_ctlr & GICD_CTLR_DS)) {
++            *data = 0;
++            return MEMTX_OK;
++        }
+         *data = cs->gicr_waker;
+         return MEMTX_OK;
+     case GICR_PROPBASER:
+@@ -507,6 +511,9 @@ static MemTxResult gicr_writel(GICv3CPUState *cs, hwaddr offset,
+         /* RAZ/WI for our implementation */
+         return MEMTX_OK;
+     case GICR_WAKER:
++        if (!attrs.secure && !(cs->gic->gicd_ctlr & GICD_CTLR_DS)) {
++            return MEMTX_OK;
++        }
+         /* Only the ProcessorSleep bit is writable. When the guest sets
+          * it, it requests that we transition the channel between the
+          * redistributor and the cpu interface to quiescent, and that
 -- 
 2.47.3
 
