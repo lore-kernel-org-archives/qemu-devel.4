@@ -1,47 +1,47 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B8A8606A320
-	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:44:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2356606A31F
+	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:44:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=ReAqgope
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=VYljs8iT
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhTub-0003pr-1y; Sat, 26 Dec 2026 10:42:25 -0500
+	id 1xhTw6-0007Pj-Lq; Sat, 26 Dec 2026 10:43:58 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTuT-0003bM-9Z; Sat, 26 Dec 2026 10:42:17 -0500
+ id 1xhTvv-0006VJ-Js; Sat, 26 Dec 2026 10:43:49 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTuR-0004Vx-0T; Sat, 26 Dec 2026 10:42:17 -0500
+ id 1xhTvs-0001jj-Vu; Sat, 26 Dec 2026 10:43:46 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1798299552; bh=NGkX526CSDNCEJf9fOWpmtN5Um64McXMf3Tm5BNLFTs=;
+ t=1798299552; bh=mDgUPpy7b5gCMXpTYBoJdh8XWKQ8cKE7ARvWSYgBdQs=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=ReAqgopeMNhNFvtAZRbT/qzn3oT1wMSMsRvhxpwYaBXBPUUf1dvS3WvuMvEmRBtyq
- X5mGG4pRvRmcN0LFeBKH8em4atCTA59+m1T9tAJOyXxVtVCu2Wehg3G3Mz/1CO8mYe
- B2pMelV7aVb7cx2Z1oFpsWET0SwA4jm8nZZyFY3XsJusA+5OclSZiZ7R56KnVRugCy
- UCHvZJg/hw7jKPblXER/7BqU6c0Xmx/6xOIbHpUVgmbL9L50WWdmjjcxwCv7y9YdQZ
- xnWaDDEO4jHsnhHcQKDgJ11mD3YdWuHbH4BpYIj84eTrdvOeBYEmdNGeBO4JRE79mh
- 2K1U2fnkxMnuw==
+ b=VYljs8iTCN1v9jcOOYfRWRHmUniO4Ndpl51aptQ5xXZU3PPr06VevGAqjxx17hSZI
+ 8jtMSxv85NhbVehUxsJz3AAsBl3M2N/TsAYm6Iu25TWLAuhDtvzsWPf170LqT76T9K
+ 1a8uHq4/DBnG6tTxN/uHY/9HxCOnoFbmMTfe8tR7ZcQWsc12V8eV4MAP6Sd8f8W7HC
+ dfPnquA6M9Y42A4ua2JBReCwKfiy8gxfj0LjPRMYI5WUt1qAf6x2FW15Ffj7Un/Vlb
+ Smn1cymZqAxeWfiLkppcXdwS7Xlb93ElDm+nCB1YKrCyYPnjIMy5G4j8khskho1L5m
+ KbtgnMU+CbVfA==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 3C2C31F63DC;
+ by isrv.corpit.ru (Postfix) with ESMTP id 7B0F31F63F7;
  Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 3A0A84802C6;
+ by tsrv.corpit.ru (Postfix) with ESMTP id 78B924802D4;
  Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id E2D53107AFD; Sat, 26 Dec 2026 18:39:10 +0300 (MSK)
+ id 1174C107B19; Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
 Cc: qemu-stable@nongnu.org, TAKANO Mitsuhiro <takano32@gmail.com>,
  Helge Deller <deller@gmx.de>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 84/97] linux-user: return the timeout from
- getsockopt(SO_RCVTIMEO, SO_SNDTIMEO)
-Date: Sat, 26 Dec 2026 18:38:32 +0300
-Message-ID: <20261226153849.1140905-28-mjt@tls.msk.ru>
+Subject: [Stable-11.1.5 95/97] linux-user: align target_time64_t like a pair
+ of longs
+Date: Sat, 26 Dec 2026 18:38:43 +0300
+Message-ID: <20261226153849.1140905-39-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
 References: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
@@ -76,129 +76,106 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: TAKANO Mitsuhiro <takano32@gmail.com>
 
-do_getsockopt()'s get_timeout: label zeroes the length it hands back as
-soon as the destination address is non-NULL:
+target_time64_t is abi_ullong, so it is 8-byte aligned on every target.
+The kernel's 32-bit msqid_ds lays the timestamps out as pairs of 32-bit
+longs, aligned like abi_ulong.  On arm, mips and mipsel the two views
+differ by four bytes, so everything after target_ipc_perm -- qnum,
+cbytes, lspid -- shifts: IPC_STAT reports the wrong fields and IPC_SET
+silently drops msg_qbytes.
 
-    /* special case: destination address is NULL, return 0 */
-    if (optval_addr) {
-        len = 0;
-    }
+Give target_time64_t the alignment of abi_ulong.  Where the long is
+64-bit nothing changes.
 
-The condition is inverted, so an ordinary getsockopt(SO_RCVTIMEO) call
-succeeds with optlen 0 and leaves the caller's timeval untouched.  Drop
-the block: the host getsockopt() has already produced the timeval and
-the length that goes with it.
-
-Fixes: 08dc3e240fc0 ("linux-user: Allow getsockopt() with NULL optval address")
+Fixes: 9e3df3019d21 ("linux-user: Fix msqid_ds struct wrt 32-bit big endian architectures")
 Cc: qemu-stable@nongnu.org
 AI-used-for: code, tests
 Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 Reviewed-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Helge Deller <deller@gmx.de>
-(cherry picked from commit c49e2aa44a0e41d019824457fd28fc35d244c170)
+(cherry picked from commit 5b583977bdf7a98c9300d5df57b0107111692b72)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
 diff --git a/linux-user/syscall.c b/linux-user/syscall.c
-index ec5302ffa52..b02375b9d29 100644
+index cabbf24fb20..0cd82a206f9 100644
 --- a/linux-user/syscall.c
 +++ b/linux-user/syscall.c
-@@ -2651,10 +2651,6 @@ get_timeout:
-             if (ret < 0) {
-                 return ret;
-             }
--            /* special case: destination address is NULL, return 0 */
--            if (optval_addr) {
--                len = 0;
--            }
-             if (len == sizeof(struct target__kernel_sock_timeval)) {
-                 if (copy_to_user_timeval64(optval_addr, &tv)) {
-                     return -TARGET_EFAULT;
-diff --git a/tests/tcg/multiarch/linux/linux-null-buffer.c b/tests/tcg/multiarch/linux/linux-null-buffer.c
-index b099803c574..75c4623ab50 100644
---- a/tests/tcg/multiarch/linux/linux-null-buffer.c
-+++ b/tests/tcg/multiarch/linux/linux-null-buffer.c
-@@ -11,6 +11,9 @@
-  * and copies the result out itself, so it would follow the NULL pointer
-  * before the kernel's answer could be seen.
-  *
-+ * getsockopt() of a timeout option follows the same rule: a NULL buffer
-+ * with a zero length succeeds, one with room for a timeval is EFAULT.
-+ *
-  * SPDX-License-Identifier: GPL-2.0-or-later
-  */
- #define _GNU_SOURCE
-@@ -18,6 +21,7 @@
- #include <errno.h>
- #include <stdlib.h>
- #include <sys/random.h>
-+#include <sys/socket.h>
- #include <sys/syscall.h>
- #include <sys/sysinfo.h>
- #include <sys/time.h>
-@@ -28,6 +32,8 @@ int main(void)
-     char buf[8];
-     struct itimerval it;
-     struct sysinfo si;
-+    int fds[2];
-+    socklen_t len;
+@@ -4221,7 +4221,12 @@ static inline abi_long do_semtimedop(int semid,
+ }
+ #endif
  
-     /* A zero-length request is not rejected for a NULL buffer. */
-     errno = 0;
-@@ -39,6 +45,17 @@ int main(void)
-     errno = 0;
-     assert(syscall(SYS_getitimer, ITIMER_REAL, NULL) == -1 && errno == EFAULT);
+-#define target_time64_t         abi_ullong
++/*
++ * On a 32-bit target the kernel's msqid64_ds stores each timestamp as
++ * a pair of unsigned longs, so it is aligned like abi_ulong, not like
++ * abi_ullong.
++ */
++typedef uint64_t target_time64_t __attribute__((aligned(ABI_LONG_ALIGNMENT)));
+ #define target_swap_time64(x)   tswap64(x)
  
-+    assert(socketpair(AF_UNIX, SOCK_STREAM, 0, fds) == 0);
-+    len = 0;
-+    assert(syscall(SYS_getsockopt, fds[0], SOL_SOCKET, SO_RCVTIMEO,
-+                   NULL, &len) == 0);
-+    len = sizeof(struct timeval);
-+    errno = 0;
-+    assert(syscall(SYS_getsockopt, fds[0], SOL_SOCKET, SO_RCVTIMEO,
-+                   NULL, &len) == -1 && errno == EFAULT);
-+    close(fds[0]);
-+    close(fds[1]);
-+
-     /* The ordinary calls still work. */
-     assert(getrandom(buf, sizeof(buf), 0) == sizeof(buf));
-     assert(sysinfo(&si) == 0);
+ struct target_msqid_ds
 diff --git a/tests/tcg/multiarch/linux/linux-test.c b/tests/tcg/multiarch/linux/linux-test.c
-index 0fa3165602f..5eec3111a3a 100644
+index 5eec3111a3a..7588ba8819a 100644
 --- a/tests/tcg/multiarch/linux/linux-test.c
 +++ b/tests/tcg/multiarch/linux/linux-test.c
-@@ -295,6 +295,7 @@ static void test_socket(void)
-     int server_fd, client_fd, fd, pid, ret, val;
-     struct sockaddr_in sockaddr;
-     struct sockaddr_in server_addr;
-+    struct timeval tv;
-     socklen_t len, socklen;
-     uint16_t server_port;
-     char buf[512];
-@@ -312,6 +313,24 @@ static void test_socket(void)
-     if (val != SOCK_STREAM)
-         error("getsockopt");
+@@ -41,6 +41,7 @@
+ #include <dirent.h>
+ #include <setjmp.h>
+ #include <sys/shm.h>
++#include <sys/msg.h>
+ #include <assert.h>
  
-+    /*
-+     * A receive timeout must read back as it was set.  Use a separate
-+     * socket, as accept() on server_fd would honour the timeout, and a
-+     * whole number of seconds, as the kernel rounds the microseconds to
-+     * jiffies.
-+     */
-+    fd = chk_error(socket(PF_INET, SOCK_STREAM, 0));
-+    tv.tv_sec = 2;
-+    tv.tv_usec = 0;
-+    chk_error(setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv)));
-+    memset(&tv, 0, sizeof(tv));
-+    len = sizeof(tv);
-+    chk_error(getsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, &len));
-+    if (len != sizeof(tv) || tv.tv_sec != 2 || tv.tv_usec != 0) {
-+        error("getsockopt SO_RCVTIMEO");
-+    }
-+    chk_error(close(fd));
+ #define STACK_SIZE 16384
+@@ -555,6 +556,43 @@ static void test_shm(void)
+     chk_error(shmdt(ptr));
+ }
+ 
++static void test_msg(void)
++{
++    struct {
++        long mtype;
++        char mtext[4];
++    } buf = { 1, "abc" };
++    struct msqid_ds ds;
++    unsigned long qbytes;
++    int msqid;
 +
-     pid = chk_error(fork());
-     if (pid == 0) {
-         client_fd = client_socket(server_port);
++    msqid = chk_error(msgget(IPC_PRIVATE, IPC_CREAT | 0600));
++
++    chk_error(msgsnd(msqid, &buf, 3, 0));
++
++    /* Every field after the times must be at the offset the kernel uses. */
++    memset(&ds, 0, sizeof(ds));
++    chk_error(msgctl(msqid, IPC_STAT, &ds));
++    if (ds.msg_qnum != 1 || ds.msg_cbytes != 3 || ds.msg_lspid != getpid()) {
++        error("msgctl(IPC_STAT) qnum=%lu cbytes=%lu lspid=%d",
++              (unsigned long)ds.msg_qnum, (unsigned long)ds.msg_cbytes,
++              (int)ds.msg_lspid);
++    }
++
++    /* msg_qbytes must reach the kernel in IPC_SET. */
++    qbytes = ds.msg_qbytes;
++    ds.msg_qbytes = qbytes / 2;
++    chk_error(msgctl(msqid, IPC_SET, &ds));
++    memset(&ds, 0, sizeof(ds));
++    chk_error(msgctl(msqid, IPC_STAT, &ds));
++    if (ds.msg_qbytes != qbytes / 2) {
++        error("msgctl(IPC_SET) msg_qbytes=%lu, expected %lu",
++              (unsigned long)ds.msg_qbytes, qbytes / 2);
++    }
++
++    chk_error(msgctl(msqid, IPC_RMID, NULL));
++}
++
+ int main(int argc, char **argv)
+ {
+     test_file();
+@@ -570,5 +608,6 @@ int main(int argc, char **argv)
+ 
+     test_signal();
+     test_shm();
++    test_msg();
+     return 0;
+ }
 -- 
 2.47.3
 
