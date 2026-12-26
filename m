@@ -1,73 +1,94 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59487606A320
-	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 05:58:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3480B606A31A
+	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 07:11:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=OMF7oWxr
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VcADoalB
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhKmc-00055Z-55; Sat, 26 Dec 2026 00:57:34 -0500
+	id 1xhLv6-0006qQ-JS; Sat, 26 Dec 2026 02:10:24 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <quintin.kong@foxmail.com>)
- id 1xhKma-00055Q-Kv
- for qemu-devel@nongnu.org; Sat, 26 Dec 2026 00:57:32 -0500
-Received: from xmbghk7.mail.qq.com ([43.163.128.47])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <quintin.kong@foxmail.com>)
- id 1xhKmV-0001Ms-Ki
- for qemu-devel@nongnu.org; Sat, 26 Dec 2026 00:57:32 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
- s=s201512; t=1798264637;
- bh=hWR7F8hV4wONN+VeIYg8Xdw7RHp4ERSp8Ov46hpsoAM=;
- h=From:To:Cc:Subject:Date;
- b=OMF7oWxrh7Eok/FSJUmVTmYfg8jpZ1ifXpCWotT9hqCdXWvpGhrpFP9WiqyzqQNzU
- bOtGAxg2Sl8DuUaieNC3l2f6eB/rEb2dwRkvH5700DOs0bU5zCbOvRlpF0/9p/mt9W
- B/MMMp2wamH3Iu58meNYeL5aluB/zKyzdwdgJXcY=
-Received: from Dell265.. ([198.137.20.39])
- by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
- id E4DA08FA; Sat, 26 Dec 2026 13:57:13 +0800
-X-QQ-mid: xmsmtpt1798264633trhmuxs9j
-Message-ID: <tencent_5D82738FE0F97939CD496FF9AA85665C0706@qq.com>
-X-QQ-XMAILINFO: NnYhxYSyuBnLMG66BsbjqT+Ev1oHlpU0B9wvOo7tQyBFt0Qb3OthbyknhEBarS
- GfLfCBm3kE745IQTApjTtS73NX2/jb5fKsk7YDMlciylpUCFGC7bV4dknuskbyD+9MArhv6C3kl3
- AHpDbsF5uF6kyd9n4OfC9uNE4ZO16Ck7A/ijQfALZ1DT5zedcgBxgu4uAkEKZY5feUz62ziYdNCt
- VhIBdyRkbH1JEo9dunee2g9fKGEQWaw6e3V82Xtka/zGgOvbS4Icb0MpudWRincPrwcbcTamyGjR
- aWNUa2s1saRHNivoxN+ze2oAfu3BYEDpEAm3IuQSHAvbolIdXxlEQkQeJxV4MQH87xAg2ef1Jp8v
- HWYQX3wRYQihBX6xQKpDh1Xv/wedbLCR6ZJ/WPAsE7zcVGrmSY3HaqLyhhuaD/QeYHSbHIV9fm4/
- D7J3tSat8TYK1aJFmiBDIi308FcAIfyZd1x3La+A6pENjFW08qxURUxxnB9QJ/ADhUSRFVsZjf8/
- FKHolqJeoLzIbYpicbquC7qay3GNWSJzrp7zrIs3vVhWre9kIx/xO0nE7zPDKLROCBa0oWgbHVBA
- z0eGb62DVt7tUZJKtOEJ10489soFrbfwybbQ3IMepgGw8E9W5C7cpvQHgughhuNMyeY/rED4Gh2f
- vKH6MYCG8jAb31UL5QZohrvSCKQPQViOaeCdQLX5MzRBq5GR9aDCsKUb72DeFMmJWsEhEQJ1Qkj2
- EZVn+KF5DiqBObXY722TBmZU/V9yrdacEFTIoBUdB0rH+izGgn5y0nLEMXucSn9QZmrcknkWciCe
- V/Gdi+UkntxKXDLWGZFNB5hFXJiIt6Jlkg2DrnhYgpyjhCDEkwkod58VeMZ+tWn2YF2UQdo7drMg
- eWinERsKb2cTc9a5OSGUiLwXMuCLP5Miqlg3WhSGZmjhkcPuWPEN2pUjqCw5iA1AgDCBncTGSgPq
- HsI0GaKgz5tS0T5gWz0o/B8BqHzBvqazzG0wGDCgfkaNZDLvH8QQN14wKx5vUqClso9ME50jRcc4
- nTpt0mdrk5JryxMT/6GVzX+e/erPYh/aatK+FAVaL2kjEDaYzP8zSluk62qDM8c/hSrqt5hQ==
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-From: Quintin Kong <quintin.kong@foxmail.com>
+ (Exim 4.90_1) (envelope-from <kingjinqi729@gmail.com>)
+ id 1xhLv4-0006pb-5i
+ for qemu-devel@nongnu.org; Sat, 26 Dec 2026 02:10:22 -0500
+Received: from mail-dy1-x1332.google.com ([2607:f8b0:4864:20::1332])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <kingjinqi729@gmail.com>)
+ id 1xhLv1-0002Fp-7k
+ for qemu-devel@nongnu.org; Sat, 26 Dec 2026 02:10:21 -0500
+Received: by mail-dy1-x1332.google.com with SMTP id
+ 5a478bee46e88-387486ad5abso7149349eec.0
+ for <qemu-devel@nongnu.org>; Fri, 25 Dec 2026 23:10:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798269017; x=1798873817; darn=nongnu.org;
+ h=mime-version:content-transfer-encoding:content-type:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=HL87w5fRfy9AHGqQB4vyRoD/DI4LS/EtPiXmE/pLVdI=;
+ b=VcADoalBTDkIL3zgvZks9tr33J211ESgBgE0rTDQFLDtKIlu3v4O1f8GuaPljBcWF/
+ 7/sSwlP9j0NgknFn6AzNRB42PBCBApN64YtBppzHRTPcULKPP8JCa0q1iwmPNnecf15W
+ W2Iq5U4GJvgYFnk/1zQhryhiNhug0//dVfFRl3bYIUGm1O47W1QVyTWIgZOHRA+r32+C
+ J7AgcbrGKhrqnH94Hj72QRoj9Zi2AUHX/mkXtQZiuQZGgTJEgBl95FmJJ3jHKCENYpsV
+ SfmHuRFziOaOlDdeZDOd7X9PqjLBPno8TqQmecqY3C5CrpKjQhnNw5x/EUai504Mdj98
+ YKTQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798269017; x=1798873817;
+ h=mime-version:content-transfer-encoding:content-type:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=HL87w5fRfy9AHGqQB4vyRoD/DI4LS/EtPiXmE/pLVdI=;
+ b=srY7RNn6A8aU1i3eDNCLfilt473J+7Nzarn4ktH/aaHH19ksEKLobkZQHZ2DFSqPe7
+ LL5uddCUP0dBwH5R6FvMjy+ekJVGJviNN8tsGICKp4tq8h3pxpkCO4VNJNGhi7RYnxRM
+ /E9bN1cdiFNkKil4vYYUviJ6J4vk1VbNFgSoirl9tQhghU0LOZM5C7GgcxWD3bkNv9u4
+ WfOzlMIqgQTY7RrfoIfXvySWj+oAQScLZXRuWm6KriiM2mr/YVJinDP6qzTJMomeb3MB
+ a9AAB4K/zNH0slM6aXgHQTcTuWS+Kw/Q+VCGBpXUChJ2FrnoIwqG37wMWAqpxMpXcRBz
+ bbzw==
+X-Gm-Message-State: AB4q+uGaEqWNw7F4/4dAggj6Y++O46k3xvmax0XKDX7CLQe453gkiu3X
+ W63grz35mg07/zVRUPqHmqr7nLTyrYbeuDsxjxkLVkfZLAuabB6wV3a/Hp0rBEQjm/Ti
+X-Gm-Gg: AZFdTZeO5rMbw9xrZrJJYXMpqP8lbQvCu6ndp9OtcMBYlJ3F74RiYGtZqJudvtwA+li
+ Hlf6cKYW4jVt7wFAIZ8U+RCyqbuWlybq8/XTAda/OBkp8De0sWvWt9sctAuatWlIW6Fvts1Nqr2
+ 2zJySuF5Ez8pIaYYJlB1N29wfodv+R1fNQO88ss1UDyLk5kqnhqk8P0Rj2Deap3ESvBdsazoM6L
+ yJ7suR3MYp0HmbtAENDkaUPOLEldVII36M32Uqbdeo5ptJskX++fQQGjwlnMMlwjlySUUAPrWWG
+ Uy/JqXAbWFRc24YDbKiHUF/634Dj1bzi0thvqnlrQM/cRxYgM9paZl8VMcv/3qWxHgn9jrFrZi7
+ /06AV1rDllBwbiqjt3PuwkhrcE40q5IFFFcWwewisYoezSpNue/5oK3D84AHlc4VsyS6ffC3nV2
+ AfSrxOMNdJlxFyJOJ/ga4Yj7ABkz7VGPyEzswEvfhqy9UdAn6v6OJFoNEdlcpv/uwDEt7RxEZwv
+ vuk4QTFb3cGJQn8bNhqkeQKcEng/2RKaYzkqVfQ3d6R+VTAJiQbprKnRVXDkP6lLbs0gJi6xpYT
+ s/dylL7BoabNPuDko++avxbiDWAi+aIsE6XVwDnbB92YfOcN+WgXncL6oB7nTamB7Q==
+X-Received: by 2002:a05:7300:6c84:b0:38d:5c0:9b0c with SMTP id
+ 5a478bee46e88-38d05c09ba3mr17378482eec.16.1798269017150; 
+ Fri, 25 Dec 2026 23:10:17 -0800 (PST)
+Received: from LAPTOP-Q25P4FKT.lan ([2001:19f0:6000:20d8:5400:7ff:fe06:eee5])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38d2c04302asm14970562eec.13.2026.12.25.23.10.14
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 25 Dec 2026 23:10:16 -0800 (PST)
+From: Jin Qi <kingjinqi729@gmail.com>
 To: qemu-devel@nongnu.org
-Cc: Paolo Bonzini <pbonzini@redhat.com>,
- Richard Henderson <richard.henderson@linaro.org>
-Subject: [PATCH] target/i386: Preserve flags when SETcc,
- PUSHF or CFCMOVcc faults
-Date: Sat, 26 Dec 2026 00:57:12 -0500
-X-OQ-MSGID: <20261226055713.1079033-1-quintin.kong@foxmail.com>
-X-Mailer: git-send-email 2.43.0
+Cc: Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
+ qemu-stable@nongnu.org
+Subject: Re: [PATCH v2] hw/intc/arm_gicv3: Fix out-of-bounds access on LPI EOI
+Date: Sat, 26 Dec 2026 15:10:11 +0800
+Message-ID: <179826901138.30256.15253516297234091820@gmail.com>
+In-Reply-To: <179760741870.31544.2172648753041412259@gmail.com>
+References: <179760741870.31544.2172648753041412259@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=43.163.128.47;
- envelope-from=quintin.kong@foxmail.com; helo=xmbghk7.mail.qq.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1332;
+ envelope-from=kingjinqi729@gmail.com; helo=mail-dy1-x1332.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -79,327 +100,18 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SETcc, PUSHF and CFCMOVcc can compute the flags before accessing
-memory. If the memory access then causes a page fault, QEMU restores
-the old CC_OP, although CC_SRC has already been updated.
+ping
 
-This leaves the flags in an inconsistent state, so the instruction can
-produce a wrong result when it is restarted.
+Patch status on patchew:
+https://patchew.org/QEMU/179760741870.31544.2172648753041412259@gmail.com/
 
-This issue arises in both system mode and user mode. In user mode, a
-SIGSEGV handler repairs the page and continues. In system mode, the
-guest kernel handles the fault, so the first write to a new page with
-SETcc can trigger the issue. The program just continues with a wrong
-result.
-
-We can record the updated CC_OP before the memory access, so that QEMU
-restores the correct flag state on a fault.
-
-AI-used-for: code, tests
-Signed-off-by: Quintin Kong <quintin.kong@foxmail.com>
-
----
- target/i386/tcg/emit.c.inc      |    8 +++
- target/i386/tcg/translate.c     |   11 ++++
- tests/tcg/x86_64/cfcmov-fault.c |   92 +++++++++++++++++++++++++++++++++++++
- tests/tcg/x86_64/meson.build    |    2 +
- tests/tcg/x86_64/setcc-fault.c  |   96 +++++++++++++++++++++++++++++++++++++++
- 5 files changed, 208 insertions(+), 1 deletion(-)
- create mode 100644 tests/tcg/x86_64/cfcmov-fault.c
- create mode 100644 tests/tcg/x86_64/setcc-fault.c
-
-diff --git a/target/i386/tcg/emit.c.inc b/target/i386/tcg/emit.c.inc
-index 49d3322..71a437c 100644
---- a/target/i386/tcg/emit.c.inc
-+++ b/target/i386/tcg/emit.c.inc
-@@ -1641,6 +1641,7 @@ static void gen_CFCMOVcc_ld(DisasContext *s, X86DecodedInsn *decode)
-     MemOp ot = decode->op[2].ot;
- 
-     gen_jcc_noeob(s, cond ^ 1, label_false);
-+    gen_restore_cc_op_on_fault(s);
-     gen_op_ld_v(s, ot, s->T0, s->A0);
-     gen_set_label(label_false);
- }
-@@ -1652,6 +1653,7 @@ static void gen_CFCMOVcc_st(DisasContext *s, X86DecodedInsn *decode)
-     MemOp ot = decode->op[0].ot;
- 
-     gen_jcc_noeob(s, cond ^ 1, label_false);
-+    gen_restore_cc_op_on_fault(s);
-     gen_op_st_v(s, ot, s->T0, s->A0);
-     gen_set_label(label_false);
- }
-@@ -3467,8 +3469,9 @@ static void gen_PUSHF(DisasContext *s, X86DecodedInsn *decode)
- {
-     gen_update_cc_op(s);
-     gen_helper_read_eflags(s->T0, tcg_env);
--    gen_push_v(s, s->T0);
-     assume_cc_op(s, CC_OP_EFLAGS);
-+    gen_restore_cc_op_on_fault(s);
-+    gen_push_v(s, s->T0);
- }
- 
- static MemOp gen_shift_count_1(DisasContext *s, X86DecodedInsn *decode,
-@@ -4136,6 +4139,9 @@ static void gen_SCAS(DisasContext *s, X86DecodedInsn *decode)
- static void gen_SETcc(DisasContext *s, X86DecodedInsn *decode)
- {
-     gen_setcc(s, decode->b & 0xf, s->T0);
-+    if (decode->op[0].has_ea) {
-+        gen_restore_cc_op_on_fault(s);
-+    }
- 
-     /*
-      * With APX ZU, the written value requests zero extension.  Since T0 is
-diff --git a/target/i386/tcg/translate.c b/target/i386/tcg/translate.c
-index 7197710..ba989f0 100644
---- a/target/i386/tcg/translate.c
-+++ b/target/i386/tcg/translate.c
-@@ -388,6 +388,17 @@ static void gen_update_cc_op(DisasContext *s)
-     }
- }
- 
-+/*
-+ * Computing a condition can replace CC_SRC with EFLAGS and change cc_op.
-+ * If a later memory access of the same instruction faults, restore the
-+ * new cc_op, not the one from the start of the instruction.  Only for
-+ * instructions that cannot fault before the change.
-+ */
-+static void gen_restore_cc_op_on_fault(DisasContext *s)
-+{
-+    tcg_set_insn_start_param(s->base.insn_start, 1, s->cc_op);
-+}
-+
- /* In instruction encodings for byte register accesses the
-  * register number usually indicates "low 8 bits of register N";
-  * however there are some special cases where N 4..7 indicates
-diff --git a/tests/tcg/x86_64/cfcmov-fault.c b/tests/tcg/x86_64/cfcmov-fault.c
-new file mode 100644
-index 0000000..cea48ac
---- /dev/null
-+++ b/tests/tcg/x86_64/cfcmov-fault.c
-@@ -0,0 +1,92 @@
-+/*
-+ * Test that CFCMOVcc keeps the flags when its memory access faults.
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+#define _GNU_SOURCE
-+#include <assert.h>
-+#include <cpuid.h>
-+#include <signal.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <sys/mman.h>
-+#include <ucontext.h>
-+
-+#define CC_P 0x004
-+#define CC_ALL 0x8d5
-+
-+static uint32_t *page;
-+static uint64_t saved_flags;
-+static int faults;
-+
-+static void handler(int sig, siginfo_t *info, void *puc)
-+{
-+    ucontext_t *uc = puc;
-+
-+    saved_flags = uc->uc_mcontext.gregs[REG_EFL] & CC_ALL;
-+    faults++;
-+    assert(mprotect(page, 4096, PROT_READ | PROT_WRITE) == 0);
-+}
-+
-+static int have_apx(void)
-+{
-+    uint32_t a, b, c, d;
-+
-+    if (!__get_cpuid(1, &a, &b, &c, &d) || !(c & bit_OSXSAVE)) {
-+        return 0;
-+    }
-+    asm("xgetbv" : "=a"(a), "=d"(d) : "c"(0));
-+    if (!(a & (1 << 19))) {
-+        return 0;
-+    }
-+    return __get_cpuid_count(7, 1, &a, &b, &c, &d) && (d & (1 << 21));
-+}
-+
-+int main(void)
-+{
-+    struct sigaction sa = {
-+        .sa_sigaction = handler,
-+        .sa_flags = SA_SIGINFO,
-+    };
-+    uint64_t flags;
-+    uint32_t val;
-+
-+    if (!have_apx()) {
-+        printf("SKIP: no APX\n");
-+        return 0;
-+    }
-+    assert(sigaction(SIGSEGV, &sa, NULL) == 0);
-+    page = mmap(NULL, 4096, PROT_READ | PROT_WRITE,
-+                MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+    assert(page != MAP_FAILED);
-+
-+    /* 7 + 3 > 0: cfcmovg (%rdi), %edx */
-+    page[0] = 0x1234;
-+    assert(mprotect(page, 4096, PROT_NONE) == 0);
-+    asm volatile("mov $7, %%ecx\n\t"
-+                 "add $3, %%ecx\n\t"
-+                 ".byte 0x62, 0xf4, 0x7c, 0x08, 0x4f, 0x17\n\t"
-+                 "pushfq\n\t"
-+                 "pop %0"
-+                 : "=r"(flags), "=d"(val) : "D"(page)
-+                 : "ecx", "cc", "memory");
-+    assert(faults == 1);
-+    assert(val == 0x1234);
-+    assert(saved_flags == CC_P);
-+    assert((flags & CC_ALL) == CC_P);
-+
-+    /* 7 + 3 > 0: cfcmovg %edx, (%rdi) */
-+    assert(mprotect(page, 4096, PROT_NONE) == 0);
-+    asm volatile("mov $7, %%ecx\n\t"
-+                 "add $3, %%ecx\n\t"
-+                 ".byte 0x62, 0xf4, 0x7c, 0x0c, 0x4f, 0x17\n\t"
-+                 "pushfq\n\t"
-+                 "pop %0"
-+                 : "=r"(flags) : "D"(page), "d"(0x5678)
-+                 : "ecx", "cc", "memory");
-+    assert(faults == 2);
-+    assert(page[0] == 0x5678);
-+    assert(saved_flags == CC_P);
-+    assert((flags & CC_ALL) == CC_P);
-+    return 0;
-+}
-diff --git a/tests/tcg/x86_64/meson.build b/tests/tcg/x86_64/meson.build
-index 5de9469..f1f2b8a 100644
---- a/tests/tcg/x86_64/meson.build
-+++ b/tests/tcg/x86_64/meson.build
-@@ -56,6 +56,7 @@ tests += {
- 
- tests += {
-   'adox.c': {'cflags': ['-O2']},
-+  'cfcmov-fault.c': {'qemu_args': ['-cpu', 'max']},
-   'cmpxchg.c': {},
-   'cross-modifying-code.c': {
-     'cflags': ['-pthread', '-Wl,--no-warn-rwx-segments']
-@@ -64,6 +65,7 @@ tests += {
-   'fxsave.c': {},
-   'noexec.c': {},
-   'segment-prefixes.c': {},
-+  'setcc-fault.c': {},
-   'test-1648.c': {},
-   'test-2175.c': {},
-   'test-2413.c': {},
-diff --git a/tests/tcg/x86_64/setcc-fault.c b/tests/tcg/x86_64/setcc-fault.c
-new file mode 100644
-index 0000000..3762660
---- /dev/null
-+++ b/tests/tcg/x86_64/setcc-fault.c
-@@ -0,0 +1,96 @@
-+/*
-+ * Test that SETcc and PUSHF keep the flags when their store faults.
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+#define _GNU_SOURCE
-+#include <assert.h>
-+#include <signal.h>
-+#include <stddef.h>
-+#include <stdint.h>
-+#include <sys/mman.h>
-+#include <ucontext.h>
-+
-+#define CC_C 0x001
-+#define CC_P 0x004
-+#define CC_A 0x010
-+#define CC_Z 0x040
-+#define CC_S 0x080
-+#define CC_O 0x800
-+#define CC_ALL (CC_C | CC_P | CC_A | CC_Z | CC_S | CC_O)
-+
-+static uint8_t *page;
-+static uint64_t saved_flags;
-+static int faults;
-+
-+static void handler(int sig, siginfo_t *info, void *puc)
-+{
-+    ucontext_t *uc = puc;
-+
-+    saved_flags = uc->uc_mcontext.gregs[REG_EFL] & CC_ALL;
-+    faults++;
-+    assert(mprotect(page, 4096, PROT_READ | PROT_WRITE) == 0);
-+}
-+
-+static void protect(void)
-+{
-+    assert(mprotect(page, 4096, PROT_NONE) == 0);
-+    faults = 0;
-+}
-+
-+int main(void)
-+{
-+    static uint8_t stack[65536] __attribute__((aligned(16)));
-+    stack_t ss = { .ss_sp = stack, .ss_size = sizeof(stack) };
-+    struct sigaction sa = {
-+        .sa_sigaction = handler,
-+        .sa_flags = SA_SIGINFO | SA_ONSTACK,
-+    };
-+    uint64_t flags;
-+
-+    assert(sigaltstack(&ss, NULL) == 0);
-+    assert(sigaction(SIGSEGV, &sa, NULL) == 0);
-+    page = mmap(NULL, 4096, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+    assert(page != MAP_FAILED);
-+
-+    /* 7 + 3 > 0 */
-+    protect();
-+    asm volatile("mov $7, %%ecx\n\t"
-+                 "add $3, %%ecx\n\t"
-+                 "setg (%1)\n\t"
-+                 "pushfq\n\t"
-+                 "pop %0"
-+                 : "=r"(flags) : "r"(page) : "ecx", "cc", "memory");
-+    assert(faults == 1);
-+    assert(page[0] == 1);
-+    assert(saved_flags == CC_P);
-+    assert((flags & CC_ALL) == CC_P);
-+
-+    /* 1 - 2 borrows */
-+    protect();
-+    asm volatile("mov $1, %%ecx\n\t"
-+                 "sub $2, %%ecx\n\t"
-+                 "setp (%1)\n\t"
-+                 "pushfq\n\t"
-+                 "pop %0"
-+                 : "=r"(flags) : "r"(page) : "ecx", "cc", "memory");
-+    assert(faults == 1);
-+    assert(page[0] == 1);
-+    assert(saved_flags == (CC_C | CC_P | CC_A | CC_S));
-+    assert((flags & CC_ALL) == (CC_C | CC_P | CC_A | CC_S));
-+
-+    /* PUSHF, with the stack in the page */
-+    protect();
-+    asm volatile("mov %%rsp, %%rdx\n\t"
-+                 "mov $5, %%ecx\n\t"
-+                 "lea 64(%1), %%rsp\n\t"
-+                 "neg %%ecx\n\t"
-+                 "pushfq\n\t"
-+                 "pop %0\n\t"
-+                 "mov %%rdx, %%rsp"
-+                 : "=&r"(flags) : "r"(page) : "ecx", "rdx", "cc", "memory");
-+    assert(faults == 1);
-+    assert(saved_flags == (CC_C | CC_A | CC_S));
-+    assert((flags & CC_ALL) == (CC_C | CC_A | CC_S));
-+    return 0;
-+}
--- 
-2.43.0
-
+Thanks,
+Jin Qi
 
