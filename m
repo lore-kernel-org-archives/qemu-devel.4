@@ -1,71 +1,71 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3C77606A31A
-	for <qemu-devel@archiver.kernel.org>; Sun, 27 Dec 2026 00:42:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F35F0606A31A
+	for <qemu-devel@archiver.kernel.org>; Sun, 27 Dec 2026 00:42:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VaQNbRS3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=INxqEbNn
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhcKM-0008Uc-1w; Sat, 26 Dec 2026 19:41:34 -0500
+	id 1xhcKH-0008Tq-84; Sat, 26 Dec 2026 19:41:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <baptiste.coudurier@gmail.com>)
- id 1xhbJz-0006bw-TE
- for qemu-devel@nongnu.org; Sat, 26 Dec 2026 18:37:10 -0500
-Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
+ id 1xhbJy-0006bW-84
+ for qemu-devel@nongnu.org; Sat, 26 Dec 2026 18:37:07 -0500
+Received: from mail-dy1-x1336.google.com ([2607:f8b0:4864:20::1336])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <baptiste.coudurier@gmail.com>)
- id 1xhbJy-0007uS-1R
- for qemu-devel@nongnu.org; Sat, 26 Dec 2026 18:37:07 -0500
-Received: by mail-dy1-x132f.google.com with SMTP id
- 5a478bee46e88-38431138772so5172838eec.1
- for <qemu-devel@nongnu.org>; Sat, 26 Dec 2026 15:37:05 -0800 (PST)
+ id 1xhbJv-0007j5-R1
+ for qemu-devel@nongnu.org; Sat, 26 Dec 2026 18:37:05 -0500
+Received: by mail-dy1-x1336.google.com with SMTP id
+ 5a478bee46e88-38a2a394335so5684970eec.1
+ for <qemu-devel@nongnu.org>; Sat, 26 Dec 2026 15:37:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798328224; x=1798933024; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1798328222; x=1798933022; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=5G8QJe3o4WZENTlWbpnW7QwFUk7YLvht26nPLkwwkPg=;
- b=VaQNbRS3g3y55Ku/oAJTXM7VM8NCZkFue0KMppmFX2vPY8QTq6qQFksGHqHaoHIiEc
- 4Oh01wK2vZ9hPWJU5K5MgAqncgtdASjvOhUZRoRKEYXMqkJOIgQfZxy+Ma8CW5QBO3uS
- x7KDsd6KsjJY6nD9uaxtH3Tnb6VYQ88AMDF1VRJE/LR6ANeHEB/YUPs4uuCaQAYWe5It
- aaqwZCpRoee5z8fvk+aLq6v31K7rPboLglD73p8wMF6UQebHesk9Rg1TEeJY+zELulwc
- k6psN/7EAct2UAMvQb8KaXseSk9XuFZ+9F+EaAolOAWRc2At0dtxAV4t3DEAC7qrgZO8
- iwcQ==
+ bh=xQ0w1Vr0EK+tDAT+g950Wapg0PHg0GajtdARUXmEQk4=;
+ b=INxqEbNneaoShcfb4bYK+wiF4mlIiY+OUvVpM7svJibsMRguX62VRDZ7NjzhRXEHRD
+ W/wbMUN/5DR9ImFozNRIh+X/iSP0evC6Sh6uSga604oKqyMXez311Ec0U1lOCp9moa6W
+ LkTdtKt1NU2ZM55AlvCtweTuvdKFzh9pgaCP7s0f5A+lCVD4I2/i7TlKJYy/MtCTy9Hx
+ b33WremkmLTCMhSDj34lIFpGnqdPs3ufUIvwQRKOtM/wwgBNtjgxhZxg1v6L14RfqkPS
+ 6VKY0wQrPR2Yi5jwMhGRAyksssjD9po5sZiyd8G7b6iGaF19qQ5TVzfr+BH3dLHkIHEw
+ 9oAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798328224; x=1798933024;
+ d=1e100.net; s=20260707; t=1798328222; x=1798933022;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=5G8QJe3o4WZENTlWbpnW7QwFUk7YLvht26nPLkwwkPg=;
- b=ixQG2ybj3ajLuncLpweoMgoP0crRudOpW0ezCMWWQuL7krA+bsbr4BGNowkAk/FErv
- EXs4AXb4xpX+iozUGbtsXIxrD6I1o9WwQc0i+OE4kg8ZGuGticc+faMI5H24e7kK2MR/
- F8+GjHDC+IfyE/YF5iGPCa5oWeHD3kGoZlMQjrtBkYXiDilOMypVuuyLPpECwvMpbMc5
- SxQHMVRL2V4jxS+1DguW4aXTgN0Rwuk+tZN/35Kf5rbOk3cUvUwHLh79H5bDtY91rpIG
- BuK8IRuaoYezXdTAVkFkc+TxOx62msLpYdi1h9xG7KIzakIVA5IX6V4Lym8djwxEGCvv
- Vk/Q==
-X-Gm-Message-State: AB4q+uE6eP8uhbHgmm2FfLKvQ5Go/xpXNBp2q9a2DJSIrzlggmMn7U6G
- j5n7CkUn1mqGxPOdLHED34Z3oUlBpXgX3g+agJN3IUFznfza24JV4NEq9RZlp2+R
-X-Gm-Gg: AZFdTZcvFSsEoNfVt5C1PB+xVgSgFKw/RGsCdIpx0IhHyNJmKeEer25StEsBRA2tU7V
- 9NQ9uXpo9oMl98Lk2YeHi5rQxPXA/Dmc3vYxc+6G0Zv7hzNr1TdkVB0ZRP62bdqmGijGwj23THt
- FXQJzGmAotZIlf4l14jZRvNHm/dPHE+clbdNw6c7YTU5DP8BS+JPCaePTwc11zDMa7s376+q7S2
- WXC+4WSWObGrxWmNkb17/+iaXdU7EIbQyPdrzx5nMTW34VjRbRXA9RyOYsdSSDjMAZuRjpB0U9q
- X0RkVxNcCjTxV0JgY8smBWksq8z7LqFvVMdVsYR5TEbDOa0gr01FgSnIIRYeasIxJ1st7Y6Gfhl
- ZYxS9OgKAd44dLNKzST2YtkSBRCWpq9xnkgbEZz8dO87/23dsVrjUEXLxcuS5z5OdcrAJTyNL6/
- ECQY829WVbuYSGXF9YPao96jWasO+MrLhpnHLV0myoQGQdwW8LvwaXq8+ZSbnhKON6NBD7hOeAi
- 41uyuOTOLi+V2gEgJq4yl5h2CGTFPIFKsNVeeeBAnMEGNFGGnGbisdhJoRUGakKyn1Ei5AWYWXM
- 6Fp5ElMGcRRpJ+bF90llPJCBoYEeG26PEA93924l4gCM2E0x19/wuZQC5DXjNpQ+Q3DdITzBleJ
- G52h4ydpgYpeF
-X-Received: by 2002:a05:7300:fd13:b0:382:c1cf:163b with SMTP id
- 5a478bee46e88-38b27a91a5cmr24652758eec.32.1798328224377; 
- Sat, 26 Dec 2026 15:37:04 -0800 (PST)
+ bh=xQ0w1Vr0EK+tDAT+g950Wapg0PHg0GajtdARUXmEQk4=;
+ b=PhimCDt0ricrUouaRsvdlYYGjO/KHAqUyvN28AlAhnTT6GvSv9pqZi2K1GXtAw74VV
+ B5htxylRBTGeR1yrtwcgEFSwvTgMfhZa3IkeBHSdGdPheKBWBINrLZV7AoesbaYba9lx
+ OSIZC/80Y46YVhVOX+WRy6aJHtINTOeyYG+njeDXGH/cp1sV2o2VOPN18X0dJoi6/SOd
+ H8z8CBlb+DbVCIQHgwz9Dr1kFtTrk3Bnr6yVm/43/c1U++ZCF8iV62rq4XmKiROY7Ifv
+ lQO3Sqz88CsyeEVtkJASCZK+1qGhXP9HoHo3u8E56HKDOkKRkufXfHr1FpuLKhAwBq7p
+ 1wIw==
+X-Gm-Message-State: AB4q+uHQolbsH4imEjTeLZpeo/jdQyJLvlLvyxLZWRNZ0zDQAeMiAwCJ
+ EedMxoYw6Yk0kxk2wbB/BRBYcZJyt19UYBeK4BrBfKhbdZVMpr0L29ZRjTfcSSqX
+X-Gm-Gg: AZFdTZcCisinr5CrKiraAn9UzPOEGsZ0ldqKsbeBscnIC1swPXn4GCemmaFOzLZEbX8
+ 39th+CmKetfsv/f9n/beeSNxuuj5TRPr2gOwAZeZSkhlo+AHqWHsiHssFvWTI/qOZyNAtz60vOI
+ ZkjLU44Ks/FGZdc3gKYde6nYiEpOa5x5ChgRCxh/tTQcl2oge3IeZAD/uNSE0WLyd0NrfY3Vf60
+ lqNMz5IV4Y+yeMznAoE3sJourUvUc2w5MShsHUrI9Vq1JnM9Q0IYzM+VFXgOnNvLgd0OhJtpWiB
+ SE5iculi2T2r7JDeUV8ZbX2HhwFl9cKtNLuRu293NBHp5Z4v/m4J0BxSf8n9WV9s96MCCGn0auJ
+ 6ngrk9aiERlPSvSk4TB293N5w349FsuMtfxX78pGVr+/QHm8gslcKtMhMGhBuF2AwNHoJg5BHI2
+ DfNPg+c4Rw/5YuJHeFEoUr6eC+lrSukASXdQjjsJH+DlOSxIs4ULxEcEFpIDaitCN02bf0z3X2x
+ 3/qFjHYNxtaR2925bkpWA0BEKt7w780dGoZulRXzKBEl++H1DcuByJ5QDkpMc1t5EIkQBaqqMFl
+ zFjlj69eqF8yiE25txvVwwRjupXpcGZbt2GXgwI/SQNmAmMAbzz5AfZju75Kj8SEfsFoGSAvB9q
+ 4q9uqxjKeQi2xeRix1EaSQiwJy5fQJ+98AQ==
+X-Received: by 2002:a05:7300:238f:b0:38a:5ce0:3919 with SMTP id
+ 5a478bee46e88-38b1822abadmr22872907eec.7.1798328222184; 
+ Sat, 26 Dec 2026 15:37:02 -0800 (PST)
 Received: from localhost.localdomain ([47.154.24.103])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38bfd67a38asm50989921eec.3.2026.12.26.15.37.03
+ 5a478bee46e88-38bfd67a38asm50989921eec.3.2026.12.26.15.37.01
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Sat, 26 Dec 2026 15:37:04 -0800 (PST)
+ Sat, 26 Dec 2026 15:37:01 -0800 (PST)
 From: Baptiste Coudurier <baptiste.coudurier@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
@@ -73,17 +73,18 @@ Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  Jiaxun Yang <jiaxun.yang@flygoat.com>,
  Aleksandar Rikalo <arikalo@gmail.com>,
  Baptiste Coudurier <baptiste.coudurier@gmail.com>
-Subject: [PATCH 6/6] tests/tcg/mips64el: Test Loongson MMI and EXT instructions
-Date: Sat, 26 Dec 2026 15:35:57 -0800
-Message-ID: <20261226233558.17282-7-baptiste.coudurier@gmail.com>
+Subject: [PATCH 2/6] target/mips: Fix Loongson MMI PMAXUB/PMINUB upper four
+ bytes
+Date: Sat, 26 Dec 2026 15:35:53 -0800
+Message-ID: <20261226233558.17282-3-baptiste.coudurier@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261226233558.17282-1-baptiste.coudurier@gmail.com>
 References: <20261226233558.17282-1-baptiste.coudurier@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::132f;
- envelope-from=baptiste.coudurier@gmail.com; helo=mail-dy1-x132f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1336;
+ envelope-from=baptiste.coudurier@gmail.com; helo=mail-dy1-x1336.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -111,168 +112,38 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Check the cases fixed by the previous commits. Use Loongson-3A1000,
-since Loongson-3A4000 only runs NaN2008 binaries.
+Only the low four bytes were handled, the upper four came from the
+first operand.
 
-AI-used-for: tests
+Fixes: bd277fa1966b ("target-mips: Implement Loongson Multimedia Instructions")
+AI-used-for: code
 Signed-off-by: Baptiste Coudurier <baptiste.coudurier@gmail.com>
 ---
- tests/tcg/mips64el/loongson-insns.c | 116 ++++++++++++++++++++++++++++
- tests/tcg/mips64el/meson.build      |  12 ++-
- 2 files changed, 127 insertions(+), 1 deletion(-)
- create mode 100644 tests/tcg/mips64el/loongson-insns.c
+ target/mips/tcg/lmmi_helper.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/tests/tcg/mips64el/loongson-insns.c b/tests/tcg/mips64el/loongson-insns.c
-new file mode 100644
-index 0000000000..f2e4c21fa9
---- /dev/null
-+++ b/tests/tcg/mips64el/loongson-insns.c
-@@ -0,0 +1,116 @@
-+/*
-+ * Test Loongson MMI and EXT user-mode instructions.
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+#include <stdint.h>
-+#include "../include/tap.h"
-+
-+#define MMI_OP(insn)                                            \
-+static uint64_t insn(uint64_t fs, uint64_t ft)                  \
-+{                                                               \
-+    uint64_t fd;                                                \
-+                                                                \
-+    asm volatile(                                               \
-+        "dmtc1 %[fs], $f2\n\t"                                  \
-+        "dmtc1 %[ft], $f4\n\t"                                  \
-+        #insn " $f6, $f2, $f4\n\t"                              \
-+        "dmfc1 %[fd], $f6\n\t"                                  \
-+        : [fd] "=r" (fd)                                        \
-+        : [fs] "r" (fs), [ft] "r" (ft)                          \
-+        : "$f2", "$f4", "$f6");                                 \
-+                                                                \
-+    return fd;                                                  \
-+}
-+
-+MMI_OP(packushb)
-+MMI_OP(psubusb)
-+MMI_OP(psubush)
-+MMI_OP(pmaxub)
-+MMI_OP(pminub)
-+MMI_OP(pcmpgtb)
-+MMI_OP(pcmpgth)
-+MMI_OP(pcmpgtw)
-+
-+static uint64_t gslwxc1_f0(const void *base, uint64_t index)
-+{
-+    uint64_t r;
-+
-+    asm volatile(
-+        "dmtc1 $0, $f0\n\t"
-+        "gslwxc1 $f0, 0(%[base], %[index])\n\t"
-+        "mfc1 %[r], $f0\n\t"
-+        : [r] "=r" (r)
-+        : [base] "r" (base), [index] "r" (index)
-+        : "$f0");
-+
-+    return r;
-+}
-+
-+static uint64_t gsldxc1_f0(const void *base, uint64_t index)
-+{
-+    uint64_t r;
-+
-+    asm volatile(
-+        "dmtc1 $0, $f0\n\t"
-+        "gsldxc1 $f0, 0(%[base], %[index])\n\t"
-+        "dmfc1 %[r], $f0\n\t"
-+        : [r] "=r" (r)
-+        : [base] "r" (base), [index] "r" (index)
-+        : "$f0");
-+
-+    return r;
-+}
-+
-+static uint64_t gsldx_zero_index(const void *base)
-+{
-+    uint64_t r;
-+
-+    asm volatile(
-+        "gsldx %[r], 0(%[base], $0)\n\t"
-+        : [r] "=r" (r)
-+        : [base] "r" (base));
-+
-+    return r;
-+}
-+
-+int main(void)
-+{
-+    static const uint64_t mem[2] = { 0, 0x0123456789abcdefull };
-+
-+    TAP_START();
-+
-+    /* Unsigned saturation clamps negative values to zero */
-+    TAP_CHECK(packushb(0x800000800100ffffull, 0x007fff807fff0001ull) ==
-+              0x7f00ff010080ff00ull);
-+    TAP_CHECK(psubusb(0x000180ff107f0009ull, 0x01027fff2080ff05ull) ==
-+              0x0000010000000004ull);
-+    TAP_CHECK(psubush(0x000080000001ffffull, 0x00017fff00020001ull) ==
-+              0x000000010000fffeull);
-+
-+    /* All eight bytes are compared */
-+    TAP_CHECK(pmaxub(0x01ff7f8000ff0180ull, 0xff0180ff01007f7full) ==
-+              0xffff80ff01ff7f80ull);
-+    TAP_CHECK(pminub(0x01ff7f8000ff0180ull, 0xff0180ff01007f7full) ==
-+              0x01017f800000017full);
-+
-+    /* Compares are signed */
-+    TAP_CHECK(pcmpgtb(0x7f80ff0001ff8000ull, 0x807f00ff00017f80ull) ==
-+              0xff0000ffff0000ffull);
-+    TAP_CHECK(pcmpgth(0x7fff8000ffff0000ull, 0x80007fff0000ffffull) ==
-+              0xffff00000000ffffull);
-+    TAP_CHECK(pcmpgtw(0x7fffffffffffffffull, 0x8000000000000000ull) ==
-+              0xffffffff00000000ull);
-+    TAP_CHECK(pcmpgtw(0x8000000000000000ull, 0x7fffffffffffffffull) ==
-+              0x00000000ffffffffull);
-+
-+    /* Indexed FP loads into $f0 are not prefetches */
-+    TAP_CHECK(gslwxc1_f0(mem, 8) == 0xffffffff89abcdefull);
-+    TAP_CHECK(gsldxc1_f0(mem, 8) == 0x0123456789abcdefull);
-+
-+    /* $zero is a valid index register */
-+    TAP_CHECK(gsldx_zero_index(mem + 1) == 0x0123456789abcdefull);
-+
-+    return tap_done();
-+}
-diff --git a/tests/tcg/mips64el/meson.build b/tests/tcg/mips64el/meson.build
-index a68ceab3b4..8c56d0ba04 100644
---- a/tests/tcg/mips64el/meson.build
-+++ b/tests/tcg/mips64el/meson.build
-@@ -1,5 +1,15 @@
- subdir('system')
+diff --git a/target/mips/tcg/lmmi_helper.c b/target/mips/tcg/lmmi_helper.c
+index 2cd449af5a..725c32ca6a 100644
+--- a/target/mips/tcg/lmmi_helper.c
++++ b/target/mips/tcg/lmmi_helper.c
+@@ -456,7 +456,7 @@ uint64_t HELPER(pmaxub)(uint64_t fs, uint64_t ft)
  
-+tests = tcg_tests_mips64
-+
-+tests += {
-+  'loongson-insns.c': {
-+    'cflags': ['-march=loongson3a'],
-+    'qemu_args': ['-cpu', 'Loongson-3A1000'],
-+    'protocol': 'tap',
-+  },
-+}
-+
- if 'qemu-mips64el' in emulators
-   tcg_tests += {
-     'mips64el-linux-user': {
-@@ -8,7 +18,7 @@ if 'qemu-mips64el' in emulators
-       'folder': 'mips64el',
-       'gdb_arch': 'mips64el',
-       'qemu': emulators['qemu-mips64el'],
--      'tests': tcg_tests_mips64,
-+      'tests': tests,
+     vs.d = fs;
+     vt.d = ft;
+-    for (i = 0; i < 4; i++) {
++    for (i = 0; i < 8; i++) {
+         vs.ub[i] = (vs.ub[i] >= vt.ub[i] ? vs.ub[i] : vt.ub[i]);
      }
-   }
+     return vs.d;
+@@ -469,7 +469,7 @@ uint64_t HELPER(pminub)(uint64_t fs, uint64_t ft)
  
+     vs.d = fs;
+     vt.d = ft;
+-    for (i = 0; i < 4; i++) {
++    for (i = 0; i < 8; i++) {
+         vs.ub[i] = (vs.ub[i] <= vt.ub[i] ? vs.ub[i] : vt.ub[i]);
+     }
+     return vs.d;
 -- 
 2.54.0 (Apple Git-157)
 
