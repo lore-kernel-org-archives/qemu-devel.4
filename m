@@ -1,49 +1,50 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F5ED606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9A1D606A32A
 	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:49:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=tjuewquu
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=eMEfZXiM
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhTyo-0004HI-PD; Sat, 26 Dec 2026 10:46:47 -0500
+	id 1xhU0z-0007NO-Lr; Sat, 26 Dec 2026 10:49:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTxQ-0001uO-MK; Sat, 26 Dec 2026 10:45:22 -0500
+ id 1xhTzX-0006ej-LT; Sat, 26 Dec 2026 10:47:31 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTxO-0003X7-As; Sat, 26 Dec 2026 10:45:20 -0500
+ id 1xhTzV-0004Rr-VA; Sat, 26 Dec 2026 10:47:31 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1798299552; bh=k4zVj2FuqJDwMmxOzM94HLUkvCpgnOC8A79+xb2H3Kg=;
+ t=1798299552; bh=t+Gz1PLQlYI6cWDFT1285albmGLEucqp6GJ2PiQpzkM=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=tjuewquuAtJtL9tGSL6zAg03tmybmMtrnNb/W5H453UtokkDopoNASCNR8dsFaTq5
- mMnw8dxBepO+offy0NEtiEMMtzdy7yFXuHxCV76BcfoNlCqVqWCdfn0kvR+M8zKXNv
- wh3/RnoNbZcHTaKN6AgFuEOTmx3ZcgYrzcgKlRvPOpmcCHNUzHSu+sIsNUDjZdbivd
- qhAq5d/m6FdIGjSdj7TiPdelv1Y60SXMhbBVGDt4A4IuHo8mvkYw4iWsIcc1wJXhUq
- 7O2vzO2Cwply1ukGQk/BLy96R4nhWAAmarwP+p+cBo4fESVnDHWHCdgxzjaUTDEOsW
- H+jcrXEWnw/qQ==
+ b=eMEfZXiMu6umNJu40mcUYORJfySKJYEKgrqrwIa9WZAT6sPEf6UC3ahud1bZZrqFa
+ j18l3IzhQ26V8QRtRt5KSLl6qFXuT6qzLmd9YcHu9TS6WURPiefC58zpNa8gpMhpmr
+ 75efnPU9S5pGERwv4GJI72CcVYvfnWKSklQUioa1EmerFazwIizTlGMyK6udbZw5iL
+ RA9tu+dro+ai9ne5y7CpbA/y9RDFIYJYmEciBMh5fJwoELrdSjrGj3L4UYJobgp4v0
+ 5yQZyp0vSBKIUL+asQWXwWNEQje/uUCgFD+5boiaPxmyAWiOXLw7XIjr3GzzKKIqwc
+ no2hLRgXvxisw==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 5FADE1F63EC;
+ by isrv.corpit.ru (Postfix) with ESMTP id C44FF1F640B;
  Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 5D5104802CE;
+ by tsrv.corpit.ru (Postfix) with ESMTP id C20544802E9;
  Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 08171107B0D; Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
+ id 39084107B37; Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, TAKANO Mitsuhiro <takano32@gmail.com>,
- Helge Deller <deller@gmx.de>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 92/97] linux-user: do not write mtype when msgrcv fails
-Date: Sat, 26 Dec 2026 18:38:40 +0300
-Message-ID: <20261226153849.1140905-36-mjt@tls.msk.ru>
+Cc: qemu-stable@nongnu.org, Xudong Zhang <boxzxd@gmail.com>,
+ Peter Maydell <peter.maydell@linaro.org>, Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-10.0.17 68/92] target/arm: Avoid 32-bit shift overflow in
+ tlbi_aa64_get_range()
+Date: Sat, 26 Dec 2026 18:37:54 +0300
+Message-ID: <20261226153825.1140725-16-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
-References: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
+In-Reply-To: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
+References: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -66,132 +67,61 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: TAKANO Mitsuhiro <takano32@gmail.com>
+From: Xudong Zhang <boxzxd@gmail.com>
 
-do_msgrcv() stores host_mb->mtype into the guest's buffer unconditionally,
-so a failed call (EINVAL, E2BIG, ENOMSG, ...) still overwrites the mtype
-field the caller set up, with whatever the uninitialised host buffer
-holds.
+In tlbi_aa64_get_range(), num, exponent, and page_shift are all
+32-bit unsigned ints, so:
 
-Write the mtype only when the host call returned a message, as bsd-user
-already does.
+    ret.length = (num + 1) << (exponent + page_shift);
 
-AI-used-for: code, tests
-Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
-Reviewed-by: Helge Deller <deller@gmx.de>
-Signed-off-by: Helge Deller <deller@gmx.de>
-(cherry picked from commit e7ac9cf0354beae56c0533adea7416e98e9944ff)
-(Mjt: drop changes to tests/tcg/multiarch/meson.build, since Makefile
- in there in <11.2.0 picks up the tests automatically)
+performs the shift in 32-bit arithmetic before widening to uint64_t.
+With FEAT_TLBIRANGE, num is in [0, 31], scale is in [0, 3]
+(exponent = 5 * scale + 1 in {1, 6, 11, 16}), and page_shift is in
+{12, 14, 16}:
+
+- For 4 KiB granule (page_shift = 12) and scale = 3 (exponent = 16),
+  num = 15 yields 16U << 28 which wraps modulo 2^32 to 0 instead of
+  4 GiB (and any num >= 15 truncates).
+- For 16 KiB granule (page_shift = 14) and scale = 3 (exponent = 16),
+  any num >= 3 overflows 32 bits.
+- For 64 KiB granule (page_shift = 16), scale = 2 with num = 31 wraps
+  32U << 27 to 0, and scale = 3 shifts a 32-bit unsigned int by 32,
+  which is undefined behavior in C.
+
+Cast (num + 1) to uint64_t so the shift is evaluated in 64-bit
+arithmetic (maximum shift count 32, maximum length 32 << 32 = 128 GiB).
+
+Cc: qemu-stable@nongnu.org
+Fixes: ab1cdb47bf89 ("target/arm: Introduce tlbi_aa64_get_range")
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5101
+Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
+Message-id: 20261217163242.393469-1-boxzxd@gmail.com
+Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
+Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
+(cherry picked from commit 2ed4b0cce9e97d9b2808871a751b2354fb00c360)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/linux-user/syscall.c b/linux-user/syscall.c
-index a1bf75aa2f0..9062abecb75 100644
---- a/linux-user/syscall.c
-+++ b/linux-user/syscall.c
-@@ -4446,7 +4446,9 @@ static inline abi_long do_msgrcv(int msqid, abi_long msgp,
-         unlock_user(target_mtext, target_mtext_addr, ret);
-     }
+diff --git a/target/arm/tcg/tlb-insns.c b/target/arm/tcg/tlb-insns.c
+index 78b91de2244..ebbe393056c 100644
+--- a/target/arm/tcg/tlb-insns.c
++++ b/target/arm/tcg/tlb-insns.c
+@@ -850,7 +850,7 @@ static TLBIRange tlbi_aa64_get_range(CPUARMState *env, ARMMMUIdx mmuidx,
+     scale = extract64(value, 44, 2);
+     exponent = (5 * scale) + 1;
  
--    target_mb->mtype = tswapal(host_mb->mtype);
-+    if (!is_error(ret)) {
-+        target_mb->mtype = tswapal(host_mb->mtype);
-+    }
+-    ret.length = (num + 1) << (exponent + page_shift);
++    ret.length = (uint64_t)(num + 1) << (exponent + page_shift);
  
- end:
-     if (target_mb)
-diff --git a/tests/tcg/multiarch/linux/linux-msgrcv.c b/tests/tcg/multiarch/linux/linux-msgrcv.c
-new file mode 100644
-index 00000000000..73ccbe23c0e
---- /dev/null
-+++ b/tests/tcg/multiarch/linux/linux-msgrcv.c
-@@ -0,0 +1,79 @@
-+/*
-+ * A failed msgrcv() must leave the message type in the guest buffer alone,
-+ * and a successful one must fill it in.
-+ *
-+ * The buffer starts with a marker in mtype.  If msgrcv() fails, the kernel
-+ * never touches the user buffer, so the marker has to survive; copying
-+ * back whatever the emulator's host-side buffer holds would show up here.
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+#include <assert.h>
-+#include <errno.h>
-+#include <string.h>
-+#include <sys/ipc.h>
-+#include <sys/msg.h>
-+
-+#define MARKER 0x1234
-+
-+struct msg {
-+    long mtype;
-+    char mtext[16];
-+};
-+
-+static void init(struct msg *m)
-+{
-+    memset(m, 0, sizeof(*m));
-+    m->mtype = MARKER;
-+}
-+
-+int main(void)
-+{
-+    struct msg m;
-+    int id = msgget(IPC_PRIVATE, IPC_CREAT | 0600);
-+
-+    assert(id >= 0);
-+
-+    /* Empty queue. */
-+    init(&m);
-+    assert(msgrcv(id, &m, sizeof(m.mtext), 0, IPC_NOWAIT) == -1);
-+    assert(errno == ENOMSG);
-+    assert(m.mtype == MARKER);
-+
-+    /* Message too long for the buffer, without MSG_NOERROR. */
-+    m.mtype = 7;
-+    strcpy(m.mtext, "hello");
-+    assert(msgsnd(id, &m, sizeof("hello"), 0) == 0);
-+    init(&m);
-+    assert(msgrcv(id, &m, 2, 0, IPC_NOWAIT) == -1);
-+    assert(errno == E2BIG);
-+    assert(m.mtype == MARKER);
-+
-+    /* No message of the requested type. */
-+    init(&m);
-+    assert(msgrcv(id, &m, sizeof(m.mtext), 8, IPC_NOWAIT) == -1);
-+    assert(errno == ENOMSG);
-+    assert(m.mtype == MARKER);
-+
-+    /* A truncated message succeeds and reports its type. */
-+    init(&m);
-+    assert(msgrcv(id, &m, 2, 0, IPC_NOWAIT | MSG_NOERROR) == 2);
-+    assert(m.mtype == 7);
-+    assert(memcmp(m.mtext, "he", 2) == 0);
-+
-+    /* So does an empty one. */
-+    m.mtype = 9;
-+    assert(msgsnd(id, &m, 0, 0) == 0);
-+    init(&m);
-+    assert(msgrcv(id, &m, sizeof(m.mtext), 0, IPC_NOWAIT) == 0);
-+    assert(m.mtype == 9);
-+
-+    /* Removed queue. */
-+    assert(msgctl(id, IPC_RMID, NULL) == 0);
-+    init(&m);
-+    assert(msgrcv(id, &m, sizeof(m.mtext), 0, IPC_NOWAIT) == -1);
-+    assert(errno == EIDRM || errno == EINVAL);
-+    assert(m.mtype == MARKER);
-+
-+    return 0;
-+}
+     if (param.select) {
+         ret.base = sextract64(value, 0, 37);
 -- 
 2.47.3
 
