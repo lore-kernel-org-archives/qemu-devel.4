@@ -1,50 +1,50 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61165606A31A
-	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:44:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 848E4606A31A
+	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:45:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=xCHe1vOv
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=R8Y6MZSi
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhTwl-0000pT-82; Sat, 26 Dec 2026 10:44:40 -0500
+	id 1xhTuD-0003B7-By; Sat, 26 Dec 2026 10:42:01 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTwM-0000TF-Ck; Sat, 26 Dec 2026 10:44:15 -0500
+ id 1xhTu8-00035Q-Gd; Sat, 26 Dec 2026 10:41:56 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTwK-0002i5-JE; Sat, 26 Dec 2026 10:44:14 -0500
+ id 1xhTu6-0004T5-N3; Sat, 26 Dec 2026 10:41:56 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1798299553; bh=CAUEPXsu5R4uLnjNTOiNse14bMsGdBrWNQimMU7LORs=;
+ t=1798299552; bh=rblMdmDbQk9QDs2fkNEhwO2XFaEEyMnsLUzKNLSN2xU=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=xCHe1vOvvdAqoQVgZYfq4w3f0LDwdMt2tq3glcuthvnMlgpK/Gvq4AUESQjOkrnaM
- DEoFAOZDryjLgak84r7WXm+ytxoFovOy4jzzFUFSt0hN67nm7t0dcdMMhkNKo5BnN/
- I9VYWmmtjh+9Kx9r28mK9lYyK198F5Dsr9YIqeJ/K9hRbXvS0MiOG2HgYgalhZRlBn
- ixW2xpU1oITTOcm1UzdCYoa6Lc7Xp4t2nScJ3KuvldTXJVJqOQlSlhV1o6qEWPwmOZ
- eXlwVOE+4XyWmV+lk8x+sbLme7ne8zTECOULaJBilpS8coQw0Cj3egGqu0uyRl48dz
- qyk/SYjmRw2ng==
+ b=R8Y6MZSi4+EwamJi195WOTDpow/ZhbPRTRuayCI0lryh+/bI4mxPAT4/qdkeag9ra
+ B6OvzjxVjCqQXMLmvE7cd20Gr0E/WmeFmHGrzeIDmAk9QfRReI/K8dp/j41MWep2QA
+ dXXGhKboEiop/QCecWCMQuxHHUyFPjNeqmQ42sSqTfzvWpIAM1L1K95h08JzdOqeDU
+ Lt96diYE73mA+z45QGm38kxwcjONeJpsPHz/+NNcyU2WVbeWqrFpQeGuFMh/vCROhe
+ dYOxJ0FnZd2hjTtjLNaw3IDM62Fdea2L0pIeCJxVojq7UIVRyw5OPzDbgMvHi8qmXK
+ u7TF45eYTvl1w==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 28C901F6431;
- Sat, 26 Dec 2026 18:39:13 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id 37A101F63DA;
+ Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 264164802FC;
- Sat, 26 Dec 2026 18:39:13 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id 357724802C5;
+ Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 7513A107B5D; Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
+ id DF8CE107AFB; Sat, 26 Dec 2026 18:39:10 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
 Cc: qemu-stable@nongnu.org, TAKANO Mitsuhiro <takano32@gmail.com>,
  Helge Deller <deller@gmx.de>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-10.0.17 87/92] linux-user: do not write mtype when msgrcv
- fails
-Date: Sat, 26 Dec 2026 18:38:13 +0300
-Message-ID: <20261226153825.1140725-35-mjt@tls.msk.ru>
+Subject: [Stable-11.1.5 83/97] linux-user: report EFAULT for a NULL
+ sysinfo/getitimer buffer
+Date: Sat, 26 Dec 2026 18:38:31 +0300
+Message-ID: <20261226153849.1140905-27-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
-References: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
+In-Reply-To: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
+References: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -76,123 +76,95 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: TAKANO Mitsuhiro <takano32@gmail.com>
 
-do_msgrcv() stores host_mb->mtype into the guest's buffer unconditionally,
-so a failed call (EINVAL, E2BIG, ENOMSG, ...) still overwrites the mtype
-field the caller set up, with whatever the uninitialised host buffer
-holds.
+Both handlers skip the copy-out when the guest pointer is zero and return
+success, so a caller that forgets the buffer gets an uninitialised result
+instead of the EFAULT the kernel reports for a NULL address.
 
-Write the mtype only when the host call returned a message, as bsd-user
-already does.
+Copy unconditionally: a NULL pointer then fails in lock_user_struct() and
+in copy_to_user_timeval() like any other unusable address.
 
-AI-used-for: code, tests
 Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
-Reviewed-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Helge Deller <deller@gmx.de>
-(cherry picked from commit e7ac9cf0354beae56c0533adea7416e98e9944ff)
-(Mjt: drop changes to tests/tcg/multiarch/meson.build, since Makefile
- in there in <11.2.0 picks up the tests automatically)
+(cherry picked from commit fadeabfa77834f7f0e5150bea30c6f0e52dc2b5f)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
 diff --git a/linux-user/syscall.c b/linux-user/syscall.c
-index b35174b870f..e73c7320737 100644
+index 2424dc1d8c7..ec5302ffa52 100644
 --- a/linux-user/syscall.c
 +++ b/linux-user/syscall.c
-@@ -4450,7 +4450,9 @@ static inline abi_long do_msgrcv(int msqid, abi_long msgp,
-         unlock_user(target_mtext, target_mtext_addr, ret);
-     }
+@@ -11693,7 +11693,7 @@ static abi_long do_syscall1(CPUArchState *cpu_env, int num, abi_long arg1,
+             struct itimerval value;
  
--    target_mb->mtype = tswapal(host_mb->mtype);
-+    if (!is_error(ret)) {
-+        target_mb->mtype = tswapal(host_mb->mtype);
-+    }
+             ret = get_errno(getitimer(arg1, &value));
+-            if (!is_error(ret) && arg2) {
++            if (!is_error(ret)) {
+                 if (copy_to_user_timeval(arg2,
+                                          &value.it_interval)
+                     || copy_to_user_timeval(arg2 + sizeof(struct target_timeval),
+@@ -11808,7 +11808,7 @@ static abi_long do_syscall1(CPUArchState *cpu_env, int num, abi_long arg1,
+             struct target_sysinfo *target_value;
+             struct sysinfo value;
+             ret = get_errno(sysinfo(&value));
+-            if (!is_error(ret) && arg1)
++            if (!is_error(ret))
+             {
+                 if (!lock_user_struct(VERIFY_WRITE, target_value, arg1, 0))
+                     return -TARGET_EFAULT;
+diff --git a/tests/tcg/multiarch/linux/linux-null-buffer.c b/tests/tcg/multiarch/linux/linux-null-buffer.c
+index 6246e477070..b099803c574 100644
+--- a/tests/tcg/multiarch/linux/linux-null-buffer.c
++++ b/tests/tcg/multiarch/linux/linux-null-buffer.c
+@@ -1,6 +1,15 @@
+ /*
+- * A zero-length getrandom() needs no valid buffer: the kernel never looks at
+- * the pointer, so getrandom(NULL, 0, 0) succeeds.
++ * Degenerate buffer pointers must behave like they do in the kernel.
++ *
++ * A zero-length getrandom() needs no valid buffer: the pointer is never
++ * used, so getrandom(NULL, 0, 0) succeeds.  A required output buffer, on
++ * the other hand, must not be silently skipped: sysinfo() and getitimer()
++ * have to report EFAULT for a NULL pointer.
++ *
++ * The NULL cases go through syscall() rather than the libc wrappers: on
++ * 32-bit x86, for example, getitimer() hands the kernel a local structure
++ * and copies the result out itself, so it would follow the NULL pointer
++ * before the kernel's answer could be seen.
+  *
+  * SPDX-License-Identifier: GPL-2.0-or-later
+  */
+@@ -9,11 +18,31 @@
+ #include <errno.h>
+ #include <stdlib.h>
+ #include <sys/random.h>
++#include <sys/syscall.h>
++#include <sys/sysinfo.h>
++#include <sys/time.h>
++#include <unistd.h>
  
- end:
-     if (target_mb)
-diff --git a/tests/tcg/multiarch/linux/linux-msgrcv.c b/tests/tcg/multiarch/linux/linux-msgrcv.c
-new file mode 100644
-index 00000000000..73ccbe23c0e
---- /dev/null
-+++ b/tests/tcg/multiarch/linux/linux-msgrcv.c
-@@ -0,0 +1,79 @@
-+/*
-+ * A failed msgrcv() must leave the message type in the guest buffer alone,
-+ * and a successful one must fill it in.
-+ *
-+ * The buffer starts with a marker in mtype.  If msgrcv() fails, the kernel
-+ * never touches the user buffer, so the marker has to survive; copying
-+ * back whatever the emulator's host-side buffer holds would show up here.
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+#include <assert.h>
-+#include <errno.h>
-+#include <string.h>
-+#include <sys/ipc.h>
-+#include <sys/msg.h>
+ int main(void)
+ {
++    char buf[8];
++    struct itimerval it;
++    struct sysinfo si;
 +
-+#define MARKER 0x1234
++    /* A zero-length request is not rejected for a NULL buffer. */
+     errno = 0;
+-    assert(getrandom(NULL, 0, 0) == 0);
++    assert(syscall(SYS_getrandom, NULL, 0, 0) == 0);
 +
-+struct msg {
-+    long mtype;
-+    char mtext[16];
-+};
++    /* A NULL output pointer is reported, not silently skipped. */
++    errno = 0;
++    assert(syscall(SYS_sysinfo, NULL) == -1 && errno == EFAULT);
++    errno = 0;
++    assert(syscall(SYS_getitimer, ITIMER_REAL, NULL) == -1 && errno == EFAULT);
 +
-+static void init(struct msg *m)
-+{
-+    memset(m, 0, sizeof(*m));
-+    m->mtype = MARKER;
-+}
-+
-+int main(void)
-+{
-+    struct msg m;
-+    int id = msgget(IPC_PRIVATE, IPC_CREAT | 0600);
-+
-+    assert(id >= 0);
-+
-+    /* Empty queue. */
-+    init(&m);
-+    assert(msgrcv(id, &m, sizeof(m.mtext), 0, IPC_NOWAIT) == -1);
-+    assert(errno == ENOMSG);
-+    assert(m.mtype == MARKER);
-+
-+    /* Message too long for the buffer, without MSG_NOERROR. */
-+    m.mtype = 7;
-+    strcpy(m.mtext, "hello");
-+    assert(msgsnd(id, &m, sizeof("hello"), 0) == 0);
-+    init(&m);
-+    assert(msgrcv(id, &m, 2, 0, IPC_NOWAIT) == -1);
-+    assert(errno == E2BIG);
-+    assert(m.mtype == MARKER);
-+
-+    /* No message of the requested type. */
-+    init(&m);
-+    assert(msgrcv(id, &m, sizeof(m.mtext), 8, IPC_NOWAIT) == -1);
-+    assert(errno == ENOMSG);
-+    assert(m.mtype == MARKER);
-+
-+    /* A truncated message succeeds and reports its type. */
-+    init(&m);
-+    assert(msgrcv(id, &m, 2, 0, IPC_NOWAIT | MSG_NOERROR) == 2);
-+    assert(m.mtype == 7);
-+    assert(memcmp(m.mtext, "he", 2) == 0);
-+
-+    /* So does an empty one. */
-+    m.mtype = 9;
-+    assert(msgsnd(id, &m, 0, 0) == 0);
-+    init(&m);
-+    assert(msgrcv(id, &m, sizeof(m.mtext), 0, IPC_NOWAIT) == 0);
-+    assert(m.mtype == 9);
-+
-+    /* Removed queue. */
-+    assert(msgctl(id, IPC_RMID, NULL) == 0);
-+    init(&m);
-+    assert(msgrcv(id, &m, sizeof(m.mtext), 0, IPC_NOWAIT) == -1);
-+    assert(errno == EIDRM || errno == EINVAL);
-+    assert(m.mtype == MARKER);
-+
-+    return 0;
-+}
++    /* The ordinary calls still work. */
++    assert(getrandom(buf, sizeof(buf), 0) == sizeof(buf));
++    assert(sysinfo(&si) == 0);
++    assert(getitimer(ITIMER_REAL, &it) == 0);
+ 
+     return EXIT_SUCCESS;
+ }
 -- 
 2.47.3
 
