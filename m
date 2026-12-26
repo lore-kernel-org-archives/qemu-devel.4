@@ -1,47 +1,47 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E25D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C50A0606A31A
 	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:50:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=hdJ28CSU
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=kPo8twf5
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhU1U-0008P1-F8; Sat, 26 Dec 2026 10:49:32 -0500
+	id 1xhTyy-00057o-FU; Sat, 26 Dec 2026 10:46:56 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTyh-0003yz-85; Sat, 26 Dec 2026 10:46:40 -0500
+ id 1xhTxp-0002hS-2x; Sat, 26 Dec 2026 10:45:46 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTyf-0001uV-Gf; Sat, 26 Dec 2026 10:46:39 -0500
+ id 1xhTxn-0003n5-9p; Sat, 26 Dec 2026 10:45:44 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1798299553; bh=eK+Aukl2pyEFMx6BqapLC6kWGIqJO7RX0pV5TO58FQw=;
+ t=1798299552; bh=zlGKc2eeq8b9S6NBIv8ELlAZZ+9TQOT8JwOa5r3oKow=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=hdJ28CSUqJg/+rYjor+gP+3VnZcPl7tB1elwJ0AIaXZTmnLlxROyRqv0NCcioc0+I
- pxZEu0GdI6NEttPvaPyX3Xa2V6AYkdhr9qeTZEoZ4M03NvxADy4HhDBZB9CdU1KCxC
- oYtHOPCakY6ozrQ+a2XueZYXycpLiwpFNxy3G0FI1eB10j//Ik61QJBIexlVtzPh6z
- jTlsgdgLtLPw8GGwEAmSfT53oQN6+SfdOh82zvW7++2WzOLGB0xj+ZDDUmiqZaZEWL
- hXzx7W6oA+EIBLiELthQY1We8SPY30VUhEhOoOr6vspMkR0Tcy5x3fWE6XUjB8eNXf
- BhqCOymuYWp6g==
+ b=kPo8twf5XUpyxpCwkhzfEXaFb3sjaGmmtUUmolMmTjaRTVMf2v8lIEtc5NAz+EY7w
+ jcI8sxQB2m+LJv1NM2Vb+5wLR4l03v8AIFu8ngnNBUfrOF9xoolKnG/z1Zp6lJy1TD
+ 6TkcldjMZ32CeySf0/uZxj7H96a6fGF0ssMxIM4LarfQAc51ohhXtSt8mnjdV82H8q
+ MPqJxG49cRxTTlSG3YeDxsrMM0x38MgncTANCQGQo3bE9TZPSLf/HvOc2WQr5NltE+
+ iJvHWfX7mc5B4Mu//XhSAKLR5oTXth+mg3q2WNirmosnM9TbmrkqNAFbLQZrTFewE8
+ oHXar4Nqm+23g==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 16C761F6429;
- Sat, 26 Dec 2026 18:39:13 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id F365A1F641F;
+ Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 146E04802F8;
- Sat, 26 Dec 2026 18:39:13 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id F06734802F3;
+ Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 682D3107B55; Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
+ id 5839A107B4B; Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
 Cc: qemu-stable@nongnu.org, TAKANO Mitsuhiro <takano32@gmail.com>,
  Helge Deller <deller@gmx.de>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-10.0.17 83/92] linux-user: check the ifc_buf pointer in
- SIOCGIFCONF
-Date: Sat, 26 Dec 2026 18:38:09 +0300
-Message-ID: <20261226153825.1140725-31-mjt@tls.msk.ru>
+Subject: [Stable-10.0.17 78/92] linux-user: report EFAULT for a NULL
+ sysinfo/getitimer buffer
+Date: Sat, 26 Dec 2026 18:38:04 +0300
+Message-ID: <20261226153825.1140725-26-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
 References: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
@@ -76,110 +76,95 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: TAKANO Mitsuhiro <takano32@gmail.com>
 
-do_ioctl_ifconf() hands the result of lock_user() for target_ifc_buf to
-thunk_convert() without looking at it.  An ifc_buf that cannot be locked,
-NULL or a length that reaches past the mapping, leaves argptr NULL and
-QEMU writes the first ifreq[] through it.
+Both handlers skip the copy-out when the guest pointer is zero and return
+success, so a caller that forgets the buffer gets an uninitialised result
+instead of the EFAULT the kernel reports for a NULL address.
 
-Report EFAULT when the buffer cannot be locked and there is at least one
-ifreq to copy.
+Copy unconditionally: a NULL pointer then fails in lock_user_struct() and
+in copy_to_user_timeval() like any other unusable address.
 
-Fixes: 059c2f2cd773 ("linux-user: convert ioctl(SIOCGIFCONF, ...) result.")
-AI-used-for: code, tests
 Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
-Reviewed-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Helge Deller <deller@gmx.de>
-(cherry picked from commit 94c98460f94256955405028509e8bc6caf084a39)
-(Mjt: drop changes to tests/tcg/multiarch/meson.build, since Makefile
- in there in <11.2.0 picks up the tests automatically)
+(cherry picked from commit fadeabfa77834f7f0e5150bea30c6f0e52dc2b5f)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
 diff --git a/linux-user/syscall.c b/linux-user/syscall.c
-index 3d5519ddb1e..b35174b870f 100644
+index e0e3ff441ac..ed98a91577d 100644
 --- a/linux-user/syscall.c
 +++ b/linux-user/syscall.c
-@@ -4900,6 +4900,10 @@ static abi_long do_ioctl_ifconf(const IOCTLEntry *ie, uint8_t *buf_temp,
-         if (target_ifc_buf != 0) {
-             /* copy ifreq[] to target user */
-             argptr = lock_user(VERIFY_WRITE, target_ifc_buf, target_ifc_len, 0);
-+            if (!argptr && nb_ifreq > 0) {
-+                ret = -TARGET_EFAULT;
-+                nb_ifreq = 0;
-+            }
-             for (i = 0; i < nb_ifreq ; i++) {
-                 thunk_convert(argptr + i * target_ifreq_size,
-                               host_ifc_buf + i * sizeof(struct ifreq),
-diff --git a/tests/tcg/multiarch/linux/linux-ifconf.c b/tests/tcg/multiarch/linux/linux-ifconf.c
-new file mode 100644
-index 00000000000..d4b3281db4d
---- /dev/null
-+++ b/tests/tcg/multiarch/linux/linux-ifconf.c
-@@ -0,0 +1,65 @@
-+/*
-+ * SIOCGIFCONF must report EFAULT, not crash, when there is something to
-+ * write and the guest buffer is unusable.
+@@ -11404,7 +11404,7 @@ static abi_long do_syscall1(CPUArchState *cpu_env, int num, abi_long arg1,
+             struct itimerval value;
+ 
+             ret = get_errno(getitimer(arg1, &value));
+-            if (!is_error(ret) && arg2) {
++            if (!is_error(ret)) {
+                 if (copy_to_user_timeval(arg2,
+                                          &value.it_interval)
+                     || copy_to_user_timeval(arg2 + sizeof(struct target_timeval),
+@@ -11519,7 +11519,7 @@ static abi_long do_syscall1(CPUArchState *cpu_env, int num, abi_long arg1,
+             struct target_sysinfo *target_value;
+             struct sysinfo value;
+             ret = get_errno(sysinfo(&value));
+-            if (!is_error(ret) && arg1)
++            if (!is_error(ret))
+             {
+                 if (!lock_user_struct(VERIFY_WRITE, target_value, arg1, 0))
+                     return -TARGET_EFAULT;
+diff --git a/tests/tcg/multiarch/linux/linux-null-buffer.c b/tests/tcg/multiarch/linux/linux-null-buffer.c
+index 6246e477070..b099803c574 100644
+--- a/tests/tcg/multiarch/linux/linux-null-buffer.c
++++ b/tests/tcg/multiarch/linux/linux-null-buffer.c
+@@ -1,6 +1,15 @@
+ /*
+- * A zero-length getrandom() needs no valid buffer: the kernel never looks at
+- * the pointer, so getrandom(NULL, 0, 0) succeeds.
++ * Degenerate buffer pointers must behave like they do in the kernel.
 + *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+#define _GNU_SOURCE
-+#include <assert.h>
-+#include <errno.h>
-+#include <net/if.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/ioctl.h>
-+#include <sys/mman.h>
-+#include <sys/socket.h>
++ * A zero-length getrandom() needs no valid buffer: the pointer is never
++ * used, so getrandom(NULL, 0, 0) succeeds.  A required output buffer, on
++ * the other hand, must not be silently skipped: sysinfo() and getitimer()
++ * have to report EFAULT for a NULL pointer.
++ *
++ * The NULL cases go through syscall() rather than the libc wrappers: on
++ * 32-bit x86, for example, getitimer() hands the kernel a local structure
++ * and copies the result out itself, so it would follow the NULL pointer
++ * before the kernel's answer could be seen.
+  *
+  * SPDX-License-Identifier: GPL-2.0-or-later
+  */
+@@ -9,11 +18,31 @@
+ #include <errno.h>
+ #include <stdlib.h>
+ #include <sys/random.h>
++#include <sys/syscall.h>
++#include <sys/sysinfo.h>
++#include <sys/time.h>
 +#include <unistd.h>
+ 
+ int main(void)
+ {
++    char buf[8];
++    struct itimerval it;
++    struct sysinfo si;
 +
-+int main(void)
-+{
-+    struct ifconf ifc;
-+    struct ifreq req[64];
-+    void *bad;
-+    int s;
++    /* A zero-length request is not rejected for a NULL buffer. */
+     errno = 0;
+-    assert(getrandom(NULL, 0, 0) == 0);
++    assert(syscall(SYS_getrandom, NULL, 0, 0) == 0);
 +
-+    s = socket(AF_INET, SOCK_DGRAM, 0);
-+    if (s < 0) {
-+        return EXIT_SUCCESS; /* no IPv4 sockets here */
-+    }
-+
-+    /* A NULL buffer asks for the size needed. */
-+    memset(&ifc, 0, sizeof(ifc));
-+    assert(ioctl(s, SIOCGIFCONF, &ifc) == 0);
-+    if (ifc.ifc_len == 0) {
-+        return EXIT_SUCCESS; /* no IPv4 addresses, nothing to write */
-+    }
-+
-+    /* A buffer that can hold the result works. */
-+    memset(&ifc, 0, sizeof(ifc));
-+    ifc.ifc_len = sizeof(req);
-+    ifc.ifc_req = req;
-+    assert(ioctl(s, SIOCGIFCONF, &ifc) == 0);
-+    assert(ifc.ifc_len > 0);
-+
-+    /* An unusable buffer is reported, not followed. */
-+    bad = mmap(NULL, 65536, PROT_NONE,
-+               MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+    assert(bad != MAP_FAILED);
-+    memset(&ifc, 0, sizeof(ifc));
-+    ifc.ifc_len = sizeof(struct ifreq);
-+    ifc.ifc_buf = bad;
++    /* A NULL output pointer is reported, not silently skipped. */
 +    errno = 0;
-+    assert(ioctl(s, SIOCGIFCONF, &ifc) == -1 && errno == EFAULT);
-+
-+    ifc.ifc_len = sizeof(struct ifreq);
-+    ifc.ifc_buf = (char *)1;
++    assert(syscall(SYS_sysinfo, NULL) == -1 && errno == EFAULT);
 +    errno = 0;
-+    assert(ioctl(s, SIOCGIFCONF, &ifc) == -1 && errno == EFAULT);
++    assert(syscall(SYS_getitimer, ITIMER_REAL, NULL) == -1 && errno == EFAULT);
 +
-+    /* Nothing to write needs no buffer. */
-+    ifc.ifc_len = 0;
-+    ifc.ifc_buf = bad;
-+    assert(ioctl(s, SIOCGIFCONF, &ifc) == 0);
-+
-+    return EXIT_SUCCESS;
-+}
++    /* The ordinary calls still work. */
++    assert(getrandom(buf, sizeof(buf), 0) == sizeof(buf));
++    assert(sysinfo(&si) == 0);
++    assert(getitimer(ITIMER_REAL, &it) == 0);
+ 
+     return EXIT_SUCCESS;
+ }
 -- 
 2.47.3
 
