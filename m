@@ -1,50 +1,50 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C298606A31A
-	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:52:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A2A4606A31A
+	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:52:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=bhzECqb1
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=vm1fLYgv
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhTxN-0001Vi-Ah; Sat, 26 Dec 2026 10:45:17 -0500
+	id 1xhTyr-0004dT-3B; Sat, 26 Dec 2026 10:46:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTwo-0000zP-9Y; Sat, 26 Dec 2026 10:44:43 -0500
+ id 1xhTxQ-0001uP-MK; Sat, 26 Dec 2026 10:45:22 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTwl-0002jS-K7; Sat, 26 Dec 2026 10:44:41 -0500
+ id 1xhTxO-0003XB-B1; Sat, 26 Dec 2026 10:45:19 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1798299552; bh=NhiHzni4ojYZ4FXRWmaJqWQHtuqY/pIKWKLsMNYARJ0=;
+ t=1798299552; bh=BkmCWaWVwGew3ox1L7yufpMom4sQb3uC7GjNghWxe10=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=bhzECqb1NPWmfbKuSwroolfaCRduGwabTxfsd2mLq8izMk3/wQtO5o3MoTB+WbBHL
- zZt6aphchFzT3PBs1ZjCPs5eYGX3p2w06r/au1YsRdYaohj+8CVkJHKgRV3yfJa7yd
- aRO2z3fW8YNDetdl8gYGbwlX8V5fqyu/db0h6ZH7zUngjsalgq4yoxp10JAVFbabLw
- tDL4keLytpA2QP5OQh5J2UHuKXG4kYZTt9qq/Rw9NkPTxb9Z/VJWzySekn8FgiJDG0
- bx/j2ZndhPDV8lU9l2d4C2JU00XqfNTwLbkhzVP41gIJuEZVWvF3Mwe1cAmKcz6XrM
- bcf8fXqHzUCsA==
+ b=vm1fLYgvPyfOXjVpLBJCntB//hJRwOeN9Mq2bNUcqj8tjHSfek1T9Hh4rWBdaNLOV
+ eZq06K2QKBloBPXDEEzSu0nIBSuQtTGje+VKdPY16Vr0tUErsNembjWO0F7oLVWNRg
+ dleSScAzC/dW2Haa3TWBKQfs2mrr0ZVdMG7ibXNb+Wc6licaHJNMpSSozMQNXpMEUm
+ ngw3tfuXeYb17UqF83uSs204JZX3x0N4x0xD5yAmVIyFlammBkxh6vpucpzjU8Vctj
+ KR0+YcK91wP5f1mOd4YHHdkUSXagJjmseTKkBDlrZNdYB9o0qtZHc+dsRlb3fWoK/D
+ TBKSoIh3TEs5A==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id A7C851F6404;
+ by isrv.corpit.ru (Postfix) with ESMTP id 5B1691F63EA;
  Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id A58B34802E3;
+ by tsrv.corpit.ru (Postfix) with ESMTP id 58F114802CD;
  Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 26AA0107B2B; Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
+ id 04FAB107B0B; Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, Wei Zhang <q1969730106@gmail.com>,
- Peter Maydell <peter.maydell@linaro.org>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-10.0.17 62/92] hw/intc/arm_gic: Pass physical CPU id in
- gic_do_hyp_write()
-Date: Sat, 26 Dec 2026 18:37:48 +0300
-Message-ID: <20261226153825.1140725-10-mjt@tls.msk.ru>
+Cc: qemu-stable@nongnu.org, TAKANO Mitsuhiro <takano32@gmail.com>,
+ Helge Deller <deller@gmx.de>, Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-11.1.5 91/97] linux-user: check mremap's new_size against the
+ host page size too
+Date: Sat, 26 Dec 2026 18:38:39 +0300
+Message-ID: <20261226153849.1140905-35-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
-References: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
+In-Reply-To: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
+References: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -67,50 +67,42 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Wei Zhang <q1969730106@gmail.com>
+From: TAKANO Mitsuhiro <takano32@gmail.com>
 
-gic_do_hyp_write() passes id + GIC_NCPU to gic_hyp_write(), even though
-gic_hyp_write() expects a physical CPU index (0 .. GIC_NCPU - 1),
-indexes s->h_hcr[cpu], s->h_apr[cpu], and s->h_lr[lr_idx][cpu] directly,
-and computes vcpu = cpu + GIC_NCPU internally.
+The new_size check rounds to the target page size.  On a host whose page
+is larger than the guest's, a new_size below the host page size still
+rounds to 0 there and the zero length reaches mmap_find_vma() again.
 
-As a result, writes through processor-specific GICH windows offset into
-the next list register (GICH_LR<n> lands in GICH_LR<n+1>) and access
-other per-CPU GICH arrays out of bounds.
+Round to the host page size in the same check.
 
-Pass id directly, matching gic_do_hyp_read().
-
-Cc: qemu-stable@nongnu.org
-Fixes: 527d296f5d236 ("intc/arm_gic: Implement the virtual interface registers")
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5171
-Signed-off-by: Wei Zhang <q1969730106@gmail.com>
-Message-id: 20261214062604.5171-1-q1969730106@gmail.com
-Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
-Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
-(cherry picked from commit 392df8488a9f2d4764657501522313783f538ed5)
+AI-used-for: code
+Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
+Reviewed-by: Helge Deller <deller@gmx.de>
+Signed-off-by: Helge Deller <deller@gmx.de>
+(cherry picked from commit e8950906e054245aa178189b3e39f94edfef8ed2)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/hw/intc/arm_gic.c b/hw/intc/arm_gic.c
-index fe757ab1df5..bf872cfc81d 100644
---- a/hw/intc/arm_gic.c
-+++ b/hw/intc/arm_gic.c
-@@ -2054,7 +2054,7 @@ static MemTxResult gic_do_hyp_write(void *opaque, hwaddr addr,
-     GICState *s = *backref;
-     int id = (backref - s->backref);
+diff --git a/linux-user/mmap.c b/linux-user/mmap.c
+index 54e4497827d..2750572f44b 100644
+--- a/linux-user/mmap.c
++++ b/linux-user/mmap.c
+@@ -1129,7 +1129,8 @@ abi_long target_mremap(abi_ulong old_addr, abi_ulong old_size,
+     int prot;
+     void *host_addr;
  
--    return gic_hyp_write(s, id + GIC_NCPU, addr, value, attrs);
-+    return gic_hyp_write(s, id, addr, value, attrs);
- 
- }
- 
+-    if (TARGET_PAGE_ALIGN(new_size) == 0) {
++    if (ROUND_UP(TARGET_PAGE_ALIGN(new_size),
++                 qemu_real_host_page_size()) == 0) {
+         errno = EINVAL;
+         return -1;
+     }
 -- 
 2.47.3
 
