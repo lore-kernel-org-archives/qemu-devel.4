@@ -1,48 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A8EC606A31A
-	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 11:59:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75095606A31A
+	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 12:02:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=gVt+IlhM
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=nWXeLomx
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhQQL-00068f-2k; Sat, 26 Dec 2026 06:58:57 -0500
+	id 1xhQTl-00071Y-61; Sat, 26 Dec 2026 07:02:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>)
- id 1xhQQD-00067Y-O7; Sat, 26 Dec 2026 06:58:50 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xhQTe-00071K-Aq
+ for qemu-devel@nongnu.org; Sat, 26 Dec 2026 07:02:22 -0500
 Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>)
- id 1xhQQB-00048d-Uo; Sat, 26 Dec 2026 06:58:49 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xhQTc-0004Nm-0k
+ for qemu-devel@nongnu.org; Sat, 26 Dec 2026 07:02:21 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798286323; bh=00ZwD7U8L8xfKHVGhla601ex12Kpls1bfdtJWoIkG4I=;
+ t=1798286476; bh=qLHBlkTnJTXl7JPsYfV+5x+5xvkA2Ih+CypEnizUKlg=;
  h=X-EA-Auth:Message-ID:Date:MIME-Version:Subject:To:Cc:References:
  From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
- b=gVt+IlhMDQttOCdz2kxg1yTbId4RxjWYPlj3wYOaUicsDSpzAPXNe+DQhSvI0sbB4
- Y8BVaX0FX1hb6FbK4Y4VeHllDicuFzCntvVNh6LQ57zQ7hKDAhHnYEsxr+H5g9DpNI
- zK00/a7zVwUe5PWbj1vB8Wcet/syzRSjjAd6XWDQ=
-Received: by be1-5.in.mailobj.net [192.168.91.15] with ESMTP
+ b=nWXeLomxl/u+tOVfnCS+R6HKJMoc/guPOgHDjQT96/p4SanfTBtF5AnS3aU3I3jy8
+ dO5YAUStQeEwvqm0sD1IQ+GzLLhlnlcBzsGZYgqwxLx7vYRlL3oDABzLRaMPeWMn+r
+ /nISOh0e5G3dCt8NwgwaacLngh61vNII1hpcX2ao=
+Received: by be1-2.in.mailobj.net [192.168.91.12] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Sat, 26 Dec 2026 12:58:43 +0100 (CET)
-X-EA-Auth: /UQfXsZt6t9HXdONcnW72dQECjQ2HzVw45lWyPKpSYfMah04qFOi3JXjEZZEOKVQ3IGTeyJlIDky0wG7vVIJalwlTYDmXW5U
-Message-ID: <0875ea50-7345-40be-be68-795138766433@mailo.com>
-Date: Sat, 26 Dec 2026 12:58:42 +0100
+ Sat, 26 Dec 2026 13:01:16 +0100 (CET)
+X-EA-Auth: J+2z7twdnPh8Fv3mt6oZA/QU0LDW2fb/hUeD5xT84Y6omsaeWA4BWN82K3bD39iay2Rb6TQ31WQK25oaBH7xVosMHVqoznFa
+Message-ID: <8171b862-55f8-4b72-9c2d-61efaeab4d0d@mailo.com>
+Date: Sat, 26 Dec 2026 13:01:14 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] hw/pci/pcie_host: Make pcie_host_mmcfg_map/unmap() static
-To: Shraavasti Bhat <shraavastib@gmail.com>, qemu-devel@nongnu.org
-Cc: "Michael S . Tsirkin" <mst@redhat.com>, qemu-trivial@nongnu.org,
- John Snow <jsnow@redhat.com>
-References: <20261225204945.54407-1-shraavastib@gmail.com>
-From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@mailo.com>
+Subject: Re: [PATCH 01/11] target/hexagon: don't use HVX on a core that has
+ none
 Content-Language: en-US
-In-Reply-To: <20261225204945.54407-1-shraavastib@gmail.com>
+To: Brian Cain <brian.cain@oss.qualcomm.com>, qemu-devel@nongnu.org
+Cc: Laurent Vivier <lvivier@redhat.com>, Laurent Vivier <laurent@vivier.eu>,
+ Helge Deller <deller@gmx.de>, Paolo Bonzini <pbonzini@redhat.com>,
+ Fabiano Rosas <farosas@suse.de>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+References: <20261225005615.1686630-1-brian.cain@oss.qualcomm.com>
+ <20261225005615.1686630-2-brian.cain@oss.qualcomm.com>
+From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@mailo.com>
+In-Reply-To: <20261225005615.1686630-2-brian.cain@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
@@ -66,35 +70,52 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 25/12/26 21:49, Shraavasti Bhat wrote:
-> Functions pcie_host_mmcfg_map() and pcie_host_mmcfg_unmap() are made static.
-> Their only caller is pcie_host_mmcfg_update(), in the same file.
-> The prototypes are removed from include/hw/pci/pcie_host.h.
-> pcie_host_mmcfg_init() is kept public, given it is used by gpex,
-> xilinx-pcie, aspeed_pcie.
-> pcie_host_mmcfg_update() is kept public as it is used by q35, ppc440.
-> No functional change.
+On 25/12/26 01:56, Brian Cain wrote:
+> hexagon_dump() dereferenced the vector registers of a core without HVX
+> contexts, which crashed QEMU on "info registers".  Skip them there, in
+> the gdbstub's HVX group and in the SSR.XE/XA context checks for such a
+> core, and report the HVX hwcap only from v60 on.
 > 
-> Signed-off-by: Shraavasti Bhat <shraavastib@gmail.com>
+> Signed-off-by: Brian Cain <brian.cain@oss.qualcomm.com>
 > ---
-> First patch, no functional change.
-> Intent email: https://lore.kernel.org/qemu-devel/CAGq_MYmGFn1pRfsMC4p1h4_ek1NnOrBCvPxbE4bex-6YOYwftg@mail.gmail.com/
-> 
-> Testing: all targets build, clean.
-> make check-qtest-x86_64 passes, including q35-test and bios-tables-test.
-> 3 failures (macOS, exFAT) virtio-9p hardlink_file, test-filter-buffer,
-> test-filter-redirector also fail on unpatched master.
-> 
->   hw/pci/pcie_host.c         | 5 ++---
->   include/hw/pci/pcie_host.h | 2 --
->   2 files changed, 2 insertions(+), 5 deletions(-)
+>   linux-user/hexagon/elfload.c |  6 ++++--
+>   target/hexagon/cpu.c         | 19 +++++++++++++++----
+>   target/hexagon/cpu_helper.c  |  2 +-
+>   3 files changed, 20 insertions(+), 7 deletions(-)
 
-Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+
+> +static bool hexagon_cpu_has_hvx(HexagonCPU *cpu)
+> +{
+> +#ifdef CONFIG_USER_ONLY
+> +    return cpu->cfg.hex_def->hex_version >= HEX_VER_V60;
+> +#else
+> +    return cpu->hvx_ctx[0];
+> +#endif
+> +}
+
+
+> diff --git a/target/hexagon/cpu_helper.c b/target/hexagon/cpu_helper.c
+> index ff9a76d4844..a06ff30ab75 100644
+> --- a/target/hexagon/cpu_helper.c
+> +++ b/target/hexagon/cpu_helper.c
+> @@ -476,7 +476,7 @@ void hexagon_modify_ssr(CPUHexagonState *env, uint32_t new, uint32_t old)
+>       bool xa_changed = GET_SSR_FIELD(SSR_XA, new) != GET_SSR_FIELD(SSR_XA, old);
+>       bool xe_changed = GET_SSR_FIELD(SSR_XE, new) != GET_SSR_FIELD(SSR_XE, old);
+>   
+> -    if (xa_changed || xe_changed) {
+> +    if (env_archcpu(env)->hvx_ctx[0] && (xa_changed || xe_changed)) {
+
+        if (hexagon_cpu_has_hvx(...) && ...) {
+
+>           unsigned idx = xa_changed
+>               ? hexagon_hvx_select_context(env, new)
+>               : hexagon_hvx_context_index(env_archcpu(env),
+
 
 
 
