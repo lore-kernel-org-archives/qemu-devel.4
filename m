@@ -1,53 +1,54 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08D00606A31A
-	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:45:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC1D2606A31A
+	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:46:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=vhRySddk
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=SJe0xAxe
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhTu6-000314-UQ; Sat, 26 Dec 2026 10:41:55 -0500
+	id 1xhTw8-0007X1-BC; Sat, 26 Dec 2026 10:44:00 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTu5-0002xC-87; Sat, 26 Dec 2026 10:41:53 -0500
+ (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>) id 1xhTvz-0006bE-Kk
+ for qemu-devel@nongnu.org; Sat, 26 Dec 2026 10:43:51 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTu3-0003xx-GI; Sat, 26 Dec 2026 10:41:52 -0500
+ (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>) id 1xhTvw-00024d-M4
+ for qemu-devel@nongnu.org; Sat, 26 Dec 2026 10:43:50 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1798299551; bh=zu+BEApQhAH6pIuF2CsMiFBLcvL1fd6VjGmN8ZRVCeU=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=vhRySddk9WtqW1046uXATCp73q9Zunscfh0b36wjEcsWSvL82PASdj0rXSBZeR37r
- cAiKKSIQsfGInI1A2l3RrWhSPo2VAL3gEoQn+Cndz/yk9af1oKCNEQoEQF9yGUzMJ4
- B3TNFL3CSFXlK5NBbNs2qNmRTbnA65zMPK/XlHWdWMCqsX/HqRcDy02vCdZD7An8L2
- PDB9X+yL9rtlW/XLzYVuDL4tCCRk9FrXRdyOLbyke0WHJpQ+ZzExWKPnTSVsVc7kK3
- EIVFTjVpWL0is23KafrzkZ89rk+rjt1BW0IsPRzbaL6CAQTOFYpJPVuRYFv+02oA1N
- zCuXow8h2R+uA==
+ t=1798286779; bh=rHxKLD95OXoNXtGOGsUQzVNJ0bgJtw4nK7cSWjOB8fs=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To;
+ b=SJe0xAxetjCOeeMkTXZPY3FxMjlaUdS5z98Wo+GCm/HfL2PIT+/OUnm3BhGOyr59e
+ 1jrYjaEH946IDYFtN49pBvmJxt6+G1DlMP8QxWdhmMVY8IvTaZ4uBvKC42Qc+fWuBV
+ GF9ABVb6Q2RNSk7aToCYLZnBwFllm2gF/l3Qf+pQNYh35eV4qloHfw2N/eMrWVKYGr
+ E+0FWIEnx1CKSrJeh5XHvDsvAroYFaBMoVi4rGgCHLggz4TBXB3tEKendp7I+bN3Kg
+ ikq88DR/x/EYm+DYCocWz7/MXtFSpy6aPCLRnxxadVTIgvYj1aMXDL0kEOTBQal4VI
+ iNq4hire2CdqQ==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 31F801F63B4;
- Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
-Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 0DF764802AE;
- Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
-Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 98742107ACD; Sat, 26 Dec 2026 18:39:10 +0300 (MSK)
-From: Michael Tokarev <mjt@tls.msk.ru>
-To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, Khushit Shah <khushit.shah@nutanix.com>,
- Peter Maydell <peter.maydell@linaro.org>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 60/97] qtest/arm-cpu-features: Replace __builtin_clzll
- with clz64
-Date: Sat, 26 Dec 2026 18:38:08 +0300
-Message-ID: <20261226153849.1140905-4-mjt@tls.msk.ru>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
-References: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
+ by isrv.corpit.ru (Postfix) with ESMTP id 2D8CA1F5A69;
+ Sat, 26 Dec 2026 15:06:19 +0300 (MSK)
+Received: from [192.168.177.130] (mjt.wg.tls.msk.ru [192.168.177.130])
+ by tsrv.corpit.ru (Postfix) with ESMTP id 1FA504801DA;
+ Sat, 26 Dec 2026 15:06:19 +0300 (MSK)
+Message-ID: <c48d0cfa-5205-49a5-8a49-9670c2c532a3@tls.msk.ru>
+Date: Sat, 26 Dec 2026 15:06:18 +0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] linux-user: add SEM_STAT_ANY, MSG_STAT_ANY and
+ SHM_STAT_ANY
+To: TAKANO Mitsuhiro <takano32@gmail.com>, qemu-devel@nongnu.org
+Cc: Laurent Vivier <laurent@vivier.eu>, Helge Deller <deller@gmx.de>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ =?UTF-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
+References: <20261215145713.1171595-1-takano32@gmail.com>
+Content-Language: en-US, ru-RU
+From: Michael Tokarev <mjt@tls.msk.ru>
+In-Reply-To: <20261215145713.1171595-1-takano32@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
  helo=isrv.corpit.ru
 X-Spam_score_int: -19
@@ -67,50 +68,85 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Khushit Shah <khushit.shah@nutanix.com>
+On 12/15/26 17:57, TAKANO Mitsuhiro wrote:
+> semctl(), msgctl() and shmctl() have no case for the *_STAT_ANY commands
+> added in Linux 4.17, so they fall through to the default and return
+> EINVAL without calling the host.  These commands fill the same buffer as
+> IPC_STAT and *_STAT.
+> 
+> AI-used-for: code, tests
+> Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
+> ---
+>   linux-user/syscall.c                          |   3 +
+>   .../tcg/multiarch/linux/linux-sysv-stat-any.c | 113 ++++++++++++++++++
+>   tests/tcg/multiarch/meson.build               |   1 +
+>   3 files changed, 117 insertions(+)
+>   create mode 100644 tests/tcg/multiarch/linux/linux-sysv-stat-any.c
+> 
+> diff --git a/linux-user/syscall.c b/linux-user/syscall.c
+> index d2a6cfb4547..85f6bd70c30 100644
+> --- a/linux-user/syscall.c
+> +++ b/linux-user/syscall.c
+> @@ -4109,6 +4109,7 @@ static inline abi_long do_semctl(int semid, int semnum, int cmd,
+>   	case IPC_STAT:
+>   	case IPC_SET:
+>   	case SEM_STAT:
+> +        case SEM_STAT_ANY:
 
-__builtin_clzll(0) is UB, which happens when only a single SVE vector
-length is supported (e.g., vls=1 and max_vq=1). This leads to a test
-failure on GCC 15.2. Fix it by replacing __builtin_clzll() with clz64().
+FWIW, here we've tab-vs-space difference, the resulting 'case' statement
+does not align with other 'case' statements.
 
-Cc: qemu-stable@nongnu.org
-Fixes: 6fa8a37949d9 ("target/arm/cpu64: max cpu: Support sve properties with KVM")
-Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
-Message-id: 20261209143039.644003-1-khushit.shah@nutanix.com
-Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
-Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
-(cherry picked from commit 0ade090647b3df2889c3ff5205b2327c2cd9e98a)
-Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
+But this is just a nitpkck really.
 
-diff --git a/tests/qtest/arm-cpu-features.c b/tests/qtest/arm-cpu-features.c
-index cb4d01fd46a..592f2125e6c 100644
---- a/tests/qtest/arm-cpu-features.c
-+++ b/tests/qtest/arm-cpu-features.c
-@@ -572,14 +572,14 @@ static void test_query_cpu_model_expansion_kvm(const void *data)
-             g_autofree const char *name = NULL;
- 
-             g_assert(vls != 0);
--            max_vq = 64 - __builtin_clzll(vls);
-+            max_vq = 64 - clz64(vls);
-             max_name = g_strdup_printf("sve%u", max_vq * 128);
- 
-             /* Enabling a supported length is of course fine. */
-             assert_sve_vls(qts, "host", vls, "{ %s: true }", max_name);
- 
-             /* Get the next supported length smaller than max-vq. */
--            vq = 64 - __builtin_clzll(vls & ~BIT_ULL(max_vq - 1));
-+            vq = 64 - clz64(vls & ~BIT_ULL(max_vq - 1));
-             if (vq) {
-                 g_autofree const char *name2 =
-                     g_strdup_printf("sve%u", vq * 128);
--- 
-2.47.3
+What's more interesting is that this change introduces regression with 10.0.x
+on build-legacy job, for alpha and sh4 architectures:
 
+linux-sysv-stat-any: linux-sysv-stat-any.c:105: test: Assertion `idx != -1' failed.
+
+
+> diff --git a/tests/tcg/multiarch/linux/linux-sysv-stat-any.c b/tests/tcg/multiarch/linux/linux-sysv-stat-any.c
+> new file mode 100644
+> index 00000000000..5383299e286
+> --- /dev/null
+> +++ b/tests/tcg/multiarch/linux/linux-sysv-stat-any.c
+> @@ -0,0 +1,113 @@
+> +/*
+> + * Test SEM_STAT_ANY, MSG_STAT_ANY and SHM_STAT_ANY.
+> + *
+> + * SPDX-License-Identifier: GPL-2.0-or-later
+> + */
+> +#include <assert.h>
+> +#include <stdlib.h>
+> +#include <string.h>
+> +#include <sys/ipc.h>
+> +#include <sys/msg.h>
+> +#include <sys/sem.h>
+> +#include <sys/shm.h>
+> +
+> +#ifndef SEM_STAT_ANY
+> +#define SEM_STAT_ANY 20
+> +#endif
+> +#ifndef MSG_STAT_ANY
+> +#define MSG_STAT_ANY 13
+> +#endif
+> +#ifndef SHM_STAT_ANY
+> +#define SHM_STAT_ANY 15
+> +#endif
+
+Here, we conditionally define these constants.  However, in linux-user/syscalls.c,
+these constants are used unconditionally (example above).  So either there's
+no need to do this check/define here, or a similar check/define should be in
+linux-user/syscall.c.
+
+Thanks,
+
+/mjt
 
