@@ -1,50 +1,50 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 385F1606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABCBF606A31A
 	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:46:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=UGqh1San
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=i7dCOVGh
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhTyS-0003Np-Qo; Sat, 26 Dec 2026 10:46:25 -0500
+	id 1xhTwT-0000XZ-SH; Sat, 26 Dec 2026 10:44:23 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTxM-0001Uf-QE; Sat, 26 Dec 2026 10:45:16 -0500
+ id 1xhTwM-0000TH-PX; Sat, 26 Dec 2026 10:44:15 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTxJ-0002md-Dv; Sat, 26 Dec 2026 10:45:16 -0500
+ id 1xhTwL-0002QA-8G; Sat, 26 Dec 2026 10:44:14 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1798299552; bh=FU/X95xh5XKVfZRo6HuXqeCL4oXnPLvb247XnyZU2hE=;
+ t=1798299553; bh=k6oaLWwk9Xj4GhkH2PMdcZmAYactwXH54cZDDTxmZnY=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=UGqh1SanL5kI+u30Nv12c6fRYBvVbLMbeJ3g+rDgNJSyUksX7ADcN1jcNCdpiPRyC
- Avr4edMci09E5GXIInhVMcDZ7BnQ/qtTYU9b8XXJwfnpe70MPqe67mrjJEZYrXaLi0
- PgyL058mwFP2HCJkY/v7byOZwxA/h516KS+7pkZZUJFC0kJpe7fbRbctrvwy7mpPxB
- rF1hZYIydhSww5rxUBlK6JcULd2ERQyeb28pvcOHQsF+5ko6+BQfViYDRxBssHSUtO
- I81kp10o+D6bouvbURi0DReYOUTyfmq3fH3iJtKxc66qTupomu8GcZD2RvZNpS0NU/
- wcmZoUZPLrq4g==
+ b=i7dCOVGha3u6UtvSmHPujXQYPNo2pyH5S87Q2mX6utv7LKOOxM1T/As+/e8pZKNcD
+ Ono43YPE9Awj4hCfZaFPWy/G490uHdZQ3yGwGy1fkX2TCE25nN+RdAPs/X8c1HTLhd
+ bQhWvvSAcDPj3TDxsEEzxeC94POusfgEEfFuygA75gEaaXdUc02tuQNiJOADXgQsJ1
+ DjL/Sd2EAU/TTbn5BmR7+BL/GeSGrz6soqQ71pIrvmf+aHMcmnbKYu7edoreRBXhL9
+ efy9tUIwKrXqw0QmynPr5VInOmxGy3iz/B6dNnSMov8oUxNEt2b6UGvmhFzQTWArKr
+ cSHotHAGXn1RA==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 56A901F63E8;
- Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id 244E21F642F;
+ Sat, 26 Dec 2026 18:39:13 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 5467C4802CC;
- Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id 220B34802FB;
+ Sat, 26 Dec 2026 18:39:13 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 01EC4107B09; Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
+ id 71AA1107B5B; Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
 Cc: qemu-stable@nongnu.org, TAKANO Mitsuhiro <takano32@gmail.com>,
  Helge Deller <deller@gmx.de>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 90/97] linux-user: return EINVAL when mremap's
- new_size rounds to zero
-Date: Sat, 26 Dec 2026 18:38:38 +0300
-Message-ID: <20261226153849.1140905-34-mjt@tls.msk.ru>
+Subject: [Stable-10.0.17 86/92] linux-user: check mremap's new_size against
+ the host page size too
+Date: Sat, 26 Dec 2026 18:38:12 +0300
+Message-ID: <20261226153825.1140725-34-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
-References: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
+In-Reply-To: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
+References: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -76,70 +76,33 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: TAKANO Mitsuhiro <takano32@gmail.com>
 
-target_mremap() does not check that new_size survives page alignment.  A
-new_size that rounds to 0 reaches mmap_find_vma() as a length of zero: a
-32-bit guest hits the assert in page_find_range_empty(), and a 64-bit
-guest gets ENOMEM where the kernel reports EINVAL.
+The new_size check rounds to the target page size.  On a host whose page
+is larger than the guest's, a new_size below the host page size still
+rounds to 0 there and the zero length reaches mmap_find_vma() again.
 
-Return EINVAL when the aligned new_size is 0, before any mapping is
-touched.
+Round to the host page size in the same check.
 
-Fixes: 4c13048e02d9 ("linux-user: Use page_find_range_empty for mmap_find_vma_reserved")
-AI-used-for: code, tests
+AI-used-for: code
 Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 Reviewed-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Helge Deller <deller@gmx.de>
-(cherry picked from commit faeb2f0706dcda6832ef1116fb8e9b4a4e13d785)
+(cherry picked from commit e8950906e054245aa178189b3e39f94edfef8ed2)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
 diff --git a/linux-user/mmap.c b/linux-user/mmap.c
-index 14d7edfb81f..54e4497827d 100644
+index 10af24138aa..abe323180dc 100644
 --- a/linux-user/mmap.c
 +++ b/linux-user/mmap.c
-@@ -1129,6 +1129,11 @@ abi_long target_mremap(abi_ulong old_addr, abi_ulong old_size,
+@@ -1126,7 +1126,8 @@ abi_long target_mremap(abi_ulong old_addr, abi_ulong old_size,
      int prot;
      void *host_addr;
  
-+    if (TARGET_PAGE_ALIGN(new_size) == 0) {
-+        errno = EINVAL;
-+        return -1;
-+    }
-+
-     if (((flags & MREMAP_FIXED) &&
-          !guest_range_valid_untagged(new_addr, new_size)) ||
-         ((flags & MREMAP_MAYMOVE) == 0 &&
-diff --git a/tests/tcg/multiarch/test-mmap.c b/tests/tcg/multiarch/test-mmap.c
-index 848c1970294..6e719dc2769 100644
---- a/tests/tcg/multiarch/test-mmap.c
-+++ b/tests/tcg/multiarch/test-mmap.c
-@@ -467,6 +467,27 @@ void check_invalid_mmaps(void)
-     fail_unless(addr == MAP_FAILED);
-     fail_unless(errno == EFAULT);
- 
-+    /*
-+     * A new size which is, or rounds up to, zero is invalid.  Use the raw
-+     * syscall: musl's mremap() fails a new size of SIZE_MAX with ENOMEM
-+     * before entering the kernel.
-+     */
-+    addr = mmap(NULL, pagesize, PROT_READ, MAP_SHARED | MAP_ANONYMOUS, -1, 0);
-+    fail_unless(addr != MAP_FAILED);
-+    errno = 0;
-+    fail_unless(syscall(SYS_mremap, addr, (size_t)pagesize, (size_t)0,
-+                        MREMAP_MAYMOVE) == -1);
-+    fail_unless(errno == EINVAL);
-+    errno = 0;
-+    fail_unless(syscall(SYS_mremap, addr, (size_t)0, (size_t)0,
-+                        MREMAP_MAYMOVE) == -1);
-+    fail_unless(errno == EINVAL);
-+    errno = 0;
-+    fail_unless(syscall(SYS_mremap, addr, (size_t)pagesize, SIZE_MAX,
-+                        MREMAP_MAYMOVE) == -1);
-+    fail_unless(errno == EINVAL);
-+    munmap(addr, pagesize);
-+
-     fprintf(stdout, " passed\n");
- }
- 
+-    if (TARGET_PAGE_ALIGN(new_size) == 0) {
++    if (ROUND_UP(TARGET_PAGE_ALIGN(new_size),
++                 qemu_real_host_page_size()) == 0) {
+         errno = EINVAL;
+         return -1;
+     }
 -- 
 2.47.3
 
