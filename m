@@ -1,50 +1,51 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9D95606A31A
-	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:44:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63F69606A31A
+	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:44:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=OHq+KVp3
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=VzplpwEB
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhTud-00042F-GH; Sat, 26 Dec 2026 10:42:28 -0500
+	id 1xhTvz-0006X1-FF; Sat, 26 Dec 2026 10:43:51 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTuV-0003ha-JF; Sat, 26 Dec 2026 10:42:21 -0500
+ id 1xhTvP-00064V-Ad; Sat, 26 Dec 2026 10:43:16 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTuT-0004xe-Vj; Sat, 26 Dec 2026 10:42:19 -0500
+ id 1xhTvM-0004c0-M1; Sat, 26 Dec 2026 10:43:15 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1798299552; bh=jleI63qGmE1E8obhOFEc2NSjOL2HbpHlcYJsRJ4Ie9k=;
+ t=1798299552; bh=54VAL40wTapWl68AOvAyJoj+x6TRiYeBGxgq1vwqey4=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=OHq+KVp37mYeX8/+FTS1Tn3M0KhDexTs+1oEWSKHL/5AR2GvwScpYieoIq2v2M/fm
- dUy6WhQ6UUOzf+Ld9jwF7KWXhIWlL/SYhsIwc38Cnueb1O7ENQ7/tOppD0+uPfi0rd
- HqFk4EflSXvJyk33kE6mfVdqwFGAfIe/8ZukbhM/yrnoOTU933BTcxqOgw48AY41YC
- MsuQypkZT+kOQN6CKWVlbWFwL0y1c/V9cTt4Bp4nH4ZRuJcyWP5+faXKw+ucDwjhuL
- ZiiVEOkyYag77fjUoo30kPU7LIoRxtnfNKtGR0SLHxvU4yXu1zyNzz1woisZBdgfec
- lXpcQhr5+V68A==
+ b=VzplpwEBvGQuGoAAvpnadMmvjXj/3xUxL7AF62FF10oQki09PwcR3xVf/4IQZ+S6D
+ Fn4xbdC6Kz2GZ/mz2IygJKDuo7wu0Cc7t4s8Q24hxqcI0VhuKERcG6nKkwUw55DsaG
+ fuYv8fOvckImA9tRmrNm74Uq+yVVLu9Z1SaRtir7j7H7HO0XxvO4X0p3yxLqUKNYoX
+ r0tT/jUh7OI7VfjhAgLwGO6lW75+rXea0FSwAAhy5GB436QBncLw2/gNKMGGj8vHie
+ dRnxuo5xkhD7BNXgOtphHYeYcYdM3LcdzxFQTqpW7QXaTWIjRL4RDIgAJ9kISxetoA
+ 7QKsYbnipb9Ow==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 336E61F63D8;
+ by isrv.corpit.ru (Postfix) with ESMTP id 6DC851F63F1;
  Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 312254802C4;
+ by tsrv.corpit.ru (Postfix) with ESMTP id 6B57E4802D1;
  Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id DC452107AF9; Sat, 26 Dec 2026 18:39:10 +0300 (MSK)
+ id 0D9ED107B13; Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, TAKANO Mitsuhiro <takano32@gmail.com>,
- Helge Deller <deller@gmx.de>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 82/97] linux-user: allow a zero-length getrandom with
- a NULL buffer
-Date: Sat, 26 Dec 2026 18:38:30 +0300
-Message-ID: <20261226153849.1140905-26-mjt@tls.msk.ru>
+Cc: qemu-stable@nongnu.org, Xudong Zhang <boxzxd@gmail.com>,
+ Richard Henderson <richard.henderson@linaro.org>,
+ Peter Maydell <peter.maydell@linaro.org>, Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-10.0.17 54/92] target/arm: Move TLBI RIPAS2{,
+ L}E1OS to tlbirange_reginfo[]
+Date: Sat, 26 Dec 2026 18:37:40 +0300
+Message-ID: <20261226153825.1140725-2-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
-References: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
+In-Reply-To: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
+References: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -74,70 +75,61 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: TAKANO Mitsuhiro <takano32@gmail.com>
+From: Xudong Zhang <boxzxd@gmail.com>
 
-The kernel never looks at the buffer of a zero-length request, so
-getrandom(NULL, 0, 0) returns 0.  qemu-user hands the request to
-lock_user() unconditionally, and a NULL or otherwise unusable address
-fails there with EFAULT even though nothing is copied.
+TLBI RIPAS2E1OS and TLBI RIPAS2LE1OS (and their nXS variants) are
+range-based TLB invalidation instructions defined by FEAT_TLBIRANGE,
+not FEAT_TLBIOS alone. Placing them in tlbios_reginfo[] exposed them
+on CPUs implementing FEAT_TLBIOS without FEAT_TLBIRANGE.
 
-read(), write(), pread64() and pwrite64() already special-case the
-zero-length request; do the same here.  The address plays no part in it:
-with a zero length it is never dereferenced, whatever value the caller
-passes.
+Move both definitions from tlbios_reginfo[] into tlbirange_reginfo[].
 
-Fixes: f894efd19917 ("linux-user: add getrandom() syscall")
-Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
-Signed-off-by: Helge Deller <deller@gmx.de>
-(cherry picked from commit cdd99513409c3d36cbe21d70baeb80fab9852912)
-(Mjt: drop changes to tests/tcg/multiarch/meson.build, since Makefile
- in there in <11.2.0 picks up the tests automatically)
+Cc: qemu-stable@nongnu.org
+Fixes: 7113d618505b ("target/arm: Add support for FEAT_TLBIOS")
+Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
+Reviewed-by: Richard Henderson <richard.henderson@linaro.org>
+Message-id: 20261204173325.2007500-2-boxzxd@gmail.com
+Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
+(cherry picked from commit e13d282a0cdfaf42d2711e09c8c4c6728b8036b6)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/linux-user/syscall.c b/linux-user/syscall.c
-index 52578f88776..2424dc1d8c7 100644
---- a/linux-user/syscall.c
-+++ b/linux-user/syscall.c
-@@ -11598,6 +11598,14 @@ static abi_long do_syscall1(CPUArchState *cpu_env, int num, abi_long arg1,
- #endif
- #if defined(TARGET_NR_getrandom) && defined(__NR_getrandom)
-     case TARGET_NR_getrandom:
-+        if (arg2 == 0) {
-+            /*
-+             * A zero-length request has no buffer to lock, and the kernel
-+             * never looks at the pointer for it, so pass the call through
-+             * instead of failing on a NULL or otherwise unusable address.
-+             */
-+            return get_errno(getrandom(NULL, 0, arg3));
-+        }
-         p = lock_user(VERIFY_WRITE, arg1, arg2, 0);
-         if (!p) {
-             return -TARGET_EFAULT;
-diff --git a/tests/tcg/multiarch/linux/linux-null-buffer.c b/tests/tcg/multiarch/linux/linux-null-buffer.c
-new file mode 100644
-index 00000000000..6246e477070
---- /dev/null
-+++ b/tests/tcg/multiarch/linux/linux-null-buffer.c
-@@ -0,0 +1,19 @@
-+/*
-+ * A zero-length getrandom() needs no valid buffer: the kernel never looks at
-+ * the pointer, so getrandom(NULL, 0, 0) succeeds.
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+#define _GNU_SOURCE
-+#include <assert.h>
-+#include <errno.h>
-+#include <stdlib.h>
-+#include <sys/random.h>
-+
-+int main(void)
-+{
-+    errno = 0;
-+    assert(getrandom(NULL, 0, 0) == 0);
-+
-+    return EXIT_SUCCESS;
-+}
+diff --git a/target/arm/tcg/tlb-insns.c b/target/arm/tcg/tlb-insns.c
+index 4d0442cc56c..fc2acb7e57d 100644
+--- a/target/arm/tcg/tlb-insns.c
++++ b/target/arm/tcg/tlb-insns.c
+@@ -1091,10 +1091,16 @@ static const ARMCPRegInfo tlbirange_reginfo[] = {
+       .opc0 = 1, .opc1 = 4, .crn = 8, .crm = 4, .opc2 = 2,
+       .access = PL2_W, .type = ARM_CP_NO_RAW | ARM_CP_ADD_TLBI_NXS,
+       .writefn = tlbi_aa64_ripas2e1_write },
++    { .name = "TLBI_RIPAS2E1OS", .state = ARM_CP_STATE_AA64,
++      .opc0 = 1, .opc1 = 4, .crn = 8, .crm = 4, .opc2 = 3,
++      .access = PL2_W, .type = ARM_CP_NOP | ARM_CP_ADD_TLBI_NXS },
+     { .name = "TLBI_RIPAS2LE1", .state = ARM_CP_STATE_AA64,
+       .opc0 = 1, .opc1 = 4, .crn = 8, .crm = 4, .opc2 = 6,
+       .access = PL2_W, .type = ARM_CP_NO_RAW | ARM_CP_ADD_TLBI_NXS,
+       .writefn = tlbi_aa64_ripas2e1_write },
++    { .name = "TLBI_RIPAS2LE1OS", .state = ARM_CP_STATE_AA64,
++      .opc0 = 1, .opc1 = 4, .crn = 8, .crm = 4, .opc2 = 7,
++      .access = PL2_W, .type = ARM_CP_NOP | ARM_CP_ADD_TLBI_NXS },
+    { .name = "TLBI_RVAE2OS", .state = ARM_CP_STATE_AA64,
+       .opc0 = 1, .opc1 = 4, .crn = 8, .crm = 5, .opc2 = 1,
+       .access = PL2_W,
+@@ -1205,15 +1211,9 @@ static const ARMCPRegInfo tlbios_reginfo[] = {
+     { .name = "TLBI_IPAS2E1OS", .state = ARM_CP_STATE_AA64,
+       .opc0 = 1, .opc1 = 4, .crn = 8, .crm = 4, .opc2 = 0,
+       .access = PL2_W, .type = ARM_CP_NOP | ARM_CP_ADD_TLBI_NXS },
+-    { .name = "TLBI_RIPAS2E1OS", .state = ARM_CP_STATE_AA64,
+-      .opc0 = 1, .opc1 = 4, .crn = 8, .crm = 4, .opc2 = 3,
+-      .access = PL2_W, .type = ARM_CP_NOP | ARM_CP_ADD_TLBI_NXS },
+     { .name = "TLBI_IPAS2LE1OS", .state = ARM_CP_STATE_AA64,
+       .opc0 = 1, .opc1 = 4, .crn = 8, .crm = 4, .opc2 = 4,
+       .access = PL2_W, .type = ARM_CP_NOP | ARM_CP_ADD_TLBI_NXS },
+-    { .name = "TLBI_RIPAS2LE1OS", .state = ARM_CP_STATE_AA64,
+-      .opc0 = 1, .opc1 = 4, .crn = 8, .crm = 4, .opc2 = 7,
+-      .access = PL2_W, .type = ARM_CP_NOP | ARM_CP_ADD_TLBI_NXS },
+     { .name = "TLBI_ALLE3OS", .state = ARM_CP_STATE_AA64,
+       .opc0 = 1, .opc1 = 6, .crn = 8, .crm = 1, .opc2 = 0,
+       .access = PL3_W, .type = ARM_CP_NO_RAW | ARM_CP_ADD_TLBI_NXS,
 -- 
 2.47.3
 
