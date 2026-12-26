@@ -1,50 +1,50 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC007606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C69B3606A320
 	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:52:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=jlUIUbA+
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=Eb/u8DTu
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhTw0-0006ch-7O; Sat, 26 Dec 2026 10:43:52 -0500
+	id 1xhU1Z-0000dY-Rs; Sat, 26 Dec 2026 10:49:38 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTvO-00063R-Pw; Sat, 26 Dec 2026 10:43:15 -0500
+ id 1xhU0Q-0007MK-IT; Sat, 26 Dec 2026 10:48:37 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTvM-0004mE-UI; Sat, 26 Dec 2026 10:43:14 -0500
+ id 1xhU0C-00030a-Lo; Sat, 26 Dec 2026 10:48:16 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1798299552; bh=6k5VsZ1aP6KbQsL4jo11WJgI81KTyanBw7Xsg05ef58=;
+ t=1798299553; bh=QdKX1omARQihJvr39XjG02zUfhdp5UiGX3dN1rcSb0w=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=jlUIUbA+8uOokFsdzPid1iRxeK12UvBsRtQKvG0ipYGapyLMFUiLhsK5a/8/6cR8z
- nHYVAeD8hByx0Z5NADiKDvTX9dInvZutU8qSBXUb3Y/8JYuGhgXS8dYv5wnMtexQub
- y2+vY2TGcmfmoxSw9NpQo2tZQHI8tJnig4gHX4BMNaICl2zmtVYjFzaCsLZ5DsD2es
- r2IA70jd3YAb0Of8XTgSgUQxZ28xCPQp4S4j2JvM5qPFF5TPCQW1N+vSkcQOXkDInb
- DSqOYaMiSHwkaJ1eEGPtckxmkl+eY8JQ8Xpk1FjV7QxTAyZNDdOMUaL+Mmv7dqI5JL
- INBEahjDZYoJQ==
+ b=Eb/u8DTu0N4YFlizHp6gyNyxprJEaRyPOC5D18rYrbP6DVM847B1hg3te7G3V/AxF
+ evZQmMS7wK6LS2+ig3XrzmPZee23f7uOUjB3I3+R1SKN/vpFTYcBiZNhmXLaF9rEoA
+ b/BUV+9S2/zMCSLeWcqbCqDgEzfOk/izWzOoqk4P0FQZaMTZTIkiuE4PEeCZwOGmYo
+ wy3hLvgKFqg21YXCfnRqF0JsMhFmV4brHRtWmP11Z6NpRCnn3bEMWhwS3yazdGdjch
+ VwiEB/5fTH5ibxN08pHMrAI+S3LLnxnfPpOAd3c0+Wec1fAWg0fzMNVaKAwO139nEK
+ VyWWlbcl2xkFQ==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 691081F63EF;
- Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id 088121F6423;
+ Sat, 26 Dec 2026 18:39:13 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 66D154802D0;
- Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id 062A34802F5;
+ Sat, 26 Dec 2026 18:39:13 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 0B3C1107B11; Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
+ id 5E8CD107B4F; Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
 Cc: qemu-stable@nongnu.org, TAKANO Mitsuhiro <takano32@gmail.com>,
  Helge Deller <deller@gmx.de>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 93/97] linux-user: add SEM_STAT_ANY,
- MSG_STAT_ANY and SHM_STAT_ANY
-Date: Sat, 26 Dec 2026 18:38:41 +0300
-Message-ID: <20261226153849.1140905-37-mjt@tls.msk.ru>
+Subject: [Stable-10.0.17 80/92] linux-user: lock the whole filter in
+ setsockopt(SO_ATTACH_FILTER)
+Date: Sat, 26 Dec 2026 18:38:06 +0300
+Message-ID: <20261226153825.1140725-28-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
-References: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
+In-Reply-To: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
+References: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -76,176 +76,140 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: TAKANO Mitsuhiro <takano32@gmail.com>
 
-semctl(), msgctl() and shmctl() have no case for the *_STAT_ANY commands
-added in Linux 4.17, so they fall through to the default and return
-EINVAL without calling the host.  These commands fill the same buffer as
-IPC_STAT and *_STAT.
+do_setsockopt() locks the target struct sock_fprog with lock_user_struct(),
+which covers a single struct sock_filter, and then copies fprog.len
+instructions out of that address.  A filter that reaches the end of a
+mapped page makes the following instructions unreadable and QEMU dies
+with an internal SIGSEGV in do_setsockopt().
 
+Lock fprog.len instructions with lock_user() and unlock the same range.
+
+Fixes: f57d419241e7 ("linux-user: Add setsockopt(SO_ATTACH_FILTER)")
 AI-used-for: code, tests
 Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 Reviewed-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Helge Deller <deller@gmx.de>
-(cherry picked from commit 63f2c41d93f4578f712d89c7c02de342366c1cdc)
+(cherry picked from commit 084b7ced1c0b2e380e5f6bc20d16257ea9a93004)
 (Mjt: drop changes to tests/tcg/multiarch/meson.build, since Makefile
  in there in <11.2.0 picks up the tests automatically)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
 diff --git a/linux-user/syscall.c b/linux-user/syscall.c
-index 9062abecb75..cabbf24fb20 100644
+index b5469276328..2cee71d1de5 100644
 --- a/linux-user/syscall.c
 +++ b/linux-user/syscall.c
-@@ -4100,6 +4100,7 @@ static inline abi_long do_semctl(int semid, int semnum, int cmd,
- 	case IPC_STAT:
- 	case IPC_SET:
- 	case SEM_STAT:
-+       case SEM_STAT_ANY:
-             err = target_to_host_semid_ds(&dsarg, target_su.buf);
-             if (err)
-                 return err;
-@@ -4321,6 +4322,7 @@ static inline abi_long do_msgctl(int msgid, int cmd, abi_long ptr)
-     case IPC_STAT:
-     case IPC_SET:
-     case MSG_STAT:
-+    case MSG_STAT_ANY:
-         if (target_to_host_msqid_ds(&dsarg,ptr))
-             return -TARGET_EFAULT;
-         ret = get_errno(msgctl(msgid, cmd, &dsarg));
-@@ -4558,6 +4560,7 @@ static inline abi_long do_shmctl(int shmid, int cmd, abi_long buf)
-     case IPC_STAT:
-     case IPC_SET:
-     case SHM_STAT:
-+    case SHM_STAT_ANY:
-         if (target_to_host_shmid_ds(&dsarg, buf))
-             return -TARGET_EFAULT;
-         ret = get_errno(shmctl(shmid, cmd, &dsarg));
-diff --git a/tests/tcg/multiarch/linux/linux-sysv-stat-any.c b/tests/tcg/multiarch/linux/linux-sysv-stat-any.c
+@@ -2435,16 +2435,18 @@ static abi_long do_setsockopt(int sockfd, int level, int optname,
+                 if (!lock_user_struct(VERIFY_READ, tfprog, optval_addr, 0)) {
+                     return -TARGET_EFAULT;
+                 }
+-                if (!lock_user_struct(VERIFY_READ, tfilter,
+-                                      tswapal(tfprog->filter), 0)) {
++
++                fprog.len = tswap16(tfprog->len);
++                tfilter = lock_user(VERIFY_READ, tswapal(tfprog->filter),
++                                    fprog.len * sizeof(*tfilter), 1);
++                if (!tfilter) {
+                     unlock_user_struct(tfprog, optval_addr, 1);
+                     return -TARGET_EFAULT;
+                 }
+ 
+-                fprog.len = tswap16(tfprog->len);
+                 filter = g_try_new(struct sock_filter, fprog.len);
+                 if (filter == NULL) {
+-                    unlock_user_struct(tfilter, tfprog->filter, 1);
++                    unlock_user(tfilter, tswapal(tfprog->filter), 0);
+                     unlock_user_struct(tfprog, optval_addr, 1);
+                     return -TARGET_ENOMEM;
+                 }
+@@ -2460,7 +2462,7 @@ static abi_long do_setsockopt(int sockfd, int level, int optname,
+                                 SO_ATTACH_FILTER, &fprog, sizeof(fprog)));
+                 g_free(filter);
+ 
+-                unlock_user_struct(tfilter, tfprog->filter, 1);
++                unlock_user(tfilter, tswapal(tfprog->filter), 0);
+                 unlock_user_struct(tfprog, optval_addr, 1);
+                 return ret;
+         }
+diff --git a/tests/tcg/multiarch/linux/linux-sockopt-filter.c b/tests/tcg/multiarch/linux/linux-sockopt-filter.c
 new file mode 100644
-index 00000000000..487634e70b9
+index 00000000000..41fb1c55128
 --- /dev/null
-+++ b/tests/tcg/multiarch/linux/linux-sysv-stat-any.c
-@@ -0,0 +1,124 @@
++++ b/tests/tcg/multiarch/linux/linux-sockopt-filter.c
+@@ -0,0 +1,76 @@
 +/*
-+ * Test SEM_STAT_ANY, MSG_STAT_ANY and SHM_STAT_ANY.
++ * setsockopt(SO_ATTACH_FILTER) must check the whole filter array.
++ *
++ * The array holds sock_fprog.len instructions.  When it ends before that,
++ * at an unmapped page, the kernel fails with EFAULT.  Before looking at the
++ * array, it also rejects an empty one, a NULL one and one longer than
++ * BPF_MAXINSNS with EINVAL.
 + *
 + * SPDX-License-Identifier: GPL-2.0-or-later
 + */
++#define _GNU_SOURCE
 +#include <assert.h>
++#include <errno.h>
++#include <stdint.h>
 +#include <stdlib.h>
-+#include <string.h>
-+#include <sys/ipc.h>
-+#include <sys/msg.h>
-+#include <sys/sem.h>
-+#include <sys/shm.h>
-+
-+#ifndef SEM_STAT_ANY
-+#define SEM_STAT_ANY 20
-+#endif
-+#ifndef MSG_STAT_ANY
-+#define MSG_STAT_ANY 13
-+#endif
-+#ifndef SHM_STAT_ANY
-+#define SHM_STAT_ANY 15
-+#endif
-+
-+union sem_arg {
-+    int val;
-+    struct semid_ds *buf;
-+    unsigned short *array;
-+};
-+
-+typedef int (*ctl_fn)(int idx, int cmd, void *buf);
-+
-+static int sem_ctl(int idx, int cmd, void *buf)
-+{
-+    union sem_arg arg = { .buf = buf };
-+
-+    return semctl(idx, 0, cmd, arg);
-+}
-+
-+static int msg_ctl(int idx, int cmd, void *buf)
-+{
-+    return msgctl(idx, cmd, buf);
-+}
-+
-+static int shm_ctl(int idx, int cmd, void *buf)
-+{
-+    return shmctl(idx, cmd, buf);
-+}
-+
-+static const struct {
-+    ctl_fn ctl;
-+    int info, stat, stat_any;
-+    size_t size;
-+} kinds[] = {
-+    { sem_ctl, SEM_INFO, SEM_STAT, SEM_STAT_ANY, sizeof(struct semid_ds) },
-+    { msg_ctl, MSG_INFO, MSG_STAT, MSG_STAT_ANY, sizeof(struct msqid_ds) },
-+    { shm_ctl, SHM_INFO, SHM_STAT, SHM_STAT_ANY, sizeof(struct shmid_ds) },
-+};
-+
-+/* Find the index of @id by trying every index up to the highest in use. */
-+static int find(int kind, int id, int cmd, void *ds)
-+{
-+    union {
-+        struct seminfo s;
-+        struct msginfo m;
-+        struct shm_info h;
-+    } info;
-+    int i, max;
-+
-+    max = kinds[kind].ctl(0, kinds[kind].info, &info);
-+    assert(max >= 0);
-+    for (i = 0; i <= max; i++) {
-+        if (kinds[kind].ctl(i, cmd, ds) == id) {
-+            return i;
-+        }
-+    }
-+    return -1;
-+}
++#include <sys/auxv.h>
++#include <sys/mman.h>
++#include <sys/socket.h>
++#include <sys/syscall.h>
++#include <unistd.h>
 +
 +/*
-+ * Room for any of the structures, aligned as they need: QEMU reads the
-+ * guest buffer through its own structure type.
++ * The kernel's <linux/filter.h> is not available to every cross toolchain,
++ * so define what the test needs.
 + */
-+union ds {
-+    struct semid_ds s;
-+    struct msqid_ds m;
-+    struct shmid_ds h;
-+    char pad[512];
++#define BPF_RET        0x06
++#define BPF_K          0x00
++#define BPF_MAXINSNS   4096
++
++struct sock_filter {
++    uint16_t code;
++    uint8_t jt;
++    uint8_t jf;
++    uint32_t k;
 +};
 +
-+static void test(int mode)
++struct sock_fprog {
++    unsigned short len;
++    struct sock_filter *filter;
++};
++
++static int attach(int fd, struct sock_filter *insn, unsigned short len)
 +{
-+    int ids[3], kind, idx;
-+    union ds ds[3], ds2;
++    struct sock_fprog prog = { .len = len, .filter = insn };
 +
-+    ids[0] = semget(IPC_PRIVATE, 1, IPC_CREAT | mode);
-+    ids[1] = msgget(IPC_PRIVATE, IPC_CREAT | mode);
-+    ids[2] = shmget(IPC_PRIVATE, 4096, IPC_CREAT | mode);
-+    assert(ids[0] != -1 && ids[1] != -1 && ids[2] != -1);
-+
-+    for (kind = 0; kind < 3; kind++) {
-+        assert(kinds[kind].size <= sizeof(ds2));
-+        /* *_STAT_ANY finds the object even when its mode denies access. */
-+        memset(&ds[kind], 0xa5, sizeof(ds[kind]));
-+        idx = find(kind, ids[kind], kinds[kind].stat_any, &ds[kind]);
-+        assert(idx != -1);
-+        if (mode) {
-+            /* With read permission, *_STAT_ANY matches *_STAT. */
-+            memset(&ds2, 0xa5, sizeof(ds2));
-+            assert(find(kind, ids[kind], kinds[kind].stat, &ds2) == idx);
-+            assert(memcmp(&ds[kind], &ds2, kinds[kind].size) == 0);
-+        }
-+    }
-+
-+    assert(semctl(ids[0], 0, IPC_RMID) == 0);
-+    assert(msgctl(ids[1], IPC_RMID, NULL) == 0);
-+    assert(shmctl(ids[2], IPC_RMID, NULL) == 0);
++    return syscall(SYS_setsockopt, fd, SOL_SOCKET, SO_ATTACH_FILTER,
++                   &prog, sizeof(prog));
 +}
 +
 +int main(void)
 +{
-+    test(0);
-+    test(0600);
++    long pagesize = getauxval(AT_PAGESZ);
++    char *map = mmap(NULL, 2 * pagesize, PROT_READ | PROT_WRITE,
++                     MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++    struct sock_filter *insn;
++    int fd = socket(AF_UNIX, SOCK_DGRAM, 0);
++
++    assert(map != MAP_FAILED);
++    assert(fd >= 0);
++    assert(mprotect(map + pagesize, pagesize, PROT_NONE) == 0);
++
++    /* The array has room for a single instruction. */
++    insn = (struct sock_filter *)(map + pagesize - sizeof(*insn));
++    *insn = (struct sock_filter){ .code = BPF_RET | BPF_K, .k = 0xffff };
++
++    errno = 0;
++    assert(attach(fd, insn, 1) == 0);
++
++    /* Claiming more instructions than the array holds fails. */
++    errno = 0;
++    assert(attach(fd, insn, 2) == -1 && errno == EFAULT);
++    errno = 0;
++    assert(attach(fd, insn, 64) == -1 && errno == EFAULT);
++
 +    return EXIT_SUCCESS;
 +}
 -- 
