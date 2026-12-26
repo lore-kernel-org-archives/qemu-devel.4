@@ -1,50 +1,50 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D230A606A31A
-	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:48:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4247606A31A
+	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:48:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=nlGxIm82
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=jVHSp3JI
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhTyz-0005Ft-PZ; Sat, 26 Dec 2026 10:46:58 -0500
+	id 1xhTyo-0004FL-Dt; Sat, 26 Dec 2026 10:46:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTyJ-00032U-83; Sat, 26 Dec 2026 10:46:18 -0500
+ id 1xhTyE-00031a-5q; Sat, 26 Dec 2026 10:46:13 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTyF-0006nM-M3; Sat, 26 Dec 2026 10:46:14 -0500
+ id 1xhTyB-0006QD-N3; Sat, 26 Dec 2026 10:46:09 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1798299553; bh=fNKDHsdfCcCb3/M8afYMFvFuz0WjaOZiib8Hn0BOHDA=;
+ t=1798299551; bh=HEN+qrkArMn27VkxMXJeq8j0fGlsoQThP4Tk3lcc7CE=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=nlGxIm82F5JhKjCQI85jSSzPkrh6ZYlNO9gK4Gp8H7EiB9y2TVtlpKsbhI/q0xD0b
- k9gY3PhKoRi7Mgkl8VFrFpPqQn9vmwHH/hWflNpuvpONlA1iFh3LYWRWmNLKN+6vGR
- my+TLFh0Fr/8GXt0jv1dX+Z8Blg4Rp6eCDeBFmOXQwqwl+iuqAkblv0tN714jKEHws
- fbhbZm/XWu0kTS6KWZPzgpEMPthLxhK/wqEcrnvQHxc4TTyNiJo3GMLv2IW/njTCtS
- quroFbldDlwdlS2283wtSsZ5WJPFzRa4rPluAb+2ZOLv2mlefak3wHd9b3cNPzPiQI
- BGh+FSAWUGkCg==
+ b=jVHSp3JIVI5uDy9+oWl+KSbCqL79WCOWdN5kqFfyr0qlD9v4YjAWmjzlqo9rMrTIc
+ /noJCUEiARNPyxRqA2b3dWdAEJoyLWA7MaDcQ7Ru9KhGrbSIe4x1jsx7mXAXo7nwrB
+ WlOjerrQ9yY4Vjmc6byavEr1zrihZ3xP1hdbcTaEiI4AEikzU5U2fZjeGwaui9+U7n
+ ebxgIDhYg2rUrp3PakRLr2Os+4Nt1kp6r7SAdLjgAcil3+vw+Te/Toi06B/ZVzGL1Z
+ 92YRSrj/qGdqpzxGmfLWx8TMRp79MD95kEC3ko4+6OoqKUcYNUghsArIAAr6X0tCWo
+ qGIQCL10CoDwQ==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 1FED01F642D;
- Sat, 26 Dec 2026 18:39:13 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id DF63D1F63D2;
+ Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 1DBFE4802FA;
- Sat, 26 Dec 2026 18:39:13 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id DCCE64802C1;
+ Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 6E992107B59; Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
+ id D2463107AF3; Sat, 26 Dec 2026 18:39:10 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, TAKANO Mitsuhiro <takano32@gmail.com>,
+Cc: qemu-stable@nongnu.org, Artemii Mashanov <ralerrdirsardx@gmail.com>,
  Helge Deller <deller@gmx.de>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-10.0.17 85/92] linux-user: return EINVAL when mremap's
- new_size rounds to zero
-Date: Sat, 26 Dec 2026 18:38:11 +0300
-Message-ID: <20261226153825.1140725-33-mjt@tls.msk.ru>
+Subject: [Stable-11.1.5 79/97] linux-user/x86_64: fix modify_ldt ABI and lm
+ handling
+Date: Sat, 26 Dec 2026 18:38:27 +0300
+Message-ID: <20261226153849.1140905-23-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
-References: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
+In-Reply-To: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
+References: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -67,79 +67,176 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: TAKANO Mitsuhiro <takano32@gmail.com>
+From: Artemii Mashanov <ralerrdirsardx@gmail.com>
 
-target_mremap() does not check that new_size survives page alignment.  A
-new_size that rounds to 0 reaches mmap_find_vma() as a length of zero: a
-32-bit guest hits the assert in page_find_range_empty(), and a 64-bit
-guest gets ENOMEM where the kernel reports EINVAL.
+Linux uses a 16-byte user_desc on x86_64, with a 32-bit base_addr.
+QEMU expects 24 bytes instead and rejects valid modify_ldt writes.
 
-Return EINVAL when the aligned new_size is 0, before any mapping is
-touched.
+Use a 32-bit base_addr and swap it accordingly. Ignore lm when
+building LDT entries, matching Linux. Add a shared i386/x86_64
+regression test for the ABI size and descriptor contents.
 
-Fixes: 4c13048e02d9 ("linux-user: Use page_find_range_empty for mmap_find_vma_reserved")
-AI-used-for: code, tests
-Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
+Based on the diagnosis and proposed fix by naehrwert in issue #4691.
+
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4691
+Signed-off-by: Artemii Mashanov <ralerrdirsardx@gmail.com>
 Reviewed-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Helge Deller <deller@gmx.de>
-(cherry picked from commit faeb2f0706dcda6832ef1116fb8e9b4a4e13d785)
+(cherry picked from commit f95dd84daebe0571610082e4630a4cc4e8afe4bc)
+(Mjt: omit meson.build changes in tests/tcg, Makefile there
+ in <11.2.0 picks up the tests automatically)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/linux-user/mmap.c b/linux-user/mmap.c
-index 19d4366457c..10af24138aa 100644
---- a/linux-user/mmap.c
-+++ b/linux-user/mmap.c
-@@ -1126,6 +1126,11 @@ abi_long target_mremap(abi_ulong old_addr, abi_ulong old_size,
-     int prot;
-     void *host_addr;
+diff --git a/linux-user/syscall.c b/linux-user/syscall.c
+index 54052cb93ba..52578f88776 100644
+--- a/linux-user/syscall.c
++++ b/linux-user/syscall.c
+@@ -6224,7 +6224,7 @@ static abi_long write_ldt(CPUX86State *env,
+     struct target_modify_ldt_ldt_s ldt_info;
+     struct target_modify_ldt_ldt_s *target_ldt_info;
+     int seg_32bit, contents, read_exec_only, limit_in_pages;
+-    int seg_not_present, useable, lm;
++    int seg_not_present, useable;
+     uint32_t *lp, entry_1, entry_2;
  
-+    if (TARGET_PAGE_ALIGN(new_size) == 0) {
-+        errno = EINVAL;
-+        return -1;
+     if (bytecount != sizeof(ldt_info))
+@@ -6232,7 +6232,7 @@ static abi_long write_ldt(CPUX86State *env,
+     if (!lock_user_struct(VERIFY_READ, target_ldt_info, ptr, 1))
+         return -TARGET_EFAULT;
+     ldt_info.entry_number = tswap32(target_ldt_info->entry_number);
+-    ldt_info.base_addr = tswapal(target_ldt_info->base_addr);
++    ldt_info.base_addr = tswap32(target_ldt_info->base_addr);
+     ldt_info.limit = tswap32(target_ldt_info->limit);
+     ldt_info.flags = tswap32(target_ldt_info->flags);
+     unlock_user_struct(target_ldt_info, ptr, 0);
+@@ -6245,11 +6245,6 @@ static abi_long write_ldt(CPUX86State *env,
+     limit_in_pages = (ldt_info.flags >> 4) & 1;
+     seg_not_present = (ldt_info.flags >> 5) & 1;
+     useable = (ldt_info.flags >> 6) & 1;
+-#ifdef TARGET_ABI32
+-    lm = 0;
+-#else
+-    lm = (ldt_info.flags >> 7) & 1;
+-#endif
+     if (contents == 3) {
+         if (oldmode)
+             return -TARGET_EINVAL;
+@@ -6296,7 +6291,6 @@ static abi_long write_ldt(CPUX86State *env,
+         ((seg_not_present ^ 1) << 15) |
+         (seg_32bit << 22) |
+         (limit_in_pages << 23) |
+-        (lm << 21) |
+         0x7000;
+     if (!oldmode)
+         entry_2 |= (useable << 20);
+diff --git a/linux-user/x86_64/target_syscall.h b/linux-user/x86_64/target_syscall.h
+index 68f55f8e7b4..06f3af5c31a 100644
+--- a/linux-user/x86_64/target_syscall.h
++++ b/linux-user/x86_64/target_syscall.h
+@@ -17,7 +17,7 @@
+ #if 0 // Redefine this
+ struct target_modify_ldt_ldt_s {
+ 	unsigned int  entry_number;
+-        abi_ulong     base_addr;
++        abi_uint      base_addr;
+ 	unsigned int  limit;
+ 	unsigned int  seg_32bit:1;
+ 	unsigned int  contents:2;
+@@ -30,7 +30,7 @@ struct target_modify_ldt_ldt_s {
+ #else
+ struct target_modify_ldt_ldt_s {
+ 	unsigned int  entry_number;
+-        abi_ulong     base_addr;
++        abi_uint      base_addr;
+ 	unsigned int  limit;
+         unsigned int flags;
+ };
+diff --git a/tests/tcg/i386/modify-ldt.c b/tests/tcg/i386/modify-ldt.c
+new file mode 100644
+index 00000000000..4bfa4eadcb2
+--- /dev/null
++++ b/tests/tcg/i386/modify-ldt.c
+@@ -0,0 +1,72 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++#define _GNU_SOURCE
++#include <asm/ldt.h>
++#include <assert.h>
++#include <errno.h>
++#include <stdint.h>
++#include <sys/syscall.h>
++#include <unistd.h>
++
++static void check_entry(const struct user_desc *desc, int func,
++                        uint64_t expected)
++{
++    uint64_t entries[2];
++
++    assert(syscall(SYS_modify_ldt, func, desc, sizeof(*desc)) == 0);
++    assert(syscall(SYS_modify_ldt, 0, entries, sizeof(entries)) ==
++           sizeof(entries));
++    /* Linux sets the accessed bit when installing a descriptor. */
++    assert((entries[desc->entry_number] & ~(UINT64_C(1) << 40)) == expected);
++}
++
++int main(void)
++{
++    struct user_desc desc = {
++        .entry_number = 1,
++        .base_addr = 0x89abcdef,
++        .limit = 0x54321,
++        .seg_32bit = 1,
++        .limit_in_pages = 1,
++        .useable = 1,
++    };
++    const unsigned int invalid_sizes[] = {0, 15, 17, 24};
++
++    _Static_assert(sizeof(desc) == 16, "modify_ldt user_desc must be 16 bytes");
++    for (unsigned int i = 0;
++         i < sizeof(invalid_sizes) / sizeof(invalid_sizes[0]); i++) {
++        long ret = syscall(SYS_modify_ldt, 0x11, &desc, invalid_sizes[i]);
++
++        /* Linux returns int-sized errors; libc may have translated them. */
++        assert((int)ret == -EINVAL || (ret == -1 && errno == EINVAL));
 +    }
++    for (int func = 1; func <= 0x11; func += 0x10) {
++        for (int contents = MODIFY_LDT_CONTENTS_DATA;
++             contents <= MODIFY_LDT_CONTENTS_CODE; contents += 2) {
++            uint64_t expected = UINT64_C(0x89c5f2abcdef4321);
 +
-     if (((flags & MREMAP_FIXED) &&
-          !guest_range_valid_untagged(new_addr, new_size)) ||
-         ((flags & MREMAP_MAYMOVE) == 0 &&
-diff --git a/tests/tcg/multiarch/test-mmap.c b/tests/tcg/multiarch/test-mmap.c
-index 263a2e12014..9c9434f7cb5 100644
---- a/tests/tcg/multiarch/test-mmap.c
-+++ b/tests/tcg/multiarch/test-mmap.c
-@@ -467,6 +467,27 @@ void check_invalid_mmaps(void)
-     fail_unless(addr == MAP_FAILED);
-     fail_unless(errno == EFAULT);
- 
-+    /*
-+     * A new size which is, or rounds up to, zero is invalid.  Use the raw
-+     * syscall: musl's mremap() fails a new size of SIZE_MAX with ENOMEM
-+     * before entering the kernel.
-+     */
-+    addr = mmap(NULL, pagesize, PROT_READ, MAP_SHARED | MAP_ANONYMOUS, -1, 0);
-+    fail_unless(addr != MAP_FAILED);
-+    errno = 0;
-+    fail_unless(syscall(SYS_mremap, addr, (size_t)pagesize, (size_t)0,
-+                        MREMAP_MAYMOVE) == -1);
-+    fail_unless(errno == EINVAL);
-+    errno = 0;
-+    fail_unless(syscall(SYS_mremap, addr, (size_t)0, (size_t)0,
-+                        MREMAP_MAYMOVE) == -1);
-+    fail_unless(errno == EINVAL);
-+    errno = 0;
-+    fail_unless(syscall(SYS_mremap, addr, (size_t)pagesize, SIZE_MAX,
-+                        MREMAP_MAYMOVE) == -1);
-+    fail_unless(errno == EINVAL);
-+    munmap(addr, pagesize);
-+
-     fprintf(stdout, " passed\n");
- }
- 
++            desc.contents = contents;
++            if (contents == MODIFY_LDT_CONTENTS_CODE) {
++                expected |= UINT64_C(1) << 43;
++            }
++            if (func == 0x11) {
++                expected |= UINT64_C(1) << 52;
++            }
++            check_entry(&desc, func, expected);
++#ifdef __x86_64__
++            desc.lm = 1;
++            check_entry(&desc, func, expected);
++            desc.lm = 0;
++#endif
++        }
++    }
++    desc = (struct user_desc) {
++        .entry_number = 1,
++        .read_exec_only = 1,
++        .seg_not_present = 1,
++    };
++#ifdef __x86_64__
++    desc.lm = 1;
++#endif
++    check_entry(&desc, 0x11, 0);
++    return 0;
++}
 -- 
 2.47.3
 
