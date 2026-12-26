@@ -1,83 +1,82 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C25C9606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B7E606A31F
 	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 16:25:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=10xengineers.ai header.i=@10xengineers.ai header.a=rsa-sha256 header.s=google header.b=BwvLQ10Z
+	dkim=pass (2048-bit key) header.d=10xengineers.ai header.i=@10xengineers.ai header.a=rsa-sha256 header.s=google header.b=DFVuYQj0
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhUYv-0006G9-AH; Sat, 26 Dec 2026 11:24:05 -0500
+	id 1xhUYv-0006IU-EA; Sat, 26 Dec 2026 11:24:05 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <bilal.ali@10xengineers.ai>)
- id 1xhUUR-0005Vn-Nl
- for qemu-devel@nongnu.org; Sat, 26 Dec 2026 11:19:27 -0500
-Received: from mail-wm1-x32f.google.com ([2a00:1450:4864:20::32f])
+ id 1xhU3v-0001gY-P3
+ for qemu-devel@nongnu.org; Sat, 26 Dec 2026 10:52:07 -0500
+Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <bilal.ali@10xengineers.ai>)
- id 1xhUUP-0007Va-Sa
- for qemu-devel@nongnu.org; Sat, 26 Dec 2026 11:19:27 -0500
-Received: by mail-wm1-x32f.google.com with SMTP id
- 5b1f17b1804b1-4bce42696e3so38362175e9.0
- for <qemu-devel@nongnu.org>; Sat, 26 Dec 2026 08:19:24 -0800 (PST)
+ id 1xhU3o-0003EA-B2
+ for qemu-devel@nongnu.org; Sat, 26 Dec 2026 10:52:01 -0500
+Received: by mail-wm1-x32b.google.com with SMTP id
+ 5b1f17b1804b1-4bd84544573so28387135e9.0
+ for <qemu-devel@nongnu.org>; Sat, 26 Dec 2026 07:51:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=10xengineers.ai; s=google; t=1798301964; x=1798906764; darn=nongnu.org;
+ d=10xengineers.ai; s=google; t=1798300311; x=1798905111; darn=nongnu.org;
  h=message-id:date:cc:to:subject:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=TdcWoX0JhyexX0u+VEEQwVt3aD4IWpOi/wE4EJZe6uw=;
- b=BwvLQ10ZT01RBO+7fVHaL0XYmjz2VICaLICvwBNgw+ZHxyDL0QefFEmilsQ4xqMXO+
- GxJ9WOsXDgwHIvFjR54EnAQjVO9omcwHU0Mm3RnM0GWlJP1KvGb7ymjtWebHZB8Zy6Nq
- UxcT1e637RP4UQ3NUuInOTLIyKJMtU/ja9mLwzu/K+mLW5/mC1JQAVs1bVjrpbgFTkc+
- Dv/eYpfxsoJ5Vwi3NjXkYTMNOS7mmCFHsMU6IFbGAFlZQhwsn+2np+whvD+o3Nucoc1/
- g+/+s2lYxZ2Sccxvtu5/pDLq7+cCPZrxqAYtkFsqJ/B9+aKMfDdZkJS2WeoXoTPvofVT
- PE2g==
+ bh=5Cn5pJG6gwmvae4TkEOA8SKoMchqmZcD9tfdza64xts=;
+ b=DFVuYQj0NbI1Q5yb2R48XLS04lZT4GIaLakCil2C1SMPdTvnDhE2HVQ9YRA0gCVXqc
+ u/7ywiFbKOlmsUKUwhpNLA6sxJw2wY1D0M/kTolMhjrwN4JqrKgLZdifedGWqyNSbzv8
+ 637pGYuKE96+AN8AeQUshIxfyd4tz39nn+ehLCPNB0lvEC+zFUGhv1ZJZWIETtfE4PbA
+ 3pLpfPc9Gj18usHIFKfzCinxYhOdgN4pBt0Hp/vjVUuKkgR3Xqnr26HFi9mOCaBMy8ew
+ rMLd5fzLmb3kBuLQq5Qt+5HHWTQ8LXW+JMMYmAiH+1agDewVpB9nzPbpOWWqkAAHv0z7
+ apIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798301964; x=1798906764;
+ d=1e100.net; s=20260707; t=1798300311; x=1798905111;
  h=message-id:date:cc:to:subject:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=TdcWoX0JhyexX0u+VEEQwVt3aD4IWpOi/wE4EJZe6uw=;
- b=LpaX50Ccbmlv2rFvOtlkcsf9drq3Oalsq5jqexIYAf6/3TmnwlOjveLtdmrfoaWzPi
- vC3TuXHoEiHaEuBjjX4C7sfH+X2gyoFseFZpzU7+AFtYKiSmki8SJsC1p1azD/k4eZzy
- xEG1oGMZF0sEG+Nd41pAeBiOH6bn8GhLp+FS/KWqXwcIpPFlgC6MfxQtn/AAc++RpFCh
- VCmWrdXlxWAYxtU4kLVmh72fvdgmZnprPfMGuj8WyxSRImqxoLSzlv/b54amXU8TId9x
- 77EHUBBmnkPP8qKPVRo+lIwRsrSxGDZZmKMuFkj5l7WywWanZTCQFSTVC3stEXXjem/2
- bIWg==
-X-Gm-Message-State: AB4q+uHtuUQl26Gzn/v6SKt21jC8rjvSg+QJvfMt79JKV6vPonPCEMif
- KhFoibU4IIy4pcTE9PXJs8luw1GOItPP1nhximRjmf+6lvKVzfoK+RgaDZrTp8XhTcOpJe4xfof
- e247vZ74=
-X-Gm-Gg: AZFdTZfRxpf5uaUQnmv6f/rRH8vkUXGwKiaxJUNNDR3ukxKgrXzPnIV/Uy4fz3dzPAB
- +sXc5ImgBZsp8eXl9G6yd+fqVJjLsyf/VLDmJCQR2oCzkjRitIK9qq4n0eTS5XOGYlN3a4CAut7
- i5copfIRZ25nrpJR4DrT4F5hN4cLCYCvp3RBFAitQ5UUKWnHMOBog/Pzo806lu8vHzzUG4eDabf
- 9t+5Ot1xmO2FW0ZOoLMLtmB9UUKCw3FPfLQMRRPLwzVx4Q14tmn2HFKwv/uhQNEx/T3iC/Nb7jy
- ZU2mL8+cJV0R1fuj7/Dzm77M36ZR8TSq49VE4gS2B2uPHTjDP+x7uDNK9c9ERhDLDL/42VK9w8j
- skDiY6mR3IT260HeCU0XVKooVSW7W9NoCz/+9UcVqfFjsmphQ8XxGbHFaUd3xUwPqXN4fQlkIAe
- EA+ToWr0+eir5zK/Nz9DbgqTA88BaPoKW2TOXumTIMW8Fuhp1Ofc1pPMjSbKj8TMXquO9BnREwK
- 9BLDWdP0LypLn8RFE+LBqxvqJGqneciBPuL6qIme8twyi7iZTIfu2BqQ+bXGd67YvfxZWAtGsPk
- uoazz3UD/lH4HGwKFodQh9UMjk4DamzRHngxbMMKtGOUM358s3BLH0ceRvAxfQID0ZDbdNNf1Af
- aW3d2MA==
-X-Received: by 2002:a05:600c:6287:b0:4bd:9759:e14 with SMTP id
- 5b1f17b1804b1-4bdcf85c5cdmr241170845e9.4.1798301963793; 
- Sat, 26 Dec 2026 08:19:23 -0800 (PST)
+ bh=5Cn5pJG6gwmvae4TkEOA8SKoMchqmZcD9tfdza64xts=;
+ b=yfrPZDdTec4eIvoRvbOyyOXq2L5nrmTKFDirooJpon7PiwhdOmXppPe5JucBKGAKtQ
+ NjQ/fLKKel91VEP24ZC3ZWoA/jLjK4nJcbwpTZKteI9dudonRxr6I3vJwe+y/kL330+L
+ RRWC8LxZ32KjCuA1zw+dYOIE2OrfE+TfBfxXf3FI98w5TxZ2T/9UWbNLzGh3wVGcyrzT
+ CcRUP5Sma6ZHHR5ps6dESViSQyxujZn5a5du9MtjaUFD7fW5o0jpx3f7eWbmN9CGzC9V
+ m75OjTWYNGIJaMZhBIJCPEiAfYhGNkuwP0uzLetr6jj/U1K1DCY8AKnOkQvofIns+3i3
+ Y0cQ==
+X-Gm-Message-State: AB4q+uGEfcFB8y5tpQcvLTzW7LTTQc2HEpRUBRDGT7aQEDqYEQyu6XVs
+ Z00xQlxZNcf6yS3ggr2YLcYdJzfalGFX2mIDMPot685Q1z4tQB/uDkzFg3+j0OrFXSI/zDWVT/q
+ 8qVagOug=
+X-Gm-Gg: AZFdTZfBIC9czOCWLb+kAoHLVR1Zi4K2JVUQxLCwgjSEPqkFuacDGl5t+EiHbsVlkzi
+ t0BUn++R+fWW0xcLtTLBcB9r5wH9sUEGDQJ8mJ+EewzpJ7fd6ywjK1bA10W6x3W98Gfo7I2Iu51
+ mKz5RlgzsRXQkZJHrNq5T44QuxBnXiOIheWeEuKdC8CVI3B49oJ+JGvyN94dOCL+GD+GMTwvotx
+ EIrByYZK7Ygl8OHzy26okpGSZWuAUyHxBhnutfkXBQCsgwfzzWKZCLtRG3hgmkcpAKjdH3xQdWb
+ tX4A918MgbHW6aZfE0bXAIzZdBlbvvYN69a3Juebeb9UraGeAYmzbdPm3kvYk3qxKXoamMIBk/Y
+ DQTdFCJZVmnql2kr6spvhMROWiPZqLeIfUQKe2r9edGxYMGyNbfuK8Bga57axqpRQKlXGemgJWp
+ AJnOlde/hv9Ht5X+ZDDQ0csMxqg00AP/QQ/BmpV683aBazoPvQse//tgnHcsKDJA+41J6ls7NFu
+ mYTDQM/BgZ1LRwXP6v94EH0ZPyriZbJFDPnqWivFB8uapHzITM17IQKKbDTm37CTNfn+ZNRtkOp
+ CsFykgvuYnXaEAP6xwYVoqIkknSSWBwMbmKyKDsM58/8iBFfblQVQMXmzvRd
+X-Received: by 2002:a05:600c:8b74:b0:4bd:c7e8:ae1f with SMTP id
+ 5b1f17b1804b1-4bdcf89132emr231420695e9.6.1798300311715; 
+ Sat, 26 Dec 2026 07:51:51 -0800 (PST)
 Received: from [192.168.100.150] ([182.180.105.19])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4f13e47cc58sm23932027f8f.36.2026.12.26.08.19.21
+ 5b1f17b1804b1-4bdb5d3a5f4sm518668055e9.15.2026.12.26.07.51.49
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 26 Dec 2026 08:19:22 -0800 (PST)
+ Sat, 26 Dec 2026 07:51:50 -0800 (PST)
 From: BilalAli10x <bilal.ali@10xengineers.ai>
-Subject: [PATCH] target/riscv: compare only the low bits of mcontext with
- mhvalue
+Subject: [PATCH] target/riscv: use the RNMI exception vector only for traps
+ from M-mode
 To: qemu-devel@nongnu.org
 Cc: qemu-riscv@nongnu.org, Alistair Francis <alistair.francis@wdc.com>,
  Palmer Dabbelt <palmer@dabbelt.com>, Weiwei Li <liwei1518@gmail.com>,
  Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
  LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
  Chao Liu <chao.liu@processmission.com>
-Date: Sat, 26 Dec 2026 21:19:19 +0500
-Message-ID: <179830195973.2625966.17574994830182029947@10xengineers.ai>
-Received-SPF: pass client-ip=2a00:1450:4864:20::32f;
- envelope-from=bilal.ali@10xengineers.ai; helo=mail-wm1-x32f.google.com
+Date: Sat, 26 Dec 2026 20:51:47 +0500
+Message-ID: <179830030773.2316723.11989728782522126405@10xengineers.ai>
+Received-SPF: pass client-ip=2a00:1450:4864:20::32b;
+ envelope-from=bilal.ali@10xengineers.ai; helo=mail-wm1-x32b.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -106,57 +105,33 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-With textra mhselect = 4, the debug spec says the trigger only matches
-if the low bits of mcontext/hcontext equal mhvalue. mhvalue is 6 bits
-on RV32 and 13 bits on RV64, but with the H extension mcontext is
-wider (7 and 14 bits). trigger_textra_match() compares the whole
-mcontext with mhvalue, so a trigger does not fire when mcontext has a
-bit set above the mhvalue width, even if the low bits match.
+The Smrnmi spec says that if the hart takes an exception while
+executing in M-mode with mnstatus.NMIE clear, the pc is set to the
+RNMI exception trap handler address. QEMU does not check the current
+privilege mode, so with NMIE = 0 (its reset value) an exception taken
+from U, S, VS or VU-mode also goes to the RNMI exception vector
+instead of mtvec.
 
-Mask mcontext to the mhvalue width before the compare.
+Add the missing env->priv == PRV_M check.
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5269
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5273
 Signed-off-by: BilalAli10x <bilal.ali@10xengineers.ai>
 ---
- target/riscv/tcg/debug.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ target/riscv/tcg/cpu_helper.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/target/riscv/tcg/debug.c b/target/riscv/tcg/debug.c
-index 988bc81..3e75b0c 100644
---- a/target/riscv/tcg/debug.c
-+++ b/target/riscv/tcg/debug.c
-@@ -395,7 +395,7 @@ static bool trigger_textra_match(CPURISCVState *env, trigger_type_t type,
-                                  int trigger_index)
- {
-     target_ulong textra = env->tdata3[trigger_index];
--    target_ulong mhvalue, mhselect;
-+    target_ulong mhvalue, mhselect, mhvalue_mask;
+diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
+index fa891a9..e31b14b 100644
+--- a/target/riscv/tcg/cpu_helper.c
++++ b/target/riscv/tcg/cpu_helper.c
+@@ -2446,6 +2446,7 @@ void riscv_cpu_do_interrupt(CPUState *cs)
+          * the RNMI exception trap handler address.
+          */
+         nnmi_excep = cpu->cfg.ext_smrnmi &&
++                     env->priv == PRV_M &&
+                      !get_field(env->mnstatus, MNSTATUS_NMIE) &&
+                      !async;
  
-     if (type < TRIGGER_TYPE_AD_MATCH || type > TRIGGER_TYPE_AD_MATCH6) {
-         /* textra checking is only applicable when type is 2, 3, 4, 5, or 6 */
-@@ -406,11 +406,13 @@ static bool trigger_textra_match(CPURISCVState *env, trigger_type_t type,
-     case MXL_RV32:
-         mhvalue  = get_field(textra, TEXTRA32_MHVALUE);
-         mhselect = get_field(textra, TEXTRA32_MHSELECT);
-+        mhvalue_mask = MCONTEXT32;
-         break;
-     case MXL_RV64:
-     case MXL_RV128:
-         mhvalue  = get_field(textra, TEXTRA64_MHVALUE);
-         mhselect = get_field(textra, TEXTRA64_MHSELECT);
-+        mhvalue_mask = MCONTEXT64;
-         break;
-     default:
-         g_assert_not_reached();
-@@ -422,7 +424,7 @@ static bool trigger_textra_match(CPURISCVState *env, trigger_type_t type,
-         break;
-     case MHSELECT_MCONTEXT:
-         /* Match if the low bits of mcontext/hcontext equal mhvalue. */
--        if (mhvalue != env->mcontext) {
-+        if (mhvalue != (env->mcontext & mhvalue_mask)) {
-             return false;
-         }
-         break;
 -- 
 2.43.7
 
