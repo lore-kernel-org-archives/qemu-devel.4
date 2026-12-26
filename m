@@ -1,47 +1,47 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74E85606A31A
-	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:49:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CAB5606A31A
+	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:49:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=K0xypg9N
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=sZJOPVn+
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhTyz-0005Cy-26; Sat, 26 Dec 2026 10:46:57 -0500
+	id 1xhTw2-0006rT-7w; Sat, 26 Dec 2026 10:43:54 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTyk-0004Bk-3J; Sat, 26 Dec 2026 10:46:44 -0500
+ id 1xhTvS-0006A5-Jz; Sat, 26 Dec 2026 10:43:18 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTyi-00029N-8i; Sat, 26 Dec 2026 10:46:41 -0500
+ id 1xhTvQ-00080P-Ob; Sat, 26 Dec 2026 10:43:18 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1798299550; bh=cvJ7wTb5/Ag2Jn/MeZ6uCnm/5BpFlncprDwB5ApH1bQ=;
+ t=1798299551; bh=3+aayV17MDmunOULk3lIPS8E4hYtzE8gS5/2Nnm7zts=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=K0xypg9NiUgdb/EF3xakwkWDrOnTnjinLoBF/lCrfmvnANVp3qiSHRiIbBfmmPCO3
- 95GhX/fSQcg4Q42QkNUrodZa68In3ZkxLr87QeoJseIJPPLYWa18rkJ+CEA3bSbguC
- QkgMWxG4nRzXOjfqUq1pbefn4Ccmf8mDiGgbNDbTuoBq+Wf8QmA5FBF1sYm+2UK/R2
- X10pr8xgN1c1z3auro3Ryk5Ce/GmKnVnQLv0teahRwUuyZhflgm/k7M/0CgwBZcPWT
- Nbp1rdN9BuDHZ5sA7rp2tqgmnI4X/x+48wCBQbeP3sjR9ILRbz0vyV0Q9OIYVGUGZK
- y2uyUme357+ng==
+ b=sZJOPVn+4kY6moDHzfJfcwjoyK5yjmDVMowmi07zimc4UKw8upNdnXyWo5zYPeKSZ
+ HPocTy8kCaelRvVAT6s8mNZK8J+31/EQVxHnHbETTruPrDUL/iUZEJhGfdudMmEMm/
+ 2x1rTlaSjya1AEWyv3kLTdgCl1mD2Dc9aAS91djNju/hScNI1iqY9zK3NleK8QgcVh
+ go7CfB3WspSTKkwTeALzlmQeUIkwjjjhkAVm7yOVX8WDboZ6rGTVXY7N6ivbIa8y6u
+ 8sG+OBh1RKSz9uKgdokjeILGsmL5XnTZ1NGGD1oToHQcDcni7PKlAC5xeZZ0a1vZYA
+ e2/Ho5dB7pzAg==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id BAAEA1F63AF;
- Sat, 26 Dec 2026 18:39:10 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id 7BFA91F63C4;
+ Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 94C084802AB;
- Sat, 26 Dec 2026 18:39:10 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id 78E334802B9;
+ Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 8F47A107AC7; Sat, 26 Dec 2026 18:39:10 +0300 (MSK)
+ id B965B107AE3; Sat, 26 Dec 2026 18:39:10 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, Richard Henderson <richard.henderson@linaro.org>,
+Cc: qemu-stable@nongnu.org, Xudong Zhang <boxzxd@gmail.com>,
  Peter Maydell <peter.maydell@linaro.org>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 57/97] target/arm: Clear elements of vertical element
- load first
-Date: Sat, 26 Dec 2026 18:38:05 +0300
-Message-ID: <20261226153849.1140905-1-mjt@tls.msk.ru>
+Subject: [Stable-11.1.5 71/97] target/arm: Avoid 32-bit shift overflow in
+ tlbi_aa64_get_range()
+Date: Sat, 26 Dec 2026 18:38:19 +0300
+Message-ID: <20261226153849.1140905-15-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
 References: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
@@ -75,55 +75,53 @@ X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Richard Henderson <richard.henderson@linaro.org>
+From: Xudong Zhang <boxzxd@gmail.com>
 
-Mirror what we do for horizontal loads and clear the lot first,
-filling the active elements afterward.  Fixes the clearing of
-the tail inactive elements.
+In tlbi_aa64_get_range(), num, exponent, and page_shift are all
+32-bit unsigned ints, so:
+
+    ret.length = (num + 1) << (exponent + page_shift);
+
+performs the shift in 32-bit arithmetic before widening to uint64_t.
+With FEAT_TLBIRANGE, num is in [0, 31], scale is in [0, 3]
+(exponent = 5 * scale + 1 in {1, 6, 11, 16}), and page_shift is in
+{12, 14, 16}:
+
+- For 4 KiB granule (page_shift = 12) and scale = 3 (exponent = 16),
+  num = 15 yields 16U << 28 which wraps modulo 2^32 to 0 instead of
+  4 GiB (and any num >= 15 truncates).
+- For 16 KiB granule (page_shift = 14) and scale = 3 (exponent = 16),
+  any num >= 3 overflows 32 bits.
+- For 64 KiB granule (page_shift = 16), scale = 2 with num = 31 wraps
+  32U << 27 to 0, and scale = 3 shifts a 32-bit unsigned int by 32,
+  which is undefined behavior in C.
+
+Cast (num + 1) to uint64_t so the shift is evaluated in 64-bit
+arithmetic (maximum shift count 32, maximum length 32 << 32 = 128 GiB).
 
 Cc: qemu-stable@nongnu.org
-Fixes: 7390e0e9ab8 ("target/arm: Implement SME LD1, ST1")
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5053
-Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
-Message-id: 20261203181029.239590-1-richard.henderson@linaro.org
+Fixes: ab1cdb47bf89 ("target/arm: Introduce tlbi_aa64_get_range")
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5101
+Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
+Message-id: 20261217163242.393469-1-boxzxd@gmail.com
 Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
 Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
-(cherry picked from commit d0dd2d6bdf545bacd8527e54d6c5a76b102572d8)
+(cherry picked from commit 2ed4b0cce9e97d9b2808871a751b2354fb00c360)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/target/arm/tcg/sme_helper.c b/target/arm/tcg/sme_helper.c
-index 23bb816b6ab..d426b09d792 100644
---- a/target/arm/tcg/sme_helper.c
-+++ b/target/arm/tcg/sme_helper.c
-@@ -577,8 +577,8 @@ void sme_ld1(CPUARMState *env, void *za, uint64_t *vg,
+diff --git a/target/arm/tcg/tlb-insns.c b/target/arm/tcg/tlb-insns.c
+index 1291a278d7b..2966dd303b7 100644
+--- a/target/arm/tcg/tlb-insns.c
++++ b/target/arm/tcg/tlb-insns.c
+@@ -865,7 +865,7 @@ static TLBIRange tlbi_aa64_get_range(CPUARMState *env, ARMMMUIdx mmuidx,
+     scale = extract64(value, 44, 2);
+     exponent = (5 * scale) + 1;
  
-     if (!vertical) {
-         memset(za, 0, reg_max);
--    } else if (reg_off) {
--        clr_fn(za, 0, reg_off);
-+    } else {
-+        clr_fn(za, 0, reg_max);
-     }
+-    ret.length = (num + 1) << (exponent + page_shift);
++    ret.length = (uint64_t)(num + 1) << (exponent + page_shift);
  
-     set_helper_retaddr(ra);
-@@ -588,8 +588,6 @@ void sme_ld1(CPUARMState *env, void *za, uint64_t *vg,
-         do {
-             if ((pg >> (reg_off & 63)) & 1) {
-                 host_fn(za, reg_off, host + reg_off);
--            } else if (vertical) {
--                clr_fn(za, reg_off, esize);
-             }
-             reg_off += esize;
-         } while (reg_off <= reg_last && (reg_off & 63));
-@@ -618,8 +616,6 @@ void sme_ld1(CPUARMState *env, void *za, uint64_t *vg,
-             do {
-                 if ((pg >> (reg_off & 63)) & 1) {
-                     host_fn(za, reg_off, host + reg_off);
--                } else if (vertical) {
--                    clr_fn(za, reg_off, esize);
-                 }
-                 reg_off += esize;
-             } while (reg_off & 63);
+     if (param.select) {
+         ret.base = sextract64(value, 0, 37);
 -- 
 2.47.3
 
