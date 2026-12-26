@@ -1,50 +1,50 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9AC2606A31A
-	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:50:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E25D606A31A
+	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:50:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=QHub6QTZ
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=hdJ28CSU
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhTw3-00070W-Hm; Sat, 26 Dec 2026 10:43:55 -0500
+	id 1xhU1U-0008P1-F8; Sat, 26 Dec 2026 10:49:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTvr-0006Mr-GG; Sat, 26 Dec 2026 10:43:45 -0500
+ id 1xhTyh-0003yz-85; Sat, 26 Dec 2026 10:46:40 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTvo-0008HT-1o; Sat, 26 Dec 2026 10:43:42 -0500
+ id 1xhTyf-0001uV-Gf; Sat, 26 Dec 2026 10:46:39 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1798299552; bh=Xk77RW/X8w2JZi/Kegb9rTiVGByLr9CTHZLJUbslga0=;
+ t=1798299553; bh=eK+Aukl2pyEFMx6BqapLC6kWGIqJO7RX0pV5TO58FQw=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=QHub6QTZ9FX/aUjdXL0TUICk05290xv5iqLcY+6M9eONJlgHBWHSzsY7WjFPjDV/5
- eGcUtd57e3g15Sifp8VR1nsGY62unE8jMsnH4qGEhd6QUhVXrgA8i81e7dhqSSwkUa
- ttoHECIB1yaBSQTs6zm4SksUEcHYKMEiUVK3nIwilgYxDtAOLzJzcS2hJtWq5JCJgF
- bBr7qIILwvrdEmODf8McYt8+G2y9QwNJbJ9AqDlp0AkIzNNQYQTU+pkcOYDJmSbu8y
- xrNstfaOAtVd5qF4jw05FgNEsWhVZsqTakodmX48Ftf6mmwE8haM+818ZZb1fnAtQl
- DExe2wrvSplaw==
+ b=hdJ28CSUqJg/+rYjor+gP+3VnZcPl7tB1elwJ0AIaXZTmnLlxROyRqv0NCcioc0+I
+ pxZEu0GdI6NEttPvaPyX3Xa2V6AYkdhr9qeTZEoZ4M03NvxADy4HhDBZB9CdU1KCxC
+ oYtHOPCakY6ozrQ+a2XueZYXycpLiwpFNxy3G0FI1eB10j//Ik61QJBIexlVtzPh6z
+ jTlsgdgLtLPw8GGwEAmSfT53oQN6+SfdOh82zvW7++2WzOLGB0xj+ZDDUmiqZaZEWL
+ hXzx7W6oA+EIBLiELthQY1We8SPY30VUhEhOoOr6vspMkR0Tcy5x3fWE6XUjB8eNXf
+ BhqCOymuYWp6g==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 71FB71F63F3;
- Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id 16C761F6429;
+ Sat, 26 Dec 2026 18:39:13 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 6FB9B4802D2;
- Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id 146E04802F8;
+ Sat, 26 Dec 2026 18:39:13 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 0E559107B15; Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
+ id 682D3107B55; Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
 Cc: qemu-stable@nongnu.org, TAKANO Mitsuhiro <takano32@gmail.com>,
  Helge Deller <deller@gmx.de>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 94/97] linux-user: convert si_signo in
- target_to_host_siginfo()
-Date: Sat, 26 Dec 2026 18:38:42 +0300
-Message-ID: <20261226153849.1140905-38-mjt@tls.msk.ru>
+Subject: [Stable-10.0.17 83/92] linux-user: check the ifc_buf pointer in
+ SIOCGIFCONF
+Date: Sat, 26 Dec 2026 18:38:09 +0300
+Message-ID: <20261226153825.1140725-31-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
-References: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
+In-Reply-To: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
+References: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -76,135 +76,110 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: TAKANO Mitsuhiro <takano32@gmail.com>
 
-pidfd_send_signal() converts the signal argument but
-target_to_host_siginfo() copies the guest's si_signo as is.  On targets
-whose signal numbers differ from the host's (RT signals, MIPS) the
-kernel finds sig != si_signo and fails with EINVAL before delivering the
-signal.
+do_ioctl_ifconf() hands the result of lock_user() for target_ifc_buf to
+thunk_convert() without looking at it.  An ifc_buf that cannot be locked,
+NULL or a length that reaches past the mapping, leaves argptr NULL and
+QEMU writes the first ifreq[] through it.
 
-Convert si_signo in target_to_host_siginfo().  rt_sigqueueinfo() and
-rt_tgsigqueueinfo() are unaffected: the kernel overwrites si_signo for
-them.
+Report EFAULT when the buffer cannot be locked and there is at least one
+ifreq to copy.
 
-Fixes: cc054c6f139c ("linux-user: Add pidfd_open(), pidfd_send_signal() and pidfd_getfd() syscalls")
+Fixes: 059c2f2cd773 ("linux-user: convert ioctl(SIOCGIFCONF, ...) result.")
 AI-used-for: code, tests
 Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 Reviewed-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Helge Deller <deller@gmx.de>
-(cherry picked from commit ca7b7030b37726c3e28f6ed57ae5e29a29c8522a)
+(cherry picked from commit 94c98460f94256955405028509e8bc6caf084a39)
 (Mjt: drop changes to tests/tcg/multiarch/meson.build, since Makefile
  in there in <11.2.0 picks up the tests automatically)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/linux-user/signal.c b/linux-user/signal.c
-index f0a22577e50..c0823e03e1e 100644
---- a/linux-user/signal.c
-+++ b/linux-user/signal.c
-@@ -488,12 +488,16 @@ void host_to_target_siginfo(target_siginfo_t *tinfo, const siginfo_t *info)
- /* XXX: find a solution for 64 bit (additional malloced data is needed) */
- void target_to_host_siginfo(siginfo_t *info, const target_siginfo_t *tinfo)
- {
--    /* This conversion is used only for the rt_sigqueueinfo syscall,
--     * and so we know that the _rt fields are the valid ones.
-+    /*
-+     * This conversion is used for the rt_sigqueueinfo, rt_tgsigqueueinfo
-+     * and pidfd_send_signal syscalls, and so we know that the _rt fields
-+     * are the valid ones.  The first two let the kernel overwrite si_signo,
-+     * but pidfd_send_signal requires it to match the signal argument.
-      */
-     abi_ulong sival_ptr;
- 
-     __get_user(info->si_signo, &tinfo->si_signo);
-+    info->si_signo = target_to_host_signal(info->si_signo);
-     __get_user(info->si_errno, &tinfo->si_errno);
-     __get_user(info->si_code, &tinfo->si_code);
-     __get_user(info->si_pid, &tinfo->_sifields._rt._pid);
-diff --git a/tests/tcg/multiarch/linux/linux-pidfd-siginfo.c b/tests/tcg/multiarch/linux/linux-pidfd-siginfo.c
+diff --git a/linux-user/syscall.c b/linux-user/syscall.c
+index 3d5519ddb1e..b35174b870f 100644
+--- a/linux-user/syscall.c
++++ b/linux-user/syscall.c
+@@ -4900,6 +4900,10 @@ static abi_long do_ioctl_ifconf(const IOCTLEntry *ie, uint8_t *buf_temp,
+         if (target_ifc_buf != 0) {
+             /* copy ifreq[] to target user */
+             argptr = lock_user(VERIFY_WRITE, target_ifc_buf, target_ifc_len, 0);
++            if (!argptr && nb_ifreq > 0) {
++                ret = -TARGET_EFAULT;
++                nb_ifreq = 0;
++            }
+             for (i = 0; i < nb_ifreq ; i++) {
+                 thunk_convert(argptr + i * target_ifreq_size,
+                               host_ifc_buf + i * sizeof(struct ifreq),
+diff --git a/tests/tcg/multiarch/linux/linux-ifconf.c b/tests/tcg/multiarch/linux/linux-ifconf.c
 new file mode 100644
-index 00000000000..4a317f8c4d0
+index 00000000000..d4b3281db4d
 --- /dev/null
-+++ b/tests/tcg/multiarch/linux/linux-pidfd-siginfo.c
-@@ -0,0 +1,80 @@
++++ b/tests/tcg/multiarch/linux/linux-ifconf.c
+@@ -0,0 +1,65 @@
 +/*
-+ * pidfd_send_signal() with a siginfo must accept the guest signal numbers.
-+ *
-+ * The kernel rejects the call with EINVAL unless si_signo matches the signal
-+ * number, so the siginfo has to carry the host number of a signal that QEMU
-+ * renumbers, such as SIGRTMIN, just like the signal argument does.  A
-+ * si_signo that differs from the signal must still be rejected.
++ * SIOCGIFCONF must report EFAULT, not crash, when there is something to
++ * write and the guest buffer is unusable.
 + *
 + * SPDX-License-Identifier: GPL-2.0-or-later
 + */
 +#define _GNU_SOURCE
 +#include <assert.h>
 +#include <errno.h>
-+#include <signal.h>
-+#include <stdio.h>
++#include <net/if.h>
++#include <stdlib.h>
 +#include <string.h>
-+#include <sys/syscall.h>
-+#include <time.h>
++#include <sys/ioctl.h>
++#include <sys/mman.h>
++#include <sys/socket.h>
 +#include <unistd.h>
 +
-+#if defined(SYS_pidfd_open) && defined(SYS_pidfd_send_signal)
-+
-+static int send_signal(int pidfd, int sig, int si_signo)
-+{
-+    siginfo_t si;
-+
-+    memset(&si, 0, sizeof(si));
-+    si.si_signo = si_signo;
-+    si.si_code = SI_QUEUE;
-+    si.si_value.sival_int = 42;
-+    return syscall(SYS_pidfd_send_signal, pidfd, sig, &si, 0);
-+}
-+
-+static void check_delivery(int pidfd, int sig)
-+{
-+    sigset_t set;
-+    siginfo_t si;
-+    struct timespec none = { 0, 0 };
-+
-+    sigemptyset(&set);
-+    sigaddset(&set, sig);
-+    assert(sigprocmask(SIG_BLOCK, &set, NULL) == 0);
-+
-+    assert(send_signal(pidfd, sig, sig) == 0);
-+
-+    /* The signal is already pending, so no time needs to pass. */
-+    memset(&si, 0, sizeof(si));
-+    assert(sigtimedwait(&set, &si, &none) == sig);
-+    assert(si.si_signo == sig);
-+    assert(si.si_code == SI_QUEUE);
-+    assert(si.si_value.sival_int == 42);
-+}
-+
 +int main(void)
 +{
-+    int pidfd = syscall(SYS_pidfd_open, getpid(), 0);
++    struct ifconf ifc;
++    struct ifreq req[64];
++    void *bad;
++    int s;
 +
-+    if (pidfd < 0) {
-+        /* Too old a kernel, or pidfds are not available. */
-+        printf("pidfd_open: %s, skipping\n", strerror(errno));
-+        return 0;
++    s = socket(AF_INET, SOCK_DGRAM, 0);
++    if (s < 0) {
++        return EXIT_SUCCESS; /* no IPv4 sockets here */
 +    }
 +
-+    check_delivery(pidfd, SIGUSR1);
-+    check_delivery(pidfd, SIGRTMIN);
++    /* A NULL buffer asks for the size needed. */
++    memset(&ifc, 0, sizeof(ifc));
++    assert(ioctl(s, SIOCGIFCONF, &ifc) == 0);
++    if (ifc.ifc_len == 0) {
++        return EXIT_SUCCESS; /* no IPv4 addresses, nothing to write */
++    }
 +
-+    /* A siginfo that names another signal is still an error. */
++    /* A buffer that can hold the result works. */
++    memset(&ifc, 0, sizeof(ifc));
++    ifc.ifc_len = sizeof(req);
++    ifc.ifc_req = req;
++    assert(ioctl(s, SIOCGIFCONF, &ifc) == 0);
++    assert(ifc.ifc_len > 0);
++
++    /* An unusable buffer is reported, not followed. */
++    bad = mmap(NULL, 65536, PROT_NONE,
++               MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++    assert(bad != MAP_FAILED);
++    memset(&ifc, 0, sizeof(ifc));
++    ifc.ifc_len = sizeof(struct ifreq);
++    ifc.ifc_buf = bad;
 +    errno = 0;
-+    assert(send_signal(pidfd, SIGUSR1, SIGUSR2) == -1 && errno == EINVAL);
-+    return 0;
++    assert(ioctl(s, SIOCGIFCONF, &ifc) == -1 && errno == EFAULT);
++
++    ifc.ifc_len = sizeof(struct ifreq);
++    ifc.ifc_buf = (char *)1;
++    errno = 0;
++    assert(ioctl(s, SIOCGIFCONF, &ifc) == -1 && errno == EFAULT);
++
++    /* Nothing to write needs no buffer. */
++    ifc.ifc_len = 0;
++    ifc.ifc_buf = bad;
++    assert(ioctl(s, SIOCGIFCONF, &ifc) == 0);
++
++    return EXIT_SUCCESS;
 +}
-+
-+#else
-+
-+int main(void)
-+{
-+    return 0;
-+}
-+
-+#endif
 -- 
 2.47.3
 
