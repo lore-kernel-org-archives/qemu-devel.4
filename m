@@ -1,53 +1,51 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4F2E606A323
-	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:52:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8535A606A31A
+	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:52:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=RVb4qpuv
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=vII5gMNr
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhTyr-0004lw-LK; Sat, 26 Dec 2026 10:46:49 -0500
+	id 1xhU1s-0003DY-9g; Sat, 26 Dec 2026 10:49:56 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTy8-0002ya-VZ; Sat, 26 Dec 2026 10:46:13 -0500
+ id 1xhU00-00072B-5J; Sat, 26 Dec 2026 10:48:02 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTy0-0005Yy-3n; Sat, 26 Dec 2026 10:46:01 -0500
+ id 1xhTzx-0006ZT-Kq; Sat, 26 Dec 2026 10:47:59 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1798299552; bh=puR4sEttjWZF9KqSozfyMXwgnHgK3geAplhCkPwZPko=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=RVb4qpuv+L+Ex58Gd5jZ11DwYAz/7xHJ2nRbP2jPo4URsy2peczj1d+7C1aK1VpzA
- WfOGgXYgGkMMUfsFPdEyAe7SvplMlVi70tqPcA5lMEIRQFMaxT8TnB5Dy/Irb1HHKH
- ww0H76r2HV0ZuQghlQHTYJK0+Q/k6aGeoRCbKfsGswxllGk/n/mM9VRU8fIuVHDn4/
- /+C6lW9VOB+Imx4yUAty4gdcmPMXsME2vX6YScm0l+/MBDosLrTObABzQT6EpmZ8op
- 0H1L72Z4qbkHwFNQrshJSRxUeAD+/GpYXgdeahooaQsfRBp1+3/ku230d0TThDjzXe
- d23/PofdLCpKA==
+ t=1798299506; bh=RZiTIz0iwNvIcuQ2rtDsv5AGZMjqnoAa68/JJCcQafM=;
+ h=From:To:Cc:Subject:Date;
+ b=vII5gMNrnm2tI7PA0DODb+P8kOpaGog/O00c3vyTVznrbWxRHD4l+iFwCNK6gCte+
+ w91WyLTLhgUSjLF62eLZWJN65PNo6m8Al59W1H6eejyZlDVe4JLljKs4XrCf7cR+IW
+ 17xhLCUG51jHQ8n7DCm+ARP+WPImBp0/XWoCMh5PFIm9wItJcO8K4kJZZ5RqKi1rMF
+ qLXCNEvnYLEgUXxD73n/q4LoELjwURU8SBoY5RW2S7xoXImss9OmZbjjP/ZrawGUTT
+ P+voy8pwd1zPx50Qj9KMzg0tc3HizmOfetlIcvoWIzrfnpV1H473w+3t4Da0QItCJz
+ wFfhkXFUqEV6w==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id D683A1F6413;
- Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id 033F61F63AB;
+ Sat, 26 Dec 2026 18:38:26 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id D42BC4802ED;
- Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id F0D2C4802A7;
+ Sat, 26 Dec 2026 18:38:25 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 44F9E107B3F; Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
+ id D5622107AC3; Sat, 26 Dec 2026 18:38:25 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, Matt Turner <mattst88@gmail.com>,
- Richard Henderson <richard.henderson@linaro.org>,
- Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-10.0.17 72/92] target/alpha: Record masked exceptions in FPCR
- for /S insns
-Date: Sat, 26 Dec 2026 18:37:58 +0300
-Message-ID: <20261226153825.1140725-20-mjt@tls.msk.ru>
+Cc: qemu-stable@nongnu.org,
+	Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-10.0.17 00/92] Patch Round-up for stable 10.0.17,
+ freeze on 2026-12-26 (frozen)
+Date: Sat, 26 Dec 2026 18:37:38 +0300
+Message-ID: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
-References: <qemu-stable-10.0.17-20261226183657@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
  helo=isrv.corpit.ru
@@ -68,69 +66,222 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Matt Turner <mattst88@gmail.com>
+The following patches are queued for QEMU stable v10.0.17:
 
-The trap qualifiers (/U, /V, /I) control whether an exception traps,
-but the hardware still records every exception in the FPCR status
-bits. Commit 471d493047 ("target-alpha: Set fpcr_exc_status even for
-disabled exceptions") made helper_fp_exc_raise follow this, but in
-helper_fp_exc_raise_s it only added a second "exc &= ~ignore" and left
-the mask in the initializer, so for insns with software completion the
-masked exceptions still never reached env->fpcr.
+  https://gitlab.com/qemu-project/qemu/-/commits/staging-10.0
 
-Code built with gcc -mieee uses insns without /I (e.g. ADDT/SU,
-DIVT/SUD), so FE_INEXACT was never set. Many of glibc's math tests
-fail because of that, and the narrowing functions such as f32addf64
-return results 1ulp off because their round-to-odd step depends on
-inexact.
+Patch freeze is 2026-12-26 (frozen), and the release is planned for 2026-12-28:
 
-Record all exceptions first and only then apply the ignore mask, as
-helper_fp_exc_raise does. Which exceptions trap is unchanged.
+  https://wiki.qemu.org/Planning/10.0
 
-The float_convd and float_convs reference files were generated from
-QEMU before this fix and encode the missing inexact, for example
-reporting OK for conversions that round. Regenerate them. Apart from
-overflowing conversions to an integer, which the next patch fixes, they
-now match an AlphaServer ES47 (EV7) running Linux 7.4-rc1.
+Please respond here or CC qemu-stable@nongnu.org on any additional patches
+you think should (or shouldn't) be included in the release.
 
-Fixes: 471d4930470a ("target-alpha: Set fpcr_exc_status even for disabled exceptions")
-Cc: qemu-stable@nongnu.org
-Reviewed-by: Richard Henderson <richard.henderson@linaro.org>
-Signed-off-by: Matt Turner <mattst88@gmail.com>
-Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
-Message-ID: <20261215-alpha-fpcr-status-s-v7-1-9724d5f78f6c@gmail.com>
-(cherry picked from commit d871bfbf125569da7902215094ae4687500b7343)
-(Mjt: omit changes in tests/tcg/alpha/float_convd.ref tests/tcg/alpha/float_convs.ref
- which are not present in 10.0)
-Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
+The changes which are staging for inclusion, with the original commit hash
+from master branch, are given below the bottom line.
 
-diff --git a/target/alpha/fpu_helper.c b/target/alpha/fpu_helper.c
-index 6aefb9b851a..3c382d8789c 100644
---- a/target/alpha/fpu_helper.c
-+++ b/target/alpha/fpu_helper.c
-@@ -87,9 +87,12 @@ void helper_fp_exc_raise(CPUAlphaState *env, uint32_t ignore, uint32_t regno)
- /* Raise exceptions for ieee fp insns with software completion.  */
- void helper_fp_exc_raise_s(CPUAlphaState *env, uint32_t ignore, uint32_t regno)
- {
--    uint32_t exc = env->error_code & ~ignore;
-+    uint32_t exc = env->error_code;
-+
-+    /* The qualifiers suppress traps, not the recording of exceptions. */
-+    env->fpcr |= exc;
-+    exc &= ~ignore;
-     if (exc) {
--        env->fpcr |= exc;
-         exc &= env->fpcr_exc_enable;
-         /*
-          * In system mode, the software handler gets invoked
--- 
-2.47.3
+Thanks!
 
+/mjt
+
+--------------------------------------
+01* b04f29e78cc2 Philippe Mathieu-Daudé:
+   hw/sd/sdcard: Fix incoming migration of SPI mode cards
+02* 93e8960718e5 Peter Maydell:
+   hw/misc/mac_via: register VM change state handler once
+03* 4c3e4cd88527 Peter Maydell:
+   hw/nvram/spapr_nvram: register VM change state handler once
+04* 1e5e440e9652 John Snow:
+   python: fix license configuration
+05* 556f52f5fb60 Cédric Le Goater:
+   qemu-vmsr-helper: Actually drop privileges
+06* 9f9b43838440 Cédric Le Goater:
+   vfio/pci: Fix crash when BAR has zero size
+07* 6345efb9f3fa Peter Maydell:
+   block/qcow2: Detect corrupt images where first refcount block is empty
+08* 3af4d0a0593d Peter Maydell:
+   tests/qemu-iotest: Add test for qcow2 image with empty reftable
+09* 462cfd7b7659 Kevin Wolf:
+   block: Restore fast path for non-serialising requests
+10* 37553c2db772 Peter Maydell:
+   block/vhdx-log: Fix loop index type in vhdx_log_flush_desc()
+11* 0bc215484d66 Julio Faracco:
+   block/dmg-lzfse: reject truncated LZFSE decodes
+12* c06e442945b8 Julio Faracco:
+   tests/qemu-iotests: cover the dmg LZFSE truncated-decode fix
+13* 2541bb7d28f0 David Woodhouse:
+   hw/xen: Fix partial request header handling in emulated XenStore
+14* e875866edf1a David Woodhouse:
+   i386/xen: Don't resample GSI when per-vCPU upcall vector is in use
+15* ae7b83833c50 David Woodhouse:
+   i386/xen: Free Xen vCPU timers when a vCPU is destroyed
+16* 1143191d55b2 David Woodhouse:
+   hw/xen: Publish backend features before setting state to InitWait
+17* c5b271d4a5e3 David Woodhouse:
+   hw/i386/kvm/xen_gnttab: Fix error handling in xen_be_gnttab_map_refs()
+18* 3956cee34f3a David Woodhouse:
+   hw/xen: Validate grant copy segments against the page size
+19* 41f4a4554a6e David Woodhouse:
+   hw/i386/kvm/xen_evtchn: Validate PIRQ numbers in physdev operations
+20* c8cf485ff6ab David Woodhouse:
+   hw/i386/kvm/xen_evtchn: Fix off-by-one in do_remove_pci_vector()
+21* 20233b744d3b David Woodhouse:
+   i386/xen: Don't inject event on invalid port in qmp_xen_event_inject()
+22* 17879693d815 David Woodhouse:
+   hw/i386/kvm/xen_evtchn: Reuse existing backend port in find_be_port()
+23* 7b365dc81dd5 David Woodhouse:
+   hw/i386/kvm/xen: Don't leak gnttab handle on reset
+24* 56456b0ef9c7 David Woodhouse:
+   hw/i386/kvm/xen_xenstore: Apply offset before truncation in 
+   xs_append_strings()
+25* de0a9f21b45d David Woodhouse:
+   hw/char/xen_console: Fix buffer trim when size exceeds twice the limit
+26* 2d52226f8029 David Woodhouse:
+   hw/9pfs/xen-9p-backend: Use validated snapshot for request iovecs
+27* dcc10e504629 David Woodhouse:
+   hw/9pfs/xen-9p-backend: Validate the request header size field
+28* d9718fd3cfd3 David Woodhouse:
+   hw/9pfs/xen-9p-backend: Validate frontend-supplied connect parameters
+29* 795d5978b276 David Woodhouse:
+   hw/9pfs/xen-9p-backend: Close event channel handle on disconnect
+30* e8b434c8465b David Woodhouse:
+   hw/net/xen_nic: Bound the TX and RX rings' producer index
+31* bc1237db3472 David Woodhouse:
+   hw/xen: Bound the rep count of PIO and MMIO ioreqs
+32* 48dd923e01ab David Woodhouse:
+   hw/i386/kvm/xen_evtchn: Allow unmapping an emulated MSI PIRQ
+33* bd107c56027e Kirill A. Korinsky:
+   target/hppa: Fix tcg_gen_goto_tb assertion
+34* 36dcd51bbd87 Pierrick Bouvier:
+   meson.build: windows-arm64 build fix, use _setjmpex instead of (removed) 
+   __mingw_setjmp
+35* 74581bbcea69 Daniel P. Berrangé:
+   io: fix EOF check in websocket decoding code
+36* 427cee693e97 Manos Pitsidianakis:
+   virtio-console: skip NUL terminator in port name
+37* 96ac69c9e9d3 Andrew Nguyen:
+   hw/net/vmxnet3: at least one TX queue and RX queue
+38* 1ec51a500b4f Shubham Antil:
+   hw/usb: reject a transfer whose direction contradicts its endpoint
+39* e4724157f016 Nayeon Kim:
+   hw/ufs: Complete rejected query requests with OCS SUCCESS
+40* 5b88a0279907 Philippe Mathieu-Daudé:
+   net: Handle QIO_CHANNEL_ERR_BLOCK in net_stream_data_send()
+41* 2f19344d0343 Peter Maydell:
+   net: Don't assert when net_socket_send() hits EWOULDBLOCK
+42* fb0331402b13 Dongwon Kim:
+   usb-host: Reset device state before updating endpoints
+43* b9231366aa6c Daniel P. Berrangé:
+   tests/functional: update URL to rs6000 firmware
+44* 3792ba5544f2 Tristan Madani:
+   hw/display/g364fb: validate display window against VRAM size
+45* a09e5b8b9df2 Tristan Madani:
+   hw/display/sm501: validate framebuffer and cursor addresses against VRAM 
+   size
+46* 4001fd18de2d Tristan Madani:
+   hw/display/tcx: validate blit source address against VRAM size
+47* 49d5541cb0eb Tristan Madani:
+   hw/display/artist: fix off-by-one in VRAM read bounds check
+48* ac332a3c25cf Thomas Huth:
+   hw/uefi: Fix double-free in build_trust_list_authvar() (CVE-2026-149289)
+49* 88b73373110b Richard Henderson:
+   target/arm: Introduce do_[us]sat_[bhs] macros
+50* 63b2c8de7139 Richard Henderson:
+   target/arm: Use do_[us]sat_[bhs] in sve_helper.c
+51* 7cc373428841 Matt Turner:
+   target/hppa: Fix base modification of PA 2.0 prefetches
+52* d204ae41d616 Matt Turner:
+   tests/tcg/hppa: Test base modification of prefetches
+53 d0dd2d6bdf54 Richard Henderson:
+   target/arm: Clear elements of vertical element load first
+54 e13d282a0cdf Xudong Zhang:
+   target/arm: Move TLBI RIPAS2{, L}E1OS to tlbirange_reginfo[]
+55 0c31dae54566 Xudong Zhang:
+   target/arm: Implement Outer-Shareable Stage-2 IPA TLBI instructions
+56 62272f9f8891 Peter Maydell:
+   tests/qtest/arm-cpu-features: Use g_strdup_printf() instead of char arrays
+57 0ade090647b3 Khushit Shah:
+   qtest/arm-cpu-features: Replace __builtin_clzll with clz64
+58 9e648b83baa8 Mohamed Mediouni:
+   hw/intc: gicv2m: disable KVM integration when not using KVM
+59 49c20bb1d911 Xudong Zhang:
+   hw/intc/arm_gicv3: enforce Non-secure WI on GICD_INMIR and GICR_INMIR0
+60 ef6222ca5125 Xudong Zhang:
+   hw/arm/armv7m: Register reset handler for all CPUs in armv7m_load_kernel
+61 532074529c50 Xudong Zhang:
+   hw/intc/arm_gicv3: Enforce RAZ/WI on Non-secure GICR_WAKER accesses when 
+   DS=0
+62 392df8488a9f Wei Zhang:
+   hw/intc/arm_gic: Pass physical CPU id in gic_do_hyp_write()
+63 f098c32db487 Ilya Leoshkevich:
+   target/s390x: Fix infinite loop during replay
+64 8b425d56c819 Peter Maydell:
+   util/qemu-timer: Add optional reentrancy guard to the timer API
+65 967aea5313cb Peter Maydell:
+   util/qemu-timer: Add MemReentrancyGuard to timer_{init, new}_full()
+66 7fc3f1f9d576 Peter Maydell:
+   util/qemu_timer: Add timer_new_ns_guarded()
+67 b7664ea611a5 Peter Maydell:
+   hw/net/pcnet: Use timer_new_ns_guarded()
+68 2ed4b0cce9e9 Xudong Zhang:
+   target/arm: Avoid 32-bit shift overflow in tlbi_aa64_get_range()
+69 cf69195146d9 Xudong Zhang:
+   hw/intc/arm_gic: Filter GICD_SGIR target CPUs by security group
+70 c2d03ec6cbd4 Wei Zhang:
+   hw/intc/arm_gicv3_redist: Fix LPI bounds check in gicv3_redist_mov_lpi()
+71 8bd04290e0fd Xudong Zhang:
+   hw/intc/arm_gicv3: Don't let NS Group 1 NMI override higher-priority 
+   Secure interrupts
+72 d871bfbf1255 Matt Turner:
+   target/alpha: Record masked exceptions in FPCR for /S insns
+73 6be71449b9f7 Artemii Mashanov:
+   linux-user: honor dirfd for synthetic proc opens
+74 f95dd84daebe Artemii Mashanov:
+   linux-user/x86_64: fix modify_ldt ABI and lm handling
+75 f7e0ee65b735 Alex Rønne Petersen:
+   linux-user/mmap: reject writable MAP_SHARED_VALIDATE fragments
+76 b5e782c2cb08 Alex Rønne Petersen:
+   linux-user/mmap: fix MAP_SHARED_VALIDATE for guest page size != host page 
+   size
+77 cdd99513409c TAKANO Mitsuhiro:
+   linux-user: allow a zero-length getrandom with a NULL buffer
+78 fadeabfa7783 TAKANO Mitsuhiro:
+   linux-user: report EFAULT for a NULL sysinfo/getitimer buffer
+79 c49e2aa44a0e TAKANO Mitsuhiro:
+   linux-user: return the timeout from getsockopt(SO_RCVTIMEO, SO_SNDTIMEO)
+80 084b7ced1c0b TAKANO Mitsuhiro:
+   linux-user: lock the whole filter in setsockopt(SO_ATTACH_FILTER)
+81 01b2aaf181da TAKANO Mitsuhiro:
+   linux-user: validate the filter in setsockopt(SO_ATTACH_FILTER)
+82 4e464e0a52ec TAKANO Mitsuhiro:
+   linux-user: lock msgsz bytes of the message in msgsnd
+83 94c98460f942 TAKANO Mitsuhiro:
+   linux-user: check the ifc_buf pointer in SIOCGIFCONF
+84 e5be1f4f1dbf TAKANO Mitsuhiro:
+   linux-user: reject a zero length after page rounding in mprotect
+85 faeb2f0706dc TAKANO Mitsuhiro:
+   linux-user: return EINVAL when mremap's new_size rounds to zero
+86 e8950906e054 TAKANO Mitsuhiro:
+   linux-user: check mremap's new_size against the host page size too
+87 e7ac9cf0354b TAKANO Mitsuhiro:
+   linux-user: do not write mtype when msgrcv fails
+88 63f2c41d93f4 TAKANO Mitsuhiro:
+   linux-user: add SEM_STAT_ANY, MSG_STAT_ANY and SHM_STAT_ANY
+89 ca7b7030b377 TAKANO Mitsuhiro:
+   linux-user: convert si_signo in target_to_host_siginfo()
+90 5b583977bdf7 TAKANO Mitsuhiro:
+   linux-user: align target_time64_t like a pair of longs
+91 26886cf85c4e Eric Blake:
+   nbd/server: Reject tls-authz without tls-creds
+92 b444a702a898 Dax Kelson:
+   ui/vnc: recover a job dropped by vnc_abort_display_jobs()
+
+(commit(s) marked with * were in previous series and are not resent)
 
