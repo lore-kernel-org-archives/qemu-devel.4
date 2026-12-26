@@ -1,54 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E3B8606A322
-	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:52:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7B8F606A321
+	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:52:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=J8WETdbM
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=RhITGsSt
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhU2d-0006wf-CG; Sat, 26 Dec 2026 10:50:43 -0500
+	id 1xhU2X-0006DI-0R; Sat, 26 Dec 2026 10:50:37 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhU0u-0007VR-AQ; Sat, 26 Dec 2026 10:49:02 -0500
+ id 1xhU0k-0007Sz-Ko; Sat, 26 Dec 2026 10:48:57 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhU0o-0008Df-3I; Sat, 26 Dec 2026 10:48:53 -0500
+ id 1xhU0a-0006J3-T4; Sat, 26 Dec 2026 10:48:39 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1798299552; bh=ccquL5tpyWiRT+WOpe33NSLFa5iJPC2AsYyu/RNWi0o=;
+ t=1798299551; bh=I93nd4H+f1gtXQyO4SqsKa5vbU7P1Us9pqbtfkqvnrA=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=J8WETdbMureigTXlCXYb0j8hUpqsd6HHd67WUJoUiFy3GKw341/7rSyXdEHsGXsPv
- T5OnmcdEm48rJ5Uyt9AU5Qx9GKI7ds8aTH86+ci6nFDRQozCChuE+ESiVE6YikXzhm
- RvO0ve/ERGpzL1Z3q2x/NufcA6eBfbNjMfBKnvVTc7EqKb2GjqSWdfmsNJYd9zDKJN
- 7zQWF+jekq3ldGrUHqcNhbkKTyeoaLSSu0m4hqr1Pv4TMWGPwf/cCz4mcifL+Y2aLV
- okn4GlLRWKRV4IQLJHaEiSX2bCa/N3pOdWf/CeKD2ZLIfftskc3VxAu6GwBmRjPLpS
- +TFYoZ7zuSODg==
+ b=RhITGsStnmhZAHez2bACGIdbl9e/oaV8AAb30upFkmOJooqBNHMmE5ljYvxHK0ewM
+ v6OxVGX2mkLpBw37z4Ex1tEKic6ZwngRS9jdZFUVXR4NN9ZYEtDgxfarfBhDzqN9a4
+ WKc6V4UZlqLOLTgiOkhpRKAdZMD4WmrvQmf7sQndleHj7bPQVph9CdryMWISis28Hq
+ +sxMs03SixjyCEntow9H56ulo0+ZUJAj0CcfnPptpF9yH7LTAHKv+NNZjWK8YTQtri
+ gRngs7ylq2X0T/vhfJXTWLJXFTxjEfioFnsn6XMXU6zd+b+cWtSKhUxeaIq9qXTftz
+ q5uXtaNes0xSg==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 929221F63FC;
- Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
+ by isrv.corpit.ru (Postfix) with ESMTP id 9FCD91F63CC;
+ Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
 Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 8F3CF4802DE;
- Sat, 26 Dec 2026 18:39:12 +0300 (MSK)
+ by tsrv.corpit.ru (Postfix) with ESMTP id 9D86E4802BD;
+ Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
 Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 177A6107B21; Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
+ id C5863107AEB; Sat, 26 Dec 2026 18:39:10 +0300 (MSK)
 From: Michael Tokarev <mjt@tls.msk.ru>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, Dax Kelson <dkelson@gurulabs.com>,
- =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
- Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 97/97] ui/vnc: recover a job dropped by
- vnc_abort_display_jobs()
-Date: Sat, 26 Dec 2026 18:38:45 +0300
-Message-ID: <20261226153849.1140905-41-mjt@tls.msk.ru>
+Cc: qemu-stable@nongnu.org, Dominic P <gcc@gcc.dp11.uk>,
+ Peter Maydell <peter.maydell@linaro.org>, Michael Tokarev <mjt@tls.msk.ru>
+Subject: [Stable-11.1.5 75/97] target/arm: Check element alignment for MVE
+ VLD2/VLD4/VST2/VST4
+Date: Sat, 26 Dec 2026 18:38:23 +0300
+Message-ID: <20261226153849.1140905-19-mjt@tls.msk.ru>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
 References: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
  helo=isrv.corpit.ru
@@ -76,91 +74,119 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Dax Kelson <dkelson@gurulabs.com>
+From: Dominic P <gcc@gcc.dp11.uk>
 
-Fix a race in the VNC server that corrupts a client's display output
-(the client keeps stale pixels because their update is never sent), or
-stops updating a client entirely, when the display surface is switched
-while an update for that client is queued but not yet encoded.
+VLD2, VLD4,VST2,VST4 only require alignment based on size, not 32bits.
+This patch fixes this and matches the documentation.
 
-virtio-gpu guests with a double-buffering compositor (GNOME/mutter on
-Wayland) switch surfaces on every frame, so they hit it in normal use:
-fast scrolling in a terminal leaves scattered 16-pixel slivers of old
-text that stay until the client reconnects. A reproducer (a
-page-flipping virtio-gpu guest plus a VNC/QMP harness) loses updates in
-35 of 150 four-client cycles on master, and in none with this patch.
-
-How it happens: vnc_update_client() clears a client's dirty bits for
-every rectangle it puts into a job, resets vs->has_dirty, and moves
-vs->update into vs->job_update, before the worker thread encodes
-anything. When the display surface is switched, vnc_dpy_switch() calls
-vnc_abort_display_jobs(), and a job the worker has not started yet is
-discarded (vnc_worker_thread_loop() sees vs->abort and skips it).
-
-The abort path only handles that case when no newer request is pending,
-and even then it restores vs->update but not the cleared dirty state:
-
-1. Lost pixels. On the page-flip path vnc_dpy_switch() then re-dirties
-   only the GUEST dirty map. vnc_refresh_server_surface() compares the
-   new guest surface against the server surface, which already holds the
-   dropped rectangles' pixels, so every chunk that did not change again
-   is never marked dirty for the client, and with has_dirty at zero an
-   incremental update is not even attempted. The client keeps the stale
-   pixels until those chunks change again or it sends a non-incremental
-   request.
-
-2. A stuck client. If the client sent another request while the job was
-   queued (vs->update != NONE), the dropped job's vs->job_update is never
-   cleared, and vnc_should_update() refuses every later update for that
-   client until it reconnects.
-
-Retire a dropped job whenever job_update is still set after the join
-(a completed job's output was consumed by vnc_jobs_join(), which clears
-it), keep a pending forced update, and re-dirty the whole client area
-plus has_dirty. This costs one full update, and only when a job was
-actually discarded.
-
-Fixes: 61e77a5f0c ("vnc: detect and optimize pageflips")
-Fixes: ada8d2e436 ("ui: fix VNC client throttling when forced update is requested")
-Reviewed-by: Marc-André Lureau <marcandre.lureau@redhat.com>
-Signed-off-by: Dax Kelson <dkelson@gurulabs.com>
-Message-ID: <20261028223204.86741-1-dkelson@gurulabs.com>
-(cherry picked from commit b444a702a898f9715668cbb1e00ca1225b7da540)
+Cc: qemu-stable@nongnu.org
+Fixes: a7498d625fb1 ("target/arm: Fix VLD4 helper load alignment checks")
+Fixes: 26aa0e36bfdb ("target/arm: Fix VLD2 helper load alignment checks")
+Fixes: 28b3745991ad ("target/arm: Fix VST4 helper store alignment checks")
+Fixes: c9bc9f57ffba ("target/arm: Fix VST2 helper store alignment checks")
+AI-used-for: code
+Signed-off-by: Dominic P <gcc@gcc.dp11.uk>
+Message-id: 20261216.qemu-mve-align-1-gcc@gcc.dp11.uk
+[PMM: added comment update]
+Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
+Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
+(cherry picked from commit 925a80318cd95cc95f61e4499bfaa657350d1b0a)
 Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 
-diff --git a/ui/vnc.c b/ui/vnc.c
-index 656768f9c99..c9187e7f1b7 100644
---- a/ui/vnc.c
-+++ b/ui/vnc.c
-@@ -748,11 +748,24 @@ static void vnc_abort_display_jobs(VncDisplay *vd)
-     }
-     QTAILQ_FOREACH(vs, &vd->clients, next) {
-         vnc_lock_output(vs);
--        if (vs->update == VNC_STATE_UPDATE_NONE &&
--            vs->job_update != VNC_STATE_UPDATE_NONE) {
--            /* job aborted before completion */
--            vs->update = vs->job_update;
-+        if (vs->job_update != VNC_STATE_UPDATE_NONE) {
-+            /*
-+             * Job aborted before completion (a completed job's output was
-+             * consumed by vnc_jobs_join(), which cleared job_update).
-+             * Retire it even if the client sent a newer request meanwhile,
-+             * or vnc_should_update() refuses every later update.
-+             * vnc_update_client() already cleared the dirty bits of the
-+             * rectangles it carried and the server surface already holds
-+             * their pixels, so nothing would mark them dirty again:
-+             * re-dirty the whole client area and its pending-dirty count.
-+             */
-+            if (vs->update != VNC_STATE_UPDATE_FORCE) {
-+                vs->update = vs->job_update;
-+            }
-             vs->job_update = VNC_STATE_UPDATE_NONE;
-+            vnc_set_area_dirty(vs->dirty, vd, 0, 0,
-+                               vnc_width(vd), vnc_height(vd));
-+            vs->has_dirty++;
-         }
-         vs->abort = false;
-         vnc_unlock_output(vs);
+diff --git a/target/arm/tcg/mve_helper.c b/target/arm/tcg/mve_helper.c
+index 09ae2334167..1d48ea5c019 100644
+--- a/target/arm/tcg/mve_helper.c
++++ b/target/arm/tcg/mve_helper.c
+@@ -403,7 +403,8 @@ DO_VSTR64_SG(vstrd_sg_wb_ud, ADDR_ADD, true)
+  *
+  * The pseudocode implements these insns with multiple memory accesses
+  * of the element size, but rules R_VVVG and R_FXDM permit us to make
+- * one 32-bit memory access per beat.
++ * one 32-bit memory access per beat. Note that the alignment requirement
++ * remains that of the element size.
+  */
+ #define DO_VLD4B(OP, O1, O2, O3, O4)                                    \
+     void HELPER(mve_##OP)(CPUARMState *env, uint32_t qnidx,             \
+@@ -414,7 +415,7 @@ DO_VSTR64_SG(vstrd_sg_wb_ud, ADDR_ADD, true)
+         static const uint8_t off[4] = { O1, O2, O3, O4 };               \
+         uint32_t addr, data;                                            \
+         int mmu_idx = arm_to_core_mmu_idx(arm_mmu_idx(env));            \
+-        MemOpIdx oi = make_memop_idx(mo_endian(env) | MO_UL | MO_ALIGN, \
++        MemOpIdx oi = make_memop_idx(mo_endian(env) | MO_UL,            \
+                                      mmu_idx);                          \
+         for (beat = 0; beat < 4; beat++, mask >>= 4) {                  \
+             if ((mask & 1) == 0) {                                      \
+@@ -441,8 +442,8 @@ DO_VSTR64_SG(vstrd_sg_wb_ud, ADDR_ADD, true)
+         int y; /* y counts 0 2 0 2 */                                   \
+         uint16_t *qd;                                                   \
+         int mmu_idx = arm_to_core_mmu_idx(arm_mmu_idx(env));            \
+-        MemOpIdx oi = make_memop_idx(mo_endian(env) | MO_UL | MO_ALIGN, \
+-                                     mmu_idx);                          \
++        MemOpIdx oi = make_memop_idx(mo_endian(env) | MO_UL |           \
++                                     MO_ALIGN_2, mmu_idx);              \
+         for (beat = 0, y = 0; beat < 4; beat++, mask >>= 4, y ^= 2) {   \
+             if ((mask & 1) == 0) {                                      \
+                 /* ECI says skip this beat */                           \
+@@ -509,7 +510,7 @@ DO_VLD4W(vld43w, 6, 7, 8, 9)
+         uint32_t addr, data;                                            \
+         uint8_t *qd;                                                    \
+         int mmu_idx = arm_to_core_mmu_idx(arm_mmu_idx(env));            \
+-        MemOpIdx oi = make_memop_idx(mo_endian(env) | MO_UL | MO_ALIGN, \
++        MemOpIdx oi = make_memop_idx(mo_endian(env) | MO_UL,            \
+                                      mmu_idx);                          \
+         for (beat = 0; beat < 4; beat++, mask >>= 4) {                  \
+             if ((mask & 1) == 0) {                                      \
+@@ -536,8 +537,8 @@ DO_VLD4W(vld43w, 6, 7, 8, 9)
+         int e;                                                          \
+         uint16_t *qd;                                                   \
+         int mmu_idx = arm_to_core_mmu_idx(arm_mmu_idx(env));            \
+-        MemOpIdx oi = make_memop_idx(mo_endian(env) | MO_UL | MO_ALIGN, \
+-                                     mmu_idx);                          \
++        MemOpIdx oi = make_memop_idx(mo_endian(env) | MO_UL |           \
++                                     MO_ALIGN_2, mmu_idx);              \
+         for (beat = 0; beat < 4; beat++, mask >>= 4) {                  \
+             if ((mask & 1) == 0) {                                      \
+                 /* ECI says skip this beat */                           \
+@@ -594,7 +595,7 @@ DO_VLD2W(vld21w, 8, 12, 16, 20)
+         static const uint8_t off[4] = { O1, O2, O3, O4 };               \
+         uint32_t addr, data;                                            \
+         int mmu_idx = arm_to_core_mmu_idx(arm_mmu_idx(env));            \
+-        MemOpIdx oi = make_memop_idx(mo_endian(env) | MO_UL | MO_ALIGN, \
++        MemOpIdx oi = make_memop_idx(mo_endian(env) | MO_UL,            \
+                                      mmu_idx);                          \
+         for (beat = 0; beat < 4; beat++, mask >>= 4) {                  \
+             if ((mask & 1) == 0) {                                      \
+@@ -622,8 +623,8 @@ DO_VLD2W(vld21w, 8, 12, 16, 20)
+         int y; /* y counts 0 2 0 2 */                                   \
+         uint16_t *qd;                                                   \
+         int mmu_idx = arm_to_core_mmu_idx(arm_mmu_idx(env));            \
+-        MemOpIdx oi = make_memop_idx(mo_endian(env) | MO_UL | MO_ALIGN, \
+-                                     mmu_idx);                          \
++        MemOpIdx oi = make_memop_idx(mo_endian(env) | MO_UL |           \
++                                     MO_ALIGN_2, mmu_idx);              \
+         for (beat = 0, y = 0; beat < 4; beat++, mask >>= 4, y ^= 2) {   \
+             if ((mask & 1) == 0) {                                      \
+                 /* ECI says skip this beat */                           \
+@@ -689,7 +690,7 @@ DO_VST4W(vst43w, 6, 7, 8, 9)
+         uint32_t addr, data;                                            \
+         uint8_t *qd;                                                    \
+         int mmu_idx = arm_to_core_mmu_idx(arm_mmu_idx(env));            \
+-        MemOpIdx oi = make_memop_idx(mo_endian(env) | MO_UL | MO_ALIGN, \
++        MemOpIdx oi = make_memop_idx(mo_endian(env) | MO_UL,            \
+                                      mmu_idx);                          \
+         for (beat = 0; beat < 4; beat++, mask >>= 4) {                  \
+             if ((mask & 1) == 0) {                                      \
+@@ -717,8 +718,8 @@ DO_VST4W(vst43w, 6, 7, 8, 9)
+         int e;                                                          \
+         uint16_t *qd;                                                   \
+         int mmu_idx = arm_to_core_mmu_idx(arm_mmu_idx(env));            \
+-        MemOpIdx oi = make_memop_idx(mo_endian(env) | MO_UL | MO_ALIGN, \
+-                                     mmu_idx);                          \
++        MemOpIdx oi = make_memop_idx(mo_endian(env) | MO_UL |           \
++                                     MO_ALIGN_2, mmu_idx);              \
+         for (beat = 0; beat < 4; beat++, mask >>= 4) {                  \
+             if ((mask & 1) == 0) {                                      \
+                 /* ECI says skip this beat */                           \
 -- 
 2.47.3
 
