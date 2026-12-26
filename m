@@ -1,54 +1,54 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A7BF606A31A
-	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:43:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE9D0606A31A
+	for <qemu-devel@archiver.kernel.org>; Sat, 26 Dec 2026 15:43:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=mJJYuOCy
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=UAPLC0ep
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhTu5-0002wW-5f; Sat, 26 Dec 2026 10:41:53 -0500
+	id 1xhTtk-0002Bm-7n; Sat, 26 Dec 2026 10:41:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTu2-0002sC-FF; Sat, 26 Dec 2026 10:41:50 -0500
+ id 1xhTte-000288-K1; Sat, 26 Dec 2026 10:41:27 -0500
 Received: from isrv.corpit.ru ([212.248.84.144])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xhTu0-0000Ly-J0; Sat, 26 Dec 2026 10:41:50 -0500
+ id 1xhTtc-0003dP-NH; Sat, 26 Dec 2026 10:41:26 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1798299551; bh=ltYyyGuLVcygQ+rns5ecsd10hMTE9eujYNVOLCEWGDc=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=mJJYuOCyXGjhe8Gknze60erPVwD8nyHOnItBJun/1oH9bq+7moPSVvXfcRGb3tJbu
- igSFz9K/kxUA7UZydO4bI7HHHTl+QFj/4ieRMv0OJUp3RO1oomUji2PHuUm1sY/4FT
- uBGg86WHmtftWdSxAKtz8mFkJpDwPwQ9vVNsiCD7Kh/ET3jtpSaa3GXkADTHAso9SK
- UHgq+LLhHIUF25ZNb36cAHJnotjy32sbYpqm2NjpWA5SXwGnvu9A5yKOuT62up3weu
- X74ywx51fLlNzXixc8J6gqs5qd9C2K3J5d/1Lxsoa3U03VJvwr4hmIgXEJbB6FchvT
- MxDplbjYlcOJA==
+ t=1798279341; bh=onI5rlGTXMgb6xh2OaTeFOZQY/unfLUjsPMGNhVdFSg=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To;
+ b=UAPLC0epeZywBPqKiZZ13ATtOmf1O9irYZvM+vuJRPY2Gp/w3sf6vSoPznG7bHvAY
+ vdyBN6Tcz0atVBTF0H7YeUPfQF1cckY6a9hXQCcQM17FVNRk9BoFKgadD2L+BTyNMw
+ CIoq74YZtYdU1g9dwhYeg31zIvSjkZXKtox55I4h5lR11g7M0vaCGqhKhY2XyFX7J0
+ 80BR/WqYZRnK6KNl09jlg3SBdleOZrFuAvh2Rg/X93PI+Nw0ky1iasiJ8r/uZ0IrsC
+ fno2gEW3eBsOwmFgcABD09eu3hMfrW4sWEorWdWVTjGNPJgC0cOdJdrtgffsyE6goG
+ UeRZR7YTZT5AQ==
 Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 3E9B81F63B6;
- Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
-Received: from gandalf.tls.msk.ru (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 3C3884802B0;
- Sat, 26 Dec 2026 18:39:11 +0300 (MSK)
-Received: by gandalf.tls.msk.ru (Postfix, from userid 1000)
- id 9E44F107AD1; Sat, 26 Dec 2026 18:39:10 +0300 (MSK)
-From: Michael Tokarev <mjt@tls.msk.ru>
-To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, Xudong Zhang <boxzxd@gmail.com>,
- Peter Maydell <peter.maydell@linaro.org>, Michael Tokarev <mjt@tls.msk.ru>
-Subject: [Stable-11.1.5 62/97] hw/intc/arm_gicv3: enforce Non-secure WI on
- GICD_INMIR and GICR_INMIR0
-Date: Sat, 26 Dec 2026 18:38:10 +0300
-Message-ID: <20261226153849.1140905-6-mjt@tls.msk.ru>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
-References: <qemu-stable-11.1.5-20261226183742@cover.tls.msk.ru>
+ by isrv.corpit.ru (Postfix) with ESMTP id 4C9521F54CF;
+ Sat, 26 Dec 2026 13:02:21 +0300 (MSK)
+Received: from [192.168.177.130] (mjt.wg.tls.msk.ru [192.168.177.130])
+ by tsrv.corpit.ru (Postfix) with ESMTP id 38AD148015E;
+ Sat, 26 Dec 2026 13:02:21 +0300 (MSK)
+Message-ID: <6f2d9e65-37ba-4bd9-9a4b-a1d583bb0e37@tls.msk.ru>
+Date: Sat, 26 Dec 2026 13:02:21 +0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] ahci: Check Bus Master before starting DMA/FIS engines
+To: Abhisek Panda <abhisek.panda1@nutanix.com>, qemu-devel@nongnu.org,
+ qemu-block@nongnu.org, den@openvz.org, jsnow@redhat.com,
+ mark.caveayland@nutanix.com
+Cc: andychiu <andychiu@synology.com>, "Michael S . Tsirkin" <mst@redhat.com>, 
+ QEMU Stable <qemu-stable@nongnu.org>
+References: <20261103053422.615686-1-abhisek.panda1@nutanix.com>
+Content-Language: en-US, ru-RU
+From: Michael Tokarev <mjt@tls.msk.ru>
+In-Reply-To: <20261103053422.615686-1-abhisek.panda1@nutanix.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
  helo=isrv.corpit.ru
 X-Spam_score_int: -19
@@ -68,72 +68,69 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Xudong Zhang <boxzxd@gmail.com>
+On 11/3/26 08:34, Abhisek Panda wrote:
+> When a Windows guest puts an idle SATA drive into standby, it disables
+> PCI bus mastering on the AHCI controller but fails to clear the port
+> engine bits in the port command register. During post-migration
+> handling, QEMU's ahci_state_post_load function checks only these port
+> engine bits to determine whether to start the engines and map the FIS
+> receive buffer and Command List buffer.
+> 
+> Because PCI bus mastering is disabled, DMA access to guest memory is
+> blocked. The consequences of this allocation depend on the bounce
+> buffer budget introduced in commit 637b0aa139 ("softmmu: Support
+> concurrent bounce buffers"), where each PCI device receives a 4 KiB
+> bounce buffer limit:
+> 
+> 1. Silent Guest Memory Corruption (Budget Not Exceeded):
+>     To start the engine, QEMU allocates 1024 bytes for the command list
+>     and 256 bytes for the FIS receive buffer (1280 bytes total). With
+>     one or two active drives, mapping requests succeed by allocating
+>     private, zero-filled bounce buffers, allowing migration to
+>     complete cleanly. However, when the guest later resumes the drive
+>     and stops the port engines, unmapping writes those buffers
+>     back to the guest memory regions referenced by PxCLB and PxFB
+>     with zeroes. This leads to silent guest memory corruption.
+> 
+> 2. Migration Failure (Budget Exceeded):
+>     When enough ports are active the 4 KiB bounce buffer budget is
+>     exceeded. The mapping call fails (e.g., "bad FIS receive
+>     buffer address") and the destination QEMU aborts migration.
+> 
+> To resolve this issue, skip port engine startup in
+> ahci_state_post_load() if PCI bus mastering is disabled. When Windows
+> 10 re-enables bus mastering to access the idle drive, traces
+> show that it explicitly restores the state: it sets the Bus Master bit,
+> rewrites PxCLB and PxFB, toggles PxCMD to restart the engine, and issues
+> a COMRESET. Windows 7 does not hit this path because it does not disable
+> bus mastering during standby.
+> 
+> Reported-by: andychiu <andychiu@synology.com>
+> Suggested-by: Michael S. Tsirkin <mst@redhat.com>
+> Suggested-by: John Snow <jsnow@redhat.com>
+> Link: https://lists.gnu.org/archive/html/qemu-devel/2019-09/msg01544.html
+> Signed-off-by: Abhisek Panda <abhisek.panda1@nutanix.com>
+> Tested-by: Denis V. Lunev <den@openvz.org>
+> Reviewed-by: Denis V. Lunev <den@openvz.org>
+> ---
+>   hw/ide/ahci.c         | 17 ++++++++++++++---
+>   hw/ide/ich.c          |  8 ++++++++
+>   include/hw/ide/ahci.h |  1 +
+>   3 files changed, 23 insertions(+), 3 deletions(-)
 
-When GICD_CTLR.DS == 0, Non-secure writes to GICD_INMIR<n> and GICR_INMIR0
-cleared Secure Group 0 / Secure Group 1 NMI bits instead of treating them as
-WI. Mask Non-secure writes by Group 1 Non-secure bits per Arm IHI 0069H.b
-§12.9.18 and §12.11.17.
+This feels like a qemu-stable material (for all currently active stable series).
 
-Cc: qemu-stable@nongnu.org
-Fixes: 44ed1e4b9a4d ("hw/intc/arm_gicv3: Implement GICD_INMIR")
-Fixes: 7c79d98d2e4d ("hw/intc/arm_gicv3_redist: Implement GICR_INMIR0")
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5094
-Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
-Message-id: 20261203111104.3402089-1-boxzxd@gmail.com
-Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
-Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
-(cherry picked from commit 49c20bb1d9113029c57b8b7924425ed79e0616d4)
-Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
+Please let me know if it is not.
 
-diff --git a/hw/intc/arm_gicv3_dist.c b/hw/intc/arm_gicv3_dist.c
-index a7d10ed9493..daf3836c0c7 100644
---- a/hw/intc/arm_gicv3_dist.c
-+++ b/hw/intc/arm_gicv3_dist.c
-@@ -103,12 +103,15 @@ static void gicd_write_bitmap_reg(GICv3State *s, MemTxAttrs attrs,
-      * of its group.
-      */
-     int irq = offset * 8;
-+    uint32_t mask;
-+    uint32_t *ptr;
- 
-     if (irq < GIC_INTERNAL || irq >= s->num_irq) {
-         return;
-     }
--    val &= mask_group_and_nsacr(s, attrs, maskfn, irq);
--    *gic_bmp_ptr32(bmp, irq) = val;
-+    mask = mask_group_and_nsacr(s, attrs, maskfn, irq);
-+    ptr = gic_bmp_ptr32(bmp, irq);
-+    *ptr = (*ptr & ~mask) | (val & mask);
-     gicv3_update(s, irq, 32);
- }
- 
-diff --git a/hw/intc/arm_gicv3_redist.c b/hw/intc/arm_gicv3_redist.c
-index 90b238fac0b..a35d4362dae 100644
---- a/hw/intc/arm_gicv3_redist.c
-+++ b/hw/intc/arm_gicv3_redist.c
-@@ -38,9 +38,9 @@ static int gicr_ns_access(GICv3CPUState *cs, int irq)
- static void gicr_write_bitmap_reg(GICv3CPUState *cs, MemTxAttrs attrs,
-                                   uint32_t *reg, uint32_t val)
- {
--    /* Helper routine to implement writing to a "set" register */
--    val &= mask_group(cs, attrs);
--    *reg = val;
-+    /* Helper routine to implement writing to a read/write bitmap register */
-+    uint32_t mask = mask_group(cs, attrs);
-+    *reg = (*reg & ~mask) | (val & mask);
-     gicv3_redist_update(cs);
- }
- 
--- 
-2.47.3
+Thanks,
 
+/mjt
 
