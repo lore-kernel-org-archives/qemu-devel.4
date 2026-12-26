@@ -1,71 +1,70 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8708606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8480606A31A
 	for <qemu-devel@archiver.kernel.org>; Sun, 27 Dec 2026 00:42:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J5IkdAQQ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CuzPw5cf
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhcKR-0008VE-Ns; Sat, 26 Dec 2026 19:41:39 -0500
+	id 1xhcKP-0008VA-VC; Sat, 26 Dec 2026 19:41:39 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <baptiste.coudurier@gmail.com>)
- id 1xhbJz-0006bs-LY
- for qemu-devel@nongnu.org; Sat, 26 Dec 2026 18:37:10 -0500
-Received: from mail-dy1-x132e.google.com ([2607:f8b0:4864:20::132e])
+ id 1xhbJw-0006bI-SD
+ for qemu-devel@nongnu.org; Sat, 26 Dec 2026 18:37:05 -0500
+Received: from mail-dy1-x1330.google.com ([2607:f8b0:4864:20::1330])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <baptiste.coudurier@gmail.com>)
- id 1xhbJx-0007rd-Nz
- for qemu-devel@nongnu.org; Sat, 26 Dec 2026 18:37:07 -0500
-Received: by mail-dy1-x132e.google.com with SMTP id
- 5a478bee46e88-38d03109f4cso3587709eec.0
- for <qemu-devel@nongnu.org>; Sat, 26 Dec 2026 15:37:05 -0800 (PST)
+ id 1xhbJv-0007d4-7J
+ for qemu-devel@nongnu.org; Sat, 26 Dec 2026 18:37:04 -0500
+Received: by mail-dy1-x1330.google.com with SMTP id
+ 5a478bee46e88-38adbe81e8dso5296644eec.1
+ for <qemu-devel@nongnu.org>; Sat, 26 Dec 2026 15:37:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798328224; x=1798933024; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=asmlwjWgG0IVTfm0Xwe2ZWL0kxeKHfAdPobjlcMXrlg=;
- b=J5IkdAQQn2eW+psRDqnELBGzZJgLAMMaW2LRPEyNydqqwW11KeZ//TcyOfZ2lwjdaA
- jwN1WVL01TURMsc6JQYhSrvBz1yswdhIYAwbhWk+LTQUhEcLyoFf3x42w+zPOhQOKxL/
- VssexHweSs/89O3nwBLy1rU6gJJ0CgkYOgEo57wJSOJGafnp+Q4g33KhXyWyDlvq5eI5
- ylNeY7NVRpmumVejWL4gMxb+9/b4Ln4JlSsz2xorOTgUYgqO7wwIIfNZNmmskUnzRw0e
- YND/nzhDJY4/258InZsqB1l+fM8feq0b6FkIgaFsHxB2Qr9eQVOFmUq5J3fnEKhJOdNt
- ZtoQ==
+ d=gmail.com; s=20260707; t=1798328221; x=1798933021; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=RuUyacOy0BETODEhVYZQ3oyA+l8BebxO08LqdoVemzI=;
+ b=CuzPw5cfUABbi/oyM/HR665B7dsK8E4kUCMcgQqyPgikUt/UNad8WY51fB54J4/oYO
+ 5wQ9bFiLf2eMZ1BGsm33JTZSdnnZVP6mr2srFPiTP+xrNBAILLtfMDqO7cXbmRuu5wK7
+ v8kIPpERwypvMgMV2wHgxPZqtI5EK8Jz3X4zCtrhUBq8EQMe6019vmwQpxTQWTp1Bj3o
+ xPNtYW6PRVVpy38m6w5CB5B1YZhKQxRibID3xsUFe5E+XiC/5eetMlF7l8afHL7nh150
+ UdnhquXyCt1zvXZvbBJ1+yy2h93gNUoo7Z55HMm8UNCZfu7+4K9+wY8lM+zSxuFaEosp
+ jHSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798328224; x=1798933024;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=asmlwjWgG0IVTfm0Xwe2ZWL0kxeKHfAdPobjlcMXrlg=;
- b=POqJQ5UCIClO4dwxRqSK2TfgSsFbO7mbsNfj+MWW7cedAOtLggSMJMMxQVB6tzckFf
- aJR7HFBnMraILggQ7YXeNSDIULhpH9+7MwZBzxJUeYuLGuwzj+cpz4CZdLqxq3YQsps1
- 6R1TzsaTaA12ir8fBrbsdsPC7/fZwNpjtZmKDzzWtl7QPxYG1IyF7hBYFVKO+ZQzXtBa
- X7ooiqX/4l1HK1ULMFlRQHBOT7q+R5jZQrDVdBXmfc7UU4WXnPL31Anx8VT+gbxLsVQO
- 07IOIXI6QooBlxDBBFE0W05xWtjCr3wl+1ol/QyMJm6uu1U8wvZW+gI5QcVm6SpOqBjc
- DFdQ==
-X-Gm-Message-State: AB4q+uGuCZtzYykd5KQS9wTtK8BerSQT7/JmhlN8YwRbJp7deuKLbR83
- Srz40JHDvIqigMcUR/ls8wqO28Yqw5hQHuvOx99hzEZZm1l8ZDu9f+mB3i8lsJzs
-X-Gm-Gg: AZFdTZeKq1Hk1KUvOjE7MpRlCuG+PpPOA7MT4UPsT1rj7utikAXlwq5cZi1Kcd4BtGZ
- NtmmlDSYn1yXsWnL14Jyofa/y4GjOGdGJ1nju3mOe+ckj0FBunolvgefJogik9BmCLpsw6O2QDL
- SCdmB8C0lCnwDkUkMUrXY/fdHUBwVAu/xLTeOM9HkxaCaPEc+Lfj9hTkJuM+KshRodukCMLDYIR
- EetH5wXywmKwBXwCdbzYFAXZ5mfJcfcLv4sRmywYvf6fNGtdk5QSCVEtGmXgmotJ0PtfvA2pQXd
- D9zcB6ve3tkecN6z7ARank1gsgp7QmEw9RgD31q6oxISRRDRNMwADmFbGGEPmps+aeOrCijVkqy
- 0uYTgxzf9rVkvaHQObvuxdWLCvykNcpZLkjQ7vcrDjep2ySzYmShZubiC6LabJ5nGGReYoKB1uU
- KUSmMFxXgjiUewBDBO5XO2h72GB2gqa6FsmFXVBkk1OOzyqk1ku5qcEeWdDqXwCDTf3waz7vbLs
- SulidlYBkrSP7hoCx+HCpPeQRPobBhP3F4N19OPB5Yq502AQnC1wqEC0v8JUnA9NIDqxiyVsVwY
- +opQHEbWF145hHphiu2JOrpUUWffFynVhkK2pR+jvhdZciOPb3rSHDpwChwtV6D+jkwfkncjk8D
- kAnAu56gDENOz
-X-Received: by 2002:a05:7300:5bab:b0:389:ade8:b005 with SMTP id
- 5a478bee46e88-38b182068a6mr24724386eec.9.1798328223884; 
- Sat, 26 Dec 2026 15:37:03 -0800 (PST)
+ d=1e100.net; s=20260707; t=1798328221; x=1798933021;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=RuUyacOy0BETODEhVYZQ3oyA+l8BebxO08LqdoVemzI=;
+ b=DCAfH87SUSBXy259+0HfDRiZZ0JzGVl9773rV9tDKzTZijSyAtTeTrUJTnJzzq3A6g
+ ZLn5QYRJQjnAbpgnfDbbkcSfZQ//7F7Jf3NDlHgLE2oUKL9bjbOVLFcdTeKBBzbgQTSO
+ WEkWQyWkwSR5UJs+o3lbnghAXElzvw3QX0Pa5vGw+nYrsuU7JrEBLICdu+mgZMs1JUFw
+ y/GcbIFgVdgoeDcG6Gm8rrqK9w0EnNDNNvTTGmib26Texe+Czb/ti3kW0W3PUQyiu6qx
+ sIpRPRdws/G7uL0CQXMBAKZv6WqW/7uI7DeI5X08trRfpgf6VBwwVt4Hcv0Xb+HNDo+2
+ 4rtw==
+X-Gm-Message-State: AB4q+uHMzMM5oOdqkSnN9ip5Z8mvMgtQp/if1n9Q8S2d0dLoLkHoZRx+
+ O5FiM9pGshnuzBJFXPFGTy04WV+B/LhNvhSLCaCQDm45i/4qhgtYtTzZBu7/GXSG
+X-Gm-Gg: AZFdTZeCVWU0YfBpqA0LzuJWm3j/JxUHsNdPN2dT89gpgVfHp8K57p3MNTLNgB8wF4q
+ XL1uXI/e1I8tjhZiYhEBojZVzaILSY5J3KQjjsUPVXjLRX6HrS6PcflwPxPLc2GQzojMblufA5R
+ LpdaT2GkhEgoP58t0tvXFE6Pk3piIuuAy7cm0B1Gof6+eMVFpU2ls3NOlZkkXu4CfLCkggbRZR0
+ mCBwrylXqeNhJ9eC2L02zv+R+/7cw/lQGTwgCofhMda1vLYvW6yj5ShJGdDMZr/mPnZ4mCQS+Sr
+ 9dI/ByTwYOz2+u0bkwVzJBrTUbODQqT5g1PUnPbNZQ17az1Piy4OPRtNrjiw9m3BljHoijAa6I8
+ FSuCK3RWtzG/dwYxWbceFeoW7x2I0pM7oIVGb6aFPdluU4Igw5mfNrUwfEIosyRj7rWH84iAQ8e
+ 2hqMut4A2epAPesARPoqEszSo0+qR6TXduRdOuvRx+0L/4fi5+X5MPVhPNjajW1xZQN15DjgYm5
+ Y1XFbuRCu4n3MhKEmkXDPzjvhfrF9GbW5wgTRci3OcB6CHI8mP5WU67MEpPhNwBi82mXBJ0nXRE
+ kapOdd4OVkQTrJW+qiQnOWEpWyx/4cIKTonLck+5cF8lgZ5FXUwfDxgxDpiiD2CKM0z0nv4oSHx
+ TF9QyPww6hWYq
+X-Received: by 2002:a05:7301:e8e:b0:374:ba43:ae2e with SMTP id
+ 5a478bee46e88-38b277e6468mr25572785eec.14.1798328220920; 
+ Sat, 26 Dec 2026 15:37:00 -0800 (PST)
 Received: from localhost.localdomain ([47.154.24.103])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38bfd67a38asm50989921eec.3.2026.12.26.15.37.03
+ 5a478bee46e88-38bfd67a38asm50989921eec.3.2026.12.26.15.37.00
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Sat, 26 Dec 2026 15:37:03 -0800 (PST)
+ Sat, 26 Dec 2026 15:37:00 -0800 (PST)
 From: Baptiste Coudurier <baptiste.coudurier@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
@@ -73,18 +72,15 @@ Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  Jiaxun Yang <jiaxun.yang@flygoat.com>,
  Aleksandar Rikalo <arikalo@gmail.com>,
  Baptiste Coudurier <baptiste.coudurier@gmail.com>
-Subject: [PATCH 5/6] target/mips: Fix Loongson EXT indexed accesses with $zero
- as index
-Date: Sat, 26 Dec 2026 15:35:56 -0800
-Message-ID: <20261226233558.17282-6-baptiste.coudurier@gmail.com>
+Subject: [PATCH 0/6] target/mips: Loongson MMI and EXT fixes
+Date: Sat, 26 Dec 2026 15:35:51 -0800
+Message-ID: <20261226233558.17282-1-baptiste.coudurier@gmail.com>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261226233558.17282-1-baptiste.coudurier@gmail.com>
-References: <20261226233558.17282-1-baptiste.coudurier@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::132e;
- envelope-from=baptiste.coudurier@gmail.com; helo=mail-dy1-x132e.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1330;
+ envelope-from=baptiste.coudurier@gmail.com; helo=mail-dy1-x1330.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -104,81 +100,42 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-cpu_gpr[0] is NULL and was added to the address without a check, which
-crashed QEMU. Compute the address once, with the check.
+These fix five Loongson emulation bugs, found running FFmpeg's checkasm
+for its MMI code with qemu-mips64el. With them the h264dsp and
+h264chroma MMI tests pass.
 
-Fixes: 90e22a57af97 ("target/mips: Add loongson-ext lsdc2 group of instructions")
-AI-used-for: code
-Signed-off-by: Baptiste Coudurier <baptiste.coudurier@gmail.com>
----
- target/mips/tcg/translate.c | 20 +++-----------------
- 1 file changed, 3 insertions(+), 17 deletions(-)
+Patch 1 overlaps with the PACKUSHB patch from fxlin0261:
+https://lists.nongnu.org/archive/html/qemu-devel/2026-12/msg01483.html
+It fixes the SATUB/SATUH macros instead, so PSUBUSB and PSUBUSH are
+fixed too.
 
-diff --git a/target/mips/tcg/translate.c b/target/mips/tcg/translate.c
-index fe7ddc0aaf..dea6f89580 100644
---- a/target/mips/tcg/translate.c
-+++ b/target/mips/tcg/translate.c
-@@ -4177,7 +4177,9 @@ static void gen_loongson_lsdc2(DisasContext *ctx, int rt,
-     t0 = tcg_temp_new();
- 
-     gen_base_offset_addr(ctx, t0, rs, offset);
--    gen_op_addr_add(ctx, t0, cpu_gpr[rd], t0);
-+    if (rd) {
-+        gen_op_addr_add(ctx, t0, cpu_gpr[rd], t0);
-+    }
- 
-     switch (opc) {
-     case OPC_GSLBX:
-@@ -4190,30 +4192,18 @@ static void gen_loongson_lsdc2(DisasContext *ctx, int rt,
-         gen_store_gpr(t0, rt);
-         break;
-     case OPC_GSLWX:
--        gen_base_offset_addr(ctx, t0, rs, offset);
--        if (rd) {
--            gen_op_addr_add(ctx, t0, cpu_gpr[rd], t0);
--        }
-         tcg_gen_qemu_ld_tl(t0, t0, ctx->mem_idx, mo_endian(ctx) | MO_SL |
-                            ctx->default_tcg_memop_mask);
-         gen_store_gpr(t0, rt);
-         break;
- #if defined(TARGET_MIPS64)
-     case OPC_GSLDX:
--        gen_base_offset_addr(ctx, t0, rs, offset);
--        if (rd) {
--            gen_op_addr_add(ctx, t0, cpu_gpr[rd], t0);
--        }
-         tcg_gen_qemu_ld_tl(t0, t0, ctx->mem_idx, mo_endian(ctx) | MO_UQ |
-                            ctx->default_tcg_memop_mask);
-         gen_store_gpr(t0, rt);
-         break;
- #endif
-     case OPC_GSLWXC1:
--        gen_base_offset_addr(ctx, t0, rs, offset);
--        if (rd) {
--            gen_op_addr_add(ctx, t0, cpu_gpr[rd], t0);
--        }
-         fp0 = tcg_temp_new_i32();
-         tcg_gen_qemu_ld_i32(fp0, t0, ctx->mem_idx, mo_endian(ctx) | MO_SL |
-                             ctx->default_tcg_memop_mask);
-@@ -4221,10 +4211,6 @@ static void gen_loongson_lsdc2(DisasContext *ctx, int rt,
-         break;
- #if defined(TARGET_MIPS64)
-     case OPC_GSLDXC1:
--        gen_base_offset_addr(ctx, t0, rs, offset);
--        if (rd) {
--            gen_op_addr_add(ctx, t0, cpu_gpr[rd], t0);
--        }
-         tcg_gen_qemu_ld_tl(t0, t0, ctx->mem_idx, mo_endian(ctx) | MO_UQ |
-                            ctx->default_tcg_memop_mask);
-         gen_store_fpr64(ctx, t0, rt);
+The MMI instructions are described in the Loongson 2F user guide,
+appendix C. Patches 4 and 5 are in the Loongson EXT indexed loads and
+stores. The last patch adds a TCG test for all of them.
+
+Baptiste Coudurier (6):
+  target/mips: Fix Loongson MMI unsigned saturation of negative values
+  target/mips: Fix Loongson MMI PMAXUB/PMINUB upper four bytes
+  target/mips: Fix Loongson MMI PCMPGTB/PCMPGTH/PCMPGTW signedness
+  target/mips: Fix Loongson EXT GSLWXC1/GSLDXC1 loads into $f0
+  target/mips: Fix Loongson EXT indexed accesses with $zero as index
+  tests/tcg/mips64el: Test Loongson MMI and EXT instructions
+
+ target/mips/tcg/lmmi_helper.c       |  14 ++--
+ target/mips/tcg/translate.c         |  24 +-----
+ tests/tcg/mips64el/loongson-insns.c | 116 ++++++++++++++++++++++++++++
+ tests/tcg/mips64el/meson.build      |  12 ++-
+ 4 files changed, 137 insertions(+), 29 deletions(-)
+ create mode 100644 tests/tcg/mips64el/loongson-insns.c
+
 -- 
 2.54.0 (Apple Git-157)
 
