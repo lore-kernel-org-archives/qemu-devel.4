@@ -1,112 +1,105 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B441E606A31F
-	for <qemu-devel@archiver.kernel.org>; Sun, 27 Dec 2026 10:53:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1A1A606A31A
+	for <qemu-devel@archiver.kernel.org>; Sun, 27 Dec 2026 13:26:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fbj3Sbgh
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BFwTQQB4;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=RKv+TmVq
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhlrs-0005tQ-Tm; Sun, 27 Dec 2026 05:52:48 -0500
+	id 1xhoFx-00038d-DP; Sun, 27 Dec 2026 08:25:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jcmvbkbc@gmail.com>)
- id 1xhlrr-0005tC-OF
- for qemu-devel@nongnu.org; Sun, 27 Dec 2026 05:52:47 -0500
-Received: from mail-qk1-x72d.google.com ([2607:f8b0:4864:20::72d])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <jcmvbkbc@gmail.com>)
- id 1xhlrq-0006CG-7g
- for qemu-devel@nongnu.org; Sun, 27 Dec 2026 05:52:47 -0500
-Received: by mail-qk1-x72d.google.com with SMTP id
- af79cd13be357-952643d2dffso620552785a.3
- for <qemu-devel@nongnu.org>; Sun, 27 Dec 2026 02:52:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798368765; cv=none;
- d=google.com; s=arc-20260327;
- b=BUzWC3wf1jKdRZjVCKdbfUiWQRme42MLLXyuZHeW9IY/fNZIdDtJzHyIi2AJ01oFcW
- VO6QVcc+L6S8IVKQ02nePFyRNrh48ocDDqiSWDJiRzj0EgSWD97lHG55MxuRTejdjJNM
- jtPDfXss8tf9jRqYkQtQ8o7GCVb/yhRCCJZqseJlYroidcy/q+0dbLrVgExi2cAsiAlF
- ipS/zyVAOLwL8UjJTZP84aKOnEa9bMnd7aKv8KXYvzAeo9tS3+IVXb7QJNbGD8GS+5hg
- 9L6WK6wnmExCpmZJZxLL7RXbAlEPVY+DAIywtqM0pPpFl7p/oF6Vhu7AGQXFCQJuDAT0
- jclA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=oBdfe8rBRhbv/pauy+ptk4CRQXXl//PSRo9VQG/vrmE=;
- fh=j9ios009rtJ/Cw9SVMi0OE+W2V1DpH45QWc8mXkmMCc=;
- b=bgx67R4HdT2Y1umVtnrfvfBJS+0iOb1TYXEZycY+ZWOv12QhxFcwdDgZv94LdcKdA7
- rVda5J/u+dBouCpeZaKrCOGkRmFLzHPB4tcNulDv9aECqKrfQNmPVrVI+MrTPlodd5wP
- 0v7QQ6wYvWDrs/VGzQK/YoWHLZ3Q5R/GTLJ1FWcQlA/h8/jjrkxtQL5fCvZv4N9fFNzP
- bSNaW31Pguai/A5OkN2dg7XYkDA0msSPQoRJ49+lXxnf1g3H/3TyJf9y8mCRplox6T63
- TiO3sKTvvwtKKgTn8tYUySCfClwkI6dl2rO2ShUW6KYzze0kRoGgmvp+0NHHfyqQfyoa
- hzag==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ (Exim 4.90_1) (envelope-from <mst@redhat.com>) id 1xhoFw-00038V-7g
+ for qemu-devel@nongnu.org; Sun, 27 Dec 2026 08:25:48 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <mst@redhat.com>) id 1xhoFu-0005cN-IT
+ for qemu-devel@nongnu.org; Sun, 27 Dec 2026 08:25:47 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1798377944;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type;
+ bh=JLDc1E/KRrTjlGgqxy3aA2ortTEWubjcdXBVHLTdI2g=;
+ b=BFwTQQB43UGwIxyVaLuNJrnufqxGU2oQGhpmhX6EW2ffKJV/yil11kBAzGI8GSl1Axz6kQ
+ f3ADMvPKQTiyuHeRJ30GhrdwArXxuSAXF53Yw+VdIlkVavw3Yhe8goJbrbrGQlg5w262L1
+ sHMGVGcsjmYC9Jsc5OSUHc1VZT/csYU=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-530-xo6nYfxtPxWec9MROi5_AQ-1; Sun, 27 Dec 2026 13:25:42 +0000
+X-MC-Unique: xo6nYfxtPxWec9MROi5_AQ-1
+X-Mimecast-MFC-AGG-ID: xo6nYfxtPxWec9MROi5_AQ_1798377941
+Received: by mail-wm1-f69.google.com with SMTP id
+ 5b1f17b1804b1-4bdbc44a234so38269195e9.3
+ for <qemu-devel@nongnu.org>; Sun, 27 Dec 2026 05:25:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798368765; x=1798973565; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=oBdfe8rBRhbv/pauy+ptk4CRQXXl//PSRo9VQG/vrmE=;
- b=fbj3SbghIS1U2TCoh/dWosVogtej7MHY4DiOZoCk3JLuKdSQ4tr6yZl9SmJiOR3xDl
- ChiCD//qxHW+Khnf2Vu8/Qwbd41+iqTm0+tUhUJTC4pB/ttImxiYRziodPbKhvkCeXqF
- BLxuMQbsX/H98Uji1ThBInHhKHeDyOmNUknjn6o3eF3S+RU76Bd9cgfNTk6PXfv3sftV
- i/4B5iCmG1eRDyPlwlB627YdKSRqEEstcFckthsQvYvidlGgobqEH0LZJ4SRKbIeGzhV
- 9iRr550Iq4fSLQcZNd7Yn/BbOJE0oI5UzCDshPLxb3B7Gy3lZgKb3vquUCUcLuXyG1Na
- rrig==
+ d=redhat.com; s=google; t=1798377941; x=1798982741; darn=nongnu.org;
+ h=content-disposition:content-type:mime-version:message-id:subject:cc
+ :to:from:date:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=JLDc1E/KRrTjlGgqxy3aA2ortTEWubjcdXBVHLTdI2g=;
+ b=RKv+TmVq68odxcTtF+eio1oLUFUUkP5BPUjzjFAArNFJo+UwmxYcJ3u99h6np4SXlE
+ afSnhX8vKSFsXaaxOfwEETI1glwSJjykduOHwdHxvXllb4/0XH37YoQbNfsQie//DYCY
+ Og8ezb8cmiOfwwIXtYSsvZtBw0r1J05Y6zpZwvC5mmQGNrAi/QXTR5XmfIrk02Mou3Aj
+ F/A8kfo9WyxMZP8iV+bwE5SjVe4JpcPQh5slkLH14GFY+0ICGhP+AOpC0oy4BGZjzro/
+ bGovEPoK/9ERyCc3gPQ5vx7KbG5lkPsFbdKeAfKE+bzsiIA9L/vGlgFe4hWZT2FN+ILD
+ J4pA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798368765; x=1798973565;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=oBdfe8rBRhbv/pauy+ptk4CRQXXl//PSRo9VQG/vrmE=;
- b=pHaxs7f1kgBcGJd/nIq5LntfaUzJl8EklHhUch7PAVDV30adOU9U1yBxI5jOaTlJKS
- xcEu67hv/eDpBKBWKLOuiQCu8uEPFjlIlATxaMPAVfHsxQnxheFyNSkVS2abpJtdGlto
- 5jf6WdhRsDCN1q/x3P1xZYBfnsTNfgAbZpuHhEv92AiTcpVE0zcufrXCt/1lCxaflEZW
- dQhwXD4DSYNTX5dB0OdUt0m82ueK4X5x3YbAMQmIxzKVMIokde5iwegxKdpENhm15Cdr
- SUOpfn0UGwkpbdb4OwohQrFTAyvp0XmmU0kcOOkS3N8aMlwlL1pMK55BDiWhcDUiINhB
- uOew==
-X-Gm-Message-State: AB4q+uHaEaxQEI4FJAExOT/a40NWBwO76k2eYI1WY8VtKgd+RBN2DEsX
- toHyPusX/mekncsAE6AB9r9r7rw2k4cz1yYyvq71OJ91NKzaSQHit181hEJogrdCUZmDoiF5g2l
- cAokZLUrTar+G4JSDPPeAtRi/FCqMZDg=
-X-Gm-Gg: AZFdTZcv34P7Gi/OFUU7j0bV2bW4YumcOvkiNYrfvM6+Ietb1y4d/4VWrscwXeplqCY
- 5kTOYo6YQv6pVrr03tDJLlT+1Q70PgZ2Xtf7BBM7dvPfDJRRFYTa+04JgINsNmQLQZT4uLB4RNc
- EXd2MhhZ7MWF7CFCLiBZgVeQGlY+VUcrmMxmOiXG1Ky8EAL++I1dS4JRHitCjZwaciHjn5OwMr4
- NZCr1MbDtqQI+oM7ZPPTVD2BzK6Vn4ewbdg6JdUlp5Pa1vxXKtfHXGJeT7ixRhKNNfyepQDETgG
- qKAcJImLOud15Yt/q26FihfabbNMDa9Uo3kyahrG8H7TZEFQ6eXvJvcu5gyXexlNaHGHIqyG8YJ
- dRVZaka3TRgdeEnEWS5L3lXD6vB9/F4RTgne2ngB/Dz4zG+mJ1XmNXLphZCpjS7gwLVq2ZW7QNL
- nFeIDpiQ8zrGMztOhBjmjHVSRSjx1C49Jcrd3KVVV1aoWtK/QsnCQ7/t0Ap9XKU/0yB7VqRwutA
- fO1
-X-Received: by 2002:a05:620a:4546:b0:94e:82c0:d115 with SMTP id
- af79cd13be357-9562b553216mr3129749785a.26.1798368764588; Sun, 27 Dec 2026
- 02:52:44 -0800 (PST)
+ d=1e100.net; s=20260707; t=1798377941; x=1798982741;
+ h=content-disposition:content-type:mime-version:message-id:subject:cc
+ :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=JLDc1E/KRrTjlGgqxy3aA2ortTEWubjcdXBVHLTdI2g=;
+ b=dPKJeC/ivuBlxsikksLACpw54PIyp0dGEOk1DkfDo1BuP7yKl1TKe3uIfKLTtw7Exh
+ V8XH+KUUo1COw73cQbISdKXrpT9CyK4wiY2OfpLm2icHBWNSo8vOw19hZ80HE/Uztzzv
+ 28QAOXWW5q5ApIYHP+no45vVmcOsPFJcA27YnEf0GcmdlHcF+YKjYs0A2DV0SLTREdkW
+ v1MzFm2iumOQ92X0mSgrbT+AeU/CrgqDxpjyZCuF273yRk+Zu1cMmPQBkyB4Sq4LRibD
+ pv5QuAAxXYqf2O9WhVa7M8TknfqPWXiXg8renZqC9ZIDey/XY1nJEp4lZGtcShXpDw4s
+ B6FQ==
+X-Gm-Message-State: AB4q+uHmCPdg63JLxac/O1Kt3qv+x8E+4tOli0oBRXFcmBh560VVDQlq
+ 4os5wnzu02sBJfuHR3cD5PGl3BV7Ffg3W/zL0A9mSASX3Hu9zRA+GKZCef5zkt7+606FfnKh670
+ H03X5j+eyjceCq6dQ9bIiekcVaU9GOuxxD2R13/U6KWi33p/S9YnKQLTYcNw8kHS6ZZ68mZ7vT/
+ n0OQ9kWXSoDPQaUE4Czum0VxroWT3juovdUA==
+X-Gm-Gg: AZFdTZfSSCSWFLSPlISGnfyk5CJCLhLJH8MgBcslH/LUruLv2QD/cSVJwVu/OJuFOEA
+ MxHptxf/XIZxO4WS3iooEw3xTckQC9Y2uLg5eOT/Ak/Tpx5XKmXReodr8V19fTEMaTs/xGiiQZD
+ orsOKi4yff0sFzZ0+e1A/SGAH7Ra8t0XwUfV8t13ZzOI+ByiflNHDWGGMo+Y57/ov8GUjBIqrxM
+ 1Mi7JYJL6ctkWsN9oVpSYOwceA34J0GkfH/G03P/79aIxijDt5cLzG580VQlL3/Yyg1Gtf1bsQE
+ 9TIPmuCN37iG5pkEY44ddaylwIy/MzF2msV2bOhVj1KdOXvO+d6bWL3sNToN6lTuZUjwpzLO2Q5
+ PgEfAJAg1XEx7gcG2IQiWbsXWJCPHlK4kADTUxlHYd1KZRexKA/Fgrg==
+X-Received: by 2002:a05:600c:4e87:b0:4ba:7e6:53d6 with SMTP id
+ 5b1f17b1804b1-4bdcf8bffccmr278359845e9.33.1798377940780; 
+ Sun, 27 Dec 2026 05:25:40 -0800 (PST)
+X-Received: by 2002:a05:600c:4e87:b0:4ba:7e6:53d6 with SMTP id
+ 5b1f17b1804b1-4bdcf8bffccmr278359435e9.33.1798377940226; 
+ Sun, 27 Dec 2026 05:25:40 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bdb101d0a1sm636786635e9.5.2026.12.27.05.25.38
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 27 Dec 2026 05:25:39 -0800 (PST)
+Date: Sun, 27 Dec 2026 08:25:36 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: qemu-devel@nongnu.org
+Cc: SongGao17746591750@163.com, BiboMaomaobibo@loongson.cn,
+ XianglaiLilixianglai@loongson.cn, JiaxunYangjiaxun.yang@flygoat.com,
+ TianruiZhaozhaotianrui@loongson.cn, HuacaiChenchenhuacai@kernel.org
+Subject: loongarch64: KVM support in TCG
+Message-ID: <20261227081507-mutt-send-email-mst@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261119230205.4744-1-philmd@oss.qualcomm.com>
- <20261119230205.4744-2-philmd@oss.qualcomm.com>
-In-Reply-To: <20261119230205.4744-2-philmd@oss.qualcomm.com>
-From: Max Filippov <jcmvbkbc@gmail.com>
-Date: Sun, 27 Dec 2026 02:52:32 -0800
-X-Gm-Features: Aa3M54ruXx410gcfHw2Z9mjk5TyVALeAj-s7_aiPPMNM0FIQifRsR4d1mwTGBVM
-Message-ID: <CAMo8BfLfgqcvJuqNH=X0-eS8EKq_4E=E+7kpN1v-unPvmjh0eA@mail.gmail.com>
-Subject: Re: [PATCH 1/2] target/xtensa: Describe RER and WER register operands
-To: =?UTF-8?Q?Philippe_Mathieu=2DDaud=C3=A9?= <philmd@oss.qualcomm.com>
-Cc: qemu-devel@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>, 
- Laurent Vivier <lvivier@redhat.com>, Fabiano Rosas <farosas@suse.de>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::72d;
- envelope-from=jcmvbkbc@gmail.com; helo=mail-qk1-x72d.google.com
-X-Spam_score_int: -5
-X-Spam_score: -0.6
-X-Spam_bar: /
-X-Spam_report: (-0.6 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- FROM_LOCAL_NOVOWEL=0.5, HK_RANDOM_ENVFROM=0.016, HK_RANDOM_FROM=0.998,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=mst@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -35
+X-Spam_score: -3.6
+X-Spam_bar: ---
+X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.779,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=-0.01, RCVD_IN_MSPIKE_WL=-0.01,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -118,43 +111,35 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-1.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	FROM_LOCAL_NOVOWEL,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Nov 19, 2026 at 3:02=E2=80=AFPM Philippe Mathieu-Daud=C3=A9
-<philmd@oss.qualcomm.com> wrote:
->
-> Supply the two register operands missing from the dc233c, lx106
-> and dsp3400 ISA tables. RER writes its destination and reads its
-> address; WER reads both.
->
-> The translator expects these operands and otherwise consumes
-> uninitialized arguments when a guest accesses an external register.
+Season's greetings!
 
-There are two issues here: one is that the translator doesn't check how
-many arguments the core configuration actually provides for each opcode,
-the other is that the specific opcode in the specific cores that are a part=
- of
-QEMU actually violate the translator's expectations.
+So, I wanted to test kvm loongarch64 support, and had no hardware. What
+to do but vibe code LVZ support in QEMU TCG, then boot linux with kvm
+within that?  I did just that, and L2 QEMU it boots L2 linux to shell
+within kvm and seems stable so far, I am using it for my testing.
+KVM unit tests pass, too.
 
-I believe that it's the first issue that is more severe, because it affects=
- the
-cores that may be imported by the QEMU users.
+If someone else has the same need, the patch is here:
 
-Also fixing the second issue by changing the core configuration doesn't
-make sense to me: missing arguments in the opcode definitions likely
-mean that the opcodes weren't implemented completely, so when
-there's a mismatch the translator should issue a diagnostic message
-and an invalid opcode exception.
+https://git.kernel.org/pub/scm/virt/kvm/mst/qemu.git/log/?h=kvm-tcg/loongarch64
 
-Let me prepare that fix.
+Question to maintainers: is there interest in upstreaming it?  According
+to the new QEMU policy, I'm supposed to get maintainer commitment before
+working on it since it's LLM generated.  Naturally, I'll review myself
+before posting.
 
---=20
-Thanks.
--- Max
+If no one wants to look at 1.5K lines of LLM generated code, I
+understand, and that's ok too.
+
+Thanks!
+
+-- 
+MST
 
