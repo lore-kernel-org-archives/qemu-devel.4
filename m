@@ -1,44 +1,45 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2E99606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D24A2606A31F
 	for <qemu-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:15:29 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xi5oK-0007eR-6k; Mon, 28 Dec 2026 03:10:28 -0500
+	id 1xi5nV-0006Ea-NF; Mon, 28 Dec 2026 03:09:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <maobibo@loongson.cn>)
- id 1xi5nJ-0006EU-Cf
- for qemu-devel@nongnu.org; Mon, 28 Dec 2026 03:09:26 -0500
+ id 1xi5nC-0006DF-Em
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 03:09:19 -0500
 Received: from mail.loongson.cn ([114.242.206.163])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <maobibo@loongson.cn>) id 1xi5nG-0004PX-1w
- for qemu-devel@nongnu.org; Mon, 28 Dec 2026 03:09:25 -0500
+ (envelope-from <maobibo@loongson.cn>) id 1xi5nA-00047F-8u
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 03:09:18 -0500
 Received: from loongson.cn (unknown [10.40.46.54])
- by gateway (Coremail) with SMTP id _____8DxVrUjGTJr3eQsAA--.26895S3;
- Mon, 28 Dec 2026 16:09:07 +0800 (CST)
+ by gateway (Coremail) with SMTP id _____8AxdvAfGTJr1+QsAA--.54217S3;
+ Mon, 28 Dec 2026 16:09:03 +0800 (CST)
 Received: from fedora.loongson.cn (unknown [127.0.0.1])
- by front1 (Coremail) with SMTP id qMiowJCx+c0hGTJrdzZDAA--.62367S3;
- Mon, 28 Dec 2026 16:09:07 +0800 (CST)
+ by front1 (Coremail) with SMTP id qMiowJCxOs4eGTJrdTZDAA--.61508S4;
+ Mon, 28 Dec 2026 16:09:03 +0800 (CST)
 From: Bibo Mao <maobibo@loongson.cn>
 To: qemu-devel@nongnu.org
 Cc: Yemu Lu <luyemu@loongson.cn>
-Subject: [PULL 13/24] target/loongarch: Add reserved fields to CSR_MISC
-Date: Mon, 28 Dec 2026 16:10:21 +0800
-Message-ID: <20261228081032.2627954-14-maobibo@loongson.cn>
+Subject: [PULL 10/24] target/loongarch: Add CSRFL_WIDTH64 flag for some CSR
+ registers
+Date: Mon, 28 Dec 2026 16:10:18 +0800
+Message-ID: <20261228081032.2627954-11-maobibo@loongson.cn>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261228081032.2627954-1-maobibo@loongson.cn>
 References: <20261228081032.2627954-1-maobibo@loongson.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: qMiowJCx+c0hGTJrdzZDAA--.62367S3
+X-CM-TRANSID: qMiowJCxOs4eGTJrdTZDAA--.61508S4
 X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
-X-Coremail-Antispam: 1Uk129KBj93XoW7urWUJw4kWFy3JFy3JryrAFc_yoW8Kw1Upr
- ZrurykK3ykWa9xCas5Xa98t3ZxXF47Gws2gayfJryxtr43X34IvFWvywnFgFyUJ3yrGr18
- ZF1FyFy5Ca1Sq3XCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
+X-Coremail-Antispam: 1Uk129KBj93XoW3Jw17CFyrXr43XFWUZFyfXwc_yoWxWw18pF
+ 4UWrWDK3yrXrn3Xryjvayak3W5Wr4Fg3y3tw48Ary8JFy8Gr1Fgry5KayYgrZ3JryrXrWU
+ ZF12vr18JFsrGrgCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
  sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
  0xBIdaVrnRJUUUk2b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
  IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
@@ -58,7 +59,8 @@ X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
 X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ UPPERCASE_75_100=0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -70,72 +72,213 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UPPERCASE_75_100,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-According to the manual, bits 4 and 8 of CSR_MISC are reserved and
-read-only. They conflict with fields DRDTL and RPCNTL. Add fields RSV
-and RSV1 to the CSR_MISC register so the reserved bits are represented
-correctly and excluded from the CSR write mask.
+On LoongArch, some CSR registers are defined as 32-bit, while others
+are defined with the same width as the word size. For a 32-bit CSR
+register, the result is sign-extended and written to the destination
+general-purpose register.
+
+Add a CSRFL_WIDTH64 flag to mark CSR registers that are word-sized,
+otherwise they are 32-bit.
 
 Signed-off-by: Bibo Mao <maobibo@loongson.cn>
 Reviewed-by: Yemu Lu <luyemu@loongson.cn>
 ---
- target/loongarch/cpu-csr.h       | 8 +++++---
- target/loongarch/cpu.h           | 2 +-
- target/loongarch/tcg/op_helper.c | 3 ++-
- 3 files changed, 8 insertions(+), 5 deletions(-)
+ target/loongarch/csr.c | 122 +++++++++++++++++++++--------------------
+ target/loongarch/csr.h |   1 +
+ 2 files changed, 63 insertions(+), 60 deletions(-)
 
-diff --git a/target/loongarch/cpu-csr.h b/target/loongarch/cpu-csr.h
-index 3dff6395b1..3e76546867 100644
---- a/target/loongarch/cpu-csr.h
-+++ b/target/loongarch/cpu-csr.h
-@@ -40,9 +40,11 @@ FIELD(CSR_EUEN, BTE, 3, 1)
- CSR_WRMASK(EUEN, 0, 4)
- 
- #define LOONGARCH_CSR_MISC           0x3 /* Misc config */
--FIELD(CSR_MISC, VA32, 0, 4)
--FIELD(CSR_MISC, DRDTL, 4, 4)
--FIELD(CSR_MISC, RPCNTL, 8, 4)
-+FIELD(CSR_MISC, VA32, 1, 3)
-+FIELD(CSR_MISC, RSV, 4, 1)
-+FIELD(CSR_MISC, DRDTL, 5, 3)
-+FIELD(CSR_MISC, RSV1, 8, 1)
-+FIELD(CSR_MISC, RPCNTL, 9, 3)
- FIELD(CSR_MISC, ALCL, 12, 4)
- FIELD(CSR_MISC, DWPL, 16, 3)
- CSR_WRMASK(MISC, 1, 18)
-diff --git a/target/loongarch/cpu.h b/target/loongarch/cpu.h
-index 6d65402fe6..a914c30144 100644
---- a/target/loongarch/cpu.h
-+++ b/target/loongarch/cpu.h
-@@ -517,7 +517,7 @@ static inline bool is_va32(const CPULoongArchState *env)
-     bool va32 = !is_la64(env);
-     const CPUSysState *sys = env_sys(env);
-     uint64_t plv = FIELD_EX64(sys->CSR_CRMD, CSR_CRMD, PLV);
--    if (plv >= 1 && (FIELD_EX64(sys->CSR_MISC, CSR_MISC, VA32) & (1 << plv))) {
-+    if (plv >= 1 && FIELD_EX64(sys->CSR_MISC, CSR_MISC, VA32) & BIT(plv - 1)) {
-         va32 = true;
-     }
-     return va32;
-diff --git a/target/loongarch/tcg/op_helper.c b/target/loongarch/tcg/op_helper.c
-index f8a91bed5d..8f972d0c50 100644
---- a/target/loongarch/tcg/op_helper.c
-+++ b/target/loongarch/tcg/op_helper.c
-@@ -97,7 +97,8 @@ uint64_t HELPER(rdtime_d)(CPULoongArchState *env)
-     CPUSysState *sys = container_of(timer, CPUSysState, timer_state);
- 
-     plv = FIELD_EX64(sys->CSR_CRMD, CSR_CRMD, PLV);
--    if (extract64(sys->CSR_MISC, R_CSR_MISC_DRDTL_SHIFT + plv, 1)) {
-+    if (plv >= 1 &&
-+        extract64(sys->CSR_MISC, R_CSR_MISC_DRDTL_SHIFT + plv - 1, 1)) {
-         do_raise_exception(env, EXCCODE_IPE, GETPC());
+diff --git a/target/loongarch/csr.c b/target/loongarch/csr.c
+index 207d00e78e..d93eefd1d7 100644
+--- a/target/loongarch/csr.c
++++ b/target/loongarch/csr.c
+@@ -21,7 +21,9 @@
      }
  
+ #define CSR_OFF(NAME)             CSR_OFF_FLAGS(NAME, CSRFL_BASIC)
++#define CSR_OFF64(NAME)           CSR_OFF_FLAGS(NAME, CSRFL_WIDTH64)
+ #define CSR_OFF_ARRAY(NAME, N)    CSR_OFF_ARRAY_FLAGS(NAME, N, CSRFL_BASIC)
++#define CSR_OFF_ARRAY64(NAME, N)  CSR_OFF_ARRAY_FLAGS(NAME, N, CSRFL_WIDTH64)
+ 
+ static CSRInfo csr_info[] = {
+     CSR_OFF_FLAGS(CRMD, CSRFL_EXITTB),
+@@ -30,98 +32,98 @@ static CSRInfo csr_info[] = {
+     CSR_OFF(MISC),
+     CSR_OFF(ECFG),
+     CSR_OFF_FLAGS(ESTAT, CSRFL_EXITTB),
+-    CSR_OFF(ERA),
+-    CSR_OFF(BADV),
++    CSR_OFF64(ERA),
++    CSR_OFF64(BADV),
+     CSR_OFF_FLAGS(BADI, CSRFL_READONLY),
+-    CSR_OFF(EENTRY),
++    CSR_OFF64(EENTRY),
+     CSR_OFF(TLBIDX),
+-    CSR_OFF(TLBEHI),
+-    CSR_OFF(TLBELO0),
+-    CSR_OFF(TLBELO1),
++    CSR_OFF64(TLBEHI),
++    CSR_OFF64(TLBELO0),
++    CSR_OFF64(TLBELO1),
+     CSR_OFF_FLAGS(ASID, CSRFL_EXITTB),
+-    CSR_OFF(PGDL),
+-    CSR_OFF(PGDH),
+-    CSR_OFF_FLAGS(PGD, CSRFL_READONLY),
++    CSR_OFF64(PGDL),
++    CSR_OFF64(PGDH),
++    CSR_OFF_FLAGS(PGD, CSRFL_READONLY | CSRFL_WIDTH64),
+     CSR_OFF(PWCL),
+     CSR_OFF(PWCH),
+     CSR_OFF(STLBPS),
+     CSR_OFF(RVACFG),
+     CSR_OFF_FLAGS(CPUID, CSRFL_READONLY),
+     CSR_OFF_FLAGS(PRCFG1, CSRFL_READONLY),
+-    CSR_OFF_FLAGS(PRCFG2, CSRFL_READONLY),
++    CSR_OFF_FLAGS(PRCFG2, CSRFL_READONLY | CSRFL_WIDTH64),
+     CSR_OFF_FLAGS(PRCFG3, CSRFL_READONLY),
+-    CSR_OFF_ARRAY(SAVE, 0),
+-    CSR_OFF_ARRAY(SAVE, 1),
+-    CSR_OFF_ARRAY(SAVE, 2),
+-    CSR_OFF_ARRAY(SAVE, 3),
+-    CSR_OFF_ARRAY(SAVE, 4),
+-    CSR_OFF_ARRAY(SAVE, 5),
+-    CSR_OFF_ARRAY(SAVE, 6),
+-    CSR_OFF_ARRAY(SAVE, 7),
+-    CSR_OFF_ARRAY(SAVE, 8),
+-    CSR_OFF_ARRAY(SAVE, 9),
+-    CSR_OFF_ARRAY(SAVE, 10),
+-    CSR_OFF_ARRAY(SAVE, 11),
+-    CSR_OFF_ARRAY(SAVE, 12),
+-    CSR_OFF_ARRAY(SAVE, 13),
+-    CSR_OFF_ARRAY(SAVE, 14),
+-    CSR_OFF_ARRAY(SAVE, 15),
++    CSR_OFF_ARRAY64(SAVE, 0),
++    CSR_OFF_ARRAY64(SAVE, 1),
++    CSR_OFF_ARRAY64(SAVE, 2),
++    CSR_OFF_ARRAY64(SAVE, 3),
++    CSR_OFF_ARRAY64(SAVE, 4),
++    CSR_OFF_ARRAY64(SAVE, 5),
++    CSR_OFF_ARRAY64(SAVE, 6),
++    CSR_OFF_ARRAY64(SAVE, 7),
++    CSR_OFF_ARRAY64(SAVE, 8),
++    CSR_OFF_ARRAY64(SAVE, 9),
++    CSR_OFF_ARRAY64(SAVE, 10),
++    CSR_OFF_ARRAY64(SAVE, 11),
++    CSR_OFF_ARRAY64(SAVE, 12),
++    CSR_OFF_ARRAY64(SAVE, 13),
++    CSR_OFF_ARRAY64(SAVE, 14),
++    CSR_OFF_ARRAY64(SAVE, 15),
+     CSR_OFF(TID),
+-    CSR_OFF_FLAGS(TCFG, CSRFL_IO),
+-    CSR_OFF_FLAGS(TVAL, CSRFL_READONLY | CSRFL_IO),
+-    CSR_OFF(CNTC),
++    CSR_OFF_FLAGS(TCFG, CSRFL_IO | CSRFL_WIDTH64),
++    CSR_OFF_FLAGS(TVAL, CSRFL_READONLY | CSRFL_IO | CSRFL_WIDTH64),
++    CSR_OFF64(CNTC),
+     CSR_OFF_FLAGS(TICLR, CSRFL_IO),
+     CSR_OFF(LLBCTL),
+     CSR_OFF(IMPCTL1),
+     CSR_OFF(IMPCTL2),
+-    CSR_OFF(TLBRENTRY),
+-    CSR_OFF(TLBRBADV),
+-    CSR_OFF(TLBRERA),
+-    CSR_OFF(TLBRSAVE),
+-    CSR_OFF(TLBRELO0),
+-    CSR_OFF(TLBRELO1),
+-    CSR_OFF(TLBREHI),
++    CSR_OFF64(TLBRENTRY),
++    CSR_OFF64(TLBRBADV),
++    CSR_OFF64(TLBRERA),
++    CSR_OFF64(TLBRSAVE),
++    CSR_OFF64(TLBRELO0),
++    CSR_OFF64(TLBRELO1),
++    CSR_OFF64(TLBREHI),
+     CSR_OFF(TLBRPRMD),
+-    CSR_OFF_ARRAY(DMW, 0),
+-    CSR_OFF_ARRAY(DMW, 1),
+-    CSR_OFF_ARRAY(DMW, 2),
+-    CSR_OFF_ARRAY(DMW, 3),
++    CSR_OFF_ARRAY64(DMW, 0),
++    CSR_OFF_ARRAY64(DMW, 1),
++    CSR_OFF_ARRAY64(DMW, 2),
++    CSR_OFF_ARRAY64(DMW, 3),
+     CSR_OFF_ARRAY(PERFCTRL, 0),
+-    CSR_OFF_ARRAY(PERFCNTR, 0),
++    CSR_OFF_ARRAY64(PERFCNTR, 0),
+     CSR_OFF_ARRAY(PERFCTRL, 1),
+-    CSR_OFF_ARRAY(PERFCNTR, 1),
++    CSR_OFF_ARRAY64(PERFCNTR, 1),
+     CSR_OFF_ARRAY(PERFCTRL, 2),
+-    CSR_OFF_ARRAY(PERFCNTR, 2),
++    CSR_OFF_ARRAY64(PERFCNTR, 2),
+     CSR_OFF_ARRAY(PERFCTRL, 3),
+-    CSR_OFF_ARRAY(PERFCNTR, 3),
++    CSR_OFF_ARRAY64(PERFCNTR, 3),
+     CSR_OFF_ARRAY(PERFCTRL, 4),
+-    CSR_OFF_ARRAY(PERFCNTR, 4),
++    CSR_OFF_ARRAY64(PERFCNTR, 4),
+     CSR_OFF_ARRAY(PERFCTRL, 5),
+-    CSR_OFF_ARRAY(PERFCNTR, 5),
++    CSR_OFF_ARRAY64(PERFCNTR, 5),
+     CSR_OFF_ARRAY(PERFCTRL, 6),
+-    CSR_OFF_ARRAY(PERFCNTR, 6),
++    CSR_OFF_ARRAY64(PERFCNTR, 6),
+     CSR_OFF_ARRAY(PERFCTRL, 7),
+-    CSR_OFF_ARRAY(PERFCNTR, 7),
++    CSR_OFF_ARRAY64(PERFCNTR, 7),
+     CSR_OFF_ARRAY(PERFCTRL, 8),
+-    CSR_OFF_ARRAY(PERFCNTR, 8),
++    CSR_OFF_ARRAY64(PERFCNTR, 8),
+     CSR_OFF_ARRAY(PERFCTRL, 9),
+-    CSR_OFF_ARRAY(PERFCNTR, 9),
++    CSR_OFF_ARRAY64(PERFCNTR, 9),
+     CSR_OFF_ARRAY(PERFCTRL, 10),
+-    CSR_OFF_ARRAY(PERFCNTR, 10),
++    CSR_OFF_ARRAY64(PERFCNTR, 10),
+     CSR_OFF_ARRAY(PERFCTRL, 11),
+-    CSR_OFF_ARRAY(PERFCNTR, 11),
++    CSR_OFF_ARRAY64(PERFCNTR, 11),
+     CSR_OFF_ARRAY(PERFCTRL, 12),
+-    CSR_OFF_ARRAY(PERFCNTR, 12),
++    CSR_OFF_ARRAY64(PERFCNTR, 12),
+     CSR_OFF_ARRAY(PERFCTRL, 13),
+-    CSR_OFF_ARRAY(PERFCNTR, 13),
++    CSR_OFF_ARRAY64(PERFCNTR, 13),
+     CSR_OFF_ARRAY(PERFCTRL, 14),
+-    CSR_OFF_ARRAY(PERFCNTR, 14),
++    CSR_OFF_ARRAY64(PERFCNTR, 14),
+     CSR_OFF_ARRAY(PERFCTRL, 15),
+-    CSR_OFF_ARRAY(PERFCNTR, 15),
+-    CSR_OFF_ARRAY_FLAGS(MSGIS, 0, CSRFL_READONLY),
+-    CSR_OFF_ARRAY_FLAGS(MSGIS, 1, CSRFL_READONLY),
+-    CSR_OFF_ARRAY_FLAGS(MSGIS, 2, CSRFL_READONLY),
+-    CSR_OFF_ARRAY_FLAGS(MSGIS, 3, CSRFL_READONLY),
++    CSR_OFF_ARRAY64(PERFCNTR, 15),
++    CSR_OFF_ARRAY_FLAGS(MSGIS, 0, CSRFL_READONLY | CSRFL_WIDTH64),
++    CSR_OFF_ARRAY_FLAGS(MSGIS, 1, CSRFL_READONLY | CSRFL_WIDTH64),
++    CSR_OFF_ARRAY_FLAGS(MSGIS, 2, CSRFL_READONLY | CSRFL_WIDTH64),
++    CSR_OFF_ARRAY_FLAGS(MSGIS, 3, CSRFL_READONLY | CSRFL_WIDTH64),
+     CSR_OFF_FLAGS(MSGIR, CSRFL_READONLY),
+ };
+ 
+diff --git a/target/loongarch/csr.h b/target/loongarch/csr.h
+index c2b6b882bc..87790aa84c 100644
+--- a/target/loongarch/csr.h
++++ b/target/loongarch/csr.h
+@@ -20,6 +20,7 @@ enum {
+     CSRFL_IO       = (1 << 2),
+     CSRFL_UNUSED   = (1 << 3),
+     CSRFL_BASIC    = (1 << 4),
++    CSRFL_WIDTH64  = (1 << 5),
+ };
+ 
+ typedef struct {
 -- 
 2.54.0
 
