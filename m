@@ -1,103 +1,65 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC499606A31F
-	for <qemu-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:51:11 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=SPs8Na7h
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7590606A682
+	for <qemu-devel@archiver.kernel.org>; Mon, 28 Dec 2026 09:09:31 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xi6RP-0004uP-IS; Mon, 28 Dec 2026 03:50:51 -0500
+	id 1xi6iu-0007Rv-2t; Mon, 28 Dec 2026 04:08:56 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <qingwei.hu@bytedance.com>)
- id 1xi6RM-0004tv-Vq
- for qemu-devel@nongnu.org; Mon, 28 Dec 2026 03:50:49 -0500
-Received: from mail-pg1-x529.google.com ([2607:f8b0:4864:20::529])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <qingwei.hu@bytedance.com>)
- id 1xi6RG-0007gW-VW
- for qemu-devel@nongnu.org; Mon, 28 Dec 2026 03:50:48 -0500
-Received: by mail-pg1-x529.google.com with SMTP id
- 41be03b00d2f7-ce1a6b24b52so2679253a12.3
- for <qemu-devel@nongnu.org>; Mon, 28 Dec 2026 00:50:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=bytedance.com; s=google; t=1798447837; x=1799052637; darn=nongnu.org;
- h=to:references:message-id:content-transfer-encoding:cc:date
- :in-reply-to:from:subject:mime-version:content-type:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=PfFfJm4ZSE4Meos4hw2AyhV4elsTKCDsNeQ/JDq7fkE=;
- b=SPs8Na7hIlfwwp6lirM+gqArfqNZh4fU51szyCrPldnDBihcn+YoeCr4cWKoFGgdgP
- msIQcWQQDvRCi4dOkAr90WnaETI3HBCDyBFadGZkrUHNrAoEEFU5oxqHfAyltDLdzAYO
- YNvMwwTiQ5uQ3qpTANeMp5Y8zu7mWPIxf1u3kWB1lKdZXz08ntWdQTy0wfq5fA0yweSk
- uKuCbITPuRFe+dng+9HGVyvyrmO3wDZp62FruHtI/DqrTqz4p6ugOdeZAwHXWoSzQiZY
- k1/xVnYXuzl98S5u6JE8YaeXs4BQSF4oggvXygYbiXOZTUvOy4NGZjoYgw/mF+UglmQj
- 4MpQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798447837; x=1799052637;
- h=to:references:message-id:content-transfer-encoding:cc:date
- :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=PfFfJm4ZSE4Meos4hw2AyhV4elsTKCDsNeQ/JDq7fkE=;
- b=RjdWoE2nVXYOOJzFwTAt6EFjcZ/EetVMSSGWO9vL/Y8NTPSXWKh2vmz7Dzu6T1bMGq
- TH7leOUEKpCrTGlcdw9cazkV2Uy1ZnpL3eeAaZ/qsaGuj6l7qjTsRlwlctvDAXweBur0
- Ps0Ga/h4nJhTLUkCbGQETW5VJ1JV+E3b4EK28VQytAO802HIGom4uk3Lv9zb1Eb48CDC
- 01VvIl7D1BVdf9BcIukVG5c0FB1wYfbCaAFMMaZZEyJkrsCJhWgS09uR6Iv92wuiYS9h
- pBy9n13+wLlQ+UflRD8icknu7yCbEh+IguknmQZSa9Dt1OjKnXwo/Lt3e2gfeQOuCQt/
- g2gg==
-X-Gm-Message-State: AB4q+uGccfTo+y/PXnHw5xSV5iTRDGkmU+di3QaeOFaGEzVIlnB2mdTd
- A4G1/uDoQXsmWxvhGEgnj7ZYzxqxK4BDknxzNJB9whPenzQAyQIl/9ayiFixNFSYv7U=
-X-Gm-Gg: AZFdTZeVITCb8Ka1+WSd0jwItb/yDU2ZwPZkT0U8/jamhu6sCkzsPidMhnFWXB0MkXj
- 9uFQcnqeQwIx68b8YvfWOTzMmoIgHOBNHDNQKjnbzjm+47ZRot5uJE6i4Mk+pj3S+CHU31hwKoa
- h/VEp38rBl5eWfsMiAX5xPAgBq1vudNYuhwxh0da9eBPQfsoM3ZA6I3Dduln5IL0+4f9Gp8d4c7
- WHjVyhednh9mrUL18mWGLq9GA/C3tArdel6D2OsmcZAaJH7DyQO0qd4jIk0x62GcHl3L7vqd8XU
- sXzxN3yyvwRDi90Vix4p41leJVQ2v/cRcJhwtOv4eyPSMWRqbexz91yLB8E0JfAR3p3qkXOa0Wc
- 1yrD9xw5k82bGzezvibuQq+20orZ6DEbSzVtioOUL63ppxf+BH8WBcmV1W6zxvUYItUMt0MJkEQ
- 4wawfB1apSNRHeHFHm+spFErH/7zEeb2LRXumV5NY+519vQo2Fhi0gdbcyMfthEMV3kHczEwsdX
- 9nvDfqkwYHGZ0IdT4CdsWkuzIeAGv8H5pFVq9xk46f6aB+bQh66nkxieFvDGAnhCGoSUtxqxuCa
- 7qwAps2bLdJWbnnHO3RZGimALX2qr0tnqIJ/CscIK5GWkkumR9uzZKhH8tzshXj41esB5lryz6H
- +M2Ft
-X-Received: by 2002:a05:6a20:7d8a:b0:429:eb1a:5f8d with SMTP id
- adf61e73a8af0-430dc83f62dmr17519783637.21.1798447836713; 
- Mon, 28 Dec 2026 00:50:36 -0800 (PST)
-Received: from smtpclient.apple ([186.240.245.239])
- by smtp.gmail.com with ESMTPSA id
- 41be03b00d2f7-ce43c12c3e7sm14342561a12.4.2026.12.28.00.50.32
- (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Mon, 28 Dec 2026 00:50:36 -0800 (PST)
-Content-Type: text/plain;
-	charset=utf-8
+ (Exim 4.90_1) (envelope-from <maobibo@loongson.cn>)
+ id 1xi6it-0007RJ-5H
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 04:08:55 -0500
+Received: from mail.loongson.cn ([114.242.206.163])
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <maobibo@loongson.cn>) id 1xi6ir-00027x-4Y
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 04:08:54 -0500
+Received: from loongson.cn (unknown [10.40.46.54])
+ by gateway (Coremail) with SMTP id _____8Cx+9EjJzJrj+csAA--.15044S3;
+ Mon, 28 Dec 2026 17:08:51 +0800 (CST)
+Received: from fedora.loongson.cn (unknown [127.0.0.1])
+ by front1 (Coremail) with SMTP id qMiowJAxlMwhJzJrCj5DAA--.42485S4;
+ Mon, 28 Dec 2026 17:08:50 +0800 (CST)
+From: Bibo Mao <maobibo@loongson.cn>
+To: Song Gao <17746591750@163.com>
+Cc: Xianglai Li <lixianglai@loongson.cn>, Yemu Lu <luyemu@loongson.cn>,
+ qemu-devel@nongnu.org
+Subject: [PATCH v2 6/6] target/loongarch: Set exception.badv for memory access
+Date: Mon, 28 Dec 2026 17:10:28 +0800
+Message-ID: <20261228091028.2732953-7-maobibo@loongson.cn>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261228091028.2732953-1-maobibo@loongson.cn>
+References: <20261228091028.2732953-1-maobibo@loongson.cn>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.300.41.1.7\))
-Subject: Re: [External] [PATCH 1/3] hw/riscv/virt: Add device memory region
- support
-From: Qingwei Hu <qingwei.hu@bytedance.com>
-In-Reply-To: <e464c4fe-912e-46cd-b795-d800418e46a2@oss.qualcomm.com>
-Date: Mon, 28 Dec 2026 16:50:20 +0800
-Cc: qemu-devel@nongnu.org, qemu-riscv@nongnu.org, palmer@dabbelt.com,
- alistair.francis@wdc.com, liwei1518@gmail.com,
- zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com,
- david@kernel.org, mst@redhat.com, pbonzini@redhat.com
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <7897F71B-302A-41FB-8A17-3BAD26F00415@bytedance.com>
-References: <cover.1798018851.git.qingwei.hu@bytedance.com>
- <4a47d1acd65839f33b2ae4c7de58dd8479ecf89e.1798018851.git.qingwei.hu@bytedance.com>
- <d3054602-29a5-4958-93ec-8244bfc2da68@oss.qualcomm.com>
- <85F8A8D6-2C07-4D43-9DF2-C10E2B8BECA9@bytedance.com>
- <e464c4fe-912e-46cd-b795-d800418e46a2@oss.qualcomm.com>
-To: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-X-Mailer: Apple Mail (2.3864.300.41.1.7)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::529;
- envelope-from=qingwei.hu@bytedance.com; helo=mail-pg1-x529.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: qMiowJAxlMwhJzJrCj5DAA--.42485S4
+X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
+X-Coremail-Antispam: 1Uk129KBj93XoWxGrWxWFWrtF47Cr1fWFWUJrc_yoWrAr4kpF
+ yIkry7KFW8CrWDZ3s7ta98tFn8Cr47C3yjgF1xJ3yIka1aqr1Fqr4kt39IkFy5G3y5Wryj
+ vFsYvw1jvayUWacCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
+ sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+ 0xBIdaVrnRJUUUkIb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+ IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+ e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+ 0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
+ xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
+ 1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1q6rW5McIj6I8E87Iv
+ 67AKxVWxJVW8Jr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxAIw28Icx
+ kI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2Iq
+ xVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42
+ IY6xIIjxv20xvE14v26r4j6ryUMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY
+ 6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aV
+ CY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU1iSdDUUUUU==
+Received-SPF: pass client-ip=114.242.206.163; envelope-from=maobibo@loongson.cn;
+ helo=mail.loongson.cn
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -109,235 +71,132 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Daniel,
+For some memory access exceptions, record the badv address in the
+software state field exception.badv instead of writing CSR_BADV
+directly. The hardware CSR_BADV register is then set in
+loongarch_cpu_do_interrupt().
 
-> On Dec 25, 2026, at 18:10, Daniel Henrique Barboza =
-<daniel.barboza@oss.qualcomm.com> wrote:
->=20
->=20
->=20
-> On 12/25/2026 3:44 AM, Qingwei Hu wrote:
->> Hi Daniel,
->>> On Dec 24, 2026, at 21:16, Daniel Henrique Barboza =
-<daniel.barboza@oss.qualcomm.com> wrote:
->>>=20
->>>=20
->>>=20
->>> On 12/23/2026 7:04 AM, Qingwei Hu wrote:
->>>> Reserve space for memory devices above DRAM on RV64. Calculate the
->>>> 1 GiB-aligned base and the size in virt_get_device_memory_range(),
->>>> including 1 GiB of alignment space per slot as on PC.
->>>> Have virt_init_device_memory() validate the RAM and device memory
->>>> ranges and return the end of memory. Account for slot padding and
->>>> base alignment when checking the limit. On RV64, reserve space for
->>>> the high PCIe MMIO window within the 56-bit physical address space
->>>> and align the window above the returned end address.
->>>> AI-used-for: code
->>>> Signed-off-by: Qingwei Hu <qingwei.hu@bytedance.com>
->>>> ---
->>>=20
->>> LGTM overall.  A few nits:
->>>=20
->>>=20
->>>>  hw/riscv/Kconfig |  1 +
->>>>  hw/riscv/virt.c  | 60 =
-++++++++++++++++++++++++++++++++++++++++++++----
->>>>  2 files changed, 57 insertions(+), 4 deletions(-)
->>>> diff --git a/hw/riscv/Kconfig b/hw/riscv/Kconfig
->>>> index ccdd27d250..8046745f79 100644
->>>> --- a/hw/riscv/Kconfig
->>>> +++ b/hw/riscv/Kconfig
->>>> @@ -56,6 +56,7 @@ config RISCV_VIRT
->>>>      select DEVICE_TREE
->>>>      select RISCV_NUMA
->>>>      select GOLDFISH_RTC
->>>> +    select MEM_DEVICE
->>>>      select PCI
->>>>      select PCI_EXPRESS_GENERIC_BRIDGE
->>>>      select PFLASH_CFI01
->>>> diff --git a/hw/riscv/virt.c b/hw/riscv/virt.c
->>>> index ca4d5bc05b..4a61e1be5b 100644
->>>> --- a/hw/riscv/virt.c
->>>> +++ b/hw/riscv/virt.c
->>>> @@ -19,6 +19,7 @@
->>>>   */
->>>>    #include "qemu/osdep.h"
->>>> +#include "qemu/bitops.h"
->>>>  #include "qemu/units.h"
->>>>  #include "qemu/error-report.h"
->>>>  #include "qemu/guest-random.h"
->>>> @@ -57,6 +58,7 @@
->>>>  #include "hw/pci/pci.h"
->>>>  #include "hw/pci-host/gpex.h"
->>>>  #include "hw/display/ramfb.h"
->>>> +#include "hw/acpi/acpi.h"
->>>>  #include "hw/acpi/aml-build.h"
->>>>  #include "qapi/qapi-type-infos-common.h"
->>>>  #include "hw/virtio/virtio-iommu.h"
->>>> @@ -715,6 +717,55 @@ static void virt_machine_done(Notifier =
-*notifier, void *data)
->>>>      }
->>>>  }
->>>>  +static void virt_get_device_memory_range(RISCVVirtState *s,
->>>> +                                         hwaddr *devmem_base,
->>>> +                                         ram_addr_t *devmem_size)
->>>=20
->>> I suggest changing the function to use a MachineState *ms instead of =
-RISCVVIRTState,
->>> while adding a new 'hwaddr ram_base' parameter to get the =
-s->memmap[VIRT_DRAM].base
->>> val.  It makes the code generic enough to be reused later by other =
-machines.
->> I=E2=80=99ll make the change in v2.
->>>=20
->>>=20
->>>> +{
->>>> +    MachineState *ms =3D MACHINE(s);
->>>> +    ram_addr_t size;
->>>> +    hwaddr addr;
->>>> +
->>>> +    size =3D ms->maxram_size - ms->ram_size;
->>>> +    addr =3D ROUND_UP(s->memmap[VIRT_DRAM].base + ms->ram_size, =
-GiB);
->>>> +
->>>> +    /* Allow for up to 1 GiB alignment per memory slot. */
->>>> +    size +=3D ms->ram_slots * GiB;
->>>> +
->>>> +    *devmem_base =3D addr;
->>>> +    *devmem_size =3D size;
->>>> +}
->>>> +
->>>> +static hwaddr virt_init_device_memory(RISCVVirtState *s, hwaddr =
-mem_limit)
->>>> +{
->>>> +    MachineState *ms =3D MACHINE(s);
->>>> +    const hwaddr ram_base =3D s->memmap[VIRT_DRAM].base;
->>>> +    hwaddr devmem_base;
->>>> +    ram_addr_t devmem_size;
->>>> +
->>>> +    if (MAX(ms->ram_size, ms->maxram_size) > mem_limit - ram_base) =
-{
->>>> +        error_report("maxmem leaves no room for high PCIe MMIO");
->>>> +        exit(EXIT_FAILURE);
->>>> +    }
->>>> +    if (ms->maxram_size <=3D ms->ram_size) {
->>>> +        return ram_base + ms->ram_size;
->>>> +    }
->>>=20
->>>=20
->>> I am not aware of any case where ms->maxram_size will be smaller =
-than ms->ram_size.
->>> Care to give an example?
->> Here's an example that maxram_size can be smaller than ram_size:
->> qemu-system-riscv64 \
->>     -machine virt,memory-backend=3Dram0 \
->>     -object memory-backend-ram,id=3Dram0,size=3D1G \
->>     -m slots=3D1,maxmem=3D512M \
->>     -S -bios none -nodefaults -display none -qmp stdio
->> In this case, machine_set_mem() sets maxram_size to 512 MiB. Later,
->> qemu_resolve_machine_memdev() sets ram_size to 1 GiB, while =
-maxram_size
->> remains at 512 MiB.
->> This can also happen when the -m option is omitted entirely.
->=20
-> Interesting.  I wasn't aware of it.
->=20
->> I'd prefer to keep the current checks to account for this case and =
-avoid
->> an unsigned underflow in maxram_size - ram_size when calculating the =
-device
->> memory size.
->=20
->> Would you prefer to keep these defensive checks or fix the underlying =
-issue
->> in the generic memory initialization code?
->=20
->=20
-> Feel free to fix the generic mem code if you want.  I consider that to =
-be
-> out of scope for this patch/series though.
->=20
->=20
-> For now let's keep the check as is.  If you could add a small comment =
-with a short
-> version of what you just said, e.g. "maxram_size can be smaller than =
-ms->ram_size
-> in cases where -m is omitted because machine_set_mem() set it to =
-512MiB and later
-> qemu_resolve_machine_memdev() set ram_size to 1Gb", that would be =
-great.
->=20
->=20
-> Thanks,
-> Daniel
+Signed-off-by: Bibo Mao <maobibo@loongson.cn>
+---
+ target/loongarch/tcg/op_helper.c  | 23 ++++++++---------------
+ target/loongarch/tcg/tcg_cpu.c    | 10 ++++++----
+ target/loongarch/tcg/tlb_helper.c |  5 ++---
+ 3 files changed, 16 insertions(+), 22 deletions(-)
 
-Thank you for your suggestion. No problem. I will add comment in the v2
-version to explain what the code does.
-
-Thanks,
-Qingwei
-
->=20
->>>=20
->>>> +
->>>> +    if (ms->ram_slots > ACPI_MAX_RAM_SLOTS) {
->>>> +        error_report("Unsupported number of memory slots: %" =
-PRIu64
->>>> +                     " (maximum: %d)", ms->ram_slots, =
-ACPI_MAX_RAM_SLOTS);
->>>> +        exit(EXIT_FAILURE);
->>>> +    }
->>>> +
->>>> +    virt_get_device_memory_range(s, &devmem_base, &devmem_size);
->>>> +    if (devmem_size > mem_limit - devmem_base) {
->>>> +        error_report("maxmem and slots leave no room for high PCIe =
-MMIO");
->>>> +        exit(EXIT_FAILURE);
->>>> +    }
->>>> +
->>>> +    machine_memory_devices_init(ms, devmem_base, devmem_size);
->>>> +    return devmem_base + devmem_size;
->>>> +}
->>>> +
->>>>  static void virt_machine_init(MachineState *machine)
->>>>  {
->>>>      RISCVVirtState *s =3D RISCV_VIRT_MACHINE(machine);
->>>> @@ -877,11 +928,12 @@ static void virt_machine_init(MachineState =
-*machine)
->>>>          virt_high_pcie_memmap.base =3D VIRT32_HIGH_PCIE_MMIO_BASE;
->>>>          virt_high_pcie_memmap.size =3D VIRT32_HIGH_PCIE_MMIO_SIZE;
->>>>      } else {
->>>> +        const hwaddr mem_limit =3D BIT_ULL(56) - =
-VIRT64_HIGH_PCIE_MMIO_SIZE;
->>>=20
->>> Instead of BIT_ULL(56) please add a macro with a meaningful name.
->> I=E2=80=99ll make the change in v2.
->>>=20
->>>=20
->>> Thanks,
->>> Daniel
->>>> +        hwaddr mem_end =3D virt_init_device_memory(s, mem_limit);
->>>> +
->>>>          virt_high_pcie_memmap.size =3D VIRT64_HIGH_PCIE_MMIO_SIZE;
->>>> -        virt_high_pcie_memmap.base =3D s->memmap[VIRT_DRAM].base +
->>>> -                                     machine->ram_size;
->>>> -        virt_high_pcie_memmap.base =3D
->>>> -            ROUND_UP(virt_high_pcie_memmap.base, =
-virt_high_pcie_memmap.size);
->>>> +        virt_high_pcie_memmap.base =3D ROUND_UP(mem_end,
->>>> +                                              =
-VIRT64_HIGH_PCIE_MMIO_SIZE);
->>>>      }
->>>>        /* register system main memory (actual RAM) */
->> Thanks,
->> Qingwei
-
+diff --git a/target/loongarch/tcg/op_helper.c b/target/loongarch/tcg/op_helper.c
+index 5a71b551bc..6fb465ea18 100644
+--- a/target/loongarch/tcg/op_helper.c
++++ b/target/loongarch/tcg/op_helper.c
+@@ -26,41 +26,34 @@ void HELPER(raise_exception)(CPULoongArchState *env, uint32_t exception)
+ /* loongarch assert op */
+ void HELPER(asrtle_d)(CPULoongArchState *env, target_ulong rj, target_ulong rk)
+ {
+-    CPUSysState *sys = env_sys(env);
+ 
+     if ((target_long)rj > (target_long)rk) {
+-        sys->CSR_BADV = rj;
+-        do_raise_exception(env, EXCCODE_BCE, GETPC());
++        raise_exception_full(env, EXCCODE_BCE, GETPC(), LOONGARCH_EXCEPTION_MM,
++                             rj);
+     }
+ }
+ 
+ void HELPER(asrtgt_d)(CPULoongArchState *env, target_ulong rj, target_ulong rk)
+ {
+-    CPUSysState *sys = env_sys(env);
+-
+     if ((target_long)rj <= (target_long)rk) {
+-        sys->CSR_BADV = rj;
+-        do_raise_exception(env, EXCCODE_BCE, GETPC());
++        raise_exception_full(env, EXCCODE_BCE, GETPC(), LOONGARCH_EXCEPTION_MM,
++                             rj);
+     }
+ }
+ 
+ void HELPER(asrtle_du)(CPULoongArchState *env, target_ulong rj, target_ulong rk)
+ {
+-    CPUSysState *sys = env_sys(env);
+-
+     if (rj > rk) {
+-        sys->CSR_BADV = rj;
+-        do_raise_exception(env, EXCCODE_BCE, GETPC());
++        raise_exception_full(env, EXCCODE_BCE, GETPC(), LOONGARCH_EXCEPTION_MM,
++                             rj);
+     }
+ }
+ 
+ void HELPER(asrtgt_du)(CPULoongArchState *env, target_ulong rj, target_ulong rk)
+ {
+-    CPUSysState *sys = env_sys(env);
+-
+     if (rj <= rk) {
+-        sys->CSR_BADV = rj;
+-        do_raise_exception(env, EXCCODE_BCE, GETPC());
++        raise_exception_full(env, EXCCODE_BCE, GETPC(), LOONGARCH_EXCEPTION_MM,
++                             rj);
+     }
+ }
+ 
+diff --git a/target/loongarch/tcg/tcg_cpu.c b/target/loongarch/tcg/tcg_cpu.c
+index 65c54b2dfd..246232c136 100644
+--- a/target/loongarch/tcg/tcg_cpu.c
++++ b/target/loongarch/tcg/tcg_cpu.c
+@@ -125,6 +125,8 @@ static void loongarch_cpu_do_interrupt(CPUState *cs)
+         if (flags & LOONGARCH_EXCEPTION_TLB) {
+             sys->CSR_BADV = address;
+             sys->CSR_TLBEHI = address & (TARGET_PAGE_MASK << 1);
++        } else if (flags & LOONGARCH_EXCEPTION_MM) {
++            sys->CSR_BADV = address;
+         }
+ 
+         sys->CSR_ESTAT = FIELD_DP64(sys->CSR_ESTAT, CSR_ESTAT, ECODE,
+@@ -198,13 +200,13 @@ static void loongarch_cpu_do_transaction_failed(CPUState *cs, hwaddr physaddr,
+                                                 uintptr_t retaddr)
+ {
+     CPULoongArchState *env = cpu_env(cs);
+-    CPUSysState *sys = env_sys(env);
+ 
+-    sys->CSR_BADV = addr;
+     if (access_type == MMU_INST_FETCH) {
+-        do_raise_exception(env, EXCCODE_ADEF, retaddr);
++        raise_exception_full(env, EXCCODE_ADEF, retaddr, LOONGARCH_EXCEPTION_MM,
++                             addr);
+     } else {
+-        do_raise_exception(env, EXCCODE_ADEM, retaddr);
++        raise_exception_full(env, EXCCODE_ADEM, retaddr, LOONGARCH_EXCEPTION_MM,
++                             addr);
+     }
+ }
+ 
+diff --git a/target/loongarch/tcg/tlb_helper.c b/target/loongarch/tcg/tlb_helper.c
+index bc17a57a0d..1e7440a37b 100644
+--- a/target/loongarch/tcg/tlb_helper.c
++++ b/target/loongarch/tcg/tlb_helper.c
+@@ -696,14 +696,13 @@ G_NORETURN void loongarch_cpu_do_unaligned_access(CPUState *cs, vaddr vaddr,
+                                                   uintptr_t retaddr)
+ {
+     CPULoongArchState *env = cpu_env(cs);
+-    CPUSysState *sys = env_sys(env);
+ 
+     /*
+      * Unaligned accesses are currently triggered by atomic instructions
+      * that impose alignment requirements on memory operands.
+      */
+-    sys->CSR_BADV = vaddr;
+-    do_raise_exception(env, EXCCODE_ALE, retaddr);
++    raise_exception_full(env, EXCCODE_ALE, retaddr, LOONGARCH_EXCEPTION_MM,
++                         vaddr);
+ }
+ 
+ static inline uint64_t loongarch_sanitize_hw_pte(CPULoongArchState *env,
+-- 
+2.54.0
 
 
