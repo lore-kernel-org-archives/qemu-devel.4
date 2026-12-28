@@ -1,119 +1,65 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EB19606A31F
-	for <qemu-devel@archiver.kernel.org>; Mon, 28 Dec 2026 07:31:46 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=DN0Oe+Wm
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F11B606A690
+	for <qemu-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:10:09 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xi5Cf-0000sF-DD; Mon, 28 Dec 2026 02:31:34 -0500
+	id 1xi5nB-0006D6-WB; Mon, 28 Dec 2026 03:09:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <amachhiw@linux.ibm.com>)
- id 1xi5Ag-0008Cu-9q; Mon, 28 Dec 2026 02:29:35 -0500
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <amachhiw@linux.ibm.com>)
- id 1xi5Ac-0001md-1F; Mon, 28 Dec 2026 02:29:29 -0500
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BS40fJL2781857; Mon, 28 Dec 2026 07:28:51 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=pp1; bh=OHAv6gjL0yvtvnJDV
- hvkULWnNJrC2lzfQgP84q+rfMc=; b=DN0Oe+WmWaYynJxyRq3W/YfTHTlvrJQUg
- xWZ9Vov8EUveXh5QB30I5uuEbG4uGQvffrq0QYxV2RNU1sm6RUHYwz2hnp9JWECF
- iJEVl+qm2Sz395UVdz4zVpP4FC39qTqtnv3tqacFwUzBT9XuvFHDfJrYOnwavFiW
- r6vWEkxWSGUW++ZisqQ1kmlgFIYALSDpgu0yDpAG6Kx53B8lDHJCofC3x3CEdthw
- RKmDj9K2VOcV83c8My0U5k6hFybPStJMWF9SiFNeezB/hYTUW7mwjzJ0xWjzy9h6
- 3V0vI3xvPjO7/ewk3pYyvIgfgWiR6IWzx5WiQ61SP16rDxstY2SCA==
-Received: from ppma23.wdc07v.mail.ibm.com
- (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt40dwtcv-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Mon, 28 Dec 2026 07:28:50 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
- by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BS3nTWd1976263; Mon, 28 Dec 2026 07:28:50 GMT
-Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
- by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jtsdgkmew-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 28 Dec 2026 07:28:50 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com
- [10.241.53.100])
- by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6BS7Smlf60227842
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 28 Dec 2026 07:28:48 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 5698058057;
- Mon, 28 Dec 2026 07:28:48 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 3AB7058059;
- Mon, 28 Dec 2026 07:28:43 +0000 (GMT)
-Received: from localhost.localdomain (unknown [9.124.214.75])
- by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
- Mon, 28 Dec 2026 07:28:42 +0000 (GMT)
-From: Amit Machhiwal <amachhiw@linux.ibm.com>
-To: Chinmay Rath <rathc@linux.ibm.com>,
- Harsh Prateek Bora <harshpb@linux.ibm.com>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Cc: Amit Machhiwal <amachhiw@linux.ibm.com>,
- Frederic Barrat <fbarrat@linux.ibm.com>,
- Aditya Gupta <adityag@linux.ibm.com>, Glenn Miles <milesg@linux.ibm.com>,
- Gautam Menghani <gautam@linux.ibm.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Nikhil Kumar Singh <nikhilks@linux.ibm.com>,
- Nicholas Piggin <npiggin@gmail.com>,
- BALATON Zoltan <balaton@eik.bme.hu>, qemu-ppc@nongnu.org,
- qemu-devel@nongnu.org
-Subject: [PATCH v2 4/5] ppc/pseries: Add Power12 cpu type
-Date: Mon, 28 Dec 2026 12:58:02 +0530
-Message-ID: <20261228072803.5171-5-amachhiw@linux.ibm.com>
+ (Exim 4.90_1) (envelope-from <maobibo@loongson.cn>)
+ id 1xi5mz-0006AD-C8
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 03:09:06 -0500
+Received: from mail.loongson.cn ([114.242.206.163])
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <maobibo@loongson.cn>) id 1xi5mw-0003rR-S9
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 03:09:05 -0500
+Received: from loongson.cn (unknown [10.40.46.54])
+ by gateway (Coremail) with SMTP id _____8CxyLUcGTJr0OQsAA--.14587S3;
+ Mon, 28 Dec 2026 16:09:00 +0800 (CST)
+Received: from fedora.loongson.cn (unknown [127.0.0.1])
+ by front1 (Coremail) with SMTP id qMiowJAxW84bGTJrcjZDAA--.61135S5;
+ Mon, 28 Dec 2026 16:09:00 +0800 (CST)
+From: Bibo Mao <maobibo@loongson.cn>
+To: qemu-devel@nongnu.org
+Cc: Yemu Lu <luyemu@loongson.cn>
+Subject: [PULL 07/24] target/loongarch: Fix CSR.MISC being incorrectly marked
+ read-only
+Date: Mon, 28 Dec 2026 16:10:15 +0800
+Message-ID: <20261228081032.2627954-8-maobibo@loongson.cn>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261228072803.5171-1-amachhiw@linux.ibm.com>
-References: <20261228072803.5171-1-amachhiw@linux.ibm.com>
+In-Reply-To: <20261228081032.2627954-1-maobibo@loongson.cn>
+References: <20261228081032.2627954-1-maobibo@loongson.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyNiBTYWx0ZWRfX21BsUKpYkCi+
- CWZuKCMPOswiHPvnDezfnNZHbqWWKLHxARxi/41ZF0IsbuQT3Id1W883Qcl9NqpZhYpzxE8I/ZI
- 6cHIuSvPmXeK3+Qu4Vh45L9XtfMUhLo=
-X-Proofpoint-ORIG-GUID: N8OT5qL75tSic9c6EYISGuRixj9LFRzJ
-X-Proofpoint-GUID: xdbRG50CW9jbSD68IuGC1e83yMKUGtjn
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyNiBTYWx0ZWRfX8DD1PRR3UrXF
- bA+KXaamKStWUxehDyIW0HPcbHr/VTwVaqK6K5Pha7+ju6iNackpujRL4qrxqaGfrWuuA9CrnOh
- jP+TLTBYxpe6x8OMSrKPKiaMsbGFqisC6eHU05OfweTC86jwIHM3PCmxfSjCWFLyard8QZ4/kui
- jbh2u89xL87h8Z4gGfFddkKmyFHo+oETPjCUl87+EWHVbJAasw12Lrd8YuXWbe88Z/om6DupJq7
- 5P25loWPE8a1fqgwXbLS+cVzSlhwdLTV+5sbMykrP6kxmPGFS1t7hiByGGUTGFBj/RmHVHxDEeT
- yma26FHM1xcVdZuxGQjNFiIEXv3CqzjQ4GTFvpeWx48i5helfQTgBnd2c3KoCIYt8j8HG/aC6C8
- Ma2lIVCQr2RapR3PCblYwZWLyaPTUqvgbS0wrVq0Rh9urC9m5Gu+7tq49kLma+KFMqmna+cnqMU
- Up8QsXoeaNezbzwEJkQ==
-X-Authority-Analysis: v=2.4 cv=bufZl0ai c=1 sm=1 tr=0 ts=6b320fb2 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8 a=JjSFia_gR5KCX50WauoA:9
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0 adultscore=0
- bulkscore=0 malwarescore=0 impostorscore=0 phishscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280026
-Received-SPF: pass client-ip=148.163.158.5;
- envelope-from=amachhiw@linux.ibm.com; helo=mx0b-001b2d01.pphosted.com
-X-Spam_score_int: -36
-X-Spam_score: -3.7
-X-Spam_bar: ---
-X-Spam_report: (-3.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H5=-1, RCVD_IN_MSPIKE_WL=-0.01, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-CM-TRANSID: qMiowJAxW84bGTJrcjZDAA--.61135S5
+X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
+X-Coremail-Antispam: 1Uk129KBj9xXoW7Wr4xCr4rZw1kGw43JF4UKFX_yoW3trb_GF
+ 13Ww4kGr45X3ZrX3W7ZF9avr1rXw48GFn0kF1xXr43CrWUtrZ3XrWvvw1kAF15Wr1UX3sI
+ vanFvr17ZFnYvosvyTuYvTs0mTUanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUj1kv1TuYvT
+ s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
+ cSsGvfJTRUUUb28YFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
+ vaj40_Wr0E3s1l1IIY67AEw4v_Jrv_JF1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
+ w2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
+ W8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
+ 6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
+ Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE
+ 14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x
+ 0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E
+ 7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jrv_JF1lIxkGc2Ij64vIr41lIxAIcV
+ C0I7IYx2IY67AKxVWUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
+ 04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7
+ CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07josjUUUUUU=
+Received-SPF: pass client-ip=114.242.206.163; envelope-from=maobibo@loongson.cn;
+ helo=mail.loongson.cn
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -125,33 +71,37 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add sPAPR CPU core definition for Power12.
+CSR.MISC is writable, but it was incorrectly treated as read-only.
+Update its CSR attributes so that writes to CSR.MISC are accepted as
+required by the architecture.
 
-Signed-off-by: Amit Machhiwal <amachhiw@linux.ibm.com>
+Signed-off-by: Bibo Mao <maobibo@loongson.cn>
+Reviewed-by: Yemu Lu <luyemu@loongson.cn>
 ---
- hw/ppc/spapr_cpu_core.c | 1 +
- 1 file changed, 1 insertion(+)
+ target/loongarch/csr.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/hw/ppc/spapr_cpu_core.c b/hw/ppc/spapr_cpu_core.c
-index 9a9351991c95..ad00857aa4cb 100644
---- a/hw/ppc/spapr_cpu_core.c
-+++ b/hw/ppc/spapr_cpu_core.c
-@@ -412,6 +412,7 @@ static const TypeInfo spapr_cpu_core_type_infos[] = {
-     DEFINE_SPAPR_CPU_CORE_TYPE("power9_v2.2"),
-     DEFINE_SPAPR_CPU_CORE_TYPE("power10_v2.0"),
-     DEFINE_SPAPR_CPU_CORE_TYPE("power11_v2.0"),
-+    DEFINE_SPAPR_CPU_CORE_TYPE("power12_v1.0"),
- #ifdef CONFIG_KVM
-     DEFINE_SPAPR_CPU_CORE_TYPE("host"),
- #endif
+diff --git a/target/loongarch/csr.c b/target/loongarch/csr.c
+index 987c31b69c..42a69f6786 100644
+--- a/target/loongarch/csr.c
++++ b/target/loongarch/csr.c
+@@ -26,7 +26,7 @@ static CSRInfo csr_info[] = {
+     CSR_OFF_FLAGS(CRMD, CSRFL_EXITTB),
+     CSR_OFF(PRMD),
+     CSR_OFF_FLAGS(EUEN, CSRFL_EXITTB),
+-    CSR_OFF_FLAGS(MISC, CSRFL_READONLY),
++    CSR_OFF(MISC),
+     CSR_OFF(ECFG),
+     CSR_OFF_FLAGS(ESTAT, CSRFL_EXITTB),
+     CSR_OFF(ERA),
 -- 
-2.54.0 (Apple Git-157)
+2.54.0
 
 
