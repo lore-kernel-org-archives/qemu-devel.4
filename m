@@ -1,51 +1,50 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71900606A31F
-	for <qemu-devel@archiver.kernel.org>; Mon, 28 Dec 2026 11:02:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 263B3606A31F
+	for <qemu-devel@archiver.kernel.org>; Mon, 28 Dec 2026 11:03:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=crudebyte.com header.i=@crudebyte.com header.a=rsa-sha256 header.s=kylie header.b=ar+gIBDi
+	dkim=pass (4096-bit key) header.d=crudebyte.com header.i=@crudebyte.com header.a=rsa-sha256 header.s=kylie header.b=HeN7Yrik
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xi8Ue-00005j-0U; Mon, 28 Dec 2026 06:02:20 -0500
+	id 1xi8Uk-000079-MK; Mon, 28 Dec 2026 06:02:26 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1)
- (envelope-from <af2a75d704d247472c25dff91dd153247b51b093@kylie.crudebyte.com>)
- id 1xi8Ua-00005K-JE
- for qemu-devel@nongnu.org; Mon, 28 Dec 2026 06:02:18 -0500
+ (envelope-from <a143e163ca66ce696c55de85c544a198bbfefee7@kylie.crudebyte.com>)
+ id 1xi8Uh-00006Q-Of
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 06:02:23 -0500
 Received: from kylie.crudebyte.com ([5.189.157.229])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1)
- (envelope-from <af2a75d704d247472c25dff91dd153247b51b093@kylie.crudebyte.com>)
- id 1xi8UY-0004xd-MW
- for qemu-devel@nongnu.org; Mon, 28 Dec 2026 06:02:16 -0500
+ (envelope-from <a143e163ca66ce696c55de85c544a198bbfefee7@kylie.crudebyte.com>)
+ id 1xi8Uf-000661-8e
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 06:02:22 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=crudebyte.com; s=kylie; h=Cc:To:Subject:Date:From:References:In-Reply-To:
  Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Content-ID:
- Content-Description; bh=Y8VxfC93Y8nXnD7UQAOEBRs+gFmpjOgDhTWxhc9GuBQ=; b=ar+gI
- BDi9cnN3gWfqzM5yUHVO0kadalodtDpiWmBqtCxGAfufyWMm7tqC+TbfYUW4tGtQ03hML4/rYLH3h
- P1NvBHDufBg19a5zlpeR8EOHQUgIGV9GAx5771rl14r9zxU1OqKoDI+UBDc1TQ5HSpfKsytyippWi
- cGBwVf9b5dpWrUbLR3bna7+LYWe1HBPI0vgh2/zfrfF9mP1/Y+hIGMZLFxmQYsI2fGg928REMBeqo
- FW4UsmF5MChKQgLCSzb8xugPTg4Tw2hWt6WBavDcnPX9Sdz1eG64z8GlfBYDYVlTGV93NUHSVhjJh
- kmCmfTOEQzXbA5uainYoE6AFJ7L+u4SDJo8MjiEt8jlx72gAG1VBscu6KWioy9XHNzbAvCaze2iTe
- UZSQ+IONLgBjeoDggZjc5uz5CH8s4bw4OmcslQDYJMtbrYZsbNAm6+CYThT8nd+l4RT0dRD7SG/bE
- D1nOrHrr0ONbU6A4SAURewk6/lCZCsvthNT0cRViw1YufVf7iBOeu2x6MZLay3KPZVoADX+FDBINN
- Dm9YrG/DXMw09eeCgwTp6ed/d0B+rgwek542bEaiqHkuRuQp36XCfFuwIdY7QyxXywU+RQxvOzvLV
- /zlen6qqEq0iPQ/ybWLAWcP5nBOe+JSqFUva6W485d2zj8ynaf5a7boUQyoGeA=;
-Message-ID: <af2a75d704d247472c25dff91dd153247b51b093.1798454312.git.qemu_oss@crudebyte.com>
+ Content-Description; bh=sMsOCYiHV9nKBhEDYB59+ljnivB2Nef7oJaaZzlyFZM=; b=HeN7Y
+ rikboM19wdH9GAfxrhX+2coSni6k+FkkoEIck908CYUmHbEegtM1EWodAm3YpylSIVwdMNqU1Tz1s
+ EVrTA3t+7QNZin8SAgyclwzjECwQDpXRG/VB/gxRRYaEz649yJ6v9PeLXhnwEEeVrhC4wthn5YVbL
+ oBkf3KaRXmIsjBUAHhvSXmDusNZHJhhk+sPg8v62+hLDO9+bLC89ZW9/gE7SD5k0e5RhbZAzMWufe
+ GjNbyFObIAt3uwx7ydhtz2Z2rPziDspkfmrTCcqGq6d3aoTw8h8dC0OBAeIi230J9w2HUBHomWndw
+ nHX7GzTsZC18Mp+XBGFGiAoX8yLnNzpVep6HvlilQJcCkI5cDKFplM6na/t2CaXSt9bd4DZrmU0cM
+ UVMd11SuFxOvdAJfpGO5CmHNDi/O0RxRRwtOhpcn2tQVmtiS17nsLkn9cCNUtqa5CzXK8TzB+2B+T
+ l8X8718S0LoLviEB5GDGc8QWOK07mZLFW8A57nwM+aYJuZEs9Hux/A7KxlOICspwCrmM270p8uT4I
+ 1ZBUl8/XSfpm6B4dpzYrMVzkXOnGkxMHr41hhzauntfb0uCaBJU+gPRtSSbdqvoWEEFqYQHh2/Qa6
+ j6jcPPEbr8zpbdR3zLKFenjuaBoODtjlJ//Ukc9gdF4Pn/52QB9o+9MbHSJgK0=;
+Message-ID: <a143e163ca66ce696c55de85c544a198bbfefee7.1798454312.git.qemu_oss@crudebyte.com>
 In-Reply-To: <cover.1798454312.git.qemu_oss@crudebyte.com>
 References: <cover.1798454312.git.qemu_oss@crudebyte.com>
 From: Christian Schoenebeck <qemu_oss@crudebyte.com>
-Date: Mon, 28 Dec 2026 11:33:16 +0100
-Subject: [PATCH v3 2/8] libqos/virtio: split qvirtqueue_kick into enqueue and
- notify
+Date: Mon, 28 Dec 2026 11:33:20 +0100
+Subject: [PATCH v3 3/8] libqos/virtio: add qvirtqueue_wait_next_used()
 To: qemu-devel@nongnu.org
 Cc: Greg Kurz <groug@kaod.org>, Fabiano Rosas <farosas@suse.de>,
  Laurent Vivier <lvivier@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>
 Received-SPF: pass client-ip=5.189.157.229;
- envelope-from=af2a75d704d247472c25dff91dd153247b51b093@kylie.crudebyte.com;
+ envelope-from=a143e163ca66ce696c55de85c544a198bbfefee7@kylie.crudebyte.com;
  helo=kylie.crudebyte.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -72,113 +71,88 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Split qvirtqueue_kick() into two functions:
+qvirtio_wait_used_elem() only waits for a specific used ring element
+and aborts if a different one completes first, while
+qvirtqueue_get_buf() only checks for a ready element without waiting.
 
-  1. qvirtqueue_enqueue(): add the descriptor chain to the
-     virtqueue's available ring, making it visible to the device,
-     but without notifying it yet.
+Therefore add qvirtqueue_wait_next_used(), which waits until the
+device makes at least one element available in the used ring and
+consumes it, regardless of which request it belongs to. It fails if
+the waiting time exceeded the passed timeout.
 
-  2. qvirtqueue_notify(): notify the device that there are pending
-     descriptors for it to receive.
-
-qvirtqueue_kick() itself simply becomes a combination of calling
-both of these two new functions, its actual behavior remains
-unchanged.
-
-This is a preparatory patch, the split functions will be used by the
-subsequently added 9p test case, which needs to submit multiple
-requests simultaneously to the 9p server within one single
-virtqueue notification.
+This is a preparatory patch. This new function will be used by the
+subsequently added 9p test case, which collects multiple pending
+responses without any assumption about their arrival order.
 
 Signed-off-by: Christian Schoenebeck <qemu_oss@crudebyte.com>
 ---
- tests/qtest/libqos/virtio.c | 42 ++++++++++++++++++++++++++++++-------
+ tests/qtest/libqos/virtio.c | 31 +++++++++++++++++++++++++++++++
  tests/qtest/libqos/virtio.h |  3 +++
- 2 files changed, 38 insertions(+), 7 deletions(-)
+ 2 files changed, 34 insertions(+)
 
 diff --git a/tests/qtest/libqos/virtio.c b/tests/qtest/libqos/virtio.c
-index ccbb325222..a2b69c9e92 100644
+index a2b69c9e92..b9e8f6e89c 100644
 --- a/tests/qtest/libqos/virtio.c
 +++ b/tests/qtest/libqos/virtio.c
-@@ -396,22 +396,43 @@ void qvirtqueue_set_avail_idx(QTestState *qts, QVirtioDevice *d,
-     qvirtio_writew(d, qts, vq->avail + 2, idx);
- }
- 
--void qvirtqueue_kick(QTestState *qts, QVirtioDevice *d, QVirtQueue *vq,
--                     uint32_t free_head)
-+/*
-+ * qvirtqueue_enqueue:
-+ * @free_head: head index of descriptor chain to enqueue
+@@ -219,6 +219,9 @@ uint8_t qvirtio_wait_status_byte_no_isr(QTestState *qts, QVirtioDevice *d,
+  * @timeout_us: How many microseconds to wait before failing
+  *
+  * This function waits for the next completed request on the used ring.
 + *
-+ * Add the descriptor chain at @free_head to the virtqueue's available
-+ * ring, making it visible to the device, but do not notify the device
-+ * about it yet (see qvirtqueue_notify()). This allows simultaneously
-+ * scheduling multiple requests to the device within one single notification.
-+ */
-+void qvirtqueue_enqueue(QTestState *qts, QVirtioDevice *d, QVirtQueue *vq,
-+                        uint32_t free_head)
- {
-     /* vq->avail->idx */
-     uint16_t idx = qvirtio_readw(d, qts, vq->avail + 2);
--    /* vq->used->flags */
--    uint16_t flags;
--    /* vq->used->avail_event */
--    uint16_t avail_event;
- 
-     /* vq->avail->ring[idx % vq->size] */
-     qvirtio_writew(d, qts, vq->avail + 4 + (2 * (idx % vq->size)), free_head);
- 
-     qvirtqueue_set_avail_idx(qts, d, vq, idx + 1);
-+}
- 
--    /* Must read after idx is updated */
-+/*
-+ * qvirtqueue_notify:
-+ *
-+ * Tell the device about pending requests that were already enqueued on this
-+ * virtqueue (see qvirtqueue_enqueue()).
-+ */
-+void qvirtqueue_notify(QTestState *qts, QVirtioDevice *d, QVirtQueue *vq)
-+{
-+    /* vq->avail->idx of the last enqueued element */
-+    uint16_t idx = qvirtio_readw(d, qts, vq->avail + 2) - 1;
-+    /* vq->used->flags */
-+    uint16_t flags;
-+    /* vq->used->avail_event */
-+    uint16_t avail_event;
-+
-+    /* Must read after avail idx was updated (e.g. by qvirtqueue_enqueue()) */
-     flags = qvirtio_readw(d, qts, vq->used);
-     avail_event = qvirtio_readw(d, qts, vq->used + 4 +
-                                 sizeof(struct vring_used_elem) * vq->size);
-@@ -423,6 +444,13 @@ void qvirtqueue_kick(QTestState *qts, QVirtioDevice *d, QVirtQueue *vq,
++ * Unlike qvirtqueue_wait_next_used(), this function is not order-agnostic,
++ * instead it assumes the next element to match the expected passed @desc_idx.
+  */
+ void qvirtio_wait_used_elem(QTestState *qts, QVirtioDevice *d,
+                             QVirtQueue *vq,
+@@ -241,6 +244,34 @@ void qvirtio_wait_used_elem(QTestState *qts, QVirtioDevice *d,
      }
  }
  
-+void qvirtqueue_kick(QTestState *qts, QVirtioDevice *d, QVirtQueue *vq,
-+                     uint32_t free_head)
++/*
++ * qvirtqueue_wait_next_used:
++ * @desc_idx: A pointer that is filled with the vq->desc[] index of the
++ *            consumed element, may be NULL
++ * @len: A pointer that is filled with the length written into the
++ *       buffer (may be NULL)
++ * @timeout_us: How many microseconds to wait before failing
++ *
++ * Wait until the device makes at least one element available in the
++ * virtqueue's used ring, and consume it, no matter to which request it
++ * belongs to.
++ *
++ * This is the order-agnostic counterpart of qvirtio_wait_used_elem().
++ */
++void qvirtqueue_wait_next_used(QTestState *qts, QVirtQueue *vq,
++                               uint32_t *desc_idx, uint32_t *len,
++                               gint64 timeout_us)
 +{
-+    qvirtqueue_enqueue(qts, d, vq, free_head);
-+    qvirtqueue_notify(qts, d, vq);
++    gint64 start_time = g_get_monotonic_time();
++
++    for (;;) {
++        if (qvirtqueue_get_buf(qts, vq, desc_idx, len)) {
++            return;
++        }
++        g_assert(g_get_monotonic_time() - start_time <= timeout_us);
++    }
 +}
 +
- /*
-  * qvirtqueue_get_buf:
-  * @desc_idx: A pointer that is filled with the vq->desc[] index, may be NULL
+ void qvirtio_wait_config_isr(QVirtioDevice *d, gint64 timeout_us)
+ {
+     d->bus->wait_config_isr_status(d, timeout_us);
 diff --git a/tests/qtest/libqos/virtio.h b/tests/qtest/libqos/virtio.h
-index f17be0b9b6..2299a86802 100644
+index 2299a86802..89bc2fbed5 100644
 --- a/tests/qtest/libqos/virtio.h
 +++ b/tests/qtest/libqos/virtio.h
-@@ -145,6 +145,9 @@ uint32_t qvirtqueue_add_indirect(QTestState *qts, QVirtQueue *vq,
-                                  QVRingIndirectDesc *indirect);
- void qvirtqueue_set_avail_idx(QTestState *qts, QVirtioDevice *d,
-                               QVirtQueue *vq, uint16_t idx);
-+void qvirtqueue_enqueue(QTestState *qts, QVirtioDevice *d, QVirtQueue *vq,
-+                        uint32_t free_head);
-+void qvirtqueue_notify(QTestState *qts, QVirtioDevice *d, QVirtQueue *vq);
- void qvirtqueue_kick(QTestState *qts, QVirtioDevice *d, QVirtQueue *vq,
-                      uint32_t free_head);
- bool qvirtqueue_get_buf(QTestState *qts, QVirtQueue *vq, uint32_t *desc_idx,
+@@ -125,6 +125,9 @@ void qvirtio_wait_used_elem(QTestState *qts, QVirtioDevice *d,
+                             uint32_t desc_idx,
+                             uint32_t *len,
+                             gint64 timeout_us);
++void qvirtqueue_wait_next_used(QTestState *qts, QVirtQueue *vq,
++                               uint32_t *desc_idx, uint32_t *len,
++                               gint64 timeout_us);
+ void qvirtio_wait_config_isr(QVirtioDevice *d, gint64 timeout_us);
+ QVirtQueue *qvirtqueue_setup(QVirtioDevice *d,
+                              QGuestAllocator *alloc, uint16_t index);
 -- 
 2.47.3
 
