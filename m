@@ -1,51 +1,53 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 216D2606A696
-	for <qemu-devel@archiver.kernel.org>; Mon, 28 Dec 2026 22:49:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 046D8606A31F
+	for <qemu-devel@archiver.kernel.org>; Mon, 28 Dec 2026 23:31:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=oP7aoURJ
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=j/zKo4h8
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiJWr-0004GR-0z; Mon, 28 Dec 2026 17:49:21 -0500
+	id 1xiKB6-0003jA-TO; Mon, 28 Dec 2026 18:30:57 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiJWp-0004Fz-II
- for qemu-devel@nongnu.org; Mon, 28 Dec 2026 17:49:19 -0500
-Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>)
+ id 1xiKAz-0003ig-Ue; Mon, 28 Dec 2026 18:30:52 -0500
+Received: from msg-4.mailo.com ([213.182.54.15] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiJWn-00017K-Qw
- for qemu-devel@nongnu.org; Mon, 28 Dec 2026 17:49:19 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>)
+ id 1xiKAx-0001sx-F1; Mon, 28 Dec 2026 18:30:49 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798498156; bh=7WPNiYdP9t295/8q8ub3o8vtRVRBnYV66ZNh1DQ0wuk=;
- h=X-EA-Auth:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
- References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=oP7aoURJHHFnFszHFbZcjiKojccWzlRDFR5BJTIbbeftNy5rDfpk5j9++SfhWh70o
- LppzJLKlVqvkf5fLv7B+BdNEZVaj738D4UJ9x8R4/JUmEMh1q5oGjjQng5taf7px2n
- oFgis3xTGWLFNJQb4rgKTto06uaplDwNadciVVtU=
-Received: by be1-5.in.mailobj.net [192.168.91.15] with ESMTP
+ t=1798500643; bh=ZBTG2bkUNAH0G7VfQSZynCIls+gVLxD30y5nTVmGzrY=;
+ h=X-EA-Auth:Message-ID:Date:MIME-Version:Subject:To:Cc:References:
+ From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+ b=j/zKo4h8j4oJQ6zsNVkHMqLel34iHrcha7nHA0rUA0eQLNKorD6/VZhq0O8R0npdu
+ Ep4OMRL4od8ioUOdBJm/+4dfUmulQ7kIc0wBk7HPrfQBHYMYyHgLJ+39G/VdLp1kFN
+ gHTBh+4mMTexXKU0QIkgZrd+Ob4uJSyTPF/ngD1k=
+Received: by be1-3.in.mailobj.net [192.168.91.13] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Mon, 28 Dec 2026 23:49:16 +0100 (CET)
-X-EA-Auth: jDXi/1xXDeKEKYwz28Qjqc/x+YP9Z0RyumVo/P2FLqrs6L2SnM1eNznhsN+YoYpYl7TaQFApnvUeAnO3VFWXY9Q5PL9CJMAQ
-From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
-To: qemu-devel@nongnu.org
-Cc: "Edgar E . Iglesias" <edgar.iglesias@amd.com>,
- "Edgar E. Iglesias" <edgar.iglesias@gmail.com>,
- Luc Michel <luc.michel@amd.com>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-Subject: [PATCH v3 4/6] target/microblaze: Use TRANS() macro for typeB
- load/store opcodes
-Date: Mon, 28 Dec 2026 23:48:55 +0100
-Message-ID: <20261228224857.9572-5-philmd@mailo.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261228224857.9572-1-philmd@mailo.com>
-References: <20261228224857.9572-1-philmd@mailo.com>
+ Tue, 29 Dec 2026 00:30:43 +0100 (CET)
+X-EA-Auth: NsRjAlOA8rMWAth4EIl+q3P6AB2ZVnELXuu9WyoqTrlaxKZQhc26oEhfzmt70rtN6HgTCtvlWsC1XLkM6tyLmRfIaFIEJNvs
+Message-ID: <55704bad-36a5-4502-8332-b04d99995f08@mailo.com>
+Date: Tue, 29 Dec 2026 00:30:42 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/4] accel/tcg: Yield round-robin execution when
+ another vCPU wakes
+Content-Language: en-US
+To: Richard Henderson <richard.henderson@linaro.org>, qemu-devel@nongnu.org
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Ashish Anand
+ <ashish.a6@samsung.com>, Peter Maydell <peter.maydell@linaro.org>,
+ qemu-arm@nongnu.org, =?UTF-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
+References: <20261119225514.4080-1-philmd@oss.qualcomm.com>
+ <20261119225514.4080-2-philmd@oss.qualcomm.com>
+ <7cca3a47-5a9d-429e-8049-004a8f258d00@linaro.org>
+From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@mailo.com>
+In-Reply-To: <7cca3a47-5a9d-429e-8049-004a8f258d00@linaro.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.12; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.15; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -65,157 +67,79 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+On 20/11/26 20:38, Richard Henderson wrote:
+> On 11/19/26 14:55, Philippe Mathieu-Daudé wrote:
+>> An interrupt or inline run_on_cpu callback can wake another CPU
+>> that shares the sender's host thread. End the current slice in
+>> both paths so the target can run promptly.
+> 
+> Why?
 
-Introduce the TRANS() macro and the trans_ld_typeb() /
-trans_st_typeb() helpers to remove duplicated code.
-No functional change intended.
+The woken vCPU otherwise waits until the current one stops.
 
-Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
----
- target/microblaze/translate.c | 64 +++++++++++++++--------------------
- 1 file changed, 28 insertions(+), 36 deletions(-)
+IOW we want to promptly wake a sleeping vCPU (in our case WFI,
+waking up late; ending the slice makes it come sooner -- at the
+cost of an extra switch).
 
-diff --git a/target/microblaze/translate.c b/target/microblaze/translate.c
-index 0ce0e7186178..c54713040760 100644
---- a/target/microblaze/translate.c
-+++ b/target/microblaze/translate.c
-@@ -253,6 +253,14 @@ static bool do_typeb_val(DisasContext *dc, arg_typeb *arg, bool side_effects,
-     return true;
- }
- 
-+/*
-+ * Helpers for implementing sets of trans_* functions.
-+ * Defer the implementation of NAME to FUNC, with optional extra arguments.
-+ */
-+#define TRANS(NAME, FUNC, ...) \
-+    static bool trans_##NAME(DisasContext *ctx, arg_##NAME *a) \
-+    { return FUNC(ctx, a, __VA_ARGS__); }
-+
- #define DO_TYPEA(NAME, SE, FN) \
-     static bool trans_##NAME(DisasContext *dc, arg_typea *a) \
-     { return do_typea(dc, a, SE, FN); }
-@@ -737,6 +745,16 @@ static bool do_load(DisasContext *dc, int rd, TCGv_i32 addr, MemOp mop,
-     return true;
- }
- 
-+static bool trans_ld_typeb(DisasContext *dc, arg_typeb *arg, const MemOp mop)
-+{
-+    TCGv_i32 addr = compute_ldst_addr_typeb(dc, arg->ra, arg->imm);
-+    return do_load(dc, arg->rd, addr, mop, dc->mem_index);
-+}
-+
-+TRANS(lbui, trans_ld_typeb, MO_UB)
-+TRANS(lhui, trans_ld_typeb, MO_UW)
-+TRANS(lwi,  trans_ld_typeb, MO_UL)
-+
- static bool trans_lbu(DisasContext *dc, arg_typea *arg)
- {
-     TCGv_i32 addr = compute_ldst_addr_typea(dc, arg->ra, arg->rb);
-@@ -763,12 +781,6 @@ static bool trans_lbuea(DisasContext *dc, arg_typea *arg)
- #endif
- }
- 
--static bool trans_lbui(DisasContext *dc, arg_typeb *arg)
--{
--    TCGv_i32 addr = compute_ldst_addr_typeb(dc, arg->ra, arg->imm);
--    return do_load(dc, arg->rd, addr, MO_UB, dc->mem_index);
--}
--
- static bool trans_lhu(DisasContext *dc, arg_typea *arg)
- {
-     TCGv_i32 addr = compute_ldst_addr_typea(dc, arg->ra, arg->rb);
-@@ -797,12 +809,6 @@ static bool trans_lhuea(DisasContext *dc, arg_typea *arg)
- #endif
- }
- 
--static bool trans_lhui(DisasContext *dc, arg_typeb *arg)
--{
--    TCGv_i32 addr = compute_ldst_addr_typeb(dc, arg->ra, arg->imm);
--    return do_load(dc, arg->rd, addr, MO_UW, dc->mem_index);
--}
--
- static bool trans_lw(DisasContext *dc, arg_typea *arg)
- {
-     TCGv_i32 addr = compute_ldst_addr_typea(dc, arg->ra, arg->rb);
-@@ -831,12 +837,6 @@ static bool trans_lwea(DisasContext *dc, arg_typea *arg)
- #endif
- }
- 
--static bool trans_lwi(DisasContext *dc, arg_typeb *arg)
--{
--    TCGv_i32 addr = compute_ldst_addr_typeb(dc, arg->ra, arg->imm);
--    return do_load(dc, arg->rd, addr, MO_UL, dc->mem_index);
--}
--
- static bool trans_lwx(DisasContext *dc, arg_typea *arg)
- {
-     TCGv_i32 addr = compute_ldst_addr_typea(dc, arg->ra, arg->rb);
-@@ -891,6 +891,16 @@ static bool do_store(DisasContext *dc, int rd, TCGv_i32 addr, MemOp mop,
-     return true;
- }
- 
-+static bool trans_st_typeb(DisasContext *dc, arg_typeb *arg, const MemOp mop)
-+{
-+    TCGv_i32 addr = compute_ldst_addr_typeb(dc, arg->ra, arg->imm);
-+    return do_store(dc, arg->rd, addr, mop, dc->mem_index);
-+}
-+
-+TRANS(sbi,  trans_st_typeb, MO_UB)
-+TRANS(shi,  trans_st_typeb, MO_UW)
-+TRANS(swi,  trans_st_typeb, MO_UL)
-+
- static bool trans_sb(DisasContext *dc, arg_typea *arg)
- {
-     TCGv_i32 addr = compute_ldst_addr_typea(dc, arg->ra, arg->rb);
-@@ -917,12 +927,6 @@ static bool trans_sbea(DisasContext *dc, arg_typea *arg)
- #endif
- }
- 
--static bool trans_sbi(DisasContext *dc, arg_typeb *arg)
--{
--    TCGv_i32 addr = compute_ldst_addr_typeb(dc, arg->ra, arg->imm);
--    return do_store(dc, arg->rd, addr, MO_UB, dc->mem_index);
--}
--
- static bool trans_sh(DisasContext *dc, arg_typea *arg)
- {
-     TCGv_i32 addr = compute_ldst_addr_typea(dc, arg->ra, arg->rb);
-@@ -951,12 +955,6 @@ static bool trans_shea(DisasContext *dc, arg_typea *arg)
- #endif
- }
- 
--static bool trans_shi(DisasContext *dc, arg_typeb *arg)
--{
--    TCGv_i32 addr = compute_ldst_addr_typeb(dc, arg->ra, arg->imm);
--    return do_store(dc, arg->rd, addr, MO_UW, dc->mem_index);
--}
--
- static bool trans_sw(DisasContext *dc, arg_typea *arg)
- {
-     TCGv_i32 addr = compute_ldst_addr_typea(dc, arg->ra, arg->rb);
-@@ -985,12 +983,6 @@ static bool trans_swea(DisasContext *dc, arg_typea *arg)
- #endif
- }
- 
--static bool trans_swi(DisasContext *dc, arg_typeb *arg)
--{
--    TCGv_i32 addr = compute_ldst_addr_typeb(dc, arg->ra, arg->imm);
--    return do_store(dc, arg->rd, addr, MO_UL, dc->mem_index);
--}
--
- static bool trans_swx(DisasContext *dc, arg_typea *arg)
- {
-     TCGv_i32 addr = compute_ldst_addr_typea(dc, arg->ra, arg->rb);
--- 
-2.55.0
+Without icount, that can take until the 100 ms round-robin timer.
+
+> Isn't this going to interfere with icount/replay?
+
+Replay shouldn't be affected, as it refuses more than one CPU,
+and this code only acts when one vCPU wakes another, so never
+triggerred.
+
+With icount, instructions are still counted exactly, but slices
+end earlier, so multi-CPU guests interleave differently than before
+(which isn't garanteed by HW anyway). That means comparing instruction
+traces generated before this change will differ, but we do not offer
+such stability AFAICT (not documented nor explicit).
+
+> r~
+> 
+>>
+>> Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+>> ---
+>>   accel/tcg/tcg-accel-ops.c | 3 +++
+>>   cpu-common.c              | 3 +++
+>>   2 files changed, 6 insertions(+)
+>>
+>> diff --git a/accel/tcg/tcg-accel-ops.c b/accel/tcg/tcg-accel-ops.c
+>> index 61e0051b53be..ec4e3577ead1 100644
+>> --- a/accel/tcg/tcg-accel-ops.c
+>> +++ b/accel/tcg/tcg-accel-ops.c
+>> @@ -107,6 +107,9 @@ void tcg_handle_interrupt(CPUState *cpu, int mask)
+>>           qemu_cpu_kick(cpu);
+>>       } else {
+>>           qatomic_set(&cpu->neg.icount_decr.u16.high, -1);
+>> +        if (current_cpu && current_cpu != cpu) {
+>> +            cpu_exit(current_cpu);
+>> +        }
+>>       }
+>>   }
+>> diff --git a/cpu-common.c b/cpu-common.c
+>> index adb76b3a786c..d518d1f40e81 100644
+>> --- a/cpu-common.c
+>> +++ b/cpu-common.c
+>> @@ -148,6 +148,9 @@ void do_run_on_cpu(CPUState *cpu, run_on_cpu_func 
+>> func, run_on_cpu_data data,
+>>       if (qemu_cpu_is_self(cpu)) {
+>>           func(cpu, data);
+>> +        if (current_cpu && current_cpu != cpu) {
+>> +            cpu_exit(current_cpu);
+>> +        }
+>>           return;
+>>       }
+> 
+> 
 
 
 
