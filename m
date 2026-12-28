@@ -1,42 +1,47 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D13F606A699
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15E1B606A698
 	for <qemu-devel@archiver.kernel.org>; Mon, 28 Dec 2026 22:49:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=fUAv+9rf
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=XfKNSH60
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiJWo-0004Ff-Lm; Mon, 28 Dec 2026 17:49:18 -0500
+	id 1xiJWi-0004F7-Ug; Mon, 28 Dec 2026 17:49:12 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiJWm-0004FS-W8
- for qemu-devel@nongnu.org; Mon, 28 Dec 2026 17:49:17 -0500
-Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiJWh-0004Ej-F2
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 17:49:11 -0500
+Received: from msg-4.mailo.com ([213.182.54.15] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiJWk-0000kI-MW
- for qemu-devel@nongnu.org; Mon, 28 Dec 2026 17:49:16 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiJWf-0000Na-NM
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 17:49:11 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798498152; bh=CODkAvsHZahXL/k5xOVe/Sleli4/3jHitU5V3DpAJ58=;
+ t=1798498148; bh=uv9hGSI4QmCuaAxZ4wIpUArNS59HA+yvXSjIq/NnlOU=;
  h=X-EA-Auth:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=fUAv+9rffn5Mf9gOy9aBHY9KgCW7LMrztaAjfE9HEiLKYbQPxnJxFQrwkDn7MNElD
- heOxNKOlZHEXEY5iFMb4Yw/4MahlpVhcDCdEHFjOphvzAD9ZvKzvyXnzvXNdttAA7a
- SeLOJf6MW0S7FMcu+yrpnuIQj9xH7xLen6i2F88I=
-Received: by be1-6.in.mailobj.net [192.168.91.16] with ESMTP
+ b=XfKNSH60S8ai3sxj8RKBSTmvdAREuyu2mw1u3QEIoZDqn5afIJZ8V9KkbSlRPSKUX
+ YqvLzQiSSvRQZoJ59maAX85jfpEulF1p92k4bYT4U3vN6IPf6XJ7Emrb01ynkSvM3Z
+ LiG3BP3y1c/QufEg/t7VvRbwiqAaPxM4CUSz5Ojs=
+Received: by be1-5.in.mailobj.net [192.168.91.15] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Mon, 28 Dec 2026 23:49:12 +0100 (CET)
-X-EA-Auth: e9aT0LmNLcDLoTrMs7U2oTw7Ff469OnmjthTFNZNmhO3PZ/UQGNMvF+jouRe36JdRoFa63SFtEYRcIw2//r+rGL7U7PxUfUk
+ Mon, 28 Dec 2026 23:49:08 +0100 (CET)
+X-EA-Auth: kSziJDuBUk0iG+sJBOiROLsbJAkDlmYCN8/mmdEFMeYuhKR7ftrnIeX1b2dkrHkkJpJrYDJautEp1zpQcjOamQ/fBWYM6/YA
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
 Cc: "Edgar E . Iglesias" <edgar.iglesias@amd.com>,
  "Edgar E. Iglesias" <edgar.iglesias@gmail.com>,
  Luc Michel <luc.michel@amd.com>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-Subject: [PATCH v3 3/6] target/microblaze: Pass reversed accesses as MO_BSWAP
-Date: Mon, 28 Dec 2026 23:48:54 +0100
-Message-ID: <20261228224857.9572-4-philmd@mailo.com>
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Paolo Bonzini <pbonzini@redhat.com>,
+ =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
+ =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
+Subject: [PATCH v3 2/6] tests/tcg/microblaze: Check reversed halfword loads
+Date: Mon, 28 Dec 2026 23:48:53 +0100
+Message-ID: <20261228224857.9572-3-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261228224857.9572-1-philmd@mailo.com>
 References: <20261228224857.9572-1-philmd@mailo.com>
@@ -44,7 +49,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.11; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.15; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -73,242 +78,127 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 
-do_load() and do_store() took a @rev boolean only to toggle
-MO_BSWAP. Let callers set MO_BSWAP in the MemOp instead, and
-XOR it with the target endianness. TCG ignores MO_BSWAP on
-byte accesses. No functional change intended.
+Add the MicroBlaze linux-user TCG test setup, for both
+endiannesses. Check that LHUR returns the swapped halfword
+and does not modify its address register.
 
+AI-used-for: tests
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- target/microblaze/translate.c | 90 ++++++++++++++---------------------
- 1 file changed, 36 insertions(+), 54 deletions(-)
+ MAINTAINERS                         |  1 +
+ meson_options.txt                   |  8 ++++++++
+ tests/tcg/meson.build               |  1 +
+ tests/tcg/microblaze/meson.build    | 18 ++++++++++++++++
+ tests/tcg/microblaze/reverse-load.S | 32 +++++++++++++++++++++++++++++
+ 5 files changed, 60 insertions(+)
+ create mode 100644 tests/tcg/microblaze/meson.build
+ create mode 100644 tests/tcg/microblaze/reverse-load.S
 
-diff --git a/target/microblaze/translate.c b/target/microblaze/translate.c
-index 5f396349b24a..0ce0e7186178 100644
---- a/target/microblaze/translate.c
-+++ b/target/microblaze/translate.c
-@@ -704,30 +704,21 @@ static inline MemOp mo_endian(DisasContext *dc)
- }
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 0215b232c581..f11ff708792c 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -317,6 +317,7 @@ F: hw/microblaze/
+ F: disas/microblaze.c
+ F: tests/docker/dockerfiles/debian-microblaze-cross.d/build-toolchain.sh
+ F: tests/functional/microblaze/
++F: tests/tcg/microblaze/
  
- static bool do_load(DisasContext *dc, int rd, TCGv_i32 addr, MemOp mop,
--                    int mem_index, bool rev)
-+                    int mem_index)
- {
-     MemOp size = mop & MO_SIZE;
- 
--    mop |= mo_endian(dc);
-+    /* Reverse instructions also reverse the address within the word. */
-+    if ((mop & MO_BSWAP) && size < MO_32) {
-+        TCGv_i32 new_addr = tcg_temp_new_i32();
- 
--    /*
--     * When doing reverse accesses we need to do two things.
--     *
--     * 1. Reverse the address wrt endianness.
--     * 2. Byteswap the data lanes on the way back into the CPU core.
--     */
--    if (rev) {
--        if (size > MO_8) {
--            mop ^= MO_BSWAP;
--        }
--        if (size < MO_32) {
--            TCGv_i32 new_addr = tcg_temp_new_i32();
--
--            tcg_gen_xori_i32(new_addr, addr, 3 - size);
--            addr = new_addr;
--        }
-+        tcg_gen_xori_i32(new_addr, addr, 3 - size);
-+        addr = new_addr;
-     }
- 
-+    /* Convert instruction-relative reversal to host-relative byte order. */
-+    mop ^= mo_endian(dc);
+ MIPS TCG CPUs
+ M: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+diff --git a/meson_options.txt b/meson_options.txt
+index ada233473eab..59ef47ffa18c 100644
+--- a/meson_options.txt
++++ b/meson_options.txt
+@@ -433,6 +433,14 @@ option('tcg_tests_cross_cc_m68k', type: 'string',
+        description: 'cc for m68k tcg tests')
+ option('tcg_tests_cross_cflags_m68k', type: 'string',
+        description: 'cflags for m68k tcg tests')
++option('tcg_tests_cross_cc_microblaze', type: 'string',
++       description: 'cc for microblaze tcg tests')
++option('tcg_tests_cross_cflags_microblaze', type: 'string',
++       description: 'cflags for microblaze tcg tests')
++option('tcg_tests_cross_cc_microblazeel', type: 'string',
++       description: 'cc for microblazeel tcg tests')
++option('tcg_tests_cross_cflags_microblazeel', type: 'string',
++       description: 'cflags for microblazeel tcg tests')
+ option('tcg_tests_cross_cc_mips', type: 'string',
+        description: 'cc for mips tcg tests')
+ option('tcg_tests_cross_cflags_mips', type: 'string',
+diff --git a/tests/tcg/meson.build b/tests/tcg/meson.build
+index 01c0aaf96857..befd2fed29c9 100644
+--- a/tests/tcg/meson.build
++++ b/tests/tcg/meson.build
+@@ -175,6 +175,7 @@ subdir('hppa')
+ subdir('i386')
+ subdir('loongarch64')
+ subdir('m68k')
++subdir('microblaze')
+ subdir('mips')
+ subdir('mipsel')
+ subdir('mips64')
+diff --git a/tests/tcg/microblaze/meson.build b/tests/tcg/microblaze/meson.build
+new file mode 100644
+index 000000000000..14e16cecb55d
+--- /dev/null
++++ b/tests/tcg/microblaze/meson.build
+@@ -0,0 +1,18 @@
++# SPDX-License-Identifier: GPL-2.0-or-later
 +
-     /*
-      * For system mode, enforce alignment if the cpu configuration
-      * requires it.  For user-mode, the Linux kernel will have fixed up
-@@ -749,13 +740,13 @@ static bool do_load(DisasContext *dc, int rd, TCGv_i32 addr, MemOp mop,
- static bool trans_lbu(DisasContext *dc, arg_typea *arg)
- {
-     TCGv_i32 addr = compute_ldst_addr_typea(dc, arg->ra, arg->rb);
--    return do_load(dc, arg->rd, addr, MO_UB, dc->mem_index, false);
-+    return do_load(dc, arg->rd, addr, MO_UB, dc->mem_index);
- }
- 
- static bool trans_lbur(DisasContext *dc, arg_typea *arg)
- {
-     TCGv_i32 addr = compute_ldst_addr_typea(dc, arg->ra, arg->rb);
--    return do_load(dc, arg->rd, addr, MO_UB, dc->mem_index, true);
-+    return do_load(dc, arg->rd, addr, MO_UB | MO_BSWAP, dc->mem_index);
- }
- 
- static bool trans_lbuea(DisasContext *dc, arg_typea *arg)
-@@ -775,19 +766,19 @@ static bool trans_lbuea(DisasContext *dc, arg_typea *arg)
- static bool trans_lbui(DisasContext *dc, arg_typeb *arg)
- {
-     TCGv_i32 addr = compute_ldst_addr_typeb(dc, arg->ra, arg->imm);
--    return do_load(dc, arg->rd, addr, MO_UB, dc->mem_index, false);
-+    return do_load(dc, arg->rd, addr, MO_UB, dc->mem_index);
- }
- 
- static bool trans_lhu(DisasContext *dc, arg_typea *arg)
- {
-     TCGv_i32 addr = compute_ldst_addr_typea(dc, arg->ra, arg->rb);
--    return do_load(dc, arg->rd, addr, MO_UW, dc->mem_index, false);
-+    return do_load(dc, arg->rd, addr, MO_UW, dc->mem_index);
- }
- 
- static bool trans_lhur(DisasContext *dc, arg_typea *arg)
- {
-     TCGv_i32 addr = compute_ldst_addr_typea(dc, arg->ra, arg->rb);
--    return do_load(dc, arg->rd, addr, MO_UW, dc->mem_index, true);
-+    return do_load(dc, arg->rd, addr, MO_UW | MO_BSWAP, dc->mem_index);
- }
- 
- static bool trans_lhuea(DisasContext *dc, arg_typea *arg)
-@@ -809,19 +800,19 @@ static bool trans_lhuea(DisasContext *dc, arg_typea *arg)
- static bool trans_lhui(DisasContext *dc, arg_typeb *arg)
- {
-     TCGv_i32 addr = compute_ldst_addr_typeb(dc, arg->ra, arg->imm);
--    return do_load(dc, arg->rd, addr, MO_UW, dc->mem_index, false);
-+    return do_load(dc, arg->rd, addr, MO_UW, dc->mem_index);
- }
- 
- static bool trans_lw(DisasContext *dc, arg_typea *arg)
- {
-     TCGv_i32 addr = compute_ldst_addr_typea(dc, arg->ra, arg->rb);
--    return do_load(dc, arg->rd, addr, MO_UL, dc->mem_index, false);
-+    return do_load(dc, arg->rd, addr, MO_UL, dc->mem_index);
- }
- 
- static bool trans_lwr(DisasContext *dc, arg_typea *arg)
- {
-     TCGv_i32 addr = compute_ldst_addr_typea(dc, arg->ra, arg->rb);
--    return do_load(dc, arg->rd, addr, MO_UL, dc->mem_index, true);
-+    return do_load(dc, arg->rd, addr, MO_UL | MO_BSWAP, dc->mem_index);
- }
- 
- static bool trans_lwea(DisasContext *dc, arg_typea *arg)
-@@ -843,7 +834,7 @@ static bool trans_lwea(DisasContext *dc, arg_typea *arg)
- static bool trans_lwi(DisasContext *dc, arg_typeb *arg)
- {
-     TCGv_i32 addr = compute_ldst_addr_typeb(dc, arg->ra, arg->imm);
--    return do_load(dc, arg->rd, addr, MO_UL, dc->mem_index, false);
-+    return do_load(dc, arg->rd, addr, MO_UL, dc->mem_index);
- }
- 
- static bool trans_lwx(DisasContext *dc, arg_typea *arg)
-@@ -867,30 +858,21 @@ static bool trans_lwx(DisasContext *dc, arg_typea *arg)
- }
- 
- static bool do_store(DisasContext *dc, int rd, TCGv_i32 addr, MemOp mop,
--                     int mem_index, bool rev)
-+                     int mem_index)
- {
-     MemOp size = mop & MO_SIZE;
- 
--    mop |= mo_endian(dc);
-+    /* Reverse instructions also reverse the address within the word. */
-+    if ((mop & MO_BSWAP) && size < MO_32) {
-+        TCGv_i32 new_addr = tcg_temp_new_i32();
- 
--    /*
--     * When doing reverse accesses we need to do two things.
--     *
--     * 1. Reverse the address wrt endianness.
--     * 2. Byteswap the data lanes on the way back into the CPU core.
--     */
--    if (rev) {
--        if (size > MO_8) {
--            mop ^= MO_BSWAP;
--        }
--        if (size < MO_32) {
--            TCGv_i32 new_addr = tcg_temp_new_i32();
--
--            tcg_gen_xori_i32(new_addr, addr, 3 - size);
--            addr = new_addr;
--        }
-+        tcg_gen_xori_i32(new_addr, addr, 3 - size);
-+        addr = new_addr;
-     }
- 
-+    /* Convert instruction-relative reversal to host-relative byte order. */
-+    mop ^= mo_endian(dc);
++foreach endian, arch : {'big': 'microblaze', 'little': 'microblazeel'}
++  if 'qemu-' + arch in emulators
++    tcg_tests += {
++      arch + '-linux-user': {
++        'cc': 'microblaze-linux-musl-gcc',
++        'cc_alt': [arch + '-linux-gnu-gcc'],
++        'folder': 'microblaze',
++        'gdb_arch': 'microblaze',
++        'qemu': emulators['qemu-' + arch],
++        'tests': [{
++          'reverse-load.S': {'cflags': ['-nostdlib', '-m' + endian + '-endian']},
++        }],
++      },
++    }
++  endif
++endforeach
+diff --git a/tests/tcg/microblaze/reverse-load.S b/tests/tcg/microblaze/reverse-load.S
+new file mode 100644
+index 000000000000..3af06c5145ca
+--- /dev/null
++++ b/tests/tcg/microblaze/reverse-load.S
+@@ -0,0 +1,32 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
 +
-     /*
-      * For system mode, enforce alignment if the cpu configuration
-      * requires it.  For user-mode, the Linux kernel will have fixed up
-@@ -912,13 +894,13 @@ static bool do_store(DisasContext *dc, int rd, TCGv_i32 addr, MemOp mop,
- static bool trans_sb(DisasContext *dc, arg_typea *arg)
- {
-     TCGv_i32 addr = compute_ldst_addr_typea(dc, arg->ra, arg->rb);
--    return do_store(dc, arg->rd, addr, MO_UB, dc->mem_index, false);
-+    return do_store(dc, arg->rd, addr, MO_UB, dc->mem_index);
- }
- 
- static bool trans_sbr(DisasContext *dc, arg_typea *arg)
- {
-     TCGv_i32 addr = compute_ldst_addr_typea(dc, arg->ra, arg->rb);
--    return do_store(dc, arg->rd, addr, MO_UB, dc->mem_index, true);
-+    return do_store(dc, arg->rd, addr, MO_UB | MO_BSWAP, dc->mem_index);
- }
- 
- static bool trans_sbea(DisasContext *dc, arg_typea *arg)
-@@ -938,19 +920,19 @@ static bool trans_sbea(DisasContext *dc, arg_typea *arg)
- static bool trans_sbi(DisasContext *dc, arg_typeb *arg)
- {
-     TCGv_i32 addr = compute_ldst_addr_typeb(dc, arg->ra, arg->imm);
--    return do_store(dc, arg->rd, addr, MO_UB, dc->mem_index, false);
-+    return do_store(dc, arg->rd, addr, MO_UB, dc->mem_index);
- }
- 
- static bool trans_sh(DisasContext *dc, arg_typea *arg)
- {
-     TCGv_i32 addr = compute_ldst_addr_typea(dc, arg->ra, arg->rb);
--    return do_store(dc, arg->rd, addr, MO_UW, dc->mem_index, false);
-+    return do_store(dc, arg->rd, addr, MO_UW, dc->mem_index);
- }
- 
- static bool trans_shr(DisasContext *dc, arg_typea *arg)
- {
-     TCGv_i32 addr = compute_ldst_addr_typea(dc, arg->ra, arg->rb);
--    return do_store(dc, arg->rd, addr, MO_UW, dc->mem_index, true);
-+    return do_store(dc, arg->rd, addr, MO_UW | MO_BSWAP, dc->mem_index);
- }
- 
- static bool trans_shea(DisasContext *dc, arg_typea *arg)
-@@ -972,19 +954,19 @@ static bool trans_shea(DisasContext *dc, arg_typea *arg)
- static bool trans_shi(DisasContext *dc, arg_typeb *arg)
- {
-     TCGv_i32 addr = compute_ldst_addr_typeb(dc, arg->ra, arg->imm);
--    return do_store(dc, arg->rd, addr, MO_UW, dc->mem_index, false);
-+    return do_store(dc, arg->rd, addr, MO_UW, dc->mem_index);
- }
- 
- static bool trans_sw(DisasContext *dc, arg_typea *arg)
- {
-     TCGv_i32 addr = compute_ldst_addr_typea(dc, arg->ra, arg->rb);
--    return do_store(dc, arg->rd, addr, MO_UL, dc->mem_index, false);
-+    return do_store(dc, arg->rd, addr, MO_UL, dc->mem_index);
- }
- 
- static bool trans_swr(DisasContext *dc, arg_typea *arg)
- {
-     TCGv_i32 addr = compute_ldst_addr_typea(dc, arg->ra, arg->rb);
--    return do_store(dc, arg->rd, addr, MO_UL, dc->mem_index, true);
-+    return do_store(dc, arg->rd, addr, MO_UL | MO_BSWAP, dc->mem_index);
- }
- 
- static bool trans_swea(DisasContext *dc, arg_typea *arg)
-@@ -1006,7 +988,7 @@ static bool trans_swea(DisasContext *dc, arg_typea *arg)
- static bool trans_swi(DisasContext *dc, arg_typeb *arg)
- {
-     TCGv_i32 addr = compute_ldst_addr_typeb(dc, arg->ra, arg->imm);
--    return do_store(dc, arg->rd, addr, MO_UL, dc->mem_index, false);
-+    return do_store(dc, arg->rd, addr, MO_UL, dc->mem_index);
- }
- 
- static bool trans_swx(DisasContext *dc, arg_typea *arg)
++    .text
++    .globl _start
++_start:
++    addik   r3, r0, data
++    addik   r4, r3, 0
++    addik   r5, r0, 1
++
++    /* The reversed load selects the other halfword without changing r3. */
++    lhur    r7, r3, r0
++    xor     r6, r3, r4
++    bnei    r6, exit
++    xori    r6, r7, 0x7856
++    bnei    r6, exit
++
++    /* Neither ordinary addressing mode should reverse the address. */
++    lhu     r7, r3, r0
++    xori    r6, r7, 0x1234
++    bnei    r6, exit
++    lhui    r7, r3, 0
++    xori    r6, r7, 0x1234
++    bnei    r6, exit
++    addik   r5, r0, 0
++exit:
++    addik   r12, r0, 1
++    brki    r14, 8
++
++    .section .rodata
++    .balign 4
++data:
++    .short  0x1234, 0x5678
 -- 
 2.55.0
 
