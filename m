@@ -1,50 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3129606A685
-	for <qemu-devel@archiver.kernel.org>; Mon, 28 Dec 2026 13:54:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B0E8606A31F
+	for <qemu-devel@archiver.kernel.org>; Mon, 28 Dec 2026 14:11:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=L4jfAuSQ
+	dkim=pass (1024-bit key, unprotected) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=mn1vh0bM
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiBBA-0006wM-R2; Mon, 28 Dec 2026 08:54:24 -0500
+	id 1xiBRh-0001WC-2M; Mon, 28 Dec 2026 09:11:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiBB7-0006w7-5Q
- for qemu-devel@nongnu.org; Mon, 28 Dec 2026 08:54:21 -0500
-Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiBRS-0001RR-Cz
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 09:11:16 -0500
+Received: from msg-4.mailo.com ([213.182.54.15] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiBB5-0002qF-Iy
- for qemu-devel@nongnu.org; Mon, 28 Dec 2026 08:54:20 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiBRO-0001UO-CA
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 09:11:12 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798466057; bh=S0+L3CmFX9Hz4QKxZsK7vPaJbdz3zj9UAynr1pwRGbI=;
- h=X-EA-Auth:Message-ID:Date:MIME-Version:Subject:From:To:Cc:
- References:In-Reply-To:Content-Type:Content-Transfer-Encoding;
- b=L4jfAuSQ8BxO9fwdZQo3DIgbbCNR7/V7gRQKA5IYMwiknZOMxxDmrn5y856wHwYWv
- M09fBJLPTZ4kFkgAASdCK4xO32qVNRY1vct3XTuX8CEWxrXLHpWz79w7ZeEhS52jGT
- qnQxhjoM1Xb53n/+2i9EX6tbuJK4CldhuiAcXdF8=
-Received: by be1-7.in.mailobj.net [192.168.91.17] with ESMTP
+ t=1798467065; bh=IpPCBwLsUN865umuTPgeiJKiDqovh4W9zp6DW1HwEnU=;
+ h=X-EA-Auth:Message-ID:Date:MIME-Version:Subject:To:Cc:References:
+ From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+ b=mn1vh0bMkon9J3rSh9bpljpNhF4coC4rI0DhuM4BpJG+kErev/gzEUOU2wl9Dj3Xd
+ ZtZnDC75OSKiIwNspPnHPDXrsvWJ4n7mvmf6IwvsDdLY9v9WyMalfiuFLadY87Uit1
+ sosj0609LY2981TD5WFRNCMJn3Z2oSRPAK1K45oc=
+Received: by be1-8.in.mailobj.net [192.168.91.18] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Mon, 28 Dec 2026 14:54:17 +0100 (CET)
-X-EA-Auth: YEV92ykbJYiU9EGmuHosaYe7ag83HFNI0cUAWJvHqDKqGieatjRtjeTirCRhswpTkYoLjxEfeUf1PQXLT/DWuTmJE5Jft+JW
-Message-ID: <ff10e421-9997-4848-beb9-061ad0ff9a4c@mailo.com>
-Date: Mon, 28 Dec 2026 14:54:16 +0100
+ Mon, 28 Dec 2026 15:11:04 +0100 (CET)
+X-EA-Auth: 0JCqzRh8b5PVbdUwYhYoE085WhJGQF0Uj0UdMQ8mR1piL0rSyODMPcgyfQPThF5WB9dx9lvgZrVgqep1UO5Y/8er+N4huWHv
+Message-ID: <f280239a-d9f6-427c-a467-e19a7a313160@mailo.com>
+Date: Mon, 28 Dec 2026 15:11:04 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] hw/pci-host/sabre: do not overwrite an active interrupt
- request
+Subject: Re: [PATCH 05/11] hw/hexagon: add the SAR2230P ADSP machine
 Content-Language: en-US
+To: Brian Cain <brian.cain@oss.qualcomm.com>, qemu-devel@nongnu.org
+Cc: Laurent Vivier <lvivier@redhat.com>, Laurent Vivier <laurent@vivier.eu>,
+ Helge Deller <deller@gmx.de>, Paolo Bonzini <pbonzini@redhat.com>,
+ Fabiano Rosas <farosas@suse.de>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+References: <20261225005615.1686630-1-brian.cain@oss.qualcomm.com>
+ <20261225005615.1686630-6-brian.cain@oss.qualcomm.com>
 From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@mailo.com>
-To: Brad Smith <brad@comstyle.com>, qemu-devel@nongnu.org
-Cc: Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>
-References: <azJV5_ddJrWT8ZA1@humpty.home.comstyle.com>
- <7ae6eca0-d4c2-48c4-84b3-e8b30c47b151@mailo.com>
-In-Reply-To: <7ae6eca0-d4c2-48c4-84b3-e8b30c47b151@mailo.com>
+In-Reply-To: <20261225005615.1686630-6-brian.cain@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=213.182.54.15; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -72,69 +74,55 @@ X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 28/12/26 14:52, Philippe Mathieu-DaudÃ© wrote:
-> On 28/12/26 13:28, Brad Smith wrote:
->> pci_sabre_set_irq() can overwrite irq_request for a PCI slot while an
->> earlier interrupt is still active. If the CPU has not taken the earlier
->> interrupt, the new request is lost, and clearing the earlier request is
->> ignored.
->>
->> Once the active request is cleared, sabre_check_irqs() delivers the
->> pending interrupt. Apply the active-request check already used by the
->> OBIO branch to PCI slot interrupts.
+On 25/12/26 01:56, Brian Cain wrote:
+> Add the LPASS ADSP of the SAR2230P, a 12-thread v81.  It has the TCSR,
+> the QDSP6SS public registers, RAM that reads as 1 where the firmware
+> polls the random number generator, and the memory that the firmware has
+> pools of.  The rest of the LPASS is unimplemented devices.
 > 
-> Per hw/sparc64/sparc64.c:55, "clearing the earlier request is ignored"
-> so the core drops a raise while busy, thus the overwrite loses the
-> request.
+> Add helpers to place the public registers, the core windows and the
+> random number generator RAM, which the ADSP machines share.  Add it to
+> the generic qtests, with a test of the public registers.
 > 
-> Per 805-0087.pdf referenced in this file header, Section 11.8.3, the
-> I/O must not send another interrupt while the vector register is busy,
-> so holding the new request matches the hardware.
-> 
-> Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+> Signed-off-by: Brian Cain <brian.cain@oss.qualcomm.com>
+> ---
+>   include/hw/hexagon/hexagon.h               |   1 +
+>   include/hw/hexagon/qcom_dsp.h              |  35 +++++++
+>   hw/hexagon/machine_cfg_sar2230p_adsp.h.inc |  47 +++++++++
+>   hw/hexagon/qcom_dsp.c                      |  42 ++++++++
+>   hw/hexagon/sar2230p_adsp.c                 | 107 +++++++++++++++++++++
+>   tests/qtest/l2vic-test.c                   |   2 +
+>   tests/qtest/qcom-dsp-test.c                |  86 +++++++++++++++++
+>   tests/qtest/qct-qtimer-test.c              |   2 +
+>   hw/hexagon/Kconfig                         |   7 ++
+>   hw/hexagon/meson.build                     |   1 +
+>   10 files changed, 330 insertions(+)
+>   create mode 100644 hw/hexagon/machine_cfg_sar2230p_adsp.h.inc
+>   create mode 100644 hw/hexagon/sar2230p_adsp.c
 
-Since guest can hang:
 
-Cc: qemu-stable@nongnu.org
+> diff --git a/hw/hexagon/Kconfig b/hw/hexagon/Kconfig
+> index 46b573e7674..30d0314981a 100644
+> --- a/hw/hexagon/Kconfig
+> +++ b/hw/hexagon/Kconfig
+> @@ -56,6 +56,13 @@ config HEX_SA8797P_NSP0
+>       depends on HEX_DSP && FDT
+>       select HEX_QCOM_DSP
+>   
+> +config HEX_SAR2230P_ADSP
+> +    bool
+> +    default y
+> +    depends on HEX_DSP && FDT
 
-> 
-> Rewording the 2nd chapter:
-> 
->      Hold the new request while irq_request is active, as the
->      OBIO branch does. Once the active request is cleared,
->      sabre_check_irqs() delivers the held interrupt, since
->      pci_irq_in keeps the line level.
-> 
->> Commit 9625036d14bd ("sparc64: fix loosing interrupts") added this check
->> for OBIO only.
->>
->> Fixes: 9625036d14 ("sparc64: fix loosing interrupts")
->> Signed-off-by: Brad Smith <brad@comstyle.com>
->> ---
->>   hw/pci-host/sabre.c | 3 ++-
->>   1 file changed, 2 insertions(+), 1 deletion(-)
->>
->> diff --git a/hw/pci-host/sabre.c b/hw/pci-host/sabre.c
->> index cd2328ad53fb6..b8c73a8876cdc 100644
->> --- a/hw/pci-host/sabre.c
->> +++ b/hw/pci-host/sabre.c
->> @@ -308,7 +308,8 @@ static void pci_sabre_set_irq(void *opaque, int 
->> irq_num, int level)
->>       if (irq_num < 32) {
->>           if (level) {
->>               s->pci_irq_in |= 1ULL << irq_num;
->> -            if (s->pci_irq_map[irq_num >> 2] & PBM_PCI_IMR_ENABLED) {
->> +            if ((s->irq_request == NO_IRQ_REQUEST)
->> +                && (s->pci_irq_map[irq_num >> 2] & 
->> PBM_PCI_IMR_ENABLED)) {
->>                   sabre_set_request(s, irq_num);
->>               }
->>           } else {
->>
-> 
-> 
-> 
-> 
+HEX_DSP is not a bus. As a preliminary or future
+cleanup (all boards):
+
+   -    depends on HEX_DSP && FDT
+   +    depends on FDT
+   +    select HEX_DSP
+
+> +    select HEX_QCOM_DSP
+> +    select QCOM_QDSP6SS_PUB
 
 
 
