@@ -1,50 +1,49 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53F65606A682
-	for <qemu-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:15:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04A7C606A31F
+	for <qemu-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:15:49 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xi5oK-0007dl-27; Mon, 28 Dec 2026 03:10:28 -0500
+	id 1xi5oM-0007qv-Sy; Mon, 28 Dec 2026 03:10:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <maobibo@loongson.cn>)
- id 1xi5nJ-0006EW-Mn
+ id 1xi5nK-0006Eb-LN
  for qemu-devel@nongnu.org; Mon, 28 Dec 2026 03:09:26 -0500
 Received: from mail.loongson.cn ([114.242.206.163])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <maobibo@loongson.cn>) id 1xi5nH-0004lP-NN
- for qemu-devel@nongnu.org; Mon, 28 Dec 2026 03:09:25 -0500
+ (envelope-from <maobibo@loongson.cn>) id 1xi5nI-0004pM-Fg
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 03:09:26 -0500
 Received: from loongson.cn (unknown [10.40.46.54])
- by gateway (Coremail) with SMTP id _____8DxC9InGTJr5eQsAA--.14402S3;
- Mon, 28 Dec 2026 16:09:11 +0800 (CST)
+ by gateway (Coremail) with SMTP id _____8Axj9EoGTJr6eQsAA--.14828S3;
+ Mon, 28 Dec 2026 16:09:12 +0800 (CST)
 Received: from fedora.loongson.cn (unknown [127.0.0.1])
- by front1 (Coremail) with SMTP id qMiowJAxGs4mGTJreTZDAA--.61207S3;
- Mon, 28 Dec 2026 16:09:11 +0800 (CST)
+ by front1 (Coremail) with SMTP id qMiowJAxGs4mGTJreTZDAA--.61207S5;
+ Mon, 28 Dec 2026 16:09:12 +0800 (CST)
 From: Bibo Mao <maobibo@loongson.cn>
 To: qemu-devel@nongnu.org
 Cc: Yemu Lu <luyemu@loongson.cn>
-Subject: [PULL 17/24] target/loongarch: Call generic csrwr helper for part
- read-only bits
-Date: Mon, 28 Dec 2026 16:10:25 +0800
-Message-ID: <20261228081032.2627954-18-maobibo@loongson.cn>
+Subject: [PULL 19/24] bios-tables-test-allowed-diff.h: Allow LoongArch DSDT.*
+Date: Mon, 28 Dec 2026 16:10:27 +0800
+Message-ID: <20261228081032.2627954-20-maobibo@loongson.cn>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261228081032.2627954-1-maobibo@loongson.cn>
 References: <20261228081032.2627954-1-maobibo@loongson.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: qMiowJAxGs4mGTJreTZDAA--.61207S3
+X-CM-TRANSID: qMiowJAxGs4mGTJreTZDAA--.61207S5
 X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
-X-Coremail-Antispam: 1Uk129KBj93XoW7Zr18JrWrAr1DAFyftw17CFX_yoW8Xw15pr
- 4akr15KrW8ta97Cwn3uayFvF45Aws5Gw4Iqan7JwnxZay5Jrs8Wa18try2gF4UXF1FqF4F
- va1vv34vg3yFqagCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
- sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
- 0xBIdaVrnRJUUUk2b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
- IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
- e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
- 0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
+X-Coremail-Antispam: 1Uk129KBj9xXoWrtF1kKFy5AryfJFyrtry3KFX_yoWkArgEqF
+ y2qa97GF17AayvyrW8Ga95Ary8u3WfCa48ury5tFn3C34xJw15JFykX3Z5AFy7WrZ8WF43
+ tw4kXrW2krW3AosvyTuYvTs0mTUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvT
+ s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
+ cSsGvfJTRUUUb2xYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
+ vaj40_Wr0E3s1l1IIY67AEw4v_JrI_Jryl8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
+ w2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
+ WxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
  xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
  1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26rWY6Fy7McIj6I8E87Iv
  67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l42xK82IYc2
@@ -52,7 +51,7 @@ X-Coremail-Antispam: 1Uk129KBj93XoW7Zr18JrWrAr1DAFyftw17CFX_yoW8Xw15pr
  6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1Y6r17MIIYrxkI7VAKI48JMIIF0x
  vE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE
  42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6x
- kF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUsZqXUUUUU
+ kF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUsdb1UUUUU
 Received-SPF: pass client-ip=114.242.206.163; envelope-from=maobibo@loongson.cn;
  helo=mail.loongson.cn
 X-Spam_score_int: -18
@@ -78,52 +77,29 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If part and not all bit are writable, it shoud call generic csrwr
-helper function. And there is wrmask in structure CSRInfo, the generic
-csrwr helper can ignore read-only bits from the value of wrmask.
+For easier bisection, add LoongArch DSDT.* to the allowed diff list.
+
+This is a preparatory change for the subsequent patch that updates
+the LoongArch ACPI tables (e.g., enable PCIE Native Hot-plug), which will
+change the generated DSDT binaries. Allowing the diff now keeps the
+bios-tables-test green while the actual table updates are reviewed.
 
 Signed-off-by: Bibo Mao <maobibo@loongson.cn>
 Reviewed-by: Yemu Lu <luyemu@loongson.cn>
 ---
- .../tcg/insn_trans/trans_privileged.c.inc      | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ tests/qtest/bios-tables-test-allowed-diff.h | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/target/loongarch/tcg/insn_trans/trans_privileged.c.inc b/target/loongarch/tcg/insn_trans/trans_privileged.c.inc
-index d9fc8f2695..fc0d9d1b5b 100644
---- a/target/loongarch/tcg/insn_trans/trans_privileged.c.inc
-+++ b/target/loongarch/tcg/insn_trans/trans_privileged.c.inc
-@@ -72,6 +72,7 @@ static bool set_csr_trans_func(unsigned int csr_num, GenCSRRead readfn,
- static void init_csr_wrmask(void)
- {
-     int i;
-+    CSRInfo *csr;
-     uint64_t romask;
- 
-     romask = R_CSR_MISC_RSV_MASK | R_CSR_MISC_RSV1_MASK;
-@@ -104,6 +105,23 @@ static void init_csr_wrmask(void)
-     for (i = 0; i < MAX_PERF_EVENTS; i++) {
-         clear_csr_wrmask(LOONGARCH_CSR_PERFCTRL(i), romask);
-     }
-+
-+    for (i = 0; i < LOONGARCH_CSR_MAX; i++) {
-+        csr = get_csr(i);
-+        if (!csr || (csr->flags & CSRFL_READONLY) || csr->writefn) {
-+            continue;
-+        }
-+
-+        if (csr->wrmask == MAKE_64BIT_MASK(0, 64)) {
-+            continue;
-+        }
-+
-+        if (csr_get_width(csr) == 32 && csr->wrmask == MAKE_64BIT_MASK(0, 32)) {
-+            continue;
-+        }
-+
-+        csr->writefn = (GenCSRFunc)gen_helper_csrwr;
-+    }
- }
- 
- #define SET_CSR_FUNC(NAME, read, write)                 \
+diff --git a/tests/qtest/bios-tables-test-allowed-diff.h b/tests/qtest/bios-tables-test-allowed-diff.h
+index dfb8523c8b..2ed837faee 100644
+--- a/tests/qtest/bios-tables-test-allowed-diff.h
++++ b/tests/qtest/bios-tables-test-allowed-diff.h
+@@ -1 +1,5 @@
+ /* List of comma-separated changed AML files to ignore */
++"tests/data/acpi/loongarch64/virt/DSDT",
++"tests/data/acpi/loongarch64/virt/DSDT.memhp",
++"tests/data/acpi/loongarch64/virt/DSDT.numamem",
++"tests/data/acpi/loongarch64/virt/DSDT.topology",
 -- 
 2.54.0
 
