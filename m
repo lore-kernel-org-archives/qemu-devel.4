@@ -1,73 +1,68 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73D9F606A31F
-	for <qemu-devel@archiver.kernel.org>; Sun, 27 Dec 2026 23:15:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=fhXc4bMS;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=siemens.com header.i=adrian.freihofer@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=f7yr8btK
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
-	 s=lists1p-gnu-org; h=From:To:MIME-Version:Subject:Date:in-reply-to:
-	references; bh=G15c6cleN/iPg1QStqslwQX6cUugxPfXgx5RNg5YLm0=; b=fhXc4bMST9nUBv
-	CIUx+RqBu9Pgtk5stVuKk+Uo4sdduHSx+wjALATHj8nxAV07w3BrUjL/xBTdtWA05YdeykbMQkWjo
-	dSE/j3aYefeaFETkyVrNtqqyjLhkes0jYQMl5QwwT3Mtx2AgXRCnAExQGyviDeoCsU7uxkBVg125T
-	uy6+1LgYD8l8DbamVcDH7vPuzdt0EaptBHcqS7KjAV8De+yXR+Piu9Ufmx9s+ygXk1iVheqsxC1Q1
-	Qlg/J//rcf9lwbEh+b52u0a54wNPKkfBoKCut/lUud2Qs9pa9Lk7m8FiAbex74qjFoRRH3xDS1a+H
-	1+vGiVCn3Zwkz4hGWp3Q==;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D52DB606A31F
+	for <qemu-devel@archiver.kernel.org>; Mon, 28 Dec 2026 01:16:29 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xhxRb-0004NN-Mx; Sun, 27 Dec 2026 18:14:27 -0500
+	id 1xhzL6-0001FB-1P; Sun, 27 Dec 2026 20:15:52 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from
- <fm-1329275-202612272304134d6aedb7e6000207da-IhWcqS@rts-flowmailer.siemens.com>)
- id 1xhxRZ-0004N1-3h
- for qemu-devel@nongnu.org; Sun, 27 Dec 2026 18:14:25 -0500
-Received: from mta-64-228.siemens.flowmailer.net ([185.136.64.228])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from
- <fm-1329275-202612272304134d6aedb7e6000207da-IhWcqS@rts-flowmailer.siemens.com>)
- id 1xhxRW-0007xT-TP
- for qemu-devel@nongnu.org; Sun, 27 Dec 2026 18:14:24 -0500
-Received: by mta-64-228.siemens.flowmailer.net with ESMTPSA id
- 202612272304134d6aedb7e6000207da for <qemu-devel@nongnu.org>;
- Mon, 28 Dec 2026 00:04:14 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
- d=siemens.com; i=adrian.freihofer@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
- bh=G15c6cleN/iPg1QStqslwQX6cUugxPfXgx5RNg5YLm0=;
- b=f7yr8btKFF/KGI93ErirFtqXtgTaNUnh4E9O3IVVviYwQYvhxcL7EXFZmNFzc1Ozw05toH
- 5Q+O0RVKUvi7khJBvhqkQYn01+UHmC/ZR7uoIUvq0GkZjyQwRjow6sfBsQse+05173VOEuTb
- SkDmGLH8NkjSJEyhRVp/pAccg8NlEHwu5C3UgvmC34wcpTXQY4+gcWXI7yCjcbN9BMtf3yOw
- VU0zGKHyP41jyqUnw51DcwKXbknp18c5ioSXN7BbNwfmhFUNX73DVnK2qVsSI0xa96joeVqN
- oVrMqRXqvjlUvivBbg34txyg6yDaeLjvF8dkuNG2W4k9ESJBSZ5IbkWQ==;
-Date: Mon, 28 Dec 2026 00:03:54 +0100
-Subject: [PATCH] tests/units/meson.build: use relative path to refer to files
+ (Exim 4.90_1) (envelope-from <maobibo@loongson.cn>)
+ id 1xhzKr-0001Ea-Tz
+ for qemu-devel@nongnu.org; Sun, 27 Dec 2026 20:15:38 -0500
+Received: from mail.loongson.cn ([114.242.206.163])
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <maobibo@loongson.cn>) id 1xhzKp-00009e-AW
+ for qemu-devel@nongnu.org; Sun, 27 Dec 2026 20:15:37 -0500
+Received: from loongson.cn (unknown [10.40.46.54])
+ by gateway (Coremail) with SMTP id _____8BxLtMsuDFr7MIsAA--.14693S3;
+ Mon, 28 Dec 2026 09:15:24 +0800 (CST)
+Received: from [127.0.0.1] (unknown [127.0.0.1])
+ by front1 (Coremail) with SMTP id qMiowJDxTs8puDFrXftCAA--.2822S2;
+ Mon, 28 Dec 2026 09:15:21 +0800 (CST)
+Message-ID: <254187ee-a4d1-483f-82d4-275ebbbcbc57@loongson.cn>
+Date: Mon, 28 Dec 2026 09:17:03 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-tests-meson-relpath-v1-1-38385f0cca37@siemens.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MMQqAMAxA0atIZgO2oKJXEYfaRA1olaaIIN7d4
- viG/x9QjsIKffFA5EtUjpBhygL86sLCKJQNtrKNsbbFxJoUd9YjYOTtdGlFIpqMp7lztYFcnpF
- nuf/rML7vB0uXjEdlAAAA
-X-Change-ID: 20261227-tests-meson-relpath-dddb1cdf9a51
-To: qemu-devel@nongnu.org
-Cc: Changqing Li <changqing.li@windriver.com>, 
- Adrian Freihofer <adrian.freihofer@siemens.com>
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-1329275:519-21489:flowmailer
-Received-SPF: pass client-ip=185.136.64.228;
- envelope-from=fm-1329275-202612272304134d6aedb7e6000207da-IhWcqS@rts-flowmailer.siemens.com;
- helo=mta-64-228.siemens.flowmailer.net
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_MED=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H4=-0.01, RCVD_IN_MSPIKE_WL=-0.01,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+User-Agent: Mozilla Thunderbird
+Subject: Re: loongarch64: KVM support in TCG
+To: "Michael S. Tsirkin" <mst@redhat.com>, qemu-devel@nongnu.org
+Cc: SongGao17746591750@163.com, maobibo@loongson.cn,
+ Xianglai Li <lixianglai@loongson.cn>, Jiaxun Yang <jiaxun.yang@flygoat.com>,
+ Tianrui Zhao <zhaotianrui@loongson.cn>, Huacai Chen <chenhuacai@kernel.org>
+References: <20261227081507-mutt-send-email-mst@kernel.org>
+Content-Language: en-US
+From: Bibo Mao <maobibo@loongson.cn>
+In-Reply-To: <20261227081507-mutt-send-email-mst@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: qMiowJDxTs8puDFrXftCAA--.2822S2
+X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
+X-Coremail-Antispam: 1Uk129KBj9xXoWrKr13Gw45Kw4fKFWfGFyxtFc_yoWkWrb_ur
+ 1kJryDWrW8AFWxKayFyF98urZ5tayxuwn5Ary8ur4Yk345ArsayrZY9asxZFyfAan5urnx
+ Zas8XrnY9a47uosvyTuYvTs0mTUanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUj1kv1TuYvT
+ s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
+ cSsGvfJTRUUUbz8YFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
+ vaj40_Wr0E3s1l1IIY67AEw4v_Jrv_JF1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
+ w2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
+ WUJVW8JwA2z4x0Y4vEx4A2jsIE14v26r1j6r4UM28EF7xvwVC2z280aVCY1x0267AKxVWU
+ JVW8JwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCFFI0UMc02F4
+ 0EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWUAwAv7VC2z280aVAFwI0_
+ Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxAIw28IcxkI7VAKI48JMx
+ C20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAF
+ wI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20x
+ vE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v2
+ 0xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxV
+ WUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxU7_MaUUUUU
+Received-SPF: pass client-ip=114.242.206.163; envelope-from=maobibo@loongson.cn;
+ helo=mail.loongson.cn
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -78,80 +73,45 @@ List-Post: <mailto:qemu-devel@nongnu.org>
 List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
-Reply-to:  Adrian Freihofer <adrian.freihofer@siemens.com>
-From:  Adrian Freihofer via qemu development <qemu-devel@nongnu.org>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Changqing Li <changqing.li@windriver.com>
 
-Fix error like:
-Fatal error: can't create tests/ptimer-test.p/..._qemu-5.2.0_hw_core_ptimer.c.o: File name too long
 
-when build path is too long, use meson.source_root() will make this
-filename too long. Fixed by using relative path to refer to files
+在 2026/12/27 21:25, Michael S. Tsirkin 写道:
+> Season's greetings!
+> 
+> So, I wanted to test kvm loongarch64 support, and had no hardware. What
+> to do but vibe code LVZ support in QEMU TCG, then boot linux with kvm
+> within that?  I did just that, and L2 QEMU it boots L2 linux to shell
+> within kvm and seems stable so far, I am using it for my testing.
+> KVM unit tests pass, too.
+> 
+> If someone else has the same need, the patch is here:
+> 
+> https://git.kernel.org/pub/scm/virt/kvm/mst/qemu.git/log/?h=kvm-tcg/loongarch64
+> 
+> Question to maintainers: is there interest in upstreaming it?  According
+> to the new QEMU policy, I'm supposed to get maintainer commitment before
+> working on it since it's LLM generated.  Naturally, I'll review myself
+> before posting.
+yes, we are doing LVZ support in TCG mode. Since it is a big patch, we 
+are going to merge it by steps, such as merge modified framework APIs 
+and some common header files with LVZ support at first, and then LVZ c 
+code in next step.
 
-Signed-off-by: Changqing Li <changqing.li@windriver.com>
-Signed-off-by: Adrian Freihofer <adrian.freihofer@siemens.com>
----
-Using relative paths is consistent with how other test meson.build
-files already refer to sources outside their directory, e.g.
-tests/fp/meson.build ('../../fpu/softfloat.c') and
-tests/qtest/meson.build ('../../contrib/ivshmem-server/ivshmem-server.c').
-
-This patch has been carried in Yocto Project's / OpenEmbedded's qemu
-recipe since early 2021 (originally against QEMU 5.2) and refreshed for
-each release since.
----
- tests/unit/meson.build | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/tests/unit/meson.build b/tests/unit/meson.build
-index 185765e44f..ba81787d99 100644
---- a/tests/unit/meson.build
-+++ b/tests/unit/meson.build
-@@ -150,24 +150,24 @@ endif
- 
- if have_system
-   tests += {
--    'ptimer-test': ['ptimer-test-stubs.c', meson.project_source_root() / 'hw/core/ptimer.c'],
-+    'ptimer-test': ['ptimer-test-stubs.c', '../../hw/core/ptimer.c'],
-     'test-iov': [],
-     'test-opts-visitor': [testqapi],
-     'test-xs-node': [qom],
--    'test-virtio-dmabuf': [meson.project_source_root() / 'hw/display/virtio-dmabuf.c'],
-+    'test-virtio-dmabuf': ['../../hw/display/virtio-dmabuf.c'],
-     'test-qmp-cmds': [testqapi],
-     'test-xbzrle': [migration],
-     'test-util-sockets': ['socket-helpers.c'],
-     'test-base64': [],
-     'test-bufferiszero': [],
--    'test-smp-parse': [qom, meson.project_source_root() / 'hw/core/machine-smp.c'],
-+    'test-smp-parse': [qom, '../../hw/core/machine-smp.c'],
-     'test-vmstate': [migration, io],
--    'test-cpr': [migration, io, meson.project_source_root() / 'migration/cpr.c'],
-+    'test-cpr': [migration, io, '../../migration/cpr.c'],
-     'test-yank': ['socket-helpers.c', qom, io, chardev],
-     'test-ram-discard-manager': [
-       'test-ram-discard-manager.c',
-       'test-ram-discard-manager-stubs.c',
--      meson.project_source_root() / 'system/ram-discard-manager.c',
-+      '../../system/ram-discard-manager.c',
-       genh, qemuutil, qom
-     ],
-   }
-
----
-base-commit: 90f510207ed9b3dbef2ac81bd89fcbe0e8b07093
-change-id: 20261227-tests-meson-relpath-dddb1cdf9a51
-
-Best regards,
--- 
-Adrian Freihofer <adrian.freihofer@siemens.com>
+Regards
+Bibo Mao
+> 
+> If no one wants to look at 1.5K lines of LLM generated code, I
+> understand, and that's ok too.
+> 
+> Thanks!
+> 
 
 
