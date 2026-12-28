@@ -1,182 +1,97 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47562606A31F
-	for <qemu-devel@archiver.kernel.org>; Mon, 28 Dec 2026 10:13:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43F92606A31F
+	for <qemu-devel@archiver.kernel.org>; Mon, 28 Dec 2026 10:21:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k55ZZs5I
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G6QGyfw1
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xi7iZ-0000z6-JS; Mon, 28 Dec 2026 05:12:39 -0500
+	id 1xi7qq-0002DF-Pi; Mon, 28 Dec 2026 05:21:12 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <zhenzhong.duan@intel.com>)
- id 1xi7iW-0000yx-49
- for qemu-devel@nongnu.org; Mon, 28 Dec 2026 05:12:36 -0500
-Received: from mgamail.intel.com ([198.175.65.14])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <zhenzhong.duan@intel.com>)
- id 1xi7iT-0007oq-Rc
- for qemu-devel@nongnu.org; Mon, 28 Dec 2026 05:12:35 -0500
+ (Exim 4.90_1) (envelope-from <w1355457260@gmail.com>)
+ id 1xi7qc-0002C1-HU
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 05:20:59 -0500
+Received: from mail-dy2-x0a.google.com ([2607:f8b0:4864:36::a])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <w1355457260@gmail.com>)
+ id 1xi7qa-0008Nw-7u
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 05:20:58 -0500
+Received: by mail-dy2-x0a.google.com with SMTP id
+ 5a478bee46e88-38753d0732aso2091761eec.1
+ for <qemu-devel@nongnu.org>; Mon, 28 Dec 2026 02:20:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798452754; x=1829988754;
- h=from:to:cc:subject:date:message-id:references:
- in-reply-to:content-transfer-encoding:mime-version;
- bh=jiYuEEfuL2j/DrAy94imtBYgMQQ8XSbxWGB/Jlyl0Yc=;
- b=k55ZZs5IfRuoGFXVYzX61GCa8P/XuO0pM6OBGm2A7IWrenvNdJDge1cV
- p5QvlY2HCq+uvzAUaG2FvKcJTh1qOa+XEyPzZVJ1zzDn3yv9cbH9PwCqe
- 2u/7FNdWvVavHsqsctdaf7D9SuGLXpp5zIYdm1nkbihONzCMLVpwVh0D5
- kp4/Mp8ClnuiMa0vhzcwnQSA9IvBbHI35PfdlR7aC6RLHulweQq2YANA6
- QdZ8VZfCRwpAGE9r+iH1xnX+dPuotrU3eZ21uOXRGdJ6RaPTyRomfzpg8
- 0nm2wtU1zECyjV2+MiVVlV46SuMp86iuEnOplV00AfVRznOGjTlOhmfO+ A==;
-X-CSE-ConnectionGUID: 2IQ9TFFQRu6jgip6z+l9hw==
-X-CSE-MsgGUID: eCJLg7rKT/Wj6Slq1khwUQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="7332296"
-X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
-   d="scan'208";a="7332296"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
- by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 28 Dec 2026 02:12:29 -0800
-X-CSE-ConnectionGUID: iNUHIcdGRpKi49p3TDSpTQ==
-X-CSE-MsgGUID: +sSC98yaRUKOw4j0IQAgtg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; d="scan'208";a="17026761"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
- by fmviesa003.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 28 Dec 2026 02:12:29 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 28 Dec 2026 02:12:28 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Mon, 28 Dec 2026 02:12:28 -0800
-Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.13) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 28 Dec 2026 02:12:28 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ShOnM+T4ITHQofgWXHe7GkdIQwGW4htaGI6EtjeVs4/3W0s6FDpsboQzmz4nA3ZouOwtyT9/cVGmyu69sbamtd3dCiDhYtubtLJI5rLILbHJ7FtthWCYLg1uekm1H0RfftHPIPPy3ixk9+Gp9U4mBoh0Lu2/ylkjlrFVST31KOEADBN+fnZ9wNxV7DoHsX/SkOtl83t9NhKz5sXudzlMwgkbnTzt7831PY5eBFuRLyBj16tsCRnMUGDvZh0UJhldrt+kNWAkQD5Nz4jiPaXRC5qKBrFtywFcM2mkdTvpOjlGbgmzvwjc3XGgjuZMxl4FR3CA+83nj0zFobQUgQ8lhw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=jiYuEEfuL2j/DrAy94imtBYgMQQ8XSbxWGB/Jlyl0Yc=;
- b=xYxY1QVx4T13l0ZHyseElf/avUtN3qC42pjn/QlF9/BULVYRH4AF81gFn+gxehLhRAloH/RTLIJMIXckA6YbRupeJPQdRFdLilClGH6tj0rYf3HK9qqoG0LUEevl5AWBa7On/T/DINuXzTpKkS59lyJCfE90BGaK4Ii1XuY1Xzhjh+Tw1N/rP964S0fFpwUFU4q4QwYeRmIK2DATybG3uBWInnGm7uhK41m1Xg/vKEnkZId2AXskDRQMxZcwhFI81xZO5tAMQkgfsmvTTguUrIr5axKbCHPzLCuUJJIb7Rjlrd/kRnu8Ji8zhf1zR8SkQKhKvWljdUP9GgF1E0Le+g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from DM6PR11MB4010.namprd11.prod.outlook.com (2603:10b6:5:194::15)
- by SA3PR11MB866706.namprd11.prod.outlook.com (2603:10b6:806:532::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 10:12:26 +0000
-Received: from DM6PR11MB4010.namprd11.prod.outlook.com
- ([fe80::210:ff0b:37a0:410d]) by DM6PR11MB4010.namprd11.prod.outlook.com
- ([fe80::210:ff0b:37a0:410d%6]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
- 10:12:26 +0000
-From: "Duan, Zhenzhong" <zhenzhong.duan@intel.com>
-To: "Liu, Yi L" <yi.l.liu@intel.com>, "qemu-devel@nongnu.org"
- <qemu-devel@nongnu.org>
-CC: "mst@redhat.com" <mst@redhat.com>, "jasowangio@gmail.com"
- <jasowangio@gmail.com>, "clement.mathieu--drif@bull.com"
- <clement.mathieu--drif@bull.com>
-Subject: RE: [RFC 3/4] intel_iommu: Update s->iq_last_desc_type after
- completing a descriptor
-Thread-Topic: [RFC 3/4] intel_iommu: Update s->iq_last_desc_type after
- completing a descriptor
-Thread-Index: AQHdjVFzkTbUio3wN02Sv9vBOTA/Z7donEGQgATKHACABOMicA==
-Date: Mon, 28 Dec 2026 10:12:26 +0000
-Message-ID: <DM6PR11MB4010C9772C3395DF9EFA87E39222A@DM6PR11MB4010.namprd11.prod.outlook.com>
-References: <20261216113233.106931-1-yi.l.liu@intel.com>
- <20261216113233.106931-4-yi.l.liu@intel.com>
- <DM6PR11MB4010A0925F06F7D217A29C739258A@DM6PR11MB4010.namprd11.prod.outlook.com>
- <06680180-1315-4c1a-8e73-2dce0d55001d@intel.com>
-In-Reply-To: <06680180-1315-4c1a-8e73-2dce0d55001d@intel.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DM6PR11MB4010:EE_|SA3PR11MB866706:EE_
-x-ms-office365-filtering-correlation-id: 0af2d0a1-d138-4708-d924-08df64cb127d
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|1800799024|23010399003|366016|376014|261223233116899003|22082099003|18002099003|38070700021|261102123227099003|10067099003|261026140227099003|261022105027099003|261026121527099003|261022115727099003|261022075727099003|261028144727099003|261021121427099003|261009223027099003|11063799006|4143699003|56012099006;
-x-microsoft-antispam-message-info: nWrX2lm9bQ98oqt3QQeJCoHH6bcAmOdByvfcpfrNB9YOUZBZ1fCOxYNModkFbL0odUgdXSYWg8d/sWHoh7UUdmD0A9Pzijx9dtzvSHHjKp5Hj0JLUPNav2AfH++y/GEI9RqjWZlO4u6INnlZuihVMitGoX0Frcw35DIysYKOe+Y83OnPqc2R23CjNI8MtRglywroSEDMrz5ixsYE2BfS0ToIUsU7dvg1wDYbTn6J3W0fIQE5IhkfCTuxBW3gGNUBoBY9rrM8mB/i8l7uO3F6e8IpzI7P8OabYJLpmL2DR3EDXF8w7VCrAyDCD7MKu2koOFPhTE7WIw2eBPmMnRScBHBucNNGH5tqemZ88PTGBdoZD5+YMivlDnCVadYrpTcpqHKGw+TMANieLyTitpW/h9vEsGiVE5i9JrO08/hWCA/G7juJJ4ShYMo37bFglimMksr5ZFqYXLt5AVh+PFYNO50FK09nuFWqQ+tNxEmYJfvMMaTbCr7SwN6DBXNPWowvMHURMLdbyGsfaNHlkldlQiGd9dmSdF2HYXh8twXNiU0qjAJgfNrGQ/3+KqN2epYo/TxsljJP0OQb1gHbM5VANvpK2rGwtEweVvMXSUir+qZ+TCOCSwOksa2zdxpKvz+Up7w4GbiwUFwJ9OFr2ThyQch3/JrjJfwI234RfvMT+ck32x7ujR/OOhYmci0Y1xpnkVdOKIgI1Egcbq9d7UNCtbIy+PkMw46FeL+BU2nteVc=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DM6PR11MB4010.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(261223233116899003)(22082099003)(18002099003)(38070700021)(261102123227099003)(10067099003)(261026140227099003)(261022105027099003)(261026121527099003)(261022115727099003)(261022075727099003)(261028144727099003)(261021121427099003)(261009223027099003)(11063799006)(4143699003)(56012099006);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?T1NYZEJOOXk0YnIram5ycFFYc2tLU1JrZ0xYR3Z0VVM0bEFQUmp2clIxUTFZ?=
- =?utf-8?B?NElTc1ZnYm9kbFdoNTRYZ3JuRnAwRHB5WktDeUJRQVFoV1lCcmxDeFBndE0r?=
- =?utf-8?B?czZta3pFWlIxdDl1QjVaSkR5dDFDeDRWT3A2Y2JpcHp5ajU2MExHRTluZGQv?=
- =?utf-8?B?MDgxUzJ6TkJjcjkzNWpZVU1tU0l6a1AvTS9kMW5JYXFkR09xLzc2QUFaM0sr?=
- =?utf-8?B?UWtod2x3K0hOaDB2RTc0NmhjaTdoQnpJZW9yc1NLL3B5MWRCTDlQSk5UTHBm?=
- =?utf-8?B?QzFySmxFZVhNaW9hNHNVY0s4S2JwODdoVm9rdVYvdkRHekNQSHRYbU9oWUVJ?=
- =?utf-8?B?WVhXSEtmWVUyMUxhdTREZWJoUTFhT0VQMXZqQlhSZ1ppdkR2aHFoR1J2Wmoy?=
- =?utf-8?B?S0ZNeXFSekV6RWJnbkE3bHJ3cTFtU25QMXlEZUFPUEd0dDFJSDNpeXpUN0xi?=
- =?utf-8?B?TVF3ckhJWG9lWEQ4NmpiRE1sMDZCQkxJaStKQTNjajhJclE1elY0ZnhKbjlj?=
- =?utf-8?B?blA5VFc5cHBnL2RpL3lCY2FKY01tL0dEQUM2R1o3dExxbE81dXBHNklsN1g3?=
- =?utf-8?B?bHViaE83Q2d2b25kUmt5dHNqa1dEdlpDT2FIUnp0VWUzTTFLSTlIZTBjTHFD?=
- =?utf-8?B?ek9Gbzd1emY3bTdIZmJIbTVyUFBvTWNXWmZHckZpNTVaZThhbUloWUswZTNq?=
- =?utf-8?B?YjVyV2xKY2tueFQxQk1rZTlHMmRRZ25RajdEMHIycGdoWHYxTS9HVXI1ZlVo?=
- =?utf-8?B?b1hXc0dGdkNLc1hEZzhZai8xQlZEOEJBNjU2YXU1a1Brb2ZBR3lZRTB2U3lR?=
- =?utf-8?B?VzhWdVRGdHNVektYSGs0V0dPOGwyZ2ZVZnkxQ2hRSUtUa3gwV3dPZzZpcUpr?=
- =?utf-8?B?alJSRlRYaHlHY2dURDJHVHhBcDBoR2RtSU5kNzhlNGlpTnQ4eUdYZlVTbDFy?=
- =?utf-8?B?YlFWTXppUE5KSHd2WE9WdERZaHdvTnJmR1lmb1ZMUHI1ZnFualEzOVMwUlVQ?=
- =?utf-8?B?dVFqTjhyTnZncFh5aEtDd003dEcyeXBRNHlRcGlEbjZodzhNUUVDdWZQalJ4?=
- =?utf-8?B?dUZVaXdTZ3I2SVhsWEN5ZTN1SndBUFVJYklKV1ZKQmhYRTdjOWFhUDdsOU9q?=
- =?utf-8?B?ZXVHVGQ0WFdyQ0JxdUVGemxwdnJVQ2cvLzN2bFRYcklxWkN4YTFLSDNIellj?=
- =?utf-8?B?WTdHTndvUGVjSmQ4OHQrMEFtclNlT2YrbVZiU0RGUXJ0ejZPUW1tUEVCaTdh?=
- =?utf-8?B?c1FrN1Mrbm93VENSOXROaHh3TDcyUUJ1UStQdkc0MGNyUmozdmdRVXAweDk5?=
- =?utf-8?B?VkVCUENkaEgwTFFFTVRtRDg3eGUvaXFINzVUWkRJR3V6NjNTaFA1ZzFnaEhP?=
- =?utf-8?B?bmlmZ1JhTHdObXZVYVlDOVIwc1drOTlqOTZwclA4RHF2Z0Q3SmN2b0t0OW8v?=
- =?utf-8?B?YnU5eFZ2czQ2VXRSOGxZYzZRcW9QeTg2STRsSGpPcEoyL3NHcHl3UDRsL3VT?=
- =?utf-8?B?d0xuZHdwYUZUL1ZxZU5Vb1paZ0ZDS014Qk52WTZkVXArZ3VWN2t6enBrbEox?=
- =?utf-8?B?TTlOQ2ExMml6ems2bnRFcVNsNHF1dTVkQmNET1MwL0lRRW1VOUZkNGdwcDBt?=
- =?utf-8?B?TGVKYXdUelovR1ZVZ3RGL0lvby96UHF2alBZaGdnQTFRSHhIK1FYK0U3amJR?=
- =?utf-8?B?RTJNbDI5M1hha2N1aVhtcHpwM1hMVURGMUNMcHNqN0FVYnIrSUVZOUpaVnJW?=
- =?utf-8?B?WkUydTVwOGRpeVVyTmhlbGZ6NytqVnFCVXlWS3lZRktGRVU0bkV4di9xaXdl?=
- =?utf-8?B?elpBYW4wZ0tFU21TbWhDczBsYUJQY2NMa0w2YVU0RjRYd0o5THVIUDFDMUJq?=
- =?utf-8?B?QWkwUWg1cUpGNXBZYm5MaDBXTENWUlJ3Y3d1NkVGY09yV09aSWtKLzAzMXdu?=
- =?utf-8?B?V3BGbCtEemVnNCtDcjRmQVVvU0hwSVEydyszNnArdUJnSmtlRmx6dCszSGNa?=
- =?utf-8?B?c2ZLSmV6ZU9FRWZTOFYvU0cyRDk4ZDBQallES2Qxa281MGQ2QlVmWGZDRnM4?=
- =?utf-8?B?aVUrVGlDSzQ4bmQyZVI1TEN3ZG1BVmxBVlFjSlhtRjJTUDRVYVRzUXlBVWpi?=
- =?utf-8?B?SU44YnpWL25SMEdiQ1NhelM2WWRnY2JkWi95ZTBLNGgrUWZsck45YnNHSXlt?=
- =?utf-8?B?SUdmU2FHR05sdTZPZ2I1d2JGcWZzWi9jZ1VteitsTzNnSnpabUk4MXhvNWh1?=
- =?utf-8?B?S1lJd00rVEpFalI1VGFkMFlDLytSUTNxbWJQR21NOUdZd0kyeTYxQWprNVFK?=
- =?utf-8?B?bTFHK0FjdTRWdHJocnFkOW9oRWQvZVhFTmhCbTVlTGdLRFYyblFLQT09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+ d=gmail.com; s=20260707; t=1798453254; x=1799058054; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=g2zbDuIoxPtEPAU4TRMA3JKLuTZNqKRSNwCsP88v/Ww=;
+ b=G6QGyfw1tl3G7nWGJL77SFrdgNvkCZfjD9CN5j5YVsXMxw93Xdym2jYfwhOYsN6dR0
+ G4Mz+PlDW2JfZczD6A3pg/nevBm20QoLK7JEMTJ2mkcIq/isZ/s9UWA6yjJCe3SNzrvG
+ TiD/QL6BfdzZ3BiYztef2nxLWbi9uPKPFhyOtAOQoe8y6Ygx/PYLkwO+eKPf0o7740A8
+ CPQ8rdH5jcvax9W65jhdN5DKRW+v8tCTxB9YOARkPU+05r92kELW3WWs6FtvoI8GLApl
+ 7/1ZPkAT92Pi+UzBduW31WkrkLuTMe79Aaw3lQuDE/wV2GETTr7b88f6I7Wc4gnUBaLx
+ 5FKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798453254; x=1799058054;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=g2zbDuIoxPtEPAU4TRMA3JKLuTZNqKRSNwCsP88v/Ww=;
+ b=p8WLMVoA+tQqvo5+OUguU+eZboc6ohQbpGpglwhckfB1sQqgYlJhED58PY6QCFkVg1
+ UM+b+BFOqL6SOeCNAVh8OIDQypK9jujJzejqmjxXrptzGu4Y8feQmT3J+lInen2czXyc
+ fqesrIUVacbqiKrREEXmDZQms/1bDrwFJ0UrCEG3AIMjfqYS2JzhdlyuViVn+ZLB9Nhd
+ Ac/3Yl5b1NG/FV8cjWp4952n5TuFGFC+tn8oGkaQObLSpcJQmQejqHXtS02VLSyr7YRJ
+ dVz7q02QV5nH7delAcoLn2ULqGDJ/u9Tmi2rgn3zbO1L2rVhfF+TMQgLmZZbLfInN8P4
+ rTZA==
+X-Gm-Message-State: AB4q+uEdkKaDu9dG7PMQKGZQk8hxPBsK3MS/gIj44VmwMs+JFOp1lsax
+ V8gsLNwLur1oEPYBLWsOPPJgGrMrvCzStKuRVVHVmGNKjGnQTu7kcGDLUt7rX6/InxSoVKFrzHo
+ =
+X-Gm-Gg: AZFdTZe9eBnKPPHGQ1YeFKWbzu2WQh0Q6eJ69dj93MOUcm/nT9pfZ/q9owd3rEadJAC
+ 2aI1tK3c39qJ3febYh569TDdrNXZd5Q+AT2ruJUkjQXGm9TIVr2LyFP679IOcgsC60hzRlHnvH4
+ CWVDp1m1BZytBjmVo08P0uGQ9smsK7d6sunIQxl1SDlOXumNCGoRtyMKv8oZq8AN92wD1cjdWYz
+ XP63eJGfOiwsid5WJobPRhp4xiTKF20U5CSsfWOWgceb5eNNtw+iIuNEqoxD7smgGbFoRCqy8rP
+ awJ7de89tPYyVeXEL2TM692BinxTbl/lD09C8N3u/t1Zp0l5gcnZL0NBf+BgmA5g+2qAezQYqkW
+ wYPfeuewz+T+MK1piZBroLl4oZPnCkRSA2PPuc8spzQUu5pS89eiXKVAsiOHm2f9qp96w7RFPgC
+ wc5jzzolLv5D7mqQuUbE5VNNv8BeAxFLCrx7oQdzApmo/EC9qmLzcmCJxTz3i76mVNMUwne1TDv
+ bV0Cszb6VkCObVtnAS1QLyA7amf1g91SJLTa8BOxoTljbGlj/+5qjSvVEfMiipm2yo7LERFaBKS
+ FQMPzUVGZWL54oZlnQ1r10l0UfDyzmivXHQ8Payn0oseJYQ7SdMjBD2kVPBVqFlQnmmfQartipN
+ bHQ==
+X-Received: by 2002:a05:7300:4349:b0:38a:c775:11b8 with SMTP id
+ 5a478bee46e88-38b278484cbmr28014449eec.7.1798453253360; 
+ Mon, 28 Dec 2026 02:20:53 -0800 (PST)
+Received: from world ([108.181.5.105]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38d0f373596sm59924349eec.16.2026.12.28.02.20.49
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 28 Dec 2026 02:20:52 -0800 (PST)
+From: Zixin Wang <w1355457260@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: Zixin Wang <w1355457260@gmail.com>, qemu-riscv@nongnu.org,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Palmer Dabbelt <palmer@dabbelt.com>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Weiwei Li <liwei1518@gmail.com>, LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
+ Chao Liu <chao.liu@processmission.com>
+Subject: [PATCH v2] hw/riscv: riscv-iommu-sys: make wired interrupt count
+ configurable
+Date: Mon, 28 Dec 2026 02:20:45 -0800
+Message-ID: <20261228102045.34835-1-w1355457260@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: btDh5Pw0Wiu4pFrkE/eB1G7ewTKybuCDsvrR/hTG7vJvoryL2m6xnXsaphb3MNoa7C8xKFJjonXAUNLae7zwYuGOB1Vk90XP+ZRrjxTLlJ6Md0Rs53+iAvEEZgXDUAuYszlI2BMOPL3ni0+ITOZVTm1AKJs4mNUq3YZnQgku5S+Bd+dzT57oVIgaaJCmmZzl6bghhG3MEFw2v81kJM/e/jnkAItFmhOt2HWbf5Pu+9EI4MPktri7SMAUS97YVyN1OUZlZScIFeOynyQEDf//66PwTlh/Cctg73KWBN6V5dkehqAt0w89P62vZtMF3neB75cJR/fCIQumsCBTcaHOGw==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DM6PR11MB4010.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0af2d0a1-d138-4708-d924-08df64cb127d
-X-MS-Exchange-CrossTenant-originalarrivaltime: 28 Dec 2026 10:12:26.1025 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 9yPPu6l0igjMoDYQki0m4sksNQkbdHBRuK1YNdSlxISPqyCPuFv+X8drGWEp4veoYjYBJSCK/Q4hG+Wyl3Gx9/XTA7wdFhrowl9PrOfDRck=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR11MB866706
-X-OriginatorOrg: intel.com
-Received-SPF: pass client-ip=198.175.65.14;
- envelope-from=zhenzhong.duan@intel.com; helo=mgamail.intel.com
-X-Spam_score_int: -51
-X-Spam_score: -5.2
-X-Spam_bar: -----
-X-Spam_report: (-5.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.779,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
- SPF_NONE=0.001 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:36::a;
+ envelope-from=w1355457260@gmail.com; helo=mail-dy2-x0a.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -188,53 +103,180 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-6.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-DQoNCj4tLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0KPkZyb206IExpdSwgWWkgTCA8eWkubC5s
-aXVAaW50ZWwuY29tPg0KPlN1YmplY3Q6IFJlOiBbUkZDIDMvNF0gaW50ZWxfaW9tbXU6IFVwZGF0
-ZSBzLT5pcV9sYXN0X2Rlc2NfdHlwZSBhZnRlcg0KPmNvbXBsZXRpbmcgYSBkZXNjcmlwdG9yDQo+
-DQo+T24gMTIvMjIvMjYgMTQ6MTYsIER1YW4sIFpoZW56aG9uZyB3cm90ZToNCj4+DQo+Pg0KPj4+
-IC0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQo+Pj4gRnJvbTogTGl1LCBZaSBMIDx5aS5sLmxp
-dUBpbnRlbC5jb20+DQo+Pj4gU3ViamVjdDogW1JGQyAzLzRdIGludGVsX2lvbW11OiBVcGRhdGUg
-cy0+aXFfbGFzdF9kZXNjX3R5cGUgYWZ0ZXINCj4+PiBjb21wbGV0aW5nIGEgZGVzY3JpcHRvcg0K
-Pj4+DQo+Pj4gcy0+aXFfbGFzdF9kZXNjX3R5cGUgaXMgbWVhbnQgdG8gcmVjb3JkIHRoZSB0eXBl
-IG9mIHRoZSBsYXN0DQo+Pj4gc3VjY2Vzc2Z1bGx5IGNvbXBsZXRlZCBpbnZhbGlkYXRpb24gZGVz
-Y3JpcHRvciwgdXNlZCBvbmx5IGJ5DQo+Pj4gdnRkX3F1ZXVlZF9pbnZfZGlzYWJsZV9jaGVjaygp
-IHRvIGRlY2lkZSB3aGV0aGVyIFF1ZXVlZCBJbnZhbGlkYXRpb24NCj4+PiBjYW4gYmUgc2FmZWx5
-IGRpc2FibGVkLiBUaGUgZXhpc3RpbmcgY29kZSB1cGRhdGVzIGl0IHJpZ2h0IGFmdGVyDQo+Pj4g
-ZmV0Y2hpbmcgYSBkZXNjcmlwdG9yLCBiZWZvcmUgZGlzcGF0Y2hpbmcgaXQgdG8gdGhlIGNvcnJl
-c3BvbmRpbmcNCj4+PiBoYW5kbGVyLCBsZWF2aW5nIGEgInNob3VsZCB1cGRhdGUgYXQgZmlyc3Qg
-b3IgYXQgbGFzdCIgRklYTUUuIFRoaXMgaXMNCj4+PiBub3QgY29uY2VwdHVhbGx5IGNvcnJlY3Qu
-IElmIHRoZSBoYW5kbGVyIGxhdGVyIGZhaWxzLCB0aGUgdHlwZSBvZiB0aGUNCj4+PiBmYWlsZWQg
-ZGVzY3JpcHRvciBzdGlsbCBlbmRzIHVwIHJlY29yZGVkIGFzIGlmIGl0IGhhZCBjb21wbGV0ZWQu
-DQo+Pj4NCj4+PiBUaGlzIGRvZXMgbm90IGNhdXNlIGFuIG9ic2VydmFibGUgcHJvYmxlbSB0b2Rh
-eS4gdnRkX2ZldGNoX2ludl9kZXNjKCkNCj4+PiBvbmx5IGNhbGxzIHZ0ZF9wcm9jZXNzX2ludl9k
-ZXNjKCkgd2hpbGUgcy0+aXFfaGVhZCAhPSBzLT5pcV90YWlsLCBhbmQNCj4+PiBzLT5pcV9oZWFk
-IGlzIGFkdmFuY2VkIG9ubHkgYWZ0ZXIgYSBkZXNjcmlwdG9yIGlzIGZ1bGx5IHByb2Nlc3NlZC4g
-U28NCj4+PiB3aGVuZXZlciBwcm9jZXNzaW5nIGZhaWxzLCBzLT5pcV9oZWFkIHN0YXlzIGJlaGlu
-ZCBzLT5pcV90YWlsLCBhbmQNCj4+PiB2dGRfcXVldWVkX2ludl9kaXNhYmxlX2NoZWNrKCkgY29u
-ZGl0aW9uIHMtPmlxX2hlYWQgPT0gcy0+aXFfdGFpbCBjYW4NCj4+PiBuZXZlciBob2xkIGltbWVk
-aWF0ZWx5IGFmdGVyIGEgZmFpbHVyZSwgaGVuY2UgdGhlIHByZW1hdHVyZWx5IHVwZGF0ZWQNCj4+
-PiB2YWx1ZSBpcyBuZXZlciBhY3R1YWxseSByZWFkIGluIHRoYXQgY2FzZS4NCj4+DQo+PiBTbyB3
-ZSBjYW4gZHJvcCBpdCBzYWZlbHk/DQo+DQo+eWVhaCwgZmV0Y2hpbmcgZmFpbHVyZSBtZWFucyB0
-aGUgdGFpbCBhbmQgaGVhZCBpcyBub3QgZXF1YWwuIFNvIGRyb3AgdGhlDQo+c2V0IHdoZW4gZmV0
-Y2hpbmcgZGVzYyBmYWlsZWQgaXMgZmluZSBhcyB0aGlzIGZpZWxkIGlzIG5vdCBjaGVja2VkIGF0
-IGFsbC4NCj4NCj4+IEknbSBub3Qgc3VyZSBpZiB0aGUgY2hlY2sgaW4NCj4+IHZ0ZF9xdWV1ZWRf
-aW52X2Rpc2FibGVfY2hlY2soKSBpcyBjb3JyZWN0LCBpbWFnaW5lIHdlIGVuYWJsZSBRSSB0aGVu
-DQo+PiBkaXNhYmxlIGl0IGltbWVkaWF0ZWx5LCB0aGUgY2hlY2sgcmV0dXJucyBmYWxzZSwgd2Ug
-d2lsbCBmYWlsIHRvIGRpc2FibGUNCj5RST8NCj4NCj5haGEsIGdvb2QgcXVlc3Rpb24uIFRoaXMg
-c2VlbXMgdG8gYmUgYW5vdGhlciBxdWVzdGlvbi4gVGhlIGV4aXN0aW5nIGxvZ2ljDQo+ZG9lcyBu
-b3Qgd29yayBpbiB0aGUgY2FzZSB5b3UgcmFpc2VkLiBJZiB3ZSB3YW50IHRvIG1ha2UgdGhpcyBs
-b2dpYyB3b3JrLA0KPndlIG5lZWQgdG8NCj4NCj4xLiBpbml0aWFsaXplIHMtPmlxX2xhc3RfZGVz
-Y190eXBlIHRvIGJlIFZURF9JTlZfREVTQ19XQUlUDQo+DQo+Mi4gcmVzZXQgdGhpcyBmaWVsZCB0
-byBiZSBWVERfSU5WX0RFU0NfV0FJVCB3aGVuIElRIGdldHMgZGlzYWJsZWQuDQoNCkZyb20gdGhl
-IGNvZGUsIEkgc2VlIHdlIGNhbiBvbmx5IGRpc2FibGUgUUkgd2hlbiBsYXN0IGRlc2NyaXB0b3Ig
-aXMgV0FJVA0KYW5kIElRIGhlYWQ9dGFpbCwgaXMgdGhpcyBkZWZpbmVkIGluIHNwZWM/IEkgZGlk
-bid0IGZpbmQgaXQuDQoNCkknbSB0aGlua2luZyBpZiB3ZSBjYW4ganVzdCByZW1vdmUgaXFfbGFz
-dF9kZXNjX3R5cGU/DQoNClRoYW5rcw0KWmhlbnpob25nDQo=
+The RISC-V IOMMU system platform device always exposes four wired
+interrupts (RISCV_IOMMU_INTR_COUNT) and advertises four available
+vectors through ICVEC (0x3333).  A platform IOMMU with a different
+number of wired interrupts cannot be modelled with the wrapper: the
+SpacemiT K3 T100 IOMMU, for example, has a single wired interrupt, so a
+fixed count of four would claim unused APLIC sources and report four
+available vectors to software.
+
+Add an "irq-count" property to the system platform device, defaulting
+to RISCV_IOMMU_INTR_COUNT, and an "icvec-avail-vectors" property to the
+RISC-V IOMMU device, defaulting to 0x3333, so existing users (virt,
+server_platform_ref) are unchanged.  Validate both values and that
+icvec-avail-vectors does not allow vectors beyond the configured
+irq-count, create/connect only the requested number of wired IRQs, and
+propagate qdev_realize() failure instead of continuing with a partially
+realized IOMMU.
+
+Link: https://lore.kernel.org/qemu-devel/20261221-spacemit_k3-v3-0-aa515cbd887b@oss.tenstorrent.com/
+Signed-off-by: Zixin Wang <w1355457260@gmail.com>
+---
+Changes in v2:
+- Add an "icvec-avail-vectors" property (default 0x3333) to the
+  RISC-V IOMMU device instead of deriving the mask from irq-count, as
+  suggested by Daniel Henrique Barboza, and validate it.
+- Validate that icvec-avail-vectors does not select vectors beyond
+  irq-count, and document both properties.
+
+ docs/specs/riscv-iommu.rst |  8 ++++++++
+ hw/riscv/riscv-iommu-sys.c | 30 ++++++++++++++++++++++++------
+ hw/riscv/riscv-iommu.c     | 13 +++++++++++++
+ 3 files changed, 45 insertions(+), 6 deletions(-)
+
+diff --git a/docs/specs/riscv-iommu.rst b/docs/specs/riscv-iommu.rst
+index 571a6a6cc9..0136df58fd 100644
+--- a/docs/specs/riscv-iommu.rst
++++ b/docs/specs/riscv-iommu.rst
+@@ -74,6 +74,9 @@ Several options are available to control the capabilities of the device, namely:
+ - "g-stage": enable g-stage support
+ - "hpm-counters": number of hardware performance counters available. Maximum value is 31.
+   Default value is 31. Use 0 (zero) to disable HPM support
++- "icvec-avail-vectors": highest selectable interrupt vector number for each
++  interrupt cause, encoded as four 4-bit fields (CIV, FIV, PMIV and PIV).
++  Each field must be between 0 and 3. Default value is 0x3333
+ - "vendor-id"/"device-id": pci device ID. Defaults to 1b36:0014 (Redhat)
+ 
+ riscv-iommu-sys device
+@@ -99,6 +102,11 @@ riscv-iommu options:
+ - "off": on (DMA disabled)
+ - "s-stage": enabled
+ - "g-stage": enabled
++- "irq-count": number of wired interrupts exposed by the device. Must be
++  between 1 and 4. Default value is 4
++- "icvec-avail-vectors": highest selectable interrupt vector number for each
++  interrupt cause; each 4-bit field must be less than "irq-count". Default
++  value is 0x3333
+ 
+ .. _iommu1.0.0: https://github.com/riscv-non-isa/riscv-iommu/releases/download/v1.0.0/riscv-iommu.pdf
+ 
+diff --git a/hw/riscv/riscv-iommu-sys.c b/hw/riscv/riscv-iommu-sys.c
+index cc1c2b8cae..90ff77f419 100644
+--- a/hw/riscv/riscv-iommu-sys.c
++++ b/hw/riscv/riscv-iommu-sys.c
+@@ -31,8 +31,6 @@
+ 
+ #include "riscv-iommu.h"
+ 
+-#define RISCV_IOMMU_SYSDEV_ICVEC_VECTORS 0x3333
+-
+ #define RISCV_IOMMU_PCI_MSIX_VECTORS 5
+ 
+ /* RISC-V IOMMU System Platform Device Emulation */
+@@ -41,6 +39,7 @@ struct RISCVIOMMUStateSys {
+     SysBusDevice     parent;
+     uint64_t         addr;
+     uint32_t         base_irq;
++    uint32_t         irq_count;
+     DeviceState      *irqchip;
+     RISCVIOMMUState  iommu;
+ 
+@@ -259,7 +258,25 @@ static void riscv_iommu_sys_realize(DeviceState *dev, Error **errp)
+     PCIBus *pci_bus;
+     qemu_irq irq;
+ 
+-    qdev_realize(DEVICE(&s->iommu), NULL, errp);
++    if (s->irq_count < 1 || s->irq_count > RISCV_IOMMU_INTR_COUNT) {
++        error_setg(errp, "irq-count must be between 1 and %u",
++                   RISCV_IOMMU_INTR_COUNT);
++        return;
++    }
++
++    for (unsigned int i = 0; i < RISCV_IOMMU_INTR_COUNT; i++) {
++        unsigned int avail = (s->iommu.icvec_avail_vectors >> (4 * i)) & 0xf;
++
++        if (avail >= s->irq_count) {
++            error_setg(errp, "icvec-avail-vectors must be less than "
++                       "irq-count for each interrupt cause");
++            return;
++        }
++    }
++
++    if (!qdev_realize(DEVICE(&s->iommu), NULL, errp)) {
++        return;
++    }
+     sysbus_init_mmio(SYS_BUS_DEVICE(dev), &s->iommu.regs_mr);
+     if (s->addr) {
+         sysbus_mmio_map(SYS_BUS_DEVICE(s), 0, s->addr);
+@@ -273,8 +290,8 @@ static void riscv_iommu_sys_realize(DeviceState *dev, Error **errp)
+     s->iommu.notify = riscv_iommu_sysdev_notify;
+     s->iommu.msi_enabled = riscv_iommu_sysdev_msi_enabled;
+ 
+-    /* 4 IRQs are defined starting from s->base_irq */
+-    for (int i = 0; i < RISCV_IOMMU_INTR_COUNT; i++) {
++    /* Wired IRQs are defined starting from s->base_irq */
++    for (unsigned int i = 0; i < s->irq_count; i++) {
+         sysbus_init_irq(sysdev, &s->irqs[i]);
+         irq = qdev_get_gpio_in(s->irqchip, s->base_irq + i);
+         sysbus_connect_irq(sysdev, i, irq);
+@@ -291,7 +308,6 @@ static void riscv_iommu_sys_init(Object *obj)
+     object_initialize_child(obj, "iommu", iommu, TYPE_RISCV_IOMMU);
+     qdev_alias_all_properties(DEVICE(iommu), obj);
+ 
+-    iommu->icvec_avail_vectors = RISCV_IOMMU_SYSDEV_ICVEC_VECTORS;
+     riscv_iommu_set_cap_igs(iommu, RISCV_IOMMU_CAP_IGS_BOTH);
+ }
+ 
+@@ -327,6 +343,8 @@ DeviceState *riscv_create_iommu_sys(DeviceState *mmio_irqchip,
+ static const Property riscv_iommu_sys_properties[] = {
+     DEFINE_PROP_UINT64("addr", RISCVIOMMUStateSys, addr, 0),
+     DEFINE_PROP_UINT32("base-irq", RISCVIOMMUStateSys, base_irq, 0),
++    DEFINE_PROP_UINT32("irq-count", RISCVIOMMUStateSys, irq_count,
++                       RISCV_IOMMU_INTR_COUNT),
+     DEFINE_PROP_LINK("irqchip", RISCVIOMMUStateSys, irqchip,
+                      TYPE_DEVICE, DeviceState *),
+ };
+diff --git a/hw/riscv/riscv-iommu.c b/hw/riscv/riscv-iommu.c
+index 5209ed2c23..4d6ab6ce5f 100644
+--- a/hw/riscv/riscv-iommu.c
++++ b/hw/riscv/riscv-iommu.c
+@@ -2716,6 +2716,16 @@ static void riscv_iommu_realize(DeviceState *dev, Error **errp)
+ {
+     RISCVIOMMUState *s = RISCV_IOMMU(dev);
+ 
++    /*
++     * ICVEC has four 4-bit vector fields; QEMU currently supports up to
++     * four vectors per interrupt cause (0b11 in each field).
++     */
++    if (s->icvec_avail_vectors & ~UINT64_C(0x3333)) {
++        error_setg(errp, "icvec-avail-vectors must be between 0 and 3 for "
++                   "each interrupt cause");
++        return;
++    }
++
+     /* Report QEMU target physical address space limits. */
+     s->cap = set_field(s->cap, RISCV_IOMMU_CAP_PAS, s->pas_bits);
+ 
+@@ -2880,6 +2890,9 @@ static const Property riscv_iommu_properties[] = {
+     DEFINE_PROP_UINT32("version", RISCVIOMMUState, version,
+         RISCV_IOMMU_SPEC_DOT_VER),
+     DEFINE_PROP_UINT32("pas-bits", RISCVIOMMUState, pas_bits, 0),
++    /* 4 available vectors per interrupt cause (0b11 in each field). */
++    DEFINE_PROP_UINT64("icvec-avail-vectors", RISCVIOMMUState,
++                       icvec_avail_vectors, 0x3333),
+     DEFINE_PROP_UINT32("bus", RISCVIOMMUState, bus, 0x0),
+     DEFINE_PROP_UINT32("ioatc-limit", RISCVIOMMUState, iot_limit,
+         LIMIT_CACHE_IOT),
+-- 
+2.98.0
+
 
