@@ -1,65 +1,64 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CC66606A31F
-	for <qemu-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:10:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7217A606A682
+	for <qemu-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:10:23 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xi5nJ-0006E4-5m; Mon, 28 Dec 2026 03:09:26 -0500
+	id 1xi5n8-0006Bb-0p; Mon, 28 Dec 2026 03:09:15 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <maobibo@loongson.cn>)
- id 1xi5n2-0006Ax-Fn
- for qemu-devel@nongnu.org; Mon, 28 Dec 2026 03:09:11 -0500
+ id 1xi5my-00069T-60
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 03:09:04 -0500
 Received: from mail.loongson.cn ([114.242.206.163])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <maobibo@loongson.cn>) id 1xi5mz-00041V-8o
- for qemu-devel@nongnu.org; Mon, 28 Dec 2026 03:09:06 -0500
+ (envelope-from <maobibo@loongson.cn>) id 1xi5mu-0003Z2-Ce
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 03:09:03 -0500
 Received: from loongson.cn (unknown [10.40.46.54])
- by gateway (Coremail) with SMTP id _____8Bx79IfGTJr0+QsAA--.14683S3;
- Mon, 28 Dec 2026 16:09:03 +0800 (CST)
+ by gateway (Coremail) with SMTP id _____8Ax29EZGTJrxOQsAA--.15074S3;
+ Mon, 28 Dec 2026 16:08:57 +0800 (CST)
 Received: from fedora.loongson.cn (unknown [127.0.0.1])
- by front1 (Coremail) with SMTP id qMiowJCxOs4eGTJrdTZDAA--.61508S2;
- Mon, 28 Dec 2026 16:09:02 +0800 (CST)
+ by front1 (Coremail) with SMTP id qMiowJCxe84SGTJrbTZDAA--.61970S3;
+ Mon, 28 Dec 2026 16:08:56 +0800 (CST)
 From: Bibo Mao <maobibo@loongson.cn>
 To: qemu-devel@nongnu.org
 Cc: Yemu Lu <luyemu@loongson.cn>
-Subject: [PULL 08/24] target/loongarch: Set register CSR_MSGIS as read-only
-Date: Mon, 28 Dec 2026 16:10:16 +0800
-Message-ID: <20261228081032.2627954-9-maobibo@loongson.cn>
+Subject: [PULL 01/24] target/loongarch: Remove csrrd_cpuid() helper
+Date: Mon, 28 Dec 2026 16:10:09 +0800
+Message-ID: <20261228081032.2627954-2-maobibo@loongson.cn>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261228081032.2627954-1-maobibo@loongson.cn>
 References: <20261228081032.2627954-1-maobibo@loongson.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: qMiowJCxOs4eGTJrdTZDAA--.61508S2
+X-CM-TRANSID: qMiowJCxe84SGTJrbTZDAA--.61970S3
 X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
-X-Coremail-Antispam: 1Uk129KBj93XoW7CrWUtrykWFW3Xw4ruF1UCFX_yoW8Wr4fpr
- 43W3yDKrWrXF97Zr9rJay3K3W3Wr95W347tw47CryrAay8JrnYgFyrKa45KFnxJFyfJrWU
- ZFy0yr1UAFsrG3XCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
+X-Coremail-Antispam: 1Uk129KBj93XoWxGF13AF1kCF17XFy5Jw1DurX_yoW5GF4xpr
+ Wa9rW7KF48GaykA3WSq345tw1UZr47Ka12qan3t3sa9a13Xrs2qr40qrnFgF1DJayUWr1F
+ q3WFyr18AFWUX3XCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
  sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
  0xBIdaVrnRJUUUk2b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
  IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
- e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+ e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
  0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
  xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
- 1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1q6rW5McIj6I8E87Iv
- 67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l42xK82IYc2
+ 1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv
+ 67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l42xK82IYc2
  Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
  6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1Y6r17MIIYrxkI7VAKI48JMIIF0x
- vE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
+ vE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
  42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6x
- kF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxU2F4iUUUUU
+ kF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUrNtxDUUUU
 Received-SPF: pass client-ip=114.242.206.163; envelope-from=maobibo@loongson.cn;
  helo=mail.loongson.cn
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
 X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- UPPERCASE_50_75=0.008 autolearn=no autolearn_force=no
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -71,61 +70,74 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UPPERCASE_50_75,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-According LoongArch manual, register CSR_MSGIS is read only. Here
-add read only flag with register CSR_MSGIS and CSR_MSGIR.
+CSR_CPUID is initialized to cs->cpu_index at the beginning of
+loongarch_cpu_reset_hold(), so it can be read through the generic CSR
+read path. No special helper is needed.
+
+HELPER(csrrd_cpuid) is problematic when the vCPU is in guest mode,
+whereas the generic path works correctly. Remove the csrrd_cpuid()
+helper.
 
 Signed-off-by: Bibo Mao <maobibo@loongson.cn>
 Reviewed-by: Yemu Lu <luyemu@loongson.cn>
 ---
- target/loongarch/csr.c | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ target/loongarch/tcg/csr_helper.c                      | 10 ----------
+ target/loongarch/tcg/helper.h                          |  1 -
+ target/loongarch/tcg/insn_trans/trans_privileged.c.inc |  1 -
+ 3 files changed, 12 deletions(-)
 
-diff --git a/target/loongarch/csr.c b/target/loongarch/csr.c
-index 42a69f6786..207d00e78e 100644
---- a/target/loongarch/csr.c
-+++ b/target/loongarch/csr.c
-@@ -13,14 +13,15 @@
-         .flags  = FL                                       \
-     }
+diff --git a/target/loongarch/tcg/csr_helper.c b/target/loongarch/tcg/csr_helper.c
+index 7cba8035df..07b4b25fbd 100644
+--- a/target/loongarch/tcg/csr_helper.c
++++ b/target/loongarch/tcg/csr_helper.c
+@@ -60,16 +60,6 @@ target_ulong HELPER(csrrd_pgd)(CPULoongArchState *env)
+     return v;
+ }
  
--#define CSR_OFF_ARRAY(NAME, N)                             \
-+#define CSR_OFF_ARRAY_FLAGS(NAME, N, FL)                   \
-     [LOONGARCH_CSR_##NAME(N)] = {                          \
-         .name   = (stringify(NAME##N)),                    \
-         .offset = CSR_OFFSET(CSR_##NAME[N]),               \
--        .flags  = CSRFL_BASIC                              \
-+        .flags  = FL                                       \
-     }
- 
- #define CSR_OFF(NAME)             CSR_OFF_FLAGS(NAME, CSRFL_BASIC)
-+#define CSR_OFF_ARRAY(NAME, N)    CSR_OFF_ARRAY_FLAGS(NAME, N, CSRFL_BASIC)
- 
- static CSRInfo csr_info[] = {
-     CSR_OFF_FLAGS(CRMD, CSRFL_EXITTB),
-@@ -117,11 +118,11 @@ static CSRInfo csr_info[] = {
-     CSR_OFF_ARRAY(PERFCNTR, 14),
-     CSR_OFF_ARRAY(PERFCTRL, 15),
-     CSR_OFF_ARRAY(PERFCNTR, 15),
--    CSR_OFF_ARRAY(MSGIS, 0),
--    CSR_OFF_ARRAY(MSGIS, 1),
--    CSR_OFF_ARRAY(MSGIS, 2),
--    CSR_OFF_ARRAY(MSGIS, 3),
--    CSR_OFF(MSGIR),
-+    CSR_OFF_ARRAY_FLAGS(MSGIS, 0, CSRFL_READONLY),
-+    CSR_OFF_ARRAY_FLAGS(MSGIS, 1, CSRFL_READONLY),
-+    CSR_OFF_ARRAY_FLAGS(MSGIS, 2, CSRFL_READONLY),
-+    CSR_OFF_ARRAY_FLAGS(MSGIS, 3, CSRFL_READONLY),
-+    CSR_OFF_FLAGS(MSGIR, CSRFL_READONLY),
- };
- 
- CSRInfo *get_csr(unsigned int csr_num)
+-target_ulong HELPER(csrrd_cpuid)(CPULoongArchState *env)
+-{
+-    LoongArchCPU *lac = env_archcpu(env);
+-    CPUSysState *sys = env_sys(env);
+-
+-    sys->CSR_CPUID = CPU(lac)->cpu_index;
+-
+-    return sys->CSR_CPUID;
+-}
+-
+ target_ulong HELPER(csrrd_tval)(CPULoongArchState *env)
+ {
+     return cpu_loongarch_get_timer_ticks(env_timer(env));
+diff --git a/target/loongarch/tcg/helper.h b/target/loongarch/tcg/helper.h
+index 7ee655b027..60ebf35d1f 100644
+--- a/target/loongarch/tcg/helper.h
++++ b/target/loongarch/tcg/helper.h
+@@ -96,7 +96,6 @@ DEF_HELPER_1(rdtime_d, i64, env)
+ #ifndef CONFIG_USER_ONLY
+ /* CSRs helper */
+ DEF_HELPER_1(csrrd_pgd, i64, env)
+-DEF_HELPER_1(csrrd_cpuid, i64, env)
+ DEF_HELPER_1(csrrd_tval, i64, env)
+ DEF_HELPER_1(csrrd_msgir, i64, env)
+ DEF_HELPER_2(csrwr_stlbps, i64, env, tl)
+diff --git a/target/loongarch/tcg/insn_trans/trans_privileged.c.inc b/target/loongarch/tcg/insn_trans/trans_privileged.c.inc
+index 6728ce5ec9..7d12e06b35 100644
+--- a/target/loongarch/tcg/insn_trans/trans_privileged.c.inc
++++ b/target/loongarch/tcg/insn_trans/trans_privileged.c.inc
+@@ -80,7 +80,6 @@ void loongarch_csr_translate_init(void)
+     SET_CSR_FUNC(PGD,   gen_helper_csrrd_pgd, NULL);
+     SET_CSR_FUNC(PWCL,  NULL, gen_helper_csrwr_pwcl);
+     SET_CSR_FUNC(PWCH,  NULL, gen_helper_csrwr_pwch);
+-    SET_CSR_FUNC(CPUID, gen_helper_csrrd_cpuid, NULL);
+     SET_CSR_FUNC(TCFG,  NULL, gen_helper_csrwr_tcfg);
+     SET_CSR_FUNC(TVAL,  gen_helper_csrrd_tval, NULL);
+     SET_CSR_FUNC(TICLR, NULL, gen_helper_csrwr_ticlr);
 -- 
 2.54.0
 
