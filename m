@@ -1,113 +1,103 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 058A8606A31F
-	for <qemu-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:48:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC499606A31F
+	for <qemu-devel@archiver.kernel.org>; Mon, 28 Dec 2026 08:51:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=n8tt01VZ
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=SPs8Na7h
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xi6N1-0002ce-66; Mon, 28 Dec 2026 03:46:19 -0500
+	id 1xi6RP-0004uP-IS; Mon, 28 Dec 2026 03:50:51 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <uverma@linux.ibm.com>)
- id 1xi6Mv-0002bZ-2O; Mon, 28 Dec 2026 03:46:14 -0500
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <uverma@linux.ibm.com>)
- id 1xi6Mt-0003QX-5h; Mon, 28 Dec 2026 03:46:12 -0500
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BS80s6h2928828; Mon, 28 Dec 2026 08:46:06 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-transfer-encoding:date:from:message-id:mime-version
- :subject:to; s=pp1; bh=0KSsnYIm5WnS1YMly8t60Ek28Dc7zQZDs9rrj0vdL
- Tg=; b=n8tt01VZzwqM8dcSoN4rEjPQsUzsBdxQR1xXIoJkihPbbJokuKa1b36j8
- c0sRxY9bSpWR45lDB+nwwJMSEo1atSJikVZFfmi+ld4VxJvTIq5+Nn8Q+q/RLnnu
- Dp3tUMEZoD1fZbCAx7dXvoi+UDu46/krcZfVJbX+YeEAONec3fKlpFPUTCiy4az9
- cm+VQy9HMOaIl4k8Zfv6AsQCIh61AnFquHlSlKCAmrX6Spjq8ZBxfqSF4I1LrF+E
- ANetehDClyoQuO4CiGeuMWo9PZyJdoSUeIJDzO6iA26tEjxQJF8kzikefM/6X1WP
- qwnBxmcMs+dwQKXQ0j/XKrUvB5DeA==
-Received: from ppma23.wdc07v.mail.ibm.com
- (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt58qwyn7-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Mon, 28 Dec 2026 08:46:05 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
- by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BS7o6tZ2230562; Mon, 28 Dec 2026 08:46:05 GMT
-Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
- by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jtsdgkt4r-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 28 Dec 2026 08:46:05 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com
- [10.39.53.230])
- by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6BS8k35w25559806
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 28 Dec 2026 08:46:03 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id C24A258054;
- Mon, 28 Dec 2026 08:46:03 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 338AA5805C;
- Mon, 28 Dec 2026 08:46:00 +0000 (GMT)
-Received: from li-bd0dea4c-2912-11b2-a85c-e84940f94d2e.bl1-in.ibm.com (unknown
- [9.123.12.1]) by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
- Mon, 28 Dec 2026 08:45:59 +0000 (GMT)
-From: Utkarsh Verma <uverma@linux.ibm.com>
-To: qemu-devel@nongnu.org, qemu-ppc@nongnu.org
-Cc: Amit Machhiwal <amachhiw@linux.ibm.com>,
- Chinmay Rath <rathc@linux.ibm.com>, Gautam Menghani <gautam@linux.ibm.com>,
- Harsh Prateek Bora <harshpb@linux.ibm.com>,
- Nicholas Piggin <npiggin@gmail.com>, qemu-stable@nongnu.org,
- Utkarsh Verma <uverma@linux.ibm.com>
-Subject: [PATCH v3 0/3] spapr: nested: Fix OOB read and return codes in
- H_GUEST_{GET, SET}_STATE
-Date: Mon, 28 Dec 2026 14:15:45 +0530
-Message-ID: <20261228084548.191523-1-uverma@linux.ibm.com>
-X-Mailer: git-send-email 2.55.0
+ (Exim 4.90_1) (envelope-from <qingwei.hu@bytedance.com>)
+ id 1xi6RM-0004tv-Vq
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 03:50:49 -0500
+Received: from mail-pg1-x529.google.com ([2607:f8b0:4864:20::529])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <qingwei.hu@bytedance.com>)
+ id 1xi6RG-0007gW-VW
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 03:50:48 -0500
+Received: by mail-pg1-x529.google.com with SMTP id
+ 41be03b00d2f7-ce1a6b24b52so2679253a12.3
+ for <qemu-devel@nongnu.org>; Mon, 28 Dec 2026 00:50:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=bytedance.com; s=google; t=1798447837; x=1799052637; darn=nongnu.org;
+ h=to:references:message-id:content-transfer-encoding:cc:date
+ :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=PfFfJm4ZSE4Meos4hw2AyhV4elsTKCDsNeQ/JDq7fkE=;
+ b=SPs8Na7hIlfwwp6lirM+gqArfqNZh4fU51szyCrPldnDBihcn+YoeCr4cWKoFGgdgP
+ msIQcWQQDvRCi4dOkAr90WnaETI3HBCDyBFadGZkrUHNrAoEEFU5oxqHfAyltDLdzAYO
+ YNvMwwTiQ5uQ3qpTANeMp5Y8zu7mWPIxf1u3kWB1lKdZXz08ntWdQTy0wfq5fA0yweSk
+ uKuCbITPuRFe+dng+9HGVyvyrmO3wDZp62FruHtI/DqrTqz4p6ugOdeZAwHXWoSzQiZY
+ k1/xVnYXuzl98S5u6JE8YaeXs4BQSF4oggvXygYbiXOZTUvOy4NGZjoYgw/mF+UglmQj
+ 4MpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798447837; x=1799052637;
+ h=to:references:message-id:content-transfer-encoding:cc:date
+ :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=PfFfJm4ZSE4Meos4hw2AyhV4elsTKCDsNeQ/JDq7fkE=;
+ b=RjdWoE2nVXYOOJzFwTAt6EFjcZ/EetVMSSGWO9vL/Y8NTPSXWKh2vmz7Dzu6T1bMGq
+ TH7leOUEKpCrTGlcdw9cazkV2Uy1ZnpL3eeAaZ/qsaGuj6l7qjTsRlwlctvDAXweBur0
+ Ps0Ga/h4nJhTLUkCbGQETW5VJ1JV+E3b4EK28VQytAO802HIGom4uk3Lv9zb1Eb48CDC
+ 01VvIl7D1BVdf9BcIukVG5c0FB1wYfbCaAFMMaZZEyJkrsCJhWgS09uR6Iv92wuiYS9h
+ pBy9n13+wLlQ+UflRD8icknu7yCbEh+IguknmQZSa9Dt1OjKnXwo/Lt3e2gfeQOuCQt/
+ g2gg==
+X-Gm-Message-State: AB4q+uGccfTo+y/PXnHw5xSV5iTRDGkmU+di3QaeOFaGEzVIlnB2mdTd
+ A4G1/uDoQXsmWxvhGEgnj7ZYzxqxK4BDknxzNJB9whPenzQAyQIl/9ayiFixNFSYv7U=
+X-Gm-Gg: AZFdTZeVITCb8Ka1+WSd0jwItb/yDU2ZwPZkT0U8/jamhu6sCkzsPidMhnFWXB0MkXj
+ 9uFQcnqeQwIx68b8YvfWOTzMmoIgHOBNHDNQKjnbzjm+47ZRot5uJE6i4Mk+pj3S+CHU31hwKoa
+ h/VEp38rBl5eWfsMiAX5xPAgBq1vudNYuhwxh0da9eBPQfsoM3ZA6I3Dduln5IL0+4f9Gp8d4c7
+ WHjVyhednh9mrUL18mWGLq9GA/C3tArdel6D2OsmcZAaJH7DyQO0qd4jIk0x62GcHl3L7vqd8XU
+ sXzxN3yyvwRDi90Vix4p41leJVQ2v/cRcJhwtOv4eyPSMWRqbexz91yLB8E0JfAR3p3qkXOa0Wc
+ 1yrD9xw5k82bGzezvibuQq+20orZ6DEbSzVtioOUL63ppxf+BH8WBcmV1W6zxvUYItUMt0MJkEQ
+ 4wawfB1apSNRHeHFHm+spFErH/7zEeb2LRXumV5NY+519vQo2Fhi0gdbcyMfthEMV3kHczEwsdX
+ 9nvDfqkwYHGZ0IdT4CdsWkuzIeAGv8H5pFVq9xk46f6aB+bQh66nkxieFvDGAnhCGoSUtxqxuCa
+ 7qwAps2bLdJWbnnHO3RZGimALX2qr0tnqIJ/CscIK5GWkkumR9uzZKhH8tzshXj41esB5lryz6H
+ +M2Ft
+X-Received: by 2002:a05:6a20:7d8a:b0:429:eb1a:5f8d with SMTP id
+ adf61e73a8af0-430dc83f62dmr17519783637.21.1798447836713; 
+ Mon, 28 Dec 2026 00:50:36 -0800 (PST)
+Received: from smtpclient.apple ([186.240.245.239])
+ by smtp.gmail.com with ESMTPSA id
+ 41be03b00d2f7-ce43c12c3e7sm14342561a12.4.2026.12.28.00.50.32
+ (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+ Mon, 28 Dec 2026 00:50:36 -0800 (PST)
+Content-Type: text/plain;
+	charset=utf-8
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAzMiBTYWx0ZWRfX2VueRQOINmHx
- 7fGxhtEMhvINCMawOAxZsV+STVyikt6tK4AtatGxWG3Iiy4y6uaEdNIayX6PCCqb++nn1oyZGij
- 83U3S47g/XVq0DIdSCXfVrY9OPZ+VE2T0YRutUaIqVTggKL/Df8otcP+80g5FKPC0CaPe0fFGXv
- dP3XrWmkSSQPEhd0eUugorjz36Ysav1aUWGAL+PZTcr82uEUQRhLjzC67NTRj8D8Tk4CPs8OHNe
- cbSWcQ0eiozL5rkGLeF8HVbPOUg16jlEqp44Kln/3BVh+XiYkhburrzeYW4AY52/1HfOeqkkUSZ
- UWbMGRxKXaQDx6Jxt1/C4D1LPmWDYsCQEMNMQXB7tmEwWDuLl1RWGKo3mabkecbL4FGbTEE0kKe
- 3Yn6fq4gr0kpWuUgfok90jCuHJDs9hvEROyVNIG1ObzTUhSh6iVRekypUp5o644P9TbAV8FMQqf
- HfcVy37V9zlzVmMRw2w==
-X-Authority-Analysis: v=2.4 cv=IuSL47/g c=1 sm=1 tr=0 ts=6b3221ce cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=p0WdMEafAAAA:8
- a=QVNxV7qvNjMemyBpoDAA:9
-X-Proofpoint-GUID: AmCNMPqXWCzQcTwcSQOB_AkfdO1OZhSV
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAzMiBTYWx0ZWRfX/XqY33kQblLo
- lDvrCbb/XmyH1g3j7eAh1u3RQMJvcTUWymAUnBneNm29fxHkyYS2ZDB/owk5kOOQlSocZVfYWrR
- QWmHH5nJsNgCQnZbz2j6EyQlf6MBdDA=
-X-Proofpoint-ORIG-GUID: wbbfwwr1g5uDWqAxFPtnRNB3bvrhSAkr
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_03,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 adultscore=0 lowpriorityscore=0 suspectscore=0 phishscore=0
- spamscore=0 impostorscore=0 bulkscore=0 malwarescore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280032
-Received-SPF: pass client-ip=148.163.156.1; envelope-from=uverma@linux.ibm.com;
- helo=mx0a-001b2d01.pphosted.com
-X-Spam_score_int: -26
-X-Spam_score: -2.7
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.300.41.1.7\))
+Subject: Re: [External] [PATCH 1/3] hw/riscv/virt: Add device memory region
+ support
+From: Qingwei Hu <qingwei.hu@bytedance.com>
+In-Reply-To: <e464c4fe-912e-46cd-b795-d800418e46a2@oss.qualcomm.com>
+Date: Mon, 28 Dec 2026 16:50:20 +0800
+Cc: qemu-devel@nongnu.org, qemu-riscv@nongnu.org, palmer@dabbelt.com,
+ alistair.francis@wdc.com, liwei1518@gmail.com,
+ zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com,
+ david@kernel.org, mst@redhat.com, pbonzini@redhat.com
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <7897F71B-302A-41FB-8A17-3BAD26F00415@bytedance.com>
+References: <cover.1798018851.git.qingwei.hu@bytedance.com>
+ <4a47d1acd65839f33b2ae4c7de58dd8479ecf89e.1798018851.git.qingwei.hu@bytedance.com>
+ <d3054602-29a5-4958-93ec-8244bfc2da68@oss.qualcomm.com>
+ <85F8A8D6-2C07-4D43-9DF2-C10E2B8BECA9@bytedance.com>
+ <e464c4fe-912e-46cd-b795-d800418e46a2@oss.qualcomm.com>
+To: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+X-Mailer: Apple Mail (2.3864.300.41.1.7)
+Received-SPF: pass client-ip=2607:f8b0:4864:20::529;
+ envelope-from=qingwei.hu@bytedance.com; helo=mail-pg1-x529.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H4=-0.01, RCVD_IN_MSPIKE_WL=-0.01, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -119,57 +109,235 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series fixes an out-of-bounds read of the guest state buffer in
-H_GUEST_{GET,SET}_STATE (and H_GUEST_RUN_VCPU, which shares the code),
-and makes these hcalls return the error codes PAPR specifies instead of
-asserting or returning H_P3 for everything.
+Hi Daniel,
 
-Patch 1 adds length checks before the element header and payload are
-read, and fixes the over-read in log_element().
-Patch 2 makes guest_state_request_check() report why it failed, and
-returns PAPR-compliant codes per hcall.
-Patch 3 (from Amit) rejects buflen == 0, which crashed QEMU with a
-SIGSEGV in address_space_unmap().
+> On Dec 25, 2026, at 18:10, Daniel Henrique Barboza =
+<daniel.barboza@oss.qualcomm.com> wrote:
+>=20
+>=20
+>=20
+> On 12/25/2026 3:44 AM, Qingwei Hu wrote:
+>> Hi Daniel,
+>>> On Dec 24, 2026, at 21:16, Daniel Henrique Barboza =
+<daniel.barboza@oss.qualcomm.com> wrote:
+>>>=20
+>>>=20
+>>>=20
+>>> On 12/23/2026 7:04 AM, Qingwei Hu wrote:
+>>>> Reserve space for memory devices above DRAM on RV64. Calculate the
+>>>> 1 GiB-aligned base and the size in virt_get_device_memory_range(),
+>>>> including 1 GiB of alignment space per slot as on PC.
+>>>> Have virt_init_device_memory() validate the RAM and device memory
+>>>> ranges and return the end of memory. Account for slot padding and
+>>>> base alignment when checking the limit. On RV64, reserve space for
+>>>> the high PCIe MMIO window within the 56-bit physical address space
+>>>> and align the window above the returned end address.
+>>>> AI-used-for: code
+>>>> Signed-off-by: Qingwei Hu <qingwei.hu@bytedance.com>
+>>>> ---
+>>>=20
+>>> LGTM overall.  A few nits:
+>>>=20
+>>>=20
+>>>>  hw/riscv/Kconfig |  1 +
+>>>>  hw/riscv/virt.c  | 60 =
+++++++++++++++++++++++++++++++++++++++++++++----
+>>>>  2 files changed, 57 insertions(+), 4 deletions(-)
+>>>> diff --git a/hw/riscv/Kconfig b/hw/riscv/Kconfig
+>>>> index ccdd27d250..8046745f79 100644
+>>>> --- a/hw/riscv/Kconfig
+>>>> +++ b/hw/riscv/Kconfig
+>>>> @@ -56,6 +56,7 @@ config RISCV_VIRT
+>>>>      select DEVICE_TREE
+>>>>      select RISCV_NUMA
+>>>>      select GOLDFISH_RTC
+>>>> +    select MEM_DEVICE
+>>>>      select PCI
+>>>>      select PCI_EXPRESS_GENERIC_BRIDGE
+>>>>      select PFLASH_CFI01
+>>>> diff --git a/hw/riscv/virt.c b/hw/riscv/virt.c
+>>>> index ca4d5bc05b..4a61e1be5b 100644
+>>>> --- a/hw/riscv/virt.c
+>>>> +++ b/hw/riscv/virt.c
+>>>> @@ -19,6 +19,7 @@
+>>>>   */
+>>>>    #include "qemu/osdep.h"
+>>>> +#include "qemu/bitops.h"
+>>>>  #include "qemu/units.h"
+>>>>  #include "qemu/error-report.h"
+>>>>  #include "qemu/guest-random.h"
+>>>> @@ -57,6 +58,7 @@
+>>>>  #include "hw/pci/pci.h"
+>>>>  #include "hw/pci-host/gpex.h"
+>>>>  #include "hw/display/ramfb.h"
+>>>> +#include "hw/acpi/acpi.h"
+>>>>  #include "hw/acpi/aml-build.h"
+>>>>  #include "qapi/qapi-type-infos-common.h"
+>>>>  #include "hw/virtio/virtio-iommu.h"
+>>>> @@ -715,6 +717,55 @@ static void virt_machine_done(Notifier =
+*notifier, void *data)
+>>>>      }
+>>>>  }
+>>>>  +static void virt_get_device_memory_range(RISCVVirtState *s,
+>>>> +                                         hwaddr *devmem_base,
+>>>> +                                         ram_addr_t *devmem_size)
+>>>=20
+>>> I suggest changing the function to use a MachineState *ms instead of =
+RISCVVIRTState,
+>>> while adding a new 'hwaddr ram_base' parameter to get the =
+s->memmap[VIRT_DRAM].base
+>>> val.  It makes the code generic enough to be reused later by other =
+machines.
+>> I=E2=80=99ll make the change in v2.
+>>>=20
+>>>=20
+>>>> +{
+>>>> +    MachineState *ms =3D MACHINE(s);
+>>>> +    ram_addr_t size;
+>>>> +    hwaddr addr;
+>>>> +
+>>>> +    size =3D ms->maxram_size - ms->ram_size;
+>>>> +    addr =3D ROUND_UP(s->memmap[VIRT_DRAM].base + ms->ram_size, =
+GiB);
+>>>> +
+>>>> +    /* Allow for up to 1 GiB alignment per memory slot. */
+>>>> +    size +=3D ms->ram_slots * GiB;
+>>>> +
+>>>> +    *devmem_base =3D addr;
+>>>> +    *devmem_size =3D size;
+>>>> +}
+>>>> +
+>>>> +static hwaddr virt_init_device_memory(RISCVVirtState *s, hwaddr =
+mem_limit)
+>>>> +{
+>>>> +    MachineState *ms =3D MACHINE(s);
+>>>> +    const hwaddr ram_base =3D s->memmap[VIRT_DRAM].base;
+>>>> +    hwaddr devmem_base;
+>>>> +    ram_addr_t devmem_size;
+>>>> +
+>>>> +    if (MAX(ms->ram_size, ms->maxram_size) > mem_limit - ram_base) =
+{
+>>>> +        error_report("maxmem leaves no room for high PCIe MMIO");
+>>>> +        exit(EXIT_FAILURE);
+>>>> +    }
+>>>> +    if (ms->maxram_size <=3D ms->ram_size) {
+>>>> +        return ram_base + ms->ram_size;
+>>>> +    }
+>>>=20
+>>>=20
+>>> I am not aware of any case where ms->maxram_size will be smaller =
+than ms->ram_size.
+>>> Care to give an example?
+>> Here's an example that maxram_size can be smaller than ram_size:
+>> qemu-system-riscv64 \
+>>     -machine virt,memory-backend=3Dram0 \
+>>     -object memory-backend-ram,id=3Dram0,size=3D1G \
+>>     -m slots=3D1,maxmem=3D512M \
+>>     -S -bios none -nodefaults -display none -qmp stdio
+>> In this case, machine_set_mem() sets maxram_size to 512 MiB. Later,
+>> qemu_resolve_machine_memdev() sets ram_size to 1 GiB, while =
+maxram_size
+>> remains at 512 MiB.
+>> This can also happen when the -m option is omitted entirely.
+>=20
+> Interesting.  I wasn't aware of it.
+>=20
+>> I'd prefer to keep the current checks to account for this case and =
+avoid
+>> an unsigned underflow in maxram_size - ram_size when calculating the =
+device
+>> memory size.
+>=20
+>> Would you prefer to keep these defensive checks or fix the underlying =
+issue
+>> in the generic memory initialization code?
+>=20
+>=20
+> Feel free to fix the generic mem code if you want.  I consider that to =
+be
+> out of scope for this patch/series though.
+>=20
+>=20
+> For now let's keep the check as is.  If you could add a small comment =
+with a short
+> version of what you just said, e.g. "maxram_size can be smaller than =
+ms->ram_size
+> in cases where -m is omitted because machine_set_mem() set it to =
+512MiB and later
+> qemu_resolve_machine_memdev() set ram_size to 1Gb", that would be =
+great.
+>=20
+>=20
+> Thanks,
+> Daniel
 
-Change in v3:
-- Bring the assert(buflen <= GSB_MAX_BUF_SIZE) change from patch 2 to
-  patch 1.
-- In the patch 1 commit message, mention the guest triggerable assert
-  replacement change.
-- In patch 2 commit message, add the fixes tag.
-- In patch 2, add the gsr_buf_too_small helper function.
-- In patch 3, add my SoB to Amit's patch, which I missed in v2.
+Thank you for your suggestion. No problem. I will add comment in the v2
+version to explain what the code does.
 
-Changes in v2:
-- Split the original patch into three.
-- Return codes now depend on the hcall, as PAPR specifies.
-- Added Amit's zero-length fix.
+Thanks,
+Qingwei
 
-v1: https://lore.kernel.org/qemu-devel/20261120080829.195131-1-uverma@linux.ibm.com/
-v2: https://lore.kernel.org/qemu-devel/20261130104850.190510-1-uverma@linux.ibm.com/
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4741
+>=20
+>>>=20
+>>>> +
+>>>> +    if (ms->ram_slots > ACPI_MAX_RAM_SLOTS) {
+>>>> +        error_report("Unsupported number of memory slots: %" =
+PRIu64
+>>>> +                     " (maximum: %d)", ms->ram_slots, =
+ACPI_MAX_RAM_SLOTS);
+>>>> +        exit(EXIT_FAILURE);
+>>>> +    }
+>>>> +
+>>>> +    virt_get_device_memory_range(s, &devmem_base, &devmem_size);
+>>>> +    if (devmem_size > mem_limit - devmem_base) {
+>>>> +        error_report("maxmem and slots leave no room for high PCIe =
+MMIO");
+>>>> +        exit(EXIT_FAILURE);
+>>>> +    }
+>>>> +
+>>>> +    machine_memory_devices_init(ms, devmem_base, devmem_size);
+>>>> +    return devmem_base + devmem_size;
+>>>> +}
+>>>> +
+>>>>  static void virt_machine_init(MachineState *machine)
+>>>>  {
+>>>>      RISCVVirtState *s =3D RISCV_VIRT_MACHINE(machine);
+>>>> @@ -877,11 +928,12 @@ static void virt_machine_init(MachineState =
+*machine)
+>>>>          virt_high_pcie_memmap.base =3D VIRT32_HIGH_PCIE_MMIO_BASE;
+>>>>          virt_high_pcie_memmap.size =3D VIRT32_HIGH_PCIE_MMIO_SIZE;
+>>>>      } else {
+>>>> +        const hwaddr mem_limit =3D BIT_ULL(56) - =
+VIRT64_HIGH_PCIE_MMIO_SIZE;
+>>>=20
+>>> Instead of BIT_ULL(56) please add a macro with a meaningful name.
+>> I=E2=80=99ll make the change in v2.
+>>>=20
+>>>=20
+>>> Thanks,
+>>> Daniel
+>>>> +        hwaddr mem_end =3D virt_init_device_memory(s, mem_limit);
+>>>> +
+>>>>          virt_high_pcie_memmap.size =3D VIRT64_HIGH_PCIE_MMIO_SIZE;
+>>>> -        virt_high_pcie_memmap.base =3D s->memmap[VIRT_DRAM].base +
+>>>> -                                     machine->ram_size;
+>>>> -        virt_high_pcie_memmap.base =3D
+>>>> -            ROUND_UP(virt_high_pcie_memmap.base, =
+virt_high_pcie_memmap.size);
+>>>> +        virt_high_pcie_memmap.base =3D ROUND_UP(mem_end,
+>>>> +                                              =
+VIRT64_HIGH_PCIE_MMIO_SIZE);
+>>>>      }
+>>>>        /* register system main memory (actual RAM) */
+>> Thanks,
+>> Qingwei
 
-Amit Machhiwal (1):
-  spapr: nested: Reject zero length buffer in H_GUEST_{GET,SET}_STATE
-
-Utkarsh Verma (2):
-  spapr: nested: Check guest state buffer len in H_GUEST_{GET,SET}_STATE
-  spapr: nested: Fix the return codes for H_GUEST_{GET,SET}_STATE and
-    H_GUEST_RUN_VCPU
-
- hw/ppc/spapr_nested.c         | 63 +++++++++++++++++++++++++----------
- include/hw/ppc/spapr.h        |  4 +++
- include/hw/ppc/spapr_nested.h |  1 +
- 3 files changed, 50 insertions(+), 18 deletions(-)
-
--- 
-2.55.0
 
 
