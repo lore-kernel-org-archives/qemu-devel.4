@@ -1,49 +1,50 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29B60606A682
-	for <qemu-devel@archiver.kernel.org>; Mon, 28 Dec 2026 11:03:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F116B606A31F
+	for <qemu-devel@archiver.kernel.org>; Mon, 28 Dec 2026 11:03:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=crudebyte.com header.i=@crudebyte.com header.a=rsa-sha256 header.s=kylie header.b=Jm5yrzJK
+	dkim=pass (4096-bit key) header.d=crudebyte.com header.i=@crudebyte.com header.a=rsa-sha256 header.s=kylie header.b=SPzCtLyJ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xi8VI-0000Z2-P8; Mon, 28 Dec 2026 06:03:00 -0500
+	id 1xi8Ux-00008f-Il; Mon, 28 Dec 2026 06:02:39 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1)
- (envelope-from <0f5aed129ad089a71342fb8725f9b667cdfdc59d@kylie.crudebyte.com>)
- id 1xi8VG-0000Pj-NS
- for qemu-devel@nongnu.org; Mon, 28 Dec 2026 06:02:58 -0500
+ (envelope-from <5017f999ee8d91e24d0bea9217c44d754a8802d8@kylie.crudebyte.com>)
+ id 1xi8Uv-00008D-TL
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 06:02:37 -0500
 Received: from kylie.crudebyte.com ([5.189.157.229])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1)
- (envelope-from <0f5aed129ad089a71342fb8725f9b667cdfdc59d@kylie.crudebyte.com>)
- id 1xi8VE-0003IR-SO
- for qemu-devel@nongnu.org; Mon, 28 Dec 2026 06:02:58 -0500
+ (envelope-from <5017f999ee8d91e24d0bea9217c44d754a8802d8@kylie.crudebyte.com>)
+ id 1xi8Uu-0008Nn-4D
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 06:02:37 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=crudebyte.com; s=kylie; h=Cc:To:Subject:Date:From:References:In-Reply-To:
  Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Content-ID:
- Content-Description; bh=EHH9xU0Dq5K67l6vLuL9fCosDwYmUTiPz0/X9324voU=; b=Jm5yr
- zJKD2/pdHewxykksR1ol1e/b7b2thgGUjKw5bZJJlBXD2P9TpNnYKeKl4aBWGtz88IaMgGrurgKr3
- 5MdCy6xF6Y/Bt/0A5BLoL652MDVxvuEVIVm5qx+Z49rM75aG1zkPpfjgKjfLBmyuI/+T3K+XuLhz6
- TCu1OIbil+D1/0ed63l92D4ObsngTY0NMRV8BEWaKQLLpKcowIf8ZfsSvnQkCIukYl46p1LvANYsK
- 5sU9bH4ZNwpsO8Ke4VcO53UQAjCJ54lmdEkJFYKbpaDTbKOkDuUCwIoQf505CGNW05bbq3GDsjyaQ
- 4rlpwFXvDuk0BlozLRfuQPBroXSqXV+2orN4GuMMmXyV3vdv5rdOUyFsS1d/ACGrgvUKmGtWZfaFl
- m9Cq3qr67idv1dxb2TcyExQuqwZ2DbP5VLEp/wEuaRsJ4DJAzxUdvJM24WUqw2+q9rvUeAAb12MsA
- yFoqBD4G2yIajqwKXL3mxklfUvFDaQmrAX8BmyDjMVAovoWxTwSl2UPA9MU5Uy9sA2GWdh+PzXtAT
- 0oJGF4I3TGvBsg15RROHUpONNhDYB7BHf6elBQrO5H3UstJf73LVveTBbVeMJmm/RJuJpegFdZwpY
- jYr7pv+tgffMDTQBXRAfuv+KpJ541S0YUJRjb2In9mn0/MpSvP3HM2UQIlTTJg=;
-Message-ID: <0f5aed129ad089a71342fb8725f9b667cdfdc59d.1798454312.git.qemu_oss@crudebyte.com>
+ Content-Description; bh=SaKaZnSIss+ub3Y8WZPBroBWFktX7xPOyGpCqfC5j6I=; b=SPzCt
+ LyJbIDqlxPheISqzqvY6YNisb0yKa6r0HaXic8Qr1XgdfvcG/7la0XuybVsVsVDUJiPrxkmsckzqL
+ xI3u7Bryi8TNV+mBuYcH8LCeP1T6fMvFyDl1iukaDL1a89m6Kw9mWCwc6Hjq9EaSZ0dLd/pyoWz5G
+ 4Mdiu8OsVHRxXSaQl5wxQwbPhi2LxVpZoA0e4Fg/zc1XxHuqd1zn4/yn42sAAMQdd9qQY44uJmoaj
+ 1SYW3h0CLjge5NuzSbldS8eJQ0YWcIQTJu2LU7zlHYOSvtEtOs2pLTRS2CQxQc8gOFzPHDuCdnX4M
+ ATHDR6LPW8NTSPHJVLnnSfggD8UaADVbr5Zqq93/InnWgR01qs5x60z5/9GuJUyZSIktTJaChWvkG
+ naS0BKoYN77l9MICxdU+vbH+2auoZc15u6TRBwr+JfS0Tquq8675T7fKlvNdV1HLkWAzmnqfs/t09
+ qSXtyunIf918232gunoTIaRRKfES4NOWMeyP0nSKrNRS14iH2yVaAhWDuM0EttHYSH/fAmWEmoyzM
+ UtJRU28FaDq/x8ie0/Z+SCtqyDRVaMeW7AfkwvRTdNV7rSitHfn9x5ag368uPIpFXCzKuNAdG/Jx2
+ bmPbfYMrA3xHWRcWttZB63yGcZ81GVkdT3BZ0OIL5t/ksN+eenhG/225v3yvIo=;
+Message-ID: <5017f999ee8d91e24d0bea9217c44d754a8802d8.1798454312.git.qemu_oss@crudebyte.com>
 In-Reply-To: <cover.1798454312.git.qemu_oss@crudebyte.com>
 References: <cover.1798454312.git.qemu_oss@crudebyte.com>
 From: Christian Schoenebeck <qemu_oss@crudebyte.com>
-Date: Mon, 28 Dec 2026 11:33:37 +0100
-Subject: [PATCH v3 8/8] tests/9p: add FID type atomicity test cases
+Date: Mon, 28 Dec 2026 11:33:26 +0100
+Subject: [PATCH v3 5/8] tests/9p-client: add ability to schedule requests
+ without notifying
 To: qemu-devel@nongnu.org
 Cc: Greg Kurz <groug@kaod.org>
 Received-SPF: pass client-ip=5.189.157.229;
- envelope-from=0f5aed129ad089a71342fb8725f9b667cdfdc59d@kylie.crudebyte.com;
+ envelope-from=5017f999ee8d91e24d0bea9217c44d754a8802d8@kylie.crudebyte.com;
  helo=kylie.crudebyte.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -70,138 +71,139 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Add two new test cases:
+Add a 'noSend' field to TLOpenOpt and TXattrCreateOpt: if set, such
+9p requests are written into the virtqueue's available ring as usual,
+which makes them available to the device, however the device (i.e.
+9p server) is not notified about the new virtio descriptors (new 9p
+requests) yet.
 
-  - 'synth/fid_type/atomic_claim'
-  - 'local/fid_type/atomic_claim'
+This change allows to send multiple 9p requests simultaneously,
+needed by the subsequently added 9p test case.
 
-Both actually test the same thing (just on the 'synth' and 'local'
-fs driver backend respectively):
-
-  1. Clone an unopened directory FID.
-  2. Send a Tlopen and a Txattrcreate request simultaneously.
-  3. Collect both responses (no matter in which order they arrive).
-
-The core verification is: Tlopen must have won the FID type
-transition race, i.e. it must have been the request that assigned
-the directory type to the FID, while the Txattrcreate request must
-have been rejected (returning a Rlerror response with EINVAL).
-
-Tlopen winning the race is not just the current, coincidental
-behavior of the 9p server implementation, but rather the only valid
-outcome:
-
-  - Tlopen was the first of the two requests sent to 9p server.
-  - 9p server (starts to) handle the requests in the order it
-    receives them.
-  - The atomic FID type transition (fixed by recent previous commit)
-    claims the FID-type change right at the beginning when handling
-    the request.
-
-A different outcome would therefore indicate a broken 9p server, so
-the test intentionally fails in this case.
+Since .noSend implies that server did not process the 9p request yet,
+it therefore behaves similar to .requestOnly by returning immediately
+without waiting for a reply.
 
 Signed-off-by: Christian Schoenebeck <qemu_oss@crudebyte.com>
 ---
- tests/qtest/virtio-9p-test.c | 71 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 71 insertions(+)
+ tests/qtest/libqos/virtio-9p-client.c | 37 ++++++++++++++++++++++-----
+ tests/qtest/libqos/virtio-9p-client.h | 10 ++++++++
+ 2 files changed, 41 insertions(+), 6 deletions(-)
 
-diff --git a/tests/qtest/virtio-9p-test.c b/tests/qtest/virtio-9p-test.c
-index 22302bd2f8..97fac58cd7 100644
---- a/tests/qtest/virtio-9p-test.c
-+++ b/tests/qtest/virtio-9p-test.c
-@@ -299,6 +299,73 @@ static void do_readdir_split(QVirtio9P *v9p, uint32_t count)
-     g_free(wnames[0]);
+diff --git a/tests/qtest/libqos/virtio-9p-client.c b/tests/qtest/libqos/virtio-9p-client.c
+index 20c7af91bd..6a8c442da6 100644
+--- a/tests/qtest/libqos/virtio-9p-client.c
++++ b/tests/qtest/libqos/virtio-9p-client.c
+@@ -212,7 +212,14 @@ P9Req *v9fs_req_init(QVirtio9P *v9p, uint32_t size, uint8_t id,
+     return req;
  }
  
-+/* verify atomicity of 9p server's FID type assignments */
-+static void fs_fid_type_atomic_claim(void *obj, void *data,
-+                                     QGuestAllocator *t_alloc)
-+{
-+    QVirtio9P *v9p = obj;
-+    v9fs_set_allocator(t_alloc);
-+    P9Req *req_open, *req_xattr;
-+    P9Hdr hdr[2];
-+    struct V9fsDirent *entries = NULL;
-+    uint32_t count, nentries, err;
-+
-+    tattach({ .client = v9p });
-+
-+    /* clone the root fid */
-+    twalk({ .client = v9p, .fid = 0, .newfid = 1, .nwname = 0 });
-+
-+    /*
-+     * By using .noSend = true the following two requests (Tlopen and
-+     * Txattrcreate) are scheduled and eventually transmitted simultaneously to
-+     * 9p server. This is mandatory for this test, as it is about concurrency
-+     * of FID-type assigning requests.
-+     */
-+    req_open = tlopen({
-+        .client = v9p, .fid = 1, .flags = O_RDONLY, .tag = 0, .noSend = true
-+    }).req;
-+
-+    req_xattr = txattrcreate({
-+        .client = v9p, .fid = 1, .name = "user.foo", .size = 1, .flags = 0,
-+        .tag = 1, .requestOnly = true
-+    }).req;
-+
-+    /*
-+     * Collect both responses, whatever order they arrive in, and store them
-+     * in the slot named by their request tag.
-+     */
-+    for (int i = 0; i < 2; i++) {
-+        P9Hdr h = v9fs_resp_pop_next_hdr(v9p);
-+        g_assert(h.tag == 0 || h.tag == 1); /* one of the two request tags */
-+        hdr[h.tag] = h;
-+    }
-+
-+    /*
-+     * Tlopen was sent first and the FID type assignment is atomic, so Tlopen
-+     * must have won the race and Txattrcreate must have been rejected. Any
-+     * other outcome would indicate a broken FID-type transition by 9p server.
-+     */
-+    g_assert_cmpint(hdr[0].id, ==, P9_RLOPEN);
-+    v9fs_rlopen(req_open, NULL, NULL);
-+    g_assert_cmpint(hdr[1].id, ==, P9_RLERROR);
-+    v9fs_rlerror(req_xattr, &err);
-+    g_assert_cmpint(err, ==, EINVAL);
-+
-+    /*
-+     * As we have a valid open directory FID, let's retrieve some directory
-+     * entries (not mandatory for this test case, rather a bonus check).
-+     */
-+    treaddir({
-+        .client = v9p, .fid = 1, .offset = 0, .count = P9_MAX_SIZE - 11,
-+        .rreaddir = { .count = &count, .nentries = &nentries,
-+                      .entries = &entries }
-+    });
-+    v9fs_free_dirents(entries);
-+
-+    /* the FID must be clunkable */
-+    tclunk({ .client = v9p, .fid = 1 });
+-void v9fs_req_send(P9Req *req)
++/*
++ * Add the request's virtio descriptors to the virtqueue and make the request
++ * available to the device by writing it into the virtqueue's available
++ * ring, but do not notify the device yet.
++ *
++ * This e.g. allows to schedule multiple 9p requests simultaneously.
++ */
++static void v9fs_req_enqueue(P9Req *req)
+ {
+     QVirtio9P *v9p = req->v9p;
+ 
+@@ -220,7 +227,15 @@ void v9fs_req_send(P9Req *req)
+     req->free_head = qvirtqueue_add(req->qts, v9p->vq, req->t_msg, req->t_size,
+                                     false, true);
+     qvirtqueue_add(req->qts, v9p->vq, req->r_msg, P9_MAX_SIZE, true, false);
+-    qvirtqueue_kick(req->qts, v9p->vdev, v9p->vq, req->free_head);
++    qvirtqueue_enqueue(req->qts, v9p->vdev, v9p->vq, req->free_head);
 +}
 +
- /*
-  * Test 9p server's xattr FID count limit enforcement.
-  *
-@@ -1114,6 +1181,8 @@ static void register_virtio_9p_test(void)
-                  fs_readdir_split_256,  &opts);
-     qos_add_test("synth/readdir/split_128", "virtio-9p",
-                  fs_readdir_split_128,  &opts);
-+    qos_add_test("synth/fid_type/atomic_claim", "virtio-9p",
-+                 fs_fid_type_atomic_claim, &opts);
-     qos_add_test("synth/xattr_limit/default", "virtio-9p",
-                  fs_synth_xattr_limit_default, &opts);
-     opts.before = synth_max_xattr_custom_opt;
-@@ -1138,6 +1207,8 @@ static void register_virtio_9p_test(void)
-                  &opts);
-     qos_add_test("local/use_after_unlink", "virtio-9p", fs_use_after_unlink,
-                  &opts);
-+    qos_add_test("local/fid_type/atomic_claim", "virtio-9p",
-+                 fs_fid_type_atomic_claim, &opts);
-     qos_add_test("local/deep_absolute_path", "virtio-9p",
-                  fs_deep_absolute_path, &opts);
-     qos_add_test("local/xattr_limit/default", "virtio-9p",
++void v9fs_req_send(P9Req *req)
++{
++    QVirtio9P *v9p = req->v9p;
++
++    v9fs_req_enqueue(req);
++    qvirtqueue_notify(req->qts, v9p->vdev, v9p->vq);
+     req->t_off = 0;
+ }
+ 
+@@ -757,6 +772,7 @@ TLOpenRes v9fs_tlopen(TLOpenOpt opt)
+ {
+     P9Req *req;
+     uint32_t err;
++    bool wait_for_reply = !opt.requestOnly && !opt.noSend;
+ 
+     g_assert(opt.client);
+     /* expecting either Rlopen or Rlerror, but obviously not both */
+@@ -765,9 +781,13 @@ TLOpenRes v9fs_tlopen(TLOpenOpt opt)
+     req = v9fs_req_init(opt.client,  4 + 4, P9_TLOPEN, opt.tag);
+     v9fs_uint32_write(req, opt.fid);
+     v9fs_uint32_write(req, opt.flags);
+-    v9fs_req_send(req);
++    if (opt.noSend) {
++        v9fs_req_enqueue(req);
++    } else {
++        v9fs_req_send(req);
++    }
+ 
+-    if (!opt.requestOnly) {
++    if (wait_for_reply) {
+         v9fs_req_wait_for_reply(req, NULL);
+         if (opt.expectErr) {
+             v9fs_rlerror(req, &err);
+@@ -1240,6 +1260,7 @@ TXattrCreateRes v9fs_txattrcreate(TXattrCreateOpt opt)
+ {
+     P9Req *req;
+     uint32_t err;
++    bool wait_for_reply = !opt.requestOnly && !opt.noSend;
+ 
+     g_assert(opt.client);
+     g_assert(opt.name);
+@@ -1255,10 +1276,14 @@ TXattrCreateRes v9fs_txattrcreate(TXattrCreateOpt opt)
+     v9fs_string_write(req, opt.name);
+     v9fs_uint64_write(req, opt.size);
+     v9fs_uint32_write(req, opt.flags);
+-    v9fs_req_send(req);
++    if (opt.noSend) {
++        v9fs_req_enqueue(req);
++    } else {
++        v9fs_req_send(req);
++    }
+ 
+     err = 0;
+-    if (!opt.requestOnly) {
++    if (wait_for_reply) {
+         v9fs_req_wait_for_reply(req, NULL);
+         if (opt.expectErr) {
+             v9fs_rlerror(req, &err);
+diff --git a/tests/qtest/libqos/virtio-9p-client.h b/tests/qtest/libqos/virtio-9p-client.h
+index 88e0f41ff0..d0725c1915 100644
+--- a/tests/qtest/libqos/virtio-9p-client.h
++++ b/tests/qtest/libqos/virtio-9p-client.h
+@@ -279,6 +279,11 @@ typedef struct TLOpenOpt {
+         v9fs_qid *qid;
+         uint32_t *iounit;
+     } rlopen;
++    /*
++     * only enqueue Tlopen request, but do not notify 9p server yet
++     * (optional)
++     */
++    bool noSend;
+     /* only send Tlopen request but not wait for a reply? (optional) */
+     bool requestOnly;
+     /* do we expect an Rlerror response, if yes which error code? (optional) */
+@@ -606,6 +611,11 @@ typedef struct TXattrCreateOpt {
+     uint64_t size;
+     /* flags: P9_XATTR_CREATE or P9_XATTR_REPLACE (optional) */
+     uint32_t flags;
++    /*
++     * only enqueue Txattrcreate request, but do not notify 9p server yet
++     * (optional)
++     */
++    bool noSend;
+     /* only send Txattrcreate request but not wait for a reply? (optional) */
+     bool requestOnly;
+     /* do we expect an Rlerror response, if yes which error code? (optional) */
 -- 
 2.47.3
 
