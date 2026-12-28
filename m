@@ -1,50 +1,51 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D181B606A31F
-	for <qemu-devel@archiver.kernel.org>; Mon, 28 Dec 2026 11:03:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AAC5606A683
+	for <qemu-devel@archiver.kernel.org>; Mon, 28 Dec 2026 11:03:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=crudebyte.com header.i=@crudebyte.com header.a=rsa-sha256 header.s=kylie header.b=dtiahcPM
+	dkim=pass (4096-bit key) header.d=crudebyte.com header.i=@crudebyte.com header.a=rsa-sha256 header.s=kylie header.b=ONJmia+v
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xi8V4-0000Ay-5c; Mon, 28 Dec 2026 06:02:46 -0500
+	id 1xi8Uq-00007h-40; Mon, 28 Dec 2026 06:02:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1)
- (envelope-from <f17ffe604799d0a77bec611a456450e118682de8@kylie.crudebyte.com>)
- id 1xi8V3-0000AV-1H
- for qemu-devel@nongnu.org; Mon, 28 Dec 2026 06:02:45 -0500
+ (envelope-from <b1945b5b15e4157efa0d5aa1ec234c92a9beb1ea@kylie.crudebyte.com>)
+ id 1xi8Uo-00007N-7s
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 06:02:31 -0500
 Received: from kylie.crudebyte.com ([5.189.157.229])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1)
- (envelope-from <f17ffe604799d0a77bec611a456450e118682de8@kylie.crudebyte.com>)
- id 1xi8V1-00014x-IO
- for qemu-devel@nongnu.org; Mon, 28 Dec 2026 06:02:44 -0500
+ (envelope-from <b1945b5b15e4157efa0d5aa1ec234c92a9beb1ea@kylie.crudebyte.com>)
+ id 1xi8Um-0007Ee-Lj
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 06:02:29 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=crudebyte.com; s=kylie; h=Cc:To:Subject:Date:From:References:In-Reply-To:
  Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Content-ID:
- Content-Description; bh=18F2W5ME0zFb3bH0J039JTK0XPVsynHKnnEfXbgYCT8=; b=dtiah
- cPMuAUnlOlmfhsuzEiJsyppDdPKgnmFOHqnkVKM4rp5M98DBO8PpFngxx2WskyVbcW6pTl0lm4/2d
- kvzbb4fvbOyhR9BgXNaTVpdUUAsgu6TEGLUod6fUNfdIWY/43uJZzk65++SWUH4Sf64/8J3eGT+el
- XQqf8WiLErIBG/sxhtHg8AZz7bEiB884kGBTz9g2vIMJZxPW3a0GVnJhOHKrRh8gk3uTcLLwKIAEJ
- Y0FzlIYCGpuddzmii7vXfwuZXmgzC5l5YaD0w3dUtmQOfoSzQ+xjIL+yKv5qySxy7jJICpTFLOI4n
- CfpLEWpKxF/0WkFd0gFxQVU/7BktN0WT1MkU78mYtHpzB49TA/oHQLgF6RjPJpDc+dXC+9j/w88vP
- /KWVXf0tx4l0nkTfHMjl2/Vhex2oEE+rnR7k1PZS4vT4FSKBpSdyk2++/9JmqXzlwIPIKRagvZg1h
- l2MiY9DPX7G8e8lyvSY3b47aTakw54+HReoS0hkfQv7PhXv+IC/voZJIk6Zfr1Yv04QQeL/vsYwBW
- QLXxtKl8/+xjwIJ3a6SBXTtiR3DomlEe/Q7h+cmgPXPFe9HEQY4sdGQrfPM+gQyS5uIUFjCqSLExb
- +GUT5s1AmfO8dmTViG8K7giyW7oMOqtYtiszaGDHF5bEQyX0ROCJzqwEgJrJJk=;
-Message-ID: <f17ffe604799d0a77bec611a456450e118682de8.1798454312.git.qemu_oss@crudebyte.com>
+ Content-Description; bh=O2PQWcBZRgO6HREzuImLoJNfIAQF1s4bxKfsnf3Z4ac=; b=ONJmi
+ a+vysuZbpMuB1mfTqoVLfNHdCrteM96Vp9BRwyguXJ4ULyXh8K9oxztETEXrhGpFck6aD7FeWtWGw
+ X7o0UUbTtcQT+mpaYFaCJYfUtZmmBMtVZEsFzIxmSjjuStsllxgLwkOcbhoFn/a0f4wXolZUmxR0i
+ hvmrhGnpWU+DWzHJf5sJC8T7MAUaeN3e+5yzZlBRRGqOUA2EjGVTiGnHxvNfvXM39hnxhsPnPC9mA
+ Kn2L+ZcVpjNTJFkxoc3LDAgXkLOeLFJTMYYPX1jCr/XQkOPlOniknnIGp1GOiUXlpAUlgYNiCd83S
+ SCt9nBsc27CgR9s5tJwvtSiMtbxvctxgEml0UDUngQo96vWgbKsnhYoureryWV+qZ9ovDlH0/6eLo
+ 0x6u7TppghG5+KknALBctpJI+77Dtkqii4goVjx6yOHNMHjYlJua9+lyrNbtnezFFsazyO8G4tNJz
+ FyjUJpbjUiX1v1KKMjttDKJ12sH6jJoMvvRH0Qd5LaxPV6Ig0gGHHSkp420fB/QRcYhyameugcbMA
+ DEkTu0qqjDPbWDN6hyLsmyj1BM1R0anKrwYatkeXqeoyVyjzd+A5F8Thq6EsL4JZO4jq/w3jvfoeU
+ SGGzyYOjwiGPbLh5lSk42pAry0PgSCoCokDLH0xTRg3y87E941MmZiZBPKzGGA=;
+Message-ID: <b1945b5b15e4157efa0d5aa1ec234c92a9beb1ea.1798454312.git.qemu_oss@crudebyte.com>
 In-Reply-To: <cover.1798454312.git.qemu_oss@crudebyte.com>
 References: <cover.1798454312.git.qemu_oss@crudebyte.com>
 From: Christian Schoenebeck <qemu_oss@crudebyte.com>
-Date: Mon, 28 Dec 2026 11:33:28 +0100
-Subject: [PATCH v3 6/8] tests/9p-client: move struct P9Hdr into the client
- header file
+Date: Mon, 28 Dec 2026 11:33:23 +0100
+Subject: [PATCH v3 4/8] libqos/virtio: add qvirtio_readq() and make all
+ qvirtio_readX() public
 To: qemu-devel@nongnu.org
-Cc: Greg Kurz <groug@kaod.org>
+Cc: Greg Kurz <groug@kaod.org>, Fabiano Rosas <farosas@suse.de>,
+ Laurent Vivier <lvivier@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>
 Received-SPF: pass client-ip=5.189.157.229;
- envelope-from=f17ffe604799d0a77bec611a456450e118682de8@kylie.crudebyte.com;
+ envelope-from=b1945b5b15e4157efa0d5aa1ec234c92a9beb1ea@kylie.crudebyte.com;
  helo=kylie.crudebyte.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -71,54 +72,74 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Move the struct P9Hdr declaration from virtio-9p-client.c into
-virtio-9p-client.h, so that test cases can make use of it as well.
-
-This is a preparatory patch, the P9Hdr struct will be used by the
-subsequently added function which provides a popped response's 9p
-header to the caller of the function.
+Add missing qvirtio_readq() function, as equivalent implementation to
+pre-existing functions qvirtio_readw() and qvirtio_readl(), and make
+all three qvirtio_readX() functions public.
 
 Signed-off-by: Christian Schoenebeck <qemu_oss@crudebyte.com>
 ---
- tests/qtest/libqos/virtio-9p-client.c | 6 ------
- tests/qtest/libqos/virtio-9p-client.h | 7 +++++++
- 2 files changed, 7 insertions(+), 6 deletions(-)
+ tests/qtest/libqos/virtio.c | 18 ++++++++++++++++--
+ tests/qtest/libqos/virtio.h |  4 ++++
+ 2 files changed, 20 insertions(+), 2 deletions(-)
 
-diff --git a/tests/qtest/libqos/virtio-9p-client.c b/tests/qtest/libqos/virtio-9p-client.c
-index 6a8c442da6..6fad275c96 100644
---- a/tests/qtest/libqos/virtio-9p-client.c
-+++ b/tests/qtest/libqos/virtio-9p-client.c
-@@ -181,12 +181,6 @@ void v9fs_string_read(P9Req *req, uint16_t *len, char **string)
-     }
+diff --git a/tests/qtest/libqos/virtio.c b/tests/qtest/libqos/virtio.c
+index b9e8f6e89c..5a51efcdf1 100644
+--- a/tests/qtest/libqos/virtio.c
++++ b/tests/qtest/libqos/virtio.c
+@@ -23,7 +23,7 @@
+  * The following qvirtio_readX/writeX() functions handle Legacy and VIRTIO 1.0
+  * accesses seamlessly.
+  */
+-static uint16_t qvirtio_readw(QVirtioDevice *d, QTestState *qts, uint64_t addr)
++uint16_t qvirtio_readw(QVirtioDevice *d, QTestState *qts, uint64_t addr)
+ {
+     uint16_t val;
+ 
+@@ -37,7 +37,7 @@ static uint16_t qvirtio_readw(QVirtioDevice *d, QTestState *qts, uint64_t addr)
+     return val;
  }
  
--typedef struct {
--    uint32_t size;
--    uint8_t id;
--    uint16_t tag;
--} QEMU_PACKED P9Hdr;
--
- P9Req *v9fs_req_init(QVirtio9P *v9p, uint32_t size, uint8_t id,
-                      uint16_t tag)
+-static uint32_t qvirtio_readl(QVirtioDevice *d, QTestState *qts, uint64_t addr)
++uint32_t qvirtio_readl(QVirtioDevice *d, QTestState *qts, uint64_t addr)
  {
-diff --git a/tests/qtest/libqos/virtio-9p-client.h b/tests/qtest/libqos/virtio-9p-client.h
-index d0725c1915..28dec08d85 100644
---- a/tests/qtest/libqos/virtio-9p-client.h
-+++ b/tests/qtest/libqos/virtio-9p-client.h
-@@ -24,6 +24,13 @@
- /* Max size of a T-message or R-message */
- #define P9_MAX_SIZE (32 * 1024)
+     uint32_t val;
  
-+/* size[4] id[1] tag[2] */
-+typedef struct {
-+    uint32_t size;
-+    uint8_t id;
-+    uint16_t tag;
-+} QEMU_PACKED P9Hdr;
+@@ -51,6 +51,20 @@ static uint32_t qvirtio_readl(QVirtioDevice *d, QTestState *qts, uint64_t addr)
+     return val;
+ }
+ 
++uint64_t qvirtio_readq(QVirtioDevice *d, QTestState *qts, uint64_t addr)
++{
++    uint64_t val;
 +
- typedef struct {
-     QTestState *qts;
-     QVirtio9P *v9p;
++    if (d->features & (1ull << VIRTIO_F_VERSION_1)) {
++        qtest_memread(qts, addr, &val, sizeof(val));
++        val = le64_to_cpu(val);
++    } else {
++        val = qtest_readq(qts, addr);
++    }
++
++    return val;
++}
++
+ static void qvirtio_writew(QVirtioDevice *d, QTestState *qts,
+                            uint64_t addr, uint16_t val)
+ {
+diff --git a/tests/qtest/libqos/virtio.h b/tests/qtest/libqos/virtio.h
+index 89bc2fbed5..564dee448b 100644
+--- a/tests/qtest/libqos/virtio.h
++++ b/tests/qtest/libqos/virtio.h
+@@ -134,6 +134,10 @@ QVirtQueue *qvirtqueue_setup(QVirtioDevice *d,
+ void qvirtqueue_cleanup(const QVirtioBus *bus, QVirtQueue *vq,
+                         QGuestAllocator *alloc);
+ 
++uint16_t qvirtio_readw(QVirtioDevice *d, QTestState *qts, uint64_t addr);
++uint32_t qvirtio_readl(QVirtioDevice *d, QTestState *qts, uint64_t addr);
++uint64_t qvirtio_readq(QVirtioDevice *d, QTestState *qts, uint64_t addr);
++
+ void qvring_init(QTestState *qts, const QGuestAllocator *alloc, QVirtQueue *vq,
+                  uint64_t addr);
+ QVRingIndirectDesc *qvring_indirect_desc_setup(QTestState *qs, QVirtioDevice *d,
 -- 
 2.47.3
 
