@@ -1,49 +1,48 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0010A606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 18:29:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2C5E606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 18:29:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=Na/sDKqC;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rev.ng header.i=@rev.ng header.a=rsa-sha256 header.s=dkim header.b=EgX1YWYq
+	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=p7/eCwP7;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rev.ng header.i=@rev.ng header.a=rsa-sha256 header.s=dkim header.b=T1/lmmox
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
 	 s=lists1p-gnu-org; h=From:MIME-Version:References:In-Reply-To:Date:Subject:
-	To; bh=BwWX9VhxkuJE+ELIhtR8F1TTfOgAMpn5NUbt3ihac74=; b=Na/sDKqCgMrQIKuQg9I47I
-	PSO5DRVQCvdKiz4dUgGw2bQEC7P+Vg+KBld9XyYQbpQeVcGbFvFVHB6IAanL3xVjIDNeNSx1MiZva
-	Y5OzuvaVBgY/98cw9oivLWrqxd6b/BpY9yojeStY46Cxx40lIyqQmEZ1f/UAxWw4azkQbjmiDWx3X
-	P+5TnMdjPJRLihi3kX8hVBvVkmy4/CLMCz4HWUTfO5aPec97GEfqkGz/KWetE1vajp5FAutv/AW9c
-	Os1S69UgEz8kQoSUh4HfNJEQCQEQRvDc72Qddsjs/SIUL/m4E0bXA5gUhktaaTEVJIFgMWfFi9z9H
-	mFLGKqWaEN/Q==;
+	To; bh=Os2+mxRFOqu+ARx3hWoe+U2nsnJgy/x3K6AWYiOjdjs=; b=p7/eCwP7KZTG+ZxrQY5eRs
+	K5T28LjswDAgf8Ld3WoflS3h1iq+dKQabd0T3tTXYUk31pWF6/uMkiu4Idgs0dyIq8KrWo6VSyzW+
+	yh1oDDOQLyK+28TMEiQjtQ3vydCQ/jQUZZWFIrXrBUgGL9wYKqAX4DKgKe6VwbghlbEXrAHsxcl23
+	OzXqujfIbGi75wM/lEBNWMWeUe9DhRzbhbgRuMFYB9nr3L0tkNQrLPbVo4e3wZz+lCUYStCcNH+aW
+	P4MqebYVj7MQFE9qtbovKDra5wamzbnKgxwkeelVgxrhActohBgk+EUl3TA8w21lYQ4iOclN/46cs
+	IjM+QWyaiUDA==;
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xibwU-0005xq-Nd; Tue, 29 Dec 2026 13:29:05 -0500
+	id 1xibui-0004QI-4c; Tue, 29 Dec 2026 13:27:12 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibvT-0004jf-2g
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:28:03 -0500
+ (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibug-0004PC-AL
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:27:10 -0500
 Received: from rev.ng ([94.130.142.21])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibvH-0002OG-Uw
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:27:57 -0500
+ (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibuc-0006gf-Gc
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:27:10 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rev.ng;
  s=dkim; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
  Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
  List-Post:List-Owner:List-Archive:List-Unsubscribe:List-Unsubscribe-Post:
- List-Help; bh=BwWX9VhxkuJE+ELIhtR8F1TTfOgAMpn5NUbt3ihac74=; b=EgX1YWYqoZZx3Os
- td8HEZU6NtnTedabaAMkjjB8ZfvbMcTcR45fMN/Zt+IA78sJaQdObJXP7EW8/CTs/QfuZfKJQVMxW
- BtoaOgn74jPECD7l9cgEdNneVP/WaIjh9asFU3k4+X3zDHqdfpRitLkjbSWOOzBVJjzglTTkCVje4
- Yg=;
+ List-Help; bh=Os2+mxRFOqu+ARx3hWoe+U2nsnJgy/x3K6AWYiOjdjs=; b=T1/lmmoxKKp/AbP
+ cISQujPc4dCuCiF2evMJjZRle7BnEQqgpJBpEPuurjM7VaRz/AEMjBUeRie7/1yceiColwi//BZg0
+ BPPOmgiCqrgY4jVPp/qOcIwbjhzQUqbMjXVAkQUKK9G4W/Ue2UyHPkTwFB5cyzVDb0cwHLikZX/kN
+ IM=;
 To: qemu-devel@nongnu.org
 Cc: ale@rev.ng, dev@anjo.sh, brian.cain@oss.qualcomm.com,
  philmd@oss.qualcomm.com, pierrick.bouvier@oss.qualcomm.com,
  richard.henderson@linaro.org, Anton Johansson <anjo@rev.ng>
-Subject: [PATCH v3 29/56] helper-to-tcg: PrepareForTcgPass,
- identity map trivial expressions
-Date: Tue, 29 Dec 2026 19:32:44 +0100
-Message-ID: <20261229183312.27880-30-anjo@rev.ng>
+Subject: [PATCH v3 08/56] helper-to-tcg: Introduce custom LLVM pipeline
+Date: Tue, 29 Dec 2026 19:32:23 +0100
+Message-ID: <20261229183312.27880-9-anjo@rev.ng>
 In-Reply-To: <20261229183312.27880-1-anjo@rev.ng>
 References: <20261229183312.27880-1-anjo@rev.ng>
 X-Archived-By: <archiver.kernel.org>
@@ -77,41 +76,67 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Transformation of the IR, identity mapping expressions which
-would amount to nothing more than a move when emitted as TCG, but is
-required in LLVM IR to not break the IR.
+Adds a custom pipeline, similar to LLVM opt, with the goal of taking an
+input LLVM IR module to an equivalent output .c file implementing
+functions in TCG.
 
-Trivial expressions are mapped to a `@IdentityMap` pseudo instruction
-allowing them to be dealt with in a uniform manner down the line.
+Initial LLVM boilerplate is added up until the creation of a
+ModulePassManager.  A custom target derived from x64 is added, to ensure
+consistent behaviour across different hosts.
 
 Signed-off-by: Anton Johansson <anjo@rev.ng>
 ---
+ .../include/CmdLineCategories.hpp             |  20 +++
  subprojects/helper-to-tcg/meson.build         |   1 +
- .../src/PrepareForTcgPass/IdentityMap.cpp     | 102 ++++++++++++++++++
- .../src/PrepareForTcgPass/IdentityMap.hpp     |  39 +++++++
- .../PrepareForTcgPass/PrepareForTcgPass.cpp   |   4 +
- 4 files changed, 146 insertions(+)
- create mode 100644 subprojects/helper-to-tcg/src/PrepareForTcgPass/IdentityMap.cpp
- create mode 100644 subprojects/helper-to-tcg/src/PrepareForTcgPass/IdentityMap.hpp
+ subprojects/helper-to-tcg/src/Pipeline.cpp    | 141 ++++++++++++++++++
+ 3 files changed, 162 insertions(+)
+ create mode 100644 subprojects/helper-to-tcg/include/CmdLineCategories.hpp
+ create mode 100644 subprojects/helper-to-tcg/src/Pipeline.cpp
 
+diff --git a/subprojects/helper-to-tcg/include/CmdLineCategories.hpp b/subprojects/helper-to-tcg/include/CmdLineCategories.hpp
+new file mode 100644
+index 0000000000..d0eebe46df
+--- /dev/null
++++ b/subprojects/helper-to-tcg/include/CmdLineCategories.hpp
+@@ -0,0 +1,20 @@
++//
++//  Copyright(c) 2026 rev.ng Labs Srl. All Rights Reserved.
++//
++//  This program is free software; you can redistribute it and/or modify
++//  it under the terms of the GNU General Public License as published by
++//  the Free Software Foundation; either version 2 of the License, or
++//  (at your option) any later version.
++//
++//  This program is distributed in the hope that it will be useful,
++//  but WITHOUT ANY WARRANTY; without even the implied warranty of
++//  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++//  GNU General Public License for more details.
++//
++//  You should have received a copy of the GNU General Public License
++//  along with this program; if not, see <http://www.gnu.org/licenses/>.
++//
++
++#include <llvm/Support/CommandLine.h>
++
++extern llvm::cl::OptionCategory CatPipeline;
 diff --git a/subprojects/helper-to-tcg/meson.build b/subprojects/helper-to-tcg/meson.build
-index 3af9cbb3c7..d079fe3789 100644
+index 29866206c4..2dba0dbb49 100644
 --- a/subprojects/helper-to-tcg/meson.build
 +++ b/subprojects/helper-to-tcg/meson.build
-@@ -48,6 +48,7 @@ sources = [
-     'src/PrepareForTcgPass/PrepareForTcgPass.cpp',
-     'src/PrepareForTcgPass/TransformGEPs.cpp',
-     'src/PrepareForTcgPass/TcgInstructionSelection.cpp',
-+    'src/PrepareForTcgPass/IdentityMap.cpp',
+@@ -39,6 +39,7 @@ endif
+ 
+ sources = [
+     'src/LlvmCompat.cpp',
++    'src/Pipeline.cpp',
  ]
  
  clang = bindir / 'clang'
-diff --git a/subprojects/helper-to-tcg/src/PrepareForTcgPass/IdentityMap.cpp b/subprojects/helper-to-tcg/src/PrepareForTcgPass/IdentityMap.cpp
+diff --git a/subprojects/helper-to-tcg/src/Pipeline.cpp b/subprojects/helper-to-tcg/src/Pipeline.cpp
 new file mode 100644
-index 0000000000..a81ee8a429
+index 0000000000..c8a4645f69
 --- /dev/null
-+++ b/subprojects/helper-to-tcg/src/PrepareForTcgPass/IdentityMap.cpp
-@@ -0,0 +1,102 @@
++++ b/subprojects/helper-to-tcg/src/Pipeline.cpp
+@@ -0,0 +1,141 @@
 +//
 +//  Copyright(c) 2026 rev.ng Labs Srl. All Rights Reserved.
 +//
@@ -129,158 +154,130 @@ index 0000000000..a81ee8a429
 +//  along with this program; if not, see <http://www.gnu.org/licenses/>.
 +//
 +
-+#include "IdentityMap.hpp"
-+#include "PseudoInst.hpp"
-+#include "TcgType.hpp"
++#include "LlvmCompat.hpp"
 +
-+#include <llvm/ADT/SmallVector.h>
-+#include <llvm/IR/IRBuilder.h>
-+#include <llvm/IR/InstIterator.h>
-+#include <llvm/IR/Instruction.h>
-+#include <llvm/IR/Value.h>
++#include <llvm/Analysis/AliasAnalysis.h>
++#include <llvm/Analysis/CGSCCPassManager.h>
++#include <llvm/Analysis/LoopAnalysisManager.h>
++#include <llvm/Analysis/TargetTransformInfo.h>
++#include <llvm/CodeGen/BasicTTIImpl.h>
++#include <llvm/IR/LLVMContext.h>
++#include <llvm/IR/Module.h>
++#include <llvm/IR/PassManager.h>
++#include <llvm/IRReader/IRReader.h>
++#include <llvm/InitializePasses.h>
++#include <llvm/Linker/Linker.h>
++#include <llvm/PassRegistry.h>
++#include <llvm/Passes/PassBuilder.h>
++#include <llvm/Support/CommandLine.h>
++#include <llvm/Support/InitLLVM.h>
++#include <llvm/Support/SourceMgr.h>
++#include <llvm/Support/TargetSelect.h>
++#include <llvm/Target/TargetMachine.h>
++#include <llvm/TargetParser/Triple.h>
 +
 +using namespace llvm;
 +
-+void identityMap(Module &M, Function &F) {
-+    SmallVector<Instruction *, 8> InstToErase;
++cl::OptionCategory CatPipeline("Pipeline Options");
 +
-+    for (Instruction &I : instructions(F)) {
-+        auto *ZExt = dyn_cast<ZExtInst>(&I);
-+        if (ZExt) {
-+            // Identity map small zero extensions.
-+            auto *SrcIntTy =
-+                dyn_cast<IntegerType>(ZExt->getOperand(0)->getType());
-+            auto *DstIntTy = dyn_cast<IntegerType>(ZExt->getType());
-+            if (!SrcIntTy or !DstIntTy) {
-+                continue;
-+            }
++static cl::opt<std::string> InputFile(cl::Positional,
++                                      cl::desc("[input LLVM module]"),
++                                      cl::cat(CatPipeline));
 +
-+            auto SrcSize = ValueSize::fromLlvmType(SrcIntTy);
-+            auto DstSize = ValueSize::fromLlvmType(DstIntTy);
-+            if (!SrcSize or !DstSize) {
-+                continue;
-+            }
++// Define a TargetTransformInfo (TTI) subclass, this allows for overriding
++// common per-llvm-target information expected by other LLVM passes, such
++// as the width of the largest scalar/vector registers.  Needed for consistent
++// behaviour across different hosts.
++class TcgTTI : public BasicTTIImplBase<TcgTTI> {
++    friend class BasicTTIImplBase<TcgTTI>;
 +
-+            // TODO: Hack again to get bit width from icmp arguments, should
-+            // widen in canonicalization phase.
-+            if (SrcSize->LlvmBitWidth == 1) {
-+                auto *ICmp = dyn_cast<ICmpInst>(ZExt->getOperand(0));
-+                if (ICmp) {
-+                    auto *ICmpOp = ICmp->getOperand(0);
-+                    auto OpSize = ValueSize::fromLlvmType(
-+                        cast<IntegerType>(ICmpOp->getType()));
-+                    if (!OpSize) {
-+                        continue;
-+                    }
-+                    SrcSize = *OpSize;
-+                }
-+            }
++    // We need to provide ST, TLI, getST(), getTLI()
++    const TargetSubtargetInfo *ST;
++    const TargetLoweringBase *TLI;
 +
-+            // Only identity map when TCG sizes match.
-+            if (SrcSize->TcgBitWidth != DstSize->TcgBitWidth) {
-+                continue;
-+            }
++    const TargetSubtargetInfo *getST() const { return ST; }
++    const TargetLoweringBase *getTLI() const { return TLI; }
 +
-+            IRBuilder<> Builder(&I);
-+            ZExt->replaceAllUsesWith(
-+                PseudoInst::createCall(Builder, PseudoInst::IdentityMap,
-+                                       DstIntTy, {ZExt->getOperand(0)}));
-+            InstToErase.push_back(&I);
-+        } else if (auto *Load = dyn_cast<LoadInst>(&I);
-+                   Load and Load->getType()->isVectorTy()) {
-+            // Identity map pointer-to-vector loads.  In C vector arguments are
-+            // passed as `void *` just as a decayed array-pointer, these produce
-+            // loads in the IR mapping from "pointer to vector" to "vector".
-+            // These loads are not needed in TCG as we still refer to vectors by
-+            // their pointer.
-+            Value *Ptr = Load->getPointerOperand();
-+            IRBuilder<> Builder(&I);
-+            Load->replaceAllUsesWith(PseudoInst::createCall(
-+                Builder, PseudoInst::IdentityMap, Load->getType(), {Ptr}));
-+            InstToErase.push_back(&I);
-+        } else if (isa<FreezeInst>(&I)) {
-+            // Identity map freeze instructions, which turn `undef` and `poison`
-+            // values into arbitrary valid values.  `undef` is encountered
-+            // specifically for vectors which are mapped to `0` in later passes.
-+            IRBuilder<> Builder(&I);
-+            I.replaceAllUsesWith(
-+                PseudoInst::createCall(Builder, PseudoInst::IdentityMap,
-+                                       I.getType(), {I.getOperand(0)}));
-+            InstToErase.push_back(&I);
++  public:
++    // Initialize ST and TLI from the target machine, e.g. if we're
++    // targeting x86 we'll get the Subtarget and TargetLowering to
++    // match that architechture.
++    TcgTTI(TargetMachine *TM, Function const &F)
++        : BasicTTIImplBase(TM, F.getParent()->getDataLayout()),
++          ST(TM->getSubtargetImpl(F)), TLI(ST->getTargetLowering()) {}
++
++    TypeSize getRegisterBitWidth(TargetTransformInfo::RegisterKind K) const {
++        switch (K) {
++        case TargetTransformInfo::RGK_Scalar:
++            // We pretend we always support 64-bit registers
++            return TypeSize::getFixed(64);
++        case TargetTransformInfo::RGK_FixedWidthVector:
++            // We pretend we always support 2048-bit vector registers
++            return TypeSize::getFixed(2048);
++        case TargetTransformInfo::RGK_ScalableVector:
++            return TypeSize::getScalable(0);
++        default:
++            abort();
 +        }
 +    }
++};
 +
-+    for (Instruction *I : InstToErase) {
-+        I->eraseFromParent();
-+    }
++int main(int argc, char **argv) {
++    InitLLVM X(argc, argv);
++    cl::HideUnrelatedOptions(CatPipeline);
++
++    InitializeAllTargets();
++    InitializeAllTargetMCs();
++    PassRegistry &Registry = *PassRegistry::getPassRegistry();
++    initializeCore(Registry);
++    initializeScalarOpts(Registry);
++    initializeVectorization(Registry);
++    initializeAnalysis(Registry);
++    initializeTransformUtils(Registry);
++    initializeInstCombine(Registry);
++    initializeTarget(Registry);
++
++    cl::ParseCommandLineOptions(argc, argv);
++
++    LLVMContext Context;
++
++    SMDiagnostic Err;
++    std::unique_ptr<Module> M = parseIRFile(InputFile, Err, Context);
++
++    // Create a new TargetMachine to represent a TCG target,
++    // we use x86_64 as a base and derive from that using a
++    // TargetTransformInfo to provide allowed scalar and vector
++    // register sizes.
++    Triple ModuleTriple("x86_64-pc-unknown");
++    assert(ModuleTriple.getArch());
++    TargetMachine *TM = compat::getTargetMachine(ModuleTriple);
++
++    PipelineTuningOptions PTO;
++    PassBuilder PB(TM, PTO, std::nullopt);
++    LoopAnalysisManager LAM;
++    FunctionAnalysisManager FAM;
++    CGSCCAnalysisManager CGAM;
++    ModuleAnalysisManager MAM;
++
++    // Register our TargetIrAnalysis pass using our own TTI
++    FAM.registerPass([&] {
++        return TargetIRAnalysis(
++            [&TM](const Function &F) -> TargetIRAnalysis::Result {
++                return compat::makeTTI<TcgTTI>(TM, F);
++            });
++    });
++
++    // Register other default LLVM Analyses
++    PB.registerFunctionAnalyses(FAM);
++    PB.registerModuleAnalyses(MAM);
++    PB.registerLoopAnalyses(LAM);
++    PB.registerCGSCCAnalyses(CGAM);
++    PB.crossRegisterProxies(LAM, FAM, CGAM, MAM);
++
++    ModulePassManager MPM;
++
++    return 0;
 +}
-diff --git a/subprojects/helper-to-tcg/src/PrepareForTcgPass/IdentityMap.hpp b/subprojects/helper-to-tcg/src/PrepareForTcgPass/IdentityMap.hpp
-new file mode 100644
-index 0000000000..6c6117b674
---- /dev/null
-+++ b/subprojects/helper-to-tcg/src/PrepareForTcgPass/IdentityMap.hpp
-@@ -0,0 +1,39 @@
-+//
-+//  Copyright(c) 2026 rev.ng Labs Srl. All Rights Reserved.
-+//
-+//  This program is free software; you can redistribute it and/or modify
-+//  it under the terms of the GNU General Public License as published by
-+//  the Free Software Foundation; either version 2 of the License, or
-+//  (at your option) any later version.
-+//
-+//  This program is distributed in the hope that it will be useful,
-+//  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+//  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+//  GNU General Public License for more details.
-+//
-+//  You should have received a copy of the GNU General Public License
-+//  along with this program; if not, see <http://www.gnu.org/licenses/>.
-+//
-+
-+#pragma once
-+
-+#include <llvm/IR/Function.h>
-+#include <llvm/IR/Module.h>
-+
-+//
-+// Transformation of the input function IR, taking what would become trivial unary
-+// operations and maps them to a single @IdentityMap pseudo instruction.
-+//
-+// To motivate further, in order to produce nice IR on the other end, generally
-+// the operands of these trivial expressions needs to be forwarded and treated
-+// as the destination value (identity mapped).  However, directly removing these
-+// instructions will result in broken LLVM IR (consider zext i8, i32 where both
-+// the source and destination would map to TCGv_i32).
-+//
-+// Moreover, handling these identity mapped values in an adhoc way quickly
-+// becomes cumbersome and spreads throughout the codebase.  Therefore,
-+// introducing @IdentityMap allows code further down the pipeline to ignore the
-+// source of the identity map.
-+//
-+
-+void identityMap(llvm::Module &M, llvm::Function &F);
-diff --git a/subprojects/helper-to-tcg/src/PrepareForTcgPass/PrepareForTcgPass.cpp b/subprojects/helper-to-tcg/src/PrepareForTcgPass/PrepareForTcgPass.cpp
-index 6f36b90b7d..71e6aecfa6 100644
---- a/subprojects/helper-to-tcg/src/PrepareForTcgPass/PrepareForTcgPass.cpp
-+++ b/subprojects/helper-to-tcg/src/PrepareForTcgPass/PrepareForTcgPass.cpp
-@@ -16,6 +16,7 @@
- //
- 
- #include "PrepareForTcgPass.hpp"
-+#include "IdentityMap.hpp"
- #include "MapDebugInfoAnalysis.hpp"
- #include "MapTcgGlobalAnalysis.hpp"
- #include "TcgInstructionSelection.hpp"
-@@ -170,6 +171,9 @@ PreservedAnalyses PrepareForTcgPass::run(Module &M,
-         transformGEPs(M, F, Mappings.Globals, Mappings.TypeIndexMap, DebugInfo);
-     }
-     tcgInstructionSelection(M, MAM, VL);
-+    for (Function &F : M) {
-+        identityMap(M, F);
-+    }
-     // The mapping table is unchanged, and the generated pseudo instructions
-     // refer to the type indices assigned by this analysis.
-     PreservedAnalyses PA;
 -- 
 2.52.0
 
