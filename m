@@ -1,79 +1,78 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A584E606A335
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 11:56:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B42B4606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 11:56:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=f463aiKd
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KgB4hoKg
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiVn0-0004dD-6h; Tue, 29 Dec 2026 06:54:50 -0500
+	id 1xiVmC-0001rr-7R; Tue, 29 Dec 2026 06:54:00 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xiVmp-0003sh-R6
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 06:54:41 -0500
-Received: from mail-dy1-x1332.google.com ([2607:f8b0:4864:20::1332])
+ id 1xiVmA-0001lY-7q
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 06:53:58 -0500
+Received: from mail-dy1-x132e.google.com ([2607:f8b0:4864:20::132e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xiVmo-0003tU-AL
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 06:54:39 -0500
-Received: by mail-dy1-x1332.google.com with SMTP id
- 5a478bee46e88-38adaf3b69aso6560037eec.0
- for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 03:54:37 -0800 (PST)
+ id 1xiVm8-0006tx-Np
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 06:53:58 -0500
+Received: by mail-dy1-x132e.google.com with SMTP id
+ 5a478bee46e88-38af265f23cso13592731eec.1
+ for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 03:53:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1798545277; x=1799150077; darn=nongnu.org;
+ d=linaro.org; s=google; t=1798545235; x=1799150035; darn=nongnu.org;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=o9pz1LRNdhowDdQPzpVCM46NVg1KJ5ftiMI6DhaT9pM=;
- b=f463aiKdcuXaikrdPAXC2TWQsw9y/1HyChMiWqsFzI1YIrDLSqWdIHfIji2MGbid+o
- fXLNW7Q6nUzhscvhIIFG1EuCQ3zEXQ24XdYpkPwFsU6vPDt7kPjewz3iscfLgY/WIjLK
- sfapVq4GfZFtCe7gIFA6N+ikY9Y+zkbLNh9U9E1oM0OvXB73o/ewrPfL6wDVM67tE11i
- MSkVFTWy/kDttysVPyPbGdtE336knoklU5dndBpXbllXTxR1J1JYY6yC6EZeMnyH9afy
- 2i88dqn/g54fIPRpusMxDea+6Xc8BPiOXr/wxT8ZLgUZC86gje6jE3hhpe27/cUJIlpR
- Zv3Q==
+ bh=oPkki+NbkIUvBROZwD3lBspumj6pvzkchyF2qXkYSR0=;
+ b=KgB4hoKg1OW5NrdHMnj/oB3vjjFkaop4AVQKc/6ZDBHXYPVICUzVNnR4Z2bBgbE/4Z
+ uo7xJo7rQMkouiBz+dXEQxYrzgb08jC2R+5s+QrjJtCdsVKNHNmeSw/8PQ6pn3ortK0v
+ OXC1w6rE2xpNdAj8JnogBJsUBkId/GqLjN99FNIma3Ca1Xjvyhs43S9YkqSHmBewzCdb
+ DqO4yn4Gfg7Hm6al/amhNgVvZyEy41lI9FnWsXhJIoxb5gP+1GG2B9M30YWSVeTdmYKc
+ 7RU9rnJhYLTW2GitigCUo2gqKmP/EXWQQJrm2LIwSYg5V1dEZBA5RMkXMSPy4IvssnFB
+ hzUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798545277; x=1799150077;
+ d=1e100.net; s=20260707; t=1798545235; x=1799150035;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=o9pz1LRNdhowDdQPzpVCM46NVg1KJ5ftiMI6DhaT9pM=;
- b=WlqSE/E0uZ+6XCm2w8kBqpizyGpNoABekUlsh/nM2g/olrr8WnEfmqqxyulJxNeEap
- eh4LuQ0FWpAaqM4MSqYOP61Rc1EFN1ll0eWqffPyU2IHASXjgS8/ILVfYbw0pPp4/Ngp
- F8Pnjck0iuV0s2lmywckL7Cv0hk9aYpL9waWOZyivagHnvaXSjWEYVNdDfstrE5qO5LZ
- 2qvmFavCKZ6wmh7NfzhE9MrZlvtc43n9vUc8RA0N/Vwy23THIveW+/mTk7FDCPPuV4mt
- Cr3jrN5podTXY31Vv83CGrUTjTdNgAWGMsXhduFbgkMVeMAgewGz8jjt1t3lNysYZs3D
- kAVg==
-X-Gm-Message-State: AB4q+uEY5WWlnbD0y6THcYLRD0zBKMB0qvKas80Ej64iBpjv+D6yfm9e
- +rIjXXJkw6NvtMgaB7FuZ/O4LzbN6ZSdXXNotl7sKcF7I6hWGgnSHXbgqTOZwBtFRPd8KtC+EyB
- c2D0+L3c=
-X-Gm-Gg: AZFdTZcauN5iUXCgxI4udx1gymLsDM9cLnVDULoUrpmnAVeg+dHdsw4Ahtk5S6ZmMeA
- 8OQqsOaY+iG1dmiMvd5jKb7mhs6seRXJoVSz20QY/abQPe1NwvsGwr/hrUbcZP0ruLRYehMEti3
- iBvEVXc/QdD8unafF+Ed7Co2qTc/ov/YFJnXJpSt5uSE+HdHk3+dpUOL+3ANpdvE035/DMydaQz
- aoDxyWFCFioxeeUPLRx1azsB7+gPQxWVtZuRDggeF6LOap4mNJdtzmYuojPt+7NEJRSto/ZWt6s
- 1zCET0o8GImQ3bOF4p3KsdNrwDpR3mlHnyfdMd/apGO5HG8qRl/W7QfZJyjiSWhYTsL4irvN4lg
- VMCWVd2gtscRsrV63tWPc4L56RuM3+VdPpKGiubmfwqkLoXVWOTcKsC9niyp4+byZUATCDd2bTU
- 45BScX0cAgtSpfFtR9/NK7fX7POFGKumPi0hBZeC1ldrx27W4xaWvas7YYLRy6/faaTxAlXWhpG
- aRnCDJXCv+73EvSXksB8T9ZIPRBR7vDnunWbF89c331L50JSyq1aScrubDLuprANwmVpqzkci0t
- B0LzWcIFFhjPl7doTekvsfXUFgmeFMQ5bbKT4Ru7ICqLgTRpv/f6
-X-Received: by 2002:a05:7300:5b88:b0:387:4c40:b7a0 with SMTP id
- 5a478bee46e88-38b182a9d4amr31525714eec.14.1798545276638; 
- Tue, 29 Dec 2026 03:54:36 -0800 (PST)
+ bh=oPkki+NbkIUvBROZwD3lBspumj6pvzkchyF2qXkYSR0=;
+ b=fCSxFhP9kgqLcDVYOunMmbfUVWxBGvMTYosxsuM0nYigBrdli4o2eyo6aLKDaHJm30
+ Nf8gFTZJC0DhnNcikyVr86/dKJdyFnlhINORFJy+qov79KTCfFS/FAi1l+FEz/0Va28I
+ bcjTbrUMwb4aBmbAZXnlxVmCFMSN9ZbajdNsnxL5TD5ddtc7aKvKmKwRvccyIkCuWUK5
+ NiEBtnq5Gf77B8umGtMqwFpjol/0BGZXvMKARbfqktXwbeT4rWhm6fMy/L9kkBcqMQqR
+ ec/hBvJlVh1AVjKAsdHaHWTV2Wl3Vnq4LhEp/mf1k4nMLNH9nb856uKqG+R9gP4DY+AD
+ +1/Q==
+X-Gm-Message-State: AB4q+uGvhD3tPqnAxl9NFg+XXLkmz4jl8hgN1E2SEKPNGApXnRB/MKgs
+ v8q5FL7A6ZMtnHJaI1pUqo9up7wOOl2iUZLk0oTzyVl0n7E0D8Q0/p5rvZ3hwrKrlfesU29oj+T
+ oCrsbpO4=
+X-Gm-Gg: AZFdTZcStbxh4JACEzTXdofVneowVnWSULq3Le/n/1np/7/OWU9N676w17NPx3ghOGI
+ nLiDF06Jc0XW67tkV6RZG694dTHouG8T3HrLM2PjLPN2xQ1M7RvrLBG0qu9sHgvzrnIS7jceQRP
+ G4m7EUcLxaibPZMPIDcvm822+UY5Z5FpOmhHr0/ovgK9nofrelcH2dhBZc1LGBAx9f1NS/0X7jy
+ uGMsKttvnGfm6Irn2/dobnPfJqjTLw4hngr8hjfhWq6z73C9Lq82L1GKrMjjultn/nwf9kVkWXq
+ PgmPh38ZHA1D2gs604iNofawMha9LTmgcEF8YxgMDg98bnch12umoNNWNj/cfGu3DfbVxVYoqTS
+ /8OaOa044rMWkL/U/MPC8Obdony7zKAXy/cCJ+uNYYOQZbgsJEWFE7Lm4lNEhGRYDpb9VsW0VE2
+ YClUvd7P3YRNmDymBXtlzEpBxyVItC0VOy2kUOls5MYYwtQA21ntKN7P7E2Pr2wC+OJ3X4J9Tfu
+ YKkTHACV3pPpABUidKqQDmTcLJl5GBaXLwY86oAuuTaRboJ8tsHZIsuSdzqiCgKp+GHbnKT/Tdv
+ Ry3GkhRhaFYTQ2aN4j5A1T6/zTb718mo1B7TTvvQDoF/TYrvIT9r
+X-Received: by 2002:a05:693c:8844:b0:38a:b414:e22c with SMTP id
+ 5a478bee46e88-38b18357f2dmr25260129eec.14.1798545235155; 
+ Tue, 29 Dec 2026 03:53:55 -0800 (PST)
 Received: from stoup ([43.252.115.83]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38d38c24c0asm35541513eec.18.2026.12.29.03.54.34
+ 5a478bee46e88-38d38c24c0asm35541513eec.18.2026.12.29.03.53.52
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 03:54:36 -0800 (PST)
+ Tue, 29 Dec 2026 03:53:54 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Anton Johansson <anjo@rev.ng>
-Subject: [PULL 30/36] accel/tcg: Update stale TranslationBlock::jmp_lock
- comment
-Date: Tue, 29 Dec 2026 22:53:07 +1100
-Message-ID: <20261229115314.2458236-32-richard.henderson@linaro.org>
+ Anton Johansson <anjo@rev.ng>, Bibo Mao <maobibo@loongson.cn>
+Subject: [PULL 14/36] target/loongarch: Use 64-bit TB flags
+Date: Tue, 29 Dec 2026 22:52:51 +1100
+Message-ID: <20261229115314.2458236-16-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261229115314.2458236-1-richard.henderson@linaro.org>
 References: <20261229115314.2458236-1-richard.henderson@linaro.org>
@@ -81,8 +80,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1332;
- envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1332.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::132e;
+ envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x132e.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -110,36 +109,31 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 
-jmp_lock was placed to fill a 4-byte hole, but commit 9da6079b2695
-("tcg: Add TranslationBlock.jmp_insn_offset") added jmp_insn_offset[],
-so jmp_lock, jmp_reset_offset[] and jmp_insn_offset[] now take 12
-bytes, leaving a 4-byte hole after jmp_insn_offset.
+TranslationBlock::flags and TCGTBCPUState::flags are now
+64-bit, use matching types for the values derived from them.
 
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Reviewed-by: Anton Johansson <anjo@rev.ng>
+Reviewed-by: Bibo Mao <maobibo@loongson.cn>
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
-Message-ID: <20261223102740.80448-2-philmd@mailo.com>
+Message-ID: <20261223103130.81198-9-philmd@mailo.com>
 ---
- include/exec/translation-block.h | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ target/loongarch/tcg/tcg_cpu.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/include/exec/translation-block.h b/include/exec/translation-block.h
-index 1400daab8e..95523e53e3 100644
---- a/include/exec/translation-block.h
-+++ b/include/exec/translation-block.h
-@@ -120,7 +120,11 @@ struct TranslationBlock {
-     tb_page_addr_t page_addr[2];
- #endif
+diff --git a/target/loongarch/tcg/tcg_cpu.c b/target/loongarch/tcg/tcg_cpu.c
+index 987d975a85..0be820131c 100644
+--- a/target/loongarch/tcg/tcg_cpu.c
++++ b/target/loongarch/tcg/tcg_cpu.c
+@@ -221,7 +221,7 @@ static TCGTBCPUState loongarch_get_tb_cpu_state(CPUState *cs)
+ {
+     CPULoongArchState *env = cpu_env(cs);
+     CPUSysState *sys = env_sys(env);
+-    uint32_t flags;
++    uint64_t flags;
  
--    /* jmp_lock placed here to fill a 4-byte hole. Its documentation is below */
-+    /*
-+     * jmp_lock, jmp_reset_offset[] and jmp_insn_offset[] take 12 bytes,
-+     * leaving a 4-byte hole before jmp_target_addr[].
-+     * jmp_lock documentation is below.
-+     */
-     QemuSpin jmp_lock;
- 
-     /* The following data are used to directly call another TB from
+     flags = sys->CSR_CRMD & (R_CSR_CRMD_PLV_MASK | R_CSR_CRMD_PG_MASK);
+     flags |= FIELD_EX64(sys->CSR_EUEN, CSR_EUEN, FPE) * HW_FLAGS_EUEN_FPE;
 -- 
 2.53.0
 
