@@ -1,98 +1,56 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14F2D606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 22:12:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62C97606A335
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 22:15:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wA905zLu
+	dkim=pass (1024-bit key, unprotected) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=iNRGd1iy
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xifQQ-0006DI-7x; Tue, 29 Dec 2026 17:12:10 -0500
+	id 1xifTf-0000La-Ha; Tue, 29 Dec 2026 17:15:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <wahidzk0091@gmail.com>)
- id 1xif3V-0002HT-Eq
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 16:48:29 -0500
-Received: from mail-pl1-x62a.google.com ([2607:f8b0:4864:20::62a])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <wahidzk0091@gmail.com>)
- id 1xif3T-0007iB-Qi
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 16:48:29 -0500
-Received: by mail-pl1-x62a.google.com with SMTP id
- d9443c01a7336-2f7726a6457so30704185ad.2
- for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 13:48:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798580904; x=1799185704; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=R2KZTrq7Jih0QSxgVzgOlZs3QZ1ZYEE1b9y3AzHQjIg=;
- b=wA905zLuVdvRVTkRna0lqzNC0A2oRVoh2hlA+g2SoMqmRN9fZlukeLyNzLgH0EZVhr
- ZhhTQz2wM6vZWN41oSrHstk6URRBE0LmHGj0A2IYtBozWMJuYUmOHECy1Q3m2lEv/9E0
- KKjhI9sUeUUZVdB2sqfqi9XYq4H1NVp9RgAibgZHl82gThvaagzW1k6gLqZldxMyoMa/
- ZyDN5OYeOw3cigVNwqxWoNOmtcMwQDy+MueDIP4iEEqmw6bDNBwkqvjsg2As3VZMBwqN
- xvqgJaEcctb9f5R1OhhOC2eOAV6KtN6SzW4tP79/zXQlVSlsn3sN9btPzWfIPen/1ZhL
- fPKA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798580904; x=1799185704;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=R2KZTrq7Jih0QSxgVzgOlZs3QZ1ZYEE1b9y3AzHQjIg=;
- b=ok5Ay6I+wD/6jLbhvLcXPGh0Mbl9VGaL/Cr1A6W7X/bPsouKWqWRj34TJRK8ljeojf
- tgJ05kC+zMYnif0/G1MpVS+kEPED+LqclcwuUWayZDmVFtKXlgXXvxqXvtwIoW8ikxTa
- C3BYuIREmFBjXnWCECeMsADMKLt7hvUOoDdIAoBKzS2xHMEaykikOhq0/2V8oEW0s4LK
- lqtF0zK8gNR6BdsYZK+Sdh0q/UZbk8jpikkJmV8fspkcivsZjbKY9oUKLUl4QXL7FNUh
- wYx9WP24RyXvK0wbOrwKETFpOYr7ErxgEeAaNOA8+iMLEz/XUn4krTs1AzfYOFXfaHmq
- 0qFQ==
-X-Gm-Message-State: AB4q+uHbItY71yWyThP1wnWGjzRph5Co0m+t1kGvQVIePfOX1BJSG/V+
- 4yi7rGr9gE63xM9oyX7xyI4tuU1Z+IsfC1g4FHqyjUvDqIjMFl10hkRKfXXmdqbg5Vk=
-X-Gm-Gg: AZFdTZcJ21pU0HJ0N0KW7hJbv9t614qTVn4vAtIUKpRt8auek90gW5oBZ3yz4DzIqDU
- PA0OxJ7jGqtCdsCjbgGLtQ/L2u0BXnTwM+wFmdfSd0H5vR29SvSDr/m3wd2a5svSFLhnhyB2SLJ
- L7NHSUvZ2fuVf7JRGnDXK5yALfNuMT0QZHs52lHIlIep71Z/MRbPTJn4+enTtlxexHCnbvyfFse
- Y0TR2Qk5GfZYfPb91dp97cygKrR0RGZsol8Zi98ATFBvdwlL9RfbGg8eHd80jKh6KMLP6STIf+J
- IqlT9sgIMfs3DMgx2zOiAknSzNUZxXjfyXy5QnK67eyz+bzXTw8RfzaalbcbLnOKM1FKA/5IL3q
- pMczcnHZC/PTYP8GhVt36/CQbRjI4PUD6SNuhIKPI6kKHrg+d+VsXpL0/GCUqNtF4wVJOaK1enC
- /2cX0XwEPGtcVUTrvlxSu4q+NDGV/HQzePFKYhmU7LHLwRT102omr4YS5uLH9MjRtB0ojn1GywX
- m0n9UG2MlJyHeymiDh39d/8JUxEyGclOzc+CRh+CIT4VPHn2RaPvI4UASQAtrwu4WUqvFNvkY+W
- SCKHKohcbxSKd+Isa1afilqsU8aeK3ewA4eC6ATWisukWIYkNyjOot+rAFO8uHmVYt5BQDIZzyi
- q26LAQqu2Bs6h
-X-Received: by 2002:a17:902:728b:b0:2f3:ff05:ad67 with SMTP id
- d9443c01a7336-2f7722c9bf2mr151151485ad.30.1798580904349; 
- Tue, 29 Dec 2026 13:48:24 -0800 (PST)
-Received: from anon-laptop ([2401:4900:8901:5abd:e8c9:f171:1951:c115])
- by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f7c58b880fsm95958715ad.15.2026.12.29.13.48.21
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 13:48:24 -0800 (PST)
-From: Abdul Wahid Khan <wahidzk0091@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org,
-	qemu_oss@crudebyte.com,
-	groug@kaod.org
-Subject: Re: [PATCH v3 1/8] hw/9pfs: make FID type assignment atomic across
- yields
-Date: Wed, 30 Dec 2026 03:18:15 +0530
-Message-ID: <20261229214815.3408874-1-wahidzk0091@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <1af9b2a21d327b9ccd2d7e562170015837e43aa0.1798454312.git.qemu_oss@crudebyte.com>
-References: <1af9b2a21d327b9ccd2d7e562170015837e43aa0.1798454312.git.qemu_oss@crudebyte.com>
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifTN-0008WB-Mu
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:15:15 -0500
+Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifTK-0000h2-6m
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:15:13 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
+ t=1798582506; bh=rE0zpEaiAse7jA1bAUvbm3+Bzazmn6YpUgQzE3hCBhg=;
+ h=X-EA-Auth:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+ References:MIME-Version:Content-Type:Content-Transfer-Encoding;
+ b=iNRGd1iyR+k1WevLv3JJbilBlVJ6h7yUggwCErYdGx5JSP6gntmmUkxXuE1lvj8iw
+ R6syW25TTjhg4M9CtvNNA01OhLgs+naB4zAc7VZfRxky7DMEUyUzKKLhuNaRDafxxx
+ buX/lROO4lzy9ttlsRpMFivckhydReAga8r7sOQc=
+Received: by be1-6.in.mailobj.net [192.168.91.16] with ESMTP
+ via ip-206.mailobj.net [213.182.55.206]
+ Tue, 29 Dec 2026 23:15:06 +0100 (CET)
+X-EA-Auth: GDq96cLgVl9S14kkobqB7S06SrM6GMQwQZIX2RsSmZQDhPP0yguCWFnIg6/Qj4iLQezLBSlBeFjvQX6V+3FWOO6jL2B3LDkR
+From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
+To: 
+Cc: qemu-devel@nongnu.org
+Subject: [PULL 130/159] hw/dma/pl330: always create an AddressSpace for DMA
+Date: Tue, 29 Dec 2026 23:14:54 +0100
+Message-ID: <20261229221505.12870-1-philmd@mailo.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
+References: <20261229145532.53540-1-philmd@mailo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62a;
- envelope-from=wahidzk0091@gmail.com; helo=mail-pl1-x62a.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
+ helo=mailo.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Tue, 29 Dec 2026 17:12:04 -0500
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -103,50 +61,115 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Christian,
+From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 
-I tested v3 patch 1/8 against master (90f51020), with a debug print
-added for each reply.
+Remove the existing optimization to reuse global address_space_memory,
+and always create a new address space from mem_mr.
 
-I sent three Tlopen requests on the same unopened FID (tags 2, 3 and 4)
-without waiting for replies. I expected only one request to succeed.
-However, tag 3 was rejected with -22 (EINVAL), while both tags 2 and 4
-succeeded with normal replies (24).
+Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Message-ID: <20261216231232.85017-4-pierrick.bouvier@oss.qualcomm.com>
+Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+---
+ hw/dma/pl330.c | 26 ++++++++++++++------------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
 
-DBG done tag 3 id 12 len -22
-DBG done tag 2 id 12 len 24
-DBG done tag 4 id 12 len 24
+diff --git a/hw/dma/pl330.c b/hw/dma/pl330.c
+index 5a8df39d8f51..85d3616bfab2 100644
+--- a/hw/dma/pl330.c
++++ b/hw/dma/pl330.c
+@@ -272,7 +272,7 @@ struct PL330State {
+ 
+     /* Memory region that DMA operation access */
+     MemoryRegion *mem_mr;
+-    AddressSpace *mem_as;
++    AddressSpace mem_as;
+ };
+ 
+ static const VMStateDescription vmstate_pl330 = {
+@@ -1101,7 +1101,7 @@ static inline const PL330InsnDesc *pl330_fetch_insn(PL330Chan *ch)
+     uint8_t opcode;
+     int i;
+ 
+-    dma_memory_read(ch->parent->mem_as, ch->pc, &opcode, 1,
++    dma_memory_read(&ch->parent->mem_as, ch->pc, &opcode, 1,
+                     MEMTXATTRS_UNSPECIFIED);
+     for (i = 0; insn_desc[i].size; i++) {
+         if ((opcode & insn_desc[i].opmask) == insn_desc[i].opcode) {
+@@ -1116,7 +1116,7 @@ static inline void pl330_exec_insn(PL330Chan *ch, const PL330InsnDesc *insn)
+     uint8_t buf[PL330_INSN_MAXSIZE];
+ 
+     assert(insn->size <= PL330_INSN_MAXSIZE);
+-    dma_memory_read(ch->parent->mem_as, ch->pc, buf, insn->size,
++    dma_memory_read(&ch->parent->mem_as, ch->pc, buf, insn->size,
+                     MEMTXATTRS_UNSPECIFIED);
+     insn->exec(ch, buf[0], &buf[1], insn->size - 1);
+ }
+@@ -1181,7 +1181,7 @@ static int pl330_exec_cycle(PL330Chan *channel)
+     if (q != NULL && q->len <= pl330_fifo_num_free(&s->fifo)) {
+         int len = q->len - (q->addr & (q->len - 1));
+ 
+-        dma_memory_read(s->mem_as, q->addr, buf, len,
++        dma_memory_read(&s->mem_as, q->addr, buf, len,
+                         MEMTXATTRS_UNSPECIFIED);
+         trace_pl330_exec_cycle(q->addr, len);
+         if (trace_event_get_state_backends(TRACE_PL330_HEXDUMP)) {
+@@ -1213,7 +1213,7 @@ static int pl330_exec_cycle(PL330Chan *channel)
+             fifo_res = pl330_fifo_get(&s->fifo, buf, len, q->tag);
+         }
+         if (fifo_res == PL330_FIFO_OK || q->z) {
+-            dma_memory_write(s->mem_as, q->addr, buf, len,
++            dma_memory_write(&s->mem_as, q->addr, buf, len,
+                              MEMTXATTRS_UNSPECIFIED);
+             trace_pl330_exec_cycle(q->addr, len);
+             if (trace_event_get_state_backends(TRACE_PL330_HEXDUMP)) {
+@@ -1562,13 +1562,6 @@ static void pl330_realize(DeviceState *dev, Error **errp)
+     if (!s->mem_mr) {
+         error_setg(errp, "'memory' link is not set");
+         return;
+-    } else if (s->mem_mr == get_system_memory()) {
+-        /* Avoid creating new AS for system memory. */
+-        s->mem_as = &address_space_memory;
+-    } else {
+-        s->mem_as = g_new0(AddressSpace, 1);
+-        address_space_init(s->mem_as, s->mem_mr,
+-                           memory_region_name(s->mem_mr));
+     }
+ 
+     s->timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, pl330_exec_cycle_timer, s);
+@@ -1642,6 +1635,14 @@ static void pl330_realize(DeviceState *dev, Error **errp)
+     pl330_queue_init(&s->read_queue, s->rd_q_dep, s);
+     pl330_queue_init(&s->write_queue, s->wr_q_dep, s);
+     pl330_fifo_init(&s->fifo, s->data_width / 4 * s->data_buffer_dep);
++    address_space_init(&s->mem_as, s->mem_mr, memory_region_name(s->mem_mr));
++}
++
++static void pl330_unrealize(DeviceState *dev)
++{
++    PL330State *s = PL330(dev);
++
++    address_space_destroy(&s->mem_as);
+ }
+ 
+ static const Property pl330_properties[] = {
+@@ -1674,6 +1675,7 @@ static void pl330_class_init(ObjectClass *klass, const void *data)
+     DeviceClass *dc = DEVICE_CLASS(klass);
+ 
+     dc->realize = pl330_realize;
++    dc->unrealize = pl330_unrealize;
+     device_class_set_legacy_reset(dc, pl330_reset);
+     device_class_set_props(dc, pl330_properties);
+     dc->vmsd = &vmstate_pl330;
+-- 
+2.55.0
 
-The issue appears to be that the rejected request jumps to `out:`, which
-calls `v9fs_fid_type_unclaim()`. This clears the claim held by tag 2,
-allowing tag 4 to claim the FID again.
 
-The same pattern exists in `v9fs_open()`, `v9fs_lcreate()` and
-`v9fs_create()`.
 
-Separately, a longer test input intermittently triggers a segmentation
-fault in `seekdir()`. The corresponding stack trace is included below.
-
-==2==ERROR: AddressSanitizer: SEGV on unknown address 0x7dde00000012 (pc 0x7f0e1d903299 bp 0x7dde0000000e sp 0x7b0defbffb00 T5)
-==2==The signal is caused by a WRITE memory access.
-    #0 0x7f0e1d903299 in seekdir (/usr/lib/libc.so.6+0x103299) 
-    #1 0x56269eb665e0 in do_readdir_many codir.c
-    #2 0x56269eb6618b in v9fs_co_readdir_many (/home/anon/qemu-fuzz/build/qemu-fuzz-v3+0x15d518b) 
-    #3 0x56269eb61991 in v9fs_do_readdir 9p.c
-    #4 0x56269eb4eea7 in v9fs_readdir 9p.c
-    #5 0x56269fe506af in coroutine_trampoline coroutine-ucontext.c
-    #6 0x7f0e1d8698af  (/usr/lib/libc.so.6+0x698af)
-
-For transparency, I identified this issue with the assistance of an AI
-tool and reproduced it through testing.
-
-Regards,
-Abdul Wahid Khan
 
