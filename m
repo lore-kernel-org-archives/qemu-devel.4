@@ -1,37 +1,37 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FCD7606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 20:39:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F34A1606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 20:39:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbTdGTkx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0mljpym
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xidxr-0003ON-Hm; Tue, 29 Dec 2026 15:38:36 -0500
+	id 1xidxu-0003SC-Md; Tue, 29 Dec 2026 15:38:38 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xidxX-0003Do-0N
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 15:38:17 -0500
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xidxL-0003Ao-Ry
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 15:38:05 -0500
 Received: from sea.source.kernel.org ([172.234.252.31])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xidxV-0007zu-1q
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 15:38:14 -0500
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xidxJ-000712-Bs
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 15:38:03 -0500
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id C02CB423D1;
- Tue, 29 Dec 2026 20:38:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 435A81F000D9;
- Tue, 29 Dec 2026 20:38:09 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 79192405F3;
+ Tue, 29 Dec 2026 20:38:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F02F91F000D9;
+ Tue, 29 Dec 2026 20:37:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798576691;
- bh=W7e59i+SMBeLFiki9SjPLQr9o6oPBb+JhsJGr11kq54=;
+ s=k20260515; t=1798576680;
+ bh=Z3nJomWtQAxUA+XN4+QLhmS9XYcJxIRLGQmhWW05f6Q=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=bbTdGTkxGTJ0ID8O9Pj8fUUt9Q7/pAU25QwImebDpNQCFGmwQFwIlnaioAFSOTS1B
- jMXb0PQnW6VNhiCkKda+16Lg8SvDzWeR0TNrHHQRMEV6A8KefNF7Ey9OwvfnCPQDf7
- GUlJO1TGg/pwX6uNrvi/PPZ+Adjws8GhbPmOnXzpFFWjs1J1RjiMqL81u5I1N17KO/
- Ogw/P7joK/HHl+CJ1GPMIrgZ5d4kDHIj2+yw3xBoE7FlhM485uo8zVI4ZlheKKldaE
- +hlQwyezHTXQvMypG+rseqt3rnhE23B9up/ZHuYuqvG6XnSm2yZ5l66A1Tpe7q0VXI
- 2zABIeq9aG7wg==
+ b=F0mljpymwSdrrkNSGmITf9oCrTKtQj8dBwNN5+yH9wNXXfPrY1OUXbdZFbmlbdQQb
+ wS4f/0adapySoPLe3MUKupHwWkuLvOJgBIYTYyV9mhd+yXYIpurJXgTxkHTN4MnYoS
+ nbfrtcJw1TExlWmIsrDdV0gvipka0p0L0B3y1sNXv2beuRE+PUHuAXs0+0m9ORlhNi
+ gIiDZdhdM2X0HxUEQpLfy4Qj2agvRqgprPCvlilSg1otDcJVXeKyPXSaNGnl7XqE0m
+ skWltqKqSsqPLcTbcRawi5YeqzTpjzjxBJ+uqEifOfZzmblNG3d5LMNwZPZCoGFkHB
+ D0o3RSwt0DaPQ==
 From: Helge Deller <deller@kernel.org>
 To: qemu-devel@nongnu.org
 Cc: Fabiano Rosas <farosas@suse.de>, Alexander Bulekov <alxndr@bu.edu>,
@@ -43,10 +43,9 @@ Cc: Fabiano Rosas <farosas@suse.de>, Alexander Bulekov <alxndr@bu.edu>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>,
  Helge Deller <deller@gmx.de>
-Subject: [PULL 6/7] hw/scsi/lsi53c895a: Do not execute Select while STO is
- latched
-Date: Tue, 29 Dec 2026 21:37:49 +0100
-Message-ID: <20261229203750.48144-7-deller@kernel.org>
+Subject: [PULL 2/7] hw/scsi/lsi53c895a: Do not reset SCSI bus on ISTAT0.SRST
+Date: Tue, 29 Dec 2026 21:37:45 +0100
+Message-ID: <20261229203750.48144-3-deller@kernel.org>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261229203750.48144-1-deller@kernel.org>
 References: <20261229203750.48144-1-deller@kernel.org>
@@ -83,133 +82,143 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Craig Lalley <mr_lalley@yahoo.com>
 
-Block Move and Transfer Control stop SCRIPTS while SIST1.STO is
-latched. Do the same for Select, so a script does not run past a
-selection time-out which is masked in SIEN1. Add a qtest.
+ISTAT0.SRST calls device_cold_reset(), which clears DCNTL.COM
+and also resets the devices on the SCSI bus, raising UNIT
+ATTENTION.
 
+Per the LSI53C895A manual (v2.2, p. 4-49), SRST clears the
+operating registers but does not assert SCSI RST/, and DCNTL.COM
+is not affected by a software reset. Cancel the HBA requests,
+reset only the operating registers and keep DCNTL.COM.
+
+Unlike real hardware, SRST stays self-clearing, for SeaBIOS
+which does not write a following 0.
+
+Fixes: 2f0772c5b481 ("lsi: use qdev_reset_all")
 Reported-by: Jens von Bulow <jens@tnt.co.za>
 Signed-off-by: Craig Lalley <mr_lalley@yahoo.com>
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Signed-off-by: Philippe Mathieu-Daudé <philmd@mailo.com>
 Signed-off-by: Helge Deller <deller@gmx.de>
 ---
- hw/scsi/lsi53c895a.c               |  5 +++
- hw/scsi/trace-events               |  1 +
- tests/qtest/fuzz-lsi53c895a-test.c | 67 ++++++++++++++++++++++++++++++
- 3 files changed, 73 insertions(+)
+ hw/scsi/lsi53c895a.c | 68 ++++++++++++++++++++++++++++++++++++++++++--
+ hw/scsi/trace-events |  1 +
+ 2 files changed, 67 insertions(+), 2 deletions(-)
 
 diff --git a/hw/scsi/lsi53c895a.c b/hw/scsi/lsi53c895a.c
-index 077fa3e6eb..84e555e42d 100644
+index ebc83cc60d..a61703b346 100644
 --- a/hw/scsi/lsi53c895a.c
 +++ b/hw/scsi/lsi53c895a.c
-@@ -1302,6 +1302,11 @@ again:
-             s->dnad = addr;
-             switch (opcode) {
-             case 0: /* Select */
-+                if (s->sist1 & LSI_SIST1_STO) {
-+                    trace_lsi_execute_script_select_delayed_sto(id);
-+                    lsi_stop_script(s);
-+                    break;
-+                }
-                 s->sdid = id;
-                 if (s->scntl1 & LSI_SCNTL1_CON) {
-                     trace_lsi_execute_script_io_alreadyreselected();
-diff --git a/hw/scsi/trace-events b/hw/scsi/trace-events
-index 1eb233a8d8..9a46327707 100644
---- a/hw/scsi/trace-events
-+++ b/hw/scsi/trace-events
-@@ -281,6 +281,7 @@ lsi_wait_reselect(void) "Wait Reselect"
- lsi_execute_script(uint32_t dsp, uint32_t insn, uint32_t addr) "SCRIPTS dsp=0x%"PRIx32" opcode 0x%"PRIx32" arg 0x%"PRIx32
- lsi_execute_script_blockmove_delayed(void) "Delayed select timeout"
- lsi_execute_script_blockmove_badphase(const char *phase, const char *expected) "Wrong phase got %s expected %s"
-+lsi_execute_script_select_delayed_sto(uint32_t id) "Select of target %u stopped: STO still latched"
- lsi_gp_timer(uint8_t stime1, int64_t period_us) "General purpose timer armed: STIME1 0x%02x period %"PRId64" us"
- lsi_gp_timer_expired(void) "General purpose timer expired, raising SIST1.GEN"
- lsi_execute_script_io_alreadyreselected(void) "Already reselected, jumping to alternative address"
-diff --git a/tests/qtest/fuzz-lsi53c895a-test.c b/tests/qtest/fuzz-lsi53c895a-test.c
-index 1b55928b9f..da44bf7e2b 100644
---- a/tests/qtest/fuzz-lsi53c895a-test.c
-+++ b/tests/qtest/fuzz-lsi53c895a-test.c
-@@ -140,6 +140,70 @@ static void test_lsi_do_dma_empty_queue(void)
-     qtest_quit(s);
+@@ -273,7 +273,8 @@ static lsi_request *get_pending_req(LSIState *s)
+ /*
+  * Reset the controller's own operating registers and sequencer state to
+  * their defaults without touching PCI configuration space, the SCSI bus,
+- * or attached SCSI devices.
++ * or attached SCSI devices. Shared by device reset (lsi_soft_reset) and
++ * the ISTAT0.SRST software reset (lsi_istat_srst).
+  */
+ static void lsi_reset_operating_registers(LSIState *s)
+ {
+@@ -1824,6 +1825,66 @@ static uint8_t lsi_reg_readb(LSIState *s, int offset)
+     return ret;
  }
  
-+static void lsi_write_dsp(QTestState *s, uint64_t mmio, uint32_t dsp)
++/*
++ * Cancel every active or queued request tracked by this controller without
++ * resetting any child SCSI device (no UNIT ATTENTION, no tape rewind).
++ * scsi_req_cancel() normally invokes lsi_request_cancelled() ->
++ * lsi_request_orphan(); the fallback ensures an unqueued request is still
++ * unlinked so the queue always drains.
++ */
++static void lsi_cancel_all_requests(LSIState *s)
 +{
-+    qtest_writeb(s, mmio + 0x2c, dsp & 0xff);
-+    qtest_writeb(s, mmio + 0x2d, (dsp >> 8) & 0xff);
-+    qtest_writeb(s, mmio + 0x2e, (dsp >> 16) & 0xff);
-+    qtest_writeb(s, mmio + 0x2f, (dsp >> 24) & 0xff);
++    lsi_request *p;
++
++    p = s->current;
++    if (p) {
++        scsi_req_cancel(p->req);
++        if (s->current == p) {
++            lsi_request_orphan(s, p);
++        }
++    }
++    while ((p = QTAILQ_FIRST(&s->queue)) != NULL) {
++        scsi_req_cancel(p->req);
++        if (QTAILQ_FIRST(&s->queue) == p) {
++            lsi_request_orphan(s, p);
++        }
++    }
 +}
 +
 +/*
-+ * Verify that Select stops SCRIPTS immediately while SIST1.STO is already
-+ * latched (with SIEN1.STO masked), and that SCRIPTS resumes normally once
-+ * the driver reads SIST1 to clear STO.
++ * ISTAT0.SRST: software reset of the LSI53C895A controller only.
++ *
++ * Per the LSI53C895A PCI-Ultra2 SCSI I/O Processor Technical Manual v2.2
++ * (April 2001, Chapter 4, ISTAT 0x14 bit 6 SRST, p. 4-49), setting SRST
++ * resets the controller's operating registers and deasserts SCSI signals
++ * without asserting SCSI RST/ or resetting PCI configuration space, and
++ * per DCNTL (0x3b bit 0 COM), DCNTL.COM is preserved across software
++ * reset.
++ *
++ * Unlike real hardware (where SRST is not self-clearing and must be
++ * cleared by software), SRST remains self-clearing here as a deliberate
++ * backward-compatibility deviation for existing SeaBIOS firmware whose
++ * init_lsi_scsi() writes SRST without a follow-up 0 write.
 + */
-+static void test_lsi_select_latched_sto(void)
++static void lsi_istat_srst(LSIState *s, uint8_t val, uint8_t prev_istat0)
 +{
-+    QTestState *s;
-+    const uint64_t mmio = 0xff100000;
++    uint8_t keep_com = s->dcntl & LSI_DCNTL_COM;
++    int had_current = s->current != NULL;
++    int queued = 0;
++    lsi_request *p;
 +
-+    s = qtest_init("-M q35 -m 64M -nodefaults "
-+                   "-device lsi53c895a,addr=0x1");
++    QTAILQ_FOREACH(p, &s->queue, next) {
++        queued++;
++    }
++    trace_lsi_istat_srst(val, prev_istat0, had_current, queued);
 +
-+    qtest_outl(s, 0xcf8, 0x80000814); /* PCI BAR1 (MMIO) */
-+    qtest_outl(s, 0xcfc, mmio);
-+    qtest_outl(s, 0xcf8, 0x80000804); /* PCI Command Register */
-+    qtest_outw(s, 0xcfc, 0x0007);     /* Enable I/O, Memory, Bus Master */
-+
-+    /* Keep STO masked in SIEN1 */
-+    qtest_writeb(s, mmio + 0x41, 0x00);
-+
-+    /* Script at 0x10000: Select absent target 2, followed by INT */
-+    qtest_writel(s, 0x10000, 0x40020000);
-+    qtest_writel(s, 0x10004, 0x00000000);
-+    qtest_writel(s, 0x10008, 0x98080000);
-+    qtest_writel(s, 0x1000c, 0x00000000);
-+
-+    lsi_write_dsp(s, mmio, 0x10000);
-+    g_assert_cmphex(qtest_readb(s, mmio + 0x15) & 0x02, ==, 0x00);
-+    g_assert_cmphex(qtest_readb(s, mmio + 0x0c) & 0x04, ==, 0x00);
-+    g_assert_cmphex(qtest_readb(s, mmio + 0x06), ==, 0x02);
-+
-+    /*
-+     * Without reading SIST1, run a new Select (target 1) + INT script at
-+     * 0x10020. Select must stop immediately on the latched SIST1.STO
-+     * without updating SDID or reaching INT at 0x10028.
-+     */
-+    qtest_writel(s, 0x10020, 0x40010000);
-+    qtest_writel(s, 0x10024, 0x00000000);
-+    qtest_writel(s, 0x10028, 0x98080000);
-+    qtest_writel(s, 0x1002c, 0x00000000);
-+
-+    lsi_write_dsp(s, mmio, 0x10020);
-+    g_assert_cmphex(qtest_readb(s, mmio + 0x15) & 0x02, ==, 0x00);
-+    g_assert_cmphex(qtest_readb(s, mmio + 0x0c) & 0x04, ==, 0x00);
-+    g_assert_cmphex(qtest_readb(s, mmio + 0x06), ==, 0x02);
-+    g_assert_cmphex(qtest_readb(s, mmio + 0x2c), ==, 0x28);
-+
-+    /* Reading SIST1 acknowledges and clears STO; INT now raises DSTAT.SIR */
-+    g_assert_cmphex(qtest_readb(s, mmio + 0x43) & 0x04, ==, 0x04);
-+    lsi_write_dsp(s, mmio, 0x10028);
-+    g_assert_cmphex(qtest_readb(s, mmio + 0x0c) & 0x04, ==, 0x04);
-+
-+    qtest_quit(s);
++    lsi_cancel_all_requests(s);
++    lsi_reset_operating_registers(s);
++    s->dcntl = keep_com;
++    s->istat0 = 0;
++    lsi_update_irq(s);
 +}
 +
- int main(int argc, char **argv)
+ static void lsi_reg_writeb(LSIState *s, int offset, uint8_t val)
  {
-     g_test_init(&argc, &argv, NULL);
-@@ -157,5 +221,8 @@ int main(int argc, char **argv)
-     qtest_add_func("fuzz/lsi53c895a/lsi_dma_reentrancy",
-                    test_lsi_dma_reentrancy);
+ #define CASE_SET_REG24(name, addr) \
+@@ -1837,6 +1898,8 @@ static void lsi_reg_writeb(LSIState *s, int offset, uint8_t val)
+     case addr + 2: s->name &= 0xff00ffff; s->name |= val << 16; break; \
+     case addr + 3: s->name &= 0x00ffffff; s->name |= val << 24; break;
  
-+    qtest_add_func("fuzz/lsi53c895a/select_latched_sto",
-+                   test_lsi_select_latched_sto);
++    uint8_t prev_istat0;
 +
-     return g_test_run();
- }
+     trace_lsi_reg_write(offset < ARRAY_SIZE(names) ? names[offset] : "???",
+                         offset, val);
+ 
+@@ -1899,9 +1962,10 @@ static void lsi_reg_writeb(LSIState *s, int offset, uint8_t val)
+         return;
+     CASE_SET_REG32(dsa, 0x10)
+     case 0x14: /* ISTAT0 */
++        prev_istat0 = s->istat0;
+         s->istat0 = (s->istat0 & 0x0f) | (val & 0xf0);
+         if (val & LSI_ISTAT0_SRST) {
+-            device_cold_reset(DEVICE(s));
++            lsi_istat_srst(s, val, prev_istat0);
+             return;
+         }
+         if (val & LSI_ISTAT0_ABRT) {
+diff --git a/hw/scsi/trace-events b/hw/scsi/trace-events
+index 843d8f1a1e..47b22b5fb0 100644
+--- a/hw/scsi/trace-events
++++ b/hw/scsi/trace-events
+@@ -244,6 +244,7 @@ spapr_vscsi_do_crq(unsigned c0, unsigned c1) "crq: %02x %02x ..."
+ 
+ # lsi53c895a.c
+ lsi_reset(void) "Reset"
++lsi_istat_srst(uint8_t val, uint8_t prev_istat0, int had_current, int queued) "ISTAT0.SRST: val 0x%02x prev_istat0 0x%02x current_req %d queued_reqs %d"
+ lsi_update_irq(int level, uint8_t dstat, uint8_t sist1, uint8_t sist0) "Update IRQ level %d dstat 0x%02x sist 0x%02x0x%02x"
+ lsi_update_irq_disconnected(void) "Handled IRQs & disconnected, looking for pending processes"
+ lsi_script_scsi_interrupt(uint8_t stat1, uint8_t stat0, uint8_t sist1, uint8_t sist0) "SCSI Interrupt 0x%02x0x%02x prev 0x%02x0x%02x"
 -- 
 2.98.0
 
