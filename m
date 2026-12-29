@@ -1,48 +1,49 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 530C2606A335
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 18:29:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0010A606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 18:29:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=TCS4Ovv5;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rev.ng header.i=@rev.ng header.a=rsa-sha256 header.s=dkim header.b=Rpgl96yV
+	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=Na/sDKqC;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rev.ng header.i=@rev.ng header.a=rsa-sha256 header.s=dkim header.b=EgX1YWYq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
 	 s=lists1p-gnu-org; h=From:MIME-Version:References:In-Reply-To:Date:Subject:
-	To; bh=d9i1knOQg7Wa5dfuor9Dc0h8ryg/uh8mlTOwTfBHOrs=; b=TCS4Ovv56lyK5JErhKsLse
-	wtREJ2bf/kiAZht7mPNyYrO1Bpx2bLT78fY890SOmjq6Kex9/8AyKBK9y4tKsE0gtXNK5GJYj7w8Z
-	7cWqxg6d5nMVeI4lcmDlN8psPH0ZLs1bXcCVubP+kpQO0RChuDdku05dQHTe3/5A642pqJQEmx+go
-	0W1mKTN4/HcKUCDIPx/IiRl6ERD1RdPS1SCKwbu7Xqh+JTs03GKAtExlETKNKTWwdgqdcNUaQIkJP
-	BQuFz9D4HqgXe+u3Pd8U0+pGArjF1n3z8mWu448bjmBulVJWsjMo3OMXR8uzfY2Z5lkEVXOHUBljj
-	mKo4K1vJzVIw==;
+	To; bh=BwWX9VhxkuJE+ELIhtR8F1TTfOgAMpn5NUbt3ihac74=; b=Na/sDKqCgMrQIKuQg9I47I
+	PSO5DRVQCvdKiz4dUgGw2bQEC7P+Vg+KBld9XyYQbpQeVcGbFvFVHB6IAanL3xVjIDNeNSx1MiZva
+	Y5OzuvaVBgY/98cw9oivLWrqxd6b/BpY9yojeStY46Cxx40lIyqQmEZ1f/UAxWw4azkQbjmiDWx3X
+	P+5TnMdjPJRLihi3kX8hVBvVkmy4/CLMCz4HWUTfO5aPec97GEfqkGz/KWetE1vajp5FAutv/AW9c
+	Os1S69UgEz8kQoSUh4HfNJEQCQEQRvDc72Qddsjs/SIUL/m4E0bXA5gUhktaaTEVJIFgMWfFi9z9H
+	mFLGKqWaEN/Q==;
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xibuf-0004OT-7p; Tue, 29 Dec 2026 13:27:09 -0500
+	id 1xibwU-0005xq-Nd; Tue, 29 Dec 2026 13:29:05 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibud-0004NL-6T
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:27:07 -0500
+ (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibvT-0004jf-2g
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:28:03 -0500
 Received: from rev.ng ([94.130.142.21])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibuZ-0005Cp-Pc
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:27:06 -0500
+ (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibvH-0002OG-Uw
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:27:57 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rev.ng;
  s=dkim; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
  Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
  List-Post:List-Owner:List-Archive:List-Unsubscribe:List-Unsubscribe-Post:
- List-Help; bh=d9i1knOQg7Wa5dfuor9Dc0h8ryg/uh8mlTOwTfBHOrs=; b=Rpgl96yVpRnNasO
- X0KVdd2rvHQpXTFTIB70yVstve1FekNespj/qSI1HbgPsa/pkcVRH4rekX0J7/N1p6qUf2aKoiz13
- rhFX9NXilGCkk3B9PuTfYYVQGYVK8lAMq5Ry0rI2UP/bw4a14p+YNVwTK53dZ7K/c5r8ceiV9XG4p
- mw=;
+ List-Help; bh=BwWX9VhxkuJE+ELIhtR8F1TTfOgAMpn5NUbt3ihac74=; b=EgX1YWYqoZZx3Os
+ td8HEZU6NtnTedabaAMkjjB8ZfvbMcTcR45fMN/Zt+IA78sJaQdObJXP7EW8/CTs/QfuZfKJQVMxW
+ BtoaOgn74jPECD7l9cgEdNneVP/WaIjh9asFU3k4+X3zDHqdfpRitLkjbSWOOzBVJjzglTTkCVje4
+ Yg=;
 To: qemu-devel@nongnu.org
 Cc: ale@rev.ng, dev@anjo.sh, brian.cain@oss.qualcomm.com,
  philmd@oss.qualcomm.com, pierrick.bouvier@oss.qualcomm.com,
  richard.henderson@linaro.org, Anton Johansson <anjo@rev.ng>
-Subject: [PATCH v3 02/56] tcg: Introduce tcg-global-mappings
-Date: Tue, 29 Dec 2026 19:32:17 +0100
-Message-ID: <20261229183312.27880-3-anjo@rev.ng>
+Subject: [PATCH v3 29/56] helper-to-tcg: PrepareForTcgPass,
+ identity map trivial expressions
+Date: Tue, 29 Dec 2026 19:32:44 +0100
+Message-ID: <20261229183312.27880-30-anjo@rev.ng>
 In-Reply-To: <20261229183312.27880-1-anjo@rev.ng>
 References: <20261229183312.27880-1-anjo@rev.ng>
 X-Archived-By: <archiver.kernel.org>
@@ -76,196 +77,210 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Adds a cpu_mapping struct to describe, in a declarative fashion, the
-mapping between fields in a struct, and a corresponding TCG global.  As
-such, tcg_global_mem_new() can be automatically called given an array of
-cpu_mappings.
+Transformation of the IR, identity mapping expressions which
+would amount to nothing more than a move when emitted as TCG, but is
+required in LLVM IR to not break the IR.
 
-This change is not limited to helper-to-tcg, but will be required in
-future commits to map between offsets into CPUArchState and TCGv
-globals in a target-agnostic way.
+Trivial expressions are mapped to a `@IdentityMap` pseudo instruction
+allowing them to be dealt with in a uniform manner down the line.
 
 Signed-off-by: Anton Johansson <anjo@rev.ng>
 ---
- include/tcg/tcg-global-mappings.h | 119 ++++++++++++++++++++++++++++++
- tcg/tcg.c                         |  31 ++++++++
- 2 files changed, 150 insertions(+)
- create mode 100644 include/tcg/tcg-global-mappings.h
+ subprojects/helper-to-tcg/meson.build         |   1 +
+ .../src/PrepareForTcgPass/IdentityMap.cpp     | 102 ++++++++++++++++++
+ .../src/PrepareForTcgPass/IdentityMap.hpp     |  39 +++++++
+ .../PrepareForTcgPass/PrepareForTcgPass.cpp   |   4 +
+ 4 files changed, 146 insertions(+)
+ create mode 100644 subprojects/helper-to-tcg/src/PrepareForTcgPass/IdentityMap.cpp
+ create mode 100644 subprojects/helper-to-tcg/src/PrepareForTcgPass/IdentityMap.hpp
 
-diff --git a/include/tcg/tcg-global-mappings.h b/include/tcg/tcg-global-mappings.h
-new file mode 100644
-index 0000000000..16c175b2c7
---- /dev/null
-+++ b/include/tcg/tcg-global-mappings.h
-@@ -0,0 +1,119 @@
-+/*
-+ * Declarative TCG Global Mapping
-+ *
-+ * Copyright(c) 2026 rev.ng Labs Srl. All Rights Reserved.
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+#ifndef TCG_GLOBAL_MAP_H
-+#define TCG_GLOBAL_MAP_H
-+
-+/**
-+ * cpu_tcg_mapping: Declarative mapping of offsets into a struct to global
-+ *                  TCGvs.  Parseable by LLVM-based tools.
-+ * @tcg_var_name: String name of the TCGv to use as destination of the mapping.
-+ * @tcg_var_base_address: Address of the above TCGv.
-+ * @cpu_type_name: String name of the base type being mapped, e.g.
-+ *                 "CPUArchState".
-+ * @cpu_var_names: Array of printable names of TCGvs, used when calling
-+ *                 tcg_global_mem_new from tcg_init_cpu_mappings.  Contains
-+ *                 @number_of_elements strings.
-+ * @cpu_var_base_offset: Base offset of field in the source struct.
-+ * @cpu_var_stride: Stride between array elements in the source struct.  This
-+ *                  can be greater than the element size when mapping a field
-+ *                  in an array of structs.
-+ * @number_of_elements: Number of elements of array in the source struct.
-+ * @type: the base TCG type of the element being mapped.
-+ */
-+typedef struct cpu_tcg_mapping {
-+    const char *tcg_var_name;
-+    void *tcg_var_base_address;
-+    const char *cpu_type_name;
-+    const char *const *cpu_var_names;
-+    size_t cpu_var_base_offset;
-+    size_t cpu_var_stride;
-+    size_t number_of_elements;
-+    uint8_t type;
-+} cpu_tcg_mapping;
-+
-+#define STRUCT_SIZEOF_FIELD(S, member) sizeof(((S *)0)->member)
-+
-+#define STRUCT_TYPEOF_FIELD(S, member)                                         \
-+   _Generic(((S *)0)->member,                                                  \
-+            uint64_t: TCG_TYPE_I64,                                            \
-+            int64_t: TCG_TYPE_I64,                                             \
-+            uint32_t: TCG_TYPE_I32,                                            \
-+            int32_t: TCG_TYPE_I32)
-+
-+#define STRUCT_ARRAY_SIZE(S, array)                                            \
-+    (STRUCT_SIZEOF_FIELD(S, array) / STRUCT_SIZEOF_FIELD(S, array[0]))
-+
-+/*
-+ * Return the size of the TCG-side array `tcg[]`, and check at compile time that
-+ * it's at least as big as the struct-side array `S::reg[].  This is useful for
-+ * mapping subsets of fields.
-+ */
-+#define CHECKED_ARRAY_SIZE(S, tcg, reg)                                        \
-+    ARRAY_SIZE(tcg) +                                                          \
-+    QEMU_BUILD_BUG_ON_ZERO(ARRAY_SIZE(tcg) > STRUCT_ARRAY_SIZE(S, reg))
-+
-+/*
-+ * Following are a few macros that aid in constructing
-+ * `cpu_tcg_mapping`s for a few common cases.
-+ */
-+
-+/*
-+ * Map between single CPU register `S::reg` in struct `S` and a global TCG
-+ * variable `tcg`.
-+ */
-+#define CPU_TCG_MAP(S, tcg, reg)                                               \
-+    (cpu_tcg_mapping)                                                          \
-+    {                                                                          \
-+        .tcg_var_name = stringify(tcg),                                        \
-+        .tcg_var_base_address = &tcg,                                          \
-+        .cpu_type_name = stringify(S),                                         \
-+        .cpu_var_names = (const char *[]){stringify(reg)},                     \
-+        .cpu_var_base_offset = offsetof(S, reg),                               \
-+        .cpu_var_stride = 0,                                                   \
-+        .number_of_elements = 1,                                               \
-+        .type = STRUCT_TYPEOF_FIELD(S, reg)                                    \
-+    }
-+
-+/*
-+ * Map between an array of CPU registers `S::reg[]` in struct `S`, and a global
-+ * TCG array `tcg[]`.
-+ */
-+#define CPU_TCG_MAP_ARRAY(S, tcg, reg, names)                                  \
-+    (cpu_tcg_mapping)                                                          \
-+    {                                                                          \
-+        .tcg_var_name = stringify(tcg),                                        \
-+        .tcg_var_base_address = tcg,                                           \
-+        .cpu_type_name = stringify(S),                                         \
-+        .cpu_var_names = names,                                                \
-+        .cpu_var_base_offset = offsetof(S, reg),                               \
-+        .cpu_var_stride = STRUCT_SIZEOF_FIELD(S, reg[0]),                      \
-+        .number_of_elements = CHECKED_ARRAY_SIZE(S, tcg, reg),                 \
-+        .type = STRUCT_TYPEOF_FIELD(S, reg[0])                                 \
-+    }
-+
-+/*
-+ * Map between a field `reg` in an array of structs `S::array[]::reg` and a
-+ * global TCG array `tcg[]`.
-+ */
-+#define CPU_TCG_MAP_ARRAY_OF_STRUCTS(S, tcg, array, reg, names)                \
-+    (cpu_tcg_mapping)                                                          \
-+    {                                                                          \
-+        .tcg_var_name = stringify(tcg),                                        \
-+        .tcg_var_base_address = tcg,                                           \
-+        .cpu_type_name = stringify(S),                                         \
-+        .cpu_var_names = names,                                                \
-+        .cpu_var_base_offset = offsetof(S, array[0].reg),                      \
-+        .cpu_var_stride = STRUCT_SIZEOF_FIELD(S, array[0]),                    \
-+        .number_of_elements = CHECKED_ARRAY_SIZE(S, tcg, array),               \
-+        .type = STRUCT_TYPEOF_FIELD(S, array[0].reg)                           \
-+    }
-+
-+void tcg_init_cpu_mappings(const cpu_tcg_mapping *mappings, size_t size);
-+
-+#endif /* TCG_GLOBAL_MAP_H */
-diff --git a/tcg/tcg.c b/tcg/tcg.c
-index d19c3fb857..6b38a6a44d 100644
---- a/tcg/tcg.c
-+++ b/tcg/tcg.c
-@@ -55,6 +55,7 @@
- #include "exec/log.h"
- #include "tcg/tcg-ldst.h"
- #include "tcg/tcg-temp-internal.h"
-+#include "tcg/tcg-global-mappings.h"
- #include "tcg-internal.h"
- #include "tcg/perf.h"
- #include "tcg-has.h"
-@@ -2335,6 +2336,36 @@ TCGTemp *tcgv_i32_temp(TCGv_i32 v)
- }
- #endif /* CONFIG_DEBUG_TCG */
+diff --git a/subprojects/helper-to-tcg/meson.build b/subprojects/helper-to-tcg/meson.build
+index 3af9cbb3c7..d079fe3789 100644
+--- a/subprojects/helper-to-tcg/meson.build
++++ b/subprojects/helper-to-tcg/meson.build
+@@ -48,6 +48,7 @@ sources = [
+     'src/PrepareForTcgPass/PrepareForTcgPass.cpp',
+     'src/PrepareForTcgPass/TransformGEPs.cpp',
+     'src/PrepareForTcgPass/TcgInstructionSelection.cpp',
++    'src/PrepareForTcgPass/IdentityMap.cpp',
+ ]
  
-+/*
-+ * Paranoid assertion, this should always hold since
-+ * they're typedef'd to pointers. But you never know!
-+ */
-+QEMU_BUILD_BUG_ON(sizeof(TCGv_i32) != sizeof(TCGv_i64));
+ clang = bindir / 'clang'
+diff --git a/subprojects/helper-to-tcg/src/PrepareForTcgPass/IdentityMap.cpp b/subprojects/helper-to-tcg/src/PrepareForTcgPass/IdentityMap.cpp
+new file mode 100644
+index 0000000000..a81ee8a429
+--- /dev/null
++++ b/subprojects/helper-to-tcg/src/PrepareForTcgPass/IdentityMap.cpp
+@@ -0,0 +1,102 @@
++//
++//  Copyright(c) 2026 rev.ng Labs Srl. All Rights Reserved.
++//
++//  This program is free software; you can redistribute it and/or modify
++//  it under the terms of the GNU General Public License as published by
++//  the Free Software Foundation; either version 2 of the License, or
++//  (at your option) any later version.
++//
++//  This program is distributed in the hope that it will be useful,
++//  but WITHOUT ANY WARRANTY; without even the implied warranty of
++//  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++//  GNU General Public License for more details.
++//
++//  You should have received a copy of the GNU General Public License
++//  along with this program; if not, see <http://www.gnu.org/licenses/>.
++//
 +
-+void tcg_init_cpu_mappings(const cpu_tcg_mapping *mappings, size_t size)
-+{
-+    uintptr_t tcg_addr;
-+    size_t cpu_offset;
-+    const char *name;
-+    cpu_tcg_mapping m;
++#include "IdentityMap.hpp"
++#include "PseudoInst.hpp"
++#include "TcgType.hpp"
 +
-+    /* Loop over entries in `mappings` and create the "mapped to" TCGv's. */
-+    for (size_t i = 0; i < size; ++i) {
-+        m = mappings[i];
++#include <llvm/ADT/SmallVector.h>
++#include <llvm/IR/IRBuilder.h>
++#include <llvm/IR/InstIterator.h>
++#include <llvm/IR/Instruction.h>
++#include <llvm/IR/Value.h>
 +
-+        for (int j = 0; j < m.number_of_elements; ++j) {
-+            tcg_addr = (uintptr_t)m.tcg_var_base_address + j * sizeof(TCGv_i32);
-+            cpu_offset = m.cpu_var_base_offset + j * m.cpu_var_stride;
-+            name = m.cpu_var_names[j];
++using namespace llvm;
 +
-+            /* Using that TCGv_i32 == TCGv_i64 */
-+            *(TCGv_i32 *)tcg_addr
-+                = temp_tcgv_i32(tcg_global_mem_new_internal(tcg_env, cpu_offset,
-+                                                            name, m.type));
++void identityMap(Module &M, Function &F) {
++    SmallVector<Instruction *, 8> InstToErase;
++
++    for (Instruction &I : instructions(F)) {
++        auto *ZExt = dyn_cast<ZExtInst>(&I);
++        if (ZExt) {
++            // Identity map small zero extensions.
++            auto *SrcIntTy =
++                dyn_cast<IntegerType>(ZExt->getOperand(0)->getType());
++            auto *DstIntTy = dyn_cast<IntegerType>(ZExt->getType());
++            if (!SrcIntTy or !DstIntTy) {
++                continue;
++            }
++
++            auto SrcSize = ValueSize::fromLlvmType(SrcIntTy);
++            auto DstSize = ValueSize::fromLlvmType(DstIntTy);
++            if (!SrcSize or !DstSize) {
++                continue;
++            }
++
++            // TODO: Hack again to get bit width from icmp arguments, should
++            // widen in canonicalization phase.
++            if (SrcSize->LlvmBitWidth == 1) {
++                auto *ICmp = dyn_cast<ICmpInst>(ZExt->getOperand(0));
++                if (ICmp) {
++                    auto *ICmpOp = ICmp->getOperand(0);
++                    auto OpSize = ValueSize::fromLlvmType(
++                        cast<IntegerType>(ICmpOp->getType()));
++                    if (!OpSize) {
++                        continue;
++                    }
++                    SrcSize = *OpSize;
++                }
++            }
++
++            // Only identity map when TCG sizes match.
++            if (SrcSize->TcgBitWidth != DstSize->TcgBitWidth) {
++                continue;
++            }
++
++            IRBuilder<> Builder(&I);
++            ZExt->replaceAllUsesWith(
++                PseudoInst::createCall(Builder, PseudoInst::IdentityMap,
++                                       DstIntTy, {ZExt->getOperand(0)}));
++            InstToErase.push_back(&I);
++        } else if (auto *Load = dyn_cast<LoadInst>(&I);
++                   Load and Load->getType()->isVectorTy()) {
++            // Identity map pointer-to-vector loads.  In C vector arguments are
++            // passed as `void *` just as a decayed array-pointer, these produce
++            // loads in the IR mapping from "pointer to vector" to "vector".
++            // These loads are not needed in TCG as we still refer to vectors by
++            // their pointer.
++            Value *Ptr = Load->getPointerOperand();
++            IRBuilder<> Builder(&I);
++            Load->replaceAllUsesWith(PseudoInst::createCall(
++                Builder, PseudoInst::IdentityMap, Load->getType(), {Ptr}));
++            InstToErase.push_back(&I);
++        } else if (isa<FreezeInst>(&I)) {
++            // Identity map freeze instructions, which turn `undef` and `poison`
++            // values into arbitrary valid values.  `undef` is encountered
++            // specifically for vectors which are mapped to `0` in later passes.
++            IRBuilder<> Builder(&I);
++            I.replaceAllUsesWith(
++                PseudoInst::createCall(Builder, PseudoInst::IdentityMap,
++                                       I.getType(), {I.getOperand(0)}));
++            InstToErase.push_back(&I);
 +        }
 +    }
-+}
 +
- /*
-  * Return true if OP may appear in the opcode stream with TYPE.
-  * Test the runtime variable that controls each opcode.
++    for (Instruction *I : InstToErase) {
++        I->eraseFromParent();
++    }
++}
+diff --git a/subprojects/helper-to-tcg/src/PrepareForTcgPass/IdentityMap.hpp b/subprojects/helper-to-tcg/src/PrepareForTcgPass/IdentityMap.hpp
+new file mode 100644
+index 0000000000..6c6117b674
+--- /dev/null
++++ b/subprojects/helper-to-tcg/src/PrepareForTcgPass/IdentityMap.hpp
+@@ -0,0 +1,39 @@
++//
++//  Copyright(c) 2026 rev.ng Labs Srl. All Rights Reserved.
++//
++//  This program is free software; you can redistribute it and/or modify
++//  it under the terms of the GNU General Public License as published by
++//  the Free Software Foundation; either version 2 of the License, or
++//  (at your option) any later version.
++//
++//  This program is distributed in the hope that it will be useful,
++//  but WITHOUT ANY WARRANTY; without even the implied warranty of
++//  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++//  GNU General Public License for more details.
++//
++//  You should have received a copy of the GNU General Public License
++//  along with this program; if not, see <http://www.gnu.org/licenses/>.
++//
++
++#pragma once
++
++#include <llvm/IR/Function.h>
++#include <llvm/IR/Module.h>
++
++//
++// Transformation of the input function IR, taking what would become trivial unary
++// operations and maps them to a single @IdentityMap pseudo instruction.
++//
++// To motivate further, in order to produce nice IR on the other end, generally
++// the operands of these trivial expressions needs to be forwarded and treated
++// as the destination value (identity mapped).  However, directly removing these
++// instructions will result in broken LLVM IR (consider zext i8, i32 where both
++// the source and destination would map to TCGv_i32).
++//
++// Moreover, handling these identity mapped values in an adhoc way quickly
++// becomes cumbersome and spreads throughout the codebase.  Therefore,
++// introducing @IdentityMap allows code further down the pipeline to ignore the
++// source of the identity map.
++//
++
++void identityMap(llvm::Module &M, llvm::Function &F);
+diff --git a/subprojects/helper-to-tcg/src/PrepareForTcgPass/PrepareForTcgPass.cpp b/subprojects/helper-to-tcg/src/PrepareForTcgPass/PrepareForTcgPass.cpp
+index 6f36b90b7d..71e6aecfa6 100644
+--- a/subprojects/helper-to-tcg/src/PrepareForTcgPass/PrepareForTcgPass.cpp
++++ b/subprojects/helper-to-tcg/src/PrepareForTcgPass/PrepareForTcgPass.cpp
+@@ -16,6 +16,7 @@
+ //
+ 
+ #include "PrepareForTcgPass.hpp"
++#include "IdentityMap.hpp"
+ #include "MapDebugInfoAnalysis.hpp"
+ #include "MapTcgGlobalAnalysis.hpp"
+ #include "TcgInstructionSelection.hpp"
+@@ -170,6 +171,9 @@ PreservedAnalyses PrepareForTcgPass::run(Module &M,
+         transformGEPs(M, F, Mappings.Globals, Mappings.TypeIndexMap, DebugInfo);
+     }
+     tcgInstructionSelection(M, MAM, VL);
++    for (Function &F : M) {
++        identityMap(M, F);
++    }
+     // The mapping table is unchanged, and the generated pseudo instructions
+     // refer to the type indices assigned by this analysis.
+     PreservedAnalyses PA;
 -- 
 2.52.0
 
