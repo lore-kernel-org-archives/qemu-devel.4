@@ -1,39 +1,39 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FFD7606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 22:15:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8040C606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 22:16:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=YGDgf7Na
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=P65py4XF
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xifTq-0000YY-Tw; Tue, 29 Dec 2026 17:15:44 -0500
+	id 1xifU7-0000ro-G5; Tue, 29 Dec 2026 17:15:59 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifTb-0000KX-UN
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:15:27 -0500
-Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifTr-0000aC-39
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:15:44 -0500
+Received: from msg-4.mailo.com ([213.182.54.15] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifTT-00018O-GR
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:15:23 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifTp-0001ko-2N
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:15:42 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798582517; bh=dTkv4yp3Hh/ccME6wwODRD8V4VoBpTPnwiNBCbhAhVY=;
+ t=1798582539; bh=LtwVNrcsFCf4m3c07pBm4n4WdDKlm9OR7P310LO+xt4=;
  h=X-EA-Auth:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=YGDgf7Na+MpagCCswd/rRjzRcS+JXcr8QVcGeyK/QHbV3LANsQejBk95uZQe9e9Xt
- 50CNj2od7diYyTnu5C1NrIxxcsyaOHFDyW4lFrX9ctlISG6Qk99KsnI/A5YTMrhMiv
- XFv3odoed3xdfi61CnsVCjuLvoVRTfAvdRY6r+eg=
-Received: by be1-2.in.mailobj.net [192.168.91.12] with ESMTP
+ b=P65py4XF3RdqfZ8qL8e3ZNiLGABYEPDJg3AWXEANi/y4Q8/52mHu07OEkj2PW25F8
+ EFWpLXiL3z5vNUNUGyfg2zUBTJS4dksCq5BKjeFVaVgsdUqrZ9/fW5Peo12z4QQ+bJ
+ vXiSfdoBH2cyjtqr+x7x2zxMRWagI8TuydH5wqk4=
+Received: by be1-6.in.mailobj.net [192.168.91.16] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 23:15:17 +0100 (CET)
-X-EA-Auth: xmmDIPow4YYRv0XfP7g2Z05muhUwTESLP+mbQZ319V/p5lsjkHv1p2Pm81kdB23ZORVyE2QsD6HR2SSidg4qrvt0zJFIZQ47
+ Tue, 29 Dec 2026 23:15:39 +0100 (CET)
+X-EA-Auth: 5k43VlmC1KkWhF7VbVOBD++dw619020lHjOZUZmyFEM44Obhky7zrG5gPUu8ZtsYw3htSkRUwYsmwqsefC4ZS+FVUW/663X7
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: 
 Cc: qemu-devel@nongnu.org
-Subject: [PULL 131/159] hw/dma/xlnx_dpdma: use own AddressSpace for DMA
-Date: Tue, 29 Dec 2026 23:14:55 +0100
-Message-ID: <20261229221505.12870-2-philmd@mailo.com>
+Subject: [PULL 133/159] hw/dma/xlnx-zynq-devcfg: use own AddressSpace for DMA
+Date: Tue, 29 Dec 2026 23:14:57 +0100
+Message-ID: <20261229221505.12870-4-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -41,7 +41,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.15; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -75,114 +75,72 @@ created from system memory.
 
 Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Message-ID: <20261216231232.85017-5-pierrick.bouvier@oss.qualcomm.com>
+Message-ID: <20261216231232.85017-7-pierrick.bouvier@oss.qualcomm.com>
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- include/hw/dma/xlnx_dpdma.h |  1 +
- hw/dma/xlnx_dpdma.c         | 29 +++++++++++++++++++++++------
- 2 files changed, 24 insertions(+), 6 deletions(-)
+ include/hw/dma/xlnx-zynq-devcfg.h |  1 +
+ hw/dma/xlnx-zynq-devcfg.c         | 20 ++++++++++++++++++--
+ 2 files changed, 19 insertions(+), 2 deletions(-)
 
-diff --git a/include/hw/dma/xlnx_dpdma.h b/include/hw/dma/xlnx_dpdma.h
-index 0fc24e23ad3a..0d506db7be2f 100644
---- a/include/hw/dma/xlnx_dpdma.h
-+++ b/include/hw/dma/xlnx_dpdma.h
-@@ -36,6 +36,7 @@ struct XlnxDPDMAState {
+diff --git a/include/hw/dma/xlnx-zynq-devcfg.h b/include/hw/dma/xlnx-zynq-devcfg.h
+index 3e3cc7b98ba7..52af06fe90f4 100644
+--- a/include/hw/dma/xlnx-zynq-devcfg.h
++++ b/include/hw/dma/xlnx-zynq-devcfg.h
+@@ -50,6 +50,7 @@ struct XlnxZynqDevcfg {
      SysBusDevice parent_obj;
-     /*< public >*/
+ 
      MemoryRegion iomem;
-+    AddressSpace dma_axi_as;
-     uint32_t registers[XLNX_DPDMA_REG_ARRAY_SIZE];
-     uint8_t *data[6];
-     uint64_t datalen[6];
-diff --git a/hw/dma/xlnx_dpdma.c b/hw/dma/xlnx_dpdma.c
-index 9d8e7593698f..943f905f47ec 100644
---- a/hw/dma/xlnx_dpdma.c
-+++ b/hw/dma/xlnx_dpdma.c
-@@ -576,6 +576,20 @@ static void xlnx_dpdma_init(Object *obj)
-     sysbus_init_irq(sbd, &s->irq);
++    AddressSpace dma_as;
+     qemu_irq irq;
+ 
+     XlnxZynqDevcfgDMACmd dma_cmd_fifo[XLNX_ZYNQ_DEVCFG_DMA_CMD_FIFO_LEN];
+diff --git a/hw/dma/xlnx-zynq-devcfg.c b/hw/dma/xlnx-zynq-devcfg.c
+index 5608460dc7a6..f49ccdedd9c8 100644
+--- a/hw/dma/xlnx-zynq-devcfg.c
++++ b/hw/dma/xlnx-zynq-devcfg.c
+@@ -163,13 +163,13 @@ static void xlnx_zynq_devcfg_dma_go(XlnxZynqDevcfg *s)
+             btt = MIN(btt, dmah->dest_len);
+         }
+         DB_PRINT("reading %x bytes from %x\n", btt, dmah->src_addr);
+-        dma_memory_read(&address_space_memory, dmah->src_addr, buf, btt,
++        dma_memory_read(&s->dma_as, dmah->src_addr, buf, btt,
+                         MEMTXATTRS_UNSPECIFIED);
+         dmah->src_len -= btt;
+         dmah->src_addr += btt;
+         if (loopback && (dmah->src_len || dmah->dest_len)) {
+             DB_PRINT("writing %x bytes from %x\n", btt, dmah->dest_addr);
+-            dma_memory_write(&address_space_memory, dmah->dest_addr, buf, btt,
++            dma_memory_write(&s->dma_as, dmah->dest_addr, buf, btt,
+                              MEMTXATTRS_UNSPECIFIED);
+             dmah->dest_len -= btt;
+             dmah->dest_addr += btt;
+@@ -401,10 +401,26 @@ static void xlnx_zynq_devcfg_init(Object *obj)
+     sysbus_init_mmio(sbd, &s->iomem);
  }
  
-+static void xlnx_dpdma_realize(DeviceState *dev, Error **errp)
++static void xlnx_zynq_devcfg_realize(DeviceState *dev, Error **errp)
 +{
-+    XlnxDPDMAState *s = XLNX_DPDMA(dev);
++    XlnxZynqDevcfg *s = XLNX_ZYNQ_DEVCFG(dev);
 +
-+    address_space_init(&s->dma_axi_as, get_system_memory(), "xlnx-dpdma-axi");
++    address_space_init(&s->dma_as, get_system_memory(), "xlnx-zynq-devcfg");
 +}
 +
-+static void xlnx_dpdma_unrealize(DeviceState *dev)
++static void xlnx_zynq_devcfg_unrealize(DeviceState *dev)
 +{
-+    XlnxDPDMAState *s = XLNX_DPDMA(dev);
++    XlnxZynqDevcfg *s = XLNX_ZYNQ_DEVCFG(dev);
 +
-+    address_space_destroy(&s->dma_axi_as);
++    address_space_destroy(&s->dma_as);
 +}
 +
- static void xlnx_dpdma_reset(DeviceState *dev)
+ static void xlnx_zynq_devcfg_class_init(ObjectClass *klass, const void *data)
  {
-     XlnxDPDMAState *s = XLNX_DPDMA(dev);
-@@ -598,6 +612,8 @@ static void xlnx_dpdma_class_init(ObjectClass *oc, const void *data)
- {
-     DeviceClass *dc = DEVICE_CLASS(oc);
+     DeviceClass *dc = DEVICE_CLASS(klass);
  
-+    dc->realize = xlnx_dpdma_realize;
-+    dc->unrealize = xlnx_dpdma_unrealize;
-     dc->vmsd = &vmstate_xlnx_dpdma;
-     device_class_set_legacy_reset(dc, xlnx_dpdma_reset);
++    dc->realize = xlnx_zynq_devcfg_realize;
++    dc->unrealize = xlnx_zynq_devcfg_unrealize;
+     device_class_set_legacy_reset(dc, xlnx_zynq_devcfg_reset);
+     dc->vmsd = &vmstate_xlnx_zynq_devcfg;
  }
-@@ -619,7 +635,7 @@ static MemTxResult xlnx_dpdma_read_descriptor(XlnxDPDMAState *s,
-                                               uint64_t desc_addr,
-                                               DPDMADescriptor *desc)
- {
--    MemTxResult res = dma_memory_read(&address_space_memory, desc_addr,
-+    MemTxResult res = dma_memory_read(&s->dma_axi_as, desc_addr,
-                                       desc, sizeof(DPDMADescriptor),
-                                       MEMTXATTRS_UNSPECIFIED);
-     if (res) {
-@@ -647,7 +663,8 @@ static MemTxResult xlnx_dpdma_read_descriptor(XlnxDPDMAState *s,
-     return res;
- }
- 
--static MemTxResult xlnx_dpdma_write_descriptor(uint64_t desc_addr,
-+static MemTxResult xlnx_dpdma_write_descriptor(XlnxDPDMAState *s,
-+                                               uint64_t desc_addr,
-                                                DPDMADescriptor *desc)
- {
-     DPDMADescriptor tmp_desc = *desc;
-@@ -670,7 +687,7 @@ static MemTxResult xlnx_dpdma_write_descriptor(uint64_t desc_addr,
-     tmp_desc.source_address5 = cpu_to_le32(tmp_desc.source_address5);
-     tmp_desc.crc = cpu_to_le32(tmp_desc.crc);
- 
--    return dma_memory_write(&address_space_memory, desc_addr, &tmp_desc,
-+    return dma_memory_write(&s->dma_axi_as, desc_addr, &tmp_desc,
-                             sizeof(DPDMADescriptor), MEMTXATTRS_UNSPECIFIED);
- }
- 
-@@ -772,7 +789,7 @@ size_t xlnx_dpdma_start_operation(XlnxDPDMAState *s, uint8_t channel,
-             if (xlnx_dpdma_desc_is_contiguous(&desc)) {
-                 source_addr[0] = xlnx_dpdma_desc_get_source_address(&desc, 0);
-                 while (transfer_len != 0) {
--                    if (dma_memory_read(&address_space_memory,
-+                    if (dma_memory_read(&s->dma_axi_as,
-                                         source_addr[0],
-                                         &s->data[channel][ptr],
-                                         line_size,
-@@ -801,7 +818,7 @@ size_t xlnx_dpdma_start_operation(XlnxDPDMAState *s, uint8_t channel,
-                     size_t fragment_len = DPDMA_FRAG_MAX_SZ
-                                     - (source_addr[frag] % DPDMA_FRAG_MAX_SZ);
- 
--                    if (dma_memory_read(&address_space_memory,
-+                    if (dma_memory_read(&s->dma_axi_as,
-                                         source_addr[frag],
-                                         &(s->data[channel][ptr]),
-                                         fragment_len,
-@@ -823,7 +840,7 @@ size_t xlnx_dpdma_start_operation(XlnxDPDMAState *s, uint8_t channel,
-             /* The descriptor need to be updated when it's completed. */
-             DPRINTF("update the descriptor with the done flag set.\n");
-             xlnx_dpdma_desc_set_done(&desc);
--            if (xlnx_dpdma_write_descriptor(desc_addr, &desc)) {
-+            if (xlnx_dpdma_write_descriptor(s, desc_addr, &desc)) {
-                 DPRINTF("Can't write the descriptor.\n");
-                 /* TODO: check hardware behaviour for memory write failure */
-             }
 -- 
 2.55.0
 
