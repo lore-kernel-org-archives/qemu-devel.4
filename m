@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38F90606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:14:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6302F606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:15:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=bHZ8AwgN
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=j9asjy8T
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYsb-0005wd-6p; Tue, 29 Dec 2026 10:12:49 -0500
+	id 1xiYuB-0003Lv-OO; Tue, 29 Dec 2026 10:14:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYsL-0005dT-Us
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:12:36 -0500
-Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYto-00032B-Os
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:14:10 -0500
+Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYsK-0008J9-7S
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:12:33 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYtl-0004z7-Ap
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:14:03 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798557150; bh=Wb04SlkdEpYxcs7PN5zfvaHGTOKWeabf0BXScIWLXP0=;
+ t=1798557239; bh=kIjmAaL3CGu+9kPc4vNPMwK/hqXLqGmwV0lTwGNss7s=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=bHZ8AwgNy4JcaL/JarWhOM6Kr+chX5hZGddvySsNkkc/G1OaDJtOATxxoRu+1PdwS
- 0MGCmRwd+JMpoO6rrSpyToiy0KqGSijCm6xOuZLdxyQi/JXi8GLzVIrV/n0kzTCNO6
- 8105vVQXO+o4blTyhAspKBtV+BRDTLh2WgAhOq4M=
-Received: by be1-2.in.mailobj.net [192.168.91.12] with ESMTP
+ b=j9asjy8TMKPZBv8hiHTco7BB2OuHxNxsHPQ0gA5AFBxpAUdePMjQDuZpl+9+tRXpo
+ iPCSRUyYt/uIGbYEo7wtYP8NG2r/gKqrw4+LDOreaSCG5A2uaWy9UgJxZGVPS7BKIy
+ UC2M96tQEOIx7dT0z++Ffjy/4eN6pFWGsqmzJ5Kg=
+Received: by be1-8.in.mailobj.net [192.168.91.18] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:12:30 +0100 (CET)
-X-EA-Auth: EjOdRM+f9wXUnfCfM1++Ph2IFRw5+RtcmtMf0Dpi46rg1VHc1XeMljITHenuX+4rCPoWAEo7cQQ7Uj50VOPgEKar0AjELRay
+ Tue, 29 Dec 2026 16:13:59 +0100 (CET)
+X-EA-Auth: tukwER3U7vpuHZk8XSUkbgPSTyNhK3sGQiQeFxOGCnU6zJcJSjFyeGg6gn7VlHSe7PBBu7Pv0UPc4Lw2gmx/4qm6U+K21a45
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 090/159] hw/sd/sd: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:54:21 +0100
-Message-ID: <20261229145532.53540-91-philmd@mailo.com>
+Subject: [PULL 098/159] hw/usb/hcd-dwc3: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:54:29 +0100
+Message-ID: <20261229145532.53540-99-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -40,7 +40,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.12; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.11; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -69,75 +69,47 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
-Replace the deprecated device_class_set_legacy_reset() with the
-Resettable interface by implementing the hold phase in sd_reset_hold().
+Replace the transitional device_class_set_legacy_reset() wrapper with
+the ResettableClass interface by implementing the hold phase in
+usb_dwc3_reset_hold().
 
-Move the reset logic into sd_do_reset() so card insertion and CMD0
-handlers do not invoke the Resettable phase handler directly.
-
-Reviewed-by: Bin Meng <bin.meng@processmission.com>
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
-Message-ID: <20261130-sd-resettable-v2-6-865a72f1ec6f@gmail.com>
+Reviewed-by: Tommaso Califano <tcalifano@redhat.com>
+Reviewed-by: Bin Meng <bin.meng@processmission.com>
+Message-ID: <20261130-b4-usb-resettable-v1-1-2ee503f50c8a@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/sd/sd.c | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ hw/usb/hcd-dwc3.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/hw/sd/sd.c b/hw/sd/sd.c
-index 442a7491096a..c2859eb9ae09 100644
---- a/hw/sd/sd.c
-+++ b/hw/sd/sd.c
-@@ -911,9 +911,8 @@ static inline uint64_t sd_addr_to_wpnum(uint64_t addr)
-     return addr >> (HWBLOCK_SHIFT + SECTOR_SHIFT + WPGROUP_SHIFT);
- }
+diff --git a/hw/usb/hcd-dwc3.c b/hw/usb/hcd-dwc3.c
+index 785732fc978d..29328be504fd 100644
+--- a/hw/usb/hcd-dwc3.c
++++ b/hw/usb/hcd-dwc3.c
+@@ -568,9 +568,9 @@ static const RegisterAccessInfo usb_dwc3_regs_info[] = {
+     }
+ };
  
--static void sd_reset(DeviceState *dev)
-+static void sd_do_reset(SDState *sd)
+-static void usb_dwc3_reset(DeviceState *dev)
++static void usb_dwc3_reset_hold(Object *obj, ResetType type)
  {
--    SDState *sd = SDMMC_COMMON(dev);
-     SDCardClass *sc = SDMMC_COMMON_GET_CLASS(sd);
-     uint64_t size;
-     uint64_t sect;
-@@ -958,6 +957,11 @@ static void sd_reset(DeviceState *dev)
-     sd->multi_blk_cnt = 0;
- }
+-    USBDWC3 *s = USB_DWC3(dev);
++    USBDWC3 *s = USB_DWC3(obj);
+     unsigned int i;
  
-+static void sd_reset_hold(Object *obj, ResetType type)
-+{
-+    sd_do_reset(SDMMC_COMMON(obj));
-+}
-+
- static bool sd_get_inserted(SDState *sd)
+     for (i = 0; i < ARRAY_SIZE(s->regs_info); ++i) {
+@@ -669,8 +669,9 @@ static const Property usb_dwc3_properties[] = {
+ static void usb_dwc3_class_init(ObjectClass *klass, const void *data)
  {
-     return sd->blk && blk_is_inserted(sd->blk);
-@@ -978,7 +982,7 @@ static void sd_cardchange(void *opaque, bool load, Error **errp)
+     DeviceClass *dc = DEVICE_CLASS(klass);
++    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     if (inserted) {
-         trace_sdcard_inserted(readonly);
--        sd_reset(dev);
-+        sd_do_reset(sd);
-     } else {
-         trace_sdcard_ejected();
-     }
-@@ -1677,7 +1681,7 @@ static sd_rsp_type_t sd_cmd_GO_IDLE_STATE(SDState *sd, SDRequest req)
-     }
-     if (sd->state != sd_inactive_state) {
-         sd->state = sd_idle_state;
--        sd_reset(DEVICE(sd));
-+        sd_do_reset(sd);
-     }
- 
-     return sd_is_spi(sd) ? sd_r1 : sd_r0;
-@@ -3255,7 +3259,7 @@ static void sdmmc_common_class_init(ObjectClass *klass, const void *data)
- 
-     device_class_set_props(dc, sdmmc_common_properties);
-     dc->vmsd = &sd_vmstate;
--    device_class_set_legacy_reset(dc, sd_reset);
-+    RESETTABLE_CLASS(klass)->phases.hold = sd_reset_hold;
-     dc->bus_type = TYPE_SD_BUS;
-     set_bit(DEVICE_CATEGORY_STORAGE, dc->categories);
- 
+-    device_class_set_legacy_reset(dc, usb_dwc3_reset);
++    rc->phases.hold = usb_dwc3_reset_hold;
+     dc->realize = usb_dwc3_realize;
+     dc->vmsd = &vmstate_usb_dwc3;
+     device_class_set_props(dc, usb_dwc3_properties);
 -- 
 2.55.0
 
