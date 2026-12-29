@@ -1,37 +1,37 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3205A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75F4F606A335
 	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 20:38:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DbZBChwx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kx+qtUVB
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xidxw-0003Vy-2a; Tue, 29 Dec 2026 15:38:40 -0500
+	id 1xidxr-0003Na-3R; Tue, 29 Dec 2026 15:38:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xidxQ-0003Ca-Ef
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 15:38:09 -0500
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xidxJ-00039u-Gh
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 15:38:01 -0500
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xidxO-0007WW-UG
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 15:38:08 -0500
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xidxH-0006ph-S8
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 15:38:01 -0500
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 4D52960CF6;
- Tue, 29 Dec 2026 20:38:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9927A1F000D9;
- Tue, 29 Dec 2026 20:38:03 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id CF7C460F12;
+ Tue, 29 Dec 2026 20:37:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2721A1F000D9;
+ Tue, 29 Dec 2026 20:37:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798576686;
- bh=VPk7KMzhE38eTM71iU3J4+SVzPmpzptqyt8Q0CrHiNQ=;
+ s=k20260515; t=1798576677;
+ bh=JGq6SQtd3LpvXU6Mw9MyFFwPW0Kj1WEkc8Iq/bplDSs=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=DbZBChwxzMyIFv3xIDSY0uIHLYKB4z2W2errypjvl8gSfPFGF2zA2x7nyACYUNVWS
- it6NURHcfe7HKByUHxpEFIhGZGR4FZzzCWwX5zCFcQgrdhhUZpdNjERbAfGQndts8q
- ArsY9m/QjhCkEPQe/essmsV16U8IjXjXRHoyb2o8487j0mMS+4W3WyRavQT3t3qrb1
- t4JVriyctd4wEUO9hWDwIEh3ZneGQebABIp8SRIDbMHBBNnypGFzChtxdv9e7wp69v
- ZLMupmwk1nU9dtiToinQenPlwkso1LNcIz0WPorjkxIJ6xYLNXtPS5+PiA3IQ5bLXU
- 9OuVi5Gl++BxQ==
+ b=kx+qtUVBXefwlg8EPPWzTWitu/SwGv0zo9dQQQD0SyvtY79X6y1UfSvnkyT/LjjyQ
+ nxJREcdz/y5kHEO8iIPrrypyP8+/poIJcPgU976zHIb5ZZv+H6iNDesJzv4FFMMdW3
+ EWyH3TPTxfSggsKr7zbQPkFXAU81fjpoO5Pwq3/+JnK/5AfNNeIyzxPbw7LosOhaKt
+ ZOtm7WSO4ey/01qlsmT1NXupOfXd7XqyPrKRjdaWI11/SVw5UBgcGxtkbp3a6OgEbn
+ IozeKHXPlFkNZtJDzJfCBYMuaocAbD0MWdi5d9KGEPJzukNmSy6BgKwdFtnTT0PIl8
+ fan2O5jTTLzvg==
 From: Helge Deller <deller@kernel.org>
 To: qemu-devel@nongnu.org
 Cc: Fabiano Rosas <farosas@suse.de>, Alexander Bulekov <alxndr@bu.edu>,
@@ -43,9 +43,10 @@ Cc: Fabiano Rosas <farosas@suse.de>, Alexander Bulekov <alxndr@bu.edu>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>,
  Helge Deller <deller@gmx.de>
-Subject: [PULL 4/7] hw/scsi/lsi53c895a: Return SFBR on reads of register 0x08
-Date: Tue, 29 Dec 2026 21:37:47 +0100
-Message-ID: <20261229203750.48144-5-deller@kernel.org>
+Subject: [PULL 1/7] hw/scsi/lsi53c895a: Factor out
+ lsi_reset_operating_registers()
+Date: Tue, 29 Dec 2026 21:37:44 +0100
+Message-ID: <20261229203750.48144-2-deller@kernel.org>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261229203750.48144-1-deller@kernel.org>
 References: <20261229203750.48144-1-deller@kernel.org>
@@ -82,34 +83,57 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Craig Lalley <mr_lalley@yahoo.com>
 
-Register 0x08 is SCSI First Byte Received, not the PCI Revision
-ID, but reads returned 0.
+Move the register reset code to its own function, so a software
+reset can use it without going through lsi_soft_reset().
 
-Fixes: 985a03b0ce38 ("Real SCSI device passthrough (v4), by Laurent Vivier.")
+No functional change.
+
 Reported-by: Jens von Bulow <jens@tnt.co.za>
 Signed-off-by: Craig Lalley <mr_lalley@yahoo.com>
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Signed-off-by: Philippe Mathieu-Daudé <philmd@mailo.com>
 Signed-off-by: Helge Deller <deller@gmx.de>
 ---
- hw/scsi/lsi53c895a.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ hw/scsi/lsi53c895a.c | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
 diff --git a/hw/scsi/lsi53c895a.c b/hw/scsi/lsi53c895a.c
-index dc72e7ab31..218c2b6c80 100644
+index 2a7c6e9c8d..ebc83cc60d 100644
 --- a/hw/scsi/lsi53c895a.c
 +++ b/hw/scsi/lsi53c895a.c
-@@ -1641,8 +1641,8 @@ static uint8_t lsi_reg_readb(LSIState *s, int offset)
-     case 0x07: /* GPREG0 */
-         ret = 0x7f;
-         break;
--    case 0x08: /* Revision ID */
--        ret = 0x00;
-+    case 0x08: /* SFBR */
-+        ret = s->sfbr;
-         break;
-     case 0x09: /* SOCL */
-         ret = s->socl;
+@@ -270,9 +270,13 @@ static lsi_request *get_pending_req(LSIState *s)
+     return NULL;
+ }
+ 
+-static void lsi_soft_reset(LSIState *s)
++/*
++ * Reset the controller's own operating registers and sequencer state to
++ * their defaults without touching PCI configuration space, the SCSI bus,
++ * or attached SCSI devices.
++ */
++static void lsi_reset_operating_registers(LSIState *s)
+ {
+-    trace_lsi_reset();
+     s->carry = 0;
+ 
+     s->msg_action = LSI_MSG_ACTION_COMMAND;
+@@ -339,9 +343,15 @@ static void lsi_soft_reset(LSIState *s)
+     s->sbc = 0;
+     s->csbc = 0;
+     s->sbr = 0;
++    timer_del(s->scripts_timer);
++}
++
++static void lsi_soft_reset(LSIState *s)
++{
++    trace_lsi_reset();
++    lsi_reset_operating_registers(s);
+     assert(QTAILQ_EMPTY(&s->queue));
+     assert(!s->current);
+-    timer_del(s->scripts_timer);
+ }
+ 
+ static int lsi_dma_40bit(LSIState *s)
 -- 
 2.98.0
 
