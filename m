@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8730606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 14:57:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA702606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 14:58:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=oIfUy/v0
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=P4JX3Uno
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYe4-0007SF-Rp; Tue, 29 Dec 2026 09:57:50 -0500
+	id 1xiYeC-0007XA-Ah; Tue, 29 Dec 2026 09:57:58 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYdq-0007Jq-LJ
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:57:38 -0500
-Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYdZ-0007CF-HR
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:57:22 -0500
+Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYdk-0008HD-Bb
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:57:29 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYdX-00077p-TG
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:57:17 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798556245; bh=KBeOqAKPP6GrFbwlLjJO16u2dexbQrNtK7pvcoG8sXE=;
+ t=1798556233; bh=AOlx8/ps9Gnf3/yt2GeeOzRdw4IevB84H2A9zKQPoQQ=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=oIfUy/v0D8ofkWge9qIsdRCgEw7E/6/9wy8CFHrK4h17yBbDDuMB35e7EHDXmmft3
- JpYky7kI0XJmNt7Sm9ymlZAxdkdk2rKArx28H+7GsbMBMHoJ+s0P6HlMWtV+Gg9fUm
- CDZU/r1Jv7uiaTn8BxRycDM7TBWTKm2+TnZYCfGg=
+ b=P4JX3UnoW9sRgfMVbDD5PDL448e5/DcxRXk7ndF041ubL3mkXvUrI8/BQG+j0c2LQ
+ 2oHg7AaaplixunwbBxSVp8J+liRbdG89xFnXwq3LA5Wc8OodSUSUnDPx9xIglulZ/s
+ B62wobM+B92wopwGvS73NZ8LMp1nzAVvx/KKUwBs=
 Received: by be1-3.in.mailobj.net [192.168.91.13] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 15:57:25 +0100 (CET)
-X-EA-Auth: mPxqdsJsnEDYCMZ0Y29q4BpwrCfc2TRbIpumt8mQmrFBrwkbp62YhEefCl4W3f0yOVoA5Zc2dF3B2YRlzAVzU68AbjYCGDml
+ Tue, 29 Dec 2026 15:57:13 +0100 (CET)
+X-EA-Auth: d68rFQm/Nsc7xdoB/cfwM2C1hJfmy2p6gBHnf2klJaTa5sfFpnA4RAP+iK+kP6ERAp6qToBi493b8g0a7BHY0SbkoHPO5gvO
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 010/159] hw/audio/cs4231: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:53:01 +0100
-Message-ID: <20261229145532.53540-11-philmd@mailo.com>
+Subject: [PULL 009/159] hw/audio/es1370: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:53:00 +0100
+Message-ID: <20261229145532.53540-10-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -40,7 +40,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.11; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -71,59 +71,56 @@ From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 Replace the deprecated device_class_set_legacy_reset() with the
 three-phase ResettableClass interface by setting phases.hold directly,
-as TYPE_SYS_BUS_DEVICE does not implement a parent reset method.
+as TYPE_PCI_DEVICE does not implement a parent reset method.
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261130-audio-resettable-v1-6-8c05d5953617@gmail.com>
+Message-ID: <20261130-audio-resettable-v1-5-8c05d5953617@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/audio/cs4231.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ hw/audio/es1370.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/hw/audio/cs4231.c b/hw/audio/cs4231.c
-index 7844b5b6c90e..fbf7fffab53c 100644
---- a/hw/audio/cs4231.c
-+++ b/hw/audio/cs4231.c
-@@ -23,6 +23,7 @@
-  */
- 
- #include "qemu/osdep.h"
+diff --git a/hw/audio/es1370.c b/hw/audio/es1370.c
+index ca7ad16df491..2b528a0e3d3e 100644
+--- a/hw/audio/es1370.c
++++ b/hw/audio/es1370.c
+@@ -29,6 +29,7 @@
+ #include "hw/audio/model.h"
+ #include "qemu/audio.h"
+ #include "hw/pci/pci_device.h"
 +#include "hw/core/resettable.h"
- #include "hw/core/sysbus.h"
  #include "migration/vmstate.h"
+ #include "qemu/cutils.h"
  #include "qemu/module.h"
-@@ -55,9 +56,9 @@ struct CSState {
- #define CS_VER 0xa0
- #define CS_CDC_VER 0x8a
+@@ -821,9 +822,9 @@ static const VMStateDescription vmstate_es1370 = {
+     }
+ };
  
--static void cs_reset(DeviceState *d)
-+static void cs_reset_hold(Object *obj, ResetType type)
+-static void es1370_on_reset(DeviceState *dev)
++static void es1370_reset_hold(Object *obj, ResetType type)
  {
--    CSState *s = CS4231(d);
-+    CSState *s = CS4231(obj);
+-    ES1370State *s = ES1370(dev);
++    ES1370State *s = ES1370(obj);
  
-     memset(s->regs, 0, CS_REGS * 4);
-     memset(s->dregs, 0, CS_DREGS);
-@@ -121,7 +122,7 @@ static void cs_mem_write(void *opaque, hwaddr addr,
-         break;
-     case 4:
-         if (val & 1) {
--            cs_reset(DEVICE(s));
-+            cs_reset_hold(OBJECT(s), RESET_TYPE_COLD);
-         }
-         val &= 0x7f;
-         s->regs[saddr] = val;
-@@ -163,8 +164,9 @@ static void cs4231_init(Object *obj)
- static void cs4231_class_init(ObjectClass *klass, const void *data)
+     es1370_reset (s);
+ }
+@@ -875,6 +876,7 @@ static void es1370_class_init(ObjectClass *klass, const void *data)
  {
-     DeviceClass *dc = DEVICE_CLASS(klass);
+     DeviceClass *dc = DEVICE_CLASS (klass);
+     PCIDeviceClass *k = PCI_DEVICE_CLASS (klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
--    device_class_set_legacy_reset(dc, cs_reset);
-+    rc->phases.hold = cs_reset_hold;
-     dc->vmsd = &vmstate_cs4231;
+     k->realize = es1370_realize;
+     k->exit = es1370_exit;
+@@ -886,7 +888,7 @@ static void es1370_class_init(ObjectClass *klass, const void *data)
+     set_bit(DEVICE_CATEGORY_SOUND, dc->categories);
+     dc->desc = "ENSONIQ AudioPCI ES1370";
+     dc->vmsd = &vmstate_es1370;
+-    device_class_set_legacy_reset(dc, es1370_on_reset);
++    rc->phases.hold = es1370_reset_hold;
+     device_class_set_props(dc, es1370_properties);
  }
  
 -- 
