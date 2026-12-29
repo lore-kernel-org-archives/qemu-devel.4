@@ -1,57 +1,104 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F35A4606A687
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 22:57:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE1D606A31F
+	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 00:31:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=WeI5BG7e
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lezr0kLd
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xig8f-0008Vy-4A; Tue, 29 Dec 2026 17:57:56 -0500
+	id 1xihaD-0001bd-1g; Tue, 29 Dec 2026 19:30:25 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xig8T-0008F5-Kb
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:57:43 -0500
-Received: from msg-4.mailo.com ([213.182.54.15] helo=mailo.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xig8R-0000Pl-Qs
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:57:41 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798585058; bh=8iP0qowLSGN71Abs1QQWN7v0GdEYA1z1ItXx5B2gTRc=;
- h=X-EA-Auth:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
- References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=WeI5BG7e9blZPXVbkO1+MsHOJNTIBkVQrmtm0Fd3BqKTAxMox2HacGcjV/zs7bWH9
- IZs4WuHQJAeC2JV34QGAJJ8Yvwzrpn0TdTDbezAKyZ3Wl+QKI83eiU/qdFo7XAOPVh
- zHmfcdZthmsgBZGyCW3SExVtKNFiGrfAz2BI1ey8=
-Received: by be1-1.in.mailobj.net [192.168.91.11] with ESMTP
- via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 23:57:38 +0100 (CET)
-X-EA-Auth: DW3LBiE4Oez4yet9YTy/3581dZ5x8adP51/ovlfM2ZjljOeBW40MzPwlpiqt+pYMr1p6jDbLU09dhRSGSQ0r/37I+qhqkUtu
-From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
-To: 
-Cc: qemu-devel@nongnu.org
-Subject: [PULL 159/159] hw/pci/pcie_host: Make pcie_host_mmcfg_map/unmap()
- static
-Date: Tue, 29 Dec 2026 23:55:53 +0100
-Message-ID: <20261229225555.29645-10-philmd@mailo.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
-References: <20261229145532.53540-1-philmd@mailo.com>
+ (Exim 4.90_1) (envelope-from <zhengxiuyuan3@gmail.com>)
+ id 1xiglG-0005Ox-UL
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 18:37:46 -0500
+Received: from mail-qt1-x82d.google.com ([2607:f8b0:4864:20::82d])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <zhengxiuyuan3@gmail.com>)
+ id 1xiglE-00064S-5s
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 18:37:45 -0500
+Received: by mail-qt1-x82d.google.com with SMTP id
+ d75a77b69052e-5608ce4f308so70007571cf.3
+ for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 15:37:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798587463; x=1799192263; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=LaAG9DWG6C/UwhWmqtqsfSOnHszLyCn5JECIwi9c+Fw=;
+ b=lezr0kLdC6mbIFGGwwcLYQNgNjuoBqBhQcnWSqV2EnODFU4rJXEXa6lqUTXYgGDdSo
+ rfICebjKG0eComtbsFQPvoDEph8RzcR0hgHvRG6ULplf5HS8O/g9tCilvqs4arg7qs/k
+ TtneauOIrnCaCJ+HgWgpFpp0oqsQ3nizbnsktyTKhQ+mlofgNqA0K+ESwcRhuNgwLzCR
+ i0sO/Ylqd+0gLS7GSnWT9l3I/sWaGTE4hl8gn1ppFkMB5bqh3KphSdo63x1AJtN6xs2q
+ MI7roEu8FqYuixPj73zKj/3IC+u+SoQVq2pN68geKYGWw0v9TPNMYoQs1s9/DCYBqFzC
+ ONpA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798587463; x=1799192263;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=LaAG9DWG6C/UwhWmqtqsfSOnHszLyCn5JECIwi9c+Fw=;
+ b=SnrOGyol2DGv52z36pgwq5CvOC49O1ThS5yLdUtAaRAGQGNftiX08Ut8qrzBjIwnQ5
+ eml5GC+Zx+RhvNyeKBCqg2J7B3gBeVmStW4IZq2l2HC5H+YDfWAYbXee3vXpU3VBUtnF
+ IsUn1CeLsG4kWtFIb9Q+03JxOK5DmydG6hbZM8XpNCDgCVScSu3D0qTtSr1gtf3mIdev
+ Ax5M4OZhYZq2A+/WzY5uLmKwBPcjtewCycft09F94g3N3pgFk5j8T2sVTioDx/QNOaIu
+ Htq5UUytPMFfc5+f31lFniwc5KX/vL8YpedRTR1z+vcOeR4y4FDTzE6jWvwtv/xl+c5z
+ QGtg==
+X-Gm-Message-State: AB4q+uFvDYA1UzHW9TuwflXCUy7+VWwsJJDqLWWvHjBrtE6dti/2hq9W
+ G+Vv6H7EJncn8WYxga2LPBEAZyzT/a+P5XdNtPpMeL5jDgBnbXt9qzZe7r8to42h7lk=
+X-Gm-Gg: AZFdTZeiC2+RIwzRE0eS8tHzAzduQbIIlREDTI6w0JSvwRF6Li3AKdtYoAAGFJbLpFd
+ VyFI1L1ism86twWvEoFjRjQx7sQRBiEuXdeEcbzUnGgDJyg9v6KVBXZKq58lRwHncsKdq9l5a2L
+ Dym4uawPtPHH+QJezNVFFjYSlGDAMsWnrRzAoyYvGJ1yLqEXLoZ+7tn7clQPZHlEs7oVhWB7OyX
+ QoX3fwyGQtDGVa6u5bVEf6sI9QhgNDxSDqsyzq6HLsbIiR6Rvzv9RFbeBQHvjeED+O+I6Uzqqp8
+ L0knl0J0Tj/3rntz+rrzA4dGw5Z8JixDcPX4oNjTK+VQv7mYkyDIVTd5QTeJCsuhr0XMkb6k0dx
+ dyHr7MambCFfSOS7mmOPkYGbjdXBcvV2IWXcJitykcJRt530MuK3NbIPJVm8eLq09KNLKc4e3cd
+ tNhZYgYO7erQ8Uoq7/dMu9wN0Bp3DtM9KcJRaY0R5GstXegZWtbCuyrcAqxe309EGInC6l7sTHn
+ +Ajo2bd8wExBz3iBWBVrGSXkYebD5r5W41MkaWZPMFf64Dd0q+2O1L2eeBiJfHCJoZQsmeLkEyk
+ v8qPHjTfeq5OM1m/XMisU0ZjcNy7k8pHaKv0lvAwO5v4Xb2cmyi8RWFV0ihiWSvsgQuLZofOM1K
+ xVpG8fZ3bIkCZ5EetIzDiSjX6G5wGM4oPVLHL+tyBofDYvB5RdAPYCW3OxfZVispNSBewDi87/l
+ wxeA==
+X-Received: by 2002:a05:622b:1d4:20b0:560:81bc:9e85 with SMTP id
+ d75a77b69052e-5608f45d71fmr343348011cf.16.1798587462994; 
+ Tue, 29 Dec 2026 15:37:42 -0800 (PST)
+Received: from garret-gcp.us-east4-c.c.peppy-appliance-482116-q3.internal
+ (99.74.48.34.bc.googleusercontent.com. [34.48.74.99])
+ by smtp.gmail.com with ESMTPSA id
+ d75a77b69052e-5606a698462sm265122361cf.29.2026.12.29.15.37.42
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 29 Dec 2026 15:37:42 -0800 (PST)
+From: Xiuyuan Zheng <zhengxiuyuan3@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: Palmer Dabbelt <palmer@dabbelt.com>,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Weiwei Li <liwei1518@gmail.com>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org,
+ qemu-stable@nongnu.org
+Subject: [PATCH 2/2] tests/tcg/riscv32: Test VS timer interrupts when toggling
+ STCE
+Date: Tue, 29 Dec 2026 23:37:13 +0000
+Message-ID: <1be9c2a65908c8f626ac9eeb45fdfd707ced901a.1798585424.git.zhengxiuyuan3@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1798585424.git.zhengxiuyuan3@gmail.com>
+References: <cover.1798585424.git.zhengxiuyuan3@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.15; envelope-from=philmd@mailo.com;
- helo=mailo.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+Received-SPF: pass client-ip=2607:f8b0:4864:20::82d;
+ envelope-from=zhengxiuyuan3@gmail.com; helo=mail-qt1-x82d.google.com
+X-Spam_score_int: -1
+X-Spam_score: -0.2
+X-Spam_bar: /
+X-Spam_report: (-0.2 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HK_RANDOM_ENVFROM=0.6,
+ HK_RANDOM_FROM=0.999, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Tue, 29 Dec 2026 19:30:22 -0500
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,72 +109,96 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Shraavasti Bhat <shraavastib@gmail.com>
+Add an RV32 regression test for GitLab issue 5146.
 
-Functions pcie_host_mmcfg_map() and pcie_host_mmcfg_unmap() are made static.
-Their only caller is pcie_host_mmcfg_update(), in the same file.
-The prototypes are removed from include/hw/pci/pcie_host.h.
-pcie_host_mmcfg_init() is kept public, given it is used by gpex,
-xilinx-pcie, aspeed_pcie.
-pcie_host_mmcfg_update() is kept public as it is used by q35, ppc440.
-No functional change.
+Set vstimecmp to zero while henvcfgh.STCE is clear, then verify
+that mip.VSTIP is initially clear, becomes set when STCE is
+enabled, and clears again when STCE is disabled.
 
-Signed-off-by: Shraavasti Bhat <shraavastib@gmail.com>
-Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-Message-ID: <20261225204945.54407-1-shraavastib@gmail.com>
-Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Avoid rewriting vstimecmp between checks, since doing so would
+trigger a timer update and mask the original bug.
+
+AI-used-for: tests
+Signed-off-by: Xiuyuan Zheng <zhengxiuyuan3@gmail.com>
 ---
- include/hw/pci/pcie_host.h | 2 --
- hw/pci/pcie_host.c         | 5 ++---
- 2 files changed, 2 insertions(+), 5 deletions(-)
+ tests/tcg/riscv32/system/meson.build   |  5 +++
+ tests/tcg/riscv32/test-henvcfgh-stce.S | 45 ++++++++++++++++++++++++++
+ 2 files changed, 50 insertions(+)
+ create mode 100644 tests/tcg/riscv32/test-henvcfgh-stce.S
 
-diff --git a/include/hw/pci/pcie_host.h b/include/hw/pci/pcie_host.h
-index f09de76bfe62..28b4cf706bad 100644
---- a/include/hw/pci/pcie_host.h
-+++ b/include/hw/pci/pcie_host.h
-@@ -49,9 +49,7 @@ struct PCIExpressHost {
-     MemoryRegion mmio;
- };
- 
--void pcie_host_mmcfg_unmap(PCIExpressHost *e);
- void pcie_host_mmcfg_init(PCIExpressHost *e, uint32_t size);
--void pcie_host_mmcfg_map(PCIExpressHost *e, hwaddr addr, uint32_t size);
- void pcie_host_mmcfg_update(PCIExpressHost *e,
-                             int enable,
-                             hwaddr addr,
-diff --git a/hw/pci/pcie_host.c b/hw/pci/pcie_host.c
-index 3717e1a08614..65343a077a73 100644
---- a/hw/pci/pcie_host.c
-+++ b/hw/pci/pcie_host.c
-@@ -82,7 +82,7 @@ static void pcie_host_init(Object *obj)
-                           PCIE_MMCFG_SIZE_MAX);
+diff --git a/tests/tcg/riscv32/system/meson.build b/tests/tcg/riscv32/system/meson.build
+index 44388af..400a93b 100644
+--- a/tests/tcg/riscv32/system/meson.build
++++ b/tests/tcg/riscv32/system/meson.build
+@@ -23,6 +23,11 @@ tests += {
  }
  
--void pcie_host_mmcfg_unmap(PCIExpressHost *e)
-+static void pcie_host_mmcfg_unmap(PCIExpressHost *e)
- {
-     if (e->base_addr != PCIE_BASE_ADDR_UNMAPPED) {
-         memory_region_del_subregion(get_system_memory(), &e->mmio);
-@@ -99,8 +99,7 @@ void pcie_host_mmcfg_init(PCIExpressHost *e, uint32_t size)
-     memory_region_set_size(&e->mmio, e->size);
- }
- 
--void pcie_host_mmcfg_map(PCIExpressHost *e, hwaddr addr,
--                         uint32_t size)
-+static void pcie_host_mmcfg_map(PCIExpressHost *e, hwaddr addr, uint32_t size)
- {
-     pcie_host_mmcfg_init(e, size);
-     e->base_addr = addr;
--- 
-2.55.0
-
-
-
+ tests += {
++  'test-henvcfgh-stce.S': {
++    'cflags': cflags,
++    'qemu_args': ['-cpu', 'max', qemu_args],
++  },
++
+   'test-mstatush-mpelp.S': {
+     'cflags': cflags,
+     'qemu_args': ['-cpu', 'max', qemu_args],
+diff --git a/tests/tcg/riscv32/test-henvcfgh-stce.S b/tests/tcg/riscv32/test-henvcfgh-stce.S
+new file mode 100644
+index 0000000..5eacfe8
+--- /dev/null
++++ b/tests/tcg/riscv32/test-henvcfgh-stce.S
+@@ -0,0 +1,45 @@
++/*
++ * Check that toggling henvcfgh.STCE updates mip.VSTIP without another
++ * write to vstimecmp (GitLab #5146).
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#define ENVCFGH_STCE (1 << 31)
++#define MIP_VSTIP    (1 << 6)
++
++	.option	norvc
++	.text
++	.global	_start
++_start:
++	lla	t0, fail
++	csrw	mtvec, t0
++
++	/* Set an expired compare value while the VS timer is disabled. */
++	li	t0, ENVCFGH_STCE
++	csrs	menvcfgh, t0
++	csrc	henvcfgh, t0
++	csrw	vstimecmph, zero
++	csrw	vstimecmp, zero
++	csrr	t1, mip
++	andi	t1, t1, MIP_VSTIP
++	bnez	t1, fail
++
++	csrs	henvcfgh, t0
++	csrr	t1, mip
++	andi	t1, t1, MIP_VSTIP
++	beqz	t1, fail
++
++	csrc	henvcfgh, t0
++	csrr	t1, mip
++	andi	t1, t1, MIP_VSTIP
++	bnez	t1, fail
++
++	li	t1, 0x5555	/* FINISHER_PASS */
++	j	finish
++fail:
++	li	t1, 0x13333	/* FINISHER_FAIL, code 1 */
++finish:
++	li	t0, 0x100000
++	sw	t1, 0(t0)
++	j	.
 
