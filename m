@@ -1,54 +1,47 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C7D606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 14:51:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4036606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 14:56:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=GJZDzRAE
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=av59II38
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYXT-0003jn-P3; Tue, 29 Dec 2026 09:50:59 -0500
+	id 1xiYc9-0005Kw-MD; Tue, 29 Dec 2026 09:55:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYXS-0003jI-6c
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:50:58 -0500
-Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYc8-0005KX-00
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:55:48 -0500
+Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYXP-0007gI-Uh
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:50:57 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYc6-0001lD-6v
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:55:47 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798555848; bh=fZ9Nvvd+TSkRqXIdiHHYBAdjcP7fQkxDmGAy25Sx7P8=;
- h=X-EA-Auth:Message-ID:Date:MIME-Version:Subject:To:Cc:References:
- From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
- b=GJZDzRAE5wKQI8Ya4SGrnK51zUWPcfWVIz//b47tw5yTCola3nlHFTLmWUCmDIt/P
- XJRvQgi64Y5GLRE/HMyldPSge2BIi0RRq7Mve9mM5QF1rv4YHOn8ZnIUZunbLpBeVT
- V1Qp1J1RV9RaCtRlaTsOjb3NlIDvO0gxdu2ZtoTs=
-Received: by be1-8.in.mailobj.net [192.168.91.18] with ESMTP
+ t=1798556144; bh=EKvi10mUHMKF+20PgvigrPWv9tqEYRQpyZ67mjZ++Pk=;
+ h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+ References:MIME-Version:Content-Type:Content-Transfer-Encoding;
+ b=av59II38BBiV80IVaKofS4axVVeYloF9L2vZDEX7ybRx1AYQXd3ay6cdojvmZEJSu
+ Sq9OfiQbe9JNKxOv9eOTRS4gvYXrxaqTi+QTFbwEMwVUTjOahWyR+VV+jpjxiX4qRp
+ /DFQxXgQN5OQCnPEEP70m9Gdw9R73bGshgtYCIK8=
+Received: by be1-3.in.mailobj.net [192.168.91.13] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 15:50:48 +0100 (CET)
-X-EA-Auth: W6gT7WiQbICungENDkseCIdD8BZs2xao6AYJNfndQccM6lEfJWr5twyH+U5lm/V7TjSfzWSgM7l+LwqLa2SuNucnv2S8wnQh
-Message-ID: <25fafeb5-d749-45ac-a4d9-c828abb3856d@mailo.com>
-Date: Tue, 29 Dec 2026 15:50:47 +0100
+ Tue, 29 Dec 2026 15:55:44 +0100 (CET)
+X-EA-Auth: dqGxh7YcEb1btpN2njVeT+XYylamURNa1buX6Va11NMEUUZ8bG2FkNpr0ALyz9A3fa9cBJ1lCV9c6ksLefZ+T0fDR8KRyoBz
+From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
+To: qemu-devel@nongnu.org
+Subject: [PULL 001/159] hw/s390x/ccw: Remove deprecated s390-ccw-virtio-5.1
+ machine
+Date: Tue, 29 Dec 2026 15:52:52 +0100
+Message-ID: <20261229145532.53540-2-philmd@mailo.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
+References: <20261229145532.53540-1-philmd@mailo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 0/4] hw/i386: let -usb create qemu-xhci on new pc and
- q35 machine types
-Content-Language: en-US
-To: Junjie Cao <junjie.cao@linux.dev>, qemu-devel@nongnu.org
-Cc: mst@redhat.com, pbonzini@redhat.com, zhao1.liu@intel.com,
- richard.henderson@linaro.org, farosas@suse.de, lvivier@redhat.com,
- pierrick.bouvier@oss.qualcomm.com, thuth@redhat.com,
- peter.maydell@linaro.org, kraxel@redhat.com, berrange@redhat.com,
- marcandre.lureau@redhat.com, deller@gmx.de, clg@redhat.com,
- jamin_lin@aspeedtech.com
-References: <20261104131810.2063834-1-junjie.cao@linux.dev>
-From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@mailo.com>
-In-Reply-To: <20261104131810.2063834-1-junjie.cao@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=213.182.54.11; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -68,100 +61,53 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+From: Philippe Mathieu-Daudé <philmd@linaro.org>
 
-On 4/11/26 14:18, Junjie Cao wrote:
-> -usb still gives the PIIX3 UHCI on pc and the ICH9 EHCI plus three
-> UHCI companions on q35. In May Peter asked whether -usb could give the
-> PC machines an xHCI on new machine versions and Gerd agreed [1].
-> Daniel's secure-devices series keeps UHCI/OHCI/EHCI in the
-> virtualization scope partly because -usb still creates them [2]; older
-> machine types keep doing so. From pc-i440fx-12.0 and pc-q35-12.0 on,
-> -usb creates qemu-xhci.
-> 
-> Patch 1 adds the 12.0 machine types so the rest has a version to hang
-> off; drop it once the real "hw: add compat machines for 12.0" lands.
-> 
-> Open question: where the controller sits. It takes 1d.0 on both
-> machines; patch 2 says why the PIIX3's own USB function is out. Slot
-> 1d has no hardware meaning on i440fx. Alternatives: an interrupt-pin
-> property on qemu-xhci so 01.2 can use INTD like the UHCI, or an
-> automatic slot as spapr does for nec-usb-xhci, which shifts user
-> -device addresses on the new types by one slot. I prefer the fixed
-> slot.
+This machine has been supported for a period of more than 6 years.
+According to our versioned machine support policy (see commit
+ce80c4fa6ff "docs: document special exception for machine type
+deprecation & removal") it can now be removed.
 
-Automatic slot assignments (like defaults) is a source of pain, so
-fixed slot sounds better.
+Signed-off-by: Philippe Mathieu-Daudé <philmd@linaro.org>
+Reviewed-by: Thomas Huth <thuth@redhat.com>
+Message-ID: <20251017133002.61410-5-philmd@linaro.org>
+Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+---
+ hw/s390x/s390-virtio-ccw.c | 12 ------------
+ 1 file changed, 12 deletions(-)
 
-Your reasonning for not using 01.2 matches the code:
-
-- build_prt() in hw/i386/acpi-build.c routes slot 1 INTA to LNKS,
-   the SCI link.
-- qemu-xhci uses INTA (hw/usb/hcd-xhci-pci.c:130), while the PIIX3
-   UHCI uses INTD (irq_pin = 3).
-
-One concern: on PC, xhci is alone in slot 1d, so likely hot-ejectable
-by the guest; old UHCI was not (slot 1 shared with ISA bridge). Is
-an ejectable -usb controller on PC machine acceptable? Otherwise we
-could add a 'interrupt-pin' property to select INTD on 01.2. This
-hot-eject change is mentioned explicitly in patch 2.
-
-Thomas reviewed #2 but I prefer wait for more feedback because
-machine type's guest-visible layout is hard to change once merged.
-
-> 
-> Checked:
-> 
-> - SeaBIOS and OVMF (Ubuntu 24.04) drive the xHCI at 00:1d.0 and find
->    the keyboard on both machines.
-> - Debian 12 under KVM: xhci_hcd at 1d.0, HID at 480 Mb/s, with MSI and
->    with -global qemu-xhci.msi=off -global qemu-xhci.msix=off (INTx
->    routed, IRQ 10 on pc and 16 on q35). pc-q35-11.2 unchanged: ehci-pci
->    plus three uhci_hcd.
-> - pc-i440fx-11.2 and pc-q35-11.2 with -usb: a running Debian guest
->    saved by master at d29412cca5 and loaded by this series keeps its
->    USB devices and interrupts.
-> - check-qtest-x86_64 passes.
-> 
-> Windows 7 and earlier do not include an xHCI driver; usb.rst now says
-> to use an older machine type or -device piix3-usb-uhci for them.
-> 
-> Jamin's usbredir-server series turns auto-hub off on new machine
-> types [3]. With both, -usb on the new types gives four USB 2 root
-> ports and no automatic hub. The two series are independent; Jamin's
-> compat entries have to move to hw_compat_11_2 either way.
-> 
-> [1] https://lore.kernel.org/qemu-devel/agrz1zBDwGc9Bvlo@sirius.home.kraxel.org/
-> [2] https://lore.kernel.org/qemu-devel/20261029131241.2275706-29-berrange@redhat.com/
-> [3] https://lore.kernel.org/qemu-devel/20261102092201.1729245-1-jamin_lin@aspeedtech.com/
-> 
-> Junjie Cao (4):
->    hw/i386: add 12.0 machine types (NOT FOR MERGE)
->    hw/i386: let -usb create qemu-xhci on new pc and q35 machine types
->    tests/qtest: check which host controller -usb creates on pc and q35
->    docs/system/devices/usb: describe -usb after the qemu-xhci switch
-> 
->   docs/system/devices/usb.rst       |  23 +++--
->   hw/core/machine.c                 |   3 +
->   hw/i386/Kconfig                   |   2 +
->   hw/i386/pc.c                      |  21 +++++
->   hw/i386/pc_piix.c                 |  24 +++++-
->   hw/i386/pc_q35.c                  |  25 +++++-
->   include/hw/core/boards.h          |   3 +
->   include/hw/i386/pc.h              |   7 ++
->   qemu-options.hx                   |   9 +-
->   tests/qtest/meson.build           |   3 +
->   tests/qtest/usb-pc-default-test.c | 135 ++++++++++++++++++++++++++++++
->   11 files changed, 236 insertions(+), 19 deletions(-)
->   create mode 100644 tests/qtest/usb-pc-default-test.c
-> 
+diff --git a/hw/s390x/s390-virtio-ccw.c b/hw/s390x/s390-virtio-ccw.c
+index 214445c018fa..447f5084438a 100644
+--- a/hw/s390x/s390-virtio-ccw.c
++++ b/hw/s390x/s390-virtio-ccw.c
+@@ -1289,18 +1289,6 @@ static void ccw_machine_5_2_class_options(MachineClass *mc)
+ }
+ DEFINE_CCW_MACHINE(5, 2);
+ 
+-static void ccw_machine_5_1_instance_options(MachineState *machine)
+-{
+-    ccw_machine_5_2_instance_options(machine);
+-}
+-
+-static void ccw_machine_5_1_class_options(MachineClass *mc)
+-{
+-    ccw_machine_5_2_class_options(mc);
+-    compat_props_add(mc->compat_props, hw_compat_5_1, hw_compat_5_1_len);
+-}
+-DEFINE_CCW_MACHINE(5, 1);
+-
+ static void ccw_machine_register_types(void)
+ {
+     type_register_static(&ccw_machine_info);
+-- 
+2.55.0
 
 
 
