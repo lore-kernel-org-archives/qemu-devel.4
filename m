@@ -1,40 +1,39 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42499606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 21:58:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93EFB606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 21:58:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=XGabMER2
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=gfcU/+Oa
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xifCa-000733-Os; Tue, 29 Dec 2026 16:57:54 -0500
+	id 1xifDG-0007aI-9K; Tue, 29 Dec 2026 16:58:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifCG-0006cf-El
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 16:57:33 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifCm-0007Mr-G0
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 16:58:07 -0500
 Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifCE-0003yj-O7
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 16:57:32 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifCk-0001kr-Tm
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 16:58:04 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798581449; bh=hcEd/KrW5NGJF76bSRI7F3c9pcSk2Mcb9OCW8I67FRA=;
+ t=1798581481; bh=qsIzMZ4Nda4xE190XiLtQyKxSf76pnW7nZcFA7WRzHw=;
  h=X-EA-Auth:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=XGabMER2v5Odwk6/lk0Sa/VG+1/RBVYkDE08+wx75g+OTfSSEf53LpVUw2UOr1hyu
- WMY8AAparvPDWZSndlmSkgtFIspUnhzsEYzGbQe0hW6iEaxSNXH1q5pfVoSG6UNaBn
- FVrEaQSH1GSuWmaomsQR2mffi8V4Wzr57AiNMswU=
-Received: by be1-1.in.mailobj.net [192.168.91.11] with ESMTP
+ b=gfcU/+OaZes2jgKOOPHt7lC/zl8YiQAu8NAYJJW764ggpS7EaJn7FG0k9F3iiYUwc
+ C5VyJiyNv6dkXMnwEnmBggyDiTdovnXDQYH/2JF34KaUOmZyqeogyBiyRXL0KHqJF3
+ 7sr2M0yCScYDOz0K10drGZGLmVramryImtEM9xZc=
+Received: by be1-2.in.mailobj.net [192.168.91.12] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 22:57:29 +0100 (CET)
-X-EA-Auth: W4bpO3TMsnZSh2hqEevnlOMaJyaY4gL2YpaqgvAw+WzxPrt3GnEmsUHRHfTX40/DkSX4Bw1TyWmwU9HGVo/fVptyJ4g5vfx/
+ Tue, 29 Dec 2026 22:58:01 +0100 (CET)
+X-EA-Auth: JSb4RPC5xwnkYfPyxTRi9HuQ3S4YMbVKqZlc/roakl3u0nAmaAJp6ApBDbcuJveRGjZsAmjIVl90uGa3N8NJdTTXm/Kp4eNk
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: 
 Cc: qemu-devel@nongnu.org
-Subject: [PULL 126/159] hw/block: m25p80: Align erase addresses to the erase
- unit
-Date: Tue, 29 Dec 2026 22:56:17 +0100
-Message-ID: <20261229215622.10048-7-philmd@mailo.com>
+Subject: [PULL 129/159] hw/dma/k230_gsdma: add a mandatory dma link property
+Date: Tue, 29 Dec 2026 22:56:20 +0100
+Message-ID: <20261229215622.10048-10-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -62,57 +61,111 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Bin Meng <bin.meng@processmission.com>
+From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 
-Sector and block erase commands accept any address within the selected
-erase unit. The model uses that address directly, leaving the beginning
-of the unit untouched and erasing data beyond its end.
+Instead of accessing system memory, add a link property for it.
+As the device is not user creatable, make it mandatory, and set it
+where it's used.
 
-Align the address to the erase size before accessing the flash array
-or updating its backend. Apply the existing die erase alignment to all
-erase commands.
-
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4049
-Fixes: 82a2499011a7 ("m25p80: Initial implementation of SPI flash device")
-Signed-off-by: Bin Meng <bin.meng@processmission.com>
 Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-Tested-by: Cédric Le Goater <clg@kaod.org>
-Message-ID: <20261209005639.2765223-12-bin.meng@processmission.com>
+Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Message-ID: <20261216231232.85017-3-pierrick.bouvier@oss.qualcomm.com>
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/block/m25p80.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ include/hw/dma/k230_gsdma.h |  1 +
+ hw/dma/k230_gsdma.c         | 16 ++++++++++++++--
+ hw/riscv/k230.c             |  4 ++++
+ 3 files changed, 19 insertions(+), 2 deletions(-)
 
-diff --git a/hw/block/m25p80.c b/hw/block/m25p80.c
-index 7ba2cf61d52d..5d09b79abfc9 100644
---- a/hw/block/m25p80.c
-+++ b/hw/block/m25p80.c
-@@ -648,7 +648,6 @@ static void flash_erase(Flash *s, int offset, FlashCMD cmd)
-     case DIE_ERASE:
-         if (s->pi->die_cnt) {
-             len = s->size / s->pi->die_cnt;
--            offset = offset & (~(len - 1));
-         } else {
-             qemu_log_mask(LOG_GUEST_ERROR, "M25P80: die erase is not supported"
-                           " by device\n");
-@@ -659,6 +658,9 @@ static void flash_erase(Flash *s, int offset, FlashCMD cmd)
-         abort();
-     }
+diff --git a/include/hw/dma/k230_gsdma.h b/include/hw/dma/k230_gsdma.h
+index c6f90dfff637..34b1f6f221b2 100644
+--- a/include/hw/dma/k230_gsdma.h
++++ b/include/hw/dma/k230_gsdma.h
+@@ -116,6 +116,7 @@ struct K230GSDMAState {
  
-+    assert(is_power_of_2(len));
-+    offset = QEMU_ALIGN_DOWN(offset, len);
+     MemoryRegion iomem;
+     AddressSpace dma_as;
++    MemoryRegion *dma_mr;
+     qemu_irq irq;
+     qemu_irq handshake_out[K230_GSDMA_NUM_GPIOS_OUT];
+ 
+diff --git a/hw/dma/k230_gsdma.c b/hw/dma/k230_gsdma.c
+index 27e0f464945c..b33d91b3ab2f 100644
+--- a/hw/dma/k230_gsdma.c
++++ b/hw/dma/k230_gsdma.c
+@@ -10,11 +10,12 @@
+  */
+ 
+ #include "qemu/osdep.h"
++#include "qapi/error.h"
++#include "hw/core/qdev-properties.h"
+ #include "qemu/bitops.h"
+ #include "qemu/log.h"
+ #include "qemu/module.h"
+ #include "migration/vmstate.h"
+-#include "system/address-spaces.h"
+ #include "hw/dma/k230_gsdma.h"
+ #include "hw/core/irq.h"
+ #include "trace.h"
+@@ -517,11 +518,16 @@ static void k230_gsdma_realize(DeviceState *dev, Error **errp)
+     K230GSDMAState *s = K230_GSDMA(dev);
+     SysBusDevice *sbd = SYS_BUS_DEVICE(dev);
+ 
++    if (!s->dma_mr) {
++        error_setg(errp, "'dma' link not set");
++        return;
++    }
 +
-     trace_m25p80_flash_erase(s, offset, len);
+     memory_region_init_io(&s->iomem, OBJECT(dev), &k230_gsdma_ops, s,
+                           TYPE_K230_GSDMA, K230_GSDMA_MMIO_SIZE);
+     sysbus_init_mmio(sbd, &s->iomem);
+     sysbus_init_irq(sbd, &s->irq);
+-    address_space_init(&s->dma_as, get_system_memory(), "k230-gsdma");
++    address_space_init(&s->dma_as, s->dma_mr, "k230-gsdma");
+     qdev_init_gpio_in(DEVICE(dev), k230_gsdma_handle_signal,
+                       K230_GSDMA_NUM_GPIOS_IN);
+     qdev_init_gpio_out(DEVICE(dev), s->handshake_out,
+@@ -535,12 +541,18 @@ static void k230_gsdma_unrealize(DeviceState *dev)
+     address_space_destroy(&s->dma_as);
+ }
  
-     if ((s->pi->flags & capa_to_assert) != capa_to_assert) {
++static const Property k230_gsdma_properties[] = {
++    DEFINE_PROP_LINK("dma", K230GSDMAState, dma_mr, TYPE_MEMORY_REGION,
++                     MemoryRegion *),
++};
++
+ static void k230_gsdma_class_init(ObjectClass *klass, const void *data)
+ {
+     DeviceClass *dc = DEVICE_CLASS(klass);
+     ResettableClass *rc = RESETTABLE_CLASS(klass);
+ 
+     dc->realize = k230_gsdma_realize;
++    device_class_set_props(dc, k230_gsdma_properties);
+     dc->unrealize = k230_gsdma_unrealize;
+     rc->phases.hold = k230_gsdma_reset_hold;
+     dc->vmsd = &vmstate_k230_gsdma;
+diff --git a/hw/riscv/k230.c b/hw/riscv/k230.c
+index fdfb8f2bddf5..41d7eeff6ddd 100644
+--- a/hw/riscv/k230.c
++++ b/hw/riscv/k230.c
+@@ -314,6 +314,10 @@ static void k230_soc_realize(DeviceState *dev, Error **errp)
+                        qdev_get_gpio_in(DEVICE(s->c908_plic), K230_WDT1_IRQ));
+ 
+     /* Gsdma */
++    if (!object_property_set_link(OBJECT(&s->gsdma), "dma", OBJECT(sys_mem),
++                                  errp)) {
++        return;
++    }
+     if (!sysbus_realize(SYS_BUS_DEVICE(&s->gsdma), errp)) {
+         return;
+     }
 -- 
 2.55.0
 
