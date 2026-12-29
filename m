@@ -1,38 +1,39 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AED3B606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:05:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3751606A686
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:05:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=a4vp9A16
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=Qj2+Fh2Q
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYkz-0003Ve-Qh; Tue, 29 Dec 2026 10:04:57 -0500
+	id 1xiYlU-00057l-Kk; Tue, 29 Dec 2026 10:05:28 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYkm-0002qc-Ag
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:04:45 -0500
-Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYlA-0004CK-Lv
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:05:16 -0500
+Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYkk-0006dQ-3T
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:04:43 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYl8-0006mb-Gy
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:05:08 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798556680; bh=GfCDrgJpLvldWQMItvkeAl2m0cRuwWqyxdxVQcNF6QA=;
+ t=1798556704; bh=5xB1Rqncf/78maW8g0XIF99VioUm/hzKe/pB/Ybjmrs=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=a4vp9A16RKoUUMQLpADDY2YqByZKzHNEcQZcXk0v4CbgvaNn1Oso2nVhn3v61ebHM
- 9vbhGUzppFs8aowBP0YNLBPJNdy+1ZR5O0zwcDBRfannHhCTrR4SwjiisWTYaxShEh
- kt7VggKMvoPIAzUEN/IfXDQTYsrW1MngdzyKo2zM=
-Received: by be1-2.in.mailobj.net [192.168.91.12] with ESMTP
+ b=Qj2+Fh2QX6RmbI8HV45jVIEguchtg9EJoK/vzvI8cfaBxHAKHPNvys1BZKpq33Ki2
+ P/CyvEVaFY6du17ffQnwKKqBQKuj22NfZp66dbXCFFVFkgy47SbLwOjo+Ib2z8Nz6q
+ IoC0LaKn75K+QZ5+ahUC/bT3AVq0XEmEBa+G3cnE=
+Received: by be1-7.in.mailobj.net [192.168.91.17] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:04:40 +0100 (CET)
-X-EA-Auth: 5VXP0QM1tEtr+qjB3WrxbFYMt1sPxE5YXMcCaAwzi0PJxTEhwxo7EqBuZ4rA6gGzPGz0J+XAnJO/M2iHEzOy845GTTuu0RUK
+ Tue, 29 Dec 2026 16:05:03 +0100 (CET)
+X-EA-Auth: G8H6HNvDilDol/5sDot3deHrrrYCvE/kfIhWtfigh91iL/V9znbdnIUyrcPdhEyW+Lvik0vy4W0JZbA4Ia74M+ZxcLbxSlQu
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 049/159] hw/isa/piix: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:53:40 +0100
-Message-ID: <20261229145532.53540-50-philmd@mailo.com>
+Subject: [PULL 051/159] hw/misc/allwinner-cpucfg: Convert to Resettable
+ interface
+Date: Tue, 29 Dec 2026 15:53:42 +0100
+Message-ID: <20261229145532.53540-52-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -40,7 +41,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.12; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -69,48 +70,46 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
-Replace the deprecated device_class_set_legacy_reset() with the
-Resettable interface by implementing the hold phase in
-piix_reset_hold().
+Convert hw/misc/allwinner-cpucfg.c from the deprecated
+device_class_set_legacy_reset() interface to the three-phase Resettable
+interface, implementing the hold phase.
 
-Reviewed-by: Bin Meng <bin.meng@processmission.com>
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
-Message-ID: <20261201-isa-resettable-v2-3-9e16fad75111@gmail.com>
+Reviewed-by: Niek Linnenbank <nieklinnenbank@gmail.com>
+Message-ID: <20261204-misc-resettable-allwinner-v1-1-1810f5380311@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/isa/piix.c | 7 ++++---
+ hw/misc/allwinner-cpucfg.c | 7 ++++---
  1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/hw/isa/piix.c b/hw/isa/piix.c
-index 31fa53e6a40f..1505ac807d35 100644
---- a/hw/isa/piix.c
-+++ b/hw/isa/piix.c
-@@ -131,9 +131,9 @@ static void piix_write_config(PCIDevice *dev, uint32_t address, uint32_t val,
-     }
- }
+diff --git a/hw/misc/allwinner-cpucfg.c b/hw/misc/allwinner-cpucfg.c
+index f8dbfdd120c7..10078c65f6f4 100644
+--- a/hw/misc/allwinner-cpucfg.c
++++ b/hw/misc/allwinner-cpucfg.c
+@@ -225,9 +225,9 @@ static const MemoryRegionOps allwinner_cpucfg_ops = {
+     .impl.min_access_size = 4,
+ };
  
--static void piix_reset(DeviceState *dev)
-+static void piix_reset_hold(Object *obj, ResetType type)
+-static void allwinner_cpucfg_reset(DeviceState *dev)
++static void allwinner_cpucfg_hold_reset(Object *obj, ResetType type)
  {
--    PIIXState *d = PIIX_PCI_DEVICE(dev);
-+    PIIXState *d = PIIX_PCI_DEVICE(obj);
-     uint8_t *pci_conf = d->dev.config;
+-    AwCpuCfgState *s = AW_CPUCFG(dev);
++    AwCpuCfgState *s = AW_CPUCFG(obj);
  
-     pci_conf[0x04] = 0x07; /* master, memory and I/O */
-@@ -422,10 +422,11 @@ static void pci_piix_class_init(ObjectClass *klass, const void *data)
+     /* Set default values for registers */
+     s->gen_ctrl = REG_GEN_CTRL_RST;
+@@ -261,8 +261,9 @@ static const VMStateDescription allwinner_cpucfg_vmstate = {
+ static void allwinner_cpucfg_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
-     PCIDeviceClass *k = PCI_DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
-     AcpiDevAmlIfClass *adevc = ACPI_DEV_AML_IF_CLASS(klass);
  
-     k->config_write = piix_write_config;
--    device_class_set_legacy_reset(dc, piix_reset);
-+    rc->phases.hold = piix_reset_hold;
-     dc->desc        = "ISA bridge";
-     dc->hotpluggable   = false;
-     k->vendor_id    = PCI_VENDOR_ID_INTEL;
+-    device_class_set_legacy_reset(dc, allwinner_cpucfg_reset);
++    rc->phases.hold = allwinner_cpucfg_hold_reset;
+     dc->vmsd = &allwinner_cpucfg_vmstate;
+ }
+ 
 -- 
 2.55.0
 
