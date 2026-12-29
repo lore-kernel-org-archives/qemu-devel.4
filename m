@@ -1,58 +1,60 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F3F1606A6B9
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 18:19:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F34D0606A682
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 18:27:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=OUVZyKcm
+	dkim=pass (2048-bit key, unprotected) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=iKqO5MOO;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=rev.ng header.i=@rev.ng header.a=rsa-sha256 header.s=dkim header.b=moSauYr9
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
+	 s=lists1p-gnu-org; h=From:MIME-Version:References:In-Reply-To:Date:Subject:
+	To; bh=DL1z/c252uuUyPYS11lAfyn++NN9xSGpIhml+N3sZ5k=; b=iKqO5MOOIOsAsltafM3fJ3
+	5YbVQrMbNiTA9K6poMfh+xCLxcERCogXMFrU01VGEdRc5RC32yvsb9kEG3zAYrIhL4dpneUlBuDmU
+	90XhdVMMHaNIskCwhuPceBJwg+Yd69/meAzG78oRB/mRvUA69+TGh+2yAQA12OKDtWoHxTFaMrvkD
+	nWIWXQjhPkeQLfp0sPX5gxTD9HXPRRalXllNZ6jD/YL+jPE7UtTWMZkyB3+nefeURH7M0nDBeQ3h3
+	KLS8auJ74dMXdhT9Ym0pymjE5tZnnn32ChxondloWpwA4q/sIlBZHYXqNzi/XqIWygHySuKJ2rB54
+	/LmTUsV1gkIw==;
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xibmy-0002gV-O6; Tue, 29 Dec 2026 13:19:13 -0500
+	id 1xibug-0004Pb-VT; Tue, 29 Dec 2026 13:27:10 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xibmw-0002gF-HA; Tue, 29 Dec 2026 13:19:10 -0500
-Received: from gate-dom.corpit.ru ([195.91.131.166])
+ (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibue-0004O4-HP
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:27:08 -0500
+Received: from rev.ng ([94.130.142.21])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xibmu-0000o9-0F; Tue, 29 Dec 2026 13:19:10 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1798568336; bh=cnbojOUwcRopUmq6GGKQofRnWZeFPfSE4vWuL8Kswk0=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=OUVZyKcmLhyZDxC0Xh01PCYe/D67amMuhBFR65osXMA8JoUquSQZi7qmK+y09ObnO
- YBOvR/rPzDm0ksLSQoKvuRF851TyIMrvZC/sHSBKLxgbJ9r+7HG29HKEXY6+oK3xVS
- QEaNEfAjtokLnmlMSW8X4egbQwV6uGeNA54HEbZ0Ds2KmFsEyPA1CHEmIDKpq8qFBk
- cjYgeShvQLHMCRu0ipH2fonUAbYrRu6YfZ//BDwHVnBxZwGJqAQ2Zftzdgsc9VfVnQ
- x5yxfKZDMNjt6sFp1PxGoax89pYZx9OkYMXwQXJzJnuvW9zoRVzKR8EDOdaPgBUCqP
- cePHzuGkC8/Kg==
-Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 220181F7F48;
- Tue, 29 Dec 2026 21:18:56 +0300 (MSK)
-Received: from [192.168.177.130] (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 080894819A9;
- Tue, 29 Dec 2026 21:18:56 +0300 (MSK)
-Message-ID: <35fe8714-d964-42fd-a45e-37da64eefe93@tls.msk.ru>
-Date: Tue, 29 Dec 2026 21:18:55 +0300
+ (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibub-0005SA-6A
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:27:08 -0500
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rev.ng;
+ s=dkim; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
+ Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+ List-Post:List-Owner:List-Archive:List-Unsubscribe:List-Unsubscribe-Post:
+ List-Help; bh=DL1z/c252uuUyPYS11lAfyn++NN9xSGpIhml+N3sZ5k=; b=moSauYr9aUbiceY
+ KLe+q5u7eB4563n7la8TMr0Erid2VeWRR4wpB5RE9lAqu4nIkVeF+VypTSRgOFYPYqDtqmrPnLeyz
+ 3hI0oygKemAuxb/HRxvi4NMuGdnhZAugVKPRy35dL+QqoEEAUPFQKd/1SLu0flGKWGhZB9ZXqQhoK
+ VU=;
+To: qemu-devel@nongnu.org
+Cc: ale@rev.ng, dev@anjo.sh, brian.cain@oss.qualcomm.com,
+ philmd@oss.qualcomm.com, pierrick.bouvier@oss.qualcomm.com,
+ richard.henderson@linaro.org, Anton Johansson <anjo@rev.ng>
+Subject: [PATCH v3 03/56] tcg: Increase TCG stack frame size
+Date: Tue, 29 Dec 2026 19:32:18 +0100
+Message-ID: <20261229183312.27880-4-anjo@rev.ng>
+In-Reply-To: <20261229183312.27880-1-anjo@rev.ng>
+References: <20261229183312.27880-1-anjo@rev.ng>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] virtio-snd: reject period_bytes == 0
-To: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>, qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, Jim MacArthur <jim.macarthur@linaro.org>
-References: <20261202-fix-4998-v1-1-c903b2e6a465@linaro.org>
-Content-Language: en-US, ru-RU
-From: Michael Tokarev <mjt@tls.msk.ru>
-In-Reply-To: <20261202-fix-4998-v1-1-c903b2e6a465@linaro.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=195.91.131.166; envelope-from=mjt@tls.msk.ru;
- helo=gate-dom.corpit.ru
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=94.130.142.21; envelope-from=anjo@rev.ng;
+ helo=rev.ng
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -64,34 +66,41 @@ List-Post: <mailto:qemu-devel@nongnu.org>
 List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
+Reply-to:  Anton Johansson <anjo@rev.ng>
+From:  Anton Johansson via qemu development <qemu-devel@nongnu.org>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/26 12:49, Manos Pitsidianakis wrote:
-> Fixes: 9a0f03f81575168283e56dab51bc0f0a13894092 ("virtio-snd: period_bytes divides buffer_bytes")
-> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4998
+Doubles amount of space allocated for the TCG stack frame of translation
+blocks.  This is needed, particularly for Hexagon, where a single instruction
+packet may consist of up to four vector instructions.  If each vector
+instruction then gets expanded into gvec operations that utilize a small host
+vector size the TB blows up quite quickly.
 
-Should the previous commit, 9a0f03f81575, be back-ported to the older
-stable releases too, with this follow-up fix?
+Signed-off-by: Anton Johansson <anjo@rev.ng>
+---
+ include/tcg/tcg.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Additionally, there were other changes in this area, such as:
+diff --git a/include/tcg/tcg.h b/include/tcg/tcg.h
+index 3dc26b919d..001a4940fc 100644
+--- a/include/tcg/tcg.h
++++ b/include/tcg/tcg.h
+@@ -40,7 +40,7 @@
+ /* XXX: make safe guess about sizes */
+ #define MAX_OP_PER_INSTR 266
+ 
+-#define CPU_TEMP_BUF_NLONGS 128
++#define CPU_TEMP_BUF_NLONGS 256
+ #define TCG_STATIC_FRAME_SIZE  (CPU_TEMP_BUF_NLONGS * sizeof(long))
+ 
+ typedef int64_t tcg_target_long;
+-- 
+2.52.0
 
-259b58e68ed virtio-snd: cap maximum buffer_bytes to half a GiB
-0d9843799c7 virtio-snd: don't allocate pcm_info zero-count buf
-c50c39370cf virtio-snd: reject invalid feats in set_pcm_params
-3d9c8c41d03 virtio-snd: add pcm_state_to_str()
-21f87695e60 virtio-snd: convert virtio_error to error_report
-
-(the latter two are due to the fact the former changes use
-error_report).  But this grows quite fast, because the latter
-needs some prior changes too.  Sigh.
-
-Thanks,
-
-/mjt
 
