@@ -1,49 +1,48 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 323BD606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 22:47:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E952F606A335
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 22:57:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=hKhE7gC2
+	dkim=pass (1024-bit key, unprotected) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=YpcIKhmL
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xifxh-0002qB-0b; Tue, 29 Dec 2026 17:46:33 -0500
+	id 1xig7N-0005xC-71; Tue, 29 Dec 2026 17:56:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>)
- id 1xifxd-0002oq-MW; Tue, 29 Dec 2026 17:46:30 -0500
-Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xig7D-0005ua-Dg
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:56:23 -0500
+Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>)
- id 1xifxb-000656-5F; Tue, 29 Dec 2026 17:46:29 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xig7B-00068W-Pn
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:56:23 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798584384; bh=qIQ4Gvk6g6HwxjpHOTRkZqAhsVmS+GjuligoK0LuQvE=;
- h=X-EA-Auth:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
- MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=hKhE7gC2yk/v3NrttUGYHwabE2Fcl++q18X1frm5+Qazkw/1XnEF5vJlX4kTUSGs9
- ugu81yLiv4PePz/oz7k/aQCvi6iXgODTR/FQ9LJRJg3lAK7498AmgnutHuiJnEBXyV
- yec6LzFajrioFDS46wXGpC98dFr5gcwdpwpLvhUk=
-Received: by be1-3.in.mailobj.net [192.168.91.13] with ESMTP
+ t=1798584980; bh=FGB3tqoinmhKFlguMbvjTsA9SKbwOqMOjaVh5XdA4lc=;
+ h=X-EA-Auth:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+ References:MIME-Version:Content-Type:Content-Transfer-Encoding;
+ b=YpcIKhmLV8soBiegqRIPC7ZYMkS4yS5M/VncvvMDaQqRIxhdRHRcUbuv3oLOW9k1E
+ fInpeS2frybhLZTATffa9+pXfwnWTWm6eDWkIC7c1SdMYpW63gBiZS/wR/adKJ5GxS
+ csJPlsXgaFB5EB8v/vpk+Y3RvtUmbhXaQTvrGQYA=
+Received: by be1-4.in.mailobj.net [192.168.91.14] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 23:46:24 +0100 (CET)
-X-EA-Auth: 677pjJ1IAiTRqFvcU9Qoc0pNzGJbCQEfDBkR/YNNRyh+sJlWEHv2LnxefDzNfMVudm6ZrpCxzQAcQU9gWde+kgwYu5cCRIQ5
+ Tue, 29 Dec 2026 23:56:20 +0100 (CET)
+X-EA-Auth: pKYA3n3PfkiHUFkUfqpbHVeOTrGCPWfG3rJseqoMrovfY/jaJaTLw3iV66ck+9nVyGJeZYj+j7Ihk5RPzIE4sPJKGHqLtLFL
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
-To: qemu-devel@nongnu.org
-Cc: Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>,
- Artyom Tarasenko <atar4qemu@gmail.com>,
- Aivars Kalvans <aivars.kalvans@gmail.com>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- qemu-stable@nongnu.org
-Subject: [PATCH] target/sparc: Drop the IVEC trap request once the slot is free
-Date: Tue, 29 Dec 2026 23:46:23 +0100
-Message-ID: <20261229224623.28772-1-philmd@mailo.com>
+To: 
+Cc: qemu-devel@nongnu.org
+Subject: [PULL 152/159] hw/scsi/lsi53c895a: Factor out
+ lsi_reset_operating_registers()
+Date: Tue, 29 Dec 2026 23:55:46 +0100
+Message-ID: <20261229225555.29645-3-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
+References: <20261229145532.53540-1-philmd@mailo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.12; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -70,37 +69,61 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+From: Craig Lalley <mr_lalley@yahoo.com>
 
-cpu_check_irqs() leaves interrupt_index at TT_IVEC after the
-IVEC slot is freed if the highest pending interrupt level is
-lower than that of the interrupt trap being handled.
-CPU_INTERRUPT_HARD then stays set and the CPU would take an
-interrupt vector trap with no vector. Clear the stale request
-first.
+Move the register reset code to its own function, so a software
+reset can use it without going through lsi_soft_reset().
 
-Cc: qemu-stable@nongnu.org
-Fixes: 23cf96e1971f ("Fix vector interrupt handling")
+No functional change.
+
+Reported-by: Jens von Bulow <jens@tnt.co.za>
+Signed-off-by: Craig Lalley <mr_lalley@yahoo.com>
+Signed-off-by: Helge Deller <deller@gmx.de>
+Message-ID: <20261216214817.24679-3-deller@kernel.org>
+[PMD: Split patch, reworded description]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Message-ID: <20261221140639.16586-2-philmd@mailo.com>
 ---
- target/sparc/int64_helper.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ hw/scsi/lsi53c895a.c | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/target/sparc/int64_helper.c b/target/sparc/int64_helper.c
-index dc2395c270ef..84a6e8c2aaee 100644
---- a/target/sparc/int64_helper.c
-+++ b/target/sparc/int64_helper.c
-@@ -92,6 +92,10 @@ void cpu_check_irqs(CPUSPARCState *env)
-         return;
-     }
-     cs = env_cpu(env);
-+    if (env->interrupt_index == TT_IVEC) {
-+        env->interrupt_index = 0;
-+        cpu_reset_interrupt(cs, CPU_INTERRUPT_HARD);
-+    }
-     /*
-      * check if TM or SM in SOFTINT are set
-      * setting these also causes interrupt 14
+diff --git a/hw/scsi/lsi53c895a.c b/hw/scsi/lsi53c895a.c
+index c0b4fe176c06..1702d3daff5f 100644
+--- a/hw/scsi/lsi53c895a.c
++++ b/hw/scsi/lsi53c895a.c
+@@ -271,9 +271,13 @@ static lsi_request *get_pending_req(LSIState *s)
+     return NULL;
+ }
+ 
+-static void lsi_soft_reset(LSIState *s)
++/*
++ * Reset the controller's own operating registers and sequencer state to
++ * their defaults without touching PCI configuration space, the SCSI bus,
++ * or attached SCSI devices.
++ */
++static void lsi_reset_operating_registers(LSIState *s)
+ {
+-    trace_lsi_reset();
+     s->carry = 0;
+ 
+     s->msg_action = LSI_MSG_ACTION_COMMAND;
+@@ -340,9 +344,15 @@ static void lsi_soft_reset(LSIState *s)
+     s->sbc = 0;
+     s->csbc = 0;
+     s->sbr = 0;
++    timer_del(s->scripts_timer);
++}
++
++static void lsi_soft_reset(LSIState *s)
++{
++    trace_lsi_reset();
++    lsi_reset_operating_registers(s);
+     assert(QTAILQ_EMPTY(&s->queue));
+     assert(!s->current);
+-    timer_del(s->scripts_timer);
+ }
+ 
+ static int lsi_dma_40bit(LSIState *s)
 -- 
 2.55.0
 
