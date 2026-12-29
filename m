@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0712F606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:16:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 989EE606A686
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:17:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=VtkpUCxK
+	dkim=pass (1024-bit key, unprotected) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=XZwEAraK
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYvh-0006Mr-BP; Tue, 29 Dec 2026 10:16:01 -0500
+	id 1xiYwI-0008Ef-H7; Tue, 29 Dec 2026 10:16:38 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYvP-00060v-31
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:15:46 -0500
-Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYwH-0008BX-Av
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:16:37 -0500
+Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYvN-0003As-Ec
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:15:42 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYwF-0001eW-K0
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:16:37 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798557339; bh=cDM2BplM7Z0VkiKiiCRHXvVH0Lsb1bZjw9M2t6t8Oyk=;
+ t=1798557394; bh=4rRsZk/9ZGIYBmv9PdoWvbladZKtWMHDSxblHPXEVdc=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=VtkpUCxKdwAbJAZW3zQvhJJ54xTXn5gZQdKr886stIAOtIWc/jy7nEe+3HxFIdz1J
- p2/JEp79P+9t7UvX5Y+vKmm7ok76OCSEDZsGrBLuh55w1ZudmuwQF7pyiqdjfHByEk
- bm2fyzdx7qmmHmuey8oGsTy++0/DmQMDbCAE0ZgU=
-Received: by be1-3.in.mailobj.net [192.168.91.13] with ESMTP
+ b=XZwEAraKjY5VWFeuid+fDyXGs2/1LkIs0BLzi/FRG52MiBe1dcKVcNgSqMQv+Zlo0
+ 0KIubhw+KUlU/9AsPQf27kvH6t60CfqkB8owNeB/gzJ8gR859VSS1mOS14nok7oZ5a
+ vntOPMQ3SwAtjN7zXMOOOYQtmRvatEG7U8Za9bvs=
+Received: by be1-4.in.mailobj.net [192.168.91.14] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:15:39 +0100 (CET)
-X-EA-Auth: T50a+UAJ9qDqCSB5KrtEmN3zgghU3tkWBQ+jhIoGDLEVzrsgA0ED9SwXRNjc64g51jjcK2zCy2WrFyee2kesdXa4O/lAkeWQ
+ Tue, 29 Dec 2026 16:16:34 +0100 (CET)
+X-EA-Auth: bTwBdMYjZWt/HbYTbJCroNXpfr/aCK5We4Q8oHqdnQsaPQ/rSGUxiS6bL6ZM9mjm57bVYFw6+ia+p/0af7I8IrGBLHoWbWQm
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 107/159] hw/usb/imx-usb-phy: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:54:38 +0100
-Message-ID: <20261229145532.53540-108-philmd@mailo.com>
+Subject: [PULL 112/159] hw/watchdog/k230_wdt: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:54:43 +0100
+Message-ID: <20261229145532.53540-113-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -40,7 +40,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.12; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -69,47 +69,47 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
-Replace the transitional device_class_set_legacy_reset() wrapper with
-the ResettableClass interface by implementing the hold phase in
-imx_usbphy_reset_hold().
+Replace the deprecated device_class_set_legacy_reset() with the
+Resettable interface by implementing the hold phase in
+k230_wdt_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
-Reviewed-by: Tommaso Califano <tcalifano@redhat.com>
 Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261130-b4-usb-resettable-v1-10-2ee503f50c8a@gmail.com>
+Message-ID: <20261130-watchdog-resettable-v1-2-e6616b35ad64@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/usb/imx-usb-phy.c | 7 ++++---
+ hw/watchdog/k230_wdt.c | 7 ++++---
  1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/hw/usb/imx-usb-phy.c b/hw/usb/imx-usb-phy.c
-index 2b2913c38751..5b28f14bbc5b 100644
---- a/hw/usb/imx-usb-phy.c
-+++ b/hw/usb/imx-usb-phy.c
-@@ -34,9 +34,9 @@ static void imx_usbphy_softreset(IMXUSBPHYState *s)
-     s->usbphy[USBPHY_CTRL] = 0xc0200000;
+diff --git a/hw/watchdog/k230_wdt.c b/hw/watchdog/k230_wdt.c
+index fba2013b8f39..91c848051bf0 100644
+--- a/hw/watchdog/k230_wdt.c
++++ b/hw/watchdog/k230_wdt.c
+@@ -46,9 +46,9 @@ static void k230_wdt_timeout(void *opaque)
+     ptimer_run(s->timer, 1);
  }
  
--static void imx_usbphy_reset(DeviceState *dev)
-+static void imx_usbphy_reset_hold(Object *obj, ResetType type)
+-static void k230_wdt_reset(DeviceState *dev)
++static void k230_wdt_reset_hold(Object *obj, ResetType type)
  {
--    IMXUSBPHYState *s = IMX_USBPHY(dev);
-+    IMXUSBPHYState *s = IMX_USBPHY(obj);
+-    K230WdtState *s = K230_WDT(dev);
++    K230WdtState *s = K230_WDT(obj);
  
-     s->usbphy[USBPHY_STATUS] = 0x00000000;
-     s->usbphy[USBPHY_DEBUG] = 0x7f180000;
-@@ -217,8 +217,9 @@ static void imx_usbphy_realize(DeviceState *dev, Error **errp)
- static void imx_usbphy_class_init(ObjectClass *klass, const void *data)
+     trace_k230_wdt_reset_device();
+ 
+@@ -276,9 +276,10 @@ static void k230_wdt_realize(DeviceState *dev, Error **errp)
+ static void k230_wdt_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
--    device_class_set_legacy_reset(dc, imx_usbphy_reset);
-+    rc->phases.hold = imx_usbphy_reset_hold;
-     dc->vmsd = &vmstate_imx_usbphy;
-     dc->desc = "i.MX USB PHY Module";
-     dc->realize = imx_usbphy_realize;
+     dc->realize = k230_wdt_realize;
+-    device_class_set_legacy_reset(dc, k230_wdt_reset);
++    rc->phases.hold = k230_wdt_reset_hold;
+     dc->vmsd = &vmstate_k230_wdt;
+     dc->desc = "K230 watchdog timer";
+     set_bit(DEVICE_CATEGORY_WATCHDOG, dc->categories);
 -- 
 2.55.0
 
