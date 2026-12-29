@@ -1,50 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7769606A683
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 21:45:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05F98606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 21:45:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=jPUw1vqt
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=NIy4m+dI
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xif04-0000Rs-Br; Tue, 29 Dec 2026 16:44:56 -0500
+	id 1xif0n-00011v-0e; Tue, 29 Dec 2026 16:45:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xif02-0000R9-Np
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 16:44:55 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xif0l-00011U-1w
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 16:45:39 -0500
 Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xif00-0005cK-Q8
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 16:44:54 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xif0j-0001KP-7K
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 16:45:38 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798580680; bh=0KVSP8E6ADs4HEJi75HLJLR0tAF9oFLw/Au9Ljqrchg=;
- h=X-EA-Auth:Message-ID:Date:MIME-Version:Subject:To:Cc:References:
- From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
- b=jPUw1vqtdLDuXSPxCdsXLXDP0adD5prcGvuySf8xyu5eVC8BQQ8dHGp4jpHS23QqI
- Dfb8F3MR1LycJahPLqosd4HKU6miOyBmU8tV0irOkagvgHnSw6CIjSO+SFgBtm3P5d
- Hbhp+8rZElOlGCxrTOi+in1COa9mC0nw5N8jY21Q=
-Received: by be1-7.in.mailobj.net [192.168.91.17] with ESMTP
+ t=1798580735; bh=0dEUqT+t7QqYxxHQpvaijpSuMtHq9kxxdErldXvqbQU=;
+ h=X-EA-Auth:Message-ID:Date:MIME-Version:Subject:To:References:From:
+ In-Reply-To:Content-Type:Content-Transfer-Encoding;
+ b=NIy4m+dIulvZ5VxkWX9fRFi9L4cylQodXSuuDI64T0oy3p2wZpBn0lbrdfd50CqUl
+ ldgNnFfdBvI5xU8IEqVpcjE0D1IKZLi/rxvfwRnj7Idoj6Kr32L5crnIj96TqtGzjN
+ u8lZ87s/kecnk2fy05NdF1mviphrZZOo7s2xIqNo=
+Received: by be1-4.in.mailobj.net [192.168.91.14] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 22:44:40 +0100 (CET)
-X-EA-Auth: vEuUH2pOMzj/q/QFTgbvBNVxAv7D4Lh+hrdx7hERxoLzrlapNGj48m9odILY0Now/b7LNrbj32Yb3ttWMI8Lr1bKnG38PTwu
-Message-ID: <9731c425-0bb8-46a1-a09c-f9993a679008@mailo.com>
-Date: Tue, 29 Dec 2026 22:44:39 +0100
+ Tue, 29 Dec 2026 22:45:35 +0100 (CET)
+X-EA-Auth: 7RLZQLfHBJMkBFAthYC2zIM+2SAH3o6tzz+C/oidF2aflLBgtsSY85xAJqBbd/LDUga8aOzSbgC0oyFE5AgGQmnEHFgBLGwz
+Message-ID: <9072de5f-decd-4b18-af75-c2dd52eb8b20@mailo.com>
+Date: Tue, 29 Dec 2026 22:45:34 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PULL 0/7] LSI53c895 HP-UX fixes
+Subject: Re: [PATCH v2 0/7] accel/tcg: Use AES rounds in tb_hash_func() when
+ the host has them
 Content-Language: en-US
-To: Helge Deller <deller@kernel.org>, qemu-devel@nongnu.org
-Cc: Fabiano Rosas <farosas@suse.de>, Alexander Bulekov <alxndr@bu.edu>,
- Stefan Hajnoczi <stefanha@redhat.com>, Fam Zheng <fam@euphon.net>,
- Paolo Bonzini <pbonzini@redhat.com>, Darren Kenny <darren.kenny@oracle.com>,
- Laurent Vivier <lvivier@redhat.com>, Helge Deller <deller@gmx.de>
-References: <20261229203750.48144-1-deller@kernel.org>
+To: Richard Henderson <richard.henderson@linaro.org>,
+ =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@mailo.com>,
+ qemu-devel@nongnu.org
+References: <20261223102740.80448-1-philmd@mailo.com>
+ <a759cf38-0079-4c65-adb3-084ab928465c@linaro.org>
+ <775a4286-4547-4b4c-a7f0-521ec95801e8@mailo.com>
+ <1bb96c45-8ad2-40b6-b9ed-dc78d443328b@linaro.org>
 From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@mailo.com>
-In-Reply-To: <20261229203750.48144-1-deller@kernel.org>
+In-Reply-To: <1bb96c45-8ad2-40b6-b9ed-dc78d443328b@linaro.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
@@ -65,54 +67,65 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 29/12/26 21:37, Helge Deller wrote:
-> From: Helge Deller <deller@gmx.de>
-> 
-> The following changes since commit 9e77297ebc3c0c8aeb1d29b3d8b57d846d6734e7:
-> 
->    Merge tag 'pull-tcg-20261229' of https://gitlab.com/rth7680/qemu into staging (2026-12-29 22:54:47 +1100)
-> 
-> are available in the Git repository at:
-> 
->    https://github.com/hdeller/qemu-hppa.git tags/lsi53c895-hpux-fixes-pull-request
-> 
-> for you to fetch changes up to fdb9d001deefc1529f7441680f94da1ac59ed3b9:
-> 
->    tests/qtest/lsi53c895a: Test SFBR, STIME1 and ISTAT0.SRST (2026-12-29 21:30:44 +0100)
-> 
-> ----------------------------------------------------------------
-> lsi53c895 HP-UX fixes
-> 
-> Two fixes for the lsi53c895 driver which were found while testing
-> HP-UX and MPE on the parisc target.
+On 29/12/26 20:54, Richard Henderson wrote:
+> On 12/29/26 22:49, Philippe Mathieu-Daudé wrote:
+>> On 29/12/26 12:37, Richard Henderson wrote:
+>>> On 12/23/26 21:27, Philippe Mathieu-Daudé wrote:
+>>>> From: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+>>>>
+>>>> Since v1:
+>>>> - HOST_BIG_ENDIAN (rth)
+>>>>
+>>>> Implement Richard suggestion from [1].
+>>>>
+>>>> A lane layout like Go aeshash.c [2] was tried and gave no
+>>>> latency gain and lower throughput.
+>>>>
+>>>> AI used for testing / benchmarking.
+>>>>
+>>>> [1] https://lore.kernel.org/qemu-devel/80de6667- 
+>>>> a072-4b98-9654-546c4d6b494f@linaro.org/
+>>>> [2] https://raw.githubusercontent.com/golang/ 
+>>>> gofrontend/0fe7a277c5d22265a73a4d216bd5d81799634453/libgo/runtime/ 
+>>>> aeshash.c
+>>>>
+>>>> Philippe Mathieu-Daudé (7):
+>>>>    accel/tcg: Update stale TranslationBlock::jmp_lock comment
+>>>>    accel/tcg: Widen TranslationBlock::flags to 64 bits
+>>>>    accel/tcg: Rename tb_hash_func() cf_mask parameter to cflags
+>>>>    accel/tcg: Move the xxhash TB hash to tb-hash-func.h
+>>>>    tests/bench: Add tb-hash-bench
+>>>>    accel/tcg: Hash upper TB flags separately in tb_hash_func()
+>>>>    accel/tcg: Use AES rounds in tb_hash_func() when the host has them
+>>>>
+>>>>   MAINTAINERS                      |   1 +
+>>>>   accel/tcg/tb-hash-func.h         |  53 +++++++++
+>>>>   accel/tcg/tb-hash.h              |   9 +-
+>>>>   include/accel/tcg/tb-cpu-state.h |   2 +-
+>>>>   include/exec/translation-block.h |   8 +-
+>>>>   accel/tcg/cpu-exec.c             |   2 +-
+>>>>   tests/bench/tb-hash-bench.c      | 182 +++++++++++++++++++++++++++ 
+>>>> ++++
+>>>>   tests/bench/meson.build          |   5 +
+>>>>   8 files changed, 255 insertions(+), 7 deletions(-)
+>>>>   create mode 100644 accel/tcg/tb-hash-func.h
+>>>>   create mode 100644 tests/bench/tb-hash-bench.c
+>>>>
+>>>
+>>> Queued, thanks!
+>>
+>> I added QEMU_FLATTEN in tb-hash-bench patch and was about to respin v3,
+>> do you want it or are we good? Thanks!
+> I did it.  And merged now too!
 
-Sorry if I misunderstood, I thought you asked me to merge that
-(now merged so no need for that anymore).
-
-> ----------------------------------------------------------------
-> 
-> Craig Lalley (7):
->    hw/scsi/lsi53c895a: Factor out lsi_reset_operating_registers()
->    hw/scsi/lsi53c895a: Do not reset SCSI bus on ISTAT0.SRST
->    hw/scsi/lsi53c895a: Keep DFIFO in sync with DBC
->    hw/scsi/lsi53c895a: Return SFBR on reads of register 0x08
->    hw/scsi/lsi53c895a: Implement the general-purpose timer
->    hw/scsi/lsi53c895a: Do not execute Select while STO is latched
->    tests/qtest/lsi53c895a: Test SFBR, STIME1 and ISTAT0.SRST
-> 
->   hw/scsi/lsi53c895a.c               | 184 ++++++++++++++++++++++++++---
->   hw/scsi/trace-events               |   4 +
->   tests/qtest/fuzz-lsi53c895a-test.c | 133 +++++++++++++++++++++
->   3 files changed, 307 insertions(+), 14 deletions(-)
-> 
+Thank you very much :)
 
 
 
