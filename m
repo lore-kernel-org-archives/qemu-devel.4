@@ -1,87 +1,99 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F9BC606A335
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 11:56:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBF8B606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 12:11:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=DTvKgB82
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vsHiEjj7
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiVmI-00020M-8H; Tue, 29 Dec 2026 06:54:06 -0500
+	id 1xiW2T-0007HJ-R0; Tue, 29 Dec 2026 07:10:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xiVmF-0001to-GB
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 06:54:03 -0500
-Received: from mail-dy1-x132c.google.com ([2607:f8b0:4864:20::132c])
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xiW2S-0007Gv-1g
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 07:10:48 -0500
+Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xiVmD-0007JP-TX
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 06:54:03 -0500
-Received: by mail-dy1-x132c.google.com with SMTP id
- 5a478bee46e88-38d03109f4cso365167eec.0
- for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 03:54:01 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <alex.bennee@linaro.org>)
+ id 1xiW2Q-0003j9-8r
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 07:10:47 -0500
+Received: by mail-wr1-x42c.google.com with SMTP id
+ ffacd0b85a97d-4efcbe2087dso4011707f8f.3
+ for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 04:10:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1798545240; x=1799150040; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=CGf9q7wGYHwHCMk030g49Xkm50lcwHC2zArxBdpt5LU=;
- b=DTvKgB825pKSsc9fyKJKwYUqI/2IJ1oAT3xNSICkS2lDm+ZrSFAxzSmuf0uzViXMsh
- ORK35NXmq68zrQKMwax7zD3t1nEY1B3HifkEp6TovgvvzCj+RXotrtjcOr54u0a5o36u
- NYm6aMoyYKxlJ9jnWiJAXZnXzUTwgWZ3uWnouqYwR/QiQm5nAcVlulKI83yKPNKxq/4f
- +7srkxyddQmipaB6mF2janIs8t6c9cm7iUjvatgG+otYBALqyiqyp9a4t7giDedFLSF5
- GJTcZrAOvOVTIBoA912Gs2LsiT8VXQprRruvj7DXYnIs0pl+pD901OMmtOkvOHW3O6Ty
- UU8w==
+ d=linaro.org; s=google; t=1798546242; x=1799151042; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=ORpFjG+kZiv/EhT83sNJo2dg7QLMgTdr69CGqcRPlIw=;
+ b=vsHiEjj74YnuAfdEQXPDDosxmZOMKm6JEf2sFKuSvnxupH8Q+XlQp56keVMJIbkPU4
+ sPgcLXgxk9MyevI/Bnp7lBDLFeXczsPSne0/r/5/SNWdj+JYMNW+xebArk7IjhD7V5/3
+ p7AKQToJcLEy0ZHyoxT8YWFMw4swjh27UfkP/+h1HHSswf+rdZvsyJ+DvG9HhqusGILN
+ iINQlT0OVHGwOn0RNdJRSbOz96OKO0dqRNr9hWpc3ZFIwdhWOdr96RNzKDwZYJL9QcCZ
+ fW/o4zrC3IPJdmciw4RHyEAsQRriWHp1y1uRnQ4tBkbe71MyYNMfbQGHq3KbYe1LcqxX
+ UGGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798545240; x=1799150040;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ d=1e100.net; s=20260707; t=1798546242; x=1799151042;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=CGf9q7wGYHwHCMk030g49Xkm50lcwHC2zArxBdpt5LU=;
- b=0pUzfXpXBJ6dcgvx+M4vKjng9QiZukqUNMB2KNjLaSvM2zZkZ89ZaW87MeDwaY8LbY
- FpV6yTwhzReYTi/foSDIQZFMsUO81d/FnurpGnH61wyluuiYxQdZH/Brps6/rRAhxCE8
- 8S8smftNA33/NfSb5ny8ETHPZFUCWdF4k3F/NXpn2UfbLox2rfWroSefUdOEzhllco+a
- tfq6d/8eMjj5yIN8h/UbS+mpEunUnZrRpZAZDsbVQtEGZ4PQLUSSu9mb5NTRB2q4sost
- VVgcv3rep/s9J9q0DuPeoJOJJ8QBY49wKKF8WtrEvQYTVD5wvma3Gyj4blRqbAxYd08n
- m1dw==
-X-Gm-Message-State: AB4q+uF78032/6ewZTg9bkw3TaaAYkTHYWqalXYe8cNIez/9isyUO8DN
- m9bxdJ/FPZiPTUVWzXnqJKtmPfuhRkEYrCkaboTEzuDERTlRdTpF1qHZ/hw0okkvUdo7r4RYe5E
- gHgDRcx4=
-X-Gm-Gg: AZFdTZfyAJC2EJfd4ohBRw1e489LOYRDSMJbeyuzhwUwmofy7QaofhIKsQxvCs0T8uq
- lt+HY553j7EO40T1PQ5kwbXSD/O56/imjyoMntX9RQD3u7g0nQrWKv1KgmetMF2FLLjzuR0uagH
- r54ltfXhf29j0r9NqHh5+nnn+4y0E33UKn1tBw2lMezI4dx1eiOP3tCdqsMqPy85pGAwxCWzDSi
- i9aLZvx9P0N0Rhs5OJvnl4Dw4JuQCdL/tuRt3XVSp55swc13R/0TECz3ealmQeSyccicDXanWJa
- /xsfJqARabCmsDJwXvYyrqtUCO0xxM48GgKLcJ4T4hokey7r8Q9QTSlZrtqdzfK2rrSrcOBT77r
- OHFLS0Iu2eYjQbbo3ZBhQ0G8NtKMaqLIqIZ9m+dtfVTcF0jt5a21mx+1cw3hzA36v8MjLFhXyGE
- ICdwPhB+8m08dnk0pd7bZizkR664YHKxHU1/uxNMlvkLwQzpA7670Qg9x53gsPwIAXIxO9iZI0G
- ftzQ3VClJqBULr/BpzcKS3JQrKHksGbQNKGXtsnlwunRb419wwpD+7rUqNROwTB0v903NEDSpyN
- bhSf+g3u8CFfjK44y6dW9OpOfJLjTAS713t9oa/r0gjBQl3AQv1ZdQ==
-X-Received: by 2002:a05:7300:6d23:b0:38d:4988:dcc3 with SMTP id
- 5a478bee46e88-38d4988e50amr11662303eec.18.1798545240339; 
- Tue, 29 Dec 2026 03:54:00 -0800 (PST)
-Received: from stoup ([43.252.115.83]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38d38c24c0asm35541513eec.18.2026.12.29.03.53.58
+ bh=ORpFjG+kZiv/EhT83sNJo2dg7QLMgTdr69CGqcRPlIw=;
+ b=ijCV8eeLH05QO6UTy1zPnx3k9xAAk6WAKM4DiKtOdElV+bFzEs319HmjmW/xqPNRJj
+ i0OT2M8JlXMBjUcC15laO1XUtGD+vFD4O4frYgl99Gg71eMh13VEhGAVi1I9LBMdIUJJ
+ 2/FM8NaDcVFGFPKGmwqAPoZYhxd4O6Ae5DzNjByKfXspnRS8tsGv3EijhWuPVJT6uNpg
+ hRReBaPPGTSO6ywp0KmynIFcixof7EnZGd0wLZ34w8xxKLEcJ9wYM4/ynTGNvobd19Cn
+ r3/9/wcX3SiAr8VYqPLxv/G4cTd/duXAs9KDWxYlCdseaPeoLDUe8FZxax0AHDaaLV+K
+ 9T+g==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGt95NJJuFz0Oq79AXz9sW39j1k2zgxcy9NaiHK26amSQAnvufJvocXbo/qB6ZzpbB9QutYmd2qSFwV@nongnu.org
+X-Gm-Message-State: AB4q+uEq8SsRzKOLZ3HjQeJK5NcdIsCz3AUIJblvZtqjPKrkA+Oy2NyO
+ E9nLql13UUWYOYzP1X/KSOFJr3T6cgmv2KrFaaT3iFI0D+9XOtq95LVGNfTrpS1tu4M=
+X-Gm-Gg: AZFdTZfLcZo2oKE7EZSBUYN5pl4tuMzZUp9aSMuiG5VyH/HjN95L//qtjHhJAWBsIIs
+ aARedRW45YB4VaTlXbSK9tf5SbZNXiSGP2koVWC9y8k3NJzEpK/XTPU9mfWbpkV5F1cbOXJe9DR
+ SrxF93ALhFfPCKBewOmyKpzF0z9jrBHC3nPlH9KP1pqSmvoYaA3ZzkxNIC1I8EPu6IUyCEQwB2d
+ gK00WfBv4GVbELrp+0SzD8Q7vCDZT9ZqjesUopcdRV1gLEnc6y7Bm0cxuFpAadupbvhEa54Vx3F
+ mdZarAAZeC0b8jRO6MzPFvk8khkzoAxhxuFM60usbaKo9NAemeBJxPYXMllRB93kWDf4IVpPV2a
+ zHshyhEDNgKg5J/od8ZAFdYyJ7nKzmBz28E1+z3jXDw92fPrtFKbMCdTFEN8I28W4+K3C2VIKpR
+ gr3hs4u8aEg9d9RjanHyaiwwSGhLIwBZEoeiUBwWBY0hxes48KoT8FaHmNHuKvpLzpxJik6wpF1
+ w2RrIkq8shapUZA2FGnzd+ecxwE8FsQOHBRYJbQ7XfLsNogYLhT5NMvY4vWuZqBERgvwNXbNNk5
+ HxlYfWPyvqaYMQJRlL5WOEvISgt+5l1s29kGFN+NywTJk/GHaISSdYcNjs2BqDAUOYqvXiQ=
+X-Received: by 2002:a05:6000:601:b0:4f1:57c9:5b59 with SMTP id
+ ffacd0b85a97d-4f157c95e1fmr19070370f8f.51.1798546241833; 
+ Tue, 29 Dec 2026 04:10:41 -0800 (PST)
+Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4f14e68a5c3sm33976032f8f.3.2026.12.29.04.10.40
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 03:54:00 -0800 (PST)
-From: Richard Henderson <richard.henderson@linaro.org>
-To: qemu-devel@nongnu.org
-Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Anton Johansson <anjo@rev.ng>
-Subject: [PULL 16/36] target/microblaze: Use 64-bit TB flags
-Date: Tue, 29 Dec 2026 22:52:53 +1100
-Message-ID: <20261229115314.2458236-18-richard.henderson@linaro.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261229115314.2458236-1-richard.henderson@linaro.org>
-References: <20261229115314.2458236-1-richard.henderson@linaro.org>
+ Tue, 29 Dec 2026 04:10:41 -0800 (PST)
+Received: from draig (localhost [IPv6:::1])
+ by draig.lan (Postfix) with ESMTP id EC86D5F7A5;
+ Tue, 29 Dec 2026 12:10:39 +0000 (GMT)
+From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
+To: Michael Tokarev <mjt@tls.msk.ru>
+Cc: Helge Deller <deller@gmx.de>,  TAKANO Mitsuhiro <takano32@gmail.com>,
+ qemu-devel@nongnu.org,  Laurent Vivier <laurent@vivier.eu>,  Pierrick
+ Bouvier <pierrick.bouvier@oss.qualcomm.com>,  QEMU Stable
+ <qemu-stable@nongnu.org>
+Subject: Re: [PATCH] linux-user: do not write mtype when msgrcv fails
+In-Reply-To: <224534b5-ce37-4d90-a08f-8a4b287e6ca9@tls.msk.ru> (Michael
+ Tokarev's message of "Mon, 28 Dec 2026 10:11:17 +0300")
+References: <20261215145557.1170687-1-takano32@gmail.com>
+ <82605211-9211-4152-b9df-c95d2fcc95bb@tls.msk.ru>
+ <2580b7a6-87d1-4bb3-9e78-f1866596d269@tls.msk.ru>
+ <cee36cc8-3756-41ea-95ff-c8a08f7fe235@tls.msk.ru>
+ <0dcff8df-53c0-450c-ba8c-c8efc2592953@gmx.de>
+ <224534b5-ce37-4d90-a08f-8a4b287e6ca9@tls.msk.ru>
+User-Agent: mu4e 1.14.5-pre3; emacs 30.1
+Date: Tue, 29 Dec 2026 12:10:39 +0000
+Message-ID: <87ik0cjni8.fsf@draig.linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::132c;
- envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x132c.google.com
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::42c;
+ envelope-from=alex.bennee@linaro.org; helo=mail-wr1-x42c.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -100,51 +112,67 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Michael Tokarev <mjt@tls.msk.ru> writes:
 
-TranslationBlock::flags and TCGTBCPUState::flags are now
-64-bit, use matching types for the values derived from them.
+> On 12/28/26 01:56, Helge Deller wrote:
+>
+>> this hackish patch seems to fix it (for sparc64, copy&pasted here, incom=
+plete!).
+>> On sparc msgrcv() seems to be done via ipc() syscall:
+>
+>> diff --git a/linux-user/syscall.c b/linux-user/syscall.c
+>> index 2308163d78..775cddb56d 100644
+>> --- a/linux-user/syscall.c
+>> +++ b/linux-user/syscall.c
+>> @@ -4675,8 +4675,7 @@ static abi_long do_ipc(CPUArchState *cpu_env,
+>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ret =3D -TARGET_EFAULT;
+>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 break;
+>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
+>> -
+>> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 ret =3D do_msgrcv(first, tswapal(tmp->msgp), second, =
+tswapal(tmp->msgtyp), third);
+>> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 ret =3D do_msgrcv(first, (unsigned long)tmp, (size_t)=
+second, fifth, (int)third); // sparc_ipc
+>
+> Hmm.  So we apparently have long-standing issue with msgrcv on sparc64 and
+> no one noticed..
+>
+> And I know how this change passed the tests: we do NOT run sparc64 tests
+> anymore, at least not for linux-user, - apparently since makefile->meson
+> tcg tests conversion.
 
-Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-Reviewed-by: Anton Johansson <anjo@rev.ng>
-Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
-Message-ID: <20261223103130.81198-11-philmd@mailo.com>
----
- target/microblaze/translate.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+It's because since e9206163d9d9 ("tests/tcg: Remove run-test-mmap-*") we
+never had sparc specific Makefiles and just relied on multi-arch tests.
+I guess that's why it got missed in the sweep during the conversion. The
+compilers are available in the debian-all-test-cross container.
 
-diff --git a/target/microblaze/translate.c b/target/microblaze/translate.c
-index 8b219afb5d..4c869f77f5 100644
---- a/target/microblaze/translate.c
-+++ b/target/microblaze/translate.c
-@@ -68,8 +68,8 @@ typedef struct DisasContext {
- 
-     /* Decoder.  */
-     uint32_t ext_imm;
--    unsigned int tb_flags;
--    unsigned int tb_flags_to_set;
-+    uint64_t tb_flags;
-+    uint64_t tb_flags_to_set;
-     int mem_index;
- 
-     /* Condition under which to jump, including NEVER and ALWAYS. */
-@@ -1668,7 +1668,7 @@ static void mb_tr_translate_insn(DisasContextBase *dcb, CPUState *cs)
-         /*
-          * Finish any return-from branch.
-          */
--        uint32_t rt_ibe = dc->tb_flags & (DRTI_FLAG | DRTB_FLAG | DRTE_FLAG);
-+        uint64_t rt_ibe = dc->tb_flags & (DRTI_FLAG | DRTB_FLAG | DRTE_FLAG);
-         if (unlikely(rt_ibe != 0)) {
-             dc->tb_flags &= ~(DRTI_FLAG | DRTB_FLAG | DRTE_FLAG);
-             if (rt_ibe & DRTI_FLAG) {
--- 
-2.53.0
+We should probably check if there where any other multi-arch test only
+architectures we missed.
 
+
+>
+> Interesting.
+>
+> Anyway, I'm applying this change (with the failing test) to the today
+> qemu stable releases, and there's some work to do still :)
+>
+> Thank you!
+>
+> /mjt
+
+--=20
+Alex Benn=C3=A9e
+Virtualisation Tech Lead @ Linaro
 
