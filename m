@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E086606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61E51606A335
 	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 14:56:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=lNbUBqf7
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=bmMFJq5y
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYch-0005dr-EQ; Tue, 29 Dec 2026 09:56:23 -0500
+	id 1xiYcY-0005SC-3R; Tue, 29 Dec 2026 09:56:14 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYcf-0005cJ-1o
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:56:21 -0500
-Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYcU-0005Ol-Jv
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:56:10 -0500
+Received: from msg-4.mailo.com ([213.182.54.15] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYcd-00079B-Ev
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:56:20 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYcS-0005QZ-Vi
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:56:10 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798556178; bh=55VkqYqU9q//mK+9aKhpKKwDfnLdu5YQ46sODP/94RI=;
+ t=1798556167; bh=Ze2ahP4uOFmfVJ1hINJh/AsgacFDWSlC3sHqlBLG6M4=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=lNbUBqf7dQ8dcuXcRjIqRBXTIOVUS+FplY9htKaEkOwsXBCiFanSXMswnrHvd4zJT
- vLcSX3TZdh1gZzZ933me5gJrZtvfvSH36eaJKtfOoN2TUec0PsVzslnkeFDR4GHKoU
- ClQJACtozfdxTxkvUjloSH130aTbGxNTYbqixlcM=
-Received: by be1-5.in.mailobj.net [192.168.91.15] with ESMTP
+ b=bmMFJq5yMhDlbCL89wC6KQnKtlveXcD33fkftURrrYYJ4u5G+e3orR4z4+MJcsdYv
+ Ig478pPlmeOYRmAytgaI0fSQndX+8Tc6xSpma93yLqsXM8Eh/Ai4bsFdsVbDes6MTX
+ 4XNr34d5JDcFjjH1Y+wp3SnK+OBlHXXqcb4ty1eg=
+Received: by be1-6.in.mailobj.net [192.168.91.16] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 15:56:18 +0100 (CET)
-X-EA-Auth: Dfx9Or/daLHNVKmydJCnrkefUwwRQ2L9K2H1vRDWShP/SgIUzCxjEywLAY+9us6ZevluPJ7Dof/z0ePMkZjibkQCLXlJTn53
+ Tue, 29 Dec 2026 15:56:07 +0100 (CET)
+X-EA-Auth: jyv1RJCb8Idzdv0DE3KLCF1wwiq6lvBzpyhP6eBURMpIv9xPNTTVnGusUDTIWuqSfDpZZSAXCOzqUw2LW8TBsmoXB1OWyY5S
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 004/159] hw/acpi/piix4: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:52:55 +0100
-Message-ID: <20261229145532.53540-5-philmd@mailo.com>
+Subject: [PULL 003/159] hw/acpi/erst: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:52:54 +0100
+Message-ID: <20261229145532.53540-4-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -40,7 +40,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.11; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.15; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -71,42 +71,42 @@ From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 Replace the deprecated device_class_set_legacy_reset() with the
 Resettable interface by implementing the hold phase in
-piix4_pm_reset_hold().
+erst_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261130-acpi-resettable-v1-2-5595bbbfb066@gmail.com>
+Message-ID: <20261130-acpi-resettable-v1-1-5595bbbfb066@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/acpi/piix4.c | 6 +++---
+ hw/acpi/erst.c | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/hw/acpi/piix4.c b/hw/acpi/piix4.c
-index a7d5356340be..0769c7e415f7 100644
---- a/hw/acpi/piix4.c
-+++ b/hw/acpi/piix4.c
-@@ -263,9 +263,9 @@ static const VMStateDescription vmstate_acpi = {
-     }
- };
+diff --git a/hw/acpi/erst.c b/hw/acpi/erst.c
+index 44560004a53d..3003d0193bd8 100644
+--- a/hw/acpi/erst.c
++++ b/hw/acpi/erst.c
+@@ -996,9 +996,9 @@ static void erst_realizefn(PCIDevice *pci_dev, Error **errp)
+     trace_acpi_erst_realizefn_out(s->storage_size);
+ }
  
--static void piix4_pm_reset(DeviceState *dev)
-+static void piix4_pm_reset_hold(Object *obj, ResetType type)
+-static void erst_reset(DeviceState *dev)
++static void erst_reset_hold(Object *obj, ResetType type)
  {
--    PIIX4PMState *s = PIIX4_PM(dev);
-+    PIIX4PMState *s = PIIX4_PM(obj);
-     PCIDevice *d = PCI_DEVICE(s);
-     uint8_t *pci_conf = d->config;
+-    ERSTDeviceState *s = ACPIERST(dev);
++    ERSTDeviceState *s = ACPIERST(obj);
  
-@@ -600,7 +600,7 @@ static void piix4_pm_class_init(ObjectClass *klass, const void *data)
-     k->device_id = PCI_DEVICE_ID_INTEL_82371AB_3;
-     k->revision = 0x03;
-     k->class_id = PCI_CLASS_BRIDGE_OTHER;
--    device_class_set_legacy_reset(dc, piix4_pm_reset);
-+    RESETTABLE_CLASS(klass)->phases.hold = piix4_pm_reset_hold;
-     dc->desc = "PM";
-     dc->vmsd = &vmstate_acpi;
-     device_class_set_props(dc, piix4_pm_properties);
+     trace_acpi_erst_reset_in(le32_to_cpu(s->header->record_count));
+     s->operation = 0;
+@@ -1029,7 +1029,7 @@ static void erst_class_init(ObjectClass *klass, const void *data)
+     k->device_id = PCI_DEVICE_ID_REDHAT_ACPI_ERST;
+     k->revision = 0x00;
+     k->class_id = PCI_CLASS_OTHERS;
+-    device_class_set_legacy_reset(dc, erst_reset);
++    RESETTABLE_CLASS(klass)->phases.hold = erst_reset_hold;
+     dc->vmsd = &erst_vmstate;
+     dc->user_creatable = true;
+     dc->hotpluggable = false;
 -- 
 2.55.0
 
