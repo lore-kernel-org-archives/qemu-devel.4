@@ -1,37 +1,37 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F34A1606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 20:39:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68DF2606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 20:39:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0mljpym
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y2l9bZJC
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xidxu-0003SC-Md; Tue, 29 Dec 2026 15:38:38 -0500
+	id 1xidxx-0003Ys-42; Tue, 29 Dec 2026 15:38:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xidxL-0003Ao-Ry
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 15:38:05 -0500
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xidxT-0003DW-NV
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 15:38:16 -0500
 Received: from sea.source.kernel.org ([172.234.252.31])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xidxJ-000712-Bs
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 15:38:03 -0500
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xidxR-0007kc-RW
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 15:38:11 -0500
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 79192405F3;
- Tue, 29 Dec 2026 20:38:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F02F91F000D9;
- Tue, 29 Dec 2026 20:37:57 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id EBDC7442AC;
+ Tue, 29 Dec 2026 20:38:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E3491F000D9;
+ Tue, 29 Dec 2026 20:38:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798576680;
- bh=Z3nJomWtQAxUA+XN4+QLhmS9XYcJxIRLGQmhWW05f6Q=;
+ s=k20260515; t=1798576688;
+ bh=k58U38M61cV0Xljk8Wa/W6rwjMwyDJnVp5m+Nqc9nk8=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=F0mljpymwSdrrkNSGmITf9oCrTKtQj8dBwNN5+yH9wNXXfPrY1OUXbdZFbmlbdQQb
- wS4f/0adapySoPLe3MUKupHwWkuLvOJgBIYTYyV9mhd+yXYIpurJXgTxkHTN4MnYoS
- nbfrtcJw1TExlWmIsrDdV0gvipka0p0L0B3y1sNXv2beuRE+PUHuAXs0+0m9ORlhNi
- gIiDZdhdM2X0HxUEQpLfy4Qj2agvRqgprPCvlilSg1otDcJVXeKyPXSaNGnl7XqE0m
- skWltqKqSsqPLcTbcRawi5YeqzTpjzjxBJ+uqEifOfZzmblNG3d5LMNwZPZCoGFkHB
- D0o3RSwt0DaPQ==
+ b=Y2l9bZJCwvhB1gMWz37ndhWDLFcLf5ONVeTsnDVq/9gSLeaZcH4b4QPzoYxR6CRJL
+ akqjsdoQvQwnFZ8iKwpB2sdCATc6n5B75ZsBRqyD9GJhun6otwSmm2eYi9Q8MWyboW
+ 2aE1F7izG0Rr9NCu2niAl+o+ruUiytQ14Jpr3Fb/q6uyiFPZqhd6qP4sQa8H5S+Hq1
+ C/RerHWEIVA2GBtQveuGQRP87xXC2Z8Wa3gipvcnB5mnf1CnPCy/ZRf3B8P3BvEsSR
+ +VPN0PyKe7xfhYBdxV1Zw35lY3tIrH/11+jSPpf2JI5VyRLeVZSzZlwEuo1ZweU1G7
+ vgkwEYPtLJErg==
 From: Helge Deller <deller@kernel.org>
 To: qemu-devel@nongnu.org
 Cc: Fabiano Rosas <farosas@suse.de>, Alexander Bulekov <alxndr@bu.edu>,
@@ -43,9 +43,9 @@ Cc: Fabiano Rosas <farosas@suse.de>, Alexander Bulekov <alxndr@bu.edu>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>,
  Helge Deller <deller@gmx.de>
-Subject: [PULL 2/7] hw/scsi/lsi53c895a: Do not reset SCSI bus on ISTAT0.SRST
-Date: Tue, 29 Dec 2026 21:37:45 +0100
-Message-ID: <20261229203750.48144-3-deller@kernel.org>
+Subject: [PULL 5/7] hw/scsi/lsi53c895a: Implement the general-purpose timer
+Date: Tue, 29 Dec 2026 21:37:48 +0100
+Message-ID: <20261229203750.48144-6-deller@kernel.org>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261229203750.48144-1-deller@kernel.org>
 References: <20261229203750.48144-1-deller@kernel.org>
@@ -82,143 +82,199 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Craig Lalley <mr_lalley@yahoo.com>
 
-ISTAT0.SRST calls device_cold_reset(), which clears DCNTL.COM
-and also resets the devices on the SCSI bus, raising UNIT
-ATTENTION.
+Writing a non-zero GEN value to STIME1 raised SIST1.GEN at once
+(noted as enough for the FreeBSD driver) and dropped the value.
 
-Per the LSI53C895A manual (v2.2, p. 4-49), SRST clears the
-operating registers but does not assert SCSI RST/, and DCNTL.COM
-is not affected by a software reset. Cancel the HBA requests,
-reset only the operating registers and keep DCNTL.COM.
+Arm a one-shot virtual timer instead, using the 80 MHz periods
+of the manual (v2.2, pp. 4-86..4-87), and make STIME1 readable.
+Migrate both in a subsection, sent while STIME1 is non-zero.
 
-Unlike real hardware, SRST stays self-clearing, for SeaBIOS
-which does not write a following 0.
-
-Fixes: 2f0772c5b481 ("lsi: use qdev_reset_all")
 Reported-by: Jens von Bulow <jens@tnt.co.za>
 Signed-off-by: Craig Lalley <mr_lalley@yahoo.com>
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Signed-off-by: Philippe Mathieu-Daudé <philmd@mailo.com>
 Signed-off-by: Helge Deller <deller@gmx.de>
 ---
- hw/scsi/lsi53c895a.c | 68 ++++++++++++++++++++++++++++++++++++++++++--
- hw/scsi/trace-events |  1 +
- 2 files changed, 67 insertions(+), 2 deletions(-)
+ hw/scsi/lsi53c895a.c | 75 ++++++++++++++++++++++++++++++++++++++++----
+ hw/scsi/trace-events |  2 ++
+ 2 files changed, 71 insertions(+), 6 deletions(-)
 
 diff --git a/hw/scsi/lsi53c895a.c b/hw/scsi/lsi53c895a.c
-index ebc83cc60d..a61703b346 100644
+index 218c2b6c80..077fa3e6eb 100644
 --- a/hw/scsi/lsi53c895a.c
 +++ b/hw/scsi/lsi53c895a.c
-@@ -273,7 +273,8 @@ static lsi_request *get_pending_req(LSIState *s)
- /*
-  * Reset the controller's own operating registers and sequencer state to
-  * their defaults without touching PCI configuration space, the SCSI bus,
-- * or attached SCSI devices.
-+ * or attached SCSI devices. Shared by device reset (lsi_soft_reset) and
-+ * the ISTAT0.SRST software reset (lsi_istat_srst).
-  */
- static void lsi_reset_operating_registers(LSIState *s)
- {
-@@ -1824,6 +1825,66 @@ static uint8_t lsi_reg_readb(LSIState *s, int offset)
-     return ret;
+@@ -150,6 +150,7 @@ struct LSIState {
+     MemoryRegion io_io;
+     AddressSpace pci_io_as;
+     QEMUTimer *scripts_timer;
++    QEMUTimer *gp_timer;
+ 
+     int carry; /* ??? Should this be in a visible register somewhere?  */
+     int status;
+@@ -209,6 +210,7 @@ struct LSIState {
+     uint8_t stest3;
+     uint8_t sidl;
+     uint8_t stime0;
++    uint8_t stime1;
+     uint8_t respid0;
+     uint8_t respid1;
+     uint32_t mmrs;
+@@ -327,6 +329,7 @@ static void lsi_reset_operating_registers(LSIState *s)
+     s->stest3 = 0;
+     s->sidl = 0;
+     s->stime0 = 0;
++    s->stime1 = 0;
+     s->respid0 = 0x80;
+     s->respid1 = 0;
+     s->mmrs = 0;
+@@ -345,6 +348,7 @@ static void lsi_reset_operating_registers(LSIState *s)
+     s->csbc = 0;
+     s->sbr = 0;
+     timer_del(s->scripts_timer);
++    timer_del(s->gp_timer);
+ }
+ 
+ static void lsi_soft_reset(LSIState *s)
+@@ -1757,6 +1761,9 @@ static uint8_t lsi_reg_readb(LSIState *s, int offset)
+     case 0x48: /* STIME0 */
+         ret = s->stime0;
+         break;
++    case 0x49: /* STIME1 */
++        ret = s->stime1;
++        break;
+     case 0x4a: /* RESPID0 */
+         ret = s->respid0;
+         break;
+@@ -1899,6 +1906,27 @@ static void lsi_istat_srst(LSIState *s, uint8_t val, uint8_t prev_istat0)
+     lsi_update_irq(s);
  }
  
 +/*
-+ * Cancel every active or queued request tracked by this controller without
-+ * resetting any child SCSI device (no UNIT ATTENTION, no tape rewind).
-+ * scsi_req_cancel() normally invokes lsi_request_cancelled() ->
-+ * lsi_request_orphan(); the fallback ensures an unqueued request is still
-+ * unlinked so the queue always drains.
++ * General-purpose timer period from STIME1 (0x49): bits 3:0 select
++ * 100 us << (GEN - 1) per the 80 MHz clock table in the LSI53C895A
++ * Technical Manual v2.2 (Chapter 4, STIME0/STIME1, pp. 4-86..4-87),
++ * scaled by 16 when GENSF (bit 5, 0x20) is set.
 + */
-+static void lsi_cancel_all_requests(LSIState *s)
++#define LSI_STIME1_GEN_MASK     0x0f
++#define LSI_STIME1_GENSF        0x20
++#define LSI_GP_TIMER_BASE_US    100
++
++static int64_t lsi_gp_timer_period_us(uint8_t stime1)
 +{
-+    lsi_request *p;
++    int64_t period = (int64_t)LSI_GP_TIMER_BASE_US
++                     << ((stime1 & LSI_STIME1_GEN_MASK) - 1);
 +
-+    p = s->current;
-+    if (p) {
-+        scsi_req_cancel(p->req);
-+        if (s->current == p) {
-+            lsi_request_orphan(s, p);
-+        }
++    if (stime1 & LSI_STIME1_GENSF) {
++        period *= 16;
 +    }
-+    while ((p = QTAILQ_FIRST(&s->queue)) != NULL) {
-+        scsi_req_cancel(p->req);
-+        if (QTAILQ_FIRST(&s->queue) == p) {
-+            lsi_request_orphan(s, p);
-+        }
-+    }
-+}
-+
-+/*
-+ * ISTAT0.SRST: software reset of the LSI53C895A controller only.
-+ *
-+ * Per the LSI53C895A PCI-Ultra2 SCSI I/O Processor Technical Manual v2.2
-+ * (April 2001, Chapter 4, ISTAT 0x14 bit 6 SRST, p. 4-49), setting SRST
-+ * resets the controller's operating registers and deasserts SCSI signals
-+ * without asserting SCSI RST/ or resetting PCI configuration space, and
-+ * per DCNTL (0x3b bit 0 COM), DCNTL.COM is preserved across software
-+ * reset.
-+ *
-+ * Unlike real hardware (where SRST is not self-clearing and must be
-+ * cleared by software), SRST remains self-clearing here as a deliberate
-+ * backward-compatibility deviation for existing SeaBIOS firmware whose
-+ * init_lsi_scsi() writes SRST without a follow-up 0 write.
-+ */
-+static void lsi_istat_srst(LSIState *s, uint8_t val, uint8_t prev_istat0)
-+{
-+    uint8_t keep_com = s->dcntl & LSI_DCNTL_COM;
-+    int had_current = s->current != NULL;
-+    int queued = 0;
-+    lsi_request *p;
-+
-+    QTAILQ_FOREACH(p, &s->queue, next) {
-+        queued++;
-+    }
-+    trace_lsi_istat_srst(val, prev_istat0, had_current, queued);
-+
-+    lsi_cancel_all_requests(s);
-+    lsi_reset_operating_registers(s);
-+    s->dcntl = keep_com;
-+    s->istat0 = 0;
-+    lsi_update_irq(s);
++    return period;
 +}
 +
  static void lsi_reg_writeb(LSIState *s, int offset, uint8_t val)
  {
  #define CASE_SET_REG24(name, addr) \
-@@ -1837,6 +1898,8 @@ static void lsi_reg_writeb(LSIState *s, int offset, uint8_t val)
-     case addr + 2: s->name &= 0xff00ffff; s->name |= val << 16; break; \
-     case addr + 3: s->name &= 0x00ffffff; s->name |= val << 24; break;
- 
-+    uint8_t prev_istat0;
+@@ -2086,12 +2114,14 @@ static void lsi_reg_writeb(LSIState *s, int offset, uint8_t val)
+         s->stime0 = val;
+         break;
+     case 0x49: /* STIME1 */
+-        if (val & 0xf) {
+-            qemu_log_mask(LOG_UNIMP,
+-                          "lsi_scsi: General purpose timer not implemented\n");
+-            /* ??? Raising the interrupt immediately seems to be sufficient
+-               to keep the FreeBSD driver happy.  */
+-            lsi_script_scsi_interrupt(s, 0, LSI_SIST1_GEN);
++        s->stime1 = val;
++        timer_del(s->gp_timer);
++        if (val & LSI_STIME1_GEN_MASK) {
++            int64_t period_us = lsi_gp_timer_period_us(val);
 +
-     trace_lsi_reg_write(offset < ARRAY_SIZE(names) ? names[offset] : "???",
-                         offset, val);
- 
-@@ -1899,9 +1962,10 @@ static void lsi_reg_writeb(LSIState *s, int offset, uint8_t val)
-         return;
-     CASE_SET_REG32(dsa, 0x10)
-     case 0x14: /* ISTAT0 */
-+        prev_istat0 = s->istat0;
-         s->istat0 = (s->istat0 & 0x0f) | (val & 0xf0);
-         if (val & LSI_ISTAT0_SRST) {
--            device_cold_reset(DEVICE(s));
-+            lsi_istat_srst(s, val, prev_istat0);
-             return;
++            trace_lsi_gp_timer(val, period_us);
++            timer_mod(s->gp_timer,
++                      qemu_clock_get_us(QEMU_CLOCK_VIRTUAL) + period_us);
          }
-         if (val & LSI_ISTAT0_ABRT) {
+         break;
+     case 0x4a: /* RESPID0 */
+@@ -2258,6 +2288,25 @@ static int lsi_post_load(void *opaque, int version_id)
+     return 0;
+ }
+ 
++static bool lsi_gp_timer_needed(void *opaque)
++{
++    LSIState *s = opaque;
++
++    return s->stime1 != 0;
++}
++
++static const VMStateDescription vmstate_lsi_gp_timer = {
++    .name = "lsiscsi/gp_timer",
++    .version_id = 1,
++    .minimum_version_id = 1,
++    .needed = lsi_gp_timer_needed,
++    .fields = (const VMStateField[]) {
++        VMSTATE_UINT8(stime1, LSIState),
++        VMSTATE_TIMER_PTR(gp_timer, LSIState),
++        VMSTATE_END_OF_LIST()
++    }
++};
++
+ static const VMStateDescription vmstate_lsi_scsi = {
+     .name = "lsiscsi",
+     .version_id = 1,
+@@ -2339,6 +2388,10 @@ static const VMStateDescription vmstate_lsi_scsi = {
+ 
+         VMSTATE_BUFFER_UNSAFE(script_ram, LSIState, 0, 8192),
+         VMSTATE_END_OF_LIST()
++    },
++    .subsections = (const VMStateDescription * const []) {
++        &vmstate_lsi_gp_timer,
++        NULL
+     }
+ };
+ 
+@@ -2362,6 +2415,14 @@ static void scripts_timer_cb(void *opaque)
+     lsi_execute_script(s);
+ }
+ 
++static void lsi_gp_timer_cb(void *opaque)
++{
++    LSIState *s = opaque;
++
++    trace_lsi_gp_timer_expired();
++    lsi_script_scsi_interrupt(s, 0, LSI_SIST1_GEN);
++}
++
+ static void lsi_scsi_realize(PCIDevice *dev, Error **errp)
+ {
+     LSIState *s = LSI53C895A(dev);
+@@ -2382,6 +2443,7 @@ static void lsi_scsi_realize(PCIDevice *dev, Error **errp)
+     memory_region_init_io(&s->io_io, OBJECT(s), &lsi_io_ops, s,
+                           "lsi-io", 256);
+     s->scripts_timer = timer_new_us(QEMU_CLOCK_VIRTUAL, scripts_timer_cb, s);
++    s->gp_timer = timer_new_us(QEMU_CLOCK_VIRTUAL, lsi_gp_timer_cb, s);
+ 
+     /*
+      * Since we use the address-space API to interact with ram_io, disable the
+@@ -2407,6 +2469,7 @@ static void lsi_scsi_exit(PCIDevice *dev)
+ 
+     address_space_destroy(&s->pci_io_as);
+     timer_free(s->scripts_timer);
++    timer_free(s->gp_timer);
+ }
+ 
+ static void lsi_class_init(ObjectClass *klass, const void *data)
 diff --git a/hw/scsi/trace-events b/hw/scsi/trace-events
-index 843d8f1a1e..47b22b5fb0 100644
+index 47b22b5fb0..1eb233a8d8 100644
 --- a/hw/scsi/trace-events
 +++ b/hw/scsi/trace-events
-@@ -244,6 +244,7 @@ spapr_vscsi_do_crq(unsigned c0, unsigned c1) "crq: %02x %02x ..."
- 
- # lsi53c895a.c
- lsi_reset(void) "Reset"
-+lsi_istat_srst(uint8_t val, uint8_t prev_istat0, int had_current, int queued) "ISTAT0.SRST: val 0x%02x prev_istat0 0x%02x current_req %d queued_reqs %d"
- lsi_update_irq(int level, uint8_t dstat, uint8_t sist1, uint8_t sist0) "Update IRQ level %d dstat 0x%02x sist 0x%02x0x%02x"
- lsi_update_irq_disconnected(void) "Handled IRQs & disconnected, looking for pending processes"
- lsi_script_scsi_interrupt(uint8_t stat1, uint8_t stat0, uint8_t sist1, uint8_t sist0) "SCSI Interrupt 0x%02x0x%02x prev 0x%02x0x%02x"
+@@ -281,6 +281,8 @@ lsi_wait_reselect(void) "Wait Reselect"
+ lsi_execute_script(uint32_t dsp, uint32_t insn, uint32_t addr) "SCRIPTS dsp=0x%"PRIx32" opcode 0x%"PRIx32" arg 0x%"PRIx32
+ lsi_execute_script_blockmove_delayed(void) "Delayed select timeout"
+ lsi_execute_script_blockmove_badphase(const char *phase, const char *expected) "Wrong phase got %s expected %s"
++lsi_gp_timer(uint8_t stime1, int64_t period_us) "General purpose timer armed: STIME1 0x%02x period %"PRId64" us"
++lsi_gp_timer_expired(void) "General purpose timer expired, raising SIST1.GEN"
+ lsi_execute_script_io_alreadyreselected(void) "Already reselected, jumping to alternative address"
+ lsi_execute_script_io_selected(uint8_t id, const char *atn) "Selected target %d%s"
+ lsi_execute_script_io_disconnect(void) "Wait Disconnect"
 -- 
 2.98.0
 
