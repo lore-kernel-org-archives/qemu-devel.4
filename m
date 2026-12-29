@@ -1,49 +1,49 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B6F3606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 18:34:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90279606A682
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 18:35:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=HB9CWxNs;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rev.ng header.i=@rev.ng header.a=rsa-sha256 header.s=dkim header.b=p9wIcp2S
+	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=fpdrtPsq;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rev.ng header.i=@rev.ng header.a=rsa-sha256 header.s=dkim header.b=AeT8ykCM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
 	 s=lists1p-gnu-org; h=From:MIME-Version:References:In-Reply-To:Date:Subject:
-	To; bh=Xq8GM/5tezgv2Kk9vywn7tD0X7Dbik2mXa6bS+oWHdU=; b=HB9CWxNsUylagP8EVsjzXb
-	GWbV03SnPw1OQgmaZMMaXu+FuGAbnhlg9YvTx4korJaLKPyCPof/mIHb45NeEjvaKRs1HYutpnpGo
-	hyiPhyLZKGm/50G9vj7h0ViyHjwwRSP27kqDU8/2BAeyz11bzwjthNYjnte32aGNMDFZ1lYFVX7k9
-	OcNASm9zYZYGlCvpTXJDPy2ddI8b9Ho6DOoLAyL2RbRXXip85Xfb+8iEnbPHTtcAdgg7jcMT2wbda
-	B3JQcDEGwDXGmPqklR+uWxarU7l4GzBpKvTGEKGvvbB8iv1JmNnPQ3ZykD9hd3cuowpVo/PD/h1Ew
-	J8hfgj4+p5lQ==;
+	To; bh=qoFX0HTbv4dHui7Ei5h9aZ5xkkIj2RVzL7T4XbMZV6U=; b=fpdrtPsqvoj8eQBL4uUI2W
+	WDQbtmaJ0+jkVk9N4nXQo2Qu/pryodmI/Qvfr+0E0dFHfmYqQOUIEPW2+NsMhG4iSRTbLoqPPHRv2
+	ud1c7xKBMQJP5mlF4SoovihC6QCSjWjDjU6+NEdIUFR+jk4ZjtJtrr696dXhto1mVo7fv03bAJr/u
+	ELis5bQOxO/q9DkARP1O2T3e7V3OYQLzkSyJlORBQYzh39yd0pe5lzvBumsxaXmBi5FdGjYqurXA0
+	9Hqt5yXfhWfIH2LGR8EraJogQDcBDWE4/RjE9yyFh9TBgdfleEhGl0DJTl6lJeJfXVVYgkzcTBr1Z
+	pXYMFLRF8RJQ==;
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xibxM-00087D-CQ; Tue, 29 Dec 2026 13:29:56 -0500
+	id 1xibxK-0007qM-5n; Tue, 29 Dec 2026 13:29:54 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibv1-0004Wj-Ae
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:27:33 -0500
+ (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibux-0004VI-Kd
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:27:29 -0500
 Received: from rev.ng ([94.130.142.21])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibux-0008Qr-Tj
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:27:30 -0500
+ (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibut-0007kk-Q0
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:27:27 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rev.ng;
  s=dkim; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
  Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
  List-Post:List-Owner:List-Archive:List-Unsubscribe:List-Unsubscribe-Post:
- List-Help; bh=Xq8GM/5tezgv2Kk9vywn7tD0X7Dbik2mXa6bS+oWHdU=; b=p9wIcp2SKujL0W4
- JqwCSDcO0bkmVkTqtWBwxBKbTzwOXCuNPwLayh4ViCGeHQvs0Y0FllszPDbPsNceH831RIqqCxUbr
- zkLaOFyZXGNlqaFrMso2vdAfH+uIDYuAxx2uIYRT+FAi785HYOqzZ6Rcv5l8Zgvl/NJJsG4TQthjZ
- 2A=;
+ List-Help; bh=qoFX0HTbv4dHui7Ei5h9aZ5xkkIj2RVzL7T4XbMZV6U=; b=AeT8ykCMEJt6wWw
+ GdYQ5Xw5vTkzY5HxqIQci/Hb9OFHleDTG/zXOdj4Y5uqFELRp4CzR/JRxYEIPOEjQ1SdpaZZ+PbnV
+ bNu8/KBxPDHDBYghDeWNbn+6Xd2A1fSOlVInJHBC4aZINRRiq+jMnRjxCj+sg8pQchT3ojKvnlzlS
+ JY=;
 To: qemu-devel@nongnu.org
 Cc: ale@rev.ng, dev@anjo.sh, brian.cain@oss.qualcomm.com,
  philmd@oss.qualcomm.com, pierrick.bouvier@oss.qualcomm.com,
  richard.henderson@linaro.org, Anton Johansson <anjo@rev.ng>
-Subject: [PATCH v3 16/56] helper-to-tcg: PrepareForOptPass,
- fixup inline attributes
-Date: Tue, 29 Dec 2026 19:32:31 +0100
-Message-ID: <20261229183312.27880-17-anjo@rev.ng>
+Subject: [PATCH v3 13/56] helper-to-tcg: PrepareForOptPass,
+ demangle function names
+Date: Tue, 29 Dec 2026 19:32:28 +0100
+Message-ID: <20261229183312.27880-14-anjo@rev.ng>
 In-Reply-To: <20261229183312.27880-1-anjo@rev.ng>
 References: <20261229183312.27880-1-anjo@rev.ng>
 X-Archived-By: <archiver.kernel.org>
@@ -77,48 +77,65 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When producing LLVM IR using clang -O0, a noinline attribute is added.
-Remove this attribute to not inhibit future optimization.  Also try and
-force functions returning struct type to be inlined so they might be
-translated.
+Since input LLVM IR might come from languages which mangle function
+names, e.g. C++, take extra care to demangle all function names and save
+them on the side for future lookup.
 
 Signed-off-by: Anton Johansson <anjo@rev.ng>
 Reviewed-by: Alessandro Di Federico <ale@rev.ng>
 ---
- .../src/PrepareForOptPass/PrepareForOptPass.cpp  | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ .../PrepareForOptPass/PrepareForOptPass.cpp   | 37 +++++++++++++++++++
+ 1 file changed, 37 insertions(+)
 
 diff --git a/subprojects/helper-to-tcg/src/PrepareForOptPass/PrepareForOptPass.cpp b/subprojects/helper-to-tcg/src/PrepareForOptPass/PrepareForOptPass.cpp
-index a9d1394865..005f39096e 100644
+index 05ea11be69..e59a4b8015 100644
 --- a/subprojects/helper-to-tcg/src/PrepareForOptPass/PrepareForOptPass.cpp
 +++ b/subprojects/helper-to-tcg/src/PrepareForOptPass/PrepareForOptPass.cpp
-@@ -32,6 +32,7 @@
- #include <llvm/IR/Instructions.h>
- #include <llvm/IR/Intrinsics.h>
- #include <llvm/IR/Module.h>
-+#include <llvm/Transforms/Utils/Local.h>
+@@ -17,9 +17,46 @@
  
+ #include "PrepareForOptPass.hpp"
+ 
++#include <llvm/ADT/StringRef.h>
++#include <llvm/ADT/StringSet.h>
++#include <llvm/Demangle/Demangle.h>
++
  using namespace llvm;
  
-@@ -194,5 +195,20 @@ PreservedAnalyses PrepareForOptPass::run(Module &M,
-     auto &Annotations = MAM.getResult<MapAnnotationAnalysis>(M).Annotations;
-     purgeUnusedFunctions(M, Annotations);
-     replaceRetaddrWithUndef(M);
-+    // Remove noinline function attributes automatically added by -O0, add
-+    // alwaysinline attribute to functions with a struct return value as these
-+    // can not be translated to TCG and we rely on inlining to hopefully get
-+    // rid of them.  Structs could ideally be translated to either tinycode
-+    // vectors or as "return-value arguments", but these don't mesh well with
-+    // already existing helper prototypes.
++static void demangleFunctionNames(Module &M) {
++    ItaniumPartialDemangler Demangler;
++    StringSet DemangledNames;
 +    for (Function &F : M) {
-+        if (F.hasFnAttribute(Attribute::AttrKind::NoInline)) {
-+            F.removeFnAttr(Attribute::AttrKind::NoInline);
++        if (Demangler.partialDemangle(F.getName().str().c_str())) {
++            // partialDemangle() returns true on failure,
++            // name not mangled so skip.
++            continue;
 +        }
-+        if (F.getReturnType()->isStructTy()) {
-+            F.addFnAttr(Attribute::AttrKind::AlwaysInline);
-+        }
-+    }
 +
++        char *BaseName = Demangler.getFunctionBaseName(nullptr, nullptr);
++        if (!BaseName) {
++            continue;
++        }
++
++        // If another function had the same basename we just accept and
++        // use the mangled name.
++        if (DemangledNames.contains(BaseName)) {
++            free(BaseName);
++            continue;
++        }
++        DemangledNames.insert(BaseName);
++
++        // Overwrite function name by its base name, this gives us better
++        // naming in generated code without having to carry around a separate
++        // Function -> StringRef mapping for names.
++        F.setName(BaseName);
++
++        free(BaseName);
++    }
++}
++
+ PreservedAnalyses PrepareForOptPass::run(Module &M,
+                                          ModuleAnalysisManager &MAM) {
++    demangleFunctionNames(M);
      return PreservedAnalyses::none();
  }
 -- 
