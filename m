@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 847D3606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:13:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ADCE606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:13:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=CLyVnJOm
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=LX+Xz2AQ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYrn-0004WP-KB; Tue, 29 Dec 2026 10:11:59 -0500
+	id 1xiYrt-0004sy-UV; Tue, 29 Dec 2026 10:12:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYqY-0003eQ-ED
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:10:46 -0500
-Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYrd-000428-W4
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:11:54 -0500
+Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYqV-0006pv-Bp
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:10:40 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYra-0008GC-0v
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:11:49 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798557027; bh=t4D1DPHlUjl1iqqUA0Ci0J2ZL66JOKqTv3Mj91CrCJ4=;
+ t=1798557093; bh=Km9dvr4z3x+yGJ35rXNuXl/Axw2pC5PWB6mCRJKX37A=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=CLyVnJOm/xh0RDg8lv7sik/SEdGi6hhurDaHXwUnNUuMdMz6CQKbHiBXU2kVhyZlH
- yrlA/GG+ubqqQzXZ9Q/NrSxKxEcsRjVgpnZOlkb4dYRLu0GmO3cM1WLT4rPICyI5oE
- Vm+fCbHeoU5j1rOJdeIFnUAg7EKvrYpXqfSWkwVQ=
-Received: by be1-1.in.mailobj.net [192.168.91.11] with ESMTP
+ b=LX+Xz2AQpleWWkeu931SGdrl2+Lmzg+pQSffLgvdTZmnsRQZs23dDPBZJQ5afPU1j
+ t+CciKA3nENj+SAztqEf98G9m8+kJqAn2Ks6pa807hbcMnRvAinQxyq3bnEXAhpSvS
+ uMk1MkUW6aYKVHrSNEawojpJlfUqXwq7R4Y5SIkw=
+Received: by be1-5.in.mailobj.net [192.168.91.15] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:10:26 +0100 (CET)
-X-EA-Auth: wAwce6r/oaDp0iJoF5o5yFJ63J3p+di9aPXVGgESiJs+i8usECPinASdDAUi2UumISGZbDGEEJJi15ANhv0wV3YefmXcY5cg
+ Tue, 29 Dec 2026 16:11:33 +0100 (CET)
+X-EA-Auth: +Rd452WhSCUecsV9wS/ExntRRKywZIkFfzP03gtuQhVP+C/ZAtP2Dj6HwfG/kbXRkG5JO7TR/QbWuTj3/i6jKacHACm3d6es
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 079/159] hw/scsi/lsi53c895a: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:54:10 +0100
-Message-ID: <20261229145532.53540-80-philmd@mailo.com>
+Subject: [PULL 085/159] hw/sd/allwinner-sdhost: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:54:16 +0100
+Message-ID: <20261229145532.53540-86-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -40,7 +40,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.11; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.12; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -70,59 +70,45 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 Replace the deprecated device_class_set_legacy_reset() with the
-three-phase ResettableClass interface by setting phases.hold directly,
-as TYPE_PCI_DEVICE does not implement a parent reset method.
+Resettable interface by implementing the hold phase in
+allwinner_sdhost_reset_hold().
 
-Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261130-scsi-resettable-v1-4-5ad16e5754e5@gmail.com>
+Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+Message-ID: <20261130-sd-resettable-v2-1-865a72f1ec6f@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/scsi/lsi53c895a.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ hw/sd/allwinner-sdhost.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/hw/scsi/lsi53c895a.c b/hw/scsi/lsi53c895a.c
-index 2a7c6e9c8dc9..c0b4fe176c06 100644
---- a/hw/scsi/lsi53c895a.c
-+++ b/hw/scsi/lsi53c895a.c
-@@ -16,6 +16,7 @@
- #include "qemu/osdep.h"
- 
- #include "hw/core/irq.h"
-+#include "hw/core/resettable.h"
- #include "hw/pci/pci_device.h"
- #include "hw/scsi/scsi.h"
- #include "lsi_scsi.h"
-@@ -2136,9 +2137,9 @@ static const MemoryRegionOps lsi_io_ops = {
-     },
- };
- 
--static void lsi_scsi_reset(DeviceState *dev)
-+static void lsi_scsi_reset_hold(Object *obj, ResetType type)
- {
--    LSIState *s = LSI53C895A(dev);
-+    LSIState *s = LSI53C895A(obj);
- 
-     lsi_soft_reset(s);
+diff --git a/hw/sd/allwinner-sdhost.c b/hw/sd/allwinner-sdhost.c
+index 87bb7df90354..2becd0832360 100644
+--- a/hw/sd/allwinner-sdhost.c
++++ b/hw/sd/allwinner-sdhost.c
+@@ -835,9 +835,9 @@ static void allwinner_sdhost_realize(DeviceState *dev, Error **errp)
+     address_space_init(&s->dma_as, s->dma_mr, "sdhost-dma");
  }
-@@ -2325,6 +2326,7 @@ static void lsi_class_init(ObjectClass *klass, const void *data)
+ 
+-static void allwinner_sdhost_reset(DeviceState *dev)
++static void allwinner_sdhost_reset_hold(Object *obj, ResetType type)
+ {
+-    AwSdHostState *s = AW_SDHOST(dev);
++    AwSdHostState *s = AW_SDHOST(obj);
+     AwSdHostClass *sc = AW_SDHOST_GET_CLASS(s);
+ 
+     s->global_ctl = REG_SD_GCTL_RST;
+@@ -896,8 +896,9 @@ static void allwinner_sdhost_bus_class_init(ObjectClass *klass,
+ static void allwinner_sdhost_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
-     PCIDeviceClass *k = PCI_DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     k->realize = lsi_scsi_realize;
-     k->exit = lsi_scsi_exit;
-@@ -2332,7 +2334,7 @@ static void lsi_class_init(ObjectClass *klass, const void *data)
-     k->device_id = PCI_DEVICE_ID_LSI_53C895A;
-     k->class_id = PCI_CLASS_STORAGE_SCSI;
-     k->subsystem_id = 0x1000;
--    device_class_set_legacy_reset(dc, lsi_scsi_reset);
-+    rc->phases.hold = lsi_scsi_reset_hold;
-     dc->vmsd = &vmstate_lsi_scsi;
-     set_bit(DEVICE_CATEGORY_STORAGE, dc->categories);
- }
+-    device_class_set_legacy_reset(dc, allwinner_sdhost_reset);
++    rc->phases.hold = allwinner_sdhost_reset_hold;
+     dc->vmsd = &vmstate_allwinner_sdhost;
+     dc->realize = allwinner_sdhost_realize;
+     device_class_set_props(dc, allwinner_sdhost_properties);
 -- 
 2.55.0
 
