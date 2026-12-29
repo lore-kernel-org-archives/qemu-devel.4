@@ -1,49 +1,48 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30EB8606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 18:33:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BDAE606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 18:34:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=oSg9MRV1;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rev.ng header.i=@rev.ng header.a=rsa-sha256 header.s=dkim header.b=CcxL4JbO
+	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=q15RV/G+;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rev.ng header.i=@rev.ng header.a=rsa-sha256 header.s=dkim header.b=Cv7i8ZfF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
 	 s=lists1p-gnu-org; h=From:MIME-Version:References:In-Reply-To:Date:Subject:
-	To; bh=5KC7NVD4v6OK78y8dMv/GwzghrGyjszireyKaL+pHiA=; b=oSg9MRV1N5b2zYZTXDok9u
-	UTEdEWUTQUAADiJVwK0LC5t7qk58wT/4JWha5g0Wsv+hInCyIUMw46H4HfcU3TzielHH6kHYMInMP
-	ccwRn+YysCwp8xq2hmaWKwRcL5dRiVUV1OVXJ0W+IKtn45wXXyHWFdwh/TPCPCzoS+jZQZItRQvOk
-	LPqdTUK+/Qhi9lymCmsxL7/NGSOJ8PwEWNu3d4XhfipHiRYygDq8uc+o3I/ffDFmEsdw54224+zSX
-	swZWAokLErZMBvXcYN71NLKtEflVApJfKZCUSvfB0//hjh44pzmRE2AqXQSFsnKhvA+HbYE8/DV49
-	d3EINtMAqZBw==;
+	To; bh=jkzzmNjNYKIRJwIPCEovFjEtV78yOciizhcb74Ds6Y0=; b=q15RV/G+0egMJVO0m5ublk
+	nMWSrF38MsvvdGDAkjcLoBAZELH4D53ksbtcLPebzMe1g+55xwh2GtUv6ePUOv0CQN+slU1ys+mix
+	ebbBsEH0/YjAKQFWH+Pd8PzUxd1OEVlUGEV95BEPVa5W9g4db7fan3uXFR5y9Y/VSO8eSc6vNpBUU
+	XaTkrIP4I1BaWhj/rYg2x9lJfRJiFWez3BhJzcRvGLKlf65eWgivvgw42DUoLtF/TBk7QQyh58YmZ
+	PqBr7/xZDvfqpEeyi+CIISD5/0nn5ny5M4nTm/tdlrV7N/fUigXV8eyNM3AA5agzpg6+QiW9rDggS
+	Ac9SUSufmadw==;
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xibzf-0004NA-M2; Tue, 29 Dec 2026 13:32:26 -0500
+	id 1xibyj-0003aC-Qp; Tue, 29 Dec 2026 13:31:23 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibvU-0004mB-RG
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:28:05 -0500
+ (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibvT-0004jh-9U
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:28:04 -0500
 Received: from rev.ng ([94.130.142.21])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibvO-0002q9-Iv
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:28:00 -0500
+ (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibvK-0002ZN-Eu
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:27:57 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rev.ng;
  s=dkim; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
  Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
  List-Post:List-Owner:List-Archive:List-Unsubscribe:List-Unsubscribe-Post:
- List-Help; bh=5KC7NVD4v6OK78y8dMv/GwzghrGyjszireyKaL+pHiA=; b=CcxL4JbOPLg9ipe
- azLhz3MZP1d/oAoxA7mX+ZZg3mYcqd0Cby2F42aMPjd9XlIyjU157Uo+feG1uEEYzjEcjXUlc9kmS
- jS5flb5QKP0VSx3hcZMg59PAnkq46It+nsltRlGjDrA/ntGQzyQodgrR21+oMq1ss8W9nwlr05pYI
- WM=;
+ List-Help; bh=jkzzmNjNYKIRJwIPCEovFjEtV78yOciizhcb74Ds6Y0=; b=Cv7i8ZfF/cpRBVI
+ d9rjfeFV8CI5CQJPW8rS0tld7yeOCYWhFXP+HrHM6IW5AX2j1G+PlU8tEpW+u09BAgw5IRG/VVwZ0
+ LWYs7ctcPgrFx44QXtiQ2XehQjmweBKFptkdFfZCxTcv34Fw7kTn8x83sZpe4yIxB63bjrEpJKqyp
+ bE=;
 To: qemu-devel@nongnu.org
 Cc: ale@rev.ng, dev@anjo.sh, brian.cain@oss.qualcomm.com,
  philmd@oss.qualcomm.com, pierrick.bouvier@oss.qualcomm.com,
  richard.henderson@linaro.org, Anton Johansson <anjo@rev.ng>
-Subject: [PATCH v3 33/56] helper-to-tcg: TcgGenPass,
- introduce Value to TcgV map
-Date: Tue, 29 Dec 2026 19:32:48 +0100
-Message-ID: <20261229183312.27880-34-anjo@rev.ng>
+Subject: [PATCH v3 31/56] helper-to-tcg: TcgGenPass, introduce StringBuilder
+Date: Tue, 29 Dec 2026 19:32:46 +0100
+Message-ID: <20261229183312.27880-32-anjo@rev.ng>
 In-Reply-To: <20261229183312.27880-1-anjo@rev.ng>
 References: <20261229183312.27880-1-anjo@rev.ng>
 X-Archived-By: <archiver.kernel.org>
@@ -77,25 +76,21 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Adds a `TempAllocationData` structure which will be the primary struct
-holding information about mappings between `Value`s and `TcgV`s.
-
-Any identified return value is also stored along with flags for easier
-use by other passes.  All functions which populate `TempAllocationData`
-will be declared in this header.
+Owning string allocator to be used in the backend for bulk string
+lifetime management and ownership.
 
 Signed-off-by: Anton Johansson <anjo@rev.ng>
 ---
- .../src/TcgGenPass/ValueMapping.hpp           | 80 +++++++++++++++++++
- 1 file changed, 80 insertions(+)
- create mode 100644 subprojects/helper-to-tcg/src/TcgGenPass/ValueMapping.hpp
+ .../src/TcgGenPass/StringBuilder.hpp          | 79 +++++++++++++++++++
+ 1 file changed, 79 insertions(+)
+ create mode 100644 subprojects/helper-to-tcg/src/TcgGenPass/StringBuilder.hpp
 
-diff --git a/subprojects/helper-to-tcg/src/TcgGenPass/ValueMapping.hpp b/subprojects/helper-to-tcg/src/TcgGenPass/ValueMapping.hpp
+diff --git a/subprojects/helper-to-tcg/src/TcgGenPass/StringBuilder.hpp b/subprojects/helper-to-tcg/src/TcgGenPass/StringBuilder.hpp
 new file mode 100644
-index 0000000000..efcd6ac864
+index 0000000000..cc44e73cc1
 --- /dev/null
-+++ b/subprojects/helper-to-tcg/src/TcgGenPass/ValueMapping.hpp
-@@ -0,0 +1,80 @@
++++ b/subprojects/helper-to-tcg/src/TcgGenPass/StringBuilder.hpp
+@@ -0,0 +1,79 @@
 +//
 +//  Copyright(c) 2026 rev.ng Labs Srl. All Rights Reserved.
 +//
@@ -115,67 +110,66 @@ index 0000000000..efcd6ac864
 +
 +#pragma once
 +
-+#include "TcgType.hpp"
-+
-+#include <llvm/ADT/SmallSet.h>
++#include <llvm/ADT/SmallString.h>
 +#include <llvm/ADT/StringRef.h>
-+#include <llvm/IR/BasicBlock.h>
-+#include <llvm/IR/Instructions.h>
-+#include <llvm/Support/Error.h>
++#include <llvm/ADT/Twine.h>
++#include <llvm/Support/Allocator.h>
++#include <llvm/Support/FormatVariadic.h>
++#include <llvm/Support/StringSaver.h>
++#include <llvm/Support/raw_ostream.h>
++
++#include <initializer_list>
++#include <string.h> // for memcpy
 +
 +//
-+// Value Mapping
++// StringBuilder
 +//
-+// Data structures and functions needed for mapping various LLVM `Value`s to
-+// `TcgV`s.
++// Provides bulk creation, storage, and lifetime management of strings.
 +//
++class StringBuilder {
++    llvm::BumpPtrAllocator Alloc;
++    llvm::StringSaver Saver{Alloc};
 +
-+namespace llvm {
-+class Function;
-+}
++  public:
++    StringBuilder() = default;
++    StringBuilder(const StringBuilder &) = delete;
++    StringBuilder &operator=(const StringBuilder &) = delete;
 +
-+// Flags reprensting common special cases for function return values, used when
-+// emitted TCG to produce better output.
-+// clang-format off
-+enum TempAllocationFlags {
-+    SkipReturnMov     = 1 << 0,
-+    ReturnsImmediate  = 1 << 1,
-+    ReturnsValue      = 1 << 2,
++    llvm::StringRef save(llvm::StringRef S) { return Saver.save(S); }
++    llvm::StringRef save(const llvm::Twine &T) { return Saver.save(T); }
 +
-+    HasReturn = (ReturnsImmediate | ReturnsValue),
-+};
-+// clang-format on
-+
-+// Main data structure responsible for holding mappings between LLVM `Value`s
-+// and `TcgV`s for a function being translated.
-+struct TempAllocationData {
-+    // Mapping of LLVM Values to the corresponding TcgV
-+    llvm::DenseMap<const llvm::Value *, TcgV> Map;
-+
-+    // Whether or not the final mov in an instruction can safely
-+    // be ignored or not.
-+    uint8_t flags = 0;
-+    TcgV ReturnValue;
-+
-+    bool hasReturnValue() const { return flags & HasReturn; }
-+
-+    TcgV map(const llvm::Value *V, const TcgV &T) {
-+        return Map.try_emplace(V, T).first->second;
++    template <typename... Ts>
++    llvm::StringRef format(const char *Fmt, Ts &&...Vals) {
++        return save(llvm::formatv<Ts...>(Fmt, std::forward<Ts>(Vals)...));
 +    }
++
++    void reset() { Alloc.Reset(); }
 +};
 +
-+// Helper to deal with idiosyncrasies of operands().
-+inline const llvm::iterator_range<llvm::User::const_op_iterator>
-+getOperands(const llvm::Instruction *const I) {
-+    switch (I->getOpcode()) {
-+    case Instruction::GetElementPtr:
-+        return llvm::cast<llvm::GetElementPtrInst>(I)->operands();
-+    case Instruction::Call:
-+        return llvm::cast<llvm::CallInst>(I)->args();
-+    default:
-+        return I->operands();
++//
++// Stream wrapper around a StringBuilder, allowing easy formatting and saving of
++// strings through
++//
++//   StringRef Str = (StringStream(SB) << "uint" << Size << "_t").ref();
++//
++class StringStream : public llvm::raw_ostream {
++    StringBuilder &SB;
++    llvm::SmallString<128> Buf;
++
++    void write_impl(const char *P, size_t N) override { Buf.append(P, P + N); }
++    uint64_t current_pos() const override { return Buf.size(); }
++
++  public:
++    explicit StringStream(StringBuilder &SB)
++        : raw_ostream(/*unbuffered=*/true), SB(SB) {}
++
++    template <typename T> StringStream &operator<<(T &&V) {
++        static_cast<llvm::raw_ostream &>(*this) << std::forward<T>(V);
++        return *this;
 +    }
-+}
++
++    llvm::StringRef ref() { return SB.save(Buf.str()); }
++};
 -- 
 2.52.0
 
