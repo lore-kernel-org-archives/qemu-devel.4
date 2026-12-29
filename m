@@ -1,39 +1,39 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7313606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 22:16:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81445606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 22:17:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=nurXx9gd
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=Fz9qCjBS
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xifUQ-0001Wc-BA; Tue, 29 Dec 2026 17:16:18 -0500
+	id 1xifV9-0002my-W7; Tue, 29 Dec 2026 17:17:04 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifUN-0001TZ-Jl
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:16:15 -0500
-Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifUq-0002Ig-9w
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:16:49 -0500
+Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifUL-0002tz-QL
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:16:15 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifUk-0003gC-JY
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:16:43 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798582571; bh=wtJLzTBOYHvMZ3I5lJC5bYHLG6ViJthIABIrSwIXykY=;
+ t=1798582593; bh=2hm/Isc0yzXKYoNH29Tb3rF9WzbtKxp4sTTg+B/FV2M=;
  h=X-EA-Auth:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=nurXx9gdRUbB/AeBuZpOOwWOKZC1lj6wbexgyfcCiVBxqOakXABZfMaCUFxwjaVwS
- FQirqucsL7On9GFYG5BvrnusW/xKhoVZlbLGBafgo2sWIMKKk5RxyLd8TBDSompAJs
- kv0OM8wnO6Tr9fmGEMsGdiSw3kEhXbJYEZzEy3Wk=
-Received: by be1-7.in.mailobj.net [192.168.91.17] with ESMTP
+ b=Fz9qCjBSjNupmbbQyAhjeEIwrvttnWVeC51cVn6TN32hO31STgvTljZ2A3TuEzln+
+ Gnjdk1eQ4foMj/zpU1aO4JIbbLxkxkI+zAro2GWxwUHdt++n92/GJ1EFrDY83W2UNg
+ isbTcW0FHXZWARHGdSFT0RggHvNAT0wLxEMqd/84=
+Received: by be1-2.in.mailobj.net [192.168.91.12] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 23:16:11 +0100 (CET)
-X-EA-Auth: Q1/qWP7ElcqjtZwXFNCq31PopMFNSbX0auRpOOvIcD8gXWJWkmRX3K0HMLMQ+S+A5j3iWwTVe+1hwGk0QeoSIIpS5/5d/cuB
+ Tue, 29 Dec 2026 23:16:33 +0100 (CET)
+X-EA-Auth: keQWqYmlgxjhj9Jqgi0UR7RPqcj7+zRaVtTC97kcejUL2xBXuChsTyTouMyc+BabzJtvM2SaozIvudiHgwJzPs57MXlH9Z3a
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: 
 Cc: qemu-devel@nongnu.org
-Subject: [PULL 136/159] hw/dma/i8257: Factor i8257_dma_rw() out
-Date: Tue, 29 Dec 2026 23:15:00 +0100
-Message-ID: <20261229221505.12870-7-philmd@mailo.com>
+Subject: [PULL 138/159] hw/dma/i8257: Use own AddressSpace for DMA
+Date: Tue, 29 Dec 2026 23:15:02 +0100
+Message-ID: <20261229221505.12870-9-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -41,7 +41,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.11; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -68,119 +68,91 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 
-Move the memory accesses of both address modes into a helper,
-to prepare fixing decrement mode. No functional change.
+physical_memory_read() and physical_memory_write() access the
+global address_space_memory. Use a private address space rooted
+at system memory instead, to later make that root configurable.
+No functional change.
 
+Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+[PMD: Rebased, reworded, use address_space_rw() in i8257_dma_rw()]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Message-ID: <20261216153336.84683-3-philmd@oss.qualcomm.com>
+Message-Id: <20261216153336.84683-5-philmd@oss.qualcomm.com>
 ---
- hw/dma/i8257.c | 66 +++++++++++++++++++++++++++++---------------------
- 1 file changed, 38 insertions(+), 28 deletions(-)
+ include/hw/dma/i8257.h |  1 +
+ hw/dma/i8257.c         | 18 ++++++++++++------
+ 2 files changed, 13 insertions(+), 6 deletions(-)
 
+diff --git a/include/hw/dma/i8257.h b/include/hw/dma/i8257.h
+index 33b6286d5a4d..325aea3d0d90 100644
+--- a/include/hw/dma/i8257.h
++++ b/include/hw/dma/i8257.h
+@@ -36,6 +36,7 @@ struct I8257State {
+     uint8_t flip_flop;
+     I8257Regs regs[4];
+     MemoryRegion channel_io;
++    AddressSpace dma_as;
+     MemoryRegion cont_io;
+ 
+     QEMUBH *dma_bh;
 diff --git a/hw/dma/i8257.c b/hw/dma/i8257.c
-index d9ee8060b904..c4feee4d39bf 100644
+index 29e7e93c4e77..9e82bc920950 100644
 --- a/hw/dma/i8257.c
 +++ b/hw/dma/i8257.c
-@@ -415,12 +415,47 @@ static hwaddr i8257_dma_addr(I8257State *d, I8257Regs *r, int pos)
-     return addr + pos;
- }
+@@ -28,7 +28,7 @@
+ #include "migration/vmstate.h"
+ #include "hw/dma/i8257.h"
+ #include "exec/cpu-common.h"
+-#include "system/physmem.h"
++#include "system/address-spaces.h"
+ #include "qapi/error.h"
+ #include "qemu/main-loop.h"
+ #include "qemu/module.h"
+@@ -425,6 +425,7 @@ static hwaddr i8257_dma_addr(I8257State *d, I8257Regs *r, int pos)
+ static void i8257_dma_rw(I8257State *d, I8257Regs *r,
+                          uint8_t *buf, int pos, int len, bool is_write)
+ {
++    const MemTxAttrs attrs = MEMTXATTRS_UNSPECIFIED;
+     int unit = 1 << d->dshift;
  
-+static void i8257_dma_rw(I8257State *d, I8257Regs *r,
-+                         uint8_t *buf, int pos, int len, bool is_write)
-+{
-+    hwaddr addr = i8257_dma_addr(d, r, 0);
-+
-+    if (is_write) {
-+        if (r->mode & 0x20) {
-+            int i;
-+            uint8_t *p = buf;
-+
-+            physical_memory_write(addr - pos - len, buf, len);
-+            /* What about 16bit transfers? */
-+            for (i = 0; i < len; i++) {
-+                uint8_t b = p[len - i - 1];
-+                p[i] = b;
-+            }
-+        } else {
-+            physical_memory_write(addr + pos, buf, len);
-+        }
-+    } else {
-+        if (r->mode & 0x20) {
-+            int i;
-+            uint8_t *p = buf;
-+
-+            physical_memory_read(addr - pos - len, buf, len);
-+            /* What about 16bit transfers? */
-+            for (i = 0; i < len >> 1; i++) {
-+                uint8_t b = p[len - i - 1];
-+                p[i] = b;
-+            }
-+        } else {
-+            physical_memory_read(addr + pos, buf, len);
-+        }
-+    }
+     while (len > 0) {
+@@ -435,11 +436,7 @@ static void i8257_dma_rw(I8257State *d, I8257Regs *r,
+             n = MIN(n, unit - (pos & (unit - 1)));
+         }
+ 
+-        if (is_write) {
+-            physical_memory_write(addr, buf, n);
+-        } else {
+-            physical_memory_read(addr, buf, n);
+-        }
++        address_space_rw(&d->dma_as, addr, attrs, buf, n, is_write);
+ 
+         buf += n;
+         pos += n;
+@@ -619,6 +616,14 @@ static void i8257_realize(DeviceState *dev, Error **errp)
+     }
+ 
+     d->dma_bh = qemu_bh_new(i8257_dma_run, d);
++    address_space_init(&d->dma_as, get_system_memory(), "i8257");
 +}
 +
- static int i8257_dma_read_memory(IsaDma *obj, int nchan, void *buf, int pos,
-                                  int len)
- {
-     I8257State *d = I8257(obj);
-     I8257Regs *r = &d->regs[nchan & 3];
--    hwaddr addr = i8257_dma_addr(d, r, 0);
- 
-     if (i8257_is_verify_transfer(r)) {
-         /*
-@@ -439,19 +474,7 @@ static int i8257_dma_read_memory(IsaDma *obj, int nchan, void *buf, int pos,
-         return len;
-     }
- 
--    if (r->mode & 0x20) {
--        int i;
--        uint8_t *p = buf;
--
--        physical_memory_read(addr - pos - len, buf, len);
--        /* What about 16bit transfers? */
--        for (i = 0; i < len >> 1; i++) {
--            uint8_t b = p[len - i - 1];
--            p[i] = b;
--        }
--    }
--    else
--        physical_memory_read(addr + pos, buf, len);
-+    i8257_dma_rw(d, r, buf, pos, len, false);
- 
-     return len;
++static void i8257_unrealize(DeviceState *dev)
++{
++    I8257State *d = I8257(dev);
++
++    address_space_destroy(&d->dma_as);
  }
-@@ -461,25 +484,12 @@ static int i8257_dma_write_memory(IsaDma *obj, int nchan, void *buf, int pos,
- {
-     I8257State *s = I8257(obj);
-     I8257Regs *r = &s->regs[nchan & 3];
--    hwaddr addr = i8257_dma_addr(s, r, 0);
  
-     if (i8257_is_verify_transfer(r)) {
-         return len;
-     }
+ static const Property i8257_properties[] = {
+@@ -634,6 +639,7 @@ static void i8257_class_init(ObjectClass *klass, const void *data)
+     IsaDmaClass *idc = ISADMA_CLASS(klass);
  
--    if (r->mode & 0x20) {
--        int i;
--        uint8_t *p = buf;
--
--        physical_memory_write(addr - pos - len, buf, len);
--        /* What about 16bit transfers? */
--        for (i = 0; i < len; i++) {
--            uint8_t b = p[len - i - 1];
--            p[i] = b;
--        }
--    }
--    else
--        physical_memory_write(addr + pos, buf, len);
-+    i8257_dma_rw(s, r, buf, pos, len, true);
- 
-     return len;
- }
+     dc->realize = i8257_realize;
++    dc->unrealize = i8257_unrealize;
+     device_class_set_legacy_reset(dc, i8257_reset);
+     dc->vmsd = &vmstate_i8257;
+     device_class_set_props(dc, i8257_properties);
 -- 
 2.55.0
 
