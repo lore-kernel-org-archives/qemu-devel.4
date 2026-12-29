@@ -1,40 +1,39 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78E76606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 22:40:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47146606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 22:41:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=K5yLzULY
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=ocqR6sir
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xifrs-0004ns-9g; Tue, 29 Dec 2026 17:40:32 -0500
+	id 1xifsG-0005iF-P7; Tue, 29 Dec 2026 17:40:58 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifrk-0004k4-4i
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:40:24 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifs6-0005N1-UB
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:40:49 -0500
 Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifrh-000209-5o
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:40:23 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifs3-0006XZ-9t
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:40:46 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798584019; bh=bH35kHJOyGUYxTBloBDM/+Yn1Ngxw92lfIK0svFmcS4=;
+ t=1798584041; bh=c61+H21LSGV3Sy7jd5/xAYU3Q8ueeQIXrWu3DRSa4+s=;
  h=X-EA-Auth:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=K5yLzULYdgTYWjMDe9TXynTijHANdbkQ4/hc6JxRkaNKesOnRqrHsM4OsD1eRAsbU
- UvaCbmb6hbgLGjeOPmNMB/nGoNGofEMadKXfg0bMsp6J0RGixprIZTz8KjfzBeGTGM
- glL9MH+BH9e7LrQj87Rddi9gscb52pSHF5H1E0Ew=
-Received: by be1-7.in.mailobj.net [192.168.91.17] with ESMTP
+ b=ocqR6sirUFSmlaWmlVgvKwIcBvncFJMba59fdAkTkzeBANf0r+xuClzBdcXHM4YN4
+ 314muAZUQfPIE365Sa8ZRymI6s0nW//NpE4jaMxgzPL5gzC7yICTR9RqoIbNNIbZyE
+ LVIwobrR/kbvyO4pB/w0MTe51lcotEL+z4krgsIc=
+Received: by be1-5.in.mailobj.net [192.168.91.15] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 23:40:19 +0100 (CET)
-X-EA-Auth: re+yXw13QdpWBMyvuUDFVAu/7PyA5dhYBR5rs8oLXz3iCg6leUqFJyGZlgawxXGRaHa2/6oMUic9Yrs/KSnv9V7dxSzfBAcs
+ Tue, 29 Dec 2026 23:40:41 +0100 (CET)
+X-EA-Auth: Wmjf1SFambBWC6QgT3UCWbk9fRDbIyPiC7ctFA/8Gzdp6Zw+2fVAPWsK6VofZ1wwCtIWN5lBe2Ik9Ao0TuTIwCoQFIwmhQLz
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: 
 Cc: qemu-devel@nongnu.org
-Subject: [PULL 143/159] hw/dma/rc4030: rename the rc4030_dma typedef to
- Rc4030Dma
-Date: Tue, 29 Dec 2026 23:39:36 +0100
-Message-ID: <20261229223945.22596-4-philmd@mailo.com>
+Subject: [PULL 145/159] hw/dma/soc_dma: use own AddressSpace for DMA
+Date: Tue, 29 Dec 2026 23:39:38 +0100
+Message-ID: <20261229223945.22596-6-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -71,92 +70,157 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 
-Mostly a patch to satisfy checkpatch which is not happy to see
-rc4030_dma ** in next commit. Rename this typedef using the existing
-CamelCase convention.
+Replace global address_space_memory with a private address space,
+created from memory region passed in parameter, from omap_dma, which
+originally comes from hw/arm/omap1.c.
+
+Since none of the devices involved are qdev (no realize/unrealize step),
+we never free this address space since there is no deinit step
+implemented.
 
 Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Message-ID: <20261216231232.85017-14-pierrick.bouvier@oss.qualcomm.com>
+Message-ID: <20261216231232.85017-16-pierrick.bouvier@oss.qualcomm.com>
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- include/hw/mips/mips.h |  4 ++--
- hw/dma/rc4030.c        | 12 ++++++------
- hw/mips/jazz.c         |  2 +-
- 3 files changed, 9 insertions(+), 9 deletions(-)
+ include/hw/dma/soc_dma.h |  4 +++-
+ hw/dma/omap_dma.c        | 17 ++++++++++-------
+ hw/dma/soc_dma.c         | 14 ++++++++------
+ 3 files changed, 21 insertions(+), 14 deletions(-)
 
-diff --git a/include/hw/mips/mips.h b/include/hw/mips/mips.h
-index 1f3672ba5f54..6b6ad8fb9b00 100644
---- a/include/hw/mips/mips.h
-+++ b/include/hw/mips/mips.h
-@@ -13,10 +13,10 @@
- PCIBus *bonito_init(qemu_irq *pic);
+diff --git a/include/hw/dma/soc_dma.h b/include/hw/dma/soc_dma.h
+index fdae7a29c2e0..dcb9b5c23af2 100644
+--- a/include/hw/dma/soc_dma.h
++++ b/include/hw/dma/soc_dma.h
+@@ -22,6 +22,7 @@
+ #define HW_SOC_DMA_H
  
- /* rc4030.c */
--typedef struct rc4030DMAState *rc4030_dma;
-+typedef struct rc4030DMAState *Rc4030Dma;
- void rc4030_dma_read(void *dma, uint8_t *buf, int len);
- void rc4030_dma_write(void *dma, uint8_t *buf, int len);
+ #include "exec/hwaddr.h"
++#include "system/memory.h"
  
--DeviceState *rc4030_init(rc4030_dma **dmas, IOMMUMemoryRegion **dma_mr);
-+DeviceState *rc4030_init(Rc4030Dma **dmas, IOMMUMemoryRegion **dma_mr);
+ struct soc_dma_s;
+ struct soc_dma_ch_s;
+@@ -72,6 +73,7 @@ struct soc_dma_s {
+     soc_dma_transfer_t setup_fn;
+     /* Set by soc_dma_init() for use by the DMA module.  */
+     struct soc_dma_ch_s *ch;
++    AddressSpace as;
+ };
  
- #endif
-diff --git a/hw/dma/rc4030.c b/hw/dma/rc4030.c
-index 3808b7e005c5..a82a269e33b6 100644
---- a/hw/dma/rc4030.c
-+++ b/hw/dma/rc4030.c
-@@ -633,23 +633,23 @@ struct rc4030DMAState {
+ /* Call to activate or stop a DMA channel.  */
+@@ -87,7 +89,7 @@ void soc_dma_ch_update(struct soc_dma_ch_s *ch);
  
- void rc4030_dma_read(void *dma, uint8_t *buf, int len)
- {
--    rc4030_dma s = dma;
-+    Rc4030Dma s = dma;
-     rc4030_do_dma(s->opaque, s->n, buf, len, false);
+ /* The SoC should call this when the DMA module is being reset.  */
+ void soc_dma_reset(struct soc_dma_s *s);
+-struct soc_dma_s *soc_dma_init(int n);
++struct soc_dma_s *soc_dma_init(int n, MemoryRegion *memory);
+ 
+ void soc_dma_port_add_mem(struct soc_dma_s *dma,
+                           hwaddr virt_base, size_t size);
+diff --git a/hw/dma/omap_dma.c b/hw/dma/omap_dma.c
+index 16575e73b78a..e157772fe878 100644
+--- a/hw/dma/omap_dma.c
++++ b/hw/dma/omap_dma.c
+@@ -23,7 +23,6 @@
+ #include "hw/arm/omap.h"
+ #include "hw/core/irq.h"
+ #include "hw/dma/soc_dma.h"
+-#include "system/physmem.h"
+ 
+ struct omap_dma_channel_s {
+     /* transfer data */
+@@ -347,13 +346,17 @@ static void omap_dma_transfer_generic(struct soc_dma_ch_s *dma)
+     do {
+         /* Transfer a single element */
+         /* FIXME: check the endianness */
+-        if (!ch->constant_fill)
+-            physical_memory_read(a->src, value, ch->data_type);
+-        else
++        if (!ch->constant_fill) {
++            address_space_read(&dma->dma->as, a->src, MEMTXATTRS_UNSPECIFIED,
++                               value, ch->data_type);
++        } else {
+             *(uint32_t *) value = ch->color;
++        }
+ 
+-        if (!ch->transparent_copy || *(uint32_t *) value != ch->color)
+-            physical_memory_write(a->dest, value, ch->data_type);
++        if (!ch->transparent_copy || *(uint32_t *) value != ch->color) {
++            address_space_write(&dma->dma->as, a->dest, MEMTXATTRS_UNSPECIFIED,
++                                value, ch->data_type);
++        }
+ 
+         a->src += a->elem_delta[0];
+         a->dest += a->elem_delta[1];
+@@ -1110,7 +1113,7 @@ struct soc_dma_s *omap_dma_init(hwaddr base, qemu_irq *irqs,
+     s->lcd_ch.mpu = mpu;
+     s->chans = 9;
+ 
+-    s->dma = soc_dma_init(9);
++    s->dma = soc_dma_init(9, sysmem);
+     s->dma->freq = omap_clk_getrate(clk);
+     s->dma->transfer_fn = omap_dma_transfer_generic;
+     s->dma->setup_fn = omap_dma_transfer_setup;
+diff --git a/hw/dma/soc_dma.c b/hw/dma/soc_dma.c
+index 4feb22e6ea33..54aaba30b902 100644
+--- a/hw/dma/soc_dma.c
++++ b/hw/dma/soc_dma.c
+@@ -21,7 +21,6 @@
+ #include "qemu/error-report.h"
+ #include "qemu/timer.h"
+ #include "qemu/log.h"
+-#include "system/physmem.h"
+ #include "hw/dma/soc_dma.h"
+ 
+ static void transfer_mem2mem(struct soc_dma_ch_s *ch)
+@@ -43,7 +42,8 @@ static void transfer_mem2mem(struct soc_dma_ch_s *ch)
+     void *srcmem, *dstmem;
+     hwaddr xferlen = 0;
+ 
+-    srcmem = physical_memory_map(srcaddr, &srclen, false);
++    srcmem = address_space_map(&ch->dma->as, srcaddr, &srclen, false,
++                               MEMTXATTRS_UNSPECIFIED);
+     if (!srcmem) {
+         qemu_log_mask(LOG_GUEST_ERROR,
+                       "soc_dma mem2mem transfer: could not map source; "
+@@ -51,7 +51,8 @@ static void transfer_mem2mem(struct soc_dma_ch_s *ch)
+         return;
+     }
+ 
+-    dstmem = physical_memory_map(dstaddr, &dstlen, true);
++    dstmem = address_space_map(&ch->dma->as, dstaddr, &dstlen, true,
++                               MEMTXATTRS_UNSPECIFIED);
+     if (!dstmem) {
+         qemu_log_mask(LOG_GUEST_ERROR,
+                       "soc_dma mem2mem transfer: could not map destination; "
+@@ -69,9 +70,9 @@ static void transfer_mem2mem(struct soc_dma_ch_s *ch)
+ 
+     memmove(dstmem, srcmem, xferlen);
+ 
+-    physical_memory_unmap(dstmem, dstlen, true, xferlen);
++    address_space_unmap(&ch->dma->as, dstmem, dstlen, true, xferlen);
+ unmap_src:
+-    physical_memory_unmap(srcmem, srclen, false, xferlen);
++    address_space_unmap(&ch->dma->as, srcmem, srclen, false, xferlen);
  }
  
- void rc4030_dma_write(void *dma, uint8_t *buf, int len)
- {
--    rc4030_dma s = dma;
-+    Rc4030Dma s = dma;
-     rc4030_do_dma(s->opaque, s->n, buf, len, true);
+ struct dma_s {
+@@ -222,13 +223,14 @@ void soc_dma_reset(struct soc_dma_s *soc)
  }
  
--static rc4030_dma *rc4030_allocate_dmas(void *opaque, int n)
-+static Rc4030Dma *rc4030_allocate_dmas(void *opaque, int n)
+ /* TODO: take a functional-clock argument */
+-struct soc_dma_s *soc_dma_init(int n)
++struct soc_dma_s *soc_dma_init(int n, MemoryRegion *memory)
  {
--    rc4030_dma *s;
-+    Rc4030Dma *s;
-     struct rc4030DMAState *p;
      int i;
+     struct dma_s *s = g_malloc0(sizeof(*s) + n * sizeof(*s->ch));
  
--    s = g_new0(rc4030_dma, n);
-+    s = g_new0(Rc4030Dma, n);
-     p = g_new0(struct rc4030DMAState, n);
-     for (i = 0; i < n; i++) {
-         p->opaque = opaque;
-@@ -746,7 +746,7 @@ static void rc4030_register_types(void)
- 
- type_init(rc4030_register_types)
- 
--DeviceState *rc4030_init(rc4030_dma **dmas, IOMMUMemoryRegion **dma_mr)
-+DeviceState *rc4030_init(Rc4030Dma **dmas, IOMMUMemoryRegion **dma_mr)
- {
-     DeviceState *dev;
- 
-diff --git a/hw/mips/jazz.c b/hw/mips/jazz.c
-index ea9fa4567f6f..bde5865875c1 100644
---- a/hw/mips/jazz.c
-+++ b/hw/mips/jazz.c
-@@ -172,7 +172,7 @@ static void mips_jazz_init(MachineState *machine,
-     MIPSCPUClass *mcc;
-     CPUMIPSState *env;
-     qemu_irq *i8259;
--    rc4030_dma *dmas;
-+    Rc4030Dma *dmas;
-     IOMMUMemoryRegion *rc4030_dma_mr;
-     MemoryRegion *isa_mem = g_new(MemoryRegion, 1);
-     MemoryRegion *isa_io = g_new(MemoryRegion, 1);
+     s->chnum = n;
+     s->soc.ch = s->ch;
++    address_space_init(&s->soc.as, memory, "soc-dma");
+     for (i = 0; i < n; i ++) {
+         s->ch[i].dma = &s->soc;
+         s->ch[i].num = i;
 -- 
 2.55.0
 
