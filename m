@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5AD0606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:04:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDC9E606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:04:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=U3cwjJ7O
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=cR9ogi4L
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYjy-0001k5-Ep; Tue, 29 Dec 2026 10:04:01 -0500
+	id 1xiYk7-0001sc-Ir; Tue, 29 Dec 2026 10:04:09 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYjU-0001Mh-8X
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:03:25 -0500
-Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYje-0001e1-Nk
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:03:36 -0500
+Received: from msg-4.mailo.com ([213.182.54.15] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYjS-0006Zh-Iy
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:03:23 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYjd-0006aP-7I
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:03:34 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798556601; bh=RU6pJ3nfjqtAZIRE4QPzPJux67ZaAbQOrXb4a6kRWh4=;
+ t=1798556612; bh=kfLp+GSAt7CJK9FKaEK3QVVXyNe5o/T63CWRokBlvBQ=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=U3cwjJ7O7QH9Qjjp9NwWf1bnuMxzhPlb5OOA/3hvsrjC93WAY4ylO7up92NLRUauk
- bVESfvgxeBCdxo/xBmgOj7EzUsEE+3Y75Mr5xmg1B4NP3bmfoUBzDQISkGenVkgs9g
- 0NZFrS59vsGymPQ8Nd4po1v22k5WTlDuCXyNYhQU=
-Received: by be1-4.in.mailobj.net [192.168.91.14] with ESMTP
+ b=cR9ogi4LUfBpeux91b2H/DY5VkNc5OaLVKck1QdJKcSq6Yau/UGBMsejtI5txK9ym
+ /O/rj5IH5n7stP36XOBqWhHCg7hCGDA+/zEnt8KTtNzqobH1bo9H7gnK3uxpwyyDx7
+ gjn/Fx/2PJIDtSZS+MISDD3lVr08FGA7LJNbhx8I=
+Received: by be1-3.in.mailobj.net [192.168.91.13] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:03:21 +0100 (CET)
-X-EA-Auth: x7iSRciO8A6SKKcKNf/tMcboWPuek5lTJGL+FDVeRm0FYasiruIlUKSg00emQvl9YziPuyTaXVZdsC2NFuwAwSjNLjo24HGt
+ Tue, 29 Dec 2026 16:03:32 +0100 (CET)
+X-EA-Auth: +14JMLNCsj/pJCWIny5OXPyHys8Ov+03RuMjknXLR+t0kqPFzjm3Fb6AQX3VWkT4CRJ6SjHPzeq7vkC+KAaUD0mD18wdXISB
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 042/159] hw/ide/sii3112: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:53:33 +0100
-Message-ID: <20261229145532.53540-43-philmd@mailo.com>
+Subject: [PULL 043/159] hw/ide/via: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:53:34 +0100
+Message-ID: <20261229145532.53540-44-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -40,7 +40,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.15; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -71,42 +71,44 @@ From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 Replace the transitional device_class_set_legacy_reset() wrapper with
 the ResettableClass interface by implementing the hold phase in
-sii3112_reset_hold().
+via_ide_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261130-ide-resettable-v1-8-b4601db78a8d@gmail.com>
+Message-ID: <20261130-ide-resettable-v1-9-b4601db78a8d@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/ide/sii3112.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ hw/ide/via.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/hw/ide/sii3112.c b/hw/ide/sii3112.c
-index 03313eb2711b..2e5a9d1c12b5 100644
---- a/hw/ide/sii3112.c
-+++ b/hw/ide/sii3112.c
-@@ -236,9 +236,9 @@ static void sii3112_set_irq(void *opaque, int channel, int level)
-     sii3112_update_irq(s);
+diff --git a/hw/ide/via.c b/hw/ide/via.c
+index 6c0610ff4167..2b2cfbd6d990 100644
+--- a/hw/ide/via.c
++++ b/hw/ide/via.c
+@@ -119,10 +119,10 @@ static void via_ide_set_irq(void *opaque, int n, int level)
+     qemu_set_irq(s->isa_irq[n], level);
  }
  
--static void sii3112_reset(DeviceState *dev)
-+static void sii3112_reset_hold(Object *obj, ResetType type)
+-static void via_ide_reset(DeviceState *dev)
++static void via_ide_reset_hold(Object *obj, ResetType type)
  {
--    SiI3112PCIState *s = SII3112_PCI(dev);
-+    SiI3112PCIState *s = SII3112_PCI(obj);
+-    PCIIDEState *d = PCI_IDE(dev);
+-    PCIDevice *pd = PCI_DEVICE(dev);
++    PCIIDEState *d = PCI_IDE(obj);
++    PCIDevice *pd = PCI_DEVICE(obj);
+     uint8_t *pci_conf = pd->config;
      int i;
  
-     for (i = 0; i < 2; i++) {
-@@ -300,7 +300,7 @@ static void sii3112_pci_class_init(ObjectClass *klass, const void *data)
-     pd->class_id = PCI_CLASS_STORAGE_RAID;
-     pd->revision = 1;
-     pd->realize = sii3112_pci_realize;
--    device_class_set_legacy_reset(dc, sii3112_reset);
-+    RESETTABLE_CLASS(klass)->phases.hold = sii3112_reset_hold;
-     dc->desc = "SiI3112A SATA controller";
-     set_bit(DEVICE_CATEGORY_STORAGE, dc->categories);
- }
+@@ -250,7 +250,7 @@ static void via_ide_class_init(ObjectClass *klass, const void *data)
+     DeviceClass *dc = DEVICE_CLASS(klass);
+     PCIDeviceClass *k = PCI_DEVICE_CLASS(klass);
+ 
+-    device_class_set_legacy_reset(dc, via_ide_reset);
++    RESETTABLE_CLASS(klass)->phases.hold = via_ide_reset_hold;
+     dc->vmsd = &vmstate_ide_pci;
+     /* Reason: only works as function of VIA southbridge */
+     dc->user_creatable = false;
 -- 
 2.55.0
 
