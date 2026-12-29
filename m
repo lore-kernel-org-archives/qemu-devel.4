@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A489606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:03:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08E63606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:03:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=igDV5BYC
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=dRk0ULHO
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYir-0000XK-El; Tue, 29 Dec 2026 10:02:45 -0500
+	id 1xiYj6-0000lP-Dr; Tue, 29 Dec 2026 10:03:03 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYia-0000IK-Tk
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:02:30 -0500
-Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYil-0000XL-E7
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:02:41 -0500
+Received: from msg-4.mailo.com ([213.182.54.15] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYiZ-000652-BR
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:02:28 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYij-0006X2-V0
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:02:39 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798556545; bh=vuqltkknNm9ncyTO+yI2tCtVMBHD+8JH1e4iZGwa7fc=;
+ t=1798556556; bh=5YpslMN+VmcbB36Txj8VtNie9qdOGqefMd57GV2K514=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=igDV5BYCAltLtz7vmJ1S3kk/qfkFSFRh3Ep6Z1AiS6pK3T2Dv4+WMrDJqjtmh7nvM
- XKXaoDyJtaDTmGzBEvRTIVh0nI0hYgnF0YFDNuUYNoIHbasYrXVM5jYdmzIB4j1GGs
- cJxlaF0h1VQMVYCFxHGQ2CaWbcRr0SrkRpmNZ4gM=
-Received: by be1-7.in.mailobj.net [192.168.91.17] with ESMTP
+ b=dRk0ULHOCHSaSOCdWqpKuWPeHUrxXROSIIrBm8FvdRVlNV6aYLVfrpGVHAu4QWLZ8
+ Y0OEQU++ccshMcSQcbgkecvaZNpB76HG+k0W1KqLC7AMlp6bsxTYK9mbsz+QiWJpPU
+ bQqd/vi0j0u7/pINQ/HLNeV3shgSpfPEq8Qiopo8=
+Received: by be1-3.in.mailobj.net [192.168.91.13] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:02:25 +0100 (CET)
-X-EA-Auth: UqLE2EdqDlvZUyYAtlkFWBthHzxvM/FOHZu2ZYpG0sxwstiUjd41Np/yQTm5AQtx03vg9xJJ2RmCrAQ573cx4GgJVWcD/g/2
+ Tue, 29 Dec 2026 16:02:36 +0100 (CET)
+X-EA-Auth: gQ50B/ekYopd+Dr+H6wIsiqwhd4kWQUMCOxA91Y7gZurCvf3yEFd7zaWNVpC+zNnagt8vczRKANGdp1KXKRbIFGnz4A7Fgwu
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 037/159] hw/ide/ich: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:53:28 +0100
-Message-ID: <20261229145532.53540-38-philmd@mailo.com>
+Subject: [PULL 038/159] hw/ide/isa: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:53:29 +0100
+Message-ID: <20261229145532.53540-39-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -40,7 +40,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.15; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -71,42 +71,42 @@ From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 Replace the transitional device_class_set_legacy_reset() wrapper with
 the ResettableClass interface by implementing the hold phase in
-pci_ich9_reset_hold().
+isa_ide_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261130-ide-resettable-v1-3-b4601db78a8d@gmail.com>
+Message-ID: <20261130-ide-resettable-v1-4-b4601db78a8d@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/ide/ich.c | 6 +++---
+ hw/ide/isa.c | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/hw/ide/ich.c b/hw/ide/ich.c
-index 638dddea6b35..88355aec5b85 100644
---- a/hw/ide/ich.c
-+++ b/hw/ide/ich.c
-@@ -103,9 +103,9 @@ static void pci_ich9_ahci_update_irq(void *opaque, int irq_num, int level)
-     }
- }
+diff --git a/hw/ide/isa.c b/hw/ide/isa.c
+index 30f02867b111..3b97b39ccf8e 100644
+--- a/hw/ide/isa.c
++++ b/hw/ide/isa.c
+@@ -47,9 +47,9 @@ struct ISAIDEState {
+     uint32_t  irqnum;
+ };
  
--static void pci_ich9_reset(DeviceState *dev)
-+static void pci_ich9_reset_hold(Object *obj, ResetType type)
+-static void isa_ide_reset(DeviceState *d)
++static void isa_ide_reset_hold(Object *obj, ResetType type)
  {
--    AHCIPCIState *d = ICH9_AHCI(dev);
-+    AHCIPCIState *d = ICH9_AHCI(obj);
+-    ISAIDEState *s = ISA_IDE(d);
++    ISAIDEState *s = ISA_IDE(obj);
  
-     ahci_reset(&d->ahci);
+     ide_bus_reset(&s->bus, IDE_RESET_HARDWARE);
  }
-@@ -196,7 +196,7 @@ static void ich_ahci_class_init(ObjectClass *klass, const void *data)
-     k->revision = 0x02;
-     k->class_id = PCI_CLASS_STORAGE_SATA;
-     dc->vmsd = &vmstate_ich9_ahci;
--    device_class_set_legacy_reset(dc, pci_ich9_reset);
-+    RESETTABLE_CLASS(klass)->phases.hold = pci_ich9_reset_hold;
+@@ -113,7 +113,7 @@ static void isa_ide_class_initfn(ObjectClass *klass, const void *data)
+ 
+     dc->realize = isa_ide_realizefn;
+     dc->fw_name = "ide";
+-    device_class_set_legacy_reset(dc, isa_ide_reset);
++    RESETTABLE_CLASS(klass)->phases.hold = isa_ide_reset_hold;
+     device_class_set_props(dc, isa_ide_properties);
      set_bit(DEVICE_CATEGORY_STORAGE, dc->categories);
  }
- 
 -- 
 2.55.0
 
