@@ -1,58 +1,58 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25C62606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 12:48:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B29E606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 12:48:50 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiWci-0007fT-BD; Tue, 29 Dec 2026 07:48:16 -0500
+	id 1xiWci-0007fC-9u; Tue, 29 Dec 2026 07:48:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <maobibo@loongson.cn>)
- id 1xiWcf-0007ed-Cz
+ id 1xiWcf-0007ee-Fz
  for qemu-devel@nongnu.org; Tue, 29 Dec 2026 07:48:13 -0500
 Received: from mail.loongson.cn ([114.242.206.163])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <maobibo@loongson.cn>) id 1xiWcc-0006uH-HC
+ (envelope-from <maobibo@loongson.cn>) id 1xiWcb-0006tN-RQ
  for qemu-devel@nongnu.org; Tue, 29 Dec 2026 07:48:13 -0500
 Received: from loongson.cn (unknown [10.40.46.54])
- by gateway (Coremail) with SMTP id _____8Ax29EFrDNrpiUtAA--.15623S3;
- Tue, 29 Dec 2026 20:48:05 +0800 (CST)
+ by gateway (Coremail) with SMTP id _____8DxjdAGrDNrqCUtAA--.27653S3;
+ Tue, 29 Dec 2026 20:48:06 +0800 (CST)
 Received: from fedora.loongson.cn (unknown [127.0.0.1])
- by front1 (Coremail) with SMTP id qMiowJDxbuACrDNr1kMAAA--.1642S4;
- Tue, 29 Dec 2026 20:48:04 +0800 (CST)
+ by front1 (Coremail) with SMTP id qMiowJDxbuACrDNr1kMAAA--.1642S3;
+ Tue, 29 Dec 2026 20:48:03 +0800 (CST)
 From: Bibo Mao <maobibo@loongson.cn>
 To: Song Gao <17746591750@163.com>
 Cc: Xianglai Li <lixianglai@loongson.cn>,
 	qemu-devel@nongnu.org
-Subject: [PATCH 2/2] target/loongarch: Fix pending MSG interrupt check
-Date: Tue, 29 Dec 2026 20:49:45 +0800
-Message-ID: <20261229124945.2999009-3-maobibo@loongson.cn>
+Subject: [PATCH 1/2] target/loongarch: Add MSG interrupt mask support
+Date: Tue, 29 Dec 2026 20:49:44 +0800
+Message-ID: <20261229124945.2999009-2-maobibo@loongson.cn>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261229124945.2999009-1-maobibo@loongson.cn>
 References: <20261229124945.2999009-1-maobibo@loongson.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: qMiowJDxbuACrDNr1kMAAA--.1642S4
+X-CM-TRANSID: qMiowJDxbuACrDNr1kMAAA--.1642S3
 X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
-X-Coremail-Antispam: 1Uk129KBj9xXoW7XrWkCw4rAF15GF4ftryxJFc_yoW3tFXEgF
- 1xZws7Kr48Ww12yw4qv348Ja43Xa48GFsa9a92qr1xJa4UJrs8ArWq9wn3Aw1IqryFqF15
- ZrWIqr1SyF1YkosvyTuYvTs0mTUanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUj1kv1TuYvT
- s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
- cSsGvfJTRUUUb28YFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
- vaj40_Wr0E3s1l1IIY67AEw4v_JrI_Jryl8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
- w2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
- WUJVW8JwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
- 6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
- Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JF0_Jw1lYx0Ex4A2jsIE
- 14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x
- 0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E
- 7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jrv_JF1lIxkGc2Ij64vIr41lIxAIcV
- C0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
- 04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7
- CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07j1LvtUUUUU=
+X-Coremail-Antispam: 1Uk129KBj93XoW7uFy8AFy5CF1DuFy3Ar4DKFX_yoW5JFW7pr
+ W7CryUKr48GrZFyas7Xay5tFnxXrnrKw42van7AryxCay5JrWFqr1rtasFgF4UGa40gFW0
+ v3sYyw1UZa17XabCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
+ sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+ 0xBIdaVrnRJUUUk2b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+ IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+ e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+ 0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
+ xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
+ 1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMcIj6I8E87Iv
+ 67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l42xK82IYc2
+ Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
+ 6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1Y6r17MIIYrxkI7VAKI48JMIIF0x
+ vE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
+ 42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6x
+ kF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxU2nYFDUUUU
 Received-SPF: pass client-ip=114.242.206.163; envelope-from=maobibo@loongson.cn;
  helo=mail.loongson.cn
 X-Spam_score_int: -18
@@ -78,29 +78,72 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-For MSG interrupts, there is no enable bit in CSR_ECFG; instead, bit 14
-of CSR_ESTAT indicates that an MSG interrupt is pending.
+The MSG interrupt status is bit 14 of CSR_ESTAT. Unlike other CPU
+interrupts, the MSG interrupt mask is not bit 14 of CSR_ECFG; instead,
+there is a separate MSG interrupt enable register, CSR_MSGIE.
 
-Here fix the pending interrupt checking.
+CSR_MSGIE is a priority filter register: an MSG interrupt whose number
+is no smaller than the value in CSR_MSGIE can be triggered. If
+CSR_MSGIE is 0, all MSG interrupts can be triggered; if it is 255, only
+MSG interrupt 255 can be triggered.
+
+Add MSG interrupt mask support.
 
 Signed-off-by: Bibo Mao <maobibo@loongson.cn>
 ---
- target/loongarch/cpu.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ target/loongarch/cpu-csr.h        | 2 ++
+ target/loongarch/csr.c            | 1 +
+ target/loongarch/tcg/csr_helper.c | 7 ++++---
+ 3 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/target/loongarch/cpu.c b/target/loongarch/cpu.c
-index 94587f9092..51b388736b 100644
---- a/target/loongarch/cpu.c
-+++ b/target/loongarch/cpu.c
-@@ -113,7 +113,7 @@ bool cpu_loongarch_hw_interrupts_pending(const CPULoongArchState *env)
-     pending = FIELD_EX64(sys->CSR_ESTAT, CSR_ESTAT, IS);
-     status  = FIELD_EX64(sys->CSR_ECFG, CSR_ECFG, LIE);
+diff --git a/target/loongarch/cpu-csr.h b/target/loongarch/cpu-csr.h
+index 73fedef81f..334cf5583a 100644
+--- a/target/loongarch/cpu-csr.h
++++ b/target/loongarch/cpu-csr.h
+@@ -251,7 +251,9 @@ FIELD(CSR_MSGIR, INTNUM, 0, 8)
+ FIELD(CSR_MSGIR, ACTIVE, 31, 1)
+ CSR_WRMASK(MSGIR, 0, 1)
  
--    return (pending & status) != 0;
-+    return ((pending & status) | (pending & R_CSR_ESTAT_MSGINT_MASK)) != 0;
- }
- #endif
++#define LOONGARCH_CSR_MSGIE          0xa5
+ FIELD(CSR_MSGIE, PT, 0, 8)
++CSR_WRMASK(MSGIE, 0, 8)
  
+ /* Direct map windows CSRs*/
+ #define LOONGARCH_CSR_DMW(N)         (0x180 + N)
+diff --git a/target/loongarch/csr.c b/target/loongarch/csr.c
+index 78db13a268..5f5794380e 100644
+--- a/target/loongarch/csr.c
++++ b/target/loongarch/csr.c
+@@ -127,6 +127,7 @@ static CSRInfo csr_info[] = {
+     CSR_OFF_ARRAY_FLAGS(MSGIS, 2, CSRFL_READONLY | CSRFL_WIDTH64),
+     CSR_OFF_ARRAY_FLAGS(MSGIS, 3, CSRFL_READONLY | CSRFL_WIDTH64),
+     CSR_OFF_FLAGS(MSGIR, CSRFL_READONLY),
++    CSR_OFF(MSGIE),
+ };
+ 
+ CSRInfo *get_csr(unsigned int csr_num)
+diff --git a/target/loongarch/tcg/csr_helper.c b/target/loongarch/tcg/csr_helper.c
+index af5a464178..a20c3ec70f 100644
+--- a/target/loongarch/tcg/csr_helper.c
++++ b/target/loongarch/tcg/csr_helper.c
+@@ -68,13 +68,14 @@ target_ulong HELPER(csrrd_tval)(CPULoongArchState *env)
+ 
+ target_ulong HELPER(csrrd_msgir)(CPULoongArchState *env)
+ {
+-    int irq, new;
++    int irq, new, start;
+     CPUSysState *sys = env_sys(env);
+ 
+-    irq = find_first_bit((unsigned long *)sys->CSR_MSGIS, 256);
++    start = sys->CSR_MSGIE;
++    irq = find_next_bit((unsigned long *)sys->CSR_MSGIS, 256, start);
+     if (irq < 256) {
+         clear_bit(irq, (unsigned long *)sys->CSR_MSGIS);
+-        new = find_first_bit((unsigned long *)sys->CSR_MSGIS, 256);
++        new = find_next_bit((unsigned long *)sys->CSR_MSGIS, 256, start);
+         if (new < 256) {
+             return irq;
+         }
 -- 
 2.54.0
 
