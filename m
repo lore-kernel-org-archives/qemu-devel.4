@@ -1,93 +1,92 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C430606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D1A3606A330
 	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 00:14:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ceyrIcQB
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qb0ypujX
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiKqI-0000sU-AB; Mon, 28 Dec 2026 19:13:30 -0500
+	id 1xiKqN-0000t8-VS; Mon, 28 Dec 2026 19:13:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <timpambor@gmail.com>)
- id 1xiKqH-0000sM-26
- for qemu-devel@nongnu.org; Mon, 28 Dec 2026 19:13:29 -0500
-Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
+ id 1xiKqJ-0000sr-P0
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 19:13:32 -0500
+Received: from mail-wr1-x430.google.com ([2a00:1450:4864:20::430])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <timpambor@gmail.com>)
- id 1xiKqF-0003hD-6X
- for qemu-devel@nongnu.org; Mon, 28 Dec 2026 19:13:28 -0500
-Received: by mail-wm1-x330.google.com with SMTP id
- 5b1f17b1804b1-4bd8d604435so52015425e9.3
- for <qemu-devel@nongnu.org>; Mon, 28 Dec 2026 16:13:25 -0800 (PST)
+ id 1xiKqI-0004CL-44
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 19:13:31 -0500
+Received: by mail-wr1-x430.google.com with SMTP id
+ ffacd0b85a97d-4efa6ffc0efso3308405f8f.0
+ for <qemu-devel@nongnu.org>; Mon, 28 Dec 2026 16:13:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798503204; x=1799108004; darn=nongnu.org;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=oGnP1guyJ6Kf5wsYhRzbq9xzAIeHxQFOk9HwBBAEihw=;
- b=ceyrIcQBXf5C7VBgWMknCtE6H0W+utOiBMs457xMUkfQgU2ADbZFAw5hM9jKUWQFfM
- IiZkfGIQPdZdjDq4as13++m1cbgGynLt6ZtghlZ1D1JSnf8DkSbjvAnthVx7230T5v6m
- ZH9GcTNQ8REn6vdG8V/Q4WAY5NKOG0eCod587uB3VwLb62pyBw9lmQQ816cG0ogmp+1Z
- Ac07F7UMm++m3+rMZvSsOBP9xIFvCddX8DfO1vlN5+tRAQ8aDg2KyuMQN97CzCZLRMRj
- 3wT0ziNgg44xuT69Z0Hl9AdhkAoNOiJyjzONXjO4uSW9nu/CKNYvbm1eA1w+Df/xxdAL
- cN0Q==
+ d=gmail.com; s=20260707; t=1798503207; x=1799108007; darn=nongnu.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=sfpxNmzBGrT31Y5Z0mrTHgbJ5VWg8fhD18mD+i3kBOg=;
+ b=Qb0ypujXHNeR1F7ajCSIBHJTDlI3A1Wp0FvMOBcx8cjssDimxk5S20MAJktp2lXXJM
+ bSUdYIXt/Rpmv9cPVcZd9oMAsU3A/SIdLB38qR1sTIyyB0q5qxy4a3Vful0NMwJxb7Um
+ xMksE4j+HWDO1g9Q7C4FNrZ56GBfjt8472sMPshrO42IA2krq6SB1BwtFxvNxD+eH60a
+ C+faKHTBZPgGXgOTisPIideMV8cOu8OmfYAFpD72/Rbq5w4XmFgSd61fVNPTHD19/cUX
+ G3yo77sGlJswbAm1qlu6HyPf5Q2HZ2lbb9960riKdB8Y2m9rHXnhb3lWENOyT5rALAaY
+ GpSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798503204; x=1799108004;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=oGnP1guyJ6Kf5wsYhRzbq9xzAIeHxQFOk9HwBBAEihw=;
- b=e5+xF/jJwl9+uIJ9z/e6zBziXWm8J0NLkIMESdCUeTWB9Dg22Y8uol8iRQIATQJr40
- RbhhSUfjdi+R5QiNRWPvjZrdbSIDh1jWS2InKKYDGkSgKx5TYThedAxFIgqdON9eIeqV
- ZmtNGc2UgHsfXQNZqkYbNktQ3agjxTsIpArVcUb7Z0zI7Ylnsbzwtv+RdZnoyJIT2htL
- 0xdNZJAAO0Kcug1xuz32eJj/Q31j14E4YNEEtCImfbDuyYvEN115FakozDCoIOjC77yR
- jXcmKSCaItkoa/uPyEM+efOH9b0l2swSAadCNCJO5MmVQ6pBMMhyBfw3gQF8woJ4s8XI
- b2AQ==
-X-Gm-Message-State: AB4q+uHTwW2oYXiWLvr9g4mgw8JiWUPjBx9N/KqVgOHi33f1IW2BSaVh
- n8PDlgRPu9ZZJqbJo2m3kR5sweV5c21cBWEuV/WUFc7P1gTnyFzuo3oF
-X-Gm-Gg: AZFdTZcrRPkAUXCgncDjSE4R4vuNeXC+Gpnm3WzLo3bCMmsV+QVgI4f6/7U4m2k6ahw
- woZF4IPe7EiByGBFJjitoUGo7E7+aXRwXZvia/JJ4buJxp/7M9jNDX9Qf8/bCAfyY50jnnLkVnl
- vbqQTyYv5ahndfv5AhG0+gevJm5R2QlXbowVgiohLZDEJ930hroclySd+MyeGXE3J6l5y6Wu7RX
- pt8mJYtmJ9ilOHLmzcbwwKOlwrfCWgZtsRlHFaw5NA+rmsfYgeUt0u9BHdUt88jtXgFpSW1PtrP
- edN9Lqki55Jk/vMMfY7t+rXLoSrRplh7hXr+xHkGYgsT0boNuxpN+8C1l0AJ7C3jQc0/fH9tHE2
- DWmZ7Dckc4ZCYK17+PyOf25/iYYtjSEZtBaFSfI/tCAgDyipzn1KqNAjts7g66G1A9s94NQcGzT
- 5g1/zerar5eHhMnb6HXMk28bVDr1waPl+JmHDVWt/yYEAmFsVhJoxOlbE+VMWoNY0F9gRH8drgh
- IU8P11bhz5pyeygVA9t5Fz/K3TmjdI/kTHpS9/k3Yfothe2SocYPPjd56Jaap2uWhVMAJJRGPwf
- o8qmzOHzizUV3R6GXfeBfpThlE1AYER8E+NOjAr7wDfSf/YDgv0KC16F/QSaE8IEuDeEfuncNSI
- vjhD6MjRVcgAE6SVWcV7AgSFIoJ80JJ1uKTG72OBJS7XktyFgxAWhkZwkSqbxF2r5/01WQnzZ0Z
- kmMO+v
-X-Received: by 2002:a05:600c:354a:b0:4bf:3357:2f1b with SMTP id
- 5b1f17b1804b1-4bf335732f7mr103603295e9.22.1798503204291; 
- Mon, 28 Dec 2026 16:13:24 -0800 (PST)
+ d=1e100.net; s=20260707; t=1798503207; x=1799108007;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=sfpxNmzBGrT31Y5Z0mrTHgbJ5VWg8fhD18mD+i3kBOg=;
+ b=snnNBMWc4R+EVt0kVkkwCr+s+NmklYBBUYr3Oxz1ZN5b0Poy79zFpbNgAjXrCZgPlY
+ 4Z8EiMGMZpjwQOrhVaRiYQR82yAbVLb0TqeiblkjqRDzMyWgDY46O8R6IhYTQPniWZ3d
+ bLLYAKE+uif4ncKya5iArbkx7/Fg9xZjDPTxx+ZPq9blurT5ziCAUgW1I8hDP114QIvH
+ ZQY/Ip/wHBLHFtHqESI5+HCXWmCiVJTnyV70kgyEkwC8+qe8PRT3eo2M++EDI8BA+e6F
+ p0Po6NE8MegYAay0a20St8Hx/v/Tb/lGEuQb0EY/CX5Lptbn0iz1KU3AzytyYPO2UAha
+ YLgg==
+X-Gm-Message-State: AB4q+uHRZOAzAp+lAqw0djjberFsRUo+2g4+kUeJUZWf4LN4HjyEBQlT
+ iIaGXnLh6pHmHJtI/Ml8ynZhbK3tcKt3ksLwMTFyiiQ487St+B6cH7dG
+X-Gm-Gg: AZFdTZdXNmc6FdMufTLD7VZGuKbhXdLBh36eQp5Pt0L6t6NOWN57kYr2dy9IOKQyoN9
+ 4PJx+COH7YBoMYAfajycGuzXzTBRv7S0x9eIofhYIKDLeBDKh6RRKrXY8N4V/+z7trhtgPCvhf/
+ HnjrWIs6q/47rNJ5YcHv3hQbfcnaaFi+aO7UOtjCMF5hYA4s5Wg3i0F43H2hhQaogVTs8WneNsa
+ 24eMki5JMlI22N9Us+1mSFPdLssT91y60QK8OohXSXqyvNOI9QGV/XsXfMq9/Lsp1SWqsTT85Hk
+ sWZkMUy6RfYmSrZ1yujYri7dl9R68hp57Fom2suOOIl04qTR2GasgA0zhiBmZ/y8I8lmaaqGy4y
+ QtRPWXexsKtVx4tzqJ8ePgltUqfyCyZ6nuMnDwSZiSlr32dM+T13WhEDOxd11BTzg051z9exD0x
+ 9Vk81+y6NT9VXVGrnQqJa8jCCPHMfxlXQMEm4f2r7Qaj8fxtRYuIq+/tdsD1tb2X+zbXbI+YWD8
+ K7ULzLoC0Qa8SvqIGjSUJh7pAlC8sYi8kx/GwfNxtJDzINTXUuu7mStJ11kFVFy/pXJoUnops6g
+ 77eqUMGqAFOi3tZ9q2jCPQL1kyIL/XfWBAPO0nu80Z98nelP6NjVgNFvlHvbG2AiJ/yaoSZ0voW
+ VNUglRjus42IOxtIbpd+jJvXJclviE0nr/04qer1ih1NVbgWKIkJ1VmjLW5K6e1E4iz26XWdvpd
+ x33kzR
+X-Received: by 2002:a05:6000:2683:b0:4f1:5b80:826a with SMTP id
+ ffacd0b85a97d-4f15b808545mr17779857f8f.0.1798503207437; 
+ Mon, 28 Dec 2026 16:13:27 -0800 (PST)
 Received: from tim-m2.local
  (dynamic-2a02-3100-5f6a-cf00-31be-5075-d821-02b1.310.pool.telefonica.de.
  [2a02:3100:5f6a:cf00:31be:5075:d821:2b1])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4f13e2bfac3sm37540603f8f.39.2026.12.28.16.13.22
+ ffacd0b85a97d-4f13e2bfac3sm37540603f8f.39.2026.12.28.16.13.24
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 28 Dec 2026 16:13:22 -0800 (PST)
+ Mon, 28 Dec 2026 16:13:25 -0800 (PST)
 From: Tim Pambor <timpambor@gmail.com>
-Subject: [PATCH 0/2] net: support modern syntax in -nic
-Date: Tue, 29 Dec 2026 01:13:11 +0100
-Message-Id: <20261229-modern-nic-v1-0-f5ebe653144c@gmail.com>
+Date: Tue, 29 Dec 2026 01:13:12 +0100
+Subject: [PATCH 1/2] qapi: split parsing out of qobject_input_visitor_new_str()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBBA0avIrDWpIY24ilgwHYxESYtIxN0Vy
- 7f4/4LAXjhAlVzg+ZAgi4vI0gRobN3ASmw0oEaTIZZqXix7p5yQsoaYcl0Y1AXEYPXcy/nN6uZ
- 32LuJaXsPcN8PuYCVuW4AAAA=
-X-Change-ID: 20261228-modern-nic-d6cec3046204
+Message-Id: <20261229-modern-nic-v1-1-f5ebe653144c@gmail.com>
+References: <20261229-modern-nic-v1-0-f5ebe653144c@gmail.com>
+In-Reply-To: <20261229-modern-nic-v1-0-f5ebe653144c@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: Markus Armbruster <armbru@redhat.com>, 
  Michael Roth <michael.roth@amd.com>, Jason Wang <jasowangio@gmail.com>, 
  Paolo Bonzini <pbonzini@redhat.com>, Tim Pambor <timpambor@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2a00:1450:4864:20::330;
- envelope-from=timpambor@gmail.com; helo=mail-wm1-x330.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::430;
+ envelope-from=timpambor@gmail.com; helo=mail-wr1-x430.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -106,55 +105,113 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-I wanted to connect the on-board NIC of a Cortex-M3 machine
-(lm3s6965evb) to a unix socket. On-board NICs cannot be created with
--device, so -nic is the natural way to configure them.
-
--netdev accepts two syntaxes: the traditional one based on QemuOpts, and
-a modern one parsed with QAPI, which is used for JSON and for the stream
-and dgram backends. But -nic only supports the traditional one, so it
-cannot configure stream or dgram at all:
-
-  $ qemu-system-arm -M lm3s6965evb \
-      -nic stream,server=on,addr.type=unix,addr.path=x.sock
-  Parameter 'type' is missing
-
-This series makes -nic accept the same modern syntax as -netdev,
-including JSON. Existing command lines are parsed as before.
-
-Patch 1 is a refactoring that lets callers change the parsed arguments
-before visiting them. Patch 2 uses it to take out "model" and "mac",
-which belong to the NIC and not to the backend.
-
-Full CI run: https://gitlab.com/tpambor/qemu/-/pipelines/3257425585
+Move the string parsing into qobject_input_parse_str(), so that callers
+can modify the QDict before visiting it. No functional change.
 
 Signed-off-by: Tim Pambor <timpambor@gmail.com>
 ---
-Tim Pambor (2):
-      qapi: split parsing out of qobject_input_visitor_new_str()
-      net: accept stream, dgram and JSON syntax in -nic
+ include/qapi/qobject-input-visitor.h | 16 ++++++++++++++
+ qapi/qobject-input-visitor.c         | 42 ++++++++++++++++++++++--------------
+ 2 files changed, 42 insertions(+), 16 deletions(-)
 
- include/net/net.h                    |   1 +
- include/qapi/qobject-input-visitor.h |  16 ++++
- net/net.c                            | 139 +++++++++++++++++++++++++++++++++++
- qapi/qobject-input-visitor.c         |  42 +++++++----
- qemu-options.hx                      |   4 +-
- system/vl.c                          |   6 +-
- 6 files changed, 189 insertions(+), 19 deletions(-)
----
-base-commit: 90f510207ed9b3dbef2ac81bd89fcbe0e8b07093
-change-id: 20261228-modern-nic-d6cec3046204
+diff --git a/include/qapi/qobject-input-visitor.h b/include/qapi/qobject-input-visitor.h
+index 95985e25e5..4e293fdee8 100644
+--- a/include/qapi/qobject-input-visitor.h
++++ b/include/qapi/qobject-input-visitor.h
+@@ -67,6 +67,22 @@ Visitor *qobject_input_visitor_new(QObject *obj);
+  */
+ Visitor *qobject_input_visitor_new_keyval(QObject *obj);
+ 
++/*
++ * Parse @str into a QDict.
++ *
++ * If @str looks like JSON, parse it as JSON, else as KEY=VALUE,...
++ * @implied_key applies to KEY=VALUE, and works as in keyval_parse().
++ * On failure, store an error through @errp and return NULL.
++ * On success, return the QDict, and store in *@is_json which syntax was
++ * used: visit the QDict with qobject_input_visitor_new() if it is true,
++ * else with qobject_input_visitor_new_keyval().
++ *
++ * This is for callers that need to modify the QDict before visiting it.
++ * Others should use qobject_input_visitor_new_str().
++ */
++QDict *qobject_input_parse_str(const char *str, const char *implied_key,
++                               bool *is_json, Error **errp);
++
+ /*
+  * Create a QObject input visitor for parsing @str.
+  *
+diff --git a/qapi/qobject-input-visitor.c b/qapi/qobject-input-visitor.c
+index 17d91746d3..109a509a13 100644
+--- a/qapi/qobject-input-visitor.c
++++ b/qapi/qobject-input-visitor.c
+@@ -746,30 +746,40 @@ Visitor *qobject_input_visitor_new_keyval(QObject *obj)
+     return &v->visitor;
+ }
+ 
++QDict *qobject_input_parse_str(const char *str, const char *implied_key,
++                               bool *is_json, Error **errp)
++{
++    QObject *obj;
++    QDict *args;
++
++    *is_json = str[0] == '{';
++    if (!*is_json) {
++        return keyval_parse(str, implied_key, NULL, errp);
++    }
++
++    obj = qobject_from_json(str, errp);
++    if (!obj) {
++        return NULL;
++    }
++    args = qobject_to(QDict, obj);
++    assert(args);
++    return args;
++}
++
+ Visitor *qobject_input_visitor_new_str(const char *str,
+                                        const char *implied_key,
+                                        Error **errp)
+ {
+-    bool is_json = str[0] == '{';
+-    QObject *obj;
++    bool is_json;
+     QDict *args;
+     Visitor *v;
+ 
+-    if (is_json) {
+-        obj = qobject_from_json(str, errp);
+-        if (!obj) {
+-            return NULL;
+-        }
+-        args = qobject_to(QDict, obj);
+-        assert(args);
+-        v = qobject_input_visitor_new(QOBJECT(args));
+-    } else {
+-        args = keyval_parse(str, implied_key, NULL, errp);
+-        if (!args) {
+-            return NULL;
+-        }
+-        v = qobject_input_visitor_new_keyval(QOBJECT(args));
++    args = qobject_input_parse_str(str, implied_key, &is_json, errp);
++    if (!args) {
++        return NULL;
+     }
++    v = is_json ? qobject_input_visitor_new(QOBJECT(args))
++                : qobject_input_visitor_new_keyval(QOBJECT(args));
+     qobject_unref(args);
+ 
+     return v;
 
-Best regards,
---  
-Tim Pambor <timpambor@gmail.com>
+-- 
+2.55.0
 
 
