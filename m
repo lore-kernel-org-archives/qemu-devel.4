@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 297A0606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3126A606A335
 	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:01:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=ePOTxtk4
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=efMynkN3
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYhH-0004kP-Nq; Tue, 29 Dec 2026 10:01:10 -0500
+	id 1xiYhG-0004at-VI; Tue, 29 Dec 2026 10:01:07 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYgz-0003bu-EI
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:00:49 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYhA-00046B-C1
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:01:00 -0500
 Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYgx-0007Ru-NL
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:00:49 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYh8-0008Jr-7u
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:01:00 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798556445; bh=Qw8jJB+ElrTXmqtQkruB8Kh+PDbJES3RACpsr7yPWQU=;
+ t=1798556456; bh=Pm/Dfq7iQwElJV9NlcRLhrp8Q26lSph46B6omBFvG4A=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=ePOTxtk4/wqbupJzfBzITOMyxy5bTAy2pHssTacilb1JqlaB/VMGSLVeAgOpwQgPB
- fNF0awXMwwfUUY0yi9enotookVCzVBTCvsfKjpy92bRwfO277mOlEAJDx9LS1AeWV4
- SpWR/dcgmf818nNosEDg+FhdVnUOauXRVN84yBkM=
-Received: by be1-7.in.mailobj.net [192.168.91.17] with ESMTP
+ b=efMynkN3Zh9aXb+Is0a0NMhNqnFSjM0dy4yYgtSRaNzCPibYuaOsEv/IfQELbGuL9
+ esNaCYYZILhIaBgzTdf2bGNCjdsOy9TiZ2nJt7PqUtvbgNHtJLV804x8scEifD5Jdt
+ Mc8z5+L8sk1s3QR7mr1Ko8Ym1FbJvhpV6weIowmc=
+Received: by be1-5.in.mailobj.net [192.168.91.15] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:00:45 +0100 (CET)
-X-EA-Auth: FkaGeGDbR1Yfc6QTnJ26aksap34Ij5v+82Y6/i841mkE57Q7d81LaNjLKMEIc5US8QsNnV9hxjY0CJ5/bkD74GiSStMM17vF
+ Tue, 29 Dec 2026 16:00:56 +0100 (CET)
+X-EA-Auth: XthIifMVbf1n3c9Qua1M12A8c/G5SRJfmaFGdIIbZTPOIrY4/3asR9rvgxenkofghiljXpe8zCBhEWbmlGwyik0G+raT+V0A
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 028/159] hw/i2c/exynos4210_i2c: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:53:19 +0100
-Message-ID: <20261229145532.53540-29-philmd@mailo.com>
+Subject: [PULL 029/159] hw/i2c/imx_i2c: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:53:20 +0100
+Message-ID: <20261229145532.53540-30-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -71,45 +71,69 @@ From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 Replace the deprecated device_class_set_legacy_reset() with the
 Resettable interface by implementing the hold phase in
-exynos4210_i2c_reset_hold().
+imx_i2c_reset_hold().
+
+Move the reset logic into imx_i2c_do_reset() so the soft-reset register
+path does not call the Resettable phase handler directly.
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261130-i2c-resettable-v1-2-20fd09c9c35f@gmail.com>
+Message-ID: <20261130-i2c-resettable-v1-3-20fd09c9c35f@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/i2c/exynos4210_i2c.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ hw/i2c/imx_i2c.c | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/hw/i2c/exynos4210_i2c.c b/hw/i2c/exynos4210_i2c.c
-index 9fac588e82ee..95f558330c78 100644
---- a/hw/i2c/exynos4210_i2c.c
-+++ b/hw/i2c/exynos4210_i2c.c
-@@ -284,9 +284,9 @@ static const VMStateDescription exynos4210_i2c_vmstate = {
-     }
- };
+diff --git a/hw/i2c/imx_i2c.c b/hw/i2c/imx_i2c.c
+index 9b2d10060cab..a8f4c236786d 100644
+--- a/hw/i2c/imx_i2c.c
++++ b/hw/i2c/imx_i2c.c
+@@ -60,10 +60,8 @@ static inline bool imx_i2c_is_master(IMXI2CState *s)
+     return s->i2cr & I2CR_MSTA;
+ }
  
--static void exynos4210_i2c_reset(DeviceState *d)
-+static void exynos4210_i2c_reset_hold(Object *obj, ResetType type)
+-static void imx_i2c_reset(DeviceState *dev)
++static void imx_i2c_do_reset(IMXI2CState *s)
  {
--    Exynos4210I2CState *s = EXYNOS4_I2C(d);
-+    Exynos4210I2CState *s = EXYNOS4_I2C(obj);
+-    IMXI2CState *s = IMX_I2C(dev);
+-
+     if (s->address != ADDR_RESET) {
+         i2c_end_transfer(s->bus);
+     }
+@@ -77,6 +75,11 @@ static void imx_i2c_reset(DeviceState *dev)
+     s->i2dr_write = I2DR_RESET;
+ }
  
-     s->i2ccon  = 0x00;
-     s->i2cstat = 0x00;
-@@ -312,9 +312,10 @@ static void exynos4210_i2c_init(Object *obj)
- static void exynos4210_i2c_class_init(ObjectClass *klass, const void *data)
++static void imx_i2c_reset_hold(Object *obj, ResetType type)
++{
++    imx_i2c_do_reset(IMX_I2C(obj));
++}
++
+ static inline void imx_i2c_raise_interrupt(IMXI2CState *s)
+ {
+     if (imx_i2c_is_enabled(s)) {
+@@ -168,7 +171,7 @@ static void imx_i2c_write(void *opaque, hwaddr offset,
+         if (imx_i2c_is_enabled(s) && ((value & I2CR_IEN) == 0)) {
+             /* This is a soft reset. IADR is preserved during soft resets */
+             uint16_t iadr = s->iadr;
+-            imx_i2c_reset(DEVICE(s));
++            imx_i2c_do_reset(s);
+             s->iadr = iadr;
+         } else { /* normal write */
+             s->i2cr = value & I2CR_MASK;
+@@ -299,9 +302,10 @@ static void imx_i2c_realize(DeviceState *dev, Error **errp)
+ static void imx_i2c_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     dc->vmsd = &exynos4210_i2c_vmstate;
--    device_class_set_legacy_reset(dc, exynos4210_i2c_reset);
-+    rc->phases.hold = exynos4210_i2c_reset_hold;
+     dc->vmsd = &imx_i2c_vmstate;
+-    device_class_set_legacy_reset(dc, imx_i2c_reset);
++    rc->phases.hold = imx_i2c_reset_hold;
+     dc->realize = imx_i2c_realize;
+     dc->desc = "i.MX I2C Controller";
  }
- 
- static const TypeInfo exynos4210_i2c_type_info = {
 -- 
 2.55.0
 
