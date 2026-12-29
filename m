@@ -1,39 +1,40 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 078C4606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 22:41:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F77606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 22:41:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=ECN3K/0o
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=V3VLF+0l
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xifs0-00056P-T4; Tue, 29 Dec 2026 17:40:40 -0500
+	id 1xifsQ-00061x-3D; Tue, 29 Dec 2026 17:41:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifrv-0004xl-CQ
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:40:35 -0500
-Received: from msg-4.mailo.com ([213.182.54.15] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifsK-0005pn-D0
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:41:03 -0500
+Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifrr-0004I1-HV
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:40:34 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifsG-0000QJ-69
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:41:00 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798584030; bh=ZRyqvCkRPIgeDWxZjeCllE8GMwBfCiQFuAVgPojFUY0=;
+ t=1798584052; bh=ujJNNHx/95ytAs9qWxldATiRtsDBIYE+eikHqiybLiQ=;
  h=X-EA-Auth:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=ECN3K/0onfaWI3xCSMxXepWb4UtB377zKX6IRBVHTVPrE++pUh+HfW/+NFwIUpueT
- 5viUpHMLOGBDCHb9SAQDx5U89ozRJ814SxYaRTDfbMSMLrHJrQohyaiyqM4J3lwGpo
- ZycU/OAyevcokR6RnTtA5FABneHxRdDNVqsBr77Q=
-Received: by be1-7.in.mailobj.net [192.168.91.17] with ESMTP
+ b=V3VLF+0l0zPE4TS0GggDIo0ru+W82swKVkNVoqZc4yqZE/4bb1H0kFBAC50cOiKdX
+ WIIIoCAjsK18w3hUCzzjlyjkp3IYRfSIuklZmLq50K+uHSEwZwBhbR7/gaw748mHLf
+ 6ey4DYi+uf9wG1H8L8BWGadj980anxJYWUEJr904=
+Received: by be1-2.in.mailobj.net [192.168.91.12] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 23:40:30 +0100 (CET)
-X-EA-Auth: okMX1N1lk8QyRI1X7CXpVCwFMvqLlDh7oEIGHGZ1qGG/l2pJ5lXbwrNFklR6JwILM1VS5oyBHWS4LXG07uPsC9C+CpryTqvF
+ Tue, 29 Dec 2026 23:40:52 +0100 (CET)
+X-EA-Auth: dJaIB6CCYQGLfvmi/kKy9toQNobFrRGWNMDopppNnCVMupdJuK/vjktcY/OG24dWXxvYdSOCw1Jw5LncGDjoauCvbUdfbPPB
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: 
 Cc: qemu-devel@nongnu.org
-Subject: [PULL 144/159] hw/dma/rc4030: add a mandatory memory link property
-Date: Tue, 29 Dec 2026 23:39:37 +0100
-Message-ID: <20261229223945.22596-5-philmd@mailo.com>
+Subject: [PULL 146/159] tests/qtest/aspeed_smc: Send WREN before each page
+ program
+Date: Tue, 29 Dec 2026 23:39:39 +0100
+Message-ID: <20261229223945.22596-7-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -41,7 +42,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.15; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.12; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -68,131 +69,82 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 
-Instead of accessing system memory, add a link property for it. As the
-device is not user creatable, make it mandatory, and set it where it's
-used.
+The M25P80 specification [1] dictates that a write enable (WREN) must
+be sent before a page program (PP), and that the write enable latch
+(WEL) is reset at some point before the PP command has finished.
 
-Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Message-ID: <20261216231232.85017-15-pierrick.bouvier@oss.qualcomm.com>
+The current tests that make use of page program send WREN only once at
+the beginning, before issuing multiple PP commands. The m25p80
+implementation in QEMU doesn't deassert WEL at the end of each PP
+operation (so this isn't an issue currently), but real hardware would
+unset WEL at the end of the first PP command the second PP command would
+fail. Update the tests to send WREN before each PP command.
+
+The current m25p80 model does not reset the WEL at the end of each PP
+command. This is a bug, and a subsequent commit will fix this.
+
+[1] https://www.silentsystem.jp/download/M25P80.pdf
+
+Fixes: 3e62a32ddb89 ("test/qtest: Introduce a new aspeed-smc-utils.c to place common testcases")
+Cc: qemu-stable@nongnu.org
+Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+Acked-by: Alistair Francis <alistair.francis@wdc.com>
+Reviewed-by: Cédric Le Goater <clg@kaod.org>
+Signed-off-by: Bin Meng <bin.meng@processmission.com>
+Message-ID: <20261209005639.2765223-2-bin.meng@processmission.com>
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- include/hw/mips/mips.h |  3 ++-
- hw/dma/rc4030.c        | 21 ++++++++++++++++++---
- hw/mips/jazz.c         |  2 +-
- 3 files changed, 21 insertions(+), 5 deletions(-)
+ tests/qtest/aspeed-smc-utils.c | 24 ++++++++++++++++++------
+ 1 file changed, 18 insertions(+), 6 deletions(-)
 
-diff --git a/include/hw/mips/mips.h b/include/hw/mips/mips.h
-index 6b6ad8fb9b00..48303197c690 100644
---- a/include/hw/mips/mips.h
-+++ b/include/hw/mips/mips.h
-@@ -17,6 +17,7 @@ typedef struct rc4030DMAState *Rc4030Dma;
- void rc4030_dma_read(void *dma, uint8_t *buf, int len);
- void rc4030_dma_write(void *dma, uint8_t *buf, int len);
- 
--DeviceState *rc4030_init(Rc4030Dma **dmas, IOMMUMemoryRegion **dma_mr);
-+DeviceState *rc4030_init(MemoryRegion *memory, Rc4030Dma **dmas,
-+                         IOMMUMemoryRegion **dma_mr);
- 
- #endif
-diff --git a/hw/dma/rc4030.c b/hw/dma/rc4030.c
-index a82a269e33b6..e473cc31c034 100644
---- a/hw/dma/rc4030.c
-+++ b/hw/dma/rc4030.c
-@@ -23,6 +23,7 @@
-  */
- 
- #include "qemu/osdep.h"
-+#include "hw/core/qdev-properties.h"
- #include "qemu/units.h"
- #include "hw/core/irq.h"
- #include "hw/mips/mips.h"
-@@ -33,7 +34,6 @@
- #include "qemu/timer.h"
- #include "qemu/log.h"
- #include "qemu/module.h"
--#include "system/address-spaces.h"
- #include "trace.h"
- #include "qom/object.h"
- 
-@@ -100,6 +100,7 @@ struct rc4030State {
-     IOMMUMemoryRegion dma_mr;
-     AddressSpace dma_as;
-     AddressSpace physmem_as;
-+    MemoryRegion *memory;
- 
-     MemoryRegion iomem_chipset;
-     MemoryRegion iomem_jazzio;
-@@ -680,6 +681,11 @@ static void rc4030_realize(DeviceState *dev, Error **errp)
-     rc4030State *s = RC4030(dev);
-     Object *o = OBJECT(dev);
- 
-+    if (!s->memory) {
-+        error_setg(errp, "'memory' link not set");
-+        return;
-+    }
-+
-     s->periodic_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL,
-                                      rc4030_periodic_timer, s);
- 
-@@ -692,7 +698,7 @@ static void rc4030_realize(DeviceState *dev, Error **errp)
-                              TYPE_RC4030_IOMMU_MEMORY_REGION,
-                              o, "rc4030.dma", 4 * GiB);
-     address_space_init(&s->dma_as, MEMORY_REGION(&s->dma_mr), "rc4030-dma");
--    address_space_init(&s->physmem_as, get_system_memory(), "rc4030-sysmem");
-+    address_space_init(&s->physmem_as, s->memory, "rc4030-sysmem");
- }
- 
- static void rc4030_unrealize(DeviceState *dev)
-@@ -706,11 +712,17 @@ static void rc4030_unrealize(DeviceState *dev)
-     object_unparent(OBJECT(&s->dma_mr));
- }
- 
-+static const Property rc4030_properties[] = {
-+    DEFINE_PROP_LINK("memory", rc4030State, memory, TYPE_MEMORY_REGION,
-+                     MemoryRegion *),
-+};
-+
- static void rc4030_class_init(ObjectClass *klass, const void *class_data)
+diff --git a/tests/qtest/aspeed-smc-utils.c b/tests/qtest/aspeed-smc-utils.c
+index 18b2ba8389cd..0b3029a0ac56 100644
+--- a/tests/qtest/aspeed-smc-utils.c
++++ b/tests/qtest/aspeed-smc-utils.c
+@@ -221,9 +221,17 @@ typedef void (*read_page_mem_fn)(const AspeedSMCTestData *data,
+ static void write_page_mem(const AspeedSMCTestData *data, uint32_t addr,
+                            uint32_t write_value)
  {
-     DeviceClass *dc = DEVICE_CLASS(klass);
+-    spi_ctrl_setmode(data, CTRL_WRITEMODE, PP);
+-
++    /*
++     * Direct mode (AHB) writes deassert CS after each PP,
++     * which clears WEL. Re-send WREN before each PP
++     */
+     for (int i = 0; i < FLASH_PAGE_SIZE / 4; i++) {
++        spi_ctrl_start_user(data);
++        flash_writeb(data, 0, WREN);
++        spi_ctrl_stop_user(data);
++
++        spi_ctrl_setmode(data, CTRL_WRITEMODE, PP);
++
+         flash_writel(data, addr + i * 4, write_value);
+     }
+ }
+@@ -580,13 +588,17 @@ void aspeed_smc_test_write_page_mem(const void *data)
+     spi_conf(test_data, 1 << (CONF_ENABLE_W0 + test_data->cs));
+     spi_ctrl_start_user(test_data);
+     flash_writeb(test_data, 0, EN_4BYTE_ADDR);
+-    flash_writeb(test_data, 0, WREN);
+     spi_ctrl_stop_user(test_data);
  
-     dc->realize = rc4030_realize;
-+    device_class_set_props(dc, rc4030_properties);
-     dc->unrealize = rc4030_unrealize;
-     device_class_set_legacy_reset(dc, rc4030_reset);
-     dc->vmsd = &vmstate_rc4030;
-@@ -746,11 +758,14 @@ static void rc4030_register_types(void)
- 
- type_init(rc4030_register_types)
- 
--DeviceState *rc4030_init(Rc4030Dma **dmas, IOMMUMemoryRegion **dma_mr)
-+DeviceState *rc4030_init(MemoryRegion *memory, Rc4030Dma **dmas,
-+                         IOMMUMemoryRegion **dma_mr)
- {
-     DeviceState *dev;
- 
-     dev = qdev_new(TYPE_RC4030);
-+    object_property_set_link(OBJECT(dev), "memory", OBJECT(memory),
-+                             &error_abort);
-     sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), &error_fatal);
- 
-     *dmas = rc4030_allocate_dmas(dev, 4);
-diff --git a/hw/mips/jazz.c b/hw/mips/jazz.c
-index bde5865875c1..4a6ed3d3ea60 100644
---- a/hw/mips/jazz.c
-+++ b/hw/mips/jazz.c
-@@ -261,7 +261,7 @@ static void mips_jazz_init(MachineState *machine,
-     cpu_mips_clock_init(cpu);
- 
-     /* Chipset */
--    rc4030 = rc4030_init(&dmas, &rc4030_dma_mr);
-+    rc4030 = rc4030_init(address_space, &dmas, &rc4030_dma_mr);
-     sysbus = SYS_BUS_DEVICE(rc4030);
-     sysbus_connect_irq(sysbus, 0, env->irq[6]);
-     sysbus_connect_irq(sysbus, 1, env->irq[3]);
+-    /* move out USER mode to use direct writes to the AHB bus */
+-    spi_ctrl_setmode(test_data, CTRL_WRITEMODE, PP);
+-
+     for (i = 0; i < FLASH_PAGE_SIZE / 4; i++) {
++        /* Send WREN before each PP as WEL is cleared */
++        spi_ctrl_start_user(test_data);
++        flash_writeb(test_data, 0, WREN);
++        spi_ctrl_stop_user(test_data);
++
++        /* Switch to direct mode to execute PP */
++        spi_ctrl_setmode(test_data, CTRL_WRITEMODE, PP);
++
+         flash_writel(test_data, my_page_addr + i * 4,
+                make_be32(my_page_addr + i * 4));
+     }
 -- 
 2.55.0
 
