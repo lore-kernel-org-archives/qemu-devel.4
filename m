@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B1CA606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:13:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B2E606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:13:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=NFgr8xIk
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=OTL0Kcor
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYsw-00012D-3f; Tue, 29 Dec 2026 10:13:10 -0500
+	id 1xiYtL-0002UG-FE; Tue, 29 Dec 2026 10:13:37 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYst-0000dD-7r
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:13:07 -0500
-Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYt7-0002NS-7d
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:13:22 -0500
+Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYsr-0002Gh-Gf
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:13:06 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYt3-0002tD-LB
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:13:19 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798557184; bh=bgxqnb6OU8bU6Ckht67nbya//uVBRzfl0KkziJr4Xes=;
+ t=1798557195; bh=26UHdgPL22hFIkpmc7FMb3G8DVBxJyryWUDxDrJDqNI=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=NFgr8xIkXd38OHC547NbLg66tOqYWJKSkLACTJp7gFBFVzbt3fGPvsmXBZORsPnCe
- f+e3ty8if422rPm47FSThazxihCZn1VY6iQE7OQhxRc9pgZFRJOFI6MpO/f+d2LVEp
- jVvGHAv+L5/ANCVEgFqGvkKT4LwMa7exkdXq1gTo=
-Received: by be1-7.in.mailobj.net [192.168.91.17] with ESMTP
+ b=OTL0KcorD771+a+HgPNXf4yLUROYyL8JiQpPrDjVhdtwe3fFCOGavBFb/cwxOO2QT
+ zAmLNq1i5ZJDln50UsJF8r0kb2KpCuXsAjYjGKZ+S85xz2hMIcdQB1JUUGkuDiOmps
+ wF3E+fTzDcNm5PgA1vWWzeajkodsi1/7OMcKA3Ic=
+Received: by be1-3.in.mailobj.net [192.168.91.13] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:13:04 +0100 (CET)
-X-EA-Auth: YPvcxBECkTID+91t82F1S6Bsc6UZdapb6Gw1GQGDcJ3mhZCmhrnxIfZrzdE2DmubWjbP2WKjZ1znZwj1euKKyA0QrHkFtKzQ
+ Tue, 29 Dec 2026 16:13:15 +0100 (CET)
+X-EA-Auth: YLZqeLmZZy1ybrJmBD2kn5+w+Ts5VRacKUJiGaaJd8c0H7NfhXapmq9/zKKqDk1muIGzNki/JeGLRIPV6QgBTR5khyQcSvjP
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 093/159] hw/tpm/tpm_tis_i2c: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:54:24 +0100
-Message-ID: <20261229145532.53540-94-philmd@mailo.com>
+Subject: [PULL 094/159] hw/tpm/tpm_tis_isa: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:54:25 +0100
+Message-ID: <20261229145532.53540-95-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -40,7 +40,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.11; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -71,56 +71,55 @@ From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 Replace the deprecated device_class_set_legacy_reset() with the
 Resettable interface by implementing the hold phase in
-tpm_tis_i2c_reset_hold().
+tpm_tis_isa_reset_hold().
 
 Also drop the void return statement on tpm_tis_reset().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 Reviewed-by: Stefan Berger <stefanb@linux.ibm.com>
 Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261130-b4-tpm-resettable-v1-1-8222931a1f92@gmail.com>
+Message-ID: <20261130-b4-tpm-resettable-v1-2-8222931a1f92@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/tpm/tpm_tis_i2c.c | 9 +++++----
+ hw/tpm/tpm_tis_isa.c | 9 +++++----
  1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/hw/tpm/tpm_tis_i2c.c b/hw/tpm/tpm_tis_i2c.c
-index 302296affb68..82a956ba838b 100644
---- a/hw/tpm/tpm_tis_i2c.c
-+++ b/hw/tpm/tpm_tis_i2c.c
-@@ -513,9 +513,9 @@ static void tpm_tis_i2c_realizefn(DeviceState *dev, Error **errp)
-     }
+diff --git a/hw/tpm/tpm_tis_isa.c b/hw/tpm/tpm_tis_isa.c
+index da3a932b0331..7780388b9bcd 100644
+--- a/hw/tpm/tpm_tis_isa.c
++++ b/hw/tpm/tpm_tis_isa.c
+@@ -83,12 +83,12 @@ static enum TPMVersion tpm_tis_isa_get_tpm_version(TPMIf *ti)
+     return tpm_tis_get_tpm_version(s);
  }
  
--static void tpm_tis_i2c_reset(DeviceState *dev)
-+static void tpm_tis_i2c_reset_hold(Object *obj, ResetType type)
+-static void tpm_tis_isa_reset(DeviceState *dev)
++static void tpm_tis_isa_reset_hold(Object *obj, ResetType type)
  {
--    TPMStateI2C *i2cst = TPM_TIS_I2C(dev);
-+    TPMStateI2C *i2cst = TPM_TIS_I2C(obj);
-     TPMState *s = &i2cst->state;
+-    TPMStateISA *isadev = TPM_TIS_ISA(dev);
++    TPMStateISA *isadev = TPM_TIS_ISA(obj);
+     TPMState *s = &isadev->state;
  
-     tpm_tis_i2c_clear_data(i2cst);
-@@ -523,7 +523,7 @@ static void tpm_tis_i2c_reset(DeviceState *dev)
-     i2cst->csum_enable = 0;
-     i2cst->loc_sel = 0x00;
- 
--    return tpm_tis_reset(s, false);
-+    tpm_tis_reset(s, false);
+-    return tpm_tis_reset(s, true);
++    tpm_tis_reset(s, true);
  }
  
- static void tpm_tis_i2c_class_init(ObjectClass *klass, const void *data)
-@@ -531,9 +531,10 @@ static void tpm_tis_i2c_class_init(ObjectClass *klass, const void *data)
+ static const Property tpm_tis_isa_properties[] = {
+@@ -168,13 +168,14 @@ static void tpm_tis_isa_class_init(ObjectClass *klass, const void *data)
      DeviceClass *dc = DEVICE_CLASS(klass);
-     I2CSlaveClass *k = I2C_SLAVE_CLASS(klass);
      TPMIfClass *tc = TPM_IF_CLASS(klass);
+     AcpiDevAmlIfClass *adevc = ACPI_DEV_AML_IF_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     dc->realize = tpm_tis_i2c_realizefn;
--    device_class_set_legacy_reset(dc, tpm_tis_i2c_reset);
-+    rc->phases.hold = tpm_tis_i2c_reset_hold;
-     dc->vmsd = &vmstate_tpm_tis_i2c;
-     device_class_set_props(dc, tpm_tis_i2c_properties);
+     device_class_set_props(dc, tpm_tis_isa_properties);
+     dc->vmsd  = &vmstate_tpm_tis_isa;
+     tc->model = TPM_MODEL_TPM_TIS;
+     tc->ppi_enabled = true;
+     dc->realize = tpm_tis_isa_realizefn;
+-    device_class_set_legacy_reset(dc, tpm_tis_isa_reset);
++    rc->phases.hold = tpm_tis_isa_reset_hold;
+     tc->request_completed = tpm_tis_isa_request_completed;
+     tc->get_version = tpm_tis_isa_get_tpm_version;
      set_bit(DEVICE_CATEGORY_MISC, dc->categories);
 -- 
 2.55.0
