@@ -1,58 +1,61 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08319606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 21:58:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5249606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 22:06:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Shq3bRz9
+	dkim=pass (1024-bit key, unprotected) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=nEvib2p6
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xifDK-0007jr-SF; Tue, 29 Dec 2026 16:58:38 -0500
+	id 1xifKO-0003f4-Cg; Tue, 29 Dec 2026 17:05:56 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xifCz-0007WL-Df
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 16:58:25 -0500
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifKM-0003do-1R
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:05:54 -0500
+Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xifCx-0003ps-Ly
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 16:58:17 -0500
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 37E4C60626;
- Tue, 29 Dec 2026 21:58:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBE661F000D9;
- Tue, 29 Dec 2026 21:58:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798581493;
- bh=VLtsuvaeXsCgqLtEVs6roFsfroc/SQHJxsqknXvr5/I=;
- h=From:To:Cc:Subject:Date;
- b=Shq3bRz9invjQneVvszywKIKtQdJRkd2wmVuRVNKyQX03qz12p1J3biCGnWGAiJBs
- dmcNDI3Lrhc6h5Nl9LEGeFcx7jFzAFq14RF4aUzlBplmdOxjN8i963XK+HLbiub2My
- GBFN1nj52SYCkYZZrW3kmtqQaYUsToh4omDBP3ZsQR5GLsiG7ZERVq8JEF8coCbLq7
- TL79RtxTeOxNbmy2Ah7SoOou3/83UDysy5sFV0D/5PniFzZbOnWA6lAvfIjIYmNR9/
- Knpk8YtBWbVTMU9/ad0s6k0MUheVo9Ona1FyPy98Q7r0ONCGo7lqJWpLOSQfB3bTF9
- YE9ZlhNr8X/sQ==
-From: Helge Deller <deller@kernel.org>
-To: qemu-devel@nongnu.org
-Cc: Helge Deller <deller@gmx.de>, TAKANO Mitsuhiro <takano32@gmail.com>,
- Michael Tokarev <mjt@tls.msk.ru>,
- =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
-Subject: [PATCH v3] linux-user: Fix msgrcv() testcase on sparc
-Date: Tue, 29 Dec 2026 22:51:21 +0100
-Message-ID: <20261229215808.52295-1-deller@kernel.org>
-X-Mailer: git-send-email 2.98.0
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifKJ-0000Xk-JA
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:05:53 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
+ t=1798581939; bh=908IrVhm2hIkLZmtg31l5kUiJgvYOs+VDRvBPcIWqsY=;
+ h=X-EA-Auth:Message-ID:Date:MIME-Version:Subject:To:Cc:References:
+ From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+ b=nEvib2p66oekfl9+xmwBfjjECa6ZXBWZs5R+D5fakSUg2ssg75Gu856Jmqy7TSEOe
+ BMVvaneFcNB7xHHBltqNEaWb98UhS/58enihP0G+eYU9uSlLlTBNtyIGb6Eqc/cSPr
+ nM8FTZzeU4ZnYAkXj7yenb9EHG1TRolucL4Cl9q0=
+Received: by be1-2.in.mailobj.net [192.168.91.12] with ESMTP
+ via ip-206.mailobj.net [213.182.55.206]
+ Tue, 29 Dec 2026 23:05:39 +0100 (CET)
+X-EA-Auth: P9CDyxs3RKnCIz8qDFJtCg7mjKcRKIfUd4W9n6UKfpQrZ/MOZbmwEfQ6ax1zz2dWJC2GX8Fba7yGFQgzHS7OjQSUnycHl//q
+Message-ID: <ec1258bc-f96f-4a35-8722-c42de74f3baf@mailo.com>
+Date: Tue, 29 Dec 2026 23:05:38 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PULL 0/7] LSI53c895 HP-UX fixes
+Content-Language: en-US
+To: Helge Deller <deller@gmx.de>, =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?=
+ <philmd@mailo.com>, Helge Deller <deller@kernel.org>, qemu-devel@nongnu.org
+Cc: Fabiano Rosas <farosas@suse.de>, Alexander Bulekov <alxndr@bu.edu>,
+ Stefan Hajnoczi <stefanha@redhat.com>, Fam Zheng <fam@euphon.net>,
+ Paolo Bonzini <pbonzini@redhat.com>, Darren Kenny <darren.kenny@oracle.com>,
+ Laurent Vivier <lvivier@redhat.com>
+References: <20261229203750.48144-1-deller@kernel.org>
+ <9731c425-0bb8-46a1-a09c-f9993a679008@mailo.com>
+ <a1ef74b6-a2cc-4cd6-890d-dcf68f86d709@gmx.de>
+From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@mailo.com>
+In-Reply-To: <a1ef74b6-a2cc-4cd6-890d-dcf68f86d709@gmx.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2600:3c04:e001:324:0:1991:8:25;
- envelope-from=deller@kernel.org; helo=tor.source.kernel.org
-X-Spam_score_int: -52
-X-Spam_score: -5.3
-X-Spam_bar: -----
-X-Spam_report: (-5.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.914,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+Received-SPF: pass client-ip=213.182.54.11; envelope-from=philmd@mailo.com;
+ helo=mailo.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -65,57 +68,60 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Helge Deller <deller@gmx.de>
+On 29/12/26 22:55, Helge Deller wrote:
+> Hi Philippe,
+> 
+> On 12/29/26 22:44, Philippe Mathieu-Daudé wrote:
+>> On 29/12/26 21:37, Helge Deller wrote:
+>>> From: Helge Deller <deller@gmx.de>
+>>>
+>>> The following changes since commit 
+>>> 9e77297ebc3c0c8aeb1d29b3d8b57d846d6734e7:
+>>>
+>>>    Merge tag 'pull-tcg-20261229' of https://gitlab.com/rth7680/qemu 
+>>> into staging (2026-12-29 22:54:47 +1100)
+>>>
+>>> are available in the Git repository at:
+>>>
+>>>    https://github.com/hdeller/qemu-hppa.git tags/lsi53c895-hpux- 
+>>> fixes-pull-request
+>>>
+>>> for you to fetch changes up to fdb9d001deefc1529f7441680f94da1ac59ed3b9:
+>>>
+>>>    tests/qtest/lsi53c895a: Test SFBR, STIME1 and ISTAT0.SRST 
+>>> (2026-12-29 21:30:44 +0100)
+>>>
+>>> ----------------------------------------------------------------
+>>> lsi53c895 HP-UX fixes
+>>>
+>>> Two fixes for the lsi53c895 driver which were found while testing
+>>> HP-UX and MPE on the parisc target.
+>>
+>> Sorry if I misunderstood, I thought you asked me to merge that
+> Oh, sorry! We probably really misunderstood us.
+> 
+> I'm fine with any solution, either if you merge it through your tree,
+> or if Richard or someone pulls it directly into upstream.
+> 
+>> (now merged so no need for that anymore).
+> 
+> Please let us be clear here.
+> Do I understand you correctly now, that YOU merged it now into some of 
+> your trees,
+> so this (my) pull request can be ignored?
 
-On sparc msgrcv() calls the ipc() syscall with a very special encoding
-of the parameters. See the sparc_ipc() function in kernel for details.
-This patch fixes the testcase introduced by commit e7ac9cf0354b
-("linux-user: do not write mtype when msgrcv fails").
+Yes, IIUC already committed in master as 0f7710768a89..be5a81d4a81d ;)
 
-Fixes: e7ac9cf0354b ("linux-user: do not write mtype when msgrcv fails")
-Signed-off-by: Helge Deller <deller@gmx.de>
-Cc: TAKANO Mitsuhiro <takano32@gmail.com>
-Cc: Michael Tokarev <mjt@tls.msk.ru>
-Cc: Alex Bennée <alex.bennee@linaro.org>
----
-based on feedback from Richard Henderson:
-v3: rearranged code, avoid casts, depend on SPARC64
-v2: changed casts
+But better double-check.
 
- linux-user/syscall.c | 5 +++++
- 1 file changed, 5 insertions(+)
 
-diff --git a/linux-user/syscall.c b/linux-user/syscall.c
-index 2308163d78..d8b94bbc07 100644
---- a/linux-user/syscall.c
-+++ b/linux-user/syscall.c
-@@ -4666,6 +4666,10 @@ static abi_long do_ipc(CPUArchState *cpu_env,
-         switch (version) {
-         case 0:
-             {
-+#if defined(TARGET_SPARC64) && !defined(TARGET_ABI32)
-+                /* 64-bit sparc is special, see sparc_ipc() in kernel */
-+                ret = do_msgrcv(first, ptr, second, fifth, third);
-+#else
-                 struct target_ipc_kludge {
-                     abi_long msgp;
-                     abi_long msgtyp;
-@@ -4679,6 +4683,7 @@ static abi_long do_ipc(CPUArchState *cpu_env,
-                 ret = do_msgrcv(first, tswapal(tmp->msgp), second, tswapal(tmp->msgtyp), third);
- 
-                 unlock_user_struct(tmp, ptr, 0);
-+#endif
-                 break;
-             }
-         default:
--- 
-2.98.0
 
 
