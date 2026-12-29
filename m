@@ -1,78 +1,79 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2F98606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 11:56:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A8A606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 11:56:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=RPq1bQBh
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ln0GIhvV
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiVmc-0003HC-I6; Tue, 29 Dec 2026 06:54:26 -0500
+	id 1xiVn0-0004iX-Uk; Tue, 29 Dec 2026 06:54:50 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xiVmb-0003Fl-6f
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 06:54:25 -0500
-Received: from mail-dy1-x1331.google.com ([2607:f8b0:4864:20::1331])
+ id 1xiVmt-0003xW-25
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 06:54:43 -0500
+Received: from mail-dy1-x1336.google.com ([2607:f8b0:4864:20::1336])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xiVmZ-0001e0-Lp
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 06:54:24 -0500
-Received: by mail-dy1-x1331.google.com with SMTP id
- 5a478bee46e88-38d387cb0a3so2437971eec.1
- for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 03:54:23 -0800 (PST)
+ id 1xiVmr-0004Kv-86
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 06:54:42 -0500
+Received: by mail-dy1-x1336.google.com with SMTP id
+ 5a478bee46e88-387486ad5abso11654663eec.0
+ for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 03:54:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1798545262; x=1799150062; darn=nongnu.org;
+ d=linaro.org; s=google; t=1798545279; x=1799150079; darn=nongnu.org;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=aLM9FQA+NlLKaT1a+G/15OuxOmUwAlE4ptZ7rFONROs=;
- b=RPq1bQBh96YU6I2QT56zwsiRkg6HcSbT85WrROi04pJ90nSKeUUuzc6ooCXiGDaU6z
- R8kUIfa6a0bw+dQXnz+SmI1Hjg8G2Ql6Q4NZEtnJT9etE+mEYkhQUKOmns4XZIAc88qc
- kWOF1zIiK7AYy7wNBACrMB227Twu2xxeT3wAjgScX5oYoQXBjcXqToC4ga13sDTp/6sR
- 9oioG5oAw4KyDT9+92VIwg5vGS3yi3LKYVgkXck4NvsKSuckT+XJuNbX6X7ianNfSHJA
- x8j96JuVvGc7/5Arqc8YlpdVySg3JmKJXdtMKw+Ji1nG+XAY3B8rCxyOlJ6DZRtTeFi6
- 62KQ==
+ bh=cpnw+XUj3Rer2G2gvX7aw2gG2Mg+PVXg+3vbNEotD+A=;
+ b=ln0GIhvVpA59bkBw2pvr+BHUlx7+Tfc7t2zju0AakAKKihzzQtkQlmKbmyYiGf9qI+
+ HGbClingUUeK1N+jkGZ/oPyGidw5/9+wqHimwuBlfWALXrkDYyy5YwBcBAtvqEV4vi3R
+ 42vDYqqjs4F1xssE9VcMLqrFhCHgdd0gFNaI5T6NZUHwQ3KG3lZ7t1wBMxdT092aLp2R
+ SANXYSti2/M/MNU4x6FC0o7fI7ojNUuLa2AbxYBOPh0CONGAaMH8XcXOc3QyItxcdlYp
+ PAhymARTKfucg35eEqbknyhIZXEf3kpcKUaKFfN+r3TgwVmg7z7yo/6G/4V9/cG9Tx8N
+ qhNQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798545262; x=1799150062;
+ d=1e100.net; s=20260707; t=1798545279; x=1799150079;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=aLM9FQA+NlLKaT1a+G/15OuxOmUwAlE4ptZ7rFONROs=;
- b=VA4JB4tE9oukmyf+zCqx34sT0hgCdKrZpAUYz7FoUDxC7s2phbyn2C5v2YvuOupI4B
- nW9Qm8O+kRExaJGl24s7HVhNSM0xxK0Q0oAD0u8zeowNfKtVvlpCnulFzK/Q4pOKGW62
- fGerYYUZ6TCJm3yzDsfIpNK28lqnYYVL+LSl5KmFe3gX7Js/jeKfquJ+zxonKrK3fAd9
- G1w5Yli+Ua0Z6VmrqsV8PK8Dhv73hYRKTiKhTatqUkrGRb7Kj3c98Da2AiPWjSp52ZD0
- /a+3S9fmwL44PPltiUGHiJzwhV1uLpjt4+HLrD50f1nb9/QCUKXP+/INej5C02ThGPlC
- DVFQ==
-X-Gm-Message-State: AB4q+uG4LsVumgL6PQmftxb62oQlTBJIQiRK759DBlrxlFSwQp0+t39V
- JkLNshvy195TLxvmvY28IkVrWAwGJSEKLw+6NUbEaQ3jzBFwk93e70abIxTR0xqCwLeyQl3P/cE
- 9P9ZDU4s=
-X-Gm-Gg: AZFdTZfJJBzclFbdNNFxR5TcYQvtJ64BJFf9cBuSJPvZfauyxMgj43ZjFTJW0Gd9kam
- CVn24GjqpOiywCj9LG67MNjHbEI5RTja1sJGlEzXTI2B8XPE3b8/SiQueG5XP8qG/UpN+IrvFFv
- oiiMUXHioQisFsgg8p0Ci0JfUP22H4k/6a+txH4KVWyFHqUYzI4I5s4aeeWRwvjDHV4qjhhq2cB
- zlBUuYN70sR6Le6/HgdzmgSj2lj0becUogeasvlcSqQqLdaIKAmvTw0LrA8s7AX7kDF7QceR7T+
- 5fTYmYrmghTRQ0Tkk9xHu6MzXKf+hP4ru3Li4afdtLwF8BwHXLZ0cIJ4qqmKKcDiFECvKBzesYe
- XVxzq/6wErgwdc6r6oY+UJicgfruPMu8mzTPPn4ArN9vjfeoMGERYQeISL0JE+qX57CqjpRKU09
- IvJpqRfPxEA9osdPTjJ7PwOiXCLoRfplfLvEfwKzI6bBtZ+WL5+6Bc2u+6xUnvAPM0riVpZFILS
- hNZBtmvKzgoONWWsV8ERnQCmFVZg9Wb/oVFzDnjSGfZjdkHbfqOKcF49KI8Rm8pc6XfCUzd5DBT
- /6lO48t7dVVuCb7qPQdtkBG+dTacvfAgzaWdHZOcCNuqAJgxshrE
-X-Received: by 2002:a05:7300:5b83:b0:386:9ff1:7f7d with SMTP id
- 5a478bee46e88-38b278ae184mr35818961eec.4.1798545261670; 
- Tue, 29 Dec 2026 03:54:21 -0800 (PST)
+ bh=cpnw+XUj3Rer2G2gvX7aw2gG2Mg+PVXg+3vbNEotD+A=;
+ b=A+s3wE85qNZ5a2ADo9IKg+LpViJOiaj+NEvjRXMk5gZdnZ8+3bU5AJwj7v3rK4MgEP
+ OJbkltDdsrZjmzAOm0ZLNIEFiaoKSlwEgcG3mBwR5eTDpG4joonztJodoGRWdOdXUQZK
+ yy45vrBlQw899fNDUfFaBoRmZW7tgLOi5MsVegEoLlUGkMp5sAUrDAL3EFs1SajTmxdQ
+ 6E07buF78kOW7sCyTp+42fuUi+Rgx4etrJ3yldjSrdnKr3hVIv1xPaSKHAI/v7NO/zy6
+ ZdwNMtqR5G6a7H23kGZZ+XAGe5hLJyb3DHLZNRtIDinFtGWM4b6BKdm0bW88U632x4m1
+ +XAQ==
+X-Gm-Message-State: AB4q+uHMQzmz+ftFec+bdH0JdWGaxGaBVkcQ3MzUaGQpW5vffs/7KDqo
+ mvqDlfCLUPrUZr4ulWGhwIyLa45PF7oQqwa7nbY4ln5etaPokW4/YTXjkkEGe3QmUkIsusLda3H
+ vkcWxoZs=
+X-Gm-Gg: AZFdTZcoPIIF5s5bwNDmHTmj6V1HcRPy5KKWp6H8UoBd53anxokmFfKHQ3SEIVEihI5
+ hq8NHmOHqYkVancxJi5o8PgaP6H6AOBVXobnGhoaw0/Fj+Fm+36FfNTrHYSv41xwxnPYRGXKCA8
+ eB7Zf7X5ajcAXv1P9cP5m0zwEEsKBbIQfsfYU5QMelHohl7rkkRuogA0UySdqu769RrlIl4r3DS
+ 8gCRHw3Tfh5YGzGvXUzLDfZZsFSjPBq6Z382cwMkL55G2mAnMXM2YwDptcNjDmnfZ2dDeOrRWB1
+ 4DohPoKx78hSRUh+OYHiZ5/rMH7sFg4rbPPNzLuB5VCiMmUsWUZqTRm2vXfPlQJLxxS0uYRYFv+
+ IffrftKZKiGyPRbICZ8oL3acQo1CIX+Ekhatv9RBSTGY5ePBOVYOssY/BTE8HC6RaQvV7XCUETL
+ cbF82iWP+vlKAPsssetpPluhd7KiriS3QIeePiTLaVWXPs1nvBe96jcnpZPsGkckV082+Qprkl0
+ zmQWuUl1d+fiz4is5dGMiU2zpCyLhHD32fWnWMDYwAvo7m1BYCTkR53IpbrMhxT2SNGNAOtSEvV
+ uL9NhPUrhphs1FA76RTZqAZwXe4YQv2ukx83q7+UeD4NrLPQBtx9JWppZmFcNVjbD/+HVrjupQ=
+ =
+X-Received: by 2002:a05:7300:5415:b0:38a:c0ac:7432 with SMTP id
+ 5a478bee46e88-38b278338b7mr32151180eec.19.1798545279439; 
+ Tue, 29 Dec 2026 03:54:39 -0800 (PST)
 Received: from stoup ([43.252.115.83]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38d38c24c0asm35541513eec.18.2026.12.29.03.54.19
+ 5a478bee46e88-38d38c24c0asm35541513eec.18.2026.12.29.03.54.37
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 03:54:21 -0800 (PST)
+ Tue, 29 Dec 2026 03:54:38 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Anton Johansson <anjo@rev.ng>, Yoshinori Sato <yoshinori.sato@nifty.com>
-Subject: [PULL 24/36] target/sh4: Use 64-bit TB flags
-Date: Tue, 29 Dec 2026 22:53:01 +1100
-Message-ID: <20261229115314.2458236-26-richard.henderson@linaro.org>
+ Anton Johansson <anjo@rev.ng>
+Subject: [PULL 31/36] accel/tcg: Widen TranslationBlock::flags to 64 bits
+Date: Tue, 29 Dec 2026 22:53:08 +1100
+Message-ID: <20261229115314.2458236-33-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261229115314.2458236-1-richard.henderson@linaro.org>
 References: <20261229115314.2458236-1-richard.henderson@linaro.org>
@@ -80,8 +81,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1331;
- envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1331.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1336;
+ envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1336.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -109,54 +110,81 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 
-TranslationBlock::flags and TCGTBCPUState::flags are now
-64-bit, use matching types for the values derived from them.
+32-bit host support was removed in v11.0.0 (with commit 372ec46b9f
+"meson: Reject 32-bit hosts"), so there is no reason to keep the TB
+flags 32-bit. The wider field fills the 4-byte hole between icount
+and tc, leaving sizeof(TranslationBlock) unchanged. Widen
+TCGTBCPUState::flags too.
+
+Feed the upper 32 bits into the TB hash, and adapt format string.
 
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Reviewed-by: Anton Johansson <anjo@rev.ng>
-Reviewed-by: Yoshinori Sato <yoshinori.sato@nifty.com>
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
-Message-ID: <20261223103130.81198-19-philmd@mailo.com>
+Message-ID: <20261223102740.80448-3-philmd@mailo.com>
 ---
- target/sh4/cpu.c       | 2 +-
- target/sh4/translate.c | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ accel/tcg/tb-hash.h              | 5 +++--
+ include/accel/tcg/tb-cpu-state.h | 2 +-
+ include/exec/translation-block.h | 2 +-
+ accel/tcg/cpu-exec.c             | 2 +-
+ 4 files changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/target/sh4/cpu.c b/target/sh4/cpu.c
-index f73b63ba87..91278b7080 100644
---- a/target/sh4/cpu.c
-+++ b/target/sh4/cpu.c
-@@ -47,7 +47,7 @@ static vaddr superh_cpu_get_pc(CPUState *cs)
- static TCGTBCPUState superh_get_tb_cpu_state(CPUState *cs)
+diff --git a/accel/tcg/tb-hash.h b/accel/tcg/tb-hash.h
+index f7b159f04c..819b594618 100644
+--- a/accel/tcg/tb-hash.h
++++ b/accel/tcg/tb-hash.h
+@@ -63,9 +63,10 @@ static inline unsigned int tb_jmp_cache_hash_func(vaddr pc)
+ 
+ static inline
+ uint32_t tb_hash_func(tb_page_addr_t phys_pc, vaddr pc,
+-                      uint32_t flags, uint64_t flags2, uint32_t cf_mask)
++                      uint64_t flags, uint64_t flags2, uint32_t cf_mask)
  {
-     CPUSH4State *env = cpu_env(cs);
+-    return qemu_xxhash8(phys_pc, pc, flags2, flags, cf_mask);
++    /* Fold the upper flag bits into the cf_mask slot. */
++    return qemu_xxhash8(phys_pc, pc, flags2, flags, cf_mask ^ (flags >> 32));
+ }
+ 
+ #endif
+diff --git a/include/accel/tcg/tb-cpu-state.h b/include/accel/tcg/tb-cpu-state.h
+index 1903af4c2a..07195df020 100644
+--- a/include/accel/tcg/tb-cpu-state.h
++++ b/include/accel/tcg/tb-cpu-state.h
+@@ -14,7 +14,7 @@
+ 
+ typedef struct TCGTBCPUState {
+     vaddr pc;
 -    uint32_t flags;
 +    uint64_t flags;
+     uint32_t cflags;
+     uint64_t cs_base;
+ } TCGTBCPUState;
+diff --git a/include/exec/translation-block.h b/include/exec/translation-block.h
+index 95523e53e3..8fca1bd922 100644
+--- a/include/exec/translation-block.h
++++ b/include/exec/translation-block.h
+@@ -76,7 +76,7 @@ struct TranslationBlock {
+      */
+     uint64_t cs_base;
  
-     flags = env->flags
-             | (env->fpscr & TB_FLAG_FPSCR_MASK)
-diff --git a/target/sh4/translate.c b/target/sh4/translate.c
-index 5729a757f1..0f43a5dced 100644
---- a/target/sh4/translate.c
-+++ b/target/sh4/translate.c
-@@ -36,7 +36,7 @@
- typedef struct DisasContext {
-     DisasContextBase base;
+-    uint32_t flags; /* flags defining in which context the code was generated */
++    uint64_t flags; /* flags defining in which context the code was generated */
+     uint32_t cflags;    /* compile flags */
  
--    uint32_t tbflags;  /* should stay unmodified during the TB translation */
-+    uint64_t tbflags;  /* should stay unmodified during the TB translation */
-     uint32_t envflags; /* should stay in sync with env->flags using TCG ops */
-     int memidx;
-     int gbank;
-@@ -2177,7 +2177,7 @@ static void decode_gusa(DisasContext *ctx, CPUSH4State *env)
- static void sh4_tr_init_disas_context(DisasContextBase *dcbase, CPUState *cs)
- {
-     DisasContext *ctx = container_of(dcbase, DisasContext, base);
--    uint32_t tbflags;
-+    uint64_t tbflags;
-     int bound;
+ /* Note that TCG_MAX_INSNS is 512; we validate this match elsewhere. */
+diff --git a/accel/tcg/cpu-exec.c b/accel/tcg/cpu-exec.c
+index 4497701486..cba4e634f6 100644
+--- a/accel/tcg/cpu-exec.c
++++ b/accel/tcg/cpu-exec.c
+@@ -271,7 +271,7 @@ static void log_cpu_exec(vaddr pc, CPUState *cpu,
+     if (qemu_log_in_addr_range(pc)) {
+         qemu_log_mask(CPU_LOG_EXEC,
+                       "Trace %d: %p [%08" PRIx64
+-                      "/%016" VADDR_PRIx "/%08x/%08x] %s\n",
++                      "/%016" VADDR_PRIx "/%08" PRIx64 "/%08x] %s\n",
+                       cpu->cpu_index, tb->tc.ptr, tb->cs_base, pc,
+                       tb->flags, tb->cflags, lookup_symbol(pc));
  
-     ctx->tbflags = tbflags = ctx->base.tb->flags;
 -- 
 2.53.0
 
