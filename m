@@ -1,39 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72780606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 769C5606A335
 	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:18:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=T2i2Mi3T
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=Y186MJk0
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYxD-0001Tl-2j; Tue, 29 Dec 2026 10:17:38 -0500
+	id 1xiYwr-00015R-Ci; Tue, 29 Dec 2026 10:17:13 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYwy-0001IN-N1
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:17:25 -0500
-Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYwn-0000yy-Lb
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:17:10 -0500
+Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYww-0007qA-W6
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:17:20 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYwm-0006Fk-0s
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:17:09 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798557437; bh=1veDTMGLY4u42NlcijCN322ynN/JgNgezq4XM5W1wb8=;
+ t=1798557426; bh=2I8s4Fa+XbLKjM3l3a51YVvOhB4tvAkqDJSOFVN44yI=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=T2i2Mi3T14nhDiu0+lZfZK2hWDenC/oB4jN6ZCBVsMXpd9fNL45jQQ2Yh2sc+4VYP
- SiZkYVhZuaDPTduLl3rW3SU8Ly4uJVJ8Zj6G+BtbdeesYzwwP+eQgj2W8lPKu8K01M
- y9rZj9gKv61AEVTBXH7f5vjKzdHz3nz2UZScR1W4=
-Received: by be1-6.in.mailobj.net [192.168.91.16] with ESMTP
+ b=Y186MJk0D0qb2oJBfx2uH8SUpNJJ9st5gBNZLWYcKEUOXYchTSOy7cBVyqHpqZ1LZ
+ J16wao31z+nI8UTeksQLZE5kVc2sKdjuAvEw7xDppOMLyTdQNlhMzAueIJxy945+uY
+ 6485Ke4VoWMW4TL3+PMs/AsB+Ij/nSIDcqdPjTn4=
+Received: by be1-8.in.mailobj.net [192.168.91.18] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:17:17 +0100 (CET)
-X-EA-Auth: 20WDSXNoNixSvTmUEQYba/UqZ2BKxUPitKI77pyz50FDiGHzUxrSYM7ZsWOV6ABoVzwyEXnaVMWBg0NslBPJ9Q2CbaaALQfF
+ Tue, 29 Dec 2026 16:17:06 +0100 (CET)
+X-EA-Auth: meZftWShwzGQgJnExKAijVw1dTW5gMVUW4sXHfk+wQI0AwfbdGC3aZPwi3riVmiUJX4tH8Hexr0K3l+c8ZApLa+pRpNwktoL
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 116/159] hw/i386/xen/xen_platform: Convert to Resettable
- interface
-Date: Tue, 29 Dec 2026 15:54:47 +0100
-Message-ID: <20261229145532.53540-117-philmd@mailo.com>
+Subject: [PULL 115/159] hw/watchdog/wdt_imx2: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:54:46 +0100
+Message-ID: <20261229145532.53540-116-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -41,7 +40,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.12; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -71,52 +70,48 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 Replace the deprecated device_class_set_legacy_reset() with the
-three-phase ResettableClass interface by setting phases.hold directly,
-as TYPE_PCI_DEVICE does not implement a parent reset method.
+Resettable interface by implementing the hold phase in
+imx2_wdt_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
-Acked-by: Stefano Stabellini <sstabellini@kernel.org>
+Reviewed-by: Bernhard Beschow <shentey@gmail.com>
 Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261129-xen-platform-resettable-v1-1-6648ec2f0660@gmail.com>
+Message-ID: <20261130-watchdog-resettable-v1-5-e6616b35ad64@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/i386/xen/xen_platform.c | 7 ++++---
+ hw/watchdog/wdt_imx2.c | 7 ++++---
  1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/hw/i386/xen/xen_platform.c b/hw/i386/xen/xen_platform.c
-index ec0084d6fb86..dd0ddc953319 100644
---- a/hw/i386/xen/xen_platform.c
-+++ b/hw/i386/xen/xen_platform.c
-@@ -574,9 +574,9 @@ static void xen_platform_realize(PCIDevice *dev, Error **errp)
-     platform_fixed_ioport_init(d);
+diff --git a/hw/watchdog/wdt_imx2.c b/hw/watchdog/wdt_imx2.c
+index b4196de70218..e526c345bf40 100644
+--- a/hw/watchdog/wdt_imx2.c
++++ b/hw/watchdog/wdt_imx2.c
+@@ -43,9 +43,9 @@ static void imx2_wdt_expired(void *opaque)
+     }
  }
  
--static void platform_reset(DeviceState *dev)
-+static void platform_reset_hold(Object *obj, ResetType type)
+-static void imx2_wdt_reset(DeviceState *dev)
++static void imx2_wdt_reset_hold(Object *obj, ResetType type)
  {
--    PCIXenPlatformState *s = XEN_PLATFORM(dev);
-+    PCIXenPlatformState *s = XEN_PLATFORM(obj);
+-    IMX2WdtState *s = IMX2_WDT(dev);
++    IMX2WdtState *s = IMX2_WDT(obj);
  
-     platform_fixed_ioport_reset(s);
- }
-@@ -585,6 +585,7 @@ static void xen_platform_class_init(ObjectClass *klass, const void *data)
+     ptimer_transaction_begin(s->timer);
+     ptimer_stop(s->timer);
+@@ -301,10 +301,11 @@ static const Property imx2_wdt_properties[] = {
+ static void imx2_wdt_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
-     PCIDeviceClass *k = PCI_DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     k->realize = xen_platform_realize;
-     k->vendor_id = PCI_VENDOR_ID_XEN;
-@@ -595,7 +596,7 @@ static void xen_platform_class_init(ObjectClass *klass, const void *data)
-     k->revision = 1;
-     set_bit(DEVICE_CATEGORY_MISC, dc->categories);
-     dc->desc = "XEN platform pci device";
--    device_class_set_legacy_reset(dc, platform_reset);
-+    rc->phases.hold = platform_reset_hold;
-     dc->vmsd = &vmstate_xen_platform;
- }
- 
+     device_class_set_props(dc, imx2_wdt_properties);
+     dc->realize = imx2_wdt_realize;
+-    device_class_set_legacy_reset(dc, imx2_wdt_reset);
++    rc->phases.hold = imx2_wdt_reset_hold;
+     dc->vmsd = &vmstate_imx2_wdt;
+     dc->desc = "i.MX2 watchdog timer";
+     set_bit(DEVICE_CATEGORY_WATCHDOG, dc->categories);
 -- 
 2.55.0
 
