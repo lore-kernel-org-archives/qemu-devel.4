@@ -1,94 +1,151 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C3EC606A685
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 20:00:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EC56606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 20:01:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e+jqvzMW
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hYElSUQ7;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hSr8bdzy
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xidMG-0007F5-DO; Tue, 29 Dec 2026 14:59:44 -0500
+	id 1xidNE-0007oL-1K; Tue, 29 Dec 2026 15:00:44 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <vaibhav.chahar26@gmail.com>)
- id 1xibMD-0004lF-EB
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 12:51:38 -0500
-Received: from mail-dl1-x122b.google.com ([2607:f8b0:4864:20::122b])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <vaibhav.chahar26@gmail.com>)
- id 1xibM3-0005lu-5Y
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 12:51:25 -0500
-Received: by mail-dl1-x122b.google.com with SMTP id
- a92af1059eb24-1b5ffcf1681so8522277c88.1
- for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 09:51:22 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
+ id 1xidN7-0007mF-GN
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 15:00:37 -0500
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
+ id 1xidN4-0005e6-MI
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 15:00:37 -0500
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BTJakW62583986
+ for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 20:00:32 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ mdxtcarNfDmVwFTNLGx9hR7KxuUjMu74CKNNqNrC85s=; b=hYElSUQ7qxfGF9JN
+ 153zws57Xj6weDUpBlT3SN8Q27zhJM0VlH81Klplp0PACw5nLA9CfsVqGPxFXWV/
+ Gf4Bo+fW3J9lqQW0q7PsZ8+Hvrmjjggb0hfYjwfXBW+UKqASehY9VsdzP9IooPE+
+ QBl9PnRjZlfbcf0fQlAkhZ+4FxXE76FiA2SA8wfvCglyu1jx42Yr52c0xb9CGa6r
+ XiEi6hfSnJp8kUuc9KsmLHYPHbg3q8oY7J43kTAPilW2HYUww1OHP9zFOWkLrbDX
+ PUccW+K3tDsyKLBztXttbm2igRmqyqAslxqYd7UbfJ6V/a/90Zq3Y3RP4jh7iAsZ
+ tH3zzg==
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com
+ [209.85.219.72])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juwstv0fp-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 20:00:32 +0000 (GMT)
+Received: by mail-qv1-f72.google.com with SMTP id
+ 6a1803df08f44-9264e1e1959so99571376d6.0
+ for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 12:00:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798566681; x=1799171481; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=0DSkLHB0inxLKw/mM/tkcTtOL0jnEDUJVYXXHSaVYME=;
- b=e+jqvzMWI20obN4Dro5yJsDAotFEeNOiXnlSpsqlbiVM9utgQNKMEbRZT8jItSsIHF
- 58TekKOb53EG8D6sqRBth+4aqqhZjDEFXIjjH9fkXMI/P6ZZn5SCj28Hc0ZDBQ8d6goM
- uraUhcvG1Rrzp7W2irb62iQFcQgU7pn/2I5tu1iqUiH0QvOkHvP6kbrYkHMlmRpOItE4
- lM1W0lgRpZKkNNQ6yDjuvB5O+f3hVSy/QY9sm9r0q7drzBjI9KgLpl0lUy1Rowx+BNn1
- imU4xP0RM4UYb5wMxCstETjK9S3U6IAjaZuWRWVWNcvawkIkgC7lExECefWqgPkbQTKR
- odUQ==
+ d=oss.qualcomm.com; s=google; t=1798574432; x=1799179232; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=mdxtcarNfDmVwFTNLGx9hR7KxuUjMu74CKNNqNrC85s=;
+ b=hSr8bdzyX2p4OSjfnsOq9iWIUV/3h7351gAHtZrpTKyG0VPN2zvy7xqjM5BXTzfbL0
+ R4yAnII9dPZ7B+az6AJ9CsknExmSEGqCPqPwI8x1VcXF51BIs88jQV0lKp8NVwTws04E
+ V8I9DBWInpThy33FX6JxAQwQeeVC/eawCqgsOkXWWo0Iih0k6C5S7oKF9I0frrEiE5Kk
+ PDuEhtUzSu2jiA1Ob9dbWXO90WjtH47B0nekyc+ytfsL0YvpWr6nwG1stzqlMGrYgtPQ
+ hbzUtXtTRD/W3gtmNoQvMdk3znsBVO8dG2Sg8iSYK8S5lAXFj8sfqBK9Iat/R01e/eTz
+ 5GYQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798566681; x=1799171481;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=1e100.net; s=20260707; t=1798574432; x=1799179232;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=0DSkLHB0inxLKw/mM/tkcTtOL0jnEDUJVYXXHSaVYME=;
- b=jB04VSd7g1rEMk9m1rahRQFnpW1vWwceOL6+OV/AoeRy+aoHotJ+ArbZPox03opRkx
- yQ8YRITbUOqbr0vmWoR1HCIgrpcyYv30h+AX5+CCTgqTQctkJGy7U325S9ylmM3Kqkbo
- US4dyUJq/X+a+cu2SJ+w+oJDP0e7c0UsFx6veZe1KPYXq4WfZeCP0YI0+pDf/j2mrjlG
- OUO54n21auUrgvL6YIuz+1MCezrXjeIET7gOS7tSifjl7ghM0OQXHcmYCF+qmTOKNT97
- CT4sdv/luKY4PE4LSqjtvlApyOaX3/Fa14v+2XSeSBiJnSh4eg3H9ELjW29zZMveIWEa
- W+7Q==
-X-Gm-Message-State: AB4q+uHz5ZqlPHsXLOBtaNGyIrlEoggIx++mOlQcvcqdCrXUb6gG0ZOm
- ELfbn4tvmCIr41TKXqwgF/OU/aIZXurxwsz0kX+iCWg2yOpQvggJbue/HqzFmbzt
-X-Gm-Gg: AZFdTZc9p7nhUlSDZ1GVxq/X6NNU6/nHVrTIGcGqeJGanV9P3qmKH7RIOLjK7wh6DeS
- mD0uRvPn5r3G2B6RkYCM+W+z0tAzi2KjgBcbmnS3NwBefHNkguC54AWCyjQTHUr8TCBDTl5fB1B
- a6fBp90CTKVG/EVp1ZfuR+Lnj4dfHxZALYLuU8/aY3zyvXvkjT3q8LzuDEOigeWMRWRjjKb1+FI
- FRcQmRd1BAOQxe3GcQR3zFOal2RE4OkzAP7HuH7TK2ENpBv9vwH/ZEpPtZcLnkQ/GJLJYFWtkTc
- 6/HGPfJXtkocfdAZfaLEohrz2acH0n2uPzg1coktQLz/4oIn7ilC5PQLk4DM6xkgoLFZ3FKkAlp
- Vn9onpgXLGQ57pq1szWgqlPkeSrqzUbLiaDcfg1A7z+ynnelubRMdLnIlbTzMQqegTxu1dG7Qa/
- xmbqDSVS/Y2rdrg+HEw/HsJaFIjAoOTmPZwXqxP1THwWwASL5aaoh1kW8YegM3QwNCyfVxL1ZUl
- u/I0P5gmLBAm7h9tlq5mUPEi2bgkNZrrOcqEPcFHrFQMwlr50Ox+TqQoHXas0qRwfFFLXoDVO6q
- HsDf6h2bE/bpQzm5CusUsJ6tVYKSnFMATaKMHQDQtoob9xJ0bQmUUuO3zA==
-X-Received: by 2002:a05:7022:b162:10b0:185:33ab:4d55 with SMTP id
- a92af1059eb24-1c9ba353ef4mr20476050c88.29.1798566680778; 
- Tue, 29 Dec 2026 09:51:20 -0800 (PST)
-Received: from omarchy ([2401:4900:4e18:7691:29c9:bd3f:b83e:e80a])
+ bh=mdxtcarNfDmVwFTNLGx9hR7KxuUjMu74CKNNqNrC85s=;
+ b=pM8bwFWwOZVuki4UayQwCDH5l5HAJz7o01ECTh6lV2qN3md4HxZ7/LGD0t5Z15tgGr
+ l3BccMeOdRwVzqNrNuBUPmQ+kc9cko8jqedb2zOn+JjLhJi5orFaiyybKrrZM19UQ0WS
+ Mra/17qhCk5P2V23usZdokuOmFyrZI7HuB/FjttQpX6EXmZ9cWWBpErOYyFNYGJyb1Is
+ A3sGHMgpp6CQZvVpnCkXX6r+y7O9PN5r9B1OxJT2VbzGaq4lf39bTuDyF3MzdWkIaBAt
+ zcBVsauwamgpV+Z/ddMHPql+CmyVs8yWeKtNdYL0NVsL2s5VdgPebZrsIUi2qSPJJ3gL
+ X5AA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEOmiq0zq95rNO/k+xJHZta4DI7x0/tDu3H9MGH7djZVV4AgukIjPP3O681oQ6OmHs4vrHlt4Vu+rQc@nongnu.org
+X-Gm-Message-State: AB4q+uEeGI4CsVz/mxEdLMsJErBk3kTBPb/E0YEOdnv9kAA7umC+wNQJ
+ UeVMvn7xZOs+XsMyWi+jYzphUzDHKyWxeY0kQ2KsRtq5XtQTUcIOUBjCuO6LQLFQ4pPq6rQc1gw
+ 1swx/VZXxZ0SyzI+Tid7TvxZVZr34vhwslRqkEY9wnTkSAoDpm6m71NApIQ==
+X-Gm-Gg: AZFdTZdkZIGZ2iEmhrx+FTNs4wbeHkO5I/XlX5Ozu+6hq0x3fGlWiTW5FDdzAai3ooA
+ dUS2Dn7DFJpneFQCe2muUSeKJ1k0osaP24AQVi3iIPKo63xAb0W1oRsnmn3Ak058NjcRYjx7PE7
+ FDrG5W6YhO5M0GA8uZosFz4Kf/nOV2JHgielXQ6HHtERqa/bR0DTybR5KtqcZbVnFTcn4gijw8B
+ WpXIzd1fXbknGe5vlF5JK7O3ASGZNTJPorQAIaFbN/TA9c3ZASChhcJSYM30VFbLTw0OLKB/6J1
+ /ncLzrwWGGzBcpSIeQV0MMvREIzbbGUGNti2iei3gAFABPr5zG3+/MT1w2Ld3RNcTiPu7aHN+Wx
+ 9/RwWRB+Z3kr0goRre40Xansd8GaB+r1vNdWSd1TT67hKpvvdPyzx8/L8hpAwd0Bc4wurdLWvlW
+ epjdnoyBviuCOk10U0q+m2
+X-Received: by 2002:a05:6214:1250:b0:917:bfa7:2598 with SMTP id
+ 6a1803df08f44-9249fc66c9amr419050986d6.18.1798574431568; 
+ Tue, 29 Dec 2026 12:00:31 -0800 (PST)
+X-Received: by 2002:a05:6214:1250:b0:917:bfa7:2598 with SMTP id
+ 6a1803df08f44-9249fc66c9amr419049986d6.18.1798574430848; 
+ Tue, 29 Dec 2026 12:00:30 -0800 (PST)
+Received: from [192.168.68.102] ([187.101.184.254])
  by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1c452cdfcaesm81959577c88.2.2026.12.29.09.51.17
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 09:51:20 -0800 (PST)
-From: Vaibhav Chahar <vaibhav.chahar26@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>,
- Paolo Bonzini <pbonzini@redhat.com>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Vaibhav Chahar <vaibhav.chahar26@gmail.com>
-Subject: [PATCH] tests/qtest: Add qtest for the Infineon DPS310 sensor
-Date: Tue, 29 Dec 2026 23:20:45 +0530
-Message-ID: <20261229175045.325489-1-vaibhav.chahar26@gmail.com>
-X-Mailer: git-send-email 2.56.1
+ 6a1803df08f44-9246edc5b2bsm263246536d6.3.2026.12.29.12.00.28
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 29 Dec 2026 12:00:30 -0800 (PST)
+Message-ID: <b0c64c1a-fcbf-45a2-8059-649fd583dab6@oss.qualcomm.com>
+Date: Tue, 29 Dec 2026 17:00:27 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::122b;
- envelope-from=vaibhav.chahar26@gmail.com; helo=mail-dl1-x122b.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC] target/riscv: fix mstatus.FS dirty tracking across
+ chained TBs
+To: WX Chen <wxchen0913@gmail.com>, qemu-devel@nongnu.org
+Cc: Palmer Dabbelt <palmer@dabbelt.com>,
+ Alistair Francis <alistair.francis@wdc.com>, Weiwei Li
+ <liwei1518@gmail.com>, LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org,
+ Max Chou <max.chou@sifive.com>
+References: <20261225-test-riscv-fs-tb-flags-v1-1-716a59b0267a@gmail.com>
+From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <20261225-test-riscv-fs-tb-flags-v1-1-716a59b0267a@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA3OSBTYWx0ZWRfX11YtRvggjwvj
+ xn4w9wdN32hwi9Ms8KjwR6hWZJFB3RGpH7fscpTBS42qkM+9AswBIslBrYStDj9/AlfTjMHhYya
+ HnaeWyfnkXsY6cSVbwQvNnZYRoBcjY8=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA3OSBTYWx0ZWRfX+qYefdIqhB2W
+ Oc7/9rfRA5N0QsFQ9+eks3fHPMRPfRW9fl9P856gC1I9vbKFh9Ywk3K8dS46HMU1hI1cRHPIYK4
+ aPEs/fB5+Q3FcXNBuH9YsD0h45yk5rcgzCbsNVaiCAnO0/6Q9HHEAS/skSEyFeSuKjPGLDQGdH6
+ 8myvM8mqYNlx6Z8Bhd/FONybJWBYZxXkqu2MJV8AwVYa95xRSfYzZS2qyjp6pwtw+F3wQsDU9Dw
+ KNVF6nKINWEJKmRVHOpKmdjQH6NPeN3IZemHQt5wOxaSHnXGAfYPxXA5lvqSPyGxOvzTcpXvMRl
+ TqprmnFXXjGA3rdy4I7V8I/VXlJwO2POkaJCvpdIW3E6O+2bto+zZ34GHjZQ1OGv82cArwYl29S
+ XlCAhavNbIWzFSF65VfzzTd6ZFAnAfGkRZpHZnDTEbNopXFrixEhkSag+3k0OVHnv54lz1a1ho/
+ AIZ3KEDWNoebS+Rcy4g==
+X-Proofpoint-ORIG-GUID: pV--To7HKGX2clTVOusEoaAyg9HIFfj2
+X-Proofpoint-GUID: pV--To7HKGX2clTVOusEoaAyg9HIFfj2
+X-Authority-Analysis: v=2.4 cv=P9yvFSAu c=1 sm=1 tr=0 ts=6b341160 cx=c_pps
+ a=7E5Bxpl4vBhpaufnMqZlrw==:117 a=qAKiuLvaSKVNwkkSVXEQxw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=GF_k-Ck5usOFIGSh8r0A:9 a=QEXdDO2ut3YA:10
+ a=pJ04lnu7RYOZP9TFuWaZ:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-29_05,2026-12-29_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 adultscore=0 spamscore=0 lowpriorityscore=0 clxscore=1015
+ bulkscore=0 malwarescore=0 phishscore=0 impostorscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290079
+Received-SPF: pass client-ip=205.220.180.131;
+ envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Tue, 29 Dec 2026 14:59:40 -0500
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -99,248 +156,231 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a libqos qtest for the Infineon DPS310 I2C pressure and temperature
-sensor (attached to I2C bus at address 0x76). It tests:
 
-1. Default values for PRS_CFG, MEAS_CFG, TMP_CFG and CFG_REG on startup.
-  (test_defaults())
 
-2. Write and read to writable registers to confirm the write operation
-  on PRS_CFG, MEAS_CFG, TMP_CFG and CFG_REG (0x06 - 0x09).
-  (rw_regs_test())
+On 12/25/2026 12:29 AM, WX Chen wrote:
+> The mstatus.FS field is part of the TB lookup key. FS can change
+> during TB execution in several ways:
+> 
+>    1. Unconditional dirtying on floating-point register writes.
+>    2. Conditional dirtying when new floating-point exception flags
+>       are set.
+> 
+> When a TB contains an instruction that conditionally dirties FS
+> and ends with a direct jump, such as JAL, the same exit slot may
+> be reached with different FS values across executions.
+> 
+> For example, run the following code twice. On each run, start TB_A
+> with FS = Clean, fflags = 0, ft1 = +0.0 and a0 = 0x3f800000.
+> 
+>      TB_A:
+>          flt.s   t0, ft0, ft1        # may set FS to Dirty
+>          j       TB_B                # direct chaining to TB_B
+> 
+>      TB_B:
+>          fmv.w.x ft2, a0
+>          csrr    t1, mstatus
+> 
+> On the first run, ft0 holds a quiet NaN. FLT.S sets NV, making FS
+> Dirty. TB_A's exit slot is linked to a translation of TB_B that
+> assumes FS is Dirty.
+> 
+> On the second run, ft0 holds +0.0. FLT.S sets no new flags, so FS
+> remains Clean. The direct link reuses the same translation of TB_B
+> without rechecking FS.
+> 
+> This is okay when TB_B assumes that FS is Clean, because in this case,
+> mark_fs_dirty() will emit code to set FS to Dirty. The problem is that
+> when TB_B assumes that FS is Dirty, mark_fs_dirty() will simply be a
+> no-op. As a result, if FS is actually Clean on entry to TB_B, it will
+> remain Clean even after FMV.W.X modifies ft2, potentially leading to the
+> loss of floating-point state during a context switch.
+> 
+> Fix this by replacing the FS field in the TB lookup key with a single
+> FS_ENABLED bit. This way, runtime changes to FS from Initial or Clean
+> to Dirty no longer affect the TB lookup key.
+> 
+> In system emulation with the F extension, the first call to
+> mark_fs_dirty() in each TB now emits code to set FS to Dirty, even
+> if FS is already Dirty on entry. Subsequent calls within the same
+> TB remain no-ops.
+> 
+> In system emulation tests, SQLite ran faster and required
+> fewer TB translations. However, regressions were also observed. The
+> regression was more pronounced in tight loops like the one below:
+> 
+>      loop:
+>          fmv.w.x ft0, a0
+>          addi    t0, t0, -1
+>          bnez    t0, loop
+> 
+> Signed-off-by: WX Chen <wxchen0913@gmail.com>
+> ---
 
-3. Test reset behaviour and register values to confirm the change after
-  register write (0x0c): a non-magic value is ignored and leaves
-  registers unchanged, magic value resets them to defaults.
-  (test_reset())
+Please add a:
 
-4. Test read-only protection for pressure and temperature output
-  registers, all 18 calibration bytes (0x10-0x21), COEF_SRC (0x28) and
-  undocumented register 0x32 (ro_regs_test())
+Fixes: 055b0d88ee ("target/riscv: Set mstatus.FS dirty when scalar FP raises exceptions")
 
-5. Test that out of bounds write are ignored, read returns 0xff at 0x33,
-  and 0x32 is always untouched (oob_test())
 
-6. Test unimplemented register gaps across 0x00-0x32, returning 0xff on
-  read (unimp_reg_test())
+The patch LGTM:
 
-Signed-off-by: Vaibhav Chahar <vaibhav.chahar26@gmail.com>
----
-FWIW,
-Tested with:
-  QTEST_QEMU_BINARY=./build/qemu-system-arm ./build/tests/qtest/qos-test
 
- tests/qtest/dps310-test.c | 179 ++++++++++++++++++++++++++++++++++++++
- tests/qtest/meson.build   |   1 +
- 2 files changed, 180 insertions(+)
- create mode 100644 tests/qtest/dps310-test.c
+Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 
-diff --git a/tests/qtest/dps310-test.c b/tests/qtest/dps310-test.c
-new file mode 100644
-index 0000000..6557533
---- /dev/null
-+++ b/tests/qtest/dps310-test.c
-@@ -0,0 +1,179 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+/*
-+ * QTest testcase for the Infineon DPS310 pressure and temperature sensor
-+ *
-+ * Copyright (c) 2026 Vaibhav Chahar <vaibhav.chahar26@gmail.com>
-+ */
-+
-+#include "qemu/osdep.h"
-+#include "libqos/qgraph.h"
-+#include "libqos/i2c.h"
-+
-+#define DPS310_ADDR         0x76
-+#define DPS310_RDY_ALL      0xf0 /* COEF_RDY | SENSOR_RDY | TMP_RDY | PRS_RDY */
-+
-+#define DPS310_PRS_B2       0x00
-+#define DPS310_PRS_B1       0x01
-+#define DPS310_PRS_B0       0x02
-+#define DPS310_TMP_B2       0x03
-+#define DPS310_TMP_B1       0x04
-+#define DPS310_TMP_B0       0x05
-+#define DPS310_PRS_CFG      0x06
-+#define DPS310_TMP_CFG      0x07
-+#define DPS310_MEAS_CFG     0x08
-+#define DPS310_CFG_REG      0x09
-+#define DPS310_RESET        0x0c
-+#define DPS310_COEF_BASE    0x10
-+#define DPS310_COEF_SRC     0x28
-+#define DPS310_UNDOC_REG    0x32
-+
-+#define DPS310_RESET_MAGIC  0x09 /* BIT(0) | BIT(3) */
-+
-+/* verify default values of registers at startup */
-+static void test_defaults(void *obj, void *data, QGuestAllocator *alloc)
-+{
-+    QI2CDevice *i2cdev = (QI2CDevice *)obj;
-+
-+    g_assert_cmphex(i2c_get8(i2cdev, DPS310_MEAS_CFG), ==, DPS310_RDY_ALL);
-+    g_assert_cmphex(i2c_get8(i2cdev, DPS310_CFG_REG), ==, 0x00);
-+    g_assert_cmphex(i2c_get8(i2cdev, DPS310_TMP_CFG), ==, 0x80);
-+    g_assert_cmphex(i2c_get8(i2cdev, DPS310_PRS_CFG), ==, 0x00);
-+}
-+
-+static void rw_regs_test(void *obj, void *data, QGuestAllocator *alloc)
-+{
-+    QI2CDevice *i2cdev = (QI2CDevice *)obj;
-+
-+    i2c_set8(i2cdev, DPS310_CFG_REG, 0x33);
-+    g_assert_cmphex(i2c_get8(i2cdev, DPS310_CFG_REG), ==, 0x33);
-+
-+    i2c_set8(i2cdev, DPS310_TMP_CFG, 0x44);
-+    g_assert_cmphex(i2c_get8(i2cdev, DPS310_TMP_CFG), ==, 0x44);
-+
-+    i2c_set8(i2cdev, DPS310_MEAS_CFG, 0x55);
-+    g_assert_cmphex(i2c_get8(i2cdev, DPS310_MEAS_CFG), ==, 0x55);
-+
-+    i2c_set8(i2cdev, DPS310_PRS_CFG, 0x66);
-+    g_assert_cmphex(i2c_get8(i2cdev, DPS310_PRS_CFG), ==, 0x66);
-+}
-+
-+static void test_reset(void *obj, void *data, QGuestAllocator *alloc)
-+{
-+    QI2CDevice *i2cdev = (QI2CDevice *)obj;
-+
-+    /* pass values to registers */
-+    i2c_set8(i2cdev, DPS310_CFG_REG, 0x33);
-+    i2c_set8(i2cdev, DPS310_TMP_CFG, 0x44);
-+    i2c_set8(i2cdev, DPS310_MEAS_CFG, 0x55);
-+    i2c_set8(i2cdev, DPS310_PRS_CFG, 0x66);
-+
-+    /*
-+     * pass any non-magic value to reset reg and confirm values of reg
-+     * remain same
-+     */
-+    i2c_set8(i2cdev, DPS310_RESET, 0x01);
-+
-+    g_assert_cmphex(i2c_get8(i2cdev, DPS310_CFG_REG), ==, 0x33);
-+    g_assert_cmphex(i2c_get8(i2cdev, DPS310_TMP_CFG), ==, 0x44);
-+    g_assert_cmphex(i2c_get8(i2cdev, DPS310_MEAS_CFG), ==, 0x55);
-+    g_assert_cmphex(i2c_get8(i2cdev, DPS310_PRS_CFG), ==, 0x66);
-+
-+    /* Pass magic value to reset reg */
-+    i2c_set8(i2cdev, DPS310_RESET, DPS310_RESET_MAGIC);
-+
-+    /* confirm that it reset the registers to default values */
-+    g_assert_cmphex(i2c_get8(i2cdev, DPS310_CFG_REG), ==, 0x00);
-+    g_assert_cmphex(i2c_get8(i2cdev, DPS310_TMP_CFG), ==, 0x80);
-+    g_assert_cmphex(i2c_get8(i2cdev, DPS310_MEAS_CFG), ==, DPS310_RDY_ALL);
-+    g_assert_cmphex(i2c_get8(i2cdev, DPS310_PRS_CFG), ==, 0x00);
-+}
-+
-+static void ro_regs_test(void *obj, void *data, QGuestAllocator *alloc)
-+{
-+    QI2CDevice *i2cdev = (QI2CDevice *)obj;
-+
-+    /* passing the set command should have no effect on the read-only regs */
-+    i2c_set8(i2cdev, DPS310_PRS_B2, 0x33);
-+    i2c_set8(i2cdev, DPS310_PRS_B1, 0x44);
-+    i2c_set8(i2cdev, DPS310_PRS_B0, 0x66);
-+    i2c_set8(i2cdev, DPS310_TMP_B2, 0x55);
-+    i2c_set8(i2cdev, DPS310_TMP_B1, 0x77);
-+    i2c_set8(i2cdev, DPS310_TMP_B0, 0x88);
-+    i2c_set8(i2cdev, DPS310_COEF_SRC, 0xcc);
-+    i2c_set8(i2cdev, DPS310_UNDOC_REG, 0xdd);
-+
-+    g_assert_cmphex(i2c_get8(i2cdev, DPS310_PRS_B2), ==, 0xfe);
-+    g_assert_cmphex(i2c_get8(i2cdev, DPS310_PRS_B1), ==, 0x2f);
-+    g_assert_cmphex(i2c_get8(i2cdev, DPS310_PRS_B0), ==, 0xee);
-+    g_assert_cmphex(i2c_get8(i2cdev, DPS310_TMP_B2), ==, 0x02);
-+    g_assert_cmphex(i2c_get8(i2cdev, DPS310_TMP_B1), ==, 0x69);
-+    g_assert_cmphex(i2c_get8(i2cdev, DPS310_TMP_B0), ==, 0xa6);
-+    g_assert_cmphex(i2c_get8(i2cdev, DPS310_COEF_SRC), ==, 0x90);
-+    g_assert_cmphex(i2c_get8(i2cdev, DPS310_UNDOC_REG), ==, 0x02);
-+
-+    /*
-+     * makes sure that any of the 18 calibration bytes isn't overwritten,
-+     * also tests COEF_BASE
-+     */
-+    static const uint8_t coef_defaults[] = {
-+        0x0e, 0x1e, 0xdd, 0x13, 0xca, 0x5f, 0x21, 0x52,
-+        0xf9, 0xc6, 0x04, 0xd1, 0xdb, 0x47, 0x00, 0x5b,
-+        0xfb, 0x3a
-+    };
-+
-+    for (size_t i = 0; i < sizeof(coef_defaults); i++) {
-+        uint8_t reg = DPS310_COEF_BASE + i;
-+
-+        /* set the flipped default bit value and confirm it ignores it */
-+        i2c_set8(i2cdev, reg, coef_defaults[i] ^ 0xff);
-+        g_assert_cmphex(i2c_get8(i2cdev, reg), ==, coef_defaults[i]);
-+    }
-+}
-+
-+static void oob_test(void *obj, void *data, QGuestAllocator *alloc)
-+{
-+    QI2CDevice *i2cdev = (QI2CDevice *)obj;
-+
-+    /* any out of bounds write on reg are ignored and returns 0xff */
-+    i2c_set8(i2cdev, 0x33, 0x55);
-+    g_assert_cmphex(i2c_get8(i2cdev, 0x33), ==, 0xff);
-+
-+    /* last reg must remain untouched */
-+    g_assert_cmphex(i2c_get8(i2cdev, DPS310_UNDOC_REG), ==, 0x02);
-+}
-+
-+/* handles the default branch in dps310_read() */
-+static void unimp_reg_test(void *obj, void *data, QGuestAllocator *alloc)
-+{
-+    QI2CDevice *i2cdev = (QI2CDevice *)obj;
-+
-+    /* across 0x00...0x32 there are 21 addresses missing from dps310_read() */
-+    static const uint8_t unimp_regs[] = {
-+        0x0a, 0x0b, DPS310_RESET, 0x0d, 0x0e, 0x0f,
-+        0x22, 0x23, 0x24, 0x25, 0x26, 0x27,
-+        0x29, 0x2a, 0x2b, 0x2c, 0x2d, 0x2e, 0x2f, 0x30, 0x31
-+    };
-+
-+    for (size_t i = 0; i < sizeof(unimp_regs); i++) {
-+        g_assert_cmphex(i2c_get8(i2cdev, unimp_regs[i]), ==, 0xff);
-+    }
-+}
-+
-+static void dps310_register_nodes(void)
-+{
-+    QOSGraphEdgeOptions opts = {
-+        .extra_device_opts = "address=0x76"
-+    };
-+    add_qi2c_address(&opts, &(QI2CAddress) {DPS310_ADDR});
-+
-+    qos_node_create_driver("dps310", i2c_device_create);
-+    qos_node_consumes("dps310", "i2c-bus", &opts);
-+
-+    qos_add_test("defaults_test", "dps310", test_defaults, NULL);
-+    qos_add_test("rw_regs_test", "dps310", rw_regs_test, NULL);
-+    qos_add_test("reset_test", "dps310", test_reset, NULL);
-+    qos_add_test("ro_regs_test", "dps310", ro_regs_test, NULL);
-+    qos_add_test("oob_test", "dps310", oob_test, NULL);
-+    qos_add_test("unimp_reg_test", "dps310", unimp_reg_test, NULL);
-+}
-+libqos_init(dps310_register_nodes);
-diff --git a/tests/qtest/meson.build b/tests/qtest/meson.build
-index 0b2b27a..300e5a1 100644
---- a/tests/qtest/meson.build
-+++ b/tests/qtest/meson.build
-@@ -343,6 +343,7 @@ qos_test_ss.add(
-   'adc128d818-test.c',
-   'adm1272-test.c',
-   'adm1266-test.c',
-+  'dps310-test.c',
-   'ds1338-test.c',
-   'e1000-test.c',
-   'eepro100-test.c',
--- 
-2.56.1
+
+But it would be nice to hear if Max has comments/reservations about it.  Max,
+feel free to chime in.
+
+
+Thanks,
+Daniel
+
+
+> SQLite 3.45.1 (RV64GCV)
+>    speedtest1 is a benchmark suite in the official SQLite source tree.
+>    speedtest1 --memdb --testset main --size N --verify
+>    Host: AMD Ryzen AI 9 H 365, pinned to CPU 3
+>    Guest: RV64 Linux 6.11.9, TCG, 1 vCPU, 1 GiB, fresh boot per run
+> 
+>    Size   Base median (ms)   Patched median (ms)                      %
+>       1              493.8                 425.5                -13.83%
+>       5             1368.4                1294.8                 -5.38%
+>      10             2526.9                2408.3                 -4.69%
+>      25             6246.5                6070.8                 -2.81%
+>      50            13183.6               13083.5                 -0.76%
+>     100            28392.2               27809.8                 -2.05%
+> 
+> NAS Parallel Benchmarks 3.0 (OpenMP C port, 1 thread)
+> 
+>    Test   Base median (ms)   Patched median (ms)                      %
+>    IS.S               87.1                  85.0                 -2.41%
+>    CG.W             1660.4                1691.7                 +1.89%
+>    LU.S              291.9                 296.8                 +1.68%
+>    FT.S              797.2                 809.5                 +1.54%
+>    SP.S              423.3                 427.0                 +0.87%
+>    MG.S               75.2                  75.3                 +0.13%
+>    EP.S             5477.8                5498.6                 +0.38%
+>    BT.S              807.1                 811.2                 +0.51%
+> 
+> The tight loop shown above and its variants (RV64 bare metal)
+>    FS initially Dirty, 100 million iterations, medians of 12 pairs
+> 
+>    FMV.W.X per iteration   Base (ms)   Patched (ms)        %
+>                        1       61.84          80.25  +29.77%
+>                        4       80.30          86.02   +7.12%
+>                       16      229.11         236.56   +3.25%
+> ---
+>   target/riscv/cpu.h           |  2 +-
+>   target/riscv/tcg/tcg-cpu.c   | 24 +++++++++++++++++-------
+>   target/riscv/tcg/translate.c |  3 ++-
+>   3 files changed, 20 insertions(+), 9 deletions(-)
+> 
+> diff --git a/target/riscv/cpu.h b/target/riscv/cpu.h
+> index d0e2a6584d90bfcef35907b92b3ea477e176e8be..b1d67b7961fdba85b163fad582b3a6148ff74c5a 100644
+> --- a/target/riscv/cpu.h
+> +++ b/target/riscv/cpu.h
+> @@ -754,7 +754,7 @@ void cpu_set_exception_base(int vp_index, uint64_t address);
+>   #endif
+>   
+>   FIELD(TB_FLAGS, MEM_IDX, 0, 3)
+> -FIELD(TB_FLAGS, FS, 3, 2)
+> +FIELD(TB_FLAGS, FS_ENABLED, 3, 1)
+>   /* Vector flags */
+>   FIELD(TB_FLAGS, VS, 5, 2)
+>   FIELD(TB_FLAGS, LMUL, 7, 3)
+> diff --git a/target/riscv/tcg/tcg-cpu.c b/target/riscv/tcg/tcg-cpu.c
+> index 5834ec1524f1616a8b18a4ce87a46441f8d9a815..93ec9316e956aa6a79dd3a1ca20eaa126eb23f1a 100644
+> --- a/target/riscv/tcg/tcg-cpu.c
+> +++ b/target/riscv/tcg/tcg-cpu.c
+> @@ -103,7 +103,8 @@ static TCGTBCPUState riscv_get_tb_cpu_state(CPUState *cs)
+>   {
+>       CPURISCVState *env = cpu_env(cs);
+>       RISCVCPU *cpu = env_archcpu(env);
+> -    RISCVExtStatus fs, vs;
+> +    RISCVExtStatus vs;
+> +    bool fs_enabled;
+>       uint32_t flags = 0;
+>       uint64_t ext_flags = 0;
+>       bool pm_signext = riscv_cpu_virt_mem_enabled(env, false);
+> @@ -156,13 +157,12 @@ static TCGTBCPUState riscv_get_tb_cpu_state(CPUState *cs)
+>       }
+>   
+>   #ifdef CONFIG_USER_ONLY
+> -    fs = EXT_STATUS_DIRTY;
+> +    fs_enabled = true;
+>       vs = EXT_STATUS_DIRTY;
+>   #else
+>       flags = FIELD_DP32(flags, TB_FLAGS, PRIV, env->priv);
+>   
+>       flags |= riscv_env_mmu_index(env, 0);
+> -    fs = get_field(env->mstatus, MSTATUS_FS);
+>       vs = get_field(env->mstatus, MSTATUS_VS);
+>   
+>       if (env->virt_enabled) {
+> @@ -171,14 +171,24 @@ static TCGTBCPUState riscv_get_tb_cpu_state(CPUState *cs)
+>            * Merge DISABLED and !DIRTY states using MIN.
+>            * We will set both fields when dirtying.
+>            */
+> -        fs = MIN(fs, get_field(env->mstatus_hs, MSTATUS_FS));
+>           vs = MIN(vs, get_field(env->mstatus_hs, MSTATUS_VS));
+>       }
+>   
+>       /* With Zfinx, floating point is enabled/disabled by Smstateen. */
+>       if (!riscv_has_ext(env, RVF)) {
+> -        fs = (smstateen_acc_ok(env, 0, SMSTATEEN0_FCSR) == RISCV_EXCP_NONE)
+> -             ? EXT_STATUS_DIRTY : EXT_STATUS_DISABLED;
+> +        fs_enabled =
+> +            (smstateen_acc_ok(env, 0, SMSTATEEN0_FCSR) == RISCV_EXCP_NONE);
+> +    } else {
+> +        /*
+> +         * Only track whether FS is enabled (non-Off), not whether it is
+> +         * already Dirty.  Instructions that raise FP exceptions can
+> +         * conditionally dirty FS at runtime via riscv_cpu_check_fflags(),
+> +         * so assuming FS == Dirty across direct TB chaining is unsound.
+> +         */
+> +        fs_enabled = (env->mstatus & MSTATUS_FS) != 0;
+> +        if (env->virt_enabled) {
+> +            fs_enabled &= (env->mstatus_hs & MSTATUS_FS) != 0;
+> +        }
+>       }
+>   
+>       if ((cpu->cfg.debug || cpu->cfg.ext_sdtrig)
+> @@ -187,7 +197,7 @@ static TCGTBCPUState riscv_get_tb_cpu_state(CPUState *cs)
+>       }
+>   #endif
+>   
+> -    flags = FIELD_DP32(flags, TB_FLAGS, FS, fs);
+> +    flags = FIELD_DP32(flags, TB_FLAGS, FS_ENABLED, fs_enabled);
+>       flags = FIELD_DP32(flags, TB_FLAGS, VS, vs);
+>       flags = FIELD_DP32(flags, TB_FLAGS, XL, env->xl);
+>       flags = FIELD_DP32(flags, TB_FLAGS, AXL, cpu_address_xl(env));
+> diff --git a/target/riscv/tcg/translate.c b/target/riscv/tcg/translate.c
+> index fdf9c39bef64e717c42f6b4723ddb85a6125432e..1b0a665f58f1da846f740ed11bf3ea6e68552033 100644
+> --- a/target/riscv/tcg/translate.c
+> +++ b/target/riscv/tcg/translate.c
+> @@ -1331,7 +1331,8 @@ static void riscv_tr_init_disas_context(DisasContextBase *dcbase, CPUState *cs)
+>       ctx->pc_save = ctx->base.pc_first;
+>       ctx->priv = FIELD_EX32(tb_flags, TB_FLAGS, PRIV);
+>       ctx->mem_idx = FIELD_EX32(tb_flags, TB_FLAGS, MEM_IDX);
+> -    ctx->mstatus_fs = FIELD_EX32(tb_flags, TB_FLAGS, FS);
+> +    ctx->mstatus_fs = FIELD_EX32(tb_flags, TB_FLAGS, FS_ENABLED)
+> +                      ? EXT_STATUS_INITIAL : EXT_STATUS_DISABLED;
+>       ctx->mstatus_vs = FIELD_EX32(tb_flags, TB_FLAGS, VS);
+>       ctx->priv_ver = env->priv_ver;
+>       ctx->virt_enabled = FIELD_EX32(tb_flags, TB_FLAGS, VIRT_ENABLED);
+> 
+> ---
+> base-commit: 096b0687e608d8b29fb16768af27c46bb4a44da1
+> change-id: 20261225-test-riscv-fs-tb-flags-f883693ac466
+> 
+> Best regards,
 
 
