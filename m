@@ -1,90 +1,90 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47867606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 07:13:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 058DF606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 07:15:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=uoBkLa6S
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rbq4Ssc7
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiROl-0006G9-Qk; Tue, 29 Dec 2026 02:13:31 -0500
+	id 1xiRQC-000730-Qp; Tue, 29 Dec 2026 02:15:00 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xiROh-0006FO-Ae
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 02:13:27 -0500
-Received: from mail-pj1-x102d.google.com ([2607:f8b0:4864:20::102d])
+ id 1xiRQ7-00071U-59
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 02:14:55 -0500
+Received: from mail-pf1-x42a.google.com ([2607:f8b0:4864:20::42a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xiROf-0006sf-NW
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 02:13:27 -0500
-Received: by mail-pj1-x102d.google.com with SMTP id
- 98e67ed59e1d1-3bbdb234b1fso2418212a91.3
- for <qemu-devel@nongnu.org>; Mon, 28 Dec 2026 23:13:23 -0800 (PST)
+ id 1xiRQ5-0006Mc-AX
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 02:14:54 -0500
+Received: by mail-pf1-x42a.google.com with SMTP id
+ d2e1a72fcca58-8e32ddf6faaso3829987b3a.1
+ for <qemu-devel@nongnu.org>; Mon, 28 Dec 2026 23:14:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1798528402; x=1799133202; darn=nongnu.org;
+ d=linaro.org; s=google; t=1798528490; x=1799133290; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:to:subject:user-agent:mime-version:date:message-id
  :from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=TMMpFMvhvHsfGSQCgw56muLR51vJ8RlAOWbSXR+gbEs=;
- b=uoBkLa6STV6MYnOz8iliUZpEmP7BM4/tJGpbXfwRmhHuF02JBTt+esLsGlgQbwdVjl
- lphM6LZ7a5Qju1u+1BcjcakeLs2waAI5oXjg3xpqv6Ib/6PMYhS35BFvpUK628tCnM29
- CNAJkzmj+/xyXpq1OutMy2vQ8uaT+qFR5ZEZnM2zsQZrh4yDT5QAsbUxRfrLR05xF5fl
- ZSxEXM3Poj7DLWJQaX4hC9deqEU6pdVEC82bsUF4K/SABLVVIz1dkKPxlT8l299aLtvW
- jlw+IA/ejanBRuwuQ2vw45U3zj2byUQDiwRehZfla2KxpAPQy0TCtnk1Efw5BkCil9B3
- Z1Kg==
+ bh=C2Z62p8Y6lnei3w6hyOO1TcPjL0icjgit76tY7aLRGk=;
+ b=rbq4Ssc7LEYj8Zzn1poHbMaIMU+if+pecYC3udwC37K9+2zEbeW7vRY6nFXCWcSuw0
+ eaRx3h8M1diaVayh5TaNVKXS572jdm5V9GB0xMsy80aQZGQ0i2apzs/v68I+ifjqulbK
+ A7gbGeD6ulpTPtwz7CVcdH3BL1F3lFvOrlyLMdNgibIHJEPk1AZKt8aCKblgRyBD9oAz
+ VhrkRE0aY0K8qUOiMZVMFth+JGFXnrU1z/4aFsLJBF2MJ0AnMmZk/f+hVrtv8Ts8pV3T
+ IDgxyPRHmXsao5uZdd+EKVRScG6ofZ9Lr5DqyoGknO7/57e3g3xL11DzyzYz0kAh6QMX
+ qzmQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798528402; x=1799133202;
+ d=1e100.net; s=20260707; t=1798528490; x=1799133290;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:to:subject:user-agent:mime-version:date:message-id
  :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=TMMpFMvhvHsfGSQCgw56muLR51vJ8RlAOWbSXR+gbEs=;
- b=aUXRkECW7lzgOTymMlytN/JOJH/f7zP40GQBxJKd7nTeodwiVuJQTm6yOalkW0Wpio
- DuhtORlehm759yXXglkpr6mF5fj6DGhL1vh0amAKQefEhjIXGOBwxygkR32lF3qFR3R5
- OY8B4cWwZ8YCpyGFKg1OMUEJ0xf0woNNESJpRAB1eDXZr/ihIrIgsZReybZJTtEK2oge
- uhTiZ/503qQHrkeh04byCU/coExSwf0DSd5TN8fAEwSEphYpkZ1CSdDTjVuzpZqR+vg/
- WDrurOJ2VFI0SF5vpk3jzmpJnKwsGKRq6+qWDzJiDbThGaeBCzqvGg6ihzhWgRG8/XBj
- CyLw==
+ bh=C2Z62p8Y6lnei3w6hyOO1TcPjL0icjgit76tY7aLRGk=;
+ b=Q9gPZgVLB27PL2qQfpG3wiUZiGRKnvC1OFwxMbBICjQIvmCQ4NTFHx0zGzWmkcHpen
+ COO7/cGRWm5x98WP+yVS2m32GtPOj5e9NKNcjdcos4jiJIwH+0nSak8sskEkYsgQjjTN
+ u2JQE7aFoQ+e+CWY0wcVwrTgyFD6S7J0C0Hipw0AmuMU9Am08EDRGF9E+58G3AI42iqC
+ hCP5oYeymFsOdG0MceaXD6q8xgDK/cXLxSq/BftvyjKJQ7O/xfHJmAOcLsTQAhTS5fB+
+ gkfvL99/EEiMOMyvFsClzg9F7bfnzfMnytoTGQP/l/bPUV+w6OaBAxZRtzM0HAgj/i8C
+ q4pw==
 X-Forwarded-Encrypted: i=1;
- AL+hErEhnc6qEeUyXvjdtYg9BYV3wFyGwWPtRCQm1AUyTP0kKbdDf3fufnT99mtbz/o2VVX7Y2kIGF8RfwLO@nongnu.org
-X-Gm-Message-State: AB4q+uHH7Zl4ezEsrqkmmsG0Q0W5e74UcdrLOO9IA854+xNWiOX7cSSg
- TE/rVeGVKSW+V7LVTA5n/34kQhqHaon6M2nZdC97NIsS1ikwQ7KMgKkhNDMmxuGdVAs=
-X-Gm-Gg: AZFdTZdwElWDX97F5phbIzQMr7DuLjw/rBTGKWDzt/Gu+V6l8s6b4m64JsVu41yWLXa
- /1jaz8Xo3AYw3M08kbYWSQUeg/H9PyNG5mtkgBW4EUT49rRTxCvBRyG1pluuAsZi6tm8BbW5S2F
- 1/4o7jWQ3ubokkctffwIGQ8xiFk1ijqxpcI0aR6lrdpmzgCHLFf1uzSJOz3N6qLXrRvyAG0+7Ch
- b4dMIHKFGfpKshrbXj/ZOAF7x+ZU1fPuTIOT6iYI+k0iim5zv8JmbqouguIachpyf6K4AWJMwuj
- jZZ5Sw/qyOsGKJ9VRdscgtwpQI6Df0bn/Mc/lPAolFqvfU+GPhxkJuepa8jcLlmMFNA/SlxBNwh
- 2PohAtgBWjge52bhJABJUU4sw3n7vjRXZc6A5E3HXjHYvCgzWBkmPRGbwmuIpi0UnyVl2cWjk1R
- qEYvPnTJWhS3AhA9khug7A+7NCsSgp/p8ZY8sFf0efOTNF0ZVjpW5Lcdb73uGtsLHqM2z7KjrpZ
- xXmnfgma//XCDSEdWLteyMF1HWhN7KTiMRRRzk2inGDrPKdoQ76o8ORoc2zcj/+CUNTTSm0X597
- NiperXeL3ULSWCixX20UgPjJ2QGqSw2RtG+xQUu6giiLRtdQY2Kt15KIy5guXJXaQw==
-X-Received: by 2002:a17:90b:1a8e:b0:3bb:96e5:4cc4 with SMTP id
- 98e67ed59e1d1-3bbbb4a0461mr18964652a91.22.1798528401583; 
- Mon, 28 Dec 2026 23:13:21 -0800 (PST)
+ AL+hErGC1NIZIvZxLoPHZ0KmRIg6g8gpx5g96vpaRaDtRyZb5Ccogp2Nq0pM6t7SQGyDaM95snGVMVU4+wzx@nongnu.org
+X-Gm-Message-State: AB4q+uHShleKaZL2mrgYB45XFrb2a52k4RY/O0Xx1w3ME0xCCHeX+979
+ UmDzikng6B373ULywNe1b88Uj7MD4WcOC6Fa6/FFEOEzR9mb/H92WmwmKNsb8cZggyE=
+X-Gm-Gg: AZFdTZdNGeu/HQ+xB8T5QmLLtM+rRoQqR7sRUrwFf3KGd/0fbPmtYv6wXK8RxDXYsRD
+ 7C+Zg608wS1KJvsduE6lbNoYXd36jrM8xFLxKryFEqbMk9S/nngW28+zudjUSxdy9V/XXoyXlb0
+ 4U5raNsig0mT/kPVdCgr7BbTjP60PxmcfL2mtrm4pweXdG7EyFlE5MOB1RqPoHpP+atgXdVgct7
+ JELwoZhP6SrXPKG5/mt0LJDB897HhOwce+Td+gmUwrBxz6hRLHeRcSgxKB87V6CGP/8JN14ze46
+ 0fxO1uiQ0Qrpxnry+tRGW8EtARJKtrwNfvEZ87eaCotdwx/lQsVL3XOV1m8U/RHIOmPs7qzN+5Y
+ abovNmB+Ipk5gfI3CHENzjQmqh7uKZE9yXBQUltgmyN+D+bXxNaaJw/laiW2MOSJSUfF0KXA9Bp
+ SspUvxGh4Pm240Vxbq/ToAHSddss/8J+V4zToPQjCngVI7xYuiAEYhpFWvg6sDAAz7/eQXPPaw3
+ zUQouNkJKA9s9LVSFYpRDhkSLH8zAftwRD2rTxGKfZma3i1TUMFgoiURORnmpq241vPVQtNuiOX
+ eIGeJwwpMnsDld2xVDXvv6kCLC8SjxafwXSOD5D/ILOYLCDm/XjxbbtKFFtyCeaFUzk+biDNk4F
+ oOJoeWvCCCXQ=
+X-Received: by 2002:a05:6a00:94db:b0:8f2:2c60:983 with SMTP id
+ d2e1a72fcca58-8f26fc37f0cmr14220850b3a.27.1798528490316; 
+ Mon, 28 Dec 2026 23:14:50 -0800 (PST)
 Received: from [192.168.0.119] ([43.252.115.83])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3bb8c08bab0sm26170488a91.3.2026.12.28.23.13.19
+ d2e1a72fcca58-8f245d9c3a2sm21761312b3a.0.2026.12.28.23.14.47
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 28 Dec 2026 23:13:21 -0800 (PST)
-Message-ID: <c660b358-3b31-4c54-bcde-bf8534ed08e3@linaro.org>
-Date: Tue, 29 Dec 2026 18:13:15 +1100
+ Mon, 28 Dec 2026 23:14:49 -0800 (PST)
+Message-ID: <9f56a232-3bfa-4358-a0c1-fe0bb6cf4994@linaro.org>
+Date: Tue, 29 Dec 2026 18:14:43 +1100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 00/23] accel/tcg: Widen TranslationBlock::flags to 64
- bits
-To: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@mailo.com>,
- qemu-devel@nongnu.org
-References: <20261223103130.81198-1-philmd@mailo.com>
+Subject: Re: [PATCH] tcg: report error instead of asserting on undersized
+ tb-size
+To: Taksh Patel <takshformal@gmail.com>, qemu-devel@nongnu.org
+References: <20261221091442.47513-1-takshformal@gmail.com>
 From: Richard Henderson <richard.henderson@linaro.org>
 Content-Language: en-US
-In-Reply-To: <20261223103130.81198-1-philmd@mailo.com>
+In-Reply-To: <20261221091442.47513-1-takshformal@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102d;
- envelope-from=richard.henderson@linaro.org; helo=mail-pj1-x102d.google.com
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42a;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pf1-x42a.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -103,56 +103,50 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/23/26 21:31, Philippe Mathieu-Daudé wrote:
-> From: Philippe Mathieu-Daudé<philmd@oss.qualcomm.com>
+On 12/21/26 20:14, Taksh Patel wrote:
+> Since each regions requires 2 pages, a smaller tb-size causes assert.
+> But the user does not come to know about the error for it.
+> So replaced the assert with an error report and exit instead of SIGABRT.
 > 
-> Since v1:
-> - rebased
-> - Widen CPUPPCState::hflags (new)
+> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5136
+> AI-used-for: analyze issue and understanding qemu specific coding style
+> Signed-off-by: Taksh Patel <takshformal@gmail.com>
+> ---
+>   tcg/region.c | 8 +++++++-
+>   1 file changed, 7 insertions(+), 1 deletion(-)
 > 
-> Wanting to support another MIPS ISA I realized all the target
-> flags are occupied. When that happen we use @cs_base as extra
-> jocker, but then I remembered we aren't restricted to 32-bits
-> anymore and can convert TranslationBlock::flags to uint64.
-> Hence this series. Doing so I noticed RISCV MISA handling
-> could be a bit simplified using full cs_base jocker card.
-> Notes taken while auditing uses also committed.
-> 
-> Based-on:<20261223102740.80448-1-philmd@mailo.com>
-> 
-> Philippe Mathieu-Daudé (23):
->    target/arm: Widen CPUARMTBFlags::flags to 64 bits
->    target/arm: Update TB flags split comment for 64-bit tb->flags
->    target/alpha: Use 64-bit TB flags
->    target/avr: Use 64-bit TB flags
->    target/hexagon: Use 64-bit TB flags
->    target/hppa: Use 64-bit TB flags
->    target/i386: Use 64-bit TB flags
->    target/loongarch: Use 64-bit TB flags
->    target/m68k: Use 64-bit TB flags
->    target/microblaze: Use 64-bit TB flags
->    target/mips: Use 64-bit TB flags
->    target/or1k: Use 64-bit TB flags
->    target/ppc: Use 64-bit TB flags
->    target/riscv: Use 64-bit TB flags
->    target/riscv: Partially revert use of tb->cs_base
->    target/rx: Use 64-bit TB flags
->    target/s390x: Use 64-bit TB flags
->    target/sh4: Use 64-bit TB flags
->    target/sparc: Use 64-bit TB flags
->    target/tricore: Use 64-bit TB flags
->    target/xtensa: Use 64-bit TB flags
->    accel/tcg: Update TranslationBlock::cs_base description
->    target/ppc: Widen CPUPPCState::hflags to 64 bits
+> diff --git a/tcg/region.c b/tcg/region.c
+> index 1145f35085..8a7d5f599c 100644
+> --- a/tcg/region.c
+> +++ b/tcg/region.c
+> @@ -797,7 +797,13 @@ void tcg_region_init(size_t tb_size, int splitwx, unsigned max_threads)
+>       region_size = QEMU_ALIGN_DOWN(region_size, page_size);
+>   
+>       /* A region must have at least 2 pages; one code, one guard */
+> -    g_assert(region_size >= 2 * page_size);
+> +    if (region_size < 2 * page_size) {
+> +        error_report("tb-size %zu MiB is too small: "
+> +                     "%u vCPUs need at least %zu MiB",
+> +                     (size_t)(tb_size / MiB), max_threads,
+> +                     (size_t)DIV_ROUND_UP(region.n * 2 * page_size, MiB));
+> +        exit(1);
+> +    }
+>       region.stride = region_size;
+>   
+>       /* Reserve space for guard pages. */
+
+Reviewed-by: Richard Henderson <richard.henderson@linaro.org>
 
 Queued, thanks.
+
 
 r~
 
