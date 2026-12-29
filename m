@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EA67606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:02:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E19D606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:02:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=HtyTktqA
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=IYTATvO8
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYi5-0005yH-0J; Tue, 29 Dec 2026 10:01:57 -0500
+	id 1xiYi7-00066u-MR; Tue, 29 Dec 2026 10:01:59 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYhu-0005ZR-2c
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:01:47 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYi4-0005xo-GF
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:01:56 -0500
 Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYhs-000372-0N
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:01:45 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYi1-0003qt-KR
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:01:56 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798556501; bh=IZyQ7acm8gKqeB6z1qD/CyOpyNSWAMezdXEw1POkAGs=;
+ t=1798556512; bh=pzgqRHFnN6S0YrksHWiqg+LuIdBwFbcQkW/YFS0JqA8=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=HtyTktqAwhxgo55zrNBvB8uKY4A5y64XnSbAccn+/oPArp+krYbx4fbh1FCL1M+mQ
- NbIQn+eudIKEbClt0vzvVFfW1MncS8xXYZbeHMblOFoCuhzWxD0X7hvtQGEBFHPR11
- yLvAN7868GlSm3sIKEGMnvwrzyV0E48dN6DcoIgA=
-Received: by be1-3.in.mailobj.net [192.168.91.13] with ESMTP
+ b=IYTATvO8TLk6bt9AJBdTVCYyExj1c877qNzTbLCxoiBRNU/miZebpta557506+CfU
+ UVhGomKoM/+g83JQpFytUyu2mabZUeoUTgCZlb/ZXcAIMAG+buSGX5aWiKJdEPLzDc
+ irUPTFwSQ8OYFU2/Cnk8pZpmX3rMso6MEIsSS0DI=
+Received: by be1-4.in.mailobj.net [192.168.91.14] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:01:40 +0100 (CET)
-X-EA-Auth: BEuPcZCC6iaXYIHYpdn/nlmVwLqPr1YOElwS0b4Y62PdkeSbxOZ/7DufRAeyPx9dXikZvAtm4pQSmJuwg9pA4NutorrDrkdA
+ Tue, 29 Dec 2026 16:01:52 +0100 (CET)
+X-EA-Auth: /uJibsHqNvE/R71wu5J09WFLLKpZxzZ9JIgPoeGJYvDgbh+U2GLCvvQ2SoqgfitsGJVpLSOVJKqMi70kLgriC8csJO6D7Wh1
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 033/159] hw/i2c/ppc4xx_i2c: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:53:24 +0100
-Message-ID: <20261229145532.53540-34-philmd@mailo.com>
+Subject: [PULL 034/159] hw/i386/amd_iommu: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:53:25 +0100
+Message-ID: <20261229145532.53540-35-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -70,70 +70,47 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 Replace the deprecated device_class_set_legacy_reset() with the
-Resettable interface by implementing the hold phase in
-ppc4xx_i2c_reset_hold().
-
-Move the reset logic into ppc4xx_i2c_do_reset() so the soft-reset bit
-handler does not invoke the Resettable phase handler directly.
+Resettable interface by implementing the exit phase in
+amdvi_sysbus_reset_exit(), as recommended by docs/devel/reset.rst for
+IOMMUs.
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
-Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261130-i2c-resettable-v1-7-20fd09c9c35f@gmail.com>
+Reviewed-by: Sairaj Kodilkar <sarunkod@amd.com>
+Tested-by: Sairaj Kodilkar <sarunkod@amd.com>
+Message-ID: <20261202-i386-resettable-v2-1-b13c9f632711@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/i2c/ppc4xx_i2c.c | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ hw/i386/amd_iommu.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/hw/i2c/ppc4xx_i2c.c b/hw/i2c/ppc4xx_i2c.c
-index d38efd72883d..02c7e50b9bf0 100644
---- a/hw/i2c/ppc4xx_i2c.c
-+++ b/hw/i2c/ppc4xx_i2c.c
-@@ -86,10 +86,8 @@ enum {
- #define IIC_DIRECTCNTL_MSDA (1 << 1)
- #define IIC_DIRECTCNTL_MSCL (1 << 0)
- 
--static void ppc4xx_i2c_reset(DeviceState *s)
-+static void ppc4xx_i2c_do_reset(PPC4xxI2CState *i2c)
- {
--    PPC4xxI2CState *i2c = PPC4xx_I2C(s);
--
-     i2c->mdidx = -1;
-     memset(i2c->mdata, 0, ARRAY_SIZE(i2c->mdata));
-     /* [hl][ms]addr are not affected by reset */
-@@ -104,6 +102,11 @@ static void ppc4xx_i2c_reset(DeviceState *s)
-     i2c->directcntl = 0xf; /* all non-reserved bits set */
+diff --git a/hw/i386/amd_iommu.c b/hw/i386/amd_iommu.c
+index a127e688ce76..b7fe0ce2e392 100644
+--- a/hw/i386/amd_iommu.c
++++ b/hw/i386/amd_iommu.c
+@@ -2607,9 +2607,9 @@ static void amdvi_pci_realize(PCIDevice *pdev, Error **errp)
+             AMDVI_PA_SIZE_52 | AMDVI_GVA_SIZE_48 | AMDVI_VA_SIZE_64);
  }
  
-+static void ppc4xx_i2c_reset_hold(Object *obj, ResetType type)
-+{
-+    ppc4xx_i2c_do_reset(PPC4xx_I2C(obj));
-+}
-+
- static uint64_t ppc4xx_i2c_readb(void *opaque, hwaddr addr, unsigned int size)
+-static void amdvi_sysbus_reset(DeviceState *dev)
++static void amdvi_sysbus_reset_exit(Object *obj, ResetType type)
  {
-     PPC4xxI2CState *i2c = PPC4xx_I2C(opaque);
-@@ -308,7 +311,7 @@ static void ppc4xx_i2c_writeb(void *opaque, hwaddr addr, uint64_t value,
-         i2c->xtcntlss &= ~(value & 0xf0);
-         if (value & IIC_XTCNTLSS_SRST) {
-             /* Is it actually a full reset? U-Boot sets some regs before */
--            ppc4xx_i2c_reset(DEVICE(i2c));
-+            ppc4xx_i2c_do_reset(i2c);
-             break;
-         }
-         break;
-@@ -356,9 +359,9 @@ static void ppc4xx_i2c_init(Object *o)
+-    AMDVIState *s = AMD_IOMMU_DEVICE(dev);
++    AMDVIState *s = AMD_IOMMU_DEVICE(obj);
  
- static void ppc4xx_i2c_class_init(ObjectClass *klass, const void *data)
+     msi_reset(&s->pci->dev);
+     amdvi_init(s);
+@@ -2833,8 +2833,9 @@ static void amdvi_sysbus_class_init(ObjectClass *klass, const void *data)
  {
--    DeviceClass *dc = DEVICE_CLASS(klass);
+     DeviceClass *dc = DEVICE_CLASS(klass);
+     X86IOMMUClass *dc_class = X86_IOMMU_DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
--    device_class_set_legacy_reset(dc, ppc4xx_i2c_reset);
-+    rc->phases.hold = ppc4xx_i2c_reset_hold;
- }
- 
- static const TypeInfo ppc4xx_i2c_type_info = {
+-    device_class_set_legacy_reset(dc, amdvi_sysbus_reset);
++    rc->phases.exit = amdvi_sysbus_reset_exit;
+     dc->vmsd = &vmstate_amdvi_sysbus;
+     dc->hotpluggable = false;
+     dc_class->realize = amdvi_sysbus_realize;
 -- 
 2.55.0
 
