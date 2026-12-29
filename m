@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0F7D606A335
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:13:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F91F606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:13:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=MQhXuabq
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=ZZ9Z1drG
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYrk-000499-7T; Tue, 29 Dec 2026 10:11:56 -0500
+	id 1xiYsd-0006Za-LD; Tue, 29 Dec 2026 10:12:51 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYq9-0003N4-A9
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:10:25 -0500
-Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYsX-0005r9-88
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:12:47 -0500
+Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYq6-0006o8-GN
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:10:16 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYsV-0000hK-F7
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:12:44 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798557005; bh=fSNz/eLQhe3IuwLPuqF5rPgDcA1H3nZMY49DZfh3UKQ=;
+ t=1798557162; bh=MhcBNTCu+bsaVwp70ZX9aojhyh7gG9OXdUmCtg303II=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=MQhXuabqL0riL6V0mKAKWkJnaJ1Nz79uSqC/0X5uNSHoRajsOPZbTDbWWUDulq7RM
- BO6S/5lp44kGDV/bHkA/o142IjQdBfIxLraHYkM7yED8OGJbgF8Mz1U0OiBEmXMrOY
- 1y+n1lm8dGCn4j1NZBMlrNAC6G0ZE1YquTYy8YiE=
-Received: by be1-7.in.mailobj.net [192.168.91.17] with ESMTP
+ b=ZZ9Z1drGhFvwqfdGbt155GSCx9LQrXfjyRR5OeMrwk6RciqW4pjjw7cShyWjcOyls
+ dO7MKxkewAQjRyAtT+bU1h95LjPAbcmw1drFI6cQCmzF7cUAfKaP3NPWrU8dp+SfML
+ 9p5g8HlvO+NEhUaeJ6ISpXWqnxsDprfn97oGo4js=
+Received: by be1-2.in.mailobj.net [192.168.91.12] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:10:04 +0100 (CET)
-X-EA-Auth: P7aZPS2do/kVCaP39BrXXdO3gszXOV5hJXf4l24NxEuKYA9T0L6hLoMza5aa2DYQgFMiRz5KYn4mISMLr6DS6JvoRGl4xk6L
+ Tue, 29 Dec 2026 16:12:42 +0100 (CET)
+X-EA-Auth: tknc9Isc38QKuxtiybzCVJxCMJFpYV/VTYJWrmqPKEClnu+Ejw1LDjp5FLHpXxbtLIGDlSiACkqkwlx4vn40yCccO6apH/ye
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 077/159] hw/scsi/esp: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:54:08 +0100
-Message-ID: <20261229145532.53540-78-philmd@mailo.com>
+Subject: [PULL 091/159] hw/sd/sdhci: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:54:22 +0100
+Message-ID: <20261229145532.53540-92-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -40,7 +40,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.11; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -70,54 +70,52 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 Replace the deprecated device_class_set_legacy_reset() with the
-three-phase ResettableClass interface by setting phases.hold directly,
-as TYPE_SYS_BUS_DEVICE does not implement a parent reset method.
+Resettable interface by implementing the hold phase in
+sdhci_poweron_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261130-scsi-resettable-v1-2-5ad16e5754e5@gmail.com>
+Message-ID: <20261130-sd-resettable-v2-7-865a72f1ec6f@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/scsi/esp.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ hw/sd/sdhci.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/hw/scsi/esp.c b/hw/scsi/esp.c
-index 933271431ba0..024a7e577223 100644
---- a/hw/scsi/esp.c
-+++ b/hw/scsi/esp.c
-@@ -25,6 +25,7 @@
-  */
- 
- #include "qemu/osdep.h"
-+#include "hw/core/resettable.h"
- #include "hw/core/sysbus.h"
- #include "migration/vmstate.h"
- #include "hw/core/irq.h"
-@@ -1611,9 +1612,9 @@ static void sysbus_esp_realize(DeviceState *dev, Error **errp)
-     scsi_bus_init(&s->bus, sizeof(s->bus), dev, &esp_scsi_info);
+diff --git a/hw/sd/sdhci.c b/hw/sd/sdhci.c
+index f33e2cec9b3e..c70055355ca2 100644
+--- a/hw/sd/sdhci.c
++++ b/hw/sd/sdhci.c
+@@ -332,14 +332,14 @@ static void sdhci_reset(SDHCIState *s)
+     }
  }
  
--static void sysbus_esp_hard_reset(DeviceState *dev)
-+static void sysbus_esp_hard_reset_hold(Object *obj, ResetType type)
+-static void sdhci_poweron_reset(DeviceState *dev)
++static void sdhci_poweron_reset_hold(Object *obj, ResetType type)
  {
--    SysBusESPState *sysbus = SYSBUS_ESP(dev);
-+    SysBusESPState *sysbus = SYSBUS_ESP(obj);
-     ESPState *s = ESP(&sysbus->esp);
+     /*
+      * QOM (ie power-on) reset. This is identical to reset
+      * commanded via device register apart from handling of the
+      * 'pending insert on powerup' quirk.
+      */
+-    SDHCIState *s = (SDHCIState *)dev;
++    SDHCIState *s = (SDHCIState *)obj;
  
-     esp_hard_reset(s);
-@@ -1641,9 +1642,10 @@ static const VMStateDescription vmstate_sysbus_esp_scsi = {
- static void sysbus_esp_class_init(ObjectClass *klass, const void *data)
+     sdhci_reset(s);
+ 
+@@ -1698,10 +1698,11 @@ const VMStateDescription sdhci_vmstate = {
+ void sdhci_common_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     dc->realize = sysbus_esp_realize;
--    device_class_set_legacy_reset(dc, sysbus_esp_hard_reset);
-+    rc->phases.hold = sysbus_esp_hard_reset_hold;
-     dc->vmsd = &vmstate_sysbus_esp_scsi;
      set_bit(DEVICE_CATEGORY_STORAGE, dc->categories);
+     dc->vmsd = &sdhci_vmstate;
+-    device_class_set_legacy_reset(dc, sdhci_poweron_reset);
++    rc->phases.hold = sdhci_poweron_reset_hold;
  }
+ 
+ /* --- qdev SysBus --- */
 -- 
 2.55.0
 
