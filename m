@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51726606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 551B4606A335
 	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:16:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=Xl3E6RC3
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=acTgaTme
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYuZ-0004J4-01; Tue, 29 Dec 2026 10:14:51 -0500
+	id 1xiYvZ-00068S-D4; Tue, 29 Dec 2026 10:15:55 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYuV-00049N-Hh
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:14:47 -0500
-Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYvE-0005pa-56
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:15:34 -0500
+Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYuT-0007jR-LV
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:14:47 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYvB-0002GD-T8
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:15:31 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798557284; bh=3rUdDNnScvTpKiLxmRFNV50HwpGDxo8V1FlVp9g/PEg=;
+ t=1798557328; bh=pmOlz7ZZBSS7RPBQrwDB3HDVFv1Xruq/u+5BUhd/npE=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=Xl3E6RC3dlDEj81LdPkRH87RboIzoSgv+scu7OC/SwBMm6xyIwcWpLB8YiZ237R1S
- 9EZc+oxm5PKTKAGwET15j9Tc2//qSq4IYqOEtN4J7ni9IQM7E6pH5yo7xwhLFYKeDV
- ggJJ4JAFdbv6QAIeiYwLRVyZcOPc0gCpCtZbG4Ek=
-Received: by be1-1.in.mailobj.net [192.168.91.11] with ESMTP
+ b=acTgaTme2alywnpEc4qDNParKqf73N2kZ1XcYkQYcmRrlM4KH1+jP/o5GU/6AgkRZ
+ hQX/Q30Mum5kGNEYHo43mru0c3pEb4a1t3SH6Bu6ILSFEJzMIx2yr2nhuEnn+aSOlv
+ TY6l9oGT/vUGdx0cBp/5MG/rFPZAjJuRmyLVwPpU=
+Received: by be1-2.in.mailobj.net [192.168.91.12] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:14:44 +0100 (CET)
-X-EA-Auth: eWLs07kPy1vDd6vN6wd0jzRkFY5bJHSYfMgks1qfjCTVGRR/Ycj/HwbJdw3JfUYBSr6wy3o/ylWrKbvKuSy+9ek3Rp1SYLM+
+ Tue, 29 Dec 2026 16:15:28 +0100 (CET)
+X-EA-Auth: R9ncm7jDywIxx2Oi3/NwUU5WSPpMCtz7rLmi+RpWO0htqcPnBo5nFn2y5QEo2WauEhYXZirMyX0QigtI7wWbuXaVgSA4HaXc
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 102/159] hw/usb/hcd-ohci-sysbus: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:54:33 +0100
-Message-ID: <20261229145532.53540-103-philmd@mailo.com>
+Subject: [PULL 106/159] hw/usb/hcd-xhci: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:54:37 +0100
+Message-ID: <20261229145532.53540-107-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -40,7 +40,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.12; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -69,51 +69,66 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
-Replace the transitional device_class_set_legacy_reset() wrapper with
-the ResettableClass interface by implementing the hold phase in
-ohci_sysbus_reset_hold().
+Extract the core reset logic into an xhci_reset() helper for internal
+USBCMD_HCRST resets, and replace the transitional
+device_class_set_legacy_reset() wrapper with the ResettableClass
+interface by implementing the hold phase in xhci_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 Reviewed-by: Tommaso Califano <tcalifano@redhat.com>
 Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261130-b4-usb-resettable-v1-5-2ee503f50c8a@gmail.com>
+Message-ID: <20261130-b4-usb-resettable-v1-9-2ee503f50c8a@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/usb/hcd-ohci-sysbus.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ hw/usb/hcd-xhci.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/hw/usb/hcd-ohci-sysbus.c b/hw/usb/hcd-ohci-sysbus.c
-index 4f51eebccb20..de3e6889fb96 100644
---- a/hw/usb/hcd-ohci-sysbus.c
-+++ b/hw/usb/hcd-ohci-sysbus.c
-@@ -48,9 +48,9 @@ static void ohci_sysbus_realize(DeviceState *dev, Error **errp)
-     sysbus_init_mmio(sbd, &s->ohci.mem);
+diff --git a/hw/usb/hcd-xhci.c b/hw/usb/hcd-xhci.c
+index a9f7d1abbbec..32c3b78b3f49 100644
+--- a/hw/usb/hcd-xhci.c
++++ b/hw/usb/hcd-xhci.c
+@@ -2706,9 +2706,8 @@ static void xhci_port_reset(XHCIPort *port, bool warm_reset)
+     xhci_port_notify(port, PORTSC_PRC);
  }
  
--static void ohci_sysbus_reset(DeviceState *dev)
-+static void ohci_sysbus_reset_hold(Object *obj, ResetType type)
+-static void xhci_reset(DeviceState *dev)
++static void xhci_reset(XHCIState *xhci)
  {
--    OHCISysBusState *s = SYSBUS_OHCI(dev);
-+    OHCISysBusState *s = SYSBUS_OHCI(obj);
-     OHCIState *ohci = &s->ohci;
+-    XHCIState *xhci = XHCI(dev);
+     int i;
  
-     ohci_hard_reset(ohci);
-@@ -66,12 +66,13 @@ static const Property ohci_sysbus_properties[] = {
- static void ohci_sysbus_class_init(ObjectClass *klass, const void *data)
+     trace_usb_xhci_reset();
+@@ -2995,7 +2994,7 @@ static void xhci_oper_write(void *ptr, hwaddr reg,
+         xhci->usbcmd = val & 0xc0f;
+         xhci_mfwrap_update(xhci);
+         if (val & USBCMD_HCRST) {
+-            xhci_reset(DEVICE(xhci));
++            xhci_reset(xhci);
+         }
+         xhci_intr_update(xhci, 0);
+         break;
+@@ -3694,13 +3693,19 @@ static const Property xhci_properties[] = {
+                      DeviceState *),
+ };
+ 
++static void xhci_reset_hold(Object *obj, ResetType type)
++{
++    xhci_reset(XHCI(obj));
++}
++
+ static void xhci_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     dc->realize = ohci_sysbus_realize;
-     set_bit(DEVICE_CATEGORY_USB, dc->categories);
-     dc->desc = "OHCI USB Controller";
-     device_class_set_props(dc, ohci_sysbus_properties);
--    device_class_set_legacy_reset(dc, ohci_sysbus_reset);
-+    rc->phases.hold = ohci_sysbus_reset_hold;
+     dc->realize = usb_xhci_realize;
+     dc->unrealize = usb_xhci_unrealize;
+-    device_class_set_legacy_reset(dc, xhci_reset);
++    rc->phases.hold = xhci_reset_hold;
+     device_class_set_props(dc, xhci_properties);
+     dc->user_creatable = false;
  }
- 
- static const TypeInfo ohci_sysbus_types[] = {
 -- 
 2.55.0
 
