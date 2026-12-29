@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55EC7606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:02:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 381CC606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:02:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=FLb4DfP3
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=LMIDqRS9
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYiH-0007SU-Vw; Tue, 29 Dec 2026 10:02:10 -0500
+	id 1xiYiY-00007p-CA; Tue, 29 Dec 2026 10:02:28 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYiE-00078Y-JT
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:02:06 -0500
-Received: from msg-4.mailo.com ([213.182.54.15] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYiP-0008Nu-6I
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:02:17 -0500
+Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYiC-0004bK-LQ
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:02:06 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYiN-0005GD-Em
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:02:16 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798556523; bh=/s3MREJgiXk5j5z/o14qPneTizEGGWMFCAWmWB3WPPA=;
+ t=1798556534; bh=hk/k7PsCRYsSDvaHrNGS1CKQqfpSaSoeGXudqusolJ0=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=FLb4DfP3k+H8GBYc3nvJV94e/B8hsqVOmqwQ2BhKujQF1hbuYWb52S/zWJU3gEcwX
- VpkrPgpZ+xQHI13kahDE8JkzHFAxsdQg6kaYMLOnW+4eaFnTtDtz+UODYMDqHyEwYz
- qj9DIq6tQbrRaYb4EmkFAJ7QTZ2fc8MD0Cni7YMM=
-Received: by be1-7.in.mailobj.net [192.168.91.17] with ESMTP
+ b=LMIDqRS9vtN5kHce2BLr+jNARStQwLiwqjuW7Rw+Z43S1clWolMC2HfoudFOkkhVS
+ QsT1OVdpfyyO6RuaOwPfmLswgho3Gg86sYMdKmQ8Dlh9XLyv4EfNs9J7HoroUKbtSa
+ Krl6q1bapjvHde3nlqdYDzMxRMvjtw+JBRWM279U=
+Received: by be1-5.in.mailobj.net [192.168.91.15] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:02:03 +0100 (CET)
-X-EA-Auth: ZkVZ+G3Ii4XaW6UvIiQVuxb9HK9NnwMDJz0Vb7QafapOnTZ1/tF5sOkiP/DP2AkKtdzleVNe8IT4d0nnUF5J8ovi6XNocKRC
+ Tue, 29 Dec 2026 16:02:14 +0100 (CET)
+X-EA-Auth: DJPSOf/AmCnieBanJuOCfq6aJPOHSCLM1EfCM0swtucmZ3bqiRqobw1vj7LAaSyFdDSVhzsbr3nRBFrrZaMgycVBVpPxTGe6
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 035/159] hw/ide/ahci-sysbus: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:53:26 +0100
-Message-ID: <20261229145532.53540-36-philmd@mailo.com>
+Subject: [PULL 036/159] hw/ide/cmd646: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:53:27 +0100
+Message-ID: <20261229145532.53540-37-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -40,7 +40,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.15; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.11; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -71,42 +71,42 @@ From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 Replace the transitional device_class_set_legacy_reset() wrapper with
 the ResettableClass interface by implementing the hold phase in
-sysbus_ahci_reset_hold().
+cmd646_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261130-ide-resettable-v1-1-b4601db78a8d@gmail.com>
+Message-ID: <20261130-ide-resettable-v1-2-b4601db78a8d@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/ide/ahci-sysbus.c | 6 +++---
+ hw/ide/cmd646.c | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/hw/ide/ahci-sysbus.c b/hw/ide/ahci-sysbus.c
-index c722e91be1c9..8e8262746526 100644
---- a/hw/ide/ahci-sysbus.c
-+++ b/hw/ide/ahci-sysbus.c
-@@ -37,9 +37,9 @@ static const VMStateDescription vmstate_sysbus_ahci = {
-     },
- };
+diff --git a/hw/ide/cmd646.c b/hw/ide/cmd646.c
+index 79ab65d64a4c..fdac78b7e0ad 100644
+--- a/hw/ide/cmd646.c
++++ b/hw/ide/cmd646.c
+@@ -208,9 +208,9 @@ static void cmd646_set_irq(void *opaque, int channel, int level)
+     cmd646_update_irq(pd);
+ }
  
--static void sysbus_ahci_reset(DeviceState *dev)
-+static void sysbus_ahci_reset_hold(Object *obj, ResetType type)
+-static void cmd646_reset(DeviceState *dev)
++static void cmd646_reset_hold(Object *obj, ResetType type)
  {
--    SysbusAHCIState *s = SYSBUS_AHCI(dev);
-+    SysbusAHCIState *s = SYSBUS_AHCI(obj);
+-    PCIIDEState *d = PCI_IDE(dev);
++    PCIIDEState *d = PCI_IDE(obj);
+     unsigned int i;
  
-     ahci_reset(&s->ahci);
- }
-@@ -73,7 +73,7 @@ static void sysbus_ahci_class_init(ObjectClass *klass, const void *data)
-     dc->realize = sysbus_ahci_realize;
-     dc->vmsd = &vmstate_sysbus_ahci;
-     device_class_set_props(dc, sysbus_ahci_properties);
--    device_class_set_legacy_reset(dc, sysbus_ahci_reset);
-+    RESETTABLE_CLASS(klass)->phases.hold = sysbus_ahci_reset_hold;
-     set_bit(DEVICE_CATEGORY_STORAGE, dc->categories);
- }
+     for (i = 0; i < 2; i++) {
+@@ -322,7 +322,7 @@ static void cmd646_ide_class_init(ObjectClass *klass, const void *data)
+     DeviceClass *dc = DEVICE_CLASS(klass);
+     PCIDeviceClass *k = PCI_DEVICE_CLASS(klass);
  
+-    device_class_set_legacy_reset(dc, cmd646_reset);
++    RESETTABLE_CLASS(klass)->phases.hold = cmd646_reset_hold;
+     dc->vmsd = &vmstate_ide_pci;
+     k->realize = pci_cmd646_ide_realize;
+     k->exit = pci_cmd646_ide_exitfn;
 -- 
 2.55.0
 
