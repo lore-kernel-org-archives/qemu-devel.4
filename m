@@ -1,39 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 574CB606A335
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:14:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38F90606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:14:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=i9OrAItf
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=bHZ8AwgN
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYu6-00038z-M3; Tue, 29 Dec 2026 10:14:23 -0500
+	id 1xiYsb-0005wd-6p; Tue, 29 Dec 2026 10:12:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYtd-0002qi-V0
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:13:57 -0500
-Received: from msg-4.mailo.com ([213.182.54.15] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYsL-0005dT-Us
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:12:36 -0500
+Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYta-0004Kn-Ge
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:13:53 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYsK-0008J9-7S
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:12:33 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798557228; bh=kMOwJBUDqOABLSiFomTqv5Vcu1eRDKoRW/RUuswH/oo=;
+ t=1798557150; bh=Wb04SlkdEpYxcs7PN5zfvaHGTOKWeabf0BXScIWLXP0=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=i9OrAItfPqb/vh9fbs/T3NnSYaYHFsGuCkIpTBJNxQ+xNxjsCmPtuZxyAudL2zk5o
- w6CS9shFMnC0bzsvpWMSonkMUMPlRqUcptYrregK9+kooiGb9hE+T4DKsfW56LtFRz
- EV+QNhdYtWzqWLc+Ccg8cOvzTgpsIvuHCUuR7XLA=
-Received: by be1-5.in.mailobj.net [192.168.91.15] with ESMTP
+ b=bHZ8AwgNy4JcaL/JarWhOM6Kr+chX5hZGddvySsNkkc/G1OaDJtOATxxoRu+1PdwS
+ 0MGCmRwd+JMpoO6rrSpyToiy0KqGSijCm6xOuZLdxyQi/JXi8GLzVIrV/n0kzTCNO6
+ 8105vVQXO+o4blTyhAspKBtV+BRDTLh2WgAhOq4M=
+Received: by be1-2.in.mailobj.net [192.168.91.12] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:13:48 +0100 (CET)
-X-EA-Auth: C6pCgsLgyynHmBsVDwE0tig4qktF4/wcQWtZgQ7EKZd+7PWxtv7GPHgtB+Zc9vx6sn3Fr53bQSwUZRxaJcWAMAGrrYek8Zhr
+ Tue, 29 Dec 2026 16:12:30 +0100 (CET)
+X-EA-Auth: EjOdRM+f9wXUnfCfM1++Ph2IFRw5+RtcmtMf0Dpi46rg1VHc1XeMljITHenuX+4rCPoWAEo7cQQ7Uj50VOPgEKar0AjELRay
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 097/159] hw/uefi/var-service-sysbus: Convert to Resettable
- interface
-Date: Tue, 29 Dec 2026 15:54:28 +0100
-Message-ID: <20261229145532.53540-98-philmd@mailo.com>
+Subject: [PULL 090/159] hw/sd/sd: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:54:21 +0100
+Message-ID: <20261229145532.53540-91-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -41,7 +40,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.15; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.12; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -71,48 +70,74 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 Replace the deprecated device_class_set_legacy_reset() with the
-three-phase ResettableClass interface by setting phases.hold directly,
-as TYPE_SYS_BUS_DEVICE does not implement a parent reset method.
+Resettable interface by implementing the hold phase in sd_reset_hold().
 
-Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+Move the reset logic into sd_do_reset() so card insertion and CMD0
+handlers do not invoke the Resettable phase handler directly.
+
 Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261129-uefi-vars-resettable-v1-1-b5d9c3997ce0@gmail.com>
+Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+Message-ID: <20261130-sd-resettable-v2-6-865a72f1ec6f@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/uefi/var-service-sysbus.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ hw/sd/sd.c | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/hw/uefi/var-service-sysbus.c b/hw/uefi/var-service-sysbus.c
-index b13799a51db3..36ae50b06f45 100644
---- a/hw/uefi/var-service-sysbus.c
-+++ b/hw/uefi/var-service-sysbus.c
-@@ -51,9 +51,9 @@ static void uefi_vars_sysbus_init(Object *obj)
-     uefi_vars_init(obj, &uv->state);
+diff --git a/hw/sd/sd.c b/hw/sd/sd.c
+index 442a7491096a..c2859eb9ae09 100644
+--- a/hw/sd/sd.c
++++ b/hw/sd/sd.c
+@@ -911,9 +911,8 @@ static inline uint64_t sd_addr_to_wpnum(uint64_t addr)
+     return addr >> (HWBLOCK_SHIFT + SECTOR_SHIFT + WPGROUP_SHIFT);
  }
  
--static void uefi_vars_sysbus_reset(DeviceState *dev)
-+static void uefi_vars_sysbus_reset_hold(Object *obj, ResetType type)
+-static void sd_reset(DeviceState *dev)
++static void sd_do_reset(SDState *sd)
  {
--    uefi_vars_sysbus_state *uv = UEFI_VARS_SYSBUS(dev);
-+    uefi_vars_sysbus_state *uv = UEFI_VARS_SYSBUS(obj);
- 
-     uefi_vars_hard_reset(&uv->state);
+-    SDState *sd = SDMMC_COMMON(dev);
+     SDCardClass *sc = SDMMC_COMMON_GET_CLASS(sd);
+     uint64_t size;
+     uint64_t sect;
+@@ -958,6 +957,11 @@ static void sd_reset(DeviceState *dev)
+     sd->multi_blk_cnt = 0;
  }
-@@ -70,11 +70,12 @@ static void uefi_vars_sysbus_realize(DeviceState *dev, Error **errp)
- static void uefi_vars_sysbus_class_init(ObjectClass *klass, const void *data)
+ 
++static void sd_reset_hold(Object *obj, ResetType type)
++{
++    sd_do_reset(SDMMC_COMMON(obj));
++}
++
+ static bool sd_get_inserted(SDState *sd)
  {
-     DeviceClass *dc = DEVICE_CLASS(klass);
-+    ResettableClass *rc = RESETTABLE_CLASS(klass);
+     return sd->blk && blk_is_inserted(sd->blk);
+@@ -978,7 +982,7 @@ static void sd_cardchange(void *opaque, bool load, Error **errp)
  
-     dc->realize = uefi_vars_sysbus_realize;
-     dc->vmsd = &vmstate_uefi_vars_sysbus;
-     dc->user_creatable = true;
--    device_class_set_legacy_reset(dc, uefi_vars_sysbus_reset);
-+    rc->phases.hold = uefi_vars_sysbus_reset_hold;
-     device_class_set_props(dc, uefi_vars_sysbus_properties);
-     set_bit(DEVICE_CATEGORY_MISC, dc->categories);
- }
+     if (inserted) {
+         trace_sdcard_inserted(readonly);
+-        sd_reset(dev);
++        sd_do_reset(sd);
+     } else {
+         trace_sdcard_ejected();
+     }
+@@ -1677,7 +1681,7 @@ static sd_rsp_type_t sd_cmd_GO_IDLE_STATE(SDState *sd, SDRequest req)
+     }
+     if (sd->state != sd_inactive_state) {
+         sd->state = sd_idle_state;
+-        sd_reset(DEVICE(sd));
++        sd_do_reset(sd);
+     }
+ 
+     return sd_is_spi(sd) ? sd_r1 : sd_r0;
+@@ -3255,7 +3259,7 @@ static void sdmmc_common_class_init(ObjectClass *klass, const void *data)
+ 
+     device_class_set_props(dc, sdmmc_common_properties);
+     dc->vmsd = &sd_vmstate;
+-    device_class_set_legacy_reset(dc, sd_reset);
++    RESETTABLE_CLASS(klass)->phases.hold = sd_reset_hold;
+     dc->bus_type = TYPE_SD_BUS;
+     set_bit(DEVICE_CATEGORY_STORAGE, dc->categories);
+ 
 -- 
 2.55.0
 
