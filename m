@@ -1,48 +1,48 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEEAC606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 18:33:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78FAF606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 18:33:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=Ymb/IaI8;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rev.ng header.i=@rev.ng header.a=rsa-sha256 header.s=dkim header.b=B6VusuJd
+	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=r0RrrQ7c;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rev.ng header.i=@rev.ng header.a=rsa-sha256 header.s=dkim header.b=ZxljSN/B
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
 	 s=lists1p-gnu-org; h=From:MIME-Version:References:In-Reply-To:Date:Subject:
-	To; bh=hoUDnVUTO7VT6oUtnuGh+sHJtelz2sXw6i4K3oqLlVw=; b=Ymb/IaI8Lc4qxguDYONT82
-	b3EZ79LiBknvPP4rbRlkfZaV5D/5Q9u5D9vLVjKEb1cze8nHqICiNvNDMxJbfB/PLl2R+4MB0KUDA
-	ROxkAp1wgYifhkN9hk3nCbyqQbf83T+VLKky/Y3PWPiMpLDdFfxMakQPHeAf6XxIdyBmiWpFYJkNz
-	Fava9d4xChYlJ9ed/KOOaQ11TIdkAIXy98jQreTewlRf7RC0baEY1JjMY14eQ/O4rdYE2dMkKrhNt
-	fR2rpRiYO2EEPwfib/zC5xCfqnCRcv5DBTYQ8aYKR4nk+q3onB0vmkLkoQsVtYD6V63KIk+eRczAB
-	JF53wAxPpQRA==;
+	To; bh=6vNN6cy8oUbQvU5wCAVwXOOmS6Gu81QfBUcmfLP0GLg=; b=r0RrrQ7c5W+yAXy1OHaCvz
+	NC63GRWc36jdvBUachu+xOPAO1N2NErvqm9sqJNpddf0FAk774C0P1jcAmObqBH3YrIXvqXyil5HE
+	g3swdzG9AY0T3bUSO4rzszsAs2ZCWXuaAnjVJxheztyljhsRtw4mvLAx/qDAHnKXx6XQiPnXooWGt
+	Nai3E4/2u6bxd5PYx9gzdnV3czFYjYTCK4IDV7BhfRrWIT3KmjbQJp4ZaPacJN5m5i0TZ105+jPL9
+	WoMIoHWuhoSrzNRWJfC6QMnzHoFwedtcfQkBd0387l1ePCrkpHMaFBLmGKQbkMxiqrsy234G0KQLU
+	lVG9lRZPvh4A==;
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xibxc-0001a6-Jh; Tue, 29 Dec 2026 13:30:12 -0500
+	id 1xibxH-0007St-2Z; Tue, 29 Dec 2026 13:29:51 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibvh-0004x9-Px
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:28:17 -0500
+ (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibv8-0004dk-6y
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:27:42 -0500
 Received: from rev.ng ([94.130.142.21])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibva-0003Se-Ig
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:28:12 -0500
+ (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibv3-0000ea-Mg
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:27:37 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rev.ng;
  s=dkim; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
  Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
  List-Post:List-Owner:List-Archive:List-Unsubscribe:List-Unsubscribe-Post:
- List-Help; bh=hoUDnVUTO7VT6oUtnuGh+sHJtelz2sXw6i4K3oqLlVw=; b=B6VusuJdakbFfSJ
- JEPTjUCsCLjERMfnw9B28c83GhVR0Nm42FLHANWt/smLxtpBImYFtk+b87gTUihc74a/808+k/t57
- h1xBwZgAKKHC8w/+FjXKLoSRXP1oqCc549viRcDnTnGN8VqjN3JuMVEc9OSZG4ugUvDzpy3v7quQO
- V8=;
+ List-Help; bh=6vNN6cy8oUbQvU5wCAVwXOOmS6Gu81QfBUcmfLP0GLg=; b=ZxljSN/BSpSWTkr
+ /322IkV5jhEWixz92q3GjrGGu9Q874TOqm542MLkn3ozuer8mnc0Qb3TuSt9QFjHIEhWEvSpimFqz
+ Upha3ar9ft5fL8sO/YEv7DEt4ayaLSUfpvSBe2rjs2J/JAEKzIoyVuGJQsekKwrPKHXCOHpHz9h/b
+ JI=;
 To: qemu-devel@nongnu.org
 Cc: ale@rev.ng, dev@anjo.sh, brian.cain@oss.qualcomm.com,
  philmd@oss.qualcomm.com, pierrick.bouvier@oss.qualcomm.com,
  richard.henderson@linaro.org, Anton Johansson <anjo@rev.ng>
-Subject: [PATCH v3 38/56] helper-to-tcg: TcgGenPass, allocate TCG registers
-Date: Tue, 29 Dec 2026 19:32:53 +0100
-Message-ID: <20261229183312.27880-39-anjo@rev.ng>
+Subject: [PATCH v3 19/56] helper-to-tcg: Introduce pseudo instructions
+Date: Tue, 29 Dec 2026 19:32:34 +0100
+Message-ID: <20261229183312.27880-20-anjo@rev.ng>
 In-Reply-To: <20261229183312.27880-1-anjo@rev.ng>
 References: <20261229183312.27880-1-anjo@rev.ng>
 X-Archived-By: <archiver.kernel.org>
@@ -76,43 +76,35 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Based on the assumption of a cycle free IR, this commit adds a simple
-register allocator for emitted values in TCG.  The goal of this pass is
-to reduce the number of temporaries required in the output code, which
-is especially important when dealing with gvec vectors as to not require
-huge amounts of temporary storage in CPUArchState.
+"pseudo" instructions makes it easy to add custom instructions to
+LLVM IR in the form of calls to undefined functions.  These will be used
+in future commits to express functionality present in TCG that is missing
+from LLVM IR (certain vector ops.), or to simplify the backend by
+collecting similar instruction mappings into a single opcode
+(identity mapping).
 
-For each LLVM value in the IR, that has not already been mapped
-(arguments, constant expressions), the allocator will assign a `struct TcgV`
-representing a variable in the output TCG.
+Mapping from a call instruction in LLVM IR to an enum representing the
+pseudo instruction is also handled, this avoids string comparisons in
+the backend, and is easy to switch over.
 
 Signed-off-by: Anton Johansson <anjo@rev.ng>
+Reviewed-by: Alessandro Di Federico <ale@rev.ng>
 ---
+ .../helper-to-tcg/include/PseudoInst.hpp      |  78 +++++++
+ .../helper-to-tcg/include/PseudoInst.inc      | 102 ++++++++++
  subprojects/helper-to-tcg/meson.build         |   1 +
- .../src/TcgGenPass/MapTemporaries.cpp         | 597 ++++++++++++++++++
- .../src/TcgGenPass/TcgGenPass.cpp             |   9 +
- .../src/TcgGenPass/ValueMapping.hpp           |  10 +
- 4 files changed, 617 insertions(+)
- create mode 100644 subprojects/helper-to-tcg/src/TcgGenPass/MapTemporaries.cpp
+ subprojects/helper-to-tcg/src/PseudoInst.cpp  | 190 ++++++++++++++++++
+ 4 files changed, 371 insertions(+)
+ create mode 100644 subprojects/helper-to-tcg/include/PseudoInst.hpp
+ create mode 100644 subprojects/helper-to-tcg/include/PseudoInst.inc
+ create mode 100644 subprojects/helper-to-tcg/src/PseudoInst.cpp
 
-diff --git a/subprojects/helper-to-tcg/meson.build b/subprojects/helper-to-tcg/meson.build
-index da5fab9d80..ff43c04159 100644
---- a/subprojects/helper-to-tcg/meson.build
-+++ b/subprojects/helper-to-tcg/meson.build
-@@ -54,6 +54,7 @@ sources = [
-     'src/TcgGenPass/LinearizeBlocks.cpp',
-     'src/TcgGenPass/MapArguments.cpp',
-     'src/TcgGenPass/MapConstantExpressions.cpp',
-+    'src/TcgGenPass/MapTemporaries.cpp',
- ]
- 
- clang = bindir / 'clang'
-diff --git a/subprojects/helper-to-tcg/src/TcgGenPass/MapTemporaries.cpp b/subprojects/helper-to-tcg/src/TcgGenPass/MapTemporaries.cpp
+diff --git a/subprojects/helper-to-tcg/include/PseudoInst.hpp b/subprojects/helper-to-tcg/include/PseudoInst.hpp
 new file mode 100644
-index 0000000000..5b6f7ac3a3
+index 0000000000..d2ee2d7bc8
 --- /dev/null
-+++ b/subprojects/helper-to-tcg/src/TcgGenPass/MapTemporaries.cpp
-@@ -0,0 +1,597 @@
++++ b/subprojects/helper-to-tcg/include/PseudoInst.hpp
+@@ -0,0 +1,78 @@
 +//
 +//  Copyright(c) 2026 rev.ng Labs Srl. All Rights Reserved.
 +//
@@ -130,624 +122,383 @@ index 0000000000..5b6f7ac3a3
 +//  along with this program; if not, see <http://www.gnu.org/licenses/>.
 +//
 +
-+#include "Error.hpp"
-+#include "HelperName.hpp"
-+#include "MapAnnotationAnalysis.hpp"
-+#include "MapDebugInfoAnalysis.hpp"
-+#include "PseudoInst.hpp"
-+#include "TcgEmit.hpp"
-+#include "TcgType.hpp"
-+#include "ValueMapping.hpp"
++#pragma once
 +
-+#include <llvm/IR/BasicBlock.h>
-+#include <llvm/IR/Constants.h>
-+#include <llvm/IR/DerivedTypes.h>
++#include <stdint.h>
++
++#include <llvm/ADT/ArrayRef.h>
++#include <llvm/IR/IRBuilder.h>
++#include <llvm/IR/Module.h>
++#include <llvm/IR/Value.h>
++
++namespace PseudoInst {
++
++// Pseudo instructions refers to extra LLVM instructions implemented as
++// calls to undefined functions.  They are useful for amending LLVM IR to
++// simplify mapping to TCG in the backend, e.g.
++//
++//   %2 = call i32 @IdentityMap.i32.i16(i16 %1)
++//
++// is a pseudo opcode used to communicate that %1 and %2 should be mapped
++// to the same value in TCG.
++
++enum Arg {
++    ArgAny,
++    ArgInt,
++    ArgVec,
++    ArgPtr,
++    ArgLabel,
++    ArgVoid,
++};
++
++// Define an enum `ID` consisting of the names of pseudo instructions
++// defined in "PseudoInst.inc".
++#define PSEUDO_INST_DEF(name, ret, args) name,
++enum ID : uint8_t {
++#include "PseudoInst.inc"
++};
++#undef PSEUDO_INST_DEF
++
++// Retrieve string representation and argument counts for a given
++// pseudo instruction ID.
++const char *name(ID Inst);
++uint8_t argCount(ID Inst);
++llvm::ArrayRef<Arg> argTypes(ID Inst);
++
++// Maps `ID`, return type, and argument types, to a `FunctionCallee`
++// that can be called.  Provided argument types are matched against
++// "PseudoInst.inc" for verification and an assert triggers on failure.
++llvm::FunctionCallee createFunction(llvm::Module &M, ID Inst,
++                                    llvm::Type *RetType,
++                                    llvm::ArrayRef<llvm::Type *> ArgTypes);
++
++// Convenience function that gets a pseudo instruction via
++// `createFunction()` and creates a call to it via the provided `IRBuilder`.
++llvm::CallInst *createCall(llvm::IRBuilder<> &Builder, ID Inst,
++                           llvm::Type *RetType,
++                           llvm::ArrayRef<llvm::Value *> Values);
++
++// Reverse mapping of above, takes a call instruction and attempts to map the
++// callee to a `ID`.
++ID fromCall(const llvm::CallInst *Call);
++
++} // namespace PseudoInst
+diff --git a/subprojects/helper-to-tcg/include/PseudoInst.inc b/subprojects/helper-to-tcg/include/PseudoInst.inc
+new file mode 100644
+index 0000000000..7bf404335b
+--- /dev/null
++++ b/subprojects/helper-to-tcg/include/PseudoInst.inc
+@@ -0,0 +1,102 @@
++// Default "invalid" instruction, keep at top.  Encoutering it in code always
++// indicate an error.
++PSEUDO_INST_DEF(Invalid,            ArgVoid, PSEUDO_INST_ARGVEC())
++// Identity map, indicates that the source and destination LLVM values should
++// be mapped to the same value in the emitted TCG code.  Effectively a nop that
++// retains LLVM type information in the module.
++PSEUDO_INST_DEF(IdentityMap,        ArgAny, PSEUDO_INST_ARGVEC(ArgAny))
++// Pointer arithmetic, models addition between a pointer and an offset.  Used
++// to replace LLVM's getelementptr expressions that could be folded to a single
++// pointer and offset that makes sense in TCG, either as a C or TCG addition.
++PSEUDO_INST_DEF(PtrAdd,             ArgPtr, PSEUDO_INST_ARGVEC(ArgPtr, ArgInt))
++// Global accesses, models an access to a TCG global that's mapped to a an
++// offset in a struct, requires --tcg-global-mappings to specify an array
++// of mappings.
++PSEUDO_INST_DEF(AccessGlobalArray,  ArgInt, PSEUDO_INST_ARGVEC(ArgInt, ArgInt, ArgInt))
++PSEUDO_INST_DEF(AccessGlobalValue,  ArgInt, PSEUDO_INST_ARGVEC(ArgInt, ArgInt))
++// Guest memory operations
++//                                                      vaddr,  value   sign    size    endian  align
++PSEUDO_INST_DEF(GuestLoad,  ArgInt,  PSEUDO_INST_ARGVEC(ArgInt,         ArgInt, ArgInt, ArgInt, ArgInt))
++PSEUDO_INST_DEF(GuestStore, ArgVoid, PSEUDO_INST_ARGVEC(ArgInt, ArgInt,         ArgInt, ArgInt, ArgInt))
++// Bitfield operations, corresponds to QEMU's [s]extract{32,64}() and
++// deposit{32,64}() from "qemu/bitops.h".  Kept as calls through
++// optimization so they can be mapped to the TCG equivalents.
++//                                                      value   start   length  fieldval
++PSEUDO_INST_DEF(Extract,    ArgInt,  PSEUDO_INST_ARGVEC(ArgInt, ArgInt, ArgInt))
++PSEUDO_INST_DEF(SExtract,   ArgInt,  PSEUDO_INST_ARGVEC(ArgInt, ArgInt, ArgInt))
++PSEUDO_INST_DEF(Deposit,    ArgInt,  PSEUDO_INST_ARGVEC(ArgInt, ArgInt, ArgInt, ArgInt))
++// Conditional branch, corresponds to a LLVM icmp and conditional br,
++// avoids having to pattern match in the backend and gives inspectable
++// pre-TCG LLVM IR.  Operands are the predicate, the compared values, and the
++// true and false blocks.
++PSEUDO_INST_DEF(Brcond,             ArgVoid, PSEUDO_INST_ARGVEC(ArgInt, ArgInt, ArgInt, ArgLabel, ArgLabel))
++// Conditional move, corresponds to a LLVM icmp and select.
++PSEUDO_INST_DEF(Movcond,            ArgInt, PSEUDO_INST_ARGVEC(ArgInt, ArgInt, ArgInt, ArgInt, ArgInt))
++// Represents an instruction raising an exception.
++PSEUDO_INST_DEF(Exception,          ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgInt))
++// Vector creation ops
++PSEUDO_INST_DEF(VecSplat,           ArgVec, PSEUDO_INST_ARGVEC(ArgInt))
++PSEUDO_INST_DEF(VecConstant,        ArgVec, PSEUDO_INST_ARGVEC(ArgVec))
++// Vector compare and bitselect, needed because a <MxiN> LLVM vector compares
++// return <Mxi1>, whereas TCG expects a <MxiN> vector.  The below operations
++// implement `select`, `icmp` for operand-sized vectors.
++PSEUDO_INST_DEF(VecWideCondBitsel,    ArgVec, PSEUDO_INST_ARGVEC(ArgVec, ArgVec, ArgVec))
++PSEUDO_INST_DEF(VecCompare,           ArgVec, PSEUDO_INST_ARGVEC(ArgInt, ArgVec, ArgVec))
++// Vector unary ops
++PSEUDO_INST_DEF(VecNot,             ArgVec, PSEUDO_INST_ARGVEC(ArgVec))
++// Vector scalar binary ops representing an elementwise addition with a scalar.
++PSEUDO_INST_DEF(VecAddScalar,       ArgVec, PSEUDO_INST_ARGVEC(ArgVec, ArgInt))
++PSEUDO_INST_DEF(VecSubScalar,       ArgVec, PSEUDO_INST_ARGVEC(ArgVec, ArgInt))
++PSEUDO_INST_DEF(VecMulScalar,       ArgVec, PSEUDO_INST_ARGVEC(ArgVec, ArgInt))
++PSEUDO_INST_DEF(VecXorScalar,       ArgVec, PSEUDO_INST_ARGVEC(ArgVec, ArgInt))
++PSEUDO_INST_DEF(VecOrScalar,        ArgVec, PSEUDO_INST_ARGVEC(ArgVec, ArgInt))
++PSEUDO_INST_DEF(VecAndScalar,       ArgVec, PSEUDO_INST_ARGVEC(ArgVec, ArgInt))
++PSEUDO_INST_DEF(VecShlScalar,       ArgVec, PSEUDO_INST_ARGVEC(ArgVec, ArgInt))
++PSEUDO_INST_DEF(VecLShrScalar,      ArgVec, PSEUDO_INST_ARGVEC(ArgVec, ArgInt))
++PSEUDO_INST_DEF(VecAShrScalar,      ArgVec, PSEUDO_INST_ARGVEC(ArgVec, ArgInt))
++// Below is a set of vector operation which takes a destination vector as an
++// opaque pointer, these are required to produce correct LLVM IR for helpers
++// taking pointer arguments which need to be emitted as vectors.  Representing
++// these operations separately makes the final IR more inspectable.
++//
++// Vector creation op that stores to pointer
++// Takes the size of the destination in bytes as the last argument, as it can't
++// be inferred from the destination pointer.
++PSEUDO_INST_DEF(VecSplatStore,      ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgInt, ArgInt))
++// Vector unary ops that stores to pointer
++PSEUDO_INST_DEF(VecNotStore,        ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec))
++PSEUDO_INST_DEF(VecAbsStore,        ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec))
++PSEUDO_INST_DEF(VecCtlzStore,       ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec))
++PSEUDO_INST_DEF(VecCttzStore,       ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec))
++PSEUDO_INST_DEF(VecCtpopStore,      ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec))
++// Vector binary ops that stores to pointer
++PSEUDO_INST_DEF(VecAddStore,        ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec, ArgVec))
++PSEUDO_INST_DEF(VecSubStore,        ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec, ArgVec))
++PSEUDO_INST_DEF(VecMulStore,        ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec, ArgVec))
++PSEUDO_INST_DEF(VecXorStore,        ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec, ArgVec))
++PSEUDO_INST_DEF(VecOrStore,         ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec, ArgVec))
++PSEUDO_INST_DEF(VecAndStore,        ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec, ArgVec))
++PSEUDO_INST_DEF(VecShlStore,        ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec, ArgVec))
++PSEUDO_INST_DEF(VecLShrStore,       ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec, ArgVec))
++PSEUDO_INST_DEF(VecAShrStore,       ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec, ArgVec))
++PSEUDO_INST_DEF(VecAddScalarStore,  ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec, ArgInt))
++PSEUDO_INST_DEF(VecSubScalarStore,  ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec, ArgInt))
++PSEUDO_INST_DEF(VecMulScalarStore,  ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec, ArgInt))
++PSEUDO_INST_DEF(VecXorScalarStore,  ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec, ArgInt))
++PSEUDO_INST_DEF(VecOrScalarStore,   ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec, ArgInt))
++PSEUDO_INST_DEF(VecAndScalarStore,  ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec, ArgInt))
++PSEUDO_INST_DEF(VecShlScalarStore,  ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec, ArgInt))
++PSEUDO_INST_DEF(VecLShrScalarStore, ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec, ArgInt))
++PSEUDO_INST_DEF(VecAShrScalarStore, ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec, ArgInt))
++PSEUDO_INST_DEF(VecTruncStore,        ArgVoid, PSEUDO_INST_ARGVEC(ArgInt, ArgPtr, ArgVec))
++PSEUDO_INST_DEF(VecZExtStore,         ArgVoid, PSEUDO_INST_ARGVEC(ArgInt, ArgPtr, ArgVec))
++PSEUDO_INST_DEF(VecSExtStore,         ArgVoid, PSEUDO_INST_ARGVEC(ArgInt, ArgPtr, ArgVec))
++PSEUDO_INST_DEF(VecSignedSatAddStore, ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec, ArgVec))
++PSEUDO_INST_DEF(VecSignedSatSubStore, ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec, ArgVec))
++PSEUDO_INST_DEF(VecSignedMaxStore,    ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec, ArgVec))
++PSEUDO_INST_DEF(VecUnsignedMaxStore,  ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec, ArgVec))
++PSEUDO_INST_DEF(VecSignedMinStore,    ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec, ArgVec))
++PSEUDO_INST_DEF(VecUnsignedMinStore,  ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec, ArgVec))
++// Vector compare and select ops that store to pointers
++PSEUDO_INST_DEF(VecFunnelShrStore,    ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec, ArgVec, ArgVec))
++PSEUDO_INST_DEF(VecWideCondBitselStore,    ArgVoid, PSEUDO_INST_ARGVEC(ArgPtr, ArgVec, ArgVec, ArgVec))
+diff --git a/subprojects/helper-to-tcg/meson.build b/subprojects/helper-to-tcg/meson.build
+index 230ed14e07..3565cf4def 100644
+--- a/subprojects/helper-to-tcg/meson.build
++++ b/subprojects/helper-to-tcg/meson.build
+@@ -43,6 +43,7 @@ sources = [
+     'src/MapAnnotationAnalysis.cpp',
+     'src/MapDebugInfoAnalysis.cpp',
+     'src/PrepareForOptPass/PrepareForOptPass.cpp',
++    'src/PseudoInst.cpp',
+ ]
+ 
+ clang = bindir / 'clang'
+diff --git a/subprojects/helper-to-tcg/src/PseudoInst.cpp b/subprojects/helper-to-tcg/src/PseudoInst.cpp
+new file mode 100644
+index 0000000000..9d64fbf1fd
+--- /dev/null
++++ b/subprojects/helper-to-tcg/src/PseudoInst.cpp
+@@ -0,0 +1,190 @@
++//
++//  Copyright(c) 2026 rev.ng Labs Srl. All Rights Reserved.
++//
++//  This program is free software; you can redistribute it and/or modify
++//  it under the terms of the GNU General Public License as published by
++//  the Free Software Foundation; either version 2 of the License, or
++//  (at your option) any later version.
++//
++//  This program is distributed in the hope that it will be useful,
++//  but WITHOUT ANY WARRANTY; without even the implied warranty of
++//  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++//  GNU General Public License for more details.
++//
++//  You should have received a copy of the GNU General Public License
++//  along with this program; if not, see <http://www.gnu.org/licenses/>.
++//
++
++#include "PseudoInst.hpp"
++#include "LlvmCompat.hpp"
++
++#include <llvm/ADT/DenseMap.h>
++#include <llvm/ADT/Twine.h>
 +#include <llvm/IR/Function.h>
 +#include <llvm/IR/Instructions.h>
-+#include <llvm/IR/IntrinsicInst.h>
-+#include <llvm/IR/Intrinsics.h>
-+#include <llvm/IR/Module.h>
-+#include <llvm/Transforms/Utils/Cloning.h>
-+
-+#define DEBUG_TYPE "map-temporaries"
++#include <llvm/Support/Casting.h>
 +
 +using namespace llvm;
 +
++// Converts llvm `Type`s to a string representation
++// that can be embedded in function names for basic overloading.
 +//
-+// TCG Register Allocation Pass
++// Ex.
 +//
-+// Analysis over the IR that performs basic register allocation to assign
-+// identifiers representing TCGv's to all non-argument and non-constant values
-+// in a given function.
++//      [8 x i8] -> "a8xi8"
++//      <128 x i8> -> "v128xi8"
 +//
-+// Note: Input code is assumed to be loop free, which drastically simplifies
-+// the register allocation. This assumption is reasonable as we expect code
-+// with loops to be either unrolled or vectorized, and we currently don't emit
-+// for loops in C.
-+//
++// LLVM has an implementation of a similar function used by intrinsics,
++// called `getMangledTypeStr`, but it's not exposed.
++static std::string getMangledTypeStr(Type *Ty) {
++    std::string TypeStr = "";
++    llvm::raw_string_ostream TypeStream(TypeStr);
++    switch (Ty->getTypeID()) {
++    case Type::ArrayTyID: {
++        auto *ArrayTy = cast<ArrayType>(Ty);
++        std::string ElementStr = getMangledTypeStr(ArrayTy->getElementType());
++        TypeStream << "a" << ArrayTy->getNumElements() << "x" << ElementStr;
++    } break;
++    case Type::FixedVectorTyID: {
++        auto *VecTy = cast<VectorType>(Ty);
++        uint32_t ElementCount = compat::getVectorElementCount(VecTy);
++        std::string ElementStr = getMangledTypeStr(VecTy->getElementType());
++        TypeStream << "v" << ElementCount << "x" << ElementStr;
++    } break;
++    case Type::StructTyID: {
++        auto *StructTy = cast<StructType>(Ty);
++        TypeStream << StructTy->getName();
++    } break;
++    case Type::IntegerTyID: {
++        auto *IntTy = cast<IntegerType>(Ty);
++        TypeStream << "i" << IntTy->getBitWidth();
++    } break;
++    case Type::PointerTyID: {
++        TypeStream << "p";
++    } break;
++    default:
++        abort();
++    }
++    return TypeStream.str();
++}
 +
-+// Type to represent a list of free TcgV's that can be reused when
-+// we need a new temporary. Exists for the duration of a function,
-+// and is expected to be small <= 8 free TcgV's at any time.
-+//
-+// This justifies the type being an array, since iteration times to
-+// find a free element will be small.
-+using FreeListVector = SmallVector<TcgV, 8>;
++// Match LLVM type against `PseudoIntsArg`.
++static void assertMatchingType(PseudoInst::Arg Expected, Type *Ty) {
++    const Type::TypeID Id = Ty->getTypeID();
++    switch (Expected) {
++    case PseudoInst::ArgAny:
++        return;
++    case PseudoInst::ArgInt:
++        assert(Id == Type::IntegerTyID);
++        return;
++    case PseudoInst::ArgVec:
++        assert(Id == Type::FixedVectorTyID);
++        return;
++    case PseudoInst::ArgPtr:
++        assert(Id == Type::PointerTyID);
++        return;
++    case PseudoInst::ArgLabel:
++        // Labels are passed through `BlockAddress`
++        assert(Id == Type::PointerTyID);
++        return;
++    case PseudoInst::ArgVoid:
++        assert(Id == Type::VoidTyID);
++        return;
++    default:
++        abort();
++    };
++}
 +
-+// Finds the first `TcgV` in `FreeList` with a matching `TcgBitWidth` and
-+// `Kind`.
-+static TcgV findFreeTcgV(FreeListVector &FreeList, TcgSize Size, TcgKind Kind) {
-+    for (size_t i = 0; i < FreeList.size(); ++i) {
-+        if (Kind != FreeList[i].Kind) {
++namespace PseudoInst {
++
++// Prefix to append to all pseudo instruction call sites, to avoid any
++// accidental overlap with input code.
++static constexpr const char *Prefix = "h2t.";
++
++// Define an array `PseudoInstName[]`, indexed by `PseudoInst::ID` and mapping
++// to a string representation of the enum.
++#define PSEUDO_INST_DEF(name, ret, args) #name,
++static const char *PseudoInstName[] = {
++#include "PseudoInst.inc"
++};
++#undef PSEUDO_INST_DEF
++
++// Define an array `PseudoInstArgTypes[]` indexed by `PseudoInst::ID` and
++// mapping to an array of `PseudoInst::Arg` representing allowed argument types.
++#define PSEUDO_INST_ARGVEC(...) {__VA_ARGS__}
++
++#define PSEUDO_INST_DEF(name, ret, args) args,
++static const SmallVector<Arg, 6> PseudoInstArgTypes[] = {
++#include "PseudoInst.inc"
++};
++#undef PSEUDO_INST_DEF
++#undef PSEUDO_INST_ARGVEC
++
++// Access functions into the static defined above.
++
++const char *name(ID Inst) { return PseudoInstName[Inst]; }
++
++uint8_t argCount(ID Inst) { return PseudoInstArgTypes[Inst].size(); }
++
++llvm::ArrayRef<Arg> argTypes(ID Inst) { return PseudoInstArgTypes[Inst]; }
++
++// Functions for creating and mapping between PseudoInst::ID <-> Function *.
++
++llvm::FunctionCallee createFunction(llvm::Module *M, ID Inst,
++                                    llvm::Type *RetType,
++                                    llvm::ArrayRef<llvm::Type *> ArgTypes) {
++    ArrayRef<Arg> PArgTypes = argTypes(Inst);
++    assert(PArgTypes.size() == ArgTypes.size());
++    for (size_t I = 0; I < ArgTypes.size(); ++I) {
++        assertMatchingType(PArgTypes[I], ArgTypes[I]);
++    }
++
++    auto *FT = llvm::FunctionType::get(RetType, ArgTypes, false);
++
++    std::string FnName{Prefix};
++    FnName += PseudoInstName[Inst];
++    if (!RetType->isVoidTy()) {
++        FnName += ".";
++        FnName += getMangledTypeStr(RetType);
++    }
++    for (llvm::Type *Ty : ArgTypes) {
++        if (Ty->isLabelTy()) {
 +            continue;
 +        }
-+        bool Matches = false;
-+        switch (Kind) {
-+        case IrPtrToVector:
-+            Matches = Size.Vec.bytes() == FreeList[i].Size.Vec.bytes();
-+            break;
-+        case IrValue:
-+        case IrImmediate:
-+            Matches = Size.Val.TcgBitWidth == FreeList[i].Size.Val.TcgBitWidth;
-+            break;
-+        case IrPtr:
-+            Matches = true;
-+            break;
-+        default:
-+            continue;
-+        }
-+        if (Matches) {
-+            TcgV Tcg = FreeList[i];
-+            // Swap-remove
-+            FreeList[i] = FreeList.back();
-+            FreeList.pop_back();
-+            return Tcg;
-+        }
++        FnName += ".";
++        FnName += getMangledTypeStr(Ty);
 +    }
-+    return {};
++
++    return M->getOrInsertFunction(FnName, FT);
 +}
 +
-+static bool valueIsNonImmediateArg(TempAllocationData &TAD, const Value *V) {
-+    if (!isa<Argument>(V)) {
-+        return false;
++llvm::CallInst *createCall(IRBuilder<> &Builder, ID Inst, llvm::Type *RetType,
++                           llvm::ArrayRef<llvm::Value *> Values) {
++    Module *M = Builder.GetInsertBlock()->getModule();
++    SmallVector<Type *, 8> ArgTypes;
++    for (Value *V : Values) {
++        ArgTypes.push_back(V->getType());
 +    }
-+    // Assume arguments have already been mapped at this point.
-+    auto It = TAD.Map.find(V);
-+    assert(It != TAD.Map.end());
-+    return It->second.Kind != IrImmediate;
++
++    FunctionCallee Fn = createFunction(M, Inst, RetType, ArgTypes);
++    return Builder.CreateCall(Fn, Values);
 +}
 +
-+//
-+// Functions for mapping an LLVM Value to a TcgV
-+//
-+
-+// Given an integer LLVM value assign it to a TcgV, either by creating a new
-+// one or finding a suitable one on the FreeList
-+static Expected<TcgV> mapInteger(TempAllocationData &TAD,
-+                                 const DebugInfoMapTy &DebugInfo,
-+                                 FreeListVector &FreeList, const Value *V) {
-+    auto *Ty = cast<IntegerType>(V->getType());
-+    auto Size = ValueSize::fromLlvmType(Ty);
-+    if (!Size) {
-+        return Size.takeError();
++static ID lookupIDByName(StringRef Name) {
++    if (!Name.consume_front(Prefix)) {
++        return Invalid;
 +    }
-+
-+    StringRef Name = DebugInfo.getVarName(V);
-+
-+    // TODO: This is rather hacky and should be widened in an earlier pass.
-+    if (auto *ICmp = dyn_cast<ICmpInst>(V)) {
-+        // `icmp` return `i1`s and are used as either 32-bit or 64-bit TCG
-+        // value in QEMU.  Assume the size from operands, otherwise all
-+        // returned values are 32 bits in size, causing a mismatch with TCG.
-+        assert(Size->LlvmBitWidth == 1);
-+        auto *IntTy0 = dyn_cast<IntegerType>(ICmp->getOperand(0)->getType());
-+        if (!IntTy0) {
-+            return mkError("Icmp on non-integer type");
-+        }
-+        auto Size0 = ValueSize::fromLlvmType(IntTy0);
-+        if (!Size0) {
-+            return Size.takeError();
-+        }
-+        Size->TcgBitWidth = Size0->TcgBitWidth;
-+    }
-+
-+    TcgV Tcg = findFreeTcgV(FreeList, {.Val = *Size}, IrValue);
-+    if (Tcg.Kind != IrInvalid) {
-+        // Found a `TcgV` of the corresponding TCG size, update LLVM size.
-+        Tcg.Size.Val.LlvmBitWidth = Size->LlvmBitWidth;
-+        return TAD.map(V, Tcg);
-+    } else {
-+        // Otherwise, create a new value
-+        Tcg = TcgV::makeTemp(*Size, IrValue);
-+        Tcg.Name = Name;
-+    }
-+    return TAD.map(V, Tcg);
++    StringRef Base = Name.take_until([](char C) { return C == '.'; });
++    return StringSwitch<ID>(Base)
++#define PSEUDO_INST_DEF(name, ret, args) .Case(#name, name)
++#include "PseudoInst.inc"
++#undef PSEUDO_INST_DEF
++        .Default(Invalid);
 +}
 +
-+// Given an vector LLVM value assign it to a `TcgV`, either by creating a new
-+// one or finding a suitable one on the `FreeList`.  Special care is taken to
-+// map individual elements of constant vectors.
-+static Expected<TcgV> mapVector(TempAllocationData &TAD,
-+                                const DebugInfoMapTy &DebugInfo,
-+                                FreeListVector &FreeList, const Value *V,
-+                                VectorType *VecTy) {
-+    auto Size = VectorSize::fromLlvmType(VecTy);
-+    if (!Size) {
-+        return Size.takeError();
-+    }
-+
-+    StringRef Name = DebugInfo.getVarName(V);
-+
-+    // TODO: Hacky, avoids comparison results being `<N x i1>` which doesn't map
-+    // nicely to TCG, obtain size from argument instead.
-+    if (auto *ICmp = dyn_cast<ICmpInst>(V)) {
-+        auto *VecTy = cast<VectorType>(ICmp->getOperand(0)->getType());
-+        Size = VectorSize::fromLlvmType(VecTy);
-+        if (!Size) {
-+            return Size.takeError();
-+        }
-+    }
-+
-+    // Create or find a `TcgV`
-+    TcgV Tcg = findFreeTcgV(FreeList, {.Vec = *Size}, IrPtrToVector);
-+    if (Tcg.Kind != IrInvalid) {
-+        Tcg.Size.Vec = *Size;
-+    } else {
-+        Tcg = TcgV::makeVector(*Size);
-+        Tcg.Name = Name;
-+    }
-+    return TAD.map(V, Tcg);
++ID fromCall(const CallInst *Call) {
++    const Function *F = Call->getCalledFunction();
++    return F ? lookupIDByName(F->getName()) : Invalid;
 +}
 +
-+// Given an pointer LLVM value assign it to a TcgV, either by creating a new
-+// one or finding a suitable one on the FreeList.
-+static Expected<TcgV> mapPointer(TempAllocationData &TAD,
-+                                 const DebugInfoMapTy &DebugInfo,
-+                                 FreeListVector &FreeList, const Value *V) {
-+    // If the value has an associated name from the debug information, use it
-+    StringRef Name{};
-+    if (auto It = DebugInfo.find(V); It != DebugInfo.end()) {
-+        Name = It->second.VarName;
-+    }
-+
-+    TcgKind Kind;
-+    TcgSize Size;
-+    if (auto *Alloca = dyn_cast<AllocaInst>(V)) {
-+        // `alloca`s represent stack variables in LLVM IR and return
-+        // pointers, we can simply map them to `IrValue`s
-+        auto *IntTy = dyn_cast<IntegerType>(Alloca->getAllocatedType());
-+        if (!IntTy) {
-+            return mkError("alloca with unsupported type: ", V);
-+        }
-+
-+        auto MaybeSize = ValueSize::fromLlvmType(IntTy);
-+        if (!MaybeSize) {
-+            return MaybeSize.takeError();
-+        }
-+        Size.Val = *MaybeSize;
-+        Kind = IrValue;
-+    } else {
-+        // Otherwise, find or create a new IrPtr of the target pointer size.
-+        Size = {};
-+        Kind = IrPtr;
-+    }
-+
-+    TcgV Tcg = findFreeTcgV(FreeList, Size, Kind);
-+    if (Tcg.Kind == IrInvalid) {
-+        Tcg = TcgV::makeTemp(Size.Val, Kind);
-+        Tcg.Name = Name;
-+    }
-+    return TAD.map(V, Tcg);
-+}
-+
-+// Given a LLVM value, assigns a `TcgV` by type (integer, pointer, vector).  If
-+// the given value has already been mapped to a `TcgV`, return it.
-+static Expected<TcgV> mapValue(TempAllocationData &TAD,
-+                               const DebugInfoMapTy &DebugInfo,
-+                               FreeListVector &FreeList, const Value *V) {
-+    // Return previously mapped value
-+    auto It = TAD.Map.find(V);
-+    if (It != TAD.Map.end()) {
-+        return It->second;
-+    }
-+
-+    if (isa<UndefValue>(V)) {
-+        return mkError("Unable to map undefined value: ", V);
-+    }
-+
-+    Type *Ty = V->getType();
-+    if (isa<IntegerType>(Ty)) {
-+        return mapInteger(TAD, DebugInfo, FreeList, V);
-+    } else if (isa<PointerType>(Ty)) {
-+        return mapPointer(TAD, DebugInfo, FreeList, V);
-+    } else if (isa<VectorType>(Ty)) {
-+        return mapVector(TAD, DebugInfo, FreeList, V, cast<VectorType>(Ty));
-+    }
-+
-+    return mkError("Unable to map value ", V);
-+}
-+
-+static bool shouldSkipInstruction(const Instruction *const I,
-+                                  bool SkipReturnMov) {
-+    // Skip returns if we're skipping return mov's
-+    if (isa<ReturnInst>(I) and SkipReturnMov) {
-+        return true;
-+    }
-+    // Skip assertions
-+    auto Call = dyn_cast<CallInst>(I);
-+    if (!Call) {
-+        return false;
-+    }
-+    Function *F = Call->getCalledFunction();
-+    if (!F) {
-+        return false;
-+    }
-+    StringRef Name = F->getName();
-+    return (Name == "__assert_fail" or Name == "g_assertion_message_expr" or
-+            isa<DbgValueInst>(I) or isa<DbgLabelInst>(I) or
-+            isa<DbgDeclareInst>(I));
-+}
-+
-+static bool shouldSkipValue(const Value *const V) {
-+    return (isa<GlobalValue>(V) or isa<ConstantExpr>(V) or isa<BasicBlock>(V) or
-+            isa<BlockAddress>(V));
-+}
-+
-+// A mapping of the return TCG variable to the value `RetV` is valid
-+// if no use of argument occurs beetween `RetV`s definition and use, this is to
-+// avoid clobbers.  Iteration may start in the middle of a basic block.
-+static bool isRetMapValid(TempAllocationData &TAD,
-+                          LinearBlocks::const_reverse_iterator BeginBB,
-+                          LinearBlocks::const_reverse_iterator EndBB,
-+                          BasicBlock::const_reverse_iterator BeginInst,
-+                          BasicBlock::const_reverse_iterator EndInst,
-+                          const Value *RetV) {
-+    auto ItBB = BeginBB;
-+    auto ItInst = BeginInst;
-+
-+    do {
-+        do {
-+            const Instruction &I = *ItInst;
-+            // Check if we found definition of `RetV`.
-+            if (cast<Value>(&I) == RetV) {
-+                return true;
-+            }
-+            // Check for use of non-immediate arguments.
-+            for (auto &V : getOperands(&I)) {
-+                if (valueIsNonImmediateArg(TAD, V)) {
-+                    return false;
-+                }
-+            }
-+        } while (++ItInst != EndInst);
-+
-+        if (++ItBB != EndBB) {
-+            EndInst = (*ItBB)->rend();
-+            ItInst = (*ItBB)->rbegin();
-+        }
-+    } while (ItBB != EndBB);
-+
-+    return false;
-+}
-+
-+static bool instructionClobbersArguments(const AnnotationMapTy &Annotations,
-+                                         const Instruction *I) {
-+    if (auto *Call = dyn_cast<CallInst>(I)) {
-+        const Function *F = Call->getCalledFunction();
-+        if (isForwardDecl(Annotations, F) and !isHelperName(F->getName())) {
-+            return true;
-+        } else if (F->isIntrinsic()) {
-+            switch (F->getIntrinsicID()) {
-+            case Intrinsic::usub_sat:
-+                // TODO: usub_sat maps to tcg_gen_ussub_*() which clobbers
-+                // arguments, if this changes on QEMUs end get rid of this.
-+            case Intrinsic::vector_reduce_add:
-+            case Intrinsic::vector_reduce_and:
-+            case Intrinsic::vector_reduce_or:
-+            case Intrinsic::vector_reduce_xor:
-+                // Reductions are currently emitted as inline operations on the
-+                // operand to avoid allocating extra vectors.
-+                return true;
-+            }
-+        }
-+    }
-+    return false;
-+}
-+
-+static void removeDefinedVariable(TempAllocationData &TAD,
-+                                  FreeListVector &FreeList,
-+                                  const Instruction *I) {
-+    auto It = TAD.Map.find(cast<Value>(I));
-+    if (!isa<Argument>(I) and It != TAD.Map.end() and
-+        !cast<Value>(I)->getType()->isVoidTy()) {
-+        TcgV &Tcg = It->second;
-+        switch (Tcg.Kind) {
-+        case IrValue:
-+        case IrPtr:
-+        case IrPtrToVector:
-+            FreeList.push_back(Tcg);
-+            break;
-+        case IrImmediate:
-+            break;
-+        default:
-+            abort();
-+        }
-+    }
-+}
-+
-+// Given a `call` to an `IdentityMap` pseudo instruction, propagate the first
-+// mapped `TcgV` either from return value to operand, or from operand to return
-+// value.
-+static void propagateAccrossIdentity(TempAllocationData &TAD,
-+                                     const DebugInfoMapTy &DebugInfo,
-+                                     FreeListVector &FreeList,
-+                                     const CallInst *Call) {
-+    const Value *Ret = cast<Value>(Call);
-+    const Value *Op = Call->getArgOperand(0);
-+
-+    // Since this is the definition of `Ret` and we're iterating backwards it
-+    // must have already been mapped to something, save it in `RetOriginal`.
-+    auto It = TAD.Map.find(Ret);
-+    assert(It != TAD.Map.end());
-+    const TcgV RetOriginal = It->second;
-+
-+    // Propagate forwards if the operand is already mapped.
-+    const bool Forwards = TAD.Map.find(Op) != TAD.Map.end();
-+
-+    LLVM_DEBUG(dbgs() << "    Identity mapping");
-+    if (Forwards) {
-+        LLVM_DEBUG(dbgs() << " (forward)\n");
-+        // Propagate forward: `Op` -> `Ret`
-+        Expected<TcgV> OpTcg = mapValue(TAD, DebugInfo, FreeList, Op);
-+        assert(OpTcg);
-+        TcgV RetNew = *OpTcg;
-+
-+        // If we're identity mapped to an argument we might
-+        // lose vector information if we propagate forward
-+        // blindly, ensure vector type remains, likewise for
-+        // scalar we might lose LLVM bit width.
-+        if (RetOriginal.Kind == IrPtrToVector) {
-+            RetNew.Kind = IrPtrToVector;
-+            RetNew.Size = RetOriginal.Size;
-+        } else {
-+            RetNew.Size.Val.LlvmBitWidth = RetOriginal.Size.Val.LlvmBitWidth;
-+        }
-+        TAD.Map[Ret] = RetNew;
-+
-+        LLVM_DEBUG({
-+            dbgs() << "Original:\n";
-+            RetOriginal.dump(dbgs());
-+            dbgs() << "Op:\n";
-+            OpTcg->dump(dbgs());
-+            dbgs() << "Ret:\n";
-+            RetNew.dump(dbgs());
-+        });
-+    } else {
-+        LLVM_DEBUG(dbgs() << " (backward)\n");
-+        // Propagate back: `Ret` -> `Op`
-+        TcgV OpNew = RetOriginal;
-+        // Retain LLVM size of `Op`
-+        if (auto *IntTy = dyn_cast<IntegerType>(Op->getType())) {
-+            auto NewSize = ValueSize::fromLlvmType(IntTy);
-+            assert(NewSize);
-+            OpNew.Size.Val.LlvmBitWidth = NewSize->LlvmBitWidth;
-+        }
-+        TAD.Map[Op] = OpNew;
-+
-+        LLVM_DEBUG({
-+            dbgs() << "Original:\n";
-+            RetOriginal.dump(dbgs());
-+            dbgs() << "Ret:\n";
-+            OpNew.dump(dbgs());
-+        });
-+    }
-+}
-+
-+// Allocate `TcgV` temporaries to `Value`s by walking the linearized blocks
-+// `Blocks` in reverse.  Upon first use, `TcgV`s are assigned from a free list
-+// or created.  Upon definition `TcgV`s are returned to the free list.  Function
-+// arguments and constant expressions are assumed to have already been mapped.
-+Error allocateTemporaries(const LinearBlocks &Blocks,
-+                          const AnnotationMapTy &Annotations,
-+                          const DebugInfoMapTy &DebugInfo,
-+                          const Type *RetTy,
-+                          TempAllocationData &TAD) {
-+    FreeListVector FreeList;
-+
-+    // The PrepareForOptPass removes all functions with non-int/void return
-+    // types, assert this assumption.
-+    assert(isa<IntegerType>(RetTy) or RetTy->isVoidTy());
-+    // Map integer return values
-+    if (auto IntTy = dyn_cast<IntegerType>(RetTy)) {
-+        auto Size = ValueSize::fromLlvmType(IntTy);
-+        if (!Size) {
-+            return Size.takeError();
-+        }
-+        TAD.flags |= ReturnsValue;
-+        TAD.ReturnValue = TcgV::makeTemp(*Size, IrValue);
-+    }
-+
-+    // Skip mov's to return value if possible, results of previous
-+    // instructions might have been assigned the return value.
-+    //
-+    // This is possible if:
-+    //   1. The return value is not an argument.
-+    //   2. The return value is not a constant.
-+    //   3. No use of an argument has occured after the definition of the
-+    //      value being returned.
-+    {
-+        auto Begin = Blocks.rbegin();
-+        auto End = Blocks.rend();
-+        const Instruction &I = *(*Begin)->rbegin();
-+
-+        auto Ret = dyn_cast<ReturnInst>(&I);
-+        if (Ret and Ret->getNumOperands() == 1) {
-+            Value *RetV = Ret->getReturnValue();
-+            bool ValidRetV = !isa<Argument>(RetV) and !isa<ConstantInt>(RetV);
-+            bool ValidMap = isRetMapValid(TAD, Begin, End, (*Begin)->rbegin(),
-+                                          (*Begin)->rend(), RetV);
-+            if (ValidRetV and ValidMap) {
-+                assert(TAD.hasReturnValue());
-+                TAD.Map.try_emplace(RetV, TAD.ReturnValue);
-+                TAD.flags |= SkipReturnMov;
-+            }
-+        }
-+    }
-+
-+    // Iterate over instructions in reverse and try to allocate TCG
-+    // variables.
-+    //
-+    // The algorithm is very straight forward, we keep a FreeList of TCG
-+    // variables we can reuse.  Variables are allocated on first use and
-+    // "freed" on definition.
-+    //
-+    // We allow reuse of the return TCG variable in order to save one
-+    // variable and skip the return mov if possible.  Since source and
-+    // return variables can overlap, when take the conservative route and
-+    // only allow reuse of the return variable if no arguments have been
-+    // used.
-+
-+    bool SeenArgUse = false;
-+
-+    for (auto ItBB = Blocks.rbegin(), ItBBEnd = Blocks.rend(); ItBB != ItBBEnd;
-+         ++ItBB) {
-+        const BasicBlock *BB = *ItBB;
-+        // Loop over instructions in the basic block in reverse
-+        for (auto ItInst = BB->rbegin(), ItInstEnd = BB->rend();
-+             ItInst != ItInstEnd; ++ItInst) {
-+            const Instruction &I = *ItInst;
-+            if (shouldSkipInstruction(&I, TAD.flags & SkipReturnMov)) {
-+                continue;
-+            }
-+
-+            {
-+                auto It = TAD.Map.find(&I);
-+                if (It != TAD.Map.end() and !It->second.isTemp()) {
-+                    continue;
-+                }
-+            }
-+
-+            LLVM_DEBUG(dbgs() << "  For: " << I << "\n");
-+
-+            // For calls to the identity mapping pseudo instruction
-+            // we simply want to propagate the type allocated for the result
-+            // of the call to the operand.
-+            if (isa<CallInst>(&I)) {
-+                auto *Call = cast<CallInst>(&I);
-+                PseudoInst::ID Inst = PseudoInst::fromCall(Call);
-+                if (Inst == PseudoInst::IdentityMap) {
-+                    propagateAccrossIdentity(TAD, DebugInfo, FreeList, Call);
-+                    continue;
-+                }
-+            }
-+
-+            // Check if we've encountered any non-immediate argument yet
-+            for (const Use &U : getOperands(&I)) {
-+                if (valueIsNonImmediateArg(TAD, U)) {
-+                    SeenArgUse = true;
-+                }
-+            }
-+
-+            // Free up variables as they are defined, iteration is in post
-+            // order meaning uses of vars always occur before definitions.
-+            const bool ClobberedArgs =
-+                instructionClobbersArguments(Annotations, &I);
-+            // If the current instruction clobbers its arguments don't free the
-+            // result as it might be reused by an argument.
-+            if (!ClobberedArgs) {
-+                removeDefinedVariable(TAD, FreeList, &I);
-+            }
-+
-+            // Loop over operands and assign TcgV's. On first encounter of a
-+            // given operand we assign a new TcgV from the FreeList.
-+            for (const Use &V : getOperands(&I)) {
-+                auto It = TAD.Map.find(V);
-+                if (It != TAD.Map.end() or shouldSkipValue(V)) {
-+                    continue;
-+                }
-+
-+                Expected<TcgV> Tcg = mapValue(TAD, DebugInfo, FreeList, V);
-+                if (!Tcg) {
-+                    return Tcg.takeError();
-+                }
-+
-+                LLVM_DEBUG({
-+                    dbgs() << "    Arg: " << *V << "\n";
-+                    Tcg->dump(dbgs());
-+                });
-+
-+                // If our value V got mapped to the return value,
-+                // make sure the mapping is valid
-+                //
-+                // A mapping to the return value is valid as long as
-+                // an argument has not been used.  This is to prevent
-+                // clobbering in the case that arguments and the return
-+                // value overlap.
-+                if (TAD.hasReturnValue() and *Tcg == TAD.ReturnValue) {
-+                    bool Valid =
-+                        isRetMapValid(TAD, ItBB, ItBBEnd, ItInst, ItInstEnd, V);
-+                    if (!SeenArgUse and Valid) {
-+                        continue;
-+                    }
-+
-+                    // The mapping was not valid, erase it and assign a new
-+                    // one, this takes the return `TcgV` of out the `freelist`
-+                    // pool.
-+                    TAD.Map.erase(V);
-+                    Tcg = mapValue(TAD, DebugInfo, FreeList, V);
-+                    if (!Tcg) {
-+                        return Tcg.takeError();
-+                    }
-+                }
-+            }
-+
-+            // If the instruction clobbers its arguments return it to the free
-+            // list after operands have been mapped.
-+            if (ClobberedArgs) {
-+                removeDefinedVariable(TAD, FreeList, &I);
-+            }
-+        }
-+    }
-+
-+    return Error::success();
-+}
-diff --git a/subprojects/helper-to-tcg/src/TcgGenPass/TcgGenPass.cpp b/subprojects/helper-to-tcg/src/TcgGenPass/TcgGenPass.cpp
-index 4ab71b8213..4bb43fcd15 100644
---- a/subprojects/helper-to-tcg/src/TcgGenPass/TcgGenPass.cpp
-+++ b/subprojects/helper-to-tcg/src/TcgGenPass/TcgGenPass.cpp
-@@ -178,6 +178,15 @@ static Expected<TranslatedFunction> translateFunction(
-             Err) {
-             return Err;
-         }
-+
-+        // Make a backward pass over the IR and assign temporary `TcgV`s to
-+        // non-constant expressions, attempt to reuse created temporaries.
-+        // Mapped temporaries are stored in `TempAllocationData`.
-+        if (auto Err = allocateTemporaries(Blocks, Annotations, DebugInfo,
-+                                           F->getReturnType(), TAD);
-+            Err) {
-+            return Err;
-+        }
-     }
- 
-     SmallVector<TcgV, 4> CArgs;
-diff --git a/subprojects/helper-to-tcg/src/TcgGenPass/ValueMapping.hpp b/subprojects/helper-to-tcg/src/TcgGenPass/ValueMapping.hpp
-index a2f5e91d8d..7de9bf79f8 100644
---- a/subprojects/helper-to-tcg/src/TcgGenPass/ValueMapping.hpp
-+++ b/subprojects/helper-to-tcg/src/TcgGenPass/ValueMapping.hpp
-@@ -102,3 +102,13 @@ llvm::Error propagateConstantExpressions(const LinearBlocks &Blocks,
-                                          const DebugInfoMapTy &DebugInfo,
-                                          const TcgGlobalMapTy &TcgGlobals,
-                                          TempAllocationData &TAD, CEmitter &CE);
-+
-+// TCG register allocation pass over linearized `Blocks`, mapping `Value *`s to
-+// `TcgV` for non-constant-expression types.
-+//
-+// Defined in MapTemporaries.cpp
-+llvm::Error allocateTemporaries(const LinearBlocks &Blocks,
-+                                const AnnotationMapTy &AnnotationMap,
-+                                const DebugInfoMapTy &DebugInfo,
-+                                const llvm::Type *RetTy,
-+                                TempAllocationData &TAD);
++} // namespace PseudoInst
 -- 
 2.52.0
 
