@@ -1,39 +1,39 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3779A606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:08:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 294FE606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:08:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=njL7zXeC
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=HsDQ2HU6
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYnt-0007C1-7U; Tue, 29 Dec 2026 10:07:58 -0500
+	id 1xiYnz-0007Eo-F7; Tue, 29 Dec 2026 10:08:07 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYn6-0006sP-CV
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:07:23 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYm0-0005rj-5q
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:06:03 -0500
 Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYn4-0007MD-Qx
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:07:08 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYly-0006ti-60
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:05:59 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798556825; bh=DRZfZ97lDIn9XRLhjwUk10Jxf37GgTRqwNHfVicnNbQ=;
+ t=1798556756; bh=NYweAwzFl/iXh5vP95Pg/GJQhdk0Dz6w13li6oujTQ8=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=njL7zXeCeFIGsROUCETpz94RwFMNpjeZK7ZP3FfkxtwpVoDN0mbQCag6o0TbmzmZo
- 61NRV1c5/umPJY8aspm7A8tYuCoPAbMah1dBRk0/OwKL6ccKAl28bNe7XDzgtVuP3E
- C605kK8AF+Jp7auhoC9ntww7tt4bWV9eooSICbKo=
-Received: by be1-6.in.mailobj.net [192.168.91.16] with ESMTP
+ b=HsDQ2HU6RJ0M7UjrIIVY5u7qAOgavlXNfDGRyTy2jaE0XrTkCwjn9rNX7qUHcLdjH
+ Rzk1WRgiIWZESj0hrR7zMg5PqJHVjyD0TcB3r6J2IyPa9d5dxFtEj9704cqxIK5P/2
+ TYSmCtCwIAFFklVWs2KyvFtGOsjcnb1PC4ShNEQI=
+Received: by be1-7.in.mailobj.net [192.168.91.17] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:07:04 +0100 (CET)
-X-EA-Auth: Idsf3XwMDjF/ATFpCWoUgFNLUSMHrzJI/6kaO5VZlowXS6UbFbPBRyimG+BxQGMPzHrRqmYhlcVn/F+E+ySAoY0zpKqs5yod
+ Tue, 29 Dec 2026 16:05:56 +0100 (CET)
+X-EA-Auth: Z71v2LTUb+UpxUs7oVbRfTS+ithgEHRCxlFMlfg4ZF3H7iBGLl0ru9zvL/N4xBWLvncy5HiRmHJTZqM6gWXlRQuByX+nzZXd
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 061/159] hw/pci-bridge: Convert gen_pcie_upstream_port to
- Resettable interface
-Date: Tue, 29 Dec 2026 15:53:52 +0100
-Message-ID: <20261229145532.53540-62-philmd@mailo.com>
+Subject: [PULL 055/159] hw/misc/allwinner-r40-ccu: Convert to Resettable
+ interface
+Date: Tue, 29 Dec 2026 15:53:46 +0100
+Message-ID: <20261229145532.53540-56-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -70,63 +70,46 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
-Replace the deprecated device_class_set_legacy_reset() in
-gen_pcie_upstream_port.c with the ResettableClass hold phase.
+Convert hw/misc/allwinner-r40-ccu.c from the deprecated
+device_class_set_legacy_reset() interface to the three-phase Resettable
+interface, implementing the hold phase.
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
-Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261127-pci-bridge-resettable-v1-2-cdf15c9252c5@gmail.com>
+Reviewed-by: Niek Linnenbank <nieklinnenbank@gmail.com>
+Message-ID: <20261204-misc-resettable-allwinner-v1-5-1810f5380311@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/pci-bridge/gen_pcie_upstream_port.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ hw/misc/allwinner-r40-ccu.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/hw/pci-bridge/gen_pcie_upstream_port.c b/hw/pci-bridge/gen_pcie_upstream_port.c
-index da3e9e2d6373..c95cf33970f6 100644
---- a/hw/pci-bridge/gen_pcie_upstream_port.c
-+++ b/hw/pci-bridge/gen_pcie_upstream_port.c
-@@ -21,6 +21,7 @@
- #include "hw/pci/pcie_port.h"
- #include "hw/core/qdev-properties.h"
- #include "hw/core/qdev-properties-system.h"
-+#include "hw/core/resettable.h"
- #include "migration/vmstate.h"
- #include "qom/object.h"
+diff --git a/hw/misc/allwinner-r40-ccu.c b/hw/misc/allwinner-r40-ccu.c
+index 00840e985072..3eb89f8223d6 100644
+--- a/hw/misc/allwinner-r40-ccu.c
++++ b/hw/misc/allwinner-r40-ccu.c
+@@ -137,9 +137,9 @@ static const MemoryRegionOps allwinner_r40_ccu_ops = {
+     .impl.min_access_size = 4,
+ };
  
-@@ -65,12 +66,12 @@ static void gen_upstream_write_config(PCIDevice *d, uint32_t address,
-     pcie_aer_write_config(d, address, val, len);
- }
- 
--static void gen_upstream_reset(DeviceState *qdev)
-+static void gen_upstream_reset_hold(Object *obj, ResetType type)
+-static void allwinner_r40_ccu_reset(DeviceState *dev)
++static void allwinner_r40_ccu_hold_reset(Object *obj, ResetType type)
  {
--    PCIDevice *d = PCI_DEVICE(qdev);
-+    PCIDevice *d = PCI_DEVICE(obj);
-     GenPCIEUpstreamPort *usp = GEN_PCIE_UPSTREAM_PORT(d);
+-    AwR40ClockCtlState *s = AW_R40_CCU(dev);
++    AwR40ClockCtlState *s = AW_R40_CCU(obj);
  
--    pci_bridge_reset(qdev);
-+    pci_bridge_reset(DEVICE(obj));
-     pcie_cap_deverr_reset(d);
-     pcie_cap_fill_link_ep_usp(d, usp->width, usp->speed, false);
- }
-@@ -145,6 +146,7 @@ static void gen_pcie_upstream_port_class_init(ObjectClass *klass,
+     memset(s->regs, 0, sizeof(s->regs));
+ 
+@@ -188,8 +188,9 @@ static const VMStateDescription allwinner_r40_ccu_vmstate = {
+ static void allwinner_r40_ccu_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
-     PCIDeviceClass *k = PCI_DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     k->config_write = gen_upstream_write_config;
-     k->realize = gen_upstream_realize;
-@@ -153,7 +155,7 @@ static void gen_pcie_upstream_port_class_init(ObjectClass *klass,
-     k->device_id = PCI_DEVICE_ID_REDHAT_PCIE_USP;
-     set_bit(DEVICE_CATEGORY_BRIDGE, dc->categories);
-     dc->desc = "PCI Express Upstream Port";
--    device_class_set_legacy_reset(dc, gen_upstream_reset);
-+    rc->phases.hold = gen_upstream_reset_hold;
-     dc->vmsd = &vmstate_gen_pcie_upstream_port;
-     device_class_set_props(dc, gen_pcie_upstream_port_props);
+-    device_class_set_legacy_reset(dc, allwinner_r40_ccu_reset);
++    rc->phases.hold = allwinner_r40_ccu_hold_reset;
+     dc->vmsd = &allwinner_r40_ccu_vmstate;
  }
+ 
 -- 
 2.55.0
 
