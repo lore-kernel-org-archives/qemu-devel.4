@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B6D5606A335
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:01:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 355EC606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:01:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=j2HRKwky
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=QOZoik9h
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYhB-00049E-D4; Tue, 29 Dec 2026 10:01:01 -0500
+	id 1xiYgq-0003FT-4D; Tue, 29 Dec 2026 10:00:43 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYgo-0003MI-Ay
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:00:41 -0500
-Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYgJ-0002N4-FG
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:00:07 -0500
+Received: from msg-4.mailo.com ([213.182.54.15] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYgm-0006aZ-F8
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:00:38 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYgH-000430-A6
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:00:06 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798556434; bh=xrhSTnHUt0hA9AxJPJhn4DJ+4V3aSDzISOeijJ/kHok=;
+ t=1798556400; bh=BwInMlJiJzFQpOBuvET+nn3meo9jwuBE5x2fTTVsPpw=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=j2HRKwkyGv3Nne9cXPusillzyubMjV0KftlSXmY705FvRloSRd6Uy2jtWglWPrYAp
- dK0BFj7zCBKfzucPptslzaeDbYe32ZbiDo3R+2hjvnKVRpuzCXfo9uoGVLfr18ubqn
- 2WV3LKj+hRrwXwild9up4u+wzoeJ41YdDdHtlZ/s=
-Received: by be1-5.in.mailobj.net [192.168.91.15] with ESMTP
+ b=QOZoik9h7QxDDEJw++hVQRziF77gILv+GVF63JVoBoKVDxDFowK8vlduIFHyt7YC8
+ 8wEsTMDGdbL7NTXL4iDJpKqWXEweR6MsyvCjvOrI29mSgm8xENJ6DB6ApBHBYWAzdA
+ 8bYJswwxD2+ath+GXdOPZfIOq4nyA/JqSwaPnpmM=
+Received: by be1-6.in.mailobj.net [192.168.91.16] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:00:34 +0100 (CET)
-X-EA-Auth: 9Dyx644zAQxvYHWJiZNPyW6gS0JFMVRoxfO4JEk+LckQPDx2qwnyfsy+0/1I9YVZHB8vzbeAlDSfpSccrwPNUjSaip/pApYJ
+ Tue, 29 Dec 2026 16:00:00 +0100 (CET)
+X-EA-Auth: iO4GeWpdrM1PK8xOnTZGMy9JibJ/i93jSMPCGyzZIVpTKE/iFXfTZVYD7+Qo90B4i463ymR6mXgmz4CrwXkKasstgzo3DQgw
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 027/159] hw/i2c/bcm2835_i2c: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:53:18 +0100
-Message-ID: <20261229145532.53540-28-philmd@mailo.com>
+Subject: [PULL 024/159] hw/fsi/lbus: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:53:15 +0100
+Message-ID: <20261229145532.53540-25-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -40,7 +40,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.12; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.15; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -71,44 +71,47 @@ From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 Replace the deprecated device_class_set_legacy_reset() with the
 Resettable interface by implementing the hold phase in
-bcm2835_i2c_reset_hold().
+fsi_scratchpad_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+Reviewed-by: Cédric Le Goater <clg@kaod.org>
 Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261130-i2c-resettable-v1-1-20fd09c9c35f@gmail.com>
+Message-ID: <20261130-fsi-resettable-v1-3-199ff0ffb3d9@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/i2c/bcm2835_i2c.c | 7 ++++---
+ hw/fsi/lbus.c | 7 ++++---
  1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/hw/i2c/bcm2835_i2c.c b/hw/i2c/bcm2835_i2c.c
-index 5f6093087dd5..15a2b2b9646f 100644
---- a/hw/i2c/bcm2835_i2c.c
-+++ b/hw/i2c/bcm2835_i2c.c
-@@ -227,9 +227,9 @@ static void bcm2835_i2c_realize(DeviceState *dev, Error **errp)
-     sysbus_init_irq(SYS_BUS_DEVICE(dev), &s->irq);
+diff --git a/hw/fsi/lbus.c b/hw/fsi/lbus.c
+index cae29e0658b2..b73659b2c128 100644
+--- a/hw/fsi/lbus.c
++++ b/hw/fsi/lbus.c
+@@ -84,9 +84,9 @@ static void fsi_scratchpad_realize(DeviceState *dev, Error **errp)
+                           ldev, TYPE_FSI_SCRATCHPAD, 0x400);
  }
  
--static void bcm2835_i2c_reset(DeviceState *dev)
-+static void bcm2835_i2c_reset_hold(Object *obj, ResetType type)
+-static void fsi_scratchpad_reset(DeviceState *dev)
++static void fsi_scratchpad_reset_hold(Object *obj, ResetType type)
  {
--    BCM2835I2CState *s = BCM2835_I2C(dev);
-+    BCM2835I2CState *s = BCM2835_I2C(obj);
+-    FSIScratchPad *s = SCRATCHPAD(dev);
++    FSIScratchPad *s = SCRATCHPAD(obj);
  
-     /* Reset values according to BCM2835 Peripheral Documentation */
-     s->c = 0x0;
-@@ -261,8 +261,9 @@ static const VMStateDescription vmstate_bcm2835_i2c = {
- static void bcm2835_i2c_class_init(ObjectClass *klass, const void *data)
+     memset(s->regs, 0, sizeof(s->regs));
+ }
+@@ -94,10 +94,11 @@ static void fsi_scratchpad_reset(DeviceState *dev)
+ static void fsi_scratchpad_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
--    device_class_set_legacy_reset(dc, bcm2835_i2c_reset);
-+    rc->phases.hold = bcm2835_i2c_reset_hold;
-     dc->realize = bcm2835_i2c_realize;
-     dc->vmsd = &vmstate_bcm2835_i2c;
+     dc->bus_type = TYPE_FSI_LBUS;
+     dc->realize = fsi_scratchpad_realize;
+-    device_class_set_legacy_reset(dc, fsi_scratchpad_reset);
++    rc->phases.hold = fsi_scratchpad_reset_hold;
  }
+ 
+ static const TypeInfo fsi_scratchpad_info = {
 -- 
 2.55.0
 
