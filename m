@@ -1,40 +1,39 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F77606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFEFB606A685
 	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 22:41:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=V3VLF+0l
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=dsxYJe4q
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xifsQ-00061x-3D; Tue, 29 Dec 2026 17:41:06 -0500
+	id 1xifsX-0006Yd-Uy; Tue, 29 Dec 2026 17:41:13 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifsK-0005pn-D0
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:41:03 -0500
-Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifsW-0006Qj-4K
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:41:12 -0500
+Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifsG-0000QJ-69
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:41:00 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifsQ-0002ck-IY
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:41:11 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798584052; bh=ujJNNHx/95ytAs9qWxldATiRtsDBIYE+eikHqiybLiQ=;
+ t=1798584063; bh=BcpIQXRbiPLPbFpmrUOgcfrz+Od1jvJ4HiA+IPtbHVQ=;
  h=X-EA-Auth:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=V3VLF+0l0zPE4TS0GggDIo0ru+W82swKVkNVoqZc4yqZE/4bb1H0kFBAC50cOiKdX
- WIIIoCAjsK18w3hUCzzjlyjkp3IYRfSIuklZmLq50K+uHSEwZwBhbR7/gaw748mHLf
- 6ey4DYi+uf9wG1H8L8BWGadj980anxJYWUEJr904=
-Received: by be1-2.in.mailobj.net [192.168.91.12] with ESMTP
+ b=dsxYJe4qSpERz+SNYs83d8deAAjFtKOAvdT0+TyzLgSkA/kUqqzjHd+UW/YdZhKbR
+ XtVQzQuh5CxqeA3Uep4e9dqhQv9RWA9WAafJHQYIZgsoel1FnHq+Op/hqwwbj++h4/
+ 8RB/t/BpKq4siC4pSlDCDiFfUmsrVo39VUlPWEU8=
+Received: by be1-1.in.mailobj.net [192.168.91.11] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 23:40:52 +0100 (CET)
-X-EA-Auth: dJaIB6CCYQGLfvmi/kKy9toQNobFrRGWNMDopppNnCVMupdJuK/vjktcY/OG24dWXxvYdSOCw1Jw5LncGDjoauCvbUdfbPPB
+ Tue, 29 Dec 2026 23:41:03 +0100 (CET)
+X-EA-Auth: qy+KnZRIStrbAVDfRQoSglQHsd1spKM01K9S9Ub3zgGR2U0/GB8s29vzAUfkBxJAuoRwikNUs0lmooXwnGri++JuOxzdCSjW
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: 
 Cc: qemu-devel@nongnu.org
-Subject: [PULL 146/159] tests/qtest/aspeed_smc: Send WREN before each page
- program
-Date: Tue, 29 Dec 2026 23:39:39 +0100
-Message-ID: <20261229223945.22596-7-philmd@mailo.com>
+Subject: [PULL 147/159] hw/i2c/designware: Let qbus name i2c buses
+Date: Tue, 29 Dec 2026 23:39:40 +0100
+Message-ID: <20261229223945.22596-8-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -42,7 +41,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.12; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.11; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -69,82 +68,37 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+From: Joel Stanley <joel@jms.id.au>
 
-The M25P80 specification [1] dictates that a write enable (WREN) must
-be sent before a page program (PP), and that the write enable latch
-(WEL) is reset at some point before the PP command has finished.
+Currently all buses are given the name "i2c-bus". On the command line
+the last bus added wins, making it impossible to refer to other buses.
 
-The current tests that make use of page program send WREN only once at
-the beginning, before issuing multiple PP commands. The m25p80
-implementation in QEMU doesn't deassert WEL at the end of each PP
-operation (so this isn't an issue currently), but real hardware would
-unset WEL at the end of the first PP command the second PP command would
-fail. Update the tests to send WREN before each PP command.
+Instead pass NULL and qbus will give them a unique name, numbered in the
+order they are registered.
 
-The current m25p80 model does not reset the WEL at the end of each PP
-command. This is a bug, and a subsequent commit will fix this.
-
-[1] https://www.silentsystem.jp/download/M25P80.pdf
-
-Fixes: 3e62a32ddb89 ("test/qtest: Introduce a new aspeed-smc-utils.c to place common testcases")
-Cc: qemu-stable@nongnu.org
-Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Acked-by: Alistair Francis <alistair.francis@wdc.com>
-Reviewed-by: Cédric Le Goater <clg@kaod.org>
-Signed-off-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261209005639.2765223-2-bin.meng@processmission.com>
+Fixes: 8dd2e138bec7 ("hw/i2c: Add DesignWare I2C Controller")
+Signed-off-by: Joel Stanley <joel@jms.id.au>
+Reviewed-by: Portia Stephens <portias@oss.tenstorrent.com>
+Tested-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+Message-ID: <20261209021026.11731-2-joel@jms.id.au>
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- tests/qtest/aspeed-smc-utils.c | 24 ++++++++++++++++++------
- 1 file changed, 18 insertions(+), 6 deletions(-)
+ hw/i2c/designware_i2c.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tests/qtest/aspeed-smc-utils.c b/tests/qtest/aspeed-smc-utils.c
-index 18b2ba8389cd..0b3029a0ac56 100644
---- a/tests/qtest/aspeed-smc-utils.c
-+++ b/tests/qtest/aspeed-smc-utils.c
-@@ -221,9 +221,17 @@ typedef void (*read_page_mem_fn)(const AspeedSMCTestData *data,
- static void write_page_mem(const AspeedSMCTestData *data, uint32_t addr,
-                            uint32_t write_value)
- {
--    spi_ctrl_setmode(data, CTRL_WRITEMODE, PP);
--
-+    /*
-+     * Direct mode (AHB) writes deassert CS after each PP,
-+     * which clears WEL. Re-send WREN before each PP
-+     */
-     for (int i = 0; i < FLASH_PAGE_SIZE / 4; i++) {
-+        spi_ctrl_start_user(data);
-+        flash_writeb(data, 0, WREN);
-+        spi_ctrl_stop_user(data);
-+
-+        spi_ctrl_setmode(data, CTRL_WRITEMODE, PP);
-+
-         flash_writel(data, addr + i * 4, write_value);
-     }
- }
-@@ -580,13 +588,17 @@ void aspeed_smc_test_write_page_mem(const void *data)
-     spi_conf(test_data, 1 << (CONF_ENABLE_W0 + test_data->cs));
-     spi_ctrl_start_user(test_data);
-     flash_writeb(test_data, 0, EN_4BYTE_ADDR);
--    flash_writeb(test_data, 0, WREN);
-     spi_ctrl_stop_user(test_data);
+diff --git a/hw/i2c/designware_i2c.c b/hw/i2c/designware_i2c.c
+index daa9714cb7b2..4aa4e01d327d 100644
+--- a/hw/i2c/designware_i2c.c
++++ b/hw/i2c/designware_i2c.c
+@@ -697,7 +697,7 @@ static void designware_i2c_instance_init(Object *obj)
  
--    /* move out USER mode to use direct writes to the AHB bus */
--    spi_ctrl_setmode(test_data, CTRL_WRITEMODE, PP);
--
-     for (i = 0; i < FLASH_PAGE_SIZE / 4; i++) {
-+        /* Send WREN before each PP as WEL is cleared */
-+        spi_ctrl_start_user(test_data);
-+        flash_writeb(test_data, 0, WREN);
-+        spi_ctrl_stop_user(test_data);
-+
-+        /* Switch to direct mode to execute PP */
-+        spi_ctrl_setmode(test_data, CTRL_WRITEMODE, PP);
-+
-         flash_writel(test_data, my_page_addr + i * 4,
-                make_be32(my_page_addr + i * 4));
-     }
+     fifo8_create(&s->rx_fifo, DESIGNWARE_I2C_RX_FIFO_SIZE);
+ 
+-    s->bus = i2c_init_bus(DEVICE(s), "i2c-bus");
++    s->bus = i2c_init_bus(DEVICE(s), NULL);
+ 
+     memory_region_init(&s->iomem, obj, TYPE_DESIGNWARE_I2C, 4 * KiB);
+     reg_array = register_init_block32(DEVICE(obj), designware_i2c_regs_info,
 -- 
 2.55.0
 
