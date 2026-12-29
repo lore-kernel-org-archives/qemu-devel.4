@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ADCE606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B0E9606A335
 	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:13:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=LX+Xz2AQ
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=JdKKrSwh
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYrt-0004sy-UV; Tue, 29 Dec 2026 10:12:06 -0500
+	id 1xiYqk-0003Vk-Lc; Tue, 29 Dec 2026 10:11:01 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYrd-000428-W4
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:11:54 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYpG-0000hS-Ns
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:09:22 -0500
 Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYra-0008GC-0v
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:11:49 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYpF-0006Wf-24
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:09:22 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798557093; bh=Km9dvr4z3x+yGJ35rXNuXl/Axw2pC5PWB6mCRJKX37A=;
+ t=1798556959; bh=Tt5t9kQ2tnBVFcXql7Fauy4yY+AxYW9G9T6LEYQaOWs=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=LX+Xz2AQpleWWkeu931SGdrl2+Lmzg+pQSffLgvdTZmnsRQZs23dDPBZJQ5afPU1j
- t+CciKA3nENj+SAztqEf98G9m8+kJqAn2Ks6pa807hbcMnRvAinQxyq3bnEXAhpSvS
- uMk1MkUW6aYKVHrSNEawojpJlfUqXwq7R4Y5SIkw=
-Received: by be1-5.in.mailobj.net [192.168.91.15] with ESMTP
+ b=JdKKrSwhnOCdEXt41Tb1GSAPtU1UTgwvOGhMB314D/mIHoZsEHbM3iO/9KGEryPh3
+ OvVZUNHKriCpNB2hxJBjFeFkn0SMPH+D9oOb0u2clE0vMhqHGW4acimuTEBOZAPhSS
+ 3CJUXofUrVeQnSXgSizteU3+dVh8E0yi9PFJNVWw=
+Received: by be1-1.in.mailobj.net [192.168.91.11] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:11:33 +0100 (CET)
-X-EA-Auth: +Rd452WhSCUecsV9wS/ExntRRKywZIkFfzP03gtuQhVP+C/ZAtP2Dj6HwfG/kbXRkG5JO7TR/QbWuTj3/i6jKacHACm3d6es
+ Tue, 29 Dec 2026 16:09:19 +0100 (CET)
+X-EA-Auth: i1Z1P0NrzqfojpdA8SOW22S8pjCinF3DgstGvGQKP8p1jOZXFriu2g2hKKESBAQ/WXvVRT79hTRPf/jjCZhv6x7850KQO7O9
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 085/159] hw/sd/allwinner-sdhost: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:54:16 +0100
-Message-ID: <20261229145532.53540-86-philmd@mailo.com>
+Subject: [PULL 073/159] hw/s390x/s390-pci-bus: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:54:04 +0100
+Message-ID: <20261229145532.53540-74-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -70,45 +70,54 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 Replace the deprecated device_class_set_legacy_reset() with the
-Resettable interface by implementing the hold phase in
-allwinner_sdhost_reset_hold().
+three-phase ResettableClass interface by setting phases.hold directly,
+as TYPE_PCI_HOST_BRIDGE does not implement a parent reset method.
 
-Reviewed-by: Bin Meng <bin.meng@processmission.com>
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
-Message-ID: <20261130-sd-resettable-v2-1-865a72f1ec6f@gmail.com>
+Reviewed-by: Jared Rossi <jrossi@linux.ibm.com>
+Reviewed-by: Bin Meng <bin.meng@processmission.com>
+Message-ID: <20261130-s390x-resettable-v1-2-84ae89a7bc53@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/sd/allwinner-sdhost.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ hw/s390x/s390-pci-bus.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/hw/sd/allwinner-sdhost.c b/hw/sd/allwinner-sdhost.c
-index 87bb7df90354..2becd0832360 100644
---- a/hw/sd/allwinner-sdhost.c
-+++ b/hw/sd/allwinner-sdhost.c
-@@ -835,9 +835,9 @@ static void allwinner_sdhost_realize(DeviceState *dev, Error **errp)
-     address_space_init(&s->dma_as, s->dma_mr, "sdhost-dma");
+diff --git a/hw/s390x/s390-pci-bus.c b/hw/s390x/s390-pci-bus.c
+index 742c95aea148..2416064a48c2 100644
+--- a/hw/s390x/s390-pci-bus.c
++++ b/hw/s390x/s390-pci-bus.c
+@@ -23,6 +23,7 @@
+ #include "hw/core/boards.h"
+ #include "hw/pci/pci_bus.h"
+ #include "hw/core/qdev-properties.h"
++#include "hw/core/resettable.h"
+ #include "hw/pci/pci_bridge.h"
+ #include "hw/pci/msi.h"
+ #include "exec/cpu-common.h"
+@@ -1523,9 +1524,9 @@ static void s390_pci_clear_pending_sei(S390pciState *s)
+     }
  }
  
--static void allwinner_sdhost_reset(DeviceState *dev)
-+static void allwinner_sdhost_reset_hold(Object *obj, ResetType type)
+-static void s390_pcihost_reset(DeviceState *dev)
++static void s390_pcihost_reset_hold(Object *obj, ResetType type)
  {
--    AwSdHostState *s = AW_SDHOST(dev);
-+    AwSdHostState *s = AW_SDHOST(obj);
-     AwSdHostClass *sc = AW_SDHOST_GET_CLASS(s);
+-    S390pciState *s = S390_PCI_HOST_BRIDGE(dev);
++    S390pciState *s = S390_PCI_HOST_BRIDGE(obj);
+     PCIBus *bus = s->parent_obj.bus;
+     S390PCIBusDevice *pbdev, *next;
  
-     s->global_ctl = REG_SD_GCTL_RST;
-@@ -896,8 +896,9 @@ static void allwinner_sdhost_bus_class_init(ObjectClass *klass,
- static void allwinner_sdhost_class_init(ObjectClass *klass, const void *data)
+@@ -1663,8 +1664,9 @@ static void s390_pcihost_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
+     HotplugHandlerClass *hc = HOTPLUG_HANDLER_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
--    device_class_set_legacy_reset(dc, allwinner_sdhost_reset);
-+    rc->phases.hold = allwinner_sdhost_reset_hold;
-     dc->vmsd = &vmstate_allwinner_sdhost;
-     dc->realize = allwinner_sdhost_realize;
-     device_class_set_props(dc, allwinner_sdhost_properties);
+-    device_class_set_legacy_reset(dc, s390_pcihost_reset);
++    rc->phases.hold = s390_pcihost_reset_hold;
+     dc->realize = s390_pcihost_realize;
+     dc->unrealize = s390_pcihost_unrealize;
+     hc->pre_plug = s390_pcihost_pre_plug;
 -- 
 2.55.0
 
