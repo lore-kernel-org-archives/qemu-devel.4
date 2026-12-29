@@ -1,99 +1,73 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE021606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 12:51:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74022606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 12:51:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ehU3RpmE
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CRMeYPwR
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiWeo-0000t1-EB; Tue, 29 Dec 2026 07:50:26 -0500
+	id 1xiWem-0000qy-ED; Tue, 29 Dec 2026 07:50:24 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <luob87709@gmail.com>)
- id 1xiSOk-0006sG-Ox
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 03:17:34 -0500
-Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <luob87709@gmail.com>)
- id 1xiSOj-0001Aj-2p
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 03:17:34 -0500
-Received: by mail-dy1-x132f.google.com with SMTP id
- 5a478bee46e88-387486ad5abso11385284eec.0
- for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 00:17:32 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <chee.yin.wong@intel.com>)
+ id 1xiVv4-0005wI-Bi
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 07:03:10 -0500
+Received: from mgamail.intel.com ([192.198.163.14])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <chee.yin.wong@intel.com>)
+ id 1xiVv2-0008Ss-JL
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 07:03:10 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798532251; x=1799137051; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=dKlc3AbIKnrofKINQBtvyMChOwZxOihRuNdczLQA5kM=;
- b=ehU3RpmEE1KdMX6rSQAErm1qE3rwCvLOyvBHPblkNQZViMk89SajqKs9rUROp2qYc7
- kpSMTCZouOUOwTNHEH7/PMowBffqfLYYPCVedO3KY5fsSoosfs2w3RjABee4HECrnN50
- 0HAt5Ip49lzGCWI28li5N9v45iKwMWk/g5OBP0bX+zLkhlUMTMlWqiJpfj+tCKCTyc8E
- wUosRicHymKvDL+CQVUEFvIey6waiaCGJav2FavXdp/GUwvrFUWjqYGKjudRtaUz1Wp6
- qZQHbUK3E/rmoM2H9kkMqHm37XujC6soWFa1pGQlQ+aQ+i1db8eUQ2U4+yOYsCrvmZ+U
- MTGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798532251; x=1799137051;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=dKlc3AbIKnrofKINQBtvyMChOwZxOihRuNdczLQA5kM=;
- b=iXwPicjSfZqGhJGW4gYVvWtCwdizgODFni/F5LLyXC4WApmqiNPsBYmjtwHNNmvpJ9
- uR7yEPX2k+cBGZ5EIioSIrzpo2alSqJZew8Q6audzzB368H9h5eeBc/Bd58udEPnLg36
- R1UhaxKoRpLz6gc0RCKAo7gY9TeTRzOYufHuqVeFve4epGFisLKB39DAfEa4EpD88KTW
- 5vEMDKvr/NVLLfhdQz6lMFrvb5Sk/uYLiFvCVzTnf2pmYxH6HMTESFFWotbNmxGtzJ57
- OAdwoP+4/OfFI/10oASmIQnrOgnuAtNoGdyM58jdm/cAacRPiWCjcftO2NuyNvIhhp7R
- QO0w==
-X-Gm-Message-State: AB4q+uEUnUKKIGt1EvtflgDH6WqrcUtomRarGBbev8DMeHkDIGfHJPYF
- sMITRR7Tj3K2PxavzxUhvOtkF5qahb26j1qymXFwlBP+ndJ6YWV1NG1OsgxWrN2aAiiMBA==
-X-Gm-Gg: AZFdTZcrT5XBoGySQZcEGsOf9mVNbdlcUXkHcwusZNlZLWj5SPZqUwIfYUdWI5Yt/k8
- j9vZGZKI5t9xKaOYIuwfUBhRh+6jPfh4m7u44v9QIb5wTM+0ZtDLapZenhx1d1zreMUWPyaXzRL
- EW8BwTmS7X3Yi0hZmd16o7DV9FRzYy0CFKF/ekTDDWC39gSJU2PvBWKPQGliHI3ZKlmbZnnychQ
- Gh+xiHHe/CJcB+QJd4icjMgB7JkkspeznDwfZ3NDXtTSpm8vo+CIETMkhuD9rZqxUkkCeXNa6UO
- Rmmt2pHCOYI9/HcpRvQES4rAb2l0BrXc/zcgxzpEfXsLMmYqPzkrusvoAFjGha5LEXwyDSHrFUt
- N5Q1rCe9+i59+8T+ttCGNDrzqdJKBJffxjK9kPiSQEk/ZQm7vJtnDfcg/YVWhPjTvLh1IEVgQEZ
- 6wxrm0f7WqVcUzvhMJRfbfNGHR86oKE55+Mn08DKGRV8nRnrNIoj9No7opgfSicVR+F4bekcPdo
- gPMtCxilVZMWk6IaLI5QUfo9E30FTlZwfMgLd94e2B+xvYc7FWrDYa59bYoPu229yTjVS94S+Fm
- sI7dpk6+SOn2oiKhSyUbITyzo4QgXfLbPsepVcRKNT2IQfmm7dW9nyRrxPgnUVq86RCDLgLkymF
- oFA96bsaGyySnFat+kcC6sCSlakEifek2XMcL5/dkO7IuxJ/6ZAkOwiiKJy9qtOZhyyG0JFOjIm
- 6NJgvBL9osS3vex4VpUzJPGR1CFpIhksW93N3oGG4ZNLZjFMQLljWww50/0kRI5J1oBho4KgeHn
- /Mh66QifAasYiVVoUf7iosBl5m93HA=
-X-Received: by 2002:a05:7300:504:b0:38a:b962:e61a with SMTP id
- 5a478bee46e88-38b180cde8fmr33463308eec.4.1798532250766; 
- Tue, 29 Dec 2026 00:17:30 -0800 (PST)
-Received: from desktop-ukjw9at.dns
- (ec2-52-220-177-19.ap-southeast-1.compute.amazonaws.com. [52.220.177.19])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38d3eff0d06sm28703528eec.17.2026.12.29.00.17.25
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 00:17:30 -0800 (PST)
-From: Bin Luo <luob87709@gmail.com>
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1798545789; x=1830081789;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=9D2Etq8XM3wm18PeOcgaZXc57e/PukMba3gTFJbjNYM=;
+ b=CRMeYPwRyoiIpDwsZm4YiOXOBD5VZO5oTsYC/ZrKeIy+Oa8ER9wZ8Sif
+ JGraMZA2apL63ROcvJd05G5IsWaFNAVdsmU5vSsb/oXIkpXA4BAeDLKFa
+ u0FV98TS20+S066MrAwqhwwSzYl+zyema2kScwfHfui9n7FvKa1Gj3eUE
+ tsS23WPRs8oCxrIm5irlScEM8cugwSAgfiv2mDfz98PPwU18QqgnCJ21Q
+ yhxNX9zEMrymYOL1vcjHrXrkcqUPZD5ynhqJDNqvFk7vcUUVxYDQ04Sb2
+ n8bk4OOWqlJ1ziLIYz6F4S8JC5uAbyIj+UO5k6dejNK7c/SuifQ7RlyxT w==;
+X-CSE-ConnectionGUID: GuY9HaAKQPWFkgSpn3prPA==
+X-CSE-MsgGUID: 5xGbyvRPQnCN59EZGmflHQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7443566"
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="7443566"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+ by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 29 Dec 2026 04:03:07 -0800
+X-CSE-ConnectionGUID: IU/9rY21SsGPWCUYTGdaKQ==
+X-CSE-MsgGUID: s8ILS0Z4SiOVmMiAANDwqA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; d="scan'208";a="17262054"
+Received: from unknown (HELO localhost.png.intel.com) ([10.158.71.81])
+ by fmviesa003.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 29 Dec 2026 04:03:05 -0800
+From: "Wong, Chee Yin" <chee.yin.wong@intel.com>
 To: qemu-devel@nongnu.org
-Cc: "Michael S . Tsirkin" <mst@redhat.com>,
- Laurent Vivier <lvivier@redhat.com>, Amit Shah <amit@kernel.org>,
- Jason Wang <jasowangio@gmail.com>, David Hildenbrand <david@kernel.org>,
- Eric Auger <eric.auger@redhat.com>,
- =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Bin Luo <luob87709@gmail.com>
-Subject: [PATCH 0/5] hw/virtio: bind BHs, NIC,
- and timers to transport reentrancy guard
-Date: Tue, 29 Dec 2026 16:17:16 +0800
-Message-ID: <20261229081721.457-1-luob87709@gmail.com>
+Cc: Dongwon Kim <dongwon.kim@intel.com>
+Subject: [PATCH 1/2] hw/usb/hcd-xhci: Avoid ~2s isoch stall when main loop is
+ delayed
+Date: Tue, 29 Dec 2026 19:50:19 +0800
+Message-ID: <20261229115020.1514872-1-chee.yin.wong@intel.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261229114608.1514535-1-chee.yin.wong@intel.com>
+References: <20261229114608.1514535-1-chee.yin.wong@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::132f;
- envelope-from=luob87709@gmail.com; helo=mail-dy1-x132f.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=192.198.163.14;
+ envelope-from=chee.yin.wong@intel.com; helo=mgamail.intel.com
+X-Spam_score_int: -52
+X-Spam_score: -5.3
+X-Spam_bar: -----
+X-Spam_report: (-5.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.914,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+ SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-Mailman-Approved-At: Tue, 29 Dec 2026 07:50:15 -0500
 X-BeenThere: qemu-devel@nongnu.org
@@ -106,54 +80,138 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit df12999cc8 ("hw/net/virtio-net: Protect from DMA re-entrancy bugs")
-switched virtio-net's tx_bh to virtio_bh_new_guarded() so it engages the
-virtio transport's mem_reentrancy_guard rather than the child virtio
-device's guard, and commit 8b425d56c8 ("util/qemu-timer: Add optional
-reentrancy guard to the timer API") added guarded timers.
+Isochronous transfers without SIA set can stall for nearly 2 seconds if
+the QEMU main loop experiences a delay longer than 32 ms.
 
-Several remaining virtio BHs, NIC callbacks, and timers still either bind
-to the wrong DeviceState layer (child device instead of transport) or use
-unguarded timers:
-- virtio-serial-bus: port->bh passes VirtIOSerialPort to
-  virtio_bh_new_guarded(), resolving VirtIOSerial instead of the transport.
-- virtio-net: qemu_new_nic() passes &dev->mem_reentrancy_guard; tx_timer
-  and RSC drain_timer are unguarded.
-- virtio-balloon: free_page_bh passes &dev->mem_reentrancy_guard;
-  stats_timer is unguarded.
-- virtio-iommu / virtio-rng: cmd_timer and rate_limit_timer are unguarded.
+In xhci_calc_iso_kick(), the target MFINDEX is reconstructed from the
+TRB's 11-bit Frame ID and the upper bits of the current MFINDEX.  Any
+result more than 0x100 microframes (32 ms) in the past is treated as a
+Frame ID wrap, causing 0x4000 microframes (2048 ms) to be added.  When
+the TD is actually late rather than wrapped, this pushes execution into
+the next epoch.
 
-This series adds timer_new_ms_guarded() and virtio_get_reentrancy_guard(),
-and updates the above devices to bind consistently to the transport's
-mem_reentrancy_guard.
+Replace the epoch heuristic with modulo-2048 frame distance checks as
+defined in xHCI 4.11.2.5:
 
-Bin Luo (5):
-  hw/virtio: add virtio_get_reentrancy_guard() and
-    timer_new_ms_guarded()
-  hw/char/virtio-serial-bus: bind port BH to transport reentrancy guard
-  hw/net/virtio-net: bind NIC and timers to transport reentrancy guard
-  hw/virtio/virtio-balloon: bind free_page_bh and stats_timer to
-    transport guard
-  hw/virtio: guard virtio-iommu and virtio-rng timers
+  * 0..895 frames ahead: schedule at the target frame.
+  * 1..32 frames late: execute immediately to absorb timer jitter.
+  * >32 frames late: skip the transfer and report Missed Service Error
+    (xHCI 4.10.3.2) on the TD's interrupter target.
 
- hw/char/virtio-serial-bus.c |  3 ++-
- hw/net/virtio-net.c         | 15 ++++++++-------
- hw/virtio/virtio-balloon.c  | 33 +++++++++++++++++++++++++--------
- hw/virtio/virtio-iommu.c    |  5 +++--
- hw/virtio/virtio-rng.c      |  5 +++--
- hw/virtio/virtio.c          | 15 +++++++++------
- include/hw/virtio/virtio.h  |  2 ++
- include/qemu/timer.h        | 24 ++++++++++++++++++++++++
- 8 files changed, 76 insertions(+), 26 deletions(-)
+The guest then drops the late data and resynchronizes its Frame IDs
+with MFINDEX, as it does on real hardware.
 
+Signed-off-by: Wong, Chee Yin <chee.yin.wong@intel.com>
+Cc: Dongwon Kim <dongwon.kim@intel.com>
+---
+ hw/usb/hcd-xhci.c   | 51 ++++++++++++++++++++++++++++++++++++++-------
+ hw/usb/trace-events |  1 +
+ 2 files changed, 45 insertions(+), 7 deletions(-)
+
+diff --git a/hw/usb/hcd-xhci.c b/hw/usb/hcd-xhci.c
+index aac7f6788e..f7cb97810e 100644
+--- a/hw/usb/hcd-xhci.c
++++ b/hw/usb/hcd-xhci.c
+@@ -174,6 +174,11 @@ enum {
+ #define TRB_TR_FRAMEID_MASK 0x7ff
+ #define TRB_TR_SIA          (1<<31)
+ 
++/* Isoch Frame ID scheduling window in frames, xHCI 4.11.2.5 */
++#define XHCI_ISO_FRAMEID_WINDOW 895
++/* Late isoch TDs within this many frames are still executed */
++#define XHCI_ISO_LATE_FRAMES    32
++
+ #define TRB_TR_DIR          (1<<16)
+ 
+ #define TRB_CR_SLOTID_SHIFT     24
+@@ -1780,7 +1785,11 @@ static void xhci_calc_intr_kick(XHCIState *xhci, XHCITransfer *xfer,
+     xfer->mfindex_kick = MAX(asap, kick);
+ }
+ 
+-static void xhci_calc_iso_kick(XHCIState *xhci, XHCITransfer *xfer,
++/*
++ * Returns false if the TD's Frame ID has already passed and the TD must be
++ * skipped with a Missed Service Error instead of being scheduled.
++ */
++static bool xhci_calc_iso_kick(XHCIState *xhci, XHCITransfer *xfer,
+                                XHCIEPContext *epctx, uint64_t mfindex)
+ {
+     if (xfer->trbs[0].control & TRB_TR_SIA) {
+@@ -1792,13 +1801,38 @@ static void xhci_calc_iso_kick(XHCIState *xhci, XHCITransfer *xfer,
+             xfer->mfindex_kick = asap;
+         }
+     } else {
+-        xfer->mfindex_kick = ((xfer->trbs[0].control >> TRB_TR_FRAMEID_SHIFT)
+-                              & TRB_TR_FRAMEID_MASK) << 3;
+-        xfer->mfindex_kick |= mfindex & ~0x3fff;
+-        if (xfer->mfindex_kick + 0x100 < mfindex) {
+-            xfer->mfindex_kick += 0x4000;
++        /*
++         * Frame ID is MFINDEX bits 13:3.  Taking the distance modulo 2048
++         * frames handles the wrap without guessing the epoch.
++         */
++        uint32_t frame_id = (xfer->trbs[0].control >> TRB_TR_FRAMEID_SHIFT)
++                            & TRB_TR_FRAMEID_MASK;
++        uint64_t cur_frame = mfindex >> 3;
++        uint32_t ahead = (frame_id - cur_frame) & TRB_TR_FRAMEID_MASK;
++        uint32_t late = TRB_TR_FRAMEID_MASK + 1 - ahead;
++
++        if (ahead <= XHCI_ISO_FRAMEID_WINDOW) {
++            xfer->mfindex_kick = (cur_frame + ahead) << 3;
++        } else if (late <= XHCI_ISO_LATE_FRAMES) {
++            xfer->mfindex_kick = mfindex;
++        } else {
++            trace_usb_xhci_xfer_iso_missed(xfer, frame_id,
++                                           cur_frame & TRB_TR_FRAMEID_MASK,
++                                           late);
++            return false;
+         }
+     }
++    return true;
++}
++
++/* 4.10.3.2: the TD missed its service interval, skip it and tell the guest */
++static void xhci_xfer_missed_service(XHCITransfer *xfer)
++{
++    xfer->running_async = false;
++    xfer->running_retry = false;
++    xfer->complete = true;
++    xfer->status = CC_MISSED_SERVICE_ERROR;
++    xhci_xfer_report(xfer);
+ }
+ 
+ static void xhci_check_intr_iso_kick(XHCIState *xhci, XHCITransfer *xfer,
+@@ -1849,7 +1883,10 @@ static int xhci_submit(XHCIState *xhci, XHCITransfer *xfer, XHCIEPContext *epctx
+         xfer->iso_xfer = true;
+         xfer->timed_xfer = true;
+         mfindex = xhci_mfindex_get(xhci);
+-        xhci_calc_iso_kick(xhci, xfer, epctx, mfindex);
++        if (!xhci_calc_iso_kick(xhci, xfer, epctx, mfindex)) {
++            xhci_xfer_missed_service(xfer);
++            return 0;
++        }
+         xhci_check_intr_iso_kick(xhci, xfer, epctx, mfindex);
+         if (xfer->running_retry) {
+             return -1;
+diff --git a/hw/usb/trace-events b/hw/usb/trace-events
+index 15f2d27dbf..6c2af82129 100644
+--- a/hw/usb/trace-events
++++ b/hw/usb/trace-events
+@@ -192,6 +192,7 @@ usb_xhci_xfer_nak(void *xfer) "%p"
+ usb_xhci_xfer_retry(void *xfer) "%p"
+ usb_xhci_xfer_success(void *xfer, uint32_t bytes) "%p: len %d"
+ usb_xhci_xfer_error(void *xfer, uint32_t ret) "%p: ret %d"
++usb_xhci_xfer_iso_missed(void *xfer, uint32_t frame_id, uint32_t cur_frame, uint32_t late) "%p: frame_id 0x%03x cur_frame 0x%03x late %u frames"
+ usb_xhci_unimplemented(const char *item, int nr) "%s (0x%x)"
+ usb_xhci_enforced_limit(const char *item) "%s"
+ 
 -- 
 2.43.0
 
