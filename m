@@ -1,39 +1,39 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94C6B606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 652F2606A31F
 	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:12:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=d2zyLxCJ
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=nIrykf7v
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYpQ-0001Zb-UI; Tue, 29 Dec 2026 10:09:33 -0500
+	id 1xiYph-0002M5-QA; Tue, 29 Dec 2026 10:09:50 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYnU-0006zt-4G
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:07:42 -0500
-Received: from msg-4.mailo.com ([213.182.54.15] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYoi-000819-Tu
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:08:50 -0500
+Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYnR-0000cs-2L
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:07:30 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYoh-0006US-BD
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:08:48 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798556847; bh=ZcQ6InZiTMi8H3aeAyeGbHaWHXCu/PFpT+yewYofmr8=;
+ t=1798556925; bh=7Tp1KEsRdrCATilznySzzZCc4Ls9WOwjmQz9WTkxZc0=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=d2zyLxCJW0iwUCBGHiV/bwk6wQRUwqRctsEP6KDgWRoUqroSYS7CTZFE2W1fcAY6l
- DZSzbeRwyf70nwH1Lii2nYSjyRkz8Fh4wNsCARROg1fjdrhkI4abpyNdPV12hAzpsZ
- PMI5A1HfuwKOmFv0rNFrpVGHeRk0KM+Po5EUOV5Y=
-Received: by be1-5.in.mailobj.net [192.168.91.15] with ESMTP
+ b=nIrykf7vGE2EghhMQkLVAvKah2KuG4EvuzY0Sivf+BA44fF+88hD1fZhXXLsRJWnd
+ v5ViC/1ko9HCL9mdwz0A0KRmlwS6zsZguEs+N7zc9YAWv4Kao1kl5L2BCba7kNxQnR
+ vuRTtCQaIUfALGc3OY8LDLhk8eg2V7rujVl0qNC8=
+Received: by be1-2.in.mailobj.net [192.168.91.12] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:07:27 +0100 (CET)
-X-EA-Auth: 1gIkVOg6vCAgnIHBuNcnKnEjvzTrQAvnZVz7udAZdNBw/5Lv9//f4jpiRfH21UpmKtUqoOQPdRGMliakcl7WDgB7HIlKlhzD
+ Tue, 29 Dec 2026 16:08:45 +0100 (CET)
+X-EA-Auth: tL1js3R9badhAjYkXd49ZyKcUE0NrHBwR71V+3+8XhaC603tR4kTJyFcP8qoDV9ijx9die9+NkEKpRJleeKXejdodKPorqOv
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 063/159] hw/pci-bridge: Convert xio3130_upstream to Resettable
- interface
-Date: Tue, 29 Dec 2026 15:53:54 +0100
-Message-ID: <20261229145532.53540-64-philmd@mailo.com>
+Subject: [PULL 070/159] hw/timer/renesas_cmt: Migrate from legacy_reset to
+ Resettable
+Date: Tue, 29 Dec 2026 15:54:01 +0100
+Message-ID: <20261229145532.53540-71-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -41,7 +41,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.15; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.12; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -70,60 +70,45 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
-Replace the deprecated device_class_set_legacy_reset() in
-xio3130_upstream.c with the ResettableClass hold phase.
+Convert renesas_cmt from the deprecated device_class_set_legacy_reset()
+interface to the three-phase Resettable interface, implementing the hold
+phase.
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
-Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261127-pci-bridge-resettable-v1-4-cdf15c9252c5@gmail.com>
+Reviewed-by: Yoshinori Sato <yoshinori.sato@nifty.com>
+Message-ID: <20261203-reset-timer-nonarm-v1-6-67415f7726c7@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/pci-bridge/xio3130_upstream.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ hw/timer/renesas_cmt.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/hw/pci-bridge/xio3130_upstream.c b/hw/pci-bridge/xio3130_upstream.c
-index 9d58105f8bd3..149db1269ba3 100644
---- a/hw/pci-bridge/xio3130_upstream.c
-+++ b/hw/pci-bridge/xio3130_upstream.c
-@@ -24,6 +24,7 @@
- #include "hw/pci/msi.h"
- #include "hw/pci/pcie.h"
- #include "hw/pci/pcie_port.h"
-+#include "hw/core/resettable.h"
- #include "migration/vmstate.h"
- #include "qemu/module.h"
- 
-@@ -46,11 +47,11 @@ static void xio3130_upstream_write_config(PCIDevice *d, uint32_t address,
-     pcie_aer_write_config(d, address, val, len);
+diff --git a/hw/timer/renesas_cmt.c b/hw/timer/renesas_cmt.c
+index a5cc7ebd270a..aeac5e546138 100644
+--- a/hw/timer/renesas_cmt.c
++++ b/hw/timer/renesas_cmt.c
+@@ -212,9 +212,9 @@ static void timer_event1(void *opaque)
+     timer_events(cmt, 1);
  }
  
--static void xio3130_upstream_reset(DeviceState *qdev)
-+static void xio3130_upstream_reset_hold(Object *obj, ResetType type)
+-static void rcmt_reset(DeviceState *dev)
++static void rcmt_hold_reset(Object *obj, ResetType type)
  {
--    PCIDevice *d = PCI_DEVICE(qdev);
-+    PCIDevice *d = PCI_DEVICE(obj);
- 
--    pci_bridge_reset(qdev);
-+    pci_bridge_reset(DEVICE(obj));
-     pcie_cap_deverr_reset(d);
- }
- 
-@@ -127,6 +128,7 @@ static void xio3130_upstream_class_init(ObjectClass *klass, const void *data)
+-    RCMTState *cmt = RCMT(dev);
++    RCMTState *cmt = RCMT(obj);
+     cmt->cmstr = 0;
+     cmt->cmcr[0] = cmt->cmcr[1] = 0;
+     cmt->cmcnt[0] = cmt->cmcnt[1] = 0;
+@@ -260,9 +260,10 @@ static const Property rcmt_properties[] = {
+ static void rcmt_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
-     PCIDeviceClass *k = PCI_DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     k->config_write = xio3130_upstream_write_config;
-     k->realize = xio3130_upstream_realize;
-@@ -136,7 +138,7 @@ static void xio3130_upstream_class_init(ObjectClass *klass, const void *data)
-     k->revision = XIO3130_REVISION;
-     set_bit(DEVICE_CATEGORY_BRIDGE, dc->categories);
-     dc->desc = "TI X3130 Upstream Port of PCI Express Switch";
--    device_class_set_legacy_reset(dc, xio3130_upstream_reset);
-+    rc->phases.hold = xio3130_upstream_reset_hold;
-     dc->vmsd = &vmstate_xio3130_upstream;
+     dc->vmsd = &vmstate_rcmt;
+-    device_class_set_legacy_reset(dc, rcmt_reset);
++    rc->phases.hold = rcmt_hold_reset;
+     device_class_set_props(dc, rcmt_properties);
  }
  
 -- 
