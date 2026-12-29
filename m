@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77857606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDA11606A335
 	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:00:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=MaZzM5Ub
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=hX59Mq/L
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYgK-0002Rf-Qr; Tue, 29 Dec 2026 10:00:09 -0500
+	id 1xiYgL-0002U6-8P; Tue, 29 Dec 2026 10:00:09 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYg4-0001lt-La
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:59:53 -0500
-Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYfX-0000gV-Oh
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:59:21 -0500
+Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYg3-0003CZ-1X
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:59:52 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYfW-0000hx-7B
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:59:19 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798556389; bh=ZqjypQgn2AJFQiie6S7GYX7DSaqkfuyPnSwyhVKaOgo=;
+ t=1798556356; bh=YBbXpQ8XOtDjOi3aqIMqyNd/C07JIOmrBZWyKlmA75g=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=MaZzM5UbDiLl3cKAq1Q50cfbjZvN8bjwIP8tWPfyweDdNHRE+tXLAV9HNCgksOqbT
- PBFmDpkXlc912YOAbA52pEMTfCHL/KAq0tIbNOAO1q5MCQIFdp3iWfDWf7waoc4ocv
- Sq5sSx5rLXTUPOFdc0zruAnWAg2k7OyvYxqWnQD8=
+ b=hX59Mq/LQ0cdcP1xZdO7vt/iVT7nqXIkayew5l5uGz/z7cdOwkeIuXdbptDReofBd
+ q3F9JkHqOB0+hBabv5ID9qW0fQoKsXoZ177KYBMDE5LSl5l4fMUB9zn7+pXc8B9/9G
+ m3jcdJ8cieeea5HIant+qesGIYSNJCPRwHPrxI7Y=
 Received: by be1-2.in.mailobj.net [192.168.91.12] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 15:59:49 +0100 (CET)
-X-EA-Auth: P+8lYwQuAgI0BNtcYSqD3RmjbjDpAdhOozPBA1+efa13Q/DdugAijGrqF1iXR54Nz3gbsZWTCGMpNkWId8gf/C8tbnN1/15i
+ Tue, 29 Dec 2026 15:59:16 +0100 (CET)
+X-EA-Auth: r/IVyvZKkHzpX991IznpSCFRnAzwOW0oPHNNmcbbS4g4TFUmlFFXvfc9ZfT8vpZudWoy2XNXwMHAcT5xK6S/dg66UV0RolVU
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 023/159] hw/fsi/fsi: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:53:14 +0100
-Message-ID: <20261229145532.53540-24-philmd@mailo.com>
+Subject: [PULL 020/159] hw/char/sh_serial: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:53:11 +0100
+Message-ID: <20261229145532.53540-21-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -40,7 +40,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.11; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.12; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -71,47 +71,47 @@ From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 Replace the deprecated device_class_set_legacy_reset() with the
 Resettable interface by implementing the hold phase in
-fsi_slave_reset_hold().
+sh_serial_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
-Reviewed-by: Cédric Le Goater <clg@kaod.org>
-Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261130-fsi-resettable-v1-2-199ff0ffb3d9@gmail.com>
+Reviewed-by: Yoshinori Sato <yoshinori.sato@nifty.com>
+Message-ID: <20261202-char-resettable-2-v1-7-5e5744748015@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/fsi/fsi.c | 7 ++++---
+ hw/char/sh_serial.c | 7 ++++---
  1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/hw/fsi/fsi.c b/hw/fsi/fsi.c
-index 6c52d5e745e7..3e9ae275eb52 100644
---- a/hw/fsi/fsi.c
-+++ b/hw/fsi/fsi.c
-@@ -60,9 +60,9 @@ static const struct MemoryRegionOps fsi_slave_ops = {
-     .endianness = DEVICE_BIG_ENDIAN,
+diff --git a/hw/char/sh_serial.c b/hw/char/sh_serial.c
+index 8933af24be10..9e5320430394 100644
+--- a/hw/char/sh_serial.c
++++ b/hw/char/sh_serial.c
+@@ -384,9 +384,9 @@ static const MemoryRegionOps sh_serial_ops = {
+     .endianness = DEVICE_NATIVE_ENDIAN,
  };
  
--static void fsi_slave_reset(DeviceState *dev)
-+static void fsi_slave_reset_hold(Object *obj, ResetType type)
+-static void sh_serial_reset(DeviceState *dev)
++static void sh_serial_reset_hold(Object *obj, ResetType type)
  {
--    FSISlaveState *s = FSI_SLAVE(dev);
-+    FSISlaveState *s = FSI_SLAVE(obj);
+-    SHSerialState *s = SH_SERIAL(dev);
++    SHSerialState *s = SH_SERIAL(obj);
  
-     /* Initialize registers */
-     memset(s->regs, 0, sizeof(s->regs));
-@@ -79,10 +79,11 @@ static void fsi_slave_init(Object *o)
- static void fsi_slave_class_init(ObjectClass *klass, const void *data)
+     s->flags = SH_SERIAL_FLAG_TEND | SH_SERIAL_FLAG_TDE;
+     s->rtrg = 1;
+@@ -445,11 +445,12 @@ static const Property sh_serial_properties[] = {
+ static void sh_serial_class_init(ObjectClass *oc, const void *data)
  {
-     DeviceClass *dc = DEVICE_CLASS(klass);
-+    ResettableClass *rc = RESETTABLE_CLASS(klass);
+     DeviceClass *dc = DEVICE_CLASS(oc);
++    ResettableClass *rc = RESETTABLE_CLASS(oc);
  
-     dc->bus_type = TYPE_FSI_BUS;
-     dc->desc = "FSI Slave";
--    device_class_set_legacy_reset(dc, fsi_slave_reset);
-+    rc->phases.hold = fsi_slave_reset_hold;
+     device_class_set_props(dc, sh_serial_properties);
+     dc->realize = sh_serial_realize;
+     dc->unrealize = sh_serial_unrealize;
+-    device_class_set_legacy_reset(dc, sh_serial_reset);
++    rc->phases.hold = sh_serial_reset_hold;
+     /* Reason: part of SuperH CPU/SoC, needs to be wired up */
+     dc->user_creatable = false;
  }
- 
- static const TypeInfo fsi_slave_info = {
 -- 
 2.55.0
 
