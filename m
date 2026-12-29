@@ -1,48 +1,48 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CFF4606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 18:33:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DD37606A335
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 18:33:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=TN71TQHq;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rev.ng header.i=@rev.ng header.a=rsa-sha256 header.s=dkim header.b=mrIWtJNX
+	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=oBm3l5SM;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rev.ng header.i=@rev.ng header.a=rsa-sha256 header.s=dkim header.b=J7S1FW8i
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
 	 s=lists1p-gnu-org; h=From:MIME-Version:References:In-Reply-To:Date:Subject:
-	To; bh=IemP8N7anvvX2kpGF4igob/6bE1zMSYkHnKy0JfGtPQ=; b=TN71TQHq9Ylv9l1jeEqMq+
-	trqwTxAr+ZaTVo7Z6xm2lYnz4YEkx+0bVscaNrrwjwfL0kbfiec+WdF6pTo2crCvrshwOhPRBT8s5
-	3M5TgGMzJLhUZz870ixiWUsNF2j9q7Vt6feFx0hzms9F9+Oj8sYXIhPeEqYlF3wnDlPwUTEou6caE
-	1odlUpL3plciVk0GK68XX5DFGpOie5Hz6h//wV2nZVIi1mVyxzbzC76oJzzspGbZ4SM8Rj6v4uVOV
-	yWkjs9xl+apDlmkHQrUjR8n8MtYZS4GTdGBjiHz7Rw+IXqNx7jaKooVHH9+KpMNBKX/QquykDeI0Q
-	mz3FVsdSdf7Q==;
+	To; bh=SZog+j5cmhQT3/1pGvCRGkKAfN/QVHSpofOc75ONiRg=; b=oBm3l5SMke+xKdtWJmFfoO
+	lwfuF0ZdVVqavJtU1Ws5M7qGbr83iMZE1x4xpJRArc71O8jJKRdLerGFVCyctmrXzILjcLY13nX9y
+	JWUzuOc4rlu3ikxevQCzbJnEd/RXyDfpipX9m7pJHnF/Xt5Sn/Z1lNd7J+PZ2IdtnF8PqdCDJud4Y
+	3LurfhkgFLiOmq+ofOYUsahPgp8cQ4zjfCxGbzaKBfgmHSeMbGkBmsg5h634YyA1AvuKFKCGsXLoF
+	Iv3wDE4RLZ57ywFg9FbDnCzpC8gT4ETsiKrk2HNxQEj70cLJ9b6HYyPYoMIkARPErEI6TdUSqFIpy
+	EBb+w9x79ICQ==;
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xibzz-0004hs-L1; Tue, 29 Dec 2026 13:32:39 -0500
+	id 1xibwi-0006Yo-FF; Tue, 29 Dec 2026 13:29:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibvH-0004hv-NW
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:27:55 -0500
+ (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibvt-00056g-DS
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:28:25 -0500
 Received: from rev.ng ([94.130.142.21])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibvD-0001z7-Bt
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:27:44 -0500
+ (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibvo-00052f-Fe
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:28:23 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rev.ng;
  s=dkim; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
  Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
  List-Post:List-Owner:List-Archive:List-Unsubscribe:List-Unsubscribe-Post:
- List-Help; bh=IemP8N7anvvX2kpGF4igob/6bE1zMSYkHnKy0JfGtPQ=; b=mrIWtJNXNhysxm4
- zagA3edQGSdjPkhiD/EAUSUmx57s3Dacr+avseKTlxRNzeb+J5xh/Sx59Qhs1qa0FvyAxvq/Ti0x+
- zADLXmSGygI5w4NV+OMERFSs1ltypKi4/FS6w8K5NSs9+PXIrc7ZlLYAnFscsXhW5W6ETFnHG0Hry
- 6Y=;
+ List-Help; bh=SZog+j5cmhQT3/1pGvCRGkKAfN/QVHSpofOc75ONiRg=; b=J7S1FW8iXJSoxTw
+ IMOc4CeKt9cAcs5KCnOwxEv+DvUBW9vMJIkLagt+4sZDZQA7Zw0iO5X+0j/v1g5ob7lvfvuXqoElI
+ QS2w8tuW0j8EqV3j7DWdpUyA63UDNZ1YkuO6uUMlpBVxxgb2dXjzYogspRMngEEfORD3Ue9q8WEm3
+ 7U=;
 To: qemu-devel@nongnu.org
 Cc: ale@rev.ng, dev@anjo.sh, brian.cain@oss.qualcomm.com,
  philmd@oss.qualcomm.com, pierrick.bouvier@oss.qualcomm.com,
  richard.henderson@linaro.org, Anton Johansson <anjo@rev.ng>
-Subject: [PATCH v3 26/56] helper-to-tcg: PrepareForTcgPass, demote PHI nodes
-Date: Tue, 29 Dec 2026 19:32:41 +0100
-Message-ID: <20261229183312.27880-27-anjo@rev.ng>
+Subject: [PATCH v3 49/56] target/hexagon: Emit annotations for helpers
+Date: Tue, 29 Dec 2026 19:33:04 +0100
+Message-ID: <20261229183312.27880-50-anjo@rev.ng>
 In-Reply-To: <20261229183312.27880-1-anjo@rev.ng>
 References: <20261229183312.27880-1-anjo@rev.ng>
 X-Archived-By: <archiver.kernel.org>
@@ -76,59 +76,197 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PHI nodes have no clear analogue in TCG, this commits converts them to
-stack accesses using a built-in LLVM transformation.
+Adds the following QEMU_ANNOTATE attributes to helper functions generated
+for Hexagon:
+
+  1. "helper-to-tcg", to specify that a given helper function should be
+     translated, and;
+
+  2. "immediate: ..." to make sure immediate arguments to helper
+     functions remain immediates in the emitted TCG code (e.g. slot),
+     and;
+
+  3. "ptr-to-vector: ..." to make sure pointer arguments are treated as
+     vectors in the emitted code.
+
+A function is also added to expose the indices of immediate and pointer
+(vector) arguments to helper functions.  This is needed to generate the
+input to helper-to-tcg.  Finally, pointer arguments to helpers are
+assumed to be non-aliasing and are emitted as `void * restrict`,
+otherwise LLVM emits aliasing paths which aren't necessary.
 
 Signed-off-by: Anton Johansson <anjo@rev.ng>
-Reviewed-by: Alessandro Di Federico <ale@rev.ng>
 ---
- .../PrepareForTcgPass/PrepareForTcgPass.cpp   | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ target/hexagon/gen_helper_funcs.py  | 17 ++++++++++++++++-
+ target/hexagon/gen_helper_protos.py |  2 +-
+ target/hexagon/gen_tcg_funcs.py     |  2 +-
+ target/hexagon/hex_common.py        | 19 +++++++++++++++++--
+ 4 files changed, 35 insertions(+), 5 deletions(-)
 
-diff --git a/subprojects/helper-to-tcg/src/PrepareForTcgPass/PrepareForTcgPass.cpp b/subprojects/helper-to-tcg/src/PrepareForTcgPass/PrepareForTcgPass.cpp
-index bd88e5df27..f01504e217 100644
---- a/subprojects/helper-to-tcg/src/PrepareForTcgPass/PrepareForTcgPass.cpp
-+++ b/subprojects/helper-to-tcg/src/PrepareForTcgPass/PrepareForTcgPass.cpp
-@@ -27,6 +27,7 @@
- #include <llvm/IR/Module.h>
- #include <llvm/Support/CommandLine.h>
- #include <llvm/Transforms/Utils/BasicBlockUtils.h>
-+#include <llvm/Transforms/Utils/Local.h>
+diff --git a/target/hexagon/gen_helper_funcs.py b/target/hexagon/gen_helper_funcs.py
+index 41ec901f6c..10f427eead 100755
+--- a/target/hexagon/gen_helper_funcs.py
++++ b/target/hexagon/gen_helper_funcs.py
+@@ -41,9 +41,23 @@ def gen_helper_function(f, tag, tagregs, tagimms):
+     ret_type = hex_common.helper_ret_type(tag, regs).func_arg
  
- using namespace llvm;
+     declared = []
+-    for arg in hex_common.helper_args(tag, regs, imms):
++    helper_args, imm_inds, vec_inds = hex_common.helper_args(tag, regs, imms)
++    for arg in helper_args:
+         declared.append(arg.func_arg)
  
-@@ -133,11 +134,31 @@ static void dropUnreachableSwitchDefaults(Function &F) {
-     }
- }
++    ## Specify that helpers should be translated by helper-to-tcg
++    f.write(f'QEMU_ANNOTATE("helper-to-tcg")\n')
++    ## Specify which arguments to the helper function should be treated as
++    ## immediate arguments
++    if len(imm_inds) > 0:
++        imm_inds_str = ','.join(str(i) for i in imm_inds)
++        f.write(f'QEMU_ANNOTATE("immediate: {imm_inds_str}")\n')
++    ## Specify which arguments to the helper function should be treated as
++    ## gvec vectors
++    if len(vec_inds) > 0:
++        vec_inds_str = ','.join(str(i) for i in vec_inds)
++        f.write(f'QEMU_ANNOTATE("ptr-to-vector: {vec_inds_str}")\n')
++
+     ## A helper with no arguments needs (void) to be a prototype
+     arguments = ", ".join(declared) or "void"
+     f.write(f"{ret_type} HELPER({tag})({arguments})\n")
+@@ -52,6 +66,7 @@ def gen_helper_function(f, tag, tagregs, tagimms):
+         f.write(hex_common.code_fmt(f"""\
+             uint32_t EA;
+         """))
++
+     ## Declare the return variable
+     if not hex_common.is_predicated(tag):
+         for regtype, regid in regs:
+diff --git a/target/hexagon/gen_helper_protos.py b/target/hexagon/gen_helper_protos.py
+index 00dddaeb90..8ea5128260 100755
+--- a/target/hexagon/gen_helper_protos.py
++++ b/target/hexagon/gen_helper_protos.py
+@@ -36,7 +36,7 @@ def gen_helper_prototype(f, tag, tagregs, tagimms):
+     ret_type = hex_common.helper_ret_type(tag, regs).proto_arg
+     declared.append(ret_type)
  
-+static void demotePhis(Function &F) {
-+    if (F.isDeclaration()) {
-+        return;
-+    }
+-    for arg in hex_common.helper_args(tag, regs, imms):
++    for arg in hex_common.helper_args(tag, regs, imms)[0]:
+         declared.append(arg.proto_arg)
+ 
+     arguments = ", ".join(declared)
+diff --git a/target/hexagon/gen_tcg_funcs.py b/target/hexagon/gen_tcg_funcs.py
+index eb2e5f3a7e..a9f862fa6c 100755
+--- a/target/hexagon/gen_tcg_funcs.py
++++ b/target/hexagon/gen_tcg_funcs.py
+@@ -134,7 +134,7 @@ def gen_tcg_func(f, tag, regs, imms):
+         if ret_type != "void":
+             declared.append(ret_type)
+ 
+-        for arg in hex_common.helper_args(tag, regs, imms):
++        for arg in hex_common.helper_args(tag, regs, imms)[0]:
+             declared.append(arg.call_arg)
+ 
+         arguments = ", ".join(declared)
+diff --git a/target/hexagon/hex_common.py b/target/hexagon/hex_common.py
+index 658cf74917..72c09d639e 100755
+--- a/target/hexagon/hex_common.py
++++ b/target/hexagon/hex_common.py
+@@ -825,7 +825,7 @@ def decl_tcg_ptr(self, f):
+     def helper_proto_type(self):
+         return "ptr"
+     def helper_arg_type(self):
+-        return "void *"
++        return "void * restrict"
+     def helper_arg_name(self):
+         return f"{self.reg_tcg()}_void"
+     def gen_clear_ext(self, f, tag):
+@@ -2139,8 +2139,13 @@ def helper_ret_type(tag, regs):
+         raise Exception("numscalarresults > 1")
+     return return_type
+ 
 +
-+    SmallVector<PHINode *, 10> Phis;
-+    for (auto &I : instructions(F)) {
-+        if (auto *Phi = dyn_cast<PHINode>(&I)) {
-+            Phis.push_back(Phi);
-+        }
-+    }
-+
-+    for (auto *Phi : Phis) {
-+        DemotePHIToStack(Phi);
-+    }
-+}
-+
- PreservedAnalyses PrepareForTcgPass::run(Module &M,
-                                          ModuleAnalysisManager &MAM) {
-     for (Function &F : M) {
-         dropUnreachableSwitchDefaults(F);
-     }
-     removeUnsupportedFunctions(M, MAM);
-+    for (Function &F : M) {
-+        demotePhis(F);
-+    }
-     return PreservedAnalyses::none();
- }
+ def helper_args(tag, regs, imms):
+     args = []
++    # Used to ensure immediates are passed translated as immediates by
++    # helper-to-tcg.
++    imm_indices = []
++    vec_indices = []
+ 
+     ## First argument is the CPU state
+     if need_env(tag):
+@@ -2162,6 +2167,7 @@ def helper_args(tag, regs, imms):
+     for regtype, regid in regs:
+         reg = get_register(tag, regtype, regid)
+         if reg.is_written() and (reg.is_hvx_reg() or reg.is_hlx_reg()):
++            vec_indices.append(len(args))
+             args.append(reg.helper_arg())
+ 
+     ## Pass the source registers
+@@ -2170,10 +2176,13 @@ def helper_args(tag, regs, imms):
+         is_vector_readwrite = ((reg.is_hvx_reg() or reg.is_hlx_reg()) and
+                                reg.is_readwrite())
+         if reg.is_read() and not is_vector_readwrite:
++            if reg.is_hvx_reg() or reg.is_hlx_reg():
++                vec_indices.append(len(args))
+             args.append(reg.helper_arg())
+ 
+     ## Pass the immediates
+     for immlett, bits, immshift in imms:
++        imm_indices.append(len(args))
+         args.append(HelperArg(
+             "s32",
+             f"tcg_constant_tl({imm_name(immlett)})",
+@@ -2182,24 +2191,28 @@ def helper_args(tag, regs, imms):
+ 
+     ## Other stuff the helper might need
+     if need_pkt_has_multi_cof(tag):
++        imm_indices.append(len(args))
+         args.append(HelperArg(
+             "i32",
+             "tcg_constant_tl(ctx->pkt.pkt_has_multi_cof)",
+             "uint32_t pkt_has_multi_cof"
+         ))
+     if need_pkt_need_commit(tag):
++        imm_indices.append(len(args))
+         args.append(HelperArg(
+             "i32",
+             "tcg_constant_tl(ctx->need_commit)",
+             "uint32_t pkt_need_commit"
+         ))
+     if need_PC(tag):
++        imm_indices.append(len(args))
+         args.append(HelperArg(
+             "i32",
+             "tcg_constant_tl(ctx->pkt.pc)",
+             "target_ulong PC"
+         ))
+     if need_next_PC(tag):
++        imm_indices.append(len(args))
+         args.append(HelperArg(
+             "i32",
+             "tcg_constant_tl(ctx->next_PC)",
+@@ -2224,6 +2237,7 @@ def helper_args(tag, regs, imms):
+             "uint32_t GP"
+         ))
+     if need_slot(tag):
++        imm_indices.append(len(args))
+         args.append(HelperArg(
+             "i32",
+             "tcg_constant_i32((ctx->pkt.pkt_has_scalar_store_s1 & 1) | "
+@@ -2231,12 +2245,13 @@ def helper_args(tag, regs, imms):
+             "uint32_t slotval"
+         ))
+     if need_part1(tag):
++        imm_indices.append(len(args))
+         args.append(HelperArg(
+             "i32",
+             "tcg_constant_tl(insn->part1)"
+             "uint32_t part1"
+         ))
+-    return args
++    return args, imm_indices, vec_indices
+ 
+ 
+ def parse_common_args(desc):
 -- 
 2.52.0
 
