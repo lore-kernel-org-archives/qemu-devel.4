@@ -1,67 +1,71 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 369C1606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 00:19:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=comstyle.com header.i=@comstyle.com header.a=rsa-sha256 header.s=default header.b=b1Jgf8iZ
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C2B606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 01:44:02 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiKvQ-0002Tj-63; Mon, 28 Dec 2026 19:18:48 -0500
+	id 1xiMFO-0002ia-8P; Mon, 28 Dec 2026 20:43:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <brad@comstyle.com>)
- id 1xiKvO-0002TQ-6y; Mon, 28 Dec 2026 19:18:46 -0500
-Received: from speedy.comstyle.com ([2607:f938:3000:8::2]
- helo=mail.comstyle.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_CHACHA20_POLY1305:256)
- (Exim 4.90_1) (envelope-from <brad@comstyle.com>)
- id 1xiKvM-0007tv-N3; Mon, 28 Dec 2026 19:18:45 -0500
-Received: from mail.comstyle.com (localhost [127.0.0.1])
- by mail.comstyle.com (Postfix) with ESMTP id 4jyv2B5JMKz8PbP;
- Mon, 28 Dec 2026 19:18:42 -0500 (EST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed; d=comstyle.com; h=date
- :from:to:cc:subject:message-id:mime-version:content-type
- :content-transfer-encoding; s=default; bh=xllSbeS+OHzaBXISnoETGn
- nNy6StatT6rwaj85aM/YI=; b=b1Jgf8iZCPkoQMCowDyfp3BLhIJmlgpIOHkFyf
- m3I/RSDjYoS+Ce2fQ7srqL/joJvvUX/gGrJePx3vAPH3UKi3wOxoDTeeDO9X3mSh
- sI+qlMAbKzh8GahrijVjclsIB7QZ32F32b+mPzGC65s6jK99CJlW3A6XPotizO3U
- c92Xw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=comstyle.com; h=date:from:to
- :cc:subject:message-id:mime-version:content-type
- :content-transfer-encoding; q=dns; s=default; b=O/baaLJM+EfbhCc/
- EQ+ziVHIDYC08XTRBjeRBm1avvs2/rgXiKWty4U1N1qT5J0v8Je8EWn/PdlQRV/e
- Kh2FFSrmUdyxBsmPWDlNOoRDV16nq/l+TxUpmPBl+AP5EM1s76KcNL6sFNI1OwMb
- 6JKQvzxdfnK2IbTLXq8MFHR8Q4M=
-Received: from humpty.home.comstyle.com (unknown
- [IPv6:2001:470:b050:3:d0c9:e309:c1a:10f9])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA512)
- (No client certificate requested) (Authenticated sender: brad)
- by mail.comstyle.com (Postfix) with ESMTPSA id 4jyv2B4hYHz8PbN;
- Mon, 28 Dec 2026 19:18:42 -0500 (EST)
-Date: Mon, 28 Dec 2026 19:18:41 -0500
-From: Brad Smith <brad@comstyle.com>
-To: qemu-devel@nongnu.org
-Cc: Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>,
- Philippe =?unknown-8bit?Q?Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- qemu-stable@nongnu.org
-Subject: [PATCH v2] hw/pci-host/sabre: do not overwrite an active interrupt
- request
-Message-ID: <azL8YbuECkTYGAy6@humpty.home.comstyle.com>
+ (Exim 4.90_1) (envelope-from <maobibo@loongson.cn>)
+ id 1xiMF8-0002hc-2Z
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 20:43:16 -0500
+Received: from mail.loongson.cn ([114.242.206.163])
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <maobibo@loongson.cn>) id 1xiMF4-0006VJ-Sr
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 20:43:13 -0500
+Received: from loongson.cn (unknown [10.20.42.62])
+ by gateway (Coremail) with SMTP id _____8Cx_9IdEDNrUgotAA--.14529S3;
+ Tue, 29 Dec 2026 09:42:53 +0800 (CST)
+Received: from [127.0.0.1] (unknown [127.0.0.1])
+ by front1 (Coremail) with SMTP id qMiowJDxMeEaEDNrzgEAAA--.64S2;
+ Tue, 29 Dec 2026 09:42:52 +0800 (CST)
+Subject: Re: [PATCH] linux-user/loongarch64: Deliver SIGSEGV for failed bounds
+ checks
+To: Quintin Kong <quintin.kong@foxmail.com>
+Cc: qemu-devel@nongnu.org, 17746591750@163.com, laurent@vivier.eu,
+ deller@gmx.de
+References: <4d70b54d-fb78-cb55-6f23-33c5295d0e54@loongson.cn>
+ <tencent_9E9DCB0591CEDD69307BAF563334133B1009@qq.com>
+From: Bibo Mao <maobibo@loongson.cn>
+Message-ID: <483f6a57-46e9-3a8b-a6c0-97623a80966c@loongson.cn>
+Date: Tue, 29 Dec 2026 09:43:57 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=unknown-8bit
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f938:3000:8::2;
- envelope-from=brad@comstyle.com; helo=mail.comstyle.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
+In-Reply-To: <tencent_9E9DCB0591CEDD69307BAF563334133B1009@qq.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: qMiowJDxMeEaEDNrzgEAAA--.64S2
+X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
+X-Coremail-Antispam: 1Uk129KBj93XoWrKr4fWF13Kw17KFykXr47Awc_yoW8Jr1rpa
+ yfArsFgFWxXF90vwnF9w18Xr1Y9r4xKFWUWw1fGw1jyas8Xr1jyrW0qayj9FWDWws3G3y7
+ ZF13KayxWFy5ZagCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
+ sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+ 0xBIdaVrnRJUUUv0b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+ IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+ e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+ 0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
+ Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I
+ 8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv67AK
+ xVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0VAS07AlzV
+ AYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E
+ 14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIx
+ kGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAF
+ wI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r
+ 4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8zwZ7UU
+ UUU==
+Received-SPF: pass client-ip=114.242.206.163; envelope-from=maobibo@loongson.cn;
+ helo=mail.loongson.cn
+X-Spam_score_int: -37
+X-Spam_score: -3.8
+X-Spam_bar: ---
+X-Spam_report: (-3.8 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-1.867,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -74,49 +78,49 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,NICE_REPLY_A,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pci_sabre_set_irq() can overwrite irq_request for a PCI slot while an
-earlier interrupt is still active. If the CPU has not taken the earlier
-interrupt, the new request is lost, and clearing the earlier request is
-ignored.
 
-Hold the new request while irq_request is active, as the OBIO branch
-does. Once the active request is cleared, sabre_check_irqs() delivers
-the held interrupt, since pci_irq_in keeps the line level.
 
-Commit 9625036d14bd ("sparc64: fix loosing interrupts") added this check
-for OBIO only.
+On 2026/12/28 下午11:39, Quintin Kong wrote:
+> On 2026/12/28 10:29, Bibo Mao wrote:
+>> I am ok with modification in linux-user/loongarch64/cpu_loop.c, only
+>> that with test case fails to run in mainline world on my physical
+>> hardware machines.
+> 
+> Hi Bibo,
+> 
+> Thank you for running this on real LoongArch machines. I have only run
+> my test on QEMU.
+> 
+> I think the reason may be a missing alignment check in QEMU. The test
+> uses address 2 for ldgt.d and ldle.d, which is not aligned. Could you
+> please confirm what happens on your physical machine: is the signal
+> SIGBUS?
+yes, there is SIGBUS error, the detailed siginfo is "signal 7 si_code 1 
+addr 2".
 
-Fixes: 9625036d14bd ("sparc64: fix loosing interrupts")
-Signed-off-by: Brad Smith <brad@comstyle.com>
-Cc: qemu-stable@nongnu.org
-Reviewed-by: Philippe Mathieu-Daud=C3=A9 <philmd@oss.qualcomm.com>
----
-v2: reworded second paragraph (Philippe)
+Maybe there should be aligned address check with QEMU TCG with ldgt 
+class instructions, however that is another topic.
+> 
+> If so, I will use an aligned address in the test case and send a v2.
+> It may also mean that there is a separate alignment check issue in QEMU.
+> 
+> Should I base v2 on your series "target/loongarch: Small enhancement
+> about exception"? With it, CSR_BADV is no longer set in user mode, so I
+> would use env->exception.badv in cpu_loop.c instead.
+It will be better if it is based on this patch.
 
- hw/pci-host/sabre.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Regards
+Bibo Mao
+> 
+> Regards,
+> Quintin
+> 
 
-diff --git a/hw/pci-host/sabre.c b/hw/pci-host/sabre.c
-index cd2328ad53fb6..b8c73a8876cdc 100644
---- a/hw/pci-host/sabre.c
-+++ b/hw/pci-host/sabre.c
-@@ -308,7 +308,8 @@ static void pci_sabre_set_irq(void *opaque, int irq_n=
-um, int level)
-     if (irq_num < 32) {
-         if (level) {
-             s->pci_irq_in |=3D 1ULL << irq_num;
--            if (s->pci_irq_map[irq_num >> 2] & PBM_PCI_IMR_ENABLED) {
-+            if ((s->irq_request =3D=3D NO_IRQ_REQUEST)
-+                && (s->pci_irq_map[irq_num >> 2] & PBM_PCI_IMR_ENABLED))=
- {
-                 sabre_set_request(s, irq_num);
-             }
-         } else {
 
