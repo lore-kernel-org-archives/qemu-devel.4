@@ -1,39 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB981606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:16:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05E8E606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:16:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=kW8vw3yI
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=jhWkFyhJ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYwF-00081D-6T; Tue, 29 Dec 2026 10:16:35 -0500
+	id 1xiYvz-0007aK-IC; Tue, 29 Dec 2026 10:16:19 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYw7-0007oy-6F
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:16:29 -0500
-Received: from msg-4.mailo.com ([213.182.54.15] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYvw-0007O6-6w
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:16:16 -0500
+Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYw5-0000DK-Hn
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:16:26 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYvt-0007Pt-UV
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:16:15 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798557383; bh=bfLiHqMimTDzTfjfm4RaTfecWM1O4QFptj4HOvFHbrY=;
+ t=1798557372; bh=+X8CQTORBlGcnCHU/p0NTYUDVVaJV1KEGHbrKIxNQ18=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=kW8vw3yIbHjWKHe/DW9GS0w8N6vjQgC5R/pCZnWLzbAiL6exzqMX+YWGQY8cc4wZo
- j8uTOom5o0zGQ6rI8KSpS3fIl0hHCMVbQj+DzJIAylkc1J3JpPnVlvnotoYtpsTAX9
- O7m9s12QiyjpdfIQL69PA1h2MTFMbz1szK6Pre78=
-Received: by be1-8.in.mailobj.net [192.168.91.18] with ESMTP
+ b=jhWkFyhJfG/AMJX1B3KYCJ2GyiYxpFHtVANQcPPPk3o0qyVvWiG0RYW7tUKY1Zj00
+ vhLXfCaZya69inm9yVCCU9I7c8aNwJaX9rdm7D/6iQA//P+HLPaZNT5/D5V6vcaelu
+ lntBS+BTdZIwjzrtwfldMvPdRvLtCXcG5mXhMAr4=
+Received: by be1-3.in.mailobj.net [192.168.91.13] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:16:23 +0100 (CET)
-X-EA-Auth: mbAes3z5NW4xOCYcj5i8dI3qiiVaEZCNHJvAPpw8rL/CbFLrJSYhqlYS5L2DUnuF9IiAPRj16DEwTcdNex35O6igNptpyXlg
+ Tue, 29 Dec 2026 16:16:12 +0100 (CET)
+X-EA-Auth: y3NvY9az0ShgZr9FlZ/ygtutRmRIxFpsujJCNH8TI1DNAsT+cgpaJAENh7XnA3AXAQdaLGQUVZlpptlIZpvt1okY1SBH2vWx
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 111/159] hw/watchdog/cmsdk-apb-watchdog: Convert to Resettable
- interface
-Date: Tue, 29 Dec 2026 15:54:42 +0100
-Message-ID: <20261229145532.53540-112-philmd@mailo.com>
+Subject: [PULL 110/159] hw/vfio/ccw: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:54:41 +0100
+Message-ID: <20261229145532.53540-111-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -41,7 +40,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.15; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -71,47 +70,60 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 Replace the deprecated device_class_set_legacy_reset() with the
-Resettable interface by implementing the hold phase in
-cmsdk_apb_watchdog_reset_hold().
+three-phase ResettableClass interface by setting phases.hold directly,
+as TYPE_S390_CCW does not implement a parent reset method.
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+Reviewed-by: Cédric Le Goater <clg@redhat.com>
 Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261130-watchdog-resettable-v1-1-e6616b35ad64@gmail.com>
+Message-ID: <20261130-vfio-resettable-v1-2-e98306f1a06a@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/watchdog/cmsdk-apb-watchdog.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ hw/vfio/ccw.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/hw/watchdog/cmsdk-apb-watchdog.c b/hw/watchdog/cmsdk-apb-watchdog.c
-index c474166cfcc6..f7195043b95c 100644
---- a/hw/watchdog/cmsdk-apb-watchdog.c
-+++ b/hw/watchdog/cmsdk-apb-watchdog.c
-@@ -306,9 +306,9 @@ static void cmsdk_apb_watchdog_tick(void *opaque)
-     cmsdk_apb_watchdog_update(s);
+diff --git a/hw/vfio/ccw.c b/hw/vfio/ccw.c
+index 6d71e196ee05..3c44bd4544cc 100644
+--- a/hw/vfio/ccw.c
++++ b/hw/vfio/ccw.c
+@@ -25,6 +25,7 @@
+ #include "hw/s390x/s390-ccw.h"
+ #include "hw/s390x/vfio-ccw.h"
+ #include "hw/core/qdev-properties.h"
++#include "hw/core/resettable.h"
+ #include "hw/s390x/ccw-device.h"
+ #include "system/address-spaces.h"
+ #include "qemu/error-report.h"
+@@ -237,9 +238,9 @@ again:
+     }
  }
  
--static void cmsdk_apb_watchdog_reset(DeviceState *dev)
-+static void cmsdk_apb_watchdog_reset_hold(Object *obj, ResetType type)
+-static void vfio_ccw_reset(DeviceState *dev)
++static void vfio_ccw_reset_hold(Object *obj, ResetType type)
  {
--    CMSDKAPBWatchdog *s = CMSDK_APB_WATCHDOG(dev);
-+    CMSDKAPBWatchdog *s = CMSDK_APB_WATCHDOG(obj);
+-    VFIOCCWDevice *vcdev = VFIO_CCW(dev);
++    VFIOCCWDevice *vcdev = VFIO_CCW(obj);
  
-     trace_cmsdk_apb_watchdog_reset();
-     s->control = 0;
-@@ -397,10 +397,11 @@ static const VMStateDescription cmsdk_apb_watchdog_vmstate = {
- static void cmsdk_apb_watchdog_class_init(ObjectClass *klass, const void *data)
+     ioctl(vcdev->vdev.fd, VFIO_DEVICE_RESET);
+ }
+@@ -688,6 +689,7 @@ static void vfio_ccw_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
+     S390CCWDeviceClass *cdc = S390_CCW_DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     dc->realize = cmsdk_apb_watchdog_realize;
-     dc->vmsd = &cmsdk_apb_watchdog_vmstate;
--    device_class_set_legacy_reset(dc, cmsdk_apb_watchdog_reset);
-+    rc->phases.hold = cmsdk_apb_watchdog_reset_hold;
- }
+     device_class_set_props(dc, vfio_ccw_properties);
+     object_class_property_add_str(klass, "fd", NULL, vfio_ccw_set_fd);
+@@ -696,7 +698,7 @@ static void vfio_ccw_class_init(ObjectClass *klass, const void *data)
+     set_bit(DEVICE_CATEGORY_MISC, dc->categories);
+     dc->realize = vfio_ccw_realize;
+     dc->unrealize = vfio_ccw_unrealize;
+-    device_class_set_legacy_reset(dc, vfio_ccw_reset);
++    rc->phases.hold = vfio_ccw_reset_hold;
  
- static const TypeInfo cmsdk_apb_watchdog_info = {
+     cdc->handle_request = vfio_ccw_handle_request;
+     cdc->handle_halt = vfio_ccw_handle_halt;
 -- 
 2.55.0
 
