@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F402E606A683
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:00:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0D8B606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:00:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=Cr1/Pnlc
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=duusF7ku
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYgH-00027H-FE; Tue, 29 Dec 2026 10:00:05 -0500
+	id 1xiYgH-00029x-Lh; Tue, 29 Dec 2026 10:00:05 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYfN-0000SS-KX
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:59:11 -0500
-Received: from msg-4.mailo.com ([213.182.54.15] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYfw-0001fO-QM
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:59:51 -0500
+Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYfL-0008Fs-9M
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:59:08 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYft-0002Ja-LU
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:59:44 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798556346; bh=Enxd5eqCEn8i7lYPf/MvVvvmcdNgQL0fcbIDn8d1x7I=;
+ t=1798556378; bh=Anddd3ei+vD4zjsKENvPke3kJ6r2j1xSrROOeJ3Vqas=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=Cr1/PnlcNp+p0LEzpn2YTSLsRqtIKCJfRQrrU96JTYe12XGKkCPSeKmZ7qc7jmpn4
- D3Q/pt8cQ7catFfswV1wJ5kVdE77bVZLqPFMLWx0AXrhC4NBoXy1pwuS4NJ+G5/7gY
- WM+Ld+fS0kKsz32L7SHan4VKSofO14FhK/zOFQn0=
-Received: by be1-1.in.mailobj.net [192.168.91.11] with ESMTP
+ b=duusF7kufJ8ObVZb4/MsNWyHO7f1W0wI/vz+W0tLo3HC4l8WFjwPGhJIJhxFJcVmq
+ pd2IhhefKY8nHxklX/0UVr69eHqNdSeih98UMBE2oyv+2abMH1mxA+PLWTqxTYMpvp
+ YVO8L1V4zbCNs1muilKDmMf+j6C+YfqHwmI35mPg=
+Received: by be1-6.in.mailobj.net [192.168.91.16] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 15:59:05 +0100 (CET)
-X-EA-Auth: 9PEa/L21cxe38eHPwpV+bg6M7jo7kpDNLBncEsyW5PaWw7BDcb5ErtVxcqewrtqWcrdBT9Dls+/5GzUMemR8tJZ7CkzPGiif
+ Tue, 29 Dec 2026 15:59:38 +0100 (CET)
+X-EA-Auth: ztb4mvks9ZsKOQ92RQ6N+iiISVHURsX26FfVLjH1b1DlPD97ngQEbNXbpRUfgZyvSSZ2GZfhYzd93mohOZCc4WBoXLx3UJmd
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 019/159] hw/char/renesas_sci: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:53:10 +0100
-Message-ID: <20261229145532.53540-20-philmd@mailo.com>
+Subject: [PULL 022/159] hw/fsi/fsi-master: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:53:13 +0100
+Message-ID: <20261229145532.53540-23-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -40,7 +40,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.15; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.11; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -71,46 +71,48 @@ From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 Replace the deprecated device_class_set_legacy_reset() with the
 Resettable interface by implementing the hold phase in
-rsci_reset_hold().
+fsi_master_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
-Reviewed-by: Yoshinori Sato <yoshinori.sato@nifty.com>
-Message-ID: <20261202-char-resettable-2-v1-4-5e5744748015@gmail.com>
+Reviewed-by: Cédric Le Goater <clg@kaod.org>
+Reviewed-by: Bin Meng <bin.meng@processmission.com>
+Message-ID: <20261130-fsi-resettable-v1-1-199ff0ffb3d9@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/char/renesas_sci.c | 7 ++++---
+ hw/fsi/fsi-master.c | 7 ++++---
  1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/hw/char/renesas_sci.c b/hw/char/renesas_sci.c
-index dc2810a9b11a..552fa130d19b 100644
---- a/hw/char/renesas_sci.c
-+++ b/hw/char/renesas_sci.c
-@@ -245,9 +245,9 @@ static const MemoryRegionOps sci_ops = {
-     .valid.max_access_size = 1,
- };
+diff --git a/hw/fsi/fsi-master.c b/hw/fsi/fsi-master.c
+index 083a5507abcd..0aba7b764b15 100644
+--- a/hw/fsi/fsi-master.c
++++ b/hw/fsi/fsi-master.c
+@@ -133,9 +133,9 @@ static void fsi_master_realize(DeviceState *dev, Error **errp)
+     memory_region_add_subregion(&s->opb2fsi, 0, &s->cfam.mr);
+ }
  
--static void rsci_reset(DeviceState *dev)
-+static void rsci_reset_hold(Object *obj, ResetType type)
+-static void fsi_master_reset(DeviceState *dev)
++static void fsi_master_reset_hold(Object *obj, ResetType type)
  {
--    RSCIState *sci = RSCI(dev);
-+    RSCIState *sci = RSCI(obj);
-     sci->smr = sci->scr = 0x00;
-     sci->brr = 0xff;
-     sci->tdr = 0xff;
-@@ -327,10 +327,11 @@ static const Property rsci_properties[] = {
- static void rsci_class_init(ObjectClass *klass, const void *data)
+-    FSIMasterState *s = FSI_MASTER(dev);
++    FSIMasterState *s = FSI_MASTER(obj);
+ 
+     /* Initialize registers */
+     memset(s->regs, 0, sizeof(s->regs));
+@@ -147,11 +147,12 @@ static void fsi_master_reset(DeviceState *dev)
+ static void fsi_master_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     dc->realize = rsci_realize;
-     dc->vmsd = &vmstate_rsci;
--    device_class_set_legacy_reset(dc, rsci_reset);
-+    rc->phases.hold = rsci_reset_hold;
-     device_class_set_props(dc, rsci_properties);
+     dc->bus_type = TYPE_OP_BUS;
+     dc->desc = "FSI Master";
+     dc->realize = fsi_master_realize;
+-    device_class_set_legacy_reset(dc, fsi_master_reset);
++    rc->phases.hold = fsi_master_reset_hold;
  }
  
+ static const TypeInfo fsi_master_info = {
 -- 
 2.55.0
 
