@@ -1,71 +1,87 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDBB0606A68E
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 01:56:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C11DC606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 02:19:17 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nWxeMt4A
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiMRN-00052M-5Q; Mon, 28 Dec 2026 20:55:53 -0500
+	id 1xiMnN-00087p-LH; Mon, 28 Dec 2026 21:18:37 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <maobibo@loongson.cn>)
- id 1xiMRG-00051b-8S
- for qemu-devel@nongnu.org; Mon, 28 Dec 2026 20:55:47 -0500
-Received: from mail.loongson.cn ([114.242.206.163])
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <maobibo@loongson.cn>) id 1xiMRC-0002Wa-Oi
- for qemu-devel@nongnu.org; Mon, 28 Dec 2026 20:55:45 -0500
-Received: from loongson.cn (unknown [10.20.42.62])
- by gateway (Coremail) with SMTP id _____8AxntAXEzNr5QotAA--.14494S3;
- Tue, 29 Dec 2026 09:55:35 +0800 (CST)
-Received: from [127.0.0.1] (unknown [127.0.0.1])
- by front1 (Coremail) with SMTP id qMiowJDxr+AUEzNrMAIAAA--.22S2;
- Tue, 29 Dec 2026 09:55:32 +0800 (CST)
-Subject: Re: loongarch64: KVM support in TCG
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: qemu-devel@nongnu.org, 17746591750@163.com,
- Xianglai Li <lixianglai@loongson.cn>, Jiaxun Yang <jiaxun.yang@flygoat.com>,
- Tianrui Zhao <zhaotianrui@loongson.cn>, Huacai Chen <chenhuacai@kernel.org>
-References: <20261227081507-mutt-send-email-mst@kernel.org>
- <254187ee-a4d1-483f-82d4-275ebbbcbc57@loongson.cn>
- <20261228050026-mutt-send-email-mst@kernel.org>
-From: Bibo Mao <maobibo@loongson.cn>
-Message-ID: <2664fa69-4b92-68c3-d7b8-daa168f541b5@loongson.cn>
-Date: Tue, 29 Dec 2026 09:56:39 +0800
-User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+ (Exim 4.90_1) (envelope-from <koazy271@gmail.com>)
+ id 1xiMnI-00087a-BC
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 21:18:32 -0500
+Received: from mail-pf1-x429.google.com ([2607:f8b0:4864:20::429])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <koazy271@gmail.com>)
+ id 1xiMnG-0005Go-Fs
+ for qemu-devel@nongnu.org; Mon, 28 Dec 2026 21:18:31 -0500
+Received: by mail-pf1-x429.google.com with SMTP id
+ d2e1a72fcca58-8e1a4dbdabfso3819077b3a.2
+ for <qemu-devel@nongnu.org>; Mon, 28 Dec 2026 18:18:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798510708; x=1799115508; darn=nongnu.org;
+ h=mime-version:content-transfer-encoding:content-type:message-id:date
+ :subject:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=3Gl1UHYUivxy4gPQxrb4MHHj8sPZy5USZGD82wSPI/0=;
+ b=nWxeMt4AN5F35kauPpsIlL8n9/boIgMaoTcPNKCUwonP328sx6S56shMJTaLUYQyI+
+ okzqqQ8iTQgDcDuzAaRW4N3xDWG4Tq4XJ3Nppq8yNyn7IuWLov+JzDVdETJcneki9v5P
+ yqYSVTeLwgv7Sf8ioUy1jIHEaDIQNn/I/s9wXL7++/54X/px0y0+X313J6H51bwBz+HB
+ aRXToVm+ieoL3ggDoN111IfDomVcdYf2BSwDO8syXexdaex4ODxRms46GZIm2QKSDiDe
+ QdhEotcpEKptS+lNthqv3RY+PCST7XdBow/OamJpwINnOCKkt2Nd3Wkrz3m0v6tPVwxj
+ I7pg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798510708; x=1799115508;
+ h=mime-version:content-transfer-encoding:content-type:message-id:date
+ :subject:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=3Gl1UHYUivxy4gPQxrb4MHHj8sPZy5USZGD82wSPI/0=;
+ b=WE4ZRO6D+lH4+oKTIvaLslPz5DCSAqZ3Jql7zOtQNiwAcF/EI4dKGVPiL0W8vIKeNO
+ vrqiQcHRBx0MdWsofMDYriAIHlhCiTu0bllzMQI3S/C0Xz5+d9RASUvqOpmQAFKy1pg1
+ 2W0YEH1iK+2sYqRpxR5TxUdDUgncnBx0WQMb3bIEt/eQU2Vs/OVT8UGmy4dYp/gTrcQZ
+ Z3u8GdJgNmEHCiE+LKTw5MHPrf2BoWuXqAm62/zK1xmM0+iVmwlCp7t/u1k9VaV0+6L5
+ R3+d0bQvPj1xr818Ar1g3jYcah6qtmADL3vzjcTLSpYB367jIUGFQOkpV2O7pdmdzh3a
+ McBA==
+X-Gm-Message-State: AB4q+uH86deQ10PdloQWeLO9BzHcObVXm+6R5EaNAyo666AEHLAXVzKy
+ 0H8K3TzSB5y8kx+rIQ5tMA53RfYj9su86n2oOUGVc63oyrBKUzKy3jvRcTcNY3OriOQ=
+X-Gm-Gg: AZFdTZcIb/Mn9cGZAeh5Uxpor/5zGKmdLRvpHJ2frWo5Ofz1nTuwYl4WjXMipJ+7A2C
+ IqAtpPQS5jAs9/+BcD5YJLluXDmzPJ43BkhmJZFn20aWDRrHezERHrjKoy67qoHrkG6V95AoZe/
+ 9YfLrasXWTQQv5sdmhcinxyf53YTD/U77FYFxEQXuW11NBDuofUYn+WXf0+hRYxHTRkgAm1sivK
+ ly2h2ZoefP/HfFmNO53sy/rYJCSwou8iX+B+qxX/PBhDDr+upkqkAyOZ3nfZKAyaT00Z8IJvweP
+ usBiB7GgJzrHntKehOKWamae0W65hhRVqLsux51coxP1/tNRCGmJRboWZybQ/kw3N9j2CFw57Ah
+ V5DPXLNzSoI49dsxZ4bNJw7imDueWWPmDeyXwJw15DFcpbn0zE3OQvmVeG4JkZVzBkmBsAXfSSx
+ orSN81f1DwPhF1SNMc7pSx3vohJmYkFoPjKIo2GbSYnGEJYDuRFddDClqrxdX2D7c9VOlgf5d3D
+ ZsAipSdor/sawGbZ912aSjB3Z+A3IU9j/iW4ciXz9yYb6eR5KnBm5cNxkYnw5fwOR8XfrBv1ffq
+ BgcohOe9TprGSjQWuYMOdT8628ibCjTLU59OsHRz4GXfbAmMSO6elzic+mWdK/5w5Ro=
+X-Received: by 2002:a05:6a00:a589:b0:8f2:26c8:7ca9 with SMTP id
+ d2e1a72fcca58-8f274e01fe8mr16722758b3a.40.1798510707622; 
+ Mon, 28 Dec 2026 18:18:27 -0800 (PST)
+Received: from [192.168.1.100] ([116.170.9.196])
+ by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8f24628fc32sm21233964b3a.49.2026.12.28.18.18.26
+ for <qemu-devel@nongnu.org>
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 28 Dec 2026 18:18:27 -0800 (PST)
+From: koazy <koazy271@gmail.com>
+To: qemu-devel@nongnu.org
+Subject: [PATCH v2] tests/qtest: Add KVM CET XSS consistency test
+Date: Tue, 29 Dec 2026 10:18:22 +0800
+Message-ID: <179851070289.3908.3820623612895187635@gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <20261228050026-mutt-send-email-mst@kernel.org>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: qMiowJDxr+AUEzNrMAIAAA--.22S2
-X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
-X-Coremail-Antispam: 1Uk129KBj93XoW7Ww4fAFW8AF4ftrW3uw1UCFX_yoW8Xw43pF
- W8GF12kFW8JF1Syws2g3ZIyFWFk3s3CrWjgrn8GryUXas0qF1Iq3W09Fy5ua47CFs2gayj
- yFyYq34IgFyUAFXCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
- sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
- 0xBIdaVrnRJUUUv0b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
- IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
- e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
- 0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
- Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I
- 8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMcIj6I8E87Iv67AK
- xVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0VAS07AlzV
- AYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E
- 14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIx
- kGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAF
- wI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r
- 4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU82g43UU
- UUU==
-Received-SPF: pass client-ip=114.242.206.163; envelope-from=maobibo@loongson.cn;
- helo=mail.loongson.cn
-X-Spam_score_int: -37
-X-Spam_score: -3.8
-X-Spam_bar: ---
-X-Spam_report: (-3.8 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-1.867,
+Received-SPF: pass client-ip=2607:f8b0:4864:20::429;
+ envelope-from=koazy271@gmail.com; helo=mail-pf1-x429.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -79,58 +95,87 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: koazy <koazy_0@163.com>
 
+When running with '-cpu host,migratable=off', QEMU may expose CET shadow
+stack (SHSTK) to the guest.  A consistent CPU model must also enumerate
+the corresponding user CET state component (IA32_XSS bit 11, CET_USER)
+when XSAVES is available, so the guest can correctly save and restore CET
+state across context switches.
 
-On 2026/12/28 下午6:02, Michael S. Tsirkin wrote:
-> On Mon, Dec 28, 2026 at 09:17:03AM +0800, Bibo Mao wrote:
->>
->>
->> 在 2026/12/27 21:25, Michael S. Tsirkin 写道:
->>> Season's greetings!
->>>
->>> So, I wanted to test kvm loongarch64 support, and had no hardware. What
->>> to do but vibe code LVZ support in QEMU TCG, then boot linux with kvm
->>> within that?  I did just that, and L2 QEMU it boots L2 linux to shell
->>> within kvm and seems stable so far, I am using it for my testing.
->>> KVM unit tests pass, too.
->>>
->>> If someone else has the same need, the patch is here:
->>>
->>> https://git.kernel.org/pub/scm/virt/kvm/mst/qemu.git/log/?h=kvm-tcg/loongarch64
->>>
->>> Question to maintainers: is there interest in upstreaming it?  According
->>> to the new QEMU policy, I'm supposed to get maintainer commitment before
->>> working on it since it's LLM generated.  Naturally, I'll review myself
->>> before posting.
->> yes, we are doing LVZ support in TCG mode. Since it is a big patch, we are
->> going to merge it by steps, such as merge modified framework APIs and some
->> common header files with LVZ support at first, and then LVZ c code in next
->> step.
->>
->> Regards
->> Bibo Mao
-> 
-> Sounds like you have it well in hand, good. Maybe my branch will be
-> helpful for you as a reference then. Thanks.
-Absolutely, your branch is a good reference. Maybe I should speed up the 
-code review and merge flow for the LVZ feature.
+Older QEMU versions expose SHSTK without CET_USER, which can cause
+unexpected shadow stack faults in the guest.  Add a qtest case that checks
+this consistency with KVM.  The test is skipped when KVM is unavailable or
+when the host does not support CET-SS/XSAVES.
 
-Regards
-Bibo Mao
-> 
-> 
->>>
->>> If no one wants to look at 1.5K lines of LLM generated code, I
->>> understand, and that's ok too.
->>>
->>> Thanks!
->>>
+AI-used-for: tests
+Signed-off-by: koazy <koazy_0@163.com>
+---
+Changes in v2:
+- Restore the git format-patch footer. No code changes.
+- v1: https://lore.kernel.org/qemu-devel/179828667579.6316.543693005969321986@gmail.com/
+
+ tests/qtest/test-x86-cpuid-compat.c | 31 +++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+
+diff --git a/tests/qtest/test-x86-cpuid-compat.c b/tests/qtest/test-x86-cpuid-compat.c
+index 17c09658..2ba0709d 100644
+--- a/tests/qtest/test-x86-cpuid-compat.c
++++ b/tests/qtest/test-x86-cpuid-compat.c
+@@ -140,6 +140,36 @@ static uint32_t get_feature_word(QList *features, uint32_t eax, uint32_t ecx,
+     return 0;
+ }
+ 
++/* Check the realized CPU, excluding features filtered out by KVM. */
++static void test_kvm_cet_xss(void)
++{
++    g_autofree char *path = NULL;
++    QList *words;
++    uint32_t ecx, eax, xss;
++
++    if (!qtest_has_accel("kvm")) {
++        g_test_skip("KVM is not available");
++        return;
++    }
++
++    qtest_start("-accel kvm -S -cpu host,migratable=off");
++    path = get_cpu0_qom_path();
++    words = qobject_to(QList, qom_get(path, "feature-words"));
++    ecx = get_feature_word(words, 7, 0, "ECX");
++    eax = get_feature_word(words, 0xd, 1, "EAX");
++    xss = get_feature_word(words, 0xd, 1, "ECX");
++    qobject_unref(words);
++    qtest_end();
++
++    if (!(ecx & (1U << 7)) || !(eax & (1U << 3))) {
++        g_test_skip("Requires CET-SS and XSAVES");
++        return;
++    }
++
++    /* IA32_XSS bit 11 enumerates the user CET state. */
++    g_assert_cmphex(xss & (1U << 11), ==, 1U << 11);
++}
++
+ static void test_feature_flag(const void *data)
+ {
+     const FeatureTestArgs *args = data;
+@@ -413,6 +443,7 @@ int main(int argc, char **argv)
+ {
+     g_test_init(&argc, &argv, NULL);
+ 
++    qtest_add_func("x86/cpuid/kvm/cet-xss", test_kvm_cet_xss);
+     g_test_add_func("/x86/cpuid/parsing-plus-minus/subprocess",
+                     test_plus_minus_subprocess);
+     g_test_add_func("/x86/cpuid/parsing-plus-minus", test_plus_minus);
+-- 
+2.52.0.windows.1
 
 
