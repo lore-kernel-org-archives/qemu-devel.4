@@ -1,149 +1,149 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F976606A686
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 19:39:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D68A7606A335
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 19:43:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZrrpJLhB;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=almzYtzY
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=S1jgaNuc;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dllZ/QVi
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xid1w-0008Ip-2P; Tue, 29 Dec 2026 14:38:44 -0500
+	id 1xid6J-0001PU-5D; Tue, 29 Dec 2026 14:43:15 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xid1u-0008HI-W7
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 14:38:43 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+ id 1xid6H-0001OQ-7D
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 14:43:13 -0500
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xid1s-0002eG-LE
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 14:38:42 -0500
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+ id 1xid6F-0003ft-0Y
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 14:43:12 -0500
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BTJb6tH633174
- for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 19:38:38 GMT
+ 6BTJaVjJ3730069
+ for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 19:43:09 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- UqsG56RUnFovC1xBzLQ3mZw6D3HAeMYfNXLeYXElG1E=; b=ZrrpJLhBZSjCc9KU
- ciucTtTwcl5y4F2NaVmXr7Bu6F5CmCXDbpxo0Fm903BXxntSvKDSEzN0qN3PyF6j
- aHja6bAvxeST2BsXwsQf2VKC3GBnyoYZjgCi0K2TENAtLqSQ1w9bc+liX9WdDp0f
- wcHM+G4gKHmI+G8YHtDfdYLeXfIFoyPTsYYDUNqWrrOhtc+h0M4X0kggYJMpQgF4
- 52padKLwqGnPQ7td4B8Z3XvwVBTBUKYA/RArDeE6yOi+jY0aDK6Iv15wJFqFWW1l
- VAfsPphvhICBX36SQ5UCAFiPXj0WLEpDMoF70+HK2KBZ4RgeFDBq82qeePUeIHw2
- R8/+tA==
-Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com
- [209.85.219.69])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jv8kpa3k0-1
+ G9+mEk7KN5ycK7dM+lx1N8mdflahPfM74T2Qog82RUo=; b=S1jgaNucSsBiItA5
+ o+CcJ4J/MGJIyMSYSWdKr3shxnjRwdqyTtqf0fGqLT+YByqXy8Hf4ng7uBbjN7s6
+ c34yJ5i7H361j8O+73sr601aM176xDYds9VP8c1kpTkcdjXahUCmnJMpWQ3DCDp9
+ HniIIsgjwSNX46Xh08TkT46K0KscbXXmdjv0IpVtdUmgzXsdoaMWPkpbbnFfiuqj
+ T2KMKBZXE/WAgYxFfe0p8n8msaa9qTtw397U5qgY461WLotBNGCr6FEkR01Qrc0j
+ PnPmrB51Cms5+ASQV1TloBEBOqD5hr/hV60tThDBvFNN+pNdXc6huC+qAnmvDlvd
+ R3ZIJw==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com
+ [209.85.160.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juw3sc13u-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 19:38:38 +0000 (GMT)
-Received: by mail-qv1-f69.google.com with SMTP id
- 6a1803df08f44-9210ad74fdeso100042226d6.0
- for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 11:38:38 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 19:43:08 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id
+ d75a77b69052e-55f803d850aso9285771cf.2
+ for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 11:43:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1798573118; x=1799177918; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1798573388; x=1799178188; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=UqsG56RUnFovC1xBzLQ3mZw6D3HAeMYfNXLeYXElG1E=;
- b=almzYtzYVsuxTsm6uPjarDhlVV8+tKSYX8bR/W0xGG75/43OpqnGO3DPc/W28+QXv5
- f6Igqqq/mpgSHgOvw+zZdfs20SlMqJbBhJcWu4nS7N5zZi9Y1xIn5XPHJ/y0YXSspsKF
- sylqHLo91842qKqC7S0b0akoTFI7KDqqFSD8naF65UN/DXLJ1FfU2UQ6cOdCK8hk1gDB
- 7llxnvboTxPDGuzQjNA38OlWUpJyQft+MPhfVYayzK6Nbi4vnLGSRS7EFGfbExl7pTK7
- 9rQSH3HZFxUj1mX1ukaIRT118EuM0cpdPEQNyoikIPNa2Fq/aV5ilN9GQsNieVrLOSp0
- 42tQ==
+ bh=G9+mEk7KN5ycK7dM+lx1N8mdflahPfM74T2Qog82RUo=;
+ b=dllZ/QViz9sPzi3d7Ro69q0MBaHYsCNxNqGldMNmTXZBFZ7y12CsNdmz85vY+EqhvP
+ GFWsmgDu9T+uOxHoCm5VGxAAX5O4HPe+P8UtiZFwLDEkX5Mx/9RTo7N+F+L3ZPW5TEIQ
+ NEDwIyoglkd6RI9qZHmb7wO9GuyfraFOUCxMdcNonAv3G7rqkBsuGY2dQ1MxxEKGO9NX
+ J5NLHWdCrVhIuZLhBGtwGO3+bgLsTFD+tqo95mneGAEp+2rNc9nWmNZz1A3ofGAZ/wPa
+ 1LMH5sNWciqPm++3z+CxtxmFyBeJlgD2fXfclOd8YzgqgLCRkOgN90GUtF2VtJMDwsOJ
+ AG/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798573118; x=1799177918;
+ d=1e100.net; s=20260707; t=1798573388; x=1799178188;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=UqsG56RUnFovC1xBzLQ3mZw6D3HAeMYfNXLeYXElG1E=;
- b=oi3LcsG0xPcd1SvyJVY9uCHWLSLm/H3pk5fcuvgE4ffRG2cU2olfn6IhbFLyBMPeMd
- IIggs+Hqq7vjz+kKWWwiYdKw1IqZ/mdM4WO18r6DZJEVwW399iwMsOJTmWc4U6nkt5fG
- mlcaHRByXjfL7CQR2XsO1t8fnYWuZuvmUTyZM5kXaqe+ikwzWTfMdQF8+ZjkUZC1sCsw
- s5PhZfA0oEskVlTPUytgYZfYeDI8j/IP/xyph+fPlHCVFYVaHNjXjzB3pDAWxtqf62dz
- y/LuieCjKXoQBzasinEuKr+DaxiXss2Iiq/aeeGW+ugdOz5ul1ilfxHLYDWcIV9KeJj2
- JrQw==
+ bh=G9+mEk7KN5ycK7dM+lx1N8mdflahPfM74T2Qog82RUo=;
+ b=K4W/jcJU2zj82wfKYo/MQeJRcPZXA283yQhA+YHVwbmg9ppGR0Y093Bg8dbmDS4Bg1
+ fbH11Lyn0UfuOIOPb4zKjxjknBg2JPCXQSnAUMb6e/IRqm3Mm2pl5A2GOhFP6VVASQh4
+ qi/hAdQ6ZXA0T/NcYf6HkvNSPs6+Mofg+AgGVVhUxU41kq2M1cTjqkzOANlvw2Iix2Bz
+ gtf36bMtTCLZHz4dnCYsCzGisbKQZY9yecO5H400CpnhAH4c6dIMWuPuefxWllfl4XDh
+ NEtqz9LowHTlmbfimLAN29sxK/wjT8IfqtSjY38tIgNyD9Powub/gwOSyF7Q9DjL5Yrb
+ 0n/Q==
 X-Forwarded-Encrypted: i=1;
- AL+hErHpGY8ARmbRPio9DAgvIDJAjD8/L5nY8eAOiZiJzA9zU8ZIdGGQVLWHCX6mQIFpwXztORbbCr5wBHeq@nongnu.org
-X-Gm-Message-State: AB4q+uE/zNSj61crrdb34kmuN+DKxqrZ3FkEq8g3BZ/MMKUk05/Xfxaw
- WKgLcIXW85krUlqoP5RnpeUs4L7WAGq6Z5XyBXzvFvgNBvyIKYZRLyV30CPZwJ3DsLoEL2vYw+1
- svnqlL8y4wfaG7NDsVlWUMVnpV384Zd1S/T9mPqL/6rmq8b6i3lgWyWfpXg==
-X-Gm-Gg: AZFdTZcLrHLeaQifQBV1KOXtPrCMISik7D1/Usslplvqj32h3Ft35isJDPappvxsIpH
- 5w+tQBQFy5o31Eg7bHEwk/kwbTQdpL/1FwtWpUPzE7n9v+RN80CMGZy4q7S0igKy33qDz3QOu77
- rUd+E5oLzzjV2c6UB3dKJFnFL2IHpWhbMCqkU/bqRfVNWcbd2JE5uk987GywS6EArMv+wNGbA2M
- 7U1AGatt0lC2mkrBATkY4aFowopjxwou0yiMMSN33XyS2JHypXGwdxNTrzyTU0V5yzcAxFzqtao
- jrsY11MYr22FIPaA4aVeY1b5WhY+i8msOJPSC8jrz9Ei6hvM4Y6E3eelXTaYUF5gk1rVPkg5USh
- b1Ar1gEaXD5ZI0voz2ley+5HZZyRiFOWm6LH/lv/86ArQ20PVqsLWX9yFrj6ZvJqzSxl0uIg5UO
- q3Qovz0L42SgYH/MlqmZhK
-X-Received: by 2002:a05:6214:3210:b0:926:5d9f:5597 with SMTP id
- 6a1803df08f44-9265d9f56dfmr306076406d6.53.1798573117699; 
- Tue, 29 Dec 2026 11:38:37 -0800 (PST)
-X-Received: by 2002:a05:6214:3210:b0:926:5d9f:5597 with SMTP id
- 6a1803df08f44-9265d9f56dfmr306076056d6.53.1798573117220; 
- Tue, 29 Dec 2026 11:38:37 -0800 (PST)
+ AL+hErE5vvmhwxFOIJ9v82sHlU2YTEiQVA/DBwhhWlcQBgV24hlqhcaplcDaJNNfPpGd48+kP97N/0JwEyhB@nongnu.org
+X-Gm-Message-State: AB4q+uHkHPr0BZwPczEWkXrqXutLXH7AkjnP++zmrCDagsx+AgGg9s/D
+ LNBHaw/prQ5cv2YrWitezb680YQSBFIx4kWSihqcd2uMRB7z/41FjC5x52t2DNZlAE9tw0c4BEo
+ A5rXdKh8GAvvPQh+qlS0rFOV9zvPVel+rQNmc1F6vIaBmF0hjTWt+2YrpNg==
+X-Gm-Gg: AZFdTZeOcvk4K04uA7mVns7nLfoXaL0em9foX/SR8cBnCe1sObluG5MWEHK93chMzN2
+ wHtdVd9OVzuahG6hzB8Ijw4RGvUN5U6pWeJSLNYfZfZNsHs/gWuKGMzHnRVZKL2FJbTqVQ9KANl
+ OcDC4CKGHGe7JE6ZhR8ULUbk2BlLW0S8HIYyQN8K8Bfa8YMxw6qHQJpdPPOfpOiWja7pLnA/Xer
+ 87wUrp/UEkQlVtCJRqyv/7ocbxoLZ/IeNfEMoHnP+HYtN6NGJKrz1EYhqW/YKwgSFpd4AfE1Ncj
+ 0C7dr7iik+doFO5JyTroMgoXB94gci2v1vYzzxO/85PXtN0khXP4fMp3zFxtu1fFZavlOUSHxX9
+ eauK+Q+3Ee3qvrIkWfPinr5m+LlFMVyJr0CsQUJBs2VVfQG1n/9TBYwMXhSQH984XWQYazZBm7S
+ AUoOSOiJNWLQDCIneoYe/1
+X-Received: by 2002:a05:622a:8c09:b0:560:3a9e:a03 with SMTP id
+ d75a77b69052e-5608f4a2d15mr376591781cf.71.1798573387795; 
+ Tue, 29 Dec 2026 11:43:07 -0800 (PST)
+X-Received: by 2002:a05:622a:8c09:b0:560:3a9e:a03 with SMTP id
+ d75a77b69052e-5608f4a2d15mr376591481cf.71.1798573387327; 
+ Tue, 29 Dec 2026 11:43:07 -0800 (PST)
 Received: from [192.168.68.102] ([187.101.184.254])
  by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-9247e60325dsm251794806d6.28.2026.12.29.11.38.35
+ d75a77b69052e-5606a6824a1sm249874371cf.23.2026.12.29.11.43.04
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 29 Dec 2026 11:38:36 -0800 (PST)
-Message-ID: <a791bd26-1969-4d42-950b-c0e8de40a409@oss.qualcomm.com>
-Date: Tue, 29 Dec 2026 16:38:33 -0300
+ Tue, 29 Dec 2026 11:43:06 -0800 (PST)
+Message-ID: <bbb73bc3-48fc-40d9-b3bb-f8739103e505@oss.qualcomm.com>
+Date: Tue, 29 Dec 2026 16:43:03 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] target/riscv: allow misaligned Zalasr accesses within a
- Zama16b granule
+Subject: Re: [PATCH] target/riscv: zero-extend rs1 for vclmul.vx and vclmulh.vx
 To: BilalAli10x <bilal.ali@10xengineers.ai>, qemu-devel@nongnu.org
 Cc: qemu-riscv@nongnu.org, Alistair Francis <alistair.francis@wdc.com>,
  Palmer Dabbelt <palmer@dabbelt.com>, Weiwei Li <liwei1518@gmail.com>,
  LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
  Chao Liu <chao.liu@processmission.com>
-References: <179847538467.1475985.10657379173124544441@10xengineers.ai>
+References: <179846936839.1086697.10536346900533047019@10xengineers.ai>
 From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 Content-Language: en-US
-In-Reply-To: <179847538467.1475985.10657379173124544441@10xengineers.ai>
+In-Reply-To: <179846936839.1086697.10536346900533047019@10xengineers.ai>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: tIC4xIK60lSGyCzCxRdBdFkLo07qfTZB
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA3OCBTYWx0ZWRfX/rZU7roT0rIg
- JTZGAUuWBcrckLFwe4OfqmqDIVkBXARtmyNKK0yUsgLnOOLEHxYZ0vaGphkEZVf56/aY0Mtj98W
- 1w+Uw/7KvaYs8v+X8OMbrSwTl2R3f3I=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA3OCBTYWx0ZWRfX04hgA68fKyRE
- 8tUewDrJ/gWR22z6Uq4YlI1vBAi51z7vVcApq1llsksX6HnNGjjmT62iXwXs+DORwQtG55cgqko
- 4dXPw2hosH2+Mq7QJ27xGX99gioHYvH269PsW2VNxTHPUr5BJ8q0HLqG8VrAK8eS3D1MnMVw0RR
- MGRQCBZnnN/KMdcySa8ZrwlYwKEAcKLU+2G/dZmNRQWr/PfbXB4ZI/0gnOiRWyKELRZImFVUO+W
- g3guS3V4ejgJJi7AsIT5yQ0I+C4WupAvPitZDI6Vex5SkA/+lh3sfqyMQ1EgvveywKOHj4cjRTc
- i2AjWQndxjNlVVuuNeEoSHQwI5xwOOVil29haeTNcEE74zkKItKervwmBfhkqxkj/QO9AOb5xxg
- IhvacrBRS73lUu0NB/KUUep4ZDAUP//s9WNkUCX3MrBRjei5rbiHM/hrD0yvH/WOXR8dcyj53gJ
- uOiQZZcrODQ1VVzHYYg==
-X-Authority-Analysis: v=2.4 cv=bZr+w+PB c=1 sm=1 tr=0 ts=6b340c3e cx=c_pps
- a=wEM5vcRIz55oU/E2lInRtA==:117 a=qAKiuLvaSKVNwkkSVXEQxw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA3OCBTYWx0ZWRfXzc8r+jGBLXT8
+ XGz2N3MDr3FMWuQmg1Vxrw4e7pNkbKTpTSpz9hSPUncE/trkS1n6fhgvPzNeNXEtaMMRvmDdO3Y
+ rPLRi3Y52QPnMGKyVaj7aUpKxNItXjw=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA3OCBTYWx0ZWRfX/r6qP+uQ3ZVh
+ LRKCD1ibj9dbI8tqSDHqd0+ja/iQZRa9LfoXaoVhzX4rBDN3M3UBz8FThHJJ4cSiSiMPwRQbW1M
+ SL7X53mNxq4GhQlqxXKWVUp91ARylc7qePUEkDdLm6e9L/76+g8n2JOEFLaQxpHAUir3E2AlnxG
+ 8aGeKDct7q9kiOn9ArGdVnxM/J/tBiv+duWt6sYqbktLr3V8DmQclYjAtYaIHHcTeoVVH5PeB1F
+ sxYn7kmWRPV6oFBDc6Jd3Oxe+ObTaY/2UBNgrZn2Dg4tCEBlwPkZh+PHcWtdMBAJCPmc4En5Ts+
+ L0JUWPLqcpFHwmqY8AulvRyHz3uIueQ7nWQjfr4eubI3Ln8i24crA/6qsOQIPog8zKKer7DXzJM
+ kqH269JE769qOFQLsEibpHBK/loDZaVvIUQwG/EhvxBjEIIMSyGzBgVyrWFyIff8iFY1bun+S0y
+ Ia2cTJDWiLMyZt3hkKA==
+X-Authority-Analysis: v=2.4 cv=NLVAaE6g c=1 sm=1 tr=0 ts=6b340d4c cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=qAKiuLvaSKVNwkkSVXEQxw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=p0WdMEafAAAA:8 a=ML881srlRBnSO4Xy7r0A:9 a=QEXdDO2ut3YA:10
- a=OIgjcC2v60KrkQgK7BGD:22
-X-Proofpoint-ORIG-GUID: tIC4xIK60lSGyCzCxRdBdFkLo07qfTZB
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=p0WdMEafAAAA:8 a=EUspDBNiAAAA:8 a=NfWdyXRC_9tHwuUdE7MA:9 a=QEXdDO2ut3YA:10
+ a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-GUID: mTdUYrg7VZAG8BYBQ7oXmXE3cKe-SAPq
+X-Proofpoint-ORIG-GUID: mTdUYrg7VZAG8BYBQ7oXmXE3cKe-SAPq
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-29_05,2026-12-29_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 adultscore=0 bulkscore=0 lowpriorityscore=0 malwarescore=0
- impostorscore=0 phishscore=0 clxscore=1015 priorityscore=1501 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290078
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
+ priorityscore=1501 lowpriorityscore=0 clxscore=1015 malwarescore=0
+ phishscore=0 impostorscore=0 bulkscore=0 adultscore=0 spamscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612290078
+Received-SPF: pass client-ip=205.220.168.131;
+ envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
 X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -165,125 +165,119 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 
-On 12/28/2026 1:29 PM, BilalAli10x wrote:
-> The misaligned atomicity granule PMA applies to the load-acquire and
-> store-release instructions of Zalasr: if all accessed bytes lie within
-> the same granule, the instruction does not raise an exception for
-> reasons of address alignment. Zama16b makes the granule 16 bytes.
+On 12/28/2026 11:49 AM, BilalAli10x wrote:
+> The Zvbc spec says for vclmul.vx and vclmulh.vx: "If XLEN < SEW, the
+> value in rs1 is zero-extended to SEW bits." This is different from
+> the other .vx instructions, which sign-extend rs1.
 > 
-> gen_load_acquire() and gen_store_release() always set MO_ALIGN, so for
-> example lw.aq at a 16-byte aligned address + 2 raises an
-> address-misaligned exception even with Zama16b.
+> QEMU sign-extends it in two places: opivx_trans() reads rs1 with
+> EXT_SIGN, and the OPIVX2 helper casts the target_long value to
+> uint64_t. So on RV32 with SEW=64, rs1 = 0x80000000 is used as
+> 0xffffffff80000000 instead of 0x0000000080000000.
 > 
-> With Zama16b, check at run time whether the access stays within its
-> 16-byte granule. If it does, do it without MO_ALIGN. If it does not,
-> the access is misaligned and must still raise an exception, so keep
-> MO_ALIGN on that path.
+> Add opivx_trans_ext() so the extension can be chosen, use EXT_ZERO
+> for vclmul.vx and vclmulh.vx, and read the scalar as target_ulong in
+> their helpers. Nothing changes for RV64, where XLEN = SEW.
 > 
-> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5276
-> Fixes: 26154585c69c ("Add RISCV ZALASR extension")
+> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5283
+> Fixes: e13c7d3b5bfd ("target/riscv: Add Zvbc ISA extension support")
 > Signed-off-by: BilalAli10x <bilal.ali@10xengineers.ai>
 > ---
 
-The patch LGTM but, for this particular change, I think a TCG unit test
-would be nice to have.  I see the gitlab bug already has a .S testcase.
-I believe it's worth porting that .S into a TCG riscv64/system test.
+Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 
-
-Thanks,
-Daniel
-
-> This touches the same lines as WX Chen's "target/riscv: Fix memory
-> ordering for Ztso and Zalasr" v2. The changes are independent; I can
-> rebase on top of that series if it goes in first.
+>   target/riscv/tcg/insn_trans/trans_rvv.c.inc  | 13 ++++++++++---
+>   target/riscv/tcg/insn_trans/trans_rvvk.c.inc | 16 ++++++++++++++--
+>   target/riscv/tcg/vcrypto_helper.c            |  7 +++++--
+>   3 files changed, 29 insertions(+), 7 deletions(-)
 > 
->   .../riscv/tcg/insn_trans/trans_rvzalasr.c.inc | 57 ++++++++++++++++---
->   1 file changed, 49 insertions(+), 8 deletions(-)
-> 
-> diff --git a/target/riscv/tcg/insn_trans/trans_rvzalasr.c.inc b/target/riscv/tcg/insn_trans/trans_rvzalasr.c.inc
-> index 28d9b13c..2b950651 100644
-> --- a/target/riscv/tcg/insn_trans/trans_rvzalasr.c.inc
-> +++ b/target/riscv/tcg/insn_trans/trans_rvzalasr.c.inc
-> @@ -16,6 +16,53 @@
->       }                                \
->   } while (0)
+> diff --git a/target/riscv/tcg/insn_trans/trans_rvv.c.inc b/target/riscv/tcg/insn_trans/trans_rvv.c.inc
+> index 98573492..a02bca09 100644
+> --- a/target/riscv/tcg/insn_trans/trans_rvv.c.inc
+> +++ b/target/riscv/tcg/insn_trans/trans_rvv.c.inc
+> @@ -1377,8 +1377,9 @@ GEN_OPIVV_GVEC_TRANS(vsub_vv, sub)
+>   typedef void gen_helper_opivx(TCGv_ptr, TCGv_ptr, TCGv, TCGv_ptr,
+>                                 TCGv_env, TCGv_i32);
 >   
-> +/*
-> + * Zalasr accesses must be naturally aligned, but with Zama16b an access
-> + * whose bytes all lie in one 16-byte granule does not raise an exception
-> + * for reasons of alignment.  An access that crosses the granule is never
-> + * naturally aligned, so doing it with MO_ALIGN raises the usual
-> + * address-misaligned exception.
-> + */
-> +static void gen_zalasr_access(DisasContext *ctx, TCGv val, TCGv addr,
-> +                              MemOp memop, bool is_store)
+> -static bool opivx_trans(uint32_t vd, uint32_t rs1, uint32_t vs2, uint32_t vm,
+> -                        gen_helper_opivx *fn, DisasContext *s)
+> +static bool opivx_trans_ext(uint32_t vd, uint32_t rs1, uint32_t vs2,
+> +                            uint32_t vm, gen_helper_opivx *fn,
+> +                            DisasContext *s, DisasExtend ext)
+>   {
+>       TCGv_ptr dest, src2, mask;
+>       TCGv src1;
+> @@ -1388,7 +1389,7 @@ static bool opivx_trans(uint32_t vd, uint32_t rs1, uint32_t vs2, uint32_t vm,
+>       dest = tcg_temp_new_ptr();
+>       mask = tcg_temp_new_ptr();
+>       src2 = tcg_temp_new_ptr();
+> -    src1 = get_gpr(s, rs1, EXT_SIGN);
+> +    src1 = get_gpr(s, rs1, ext);
+>   
+>       data = FIELD_DP32(data, VDATA, VM, vm);
+>       data = FIELD_DP32(data, VDATA, LMUL, s->lmul);
+> @@ -1408,6 +1409,12 @@ static bool opivx_trans(uint32_t vd, uint32_t rs1, uint32_t vs2, uint32_t vm,
+>       return true;
+>   }
+>   
+> +static bool opivx_trans(uint32_t vd, uint32_t rs1, uint32_t vs2, uint32_t vm,
+> +                        gen_helper_opivx *fn, DisasContext *s)
 > +{
-> +    TCGLabel *cross, *done;
-> +    TCGv off;
-> +
-> +    memop |= ctx->mo_endianness;
-> +
-> +    if (!ctx->cfg_ptr->ext_zama16b || (memop & MO_SIZE) == MO_8) {
-> +        memop |= MO_ALIGN;
-> +        if (is_store) {
-> +            tcg_gen_qemu_st_tl(val, addr, ctx->mem_idx, memop);
-> +        } else {
-> +            tcg_gen_qemu_ld_tl(val, addr, ctx->mem_idx, memop);
-> +        }
-> +        return;
-> +    }
-> +
-> +    cross = gen_new_label();
-> +    done = gen_new_label();
-> +    off = tcg_temp_new();
-> +    tcg_gen_andi_tl(off, addr, 15);
-> +    tcg_gen_brcondi_tl(TCG_COND_GTU, off, 16 - memop_size(memop), cross);
-> +
-> +    if (is_store) {
-> +        tcg_gen_qemu_st_tl(val, addr, ctx->mem_idx, memop | MO_ATOM_WITHIN16);
-> +    } else {
-> +        tcg_gen_qemu_ld_tl(val, addr, ctx->mem_idx, memop | MO_ATOM_WITHIN16);
-> +    }
-> +    tcg_gen_br(done);
-> +
-> +    gen_set_label(cross);
-> +    if (is_store) {
-> +        tcg_gen_qemu_st_tl(val, addr, ctx->mem_idx, memop | MO_ALIGN);
-> +    } else {
-> +        tcg_gen_qemu_ld_tl(val, addr, ctx->mem_idx, memop | MO_ALIGN);
-> +    }
-> +    gen_set_label(done);
+> +    return opivx_trans_ext(vd, rs1, vs2, vm, fn, s, EXT_SIGN);
 > +}
 > +
->   static bool gen_load_acquire(DisasContext *ctx, arg_lb_aqrl *a, MemOp memop)
+>   static bool opivx_check(DisasContext *s, arg_rmrr *a)
 >   {
->       decode_save_opc(ctx, 0);
-> @@ -29,10 +76,7 @@ static bool gen_load_acquire(DisasContext *ctx, arg_lb_aqrl *a, MemOp memop)
->           return false;
->       }
+>       return require_rvv(s) &&
+> diff --git a/target/riscv/tcg/insn_trans/trans_rvvk.c.inc b/target/riscv/tcg/insn_trans/trans_rvvk.c.inc
+> index 32255d3a..d86ddda8 100644
+> --- a/target/riscv/tcg/insn_trans/trans_rvvk.c.inc
+> +++ b/target/riscv/tcg/insn_trans/trans_rvvk.c.inc
+> @@ -58,8 +58,20 @@ static bool vclmul_vx_check(DisasContext *s, arg_rmrr *a)
+>              s->sew == MO_64;
+>   }
 >   
-> -    memop |= MO_ALIGN | ctx->mo_endianness;
-> -    memop |= (ctx->cfg_ptr->ext_zama16b) ? MO_ATOM_WITHIN16 : 0;
-> -
-> -    tcg_gen_qemu_ld_tl(dest, addr, ctx->mem_idx, memop);
-> +    gen_zalasr_access(ctx, dest, addr, memop, false);
->       gen_set_gpr(ctx, a->rd, dest);
+> -GEN_VX_MASKED_TRANS(vclmul_vx, vclmul_vx_check)
+> -GEN_VX_MASKED_TRANS(vclmulh_vx, vclmul_vx_check)
+> +/* If XLEN < SEW, the value in rs1 is zero-extended to SEW bits. */
+> +#define GEN_VX_ZEXT_MASKED_TRANS(NAME, CHECK)                    \
+> +    static bool trans_##NAME(DisasContext *s, arg_rmrr *a)       \
+> +    {                                                            \
+> +        if (CHECK(s, a)) {                                       \
+> +            return opivx_trans_ext(a->rd, a->rs1, a->rs2, a->vm, \
+> +                                   gen_helper_##NAME, s,         \
+> +                                   EXT_ZERO);                    \
+> +        }                                                        \
+> +        return false;                                            \
+> +    }
+> +
+> +GEN_VX_ZEXT_MASKED_TRANS(vclmul_vx, vclmul_vx_check)
+> +GEN_VX_ZEXT_MASKED_TRANS(vclmulh_vx, vclmul_vx_check)
 >   
->       /* Add a memory barrier implied by AQ (mandatory) and RL (optional) */
-> @@ -79,13 +123,10 @@ static bool gen_store_release(DisasContext *ctx, arg_sb_aqrl *a, MemOp memop)
->           return false;
->       }
+>   /*
+>    * Zvbb
+> diff --git a/target/riscv/tcg/vcrypto_helper.c b/target/riscv/tcg/vcrypto_helper.c
+> index 9a0d9b4f..967a1e7f 100644
+> --- a/target/riscv/tcg/vcrypto_helper.c
+> +++ b/target/riscv/tcg/vcrypto_helper.c
+> @@ -52,13 +52,16 @@ static uint64_t clmulh64(uint64_t y, uint64_t x)
+>       return result;
+>   }
 >   
-> -    memop |= MO_ALIGN | ctx->mo_endianness;
-> -    memop |= (ctx->cfg_ptr->ext_zama16b) ? MO_ATOM_WITHIN16 : 0;
-> -
->       /* Add a memory barrier implied by RL (mandatory) and AQ (optional) */
->       tcg_gen_mb(TCG_MO_ALL | TCG_BAR_STRL | bar);
+> +/* rs1 is zero-extended to SEW, so read it as target_ulong. */
+> +#define OP_UZU_D uint64_t, target_ulong, uint64_t, uint64_t, uint64_t
+> +
+>   RVVCALL(OPIVV2, vclmul_vv, OP_UUU_D, H8, H8, H8, clmul64)
+>   GEN_VEXT_VV(vclmul_vv, 8)
+> -RVVCALL(OPIVX2, vclmul_vx, OP_UUU_D, H8, H8, clmul64)
+> +RVVCALL(OPIVX2, vclmul_vx, OP_UZU_D, H8, H8, clmul64)
+>   GEN_VEXT_VX(vclmul_vx, 8)
+>   RVVCALL(OPIVV2, vclmulh_vv, OP_UUU_D, H8, H8, H8, clmulh64)
+>   GEN_VEXT_VV(vclmulh_vv, 8)
+> -RVVCALL(OPIVX2, vclmulh_vx, OP_UUU_D, H8, H8, clmulh64)
+> +RVVCALL(OPIVX2, vclmulh_vx, OP_UZU_D, H8, H8, clmulh64)
+>   GEN_VEXT_VX(vclmulh_vx, 8)
 >   
-> -    tcg_gen_qemu_st_tl(data, addr, ctx->mem_idx, memop);
-> +    gen_zalasr_access(ctx, data, addr, memop, true);
->   
->       /*
->        * Zalasr annotations are always RCsc: per RVWMO Rule 7, the store
+>   RVVCALL(OPIVV2, vror_vv_b, OP_UUU_B, H1, H1, H1, ror8)
 
 
