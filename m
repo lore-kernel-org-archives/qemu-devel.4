@@ -1,37 +1,37 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 818C4606A682
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 20:38:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FCD7606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 20:39:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kGlU3Fq8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbTdGTkx
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xidxx-0003Zk-QT; Tue, 29 Dec 2026 15:38:41 -0500
+	id 1xidxr-0003ON-Hm; Tue, 29 Dec 2026 15:38:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xidxZ-0003ED-Kh
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 15:38:19 -0500
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xidxX-0003Do-0N
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 15:38:17 -0500
 Received: from sea.source.kernel.org ([172.234.252.31])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xidxX-0008FQ-HH
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 15:38:17 -0500
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xidxV-0007zu-1q
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 15:38:14 -0500
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 961AC42399;
- Tue, 29 Dec 2026 20:38:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17A981F000D9;
+ by sea.source.kernel.org (Postfix) with ESMTP id C02CB423D1;
  Tue, 29 Dec 2026 20:38:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 435A81F000D9;
+ Tue, 29 Dec 2026 20:38:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798576694;
- bh=+EY42ENeYE25AOtMtjl24Hh8xVgyJHbh5tDclrEgDXI=;
+ s=k20260515; t=1798576691;
+ bh=W7e59i+SMBeLFiki9SjPLQr9o6oPBb+JhsJGr11kq54=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=kGlU3Fq8iQ/Wfh9cLGoEL/PLnefaO12hX6NHZ1ooy1IjZWvxyekDOTJOi54uXt6Z1
- 8ljBxYj19nMylQKBjTvjYPd6cQanI5gK+RMiVbIIlofkUqrkWma63uY6mhb7tANWYb
- Lt74hvm5A36Z5CnvvtsxuL9e/M3YSHH3sqY12VxpjlyUsEswexXOM99SB39Sga7Gwc
- X8zphUNKT331ixA70dyiocckXOg1bKaH4ythXY9KAyTuTw5OdaqpZmgPMiJBCwy0Vt
- BuDeW1WbvrdkdKvMvkD9wWz8E0tnrFwOgn7msvYPb52MDYRK/UnJNZpaGY/nKAoc2Z
- M3f0x8ISNU/Sw==
+ b=bbTdGTkxGTJ0ID8O9Pj8fUUt9Q7/pAU25QwImebDpNQCFGmwQFwIlnaioAFSOTS1B
+ jMXb0PQnW6VNhiCkKda+16Lg8SvDzWeR0TNrHHQRMEV6A8KefNF7Ey9OwvfnCPQDf7
+ GUlJO1TGg/pwX6uNrvi/PPZ+Adjws8GhbPmOnXzpFFWjs1J1RjiMqL81u5I1N17KO/
+ Ogw/P7joK/HHl+CJ1GPMIrgZ5d4kDHIj2+yw3xBoE7FlhM485uo8zVI4ZlheKKldaE
+ +hlQwyezHTXQvMypG+rseqt3rnhE23B9up/ZHuYuqvG6XnSm2yZ5l66A1Tpe7q0VXI
+ 2zABIeq9aG7wg==
 From: Helge Deller <deller@kernel.org>
 To: qemu-devel@nongnu.org
 Cc: Fabiano Rosas <farosas@suse.de>, Alexander Bulekov <alxndr@bu.edu>,
@@ -43,9 +43,10 @@ Cc: Fabiano Rosas <farosas@suse.de>, Alexander Bulekov <alxndr@bu.edu>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>,
  Helge Deller <deller@gmx.de>
-Subject: [PULL 7/7] tests/qtest/lsi53c895a: Test SFBR, STIME1 and ISTAT0.SRST
-Date: Tue, 29 Dec 2026 21:37:50 +0100
-Message-ID: <20261229203750.48144-8-deller@kernel.org>
+Subject: [PULL 6/7] hw/scsi/lsi53c895a: Do not execute Select while STO is
+ latched
+Date: Tue, 29 Dec 2026 21:37:49 +0100
+Message-ID: <20261229203750.48144-7-deller@kernel.org>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261229203750.48144-1-deller@kernel.org>
 References: <20261229203750.48144-1-deller@kernel.org>
@@ -82,9 +83,9 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Craig Lalley <mr_lalley@yahoo.com>
 
-Check SFBR readback, STIME1 readback, expiry and cancellation,
-and that ISTAT0.SRST resets the operating registers but keeps
-DCNTL.COM and the PCI configuration.
+Block Move and Transfer Control stop SCRIPTS while SIST1.STO is
+latched. Do the same for Select, so a script does not run past a
+selection time-out which is masked in SIEN1. Add a qtest.
 
 Reported-by: Jens von Bulow <jens@tnt.co.za>
 Signed-off-by: Craig Lalley <mr_lalley@yahoo.com>
@@ -92,24 +93,61 @@ Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Signed-off-by: Philippe Mathieu-Daudé <philmd@mailo.com>
 Signed-off-by: Helge Deller <deller@gmx.de>
 ---
- tests/qtest/fuzz-lsi53c895a-test.c | 66 ++++++++++++++++++++++++++++++
- 1 file changed, 66 insertions(+)
+ hw/scsi/lsi53c895a.c               |  5 +++
+ hw/scsi/trace-events               |  1 +
+ tests/qtest/fuzz-lsi53c895a-test.c | 67 ++++++++++++++++++++++++++++++
+ 3 files changed, 73 insertions(+)
 
+diff --git a/hw/scsi/lsi53c895a.c b/hw/scsi/lsi53c895a.c
+index 077fa3e6eb..84e555e42d 100644
+--- a/hw/scsi/lsi53c895a.c
++++ b/hw/scsi/lsi53c895a.c
+@@ -1302,6 +1302,11 @@ again:
+             s->dnad = addr;
+             switch (opcode) {
+             case 0: /* Select */
++                if (s->sist1 & LSI_SIST1_STO) {
++                    trace_lsi_execute_script_select_delayed_sto(id);
++                    lsi_stop_script(s);
++                    break;
++                }
+                 s->sdid = id;
+                 if (s->scntl1 & LSI_SCNTL1_CON) {
+                     trace_lsi_execute_script_io_alreadyreselected();
+diff --git a/hw/scsi/trace-events b/hw/scsi/trace-events
+index 1eb233a8d8..9a46327707 100644
+--- a/hw/scsi/trace-events
++++ b/hw/scsi/trace-events
+@@ -281,6 +281,7 @@ lsi_wait_reselect(void) "Wait Reselect"
+ lsi_execute_script(uint32_t dsp, uint32_t insn, uint32_t addr) "SCRIPTS dsp=0x%"PRIx32" opcode 0x%"PRIx32" arg 0x%"PRIx32
+ lsi_execute_script_blockmove_delayed(void) "Delayed select timeout"
+ lsi_execute_script_blockmove_badphase(const char *phase, const char *expected) "Wrong phase got %s expected %s"
++lsi_execute_script_select_delayed_sto(uint32_t id) "Select of target %u stopped: STO still latched"
+ lsi_gp_timer(uint8_t stime1, int64_t period_us) "General purpose timer armed: STIME1 0x%02x period %"PRId64" us"
+ lsi_gp_timer_expired(void) "General purpose timer expired, raising SIST1.GEN"
+ lsi_execute_script_io_alreadyreselected(void) "Already reselected, jumping to alternative address"
 diff --git a/tests/qtest/fuzz-lsi53c895a-test.c b/tests/qtest/fuzz-lsi53c895a-test.c
-index da44bf7e2b..a1199cc6fa 100644
+index 1b55928b9f..da44bf7e2b 100644
 --- a/tests/qtest/fuzz-lsi53c895a-test.c
 +++ b/tests/qtest/fuzz-lsi53c895a-test.c
-@@ -148,6 +148,69 @@ static void lsi_write_dsp(QTestState *s, uint64_t mmio, uint32_t dsp)
-     qtest_writeb(s, mmio + 0x2f, (dsp >> 24) & 0xff);
+@@ -140,6 +140,70 @@ static void test_lsi_do_dma_empty_queue(void)
+     qtest_quit(s);
  }
  
++static void lsi_write_dsp(QTestState *s, uint64_t mmio, uint32_t dsp)
++{
++    qtest_writeb(s, mmio + 0x2c, dsp & 0xff);
++    qtest_writeb(s, mmio + 0x2d, (dsp >> 8) & 0xff);
++    qtest_writeb(s, mmio + 0x2e, (dsp >> 16) & 0xff);
++    qtest_writeb(s, mmio + 0x2f, (dsp >> 24) & 0xff);
++}
++
 +/*
-+ * Verify register 0x08 (SFBR) readback, STIME1 general-purpose timer
-+ * readback/expiry/cancel (80 MHz 100 us base), and ISTAT0.SRST resetting
-+ * operating registers while preserving DCNTL.COM and PCI configuration
-+ * space.
++ * Verify that Select stops SCRIPTS immediately while SIST1.STO is already
++ * latched (with SIEN1.STO masked), and that SCRIPTS resumes normally once
++ * the driver reads SIST1 to clear STO.
 + */
-+static void test_lsi_reg_srst_sfbr_stime1(void)
++static void test_lsi_select_latched_sto(void)
 +{
 +    QTestState *s;
 +    const uint64_t mmio = 0xff100000;
@@ -122,63 +160,56 @@ index da44bf7e2b..a1199cc6fa 100644
 +    qtest_outl(s, 0xcf8, 0x80000804); /* PCI Command Register */
 +    qtest_outw(s, 0xcfc, 0x0007);     /* Enable I/O, Memory, Bus Master */
 +
-+    /* SFBR (0x08) reads back written value rather than 0x00 */
-+    qtest_writeb(s, mmio + 0x08, 0x5a);
-+    g_assert_cmphex(qtest_readb(s, mmio + 0x08), ==, 0x5a);
++    /* Keep STO masked in SIEN1 */
++    qtest_writeb(s, mmio + 0x41, 0x00);
++
++    /* Script at 0x10000: Select absent target 2, followed by INT */
++    qtest_writel(s, 0x10000, 0x40020000);
++    qtest_writel(s, 0x10004, 0x00000000);
++    qtest_writel(s, 0x10008, 0x98080000);
++    qtest_writel(s, 0x1000c, 0x00000000);
++
++    lsi_write_dsp(s, mmio, 0x10000);
++    g_assert_cmphex(qtest_readb(s, mmio + 0x15) & 0x02, ==, 0x00);
++    g_assert_cmphex(qtest_readb(s, mmio + 0x0c) & 0x04, ==, 0x00);
++    g_assert_cmphex(qtest_readb(s, mmio + 0x06), ==, 0x02);
 +
 +    /*
-+     * STIME1 (0x49) stores value and fires SIST1.GEN after the 80 MHz
-+     * period elapses: GENSF | GEN=4 -> 800 us * 16 = 12.8 ms (discriminates
-+     * from 16.0 ms under the older 40 MHz 125 us base).
++     * Without reading SIST1, run a new Select (target 1) + INT script at
++     * 0x10020. Select must stop immediately on the latched SIST1.STO
++     * without updating SDID or reaching INT at 0x10028.
 +     */
-+    qtest_writeb(s, mmio + 0x49, 0x24);
-+    g_assert_cmphex(qtest_readb(s, mmio + 0x49), ==, 0x24);
-+    g_assert_cmphex(qtest_readb(s, mmio + 0x43) & 0x02, ==, 0x00);
-+    qtest_clock_step(s, 10000000); /* 10 ms: must not have expired yet */
-+    g_assert_cmphex(qtest_readb(s, mmio + 0x43) & 0x02, ==, 0x00);
-+    qtest_clock_step(s, 4000000);  /* 14 ms total (< 16 ms): expired */
-+    g_assert_cmphex(qtest_readb(s, mmio + 0x43) & 0x02, ==, 0x02);
++    qtest_writel(s, 0x10020, 0x40010000);
++    qtest_writel(s, 0x10024, 0x00000000);
++    qtest_writel(s, 0x10028, 0x98080000);
++    qtest_writel(s, 0x1002c, 0x00000000);
 +
-+    /* Clearing STIME1 disarms timer and reads back 0x00 */
-+    qtest_writeb(s, mmio + 0x49, 0x00);
-+    g_assert_cmphex(qtest_readb(s, mmio + 0x49), ==, 0x00);
++    lsi_write_dsp(s, mmio, 0x10020);
++    g_assert_cmphex(qtest_readb(s, mmio + 0x15) & 0x02, ==, 0x00);
++    g_assert_cmphex(qtest_readb(s, mmio + 0x0c) & 0x04, ==, 0x00);
++    g_assert_cmphex(qtest_readb(s, mmio + 0x06), ==, 0x02);
++    g_assert_cmphex(qtest_readb(s, mmio + 0x2c), ==, 0x28);
 +
-+    /* ISTAT0.SRST resets operating registers, keeps DCNTL.COM and PCI BARs */
-+    qtest_writeb(s, mmio + 0x38, 0x12); /* DMODE */
-+    qtest_writeb(s, mmio + 0x3b, 0x11); /* DCNTL: SSM | COM */
-+    qtest_writeb(s, mmio + 0x49, 0x25); /* STIME1: GENSF | GEN=5 -> 25.6 ms */
-+    qtest_writeb(s, mmio + 0x14, 0x40); /* ISTAT0.SRST */
-+
-+    qtest_outl(s, 0xcf8, 0x80000814);
-+    g_assert_cmphex(qtest_inl(s, 0xcfc), ==, mmio);
-+    qtest_outl(s, 0xcf8, 0x80000804);
-+    g_assert_cmphex(qtest_inw(s, 0xcfc) & 0x0007, ==, 0x0007);
-+
-+    g_assert_cmphex(qtest_readb(s, mmio + 0x14), ==, 0x00);
-+    g_assert_cmphex(qtest_readb(s, mmio + 0x38), ==, 0x00);
-+    g_assert_cmphex(qtest_readb(s, mmio + 0x3b), ==, 0x01);
-+    g_assert_cmphex(qtest_readb(s, mmio + 0x49), ==, 0x00);
-+
-+    /* SRST stopped gp_timer, so advancing virtual time must not raise GEN */
-+    qtest_clock_step(s, 60000000);
-+    g_assert_cmphex(qtest_readb(s, mmio + 0x43) & 0x02, ==, 0x00);
++    /* Reading SIST1 acknowledges and clears STO; INT now raises DSTAT.SIR */
++    g_assert_cmphex(qtest_readb(s, mmio + 0x43) & 0x04, ==, 0x04);
++    lsi_write_dsp(s, mmio, 0x10028);
++    g_assert_cmphex(qtest_readb(s, mmio + 0x0c) & 0x04, ==, 0x04);
 +
 +    qtest_quit(s);
 +}
 +
- /*
-  * Verify that Select stops SCRIPTS immediately while SIST1.STO is already
-  * latched (with SIEN1.STO masked), and that SCRIPTS resumes normally once
-@@ -221,6 +284,9 @@ int main(int argc, char **argv)
+ int main(int argc, char **argv)
+ {
+     g_test_init(&argc, &argv, NULL);
+@@ -157,5 +221,8 @@ int main(int argc, char **argv)
      qtest_add_func("fuzz/lsi53c895a/lsi_dma_reentrancy",
                     test_lsi_dma_reentrancy);
  
-+    qtest_add_func("fuzz/lsi53c895a/reg_srst_sfbr_stime1",
-+                   test_lsi_reg_srst_sfbr_stime1);
++    qtest_add_func("fuzz/lsi53c895a/select_latched_sto",
++                   test_lsi_select_latched_sto);
 +
-     qtest_add_func("fuzz/lsi53c895a/select_latched_sto",
-                    test_lsi_select_latched_sto);
- 
+     return g_test_run();
+ }
 -- 
 2.98.0
 
