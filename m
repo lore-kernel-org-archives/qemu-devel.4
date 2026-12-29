@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82819606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F402E606A683
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:00:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=UmzXZKAP
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=Cr1/Pnlc
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYff-00016h-GN; Tue, 29 Dec 2026 09:59:27 -0500
+	id 1xiYgH-00027H-FE; Tue, 29 Dec 2026 10:00:05 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYf1-0000Dv-QJ
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:58:57 -0500
-Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYfN-0000SS-KX
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:59:11 -0500
+Received: from msg-4.mailo.com ([213.182.54.15] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYey-0006Ht-Uh
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:58:46 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYfL-0008Fs-9M
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:59:08 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798556322; bh=33ZJqJCFtUrHnlrEjF3zKHVWETNrbUdG6s/s+gtzVd0=;
+ t=1798556346; bh=Enxd5eqCEn8i7lYPf/MvVvvmcdNgQL0fcbIDn8d1x7I=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=UmzXZKAP3sh4yCIcLe+XfZjQk8lMTriRCRgpCPyEd8B17Tu52f74j1F5FNPc2l4TS
- aTgGBFqLQ2USNbREJcjV2/HS8L28DdbBuNjdknoVztklZVOaPCkUeERw7opgOHbLAv
- zr+C1QIN8bm+7fSzUBWZjSRppKPrTOfuSXtYkjzs=
+ b=Cr1/PnlcNp+p0LEzpn2YTSLsRqtIKCJfRQrrU96JTYe12XGKkCPSeKmZ7qc7jmpn4
+ D3Q/pt8cQ7catFfswV1wJ5kVdE77bVZLqPFMLWx0AXrhC4NBoXy1pwuS4NJ+G5/7gY
+ WM+Ld+fS0kKsz32L7SHan4VKSofO14FhK/zOFQn0=
 Received: by be1-1.in.mailobj.net [192.168.91.11] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 15:58:42 +0100 (CET)
-X-EA-Auth: ZTkbO19+jKTWlqMbxG5RmrNhaaTSKDK1Ewczg3wSpfZP3voMQSFAXiUKXbns7yBe1hVuDxheGgz9AzcmfgOtE+zMEA+oT/hd
+ Tue, 29 Dec 2026 15:59:05 +0100 (CET)
+X-EA-Auth: 9PEa/L21cxe38eHPwpV+bg6M7jo7kpDNLBncEsyW5PaWw7BDcb5ErtVxcqewrtqWcrdBT9Dls+/5GzUMemR8tJZ7CkzPGiif
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 017/159] hw/block/pflash_cfi02: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:53:08 +0100
-Message-ID: <20261229145532.53540-18-philmd@mailo.com>
+Subject: [PULL 019/159] hw/char/renesas_sci: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:53:10 +0100
+Message-ID: <20261229145532.53540-20-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -40,7 +40,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.11; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.15; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -70,54 +70,47 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 Replace the deprecated device_class_set_legacy_reset() with the
-three-phase ResettableClass interface by setting phases.hold directly,
-as TYPE_SYS_BUS_DEVICE does not implement a parent reset method.
+Resettable interface by implementing the hold phase in
+rsci_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
-Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261130-block-resettable-v1-5-4abdcf28df01@gmail.com>
+Reviewed-by: Yoshinori Sato <yoshinori.sato@nifty.com>
+Message-ID: <20261202-char-resettable-2-v1-4-5e5744748015@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/block/pflash_cfi02.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ hw/char/renesas_sci.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/hw/block/pflash_cfi02.c b/hw/block/pflash_cfi02.c
-index 28e8c27d72e8..48f832e0efd8 100644
---- a/hw/block/pflash_cfi02.c
-+++ b/hw/block/pflash_cfi02.c
-@@ -36,6 +36,7 @@
- #include "hw/block/block.h"
- #include "hw/block/flash.h"
- #include "hw/core/qdev-properties.h"
-+#include "hw/core/resettable.h"
- #include "hw/core/qdev-properties-system.h"
- #include "qapi/error.h"
- #include "qemu/error-report.h"
-@@ -954,9 +955,9 @@ static void pflash_cfi02_realize(DeviceState *dev, Error **errp)
-     pflash_cfi02_fill_cfi_table(pfl, nb_regions);
- }
+diff --git a/hw/char/renesas_sci.c b/hw/char/renesas_sci.c
+index dc2810a9b11a..552fa130d19b 100644
+--- a/hw/char/renesas_sci.c
++++ b/hw/char/renesas_sci.c
+@@ -245,9 +245,9 @@ static const MemoryRegionOps sci_ops = {
+     .valid.max_access_size = 1,
+ };
  
--static void pflash_cfi02_reset(DeviceState *dev)
-+static void pflash_cfi02_reset_hold(Object *obj, ResetType type)
+-static void rsci_reset(DeviceState *dev)
++static void rsci_reset_hold(Object *obj, ResetType type)
  {
--    PFlashCFI02 *pfl = PFLASH_CFI02(dev);
-+    PFlashCFI02 *pfl = PFLASH_CFI02(obj);
- 
-     pflash_mode_read_array(pfl);
- }
-@@ -995,9 +996,10 @@ static void pflash_cfi02_unrealize(DeviceState *dev)
- static void pflash_cfi02_class_init(ObjectClass *klass, const void *data)
+-    RSCIState *sci = RSCI(dev);
++    RSCIState *sci = RSCI(obj);
+     sci->smr = sci->scr = 0x00;
+     sci->brr = 0xff;
+     sci->tdr = 0xff;
+@@ -327,10 +327,11 @@ static const Property rsci_properties[] = {
+ static void rsci_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     dc->realize = pflash_cfi02_realize;
--    device_class_set_legacy_reset(dc, pflash_cfi02_reset);
-+    rc->phases.hold = pflash_cfi02_reset_hold;
-     dc->unrealize = pflash_cfi02_unrealize;
-     device_class_set_props(dc, pflash_cfi02_properties);
-     dc->vmsd = &vmstate_pflash;
+     dc->realize = rsci_realize;
+     dc->vmsd = &vmstate_rsci;
+-    device_class_set_legacy_reset(dc, rsci_reset);
++    rc->phases.hold = rsci_reset_hold;
+     device_class_set_props(dc, rsci_properties);
+ }
+ 
 -- 
 2.55.0
 
