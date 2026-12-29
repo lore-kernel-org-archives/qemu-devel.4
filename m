@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44E30606A335
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:17:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69337606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:18:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=BCyaqjHE
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=VutwexhE
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYwj-0000us-D6; Tue, 29 Dec 2026 10:17:08 -0500
+	id 1xiYwo-0000yj-92; Tue, 29 Dec 2026 10:17:10 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYwS-0000cv-6I
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:16:51 -0500
-Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYwd-0000uH-2q
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:17:00 -0500
+Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYwQ-00031L-F9
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:16:47 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYwb-0004aQ-JD
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:16:58 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798557405; bh=30cknt21OXx785PW5OpkaEyS+lRcqG5T7wlApgoQ1ZU=;
+ t=1798557415; bh=p5iYYbJTL2b4jYDBuQbMjVe4aVAW999zO4CrU2ZEZec=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=BCyaqjHEbChOMg2ZCnTikx5UyYAg3ErJVolbdw/2SXlC+Rqk/+suTwn5FenlQlzUY
- E5U4O0PbbAs7uMHsyQwUiCTqZlm3jVgI9z2sv0fmxTEUXvumqZY0uiELIa5suS04Ks
- u76AIWrh/GY5Psobw4mp00TfpAvy7z3S9C1eSTgc=
+ b=VutwexhELcgYO/064Y+jIEqsSyHie4kvDG+yt/YnUckj96jMdyego2IiovragVUIV
+ z2uDXNclHG+Em2Ak0H5HKStq8Fr1BJ2Ots8zV+vCtIxQphM4spA5rZt2xGSPuYYz9q
+ Yow6V+a95+M8dp4cDPlrJeRh7Fo/PmeyXqUV3sYE=
 Received: by be1-7.in.mailobj.net [192.168.91.17] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:16:45 +0100 (CET)
-X-EA-Auth: w+dKNJFPUEmRDI30BQAj8HIbPpFHvCIlf13tCasvM2jVKhmhfsondJ6L/XfaGXCLPdNMQFWXpRuI+ZUY4fW63sne+rWBg6YI
+ Tue, 29 Dec 2026 16:16:55 +0100 (CET)
+X-EA-Auth: UxsGGNhYHyK1SdCNnZNtlBPq2owRr1ryVwv8a4Z1pberco0AHJVJ2Xuj5d3SLec9Lw6w7B7VHSA9LTws7qJ+k00dgm6gyezG
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 113/159] hw/watchdog/sbsa_gwdt: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:54:44 +0100
-Message-ID: <20261229145532.53540-114-philmd@mailo.com>
+Subject: [PULL 114/159] hw/watchdog/wdt_ib700: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:54:45 +0100
+Message-ID: <20261229145532.53540-115-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -40,7 +40,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.12; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.11; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -71,70 +71,45 @@ From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 Replace the deprecated device_class_set_legacy_reset() with the
 Resettable interface by implementing the hold phase in
-wdt_sbsa_gwdt_reset_hold().
-
-Extract the internal reset logic into sbsa_gwdt_do_reset() so that
-sbsa_gwdt_timer_sysinterrupt() can reset the device without invoking the
-Resettable phase handler directly.
+wdt_ib700_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261130-watchdog-resettable-v1-3-e6616b35ad64@gmail.com>
+Message-ID: <20261130-watchdog-resettable-v1-4-e6616b35ad64@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/watchdog/sbsa_gwdt.c | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ hw/watchdog/wdt_ib700.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/hw/watchdog/sbsa_gwdt.c b/hw/watchdog/sbsa_gwdt.c
-index 671eb26365f1..4ccedeb73abe 100644
---- a/hw/watchdog/sbsa_gwdt.c
-+++ b/hw/watchdog/sbsa_gwdt.c
-@@ -214,10 +214,8 @@ static void sbsa_gwdt_write(void *opaque, hwaddr offset, uint64_t data,
-     }
+diff --git a/hw/watchdog/wdt_ib700.c b/hw/watchdog/wdt_ib700.c
+index 8bf2b2fbf903..1702b9510a09 100644
+--- a/hw/watchdog/wdt_ib700.c
++++ b/hw/watchdog/wdt_ib700.c
+@@ -119,9 +119,9 @@ static void wdt_ib700_realize(DeviceState *dev, Error **errp)
+     portio_list_add(&s->port_list, isa_address_space_io(&s->parent_obj), 0);
  }
  
--static void wdt_sbsa_gwdt_reset(DeviceState *dev)
-+static void sbsa_gwdt_do_reset(SBSA_GWDTState *s)
+-static void wdt_ib700_reset(DeviceState *dev)
++static void wdt_ib700_reset_hold(Object *obj, ResetType type)
  {
--    SBSA_GWDTState *s = SBSA_GWDT(dev);
--
-     trace_sbsa_gwdt_reset();
-     timer_del(s->timer);
+-    IB700State *s = IB700(dev);
++    IB700State *s = IB700(obj);
  
-@@ -229,6 +227,11 @@ static void wdt_sbsa_gwdt_reset(DeviceState *dev)
-     s->id = SBSA_GWDT_ID;
- }
+     ib700_debug("watchdog reset\n");
  
-+static void wdt_sbsa_gwdt_reset_hold(Object *obj, ResetType type)
-+{
-+    sbsa_gwdt_do_reset(SBSA_GWDT(obj));
-+}
-+
- static void sbsa_gwdt_timer_sysinterrupt(void *opaque)
- {
-     SBSA_GWDTState *s = SBSA_GWDT(opaque);
-@@ -254,7 +257,7 @@ static void sbsa_gwdt_timer_sysinterrupt(void *opaque)
-         case WATCHDOG_ACTION_PAUSE:
-             break;
-         default:
--            wdt_sbsa_gwdt_reset(DEVICE(s));
-+            sbsa_gwdt_do_reset(s);
-         }
-         watchdog_perform_action();
-     }
-@@ -323,9 +326,10 @@ static const Property wdt_sbsa_gwdt_props[] = {
- static void wdt_sbsa_gwdt_class_init(ObjectClass *klass, const void *data)
+@@ -131,9 +131,10 @@ static void wdt_ib700_reset(DeviceState *dev)
+ static void wdt_ib700_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     dc->realize = wdt_sbsa_gwdt_realize;
--    device_class_set_legacy_reset(dc, wdt_sbsa_gwdt_reset);
-+    rc->phases.hold = wdt_sbsa_gwdt_reset_hold;
-     dc->hotpluggable = false;
-     /* requires machine-specific wiring (MMIO/IRQ/FDT) at plug time */
-     dc->user_creatable = true;
+     dc->realize = wdt_ib700_realize;
+-    device_class_set_legacy_reset(dc, wdt_ib700_reset);
++    rc->phases.hold = wdt_ib700_reset_hold;
+     dc->vmsd = &vmstate_ib700;
+     set_bit(DEVICE_CATEGORY_WATCHDOG, dc->categories);
+     dc->desc = "iBASE 700";
 -- 
 2.55.0
 
