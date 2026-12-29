@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 368D5606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:09:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8297B606A690
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:09:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=KWUROR92
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=RmByXq9T
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYpJ-00012o-G0; Tue, 29 Dec 2026 10:09:25 -0500
+	id 1xiYpF-0000XU-Cf; Tue, 29 Dec 2026 10:09:22 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYmk-0006fN-UW
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:06:51 -0500
-Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYoZ-0007nx-7z
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:08:41 -0500
+Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYmh-0006vp-Qf
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:06:45 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYoW-0005sU-3N
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:08:38 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798556802; bh=GLvH+ZbqdGB1eK7vtEu2O4Dh+PSGy5DVdPH8n8T8OvU=;
+ t=1798556914; bh=Hox+U4SzTXDHAdLUGgDZpu+HXGFOKybckiyhWMp9xI8=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=KWUROR9293WoU2EnDgeMrLXsSHyQnD5zjGfTvMpOBrDw9R58IXosEqv+5qp9IQOdV
- Mf1tYiYUTIrcDGaHob8w6//KY13ENGpW4/lfrO9viftKFkAw3rIsNxR/xGdHqSMB6s
- voUAUb/o4H5oJLaqGZqbsb/rhGMWHw8tw1FL8jng=
-Received: by be1-8.in.mailobj.net [192.168.91.18] with ESMTP
+ b=RmByXq9TZPaoq8TqD+BlDqQsPOtED5qZj5ik06ps6vrl8Akcfi28gDSjN2tJye8k6
+ WT+ckmzgw0ZpHfwgTt7dfo9nXN2rZFtvkVzNWvHhZvnUqTnnrZ+m62W7RXf7plZeGX
+ /J77BHVQAMzbNfU0V3eCANOhFa4mgHAFjx+ZHaM0=
+Received: by be1-6.in.mailobj.net [192.168.91.16] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:06:42 +0100 (CET)
-X-EA-Auth: uD/NSo2Xr+99ogwOe5hH6pCmAWro80ANbczoBAZJ4XbKuXVl3YXkIoSXu8lU6j/lmT85eKk8wis19PoBCyfoE/tUcdV4MAvP
+ Tue, 29 Dec 2026 16:08:34 +0100 (CET)
+X-EA-Auth: e5IXutZ15nNEhU2FfC+3B2u/CpJP0kTt2xjekMfJa+hhJEn4qZFuWVvvAQULICO5pVgDki7dYl0Q2gP0nAsfY2HKq0Pfafv5
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 059/159] hw/nvme/ctrl: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:53:50 +0100
-Message-ID: <20261229145532.53540-60-philmd@mailo.com>
+Subject: [PULL 069/159] hw/ppc/spapr_pci: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:54:00 +0100
+Message-ID: <20261229145532.53540-70-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -40,7 +40,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.11; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -71,52 +71,67 @@ From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 Replace the deprecated device_class_set_legacy_reset() with the
 three-phase ResettableClass interface by setting phases.hold directly,
-as TYPE_PCI_DEVICE does not implement a parent reset method.
+as TYPE_PCI_HOST_BRIDGE does not implement a parent reset method.
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
-Reviewed-by: Klaus Jensen <k.jensen@samsung.com>
 Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261129-nvme-resettable-v1-1-55f35dad862d@gmail.com>
+Message-ID: <20261130-ppc-resettable-v1-7-dc9f7fe881e4@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/nvme/ctrl.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ hw/ppc/spapr_pci.c | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/hw/nvme/ctrl.c b/hw/nvme/ctrl.c
-index 5755aad1fa72..4892b1f7cc25 100644
---- a/hw/nvme/ctrl.c
-+++ b/hw/nvme/ctrl.c
-@@ -9903,10 +9903,9 @@ static void nvme_set_smart_warning(Object *obj, Visitor *v, const char *name,
+diff --git a/hw/ppc/spapr_pci.c b/hw/ppc/spapr_pci.c
+index ea323fa0989b..837253d1efc4 100644
+--- a/hw/ppc/spapr_pci.c
++++ b/hw/ppc/spapr_pci.c
+@@ -26,6 +26,7 @@
+ #include "qemu/osdep.h"
+ #include "qapi/error.h"
+ #include "hw/core/irq.h"
++#include "hw/core/resettable.h"
+ #include "hw/core/sysbus.h"
+ #include "migration/vmstate.h"
+ #include "hw/pci/pci.h"
+@@ -2006,17 +2007,17 @@ void spapr_phb_dma_reset(SpaprPhbState *sphb)
+     tcet->def_win = true;
+ }
+ 
+-static void spapr_phb_reset(DeviceState *qdev)
++static void spapr_phb_reset_hold(Object *obj, ResetType type)
+ {
+-    SpaprPhbState *sphb = SPAPR_PCI_HOST_BRIDGE(qdev);
++    SpaprPhbState *sphb = SPAPR_PCI_HOST_BRIDGE(obj);
+ 
+     spapr_phb_dma_reset(sphb);
+ 
+     /* Reset the IOMMU state */
+-    object_child_foreach(OBJECT(qdev), spapr_phb_children_reset, NULL);
++    object_child_foreach(obj, spapr_phb_children_reset, NULL);
+ 
+-    if (spapr_phb_eeh_available(SPAPR_PCI_HOST_BRIDGE(qdev))) {
+-        spapr_phb_vfio_reset(qdev);
++    if (spapr_phb_eeh_available(sphb)) {
++        spapr_phb_vfio_reset(DEVICE(obj));
      }
- }
  
--static void nvme_pci_reset(DeviceState *qdev)
-+static void nvme_pci_reset_hold(Object *obj, ResetType type)
- {
--    PCIDevice *pci_dev = PCI_DEVICE(qdev);
--    NvmeCtrl *n = NVME(pci_dev);
-+    NvmeCtrl *n = NVME(obj);
+     g_hash_table_remove_all(sphb->msi);
+@@ -2152,12 +2153,13 @@ static void spapr_phb_class_init(ObjectClass *klass, const void *data)
+     PCIHostBridgeClass *hc = PCI_HOST_BRIDGE_CLASS(klass);
+     DeviceClass *dc = DEVICE_CLASS(klass);
+     HotplugHandlerClass *hp = HOTPLUG_HANDLER_CLASS(klass);
++    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     trace_pci_nvme_pci_reset();
-     nvme_ctrl_reset(n, NVME_RESET_FUNCTION);
-@@ -10630,6 +10629,7 @@ static void nvme_class_init(ObjectClass *oc, const void *data)
- {
-     DeviceClass *dc = DEVICE_CLASS(oc);
-     PCIDeviceClass *pc = PCI_DEVICE_CLASS(oc);
-+    ResettableClass *rc = RESETTABLE_CLASS(oc);
- 
-     pc->realize = nvme_realize;
-     pc->config_write = nvme_pci_write_config;
-@@ -10642,7 +10642,7 @@ static void nvme_class_init(ObjectClass *oc, const void *data)
-     dc->desc = "Non-Volatile Memory Express";
-     device_class_set_props(dc, nvme_props);
-     dc->vmsd = &nvme_vmstate;
--    device_class_set_legacy_reset(dc, nvme_pci_reset);
-+    rc->phases.hold = nvme_pci_reset_hold;
- }
- 
- static void nvme_instance_init(Object *obj)
+     hc->root_bus_path = spapr_phb_root_bus_path;
+     dc->realize = spapr_phb_realize;
+     dc->unrealize = spapr_phb_unrealize;
+     device_class_set_props(dc, spapr_phb_properties);
+-    device_class_set_legacy_reset(dc, spapr_phb_reset);
++    rc->phases.hold = spapr_phb_reset_hold;
+     dc->vmsd = &vmstate_spapr_pci;
+     /* Supported by TYPE_SPAPR_MACHINE */
+     dc->user_creatable = true;
 -- 
 2.55.0
 
