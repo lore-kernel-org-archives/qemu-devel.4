@@ -1,39 +1,39 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 294FE606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:08:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52543606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:08:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=HsDQ2HU6
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=V8GhXc/7
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYnz-0007Eo-F7; Tue, 29 Dec 2026 10:08:07 -0500
+	id 1xiYod-0007oz-Bi; Tue, 29 Dec 2026 10:08:47 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYm0-0005rj-5q
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:06:03 -0500
-Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYmB-00062j-HR
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:06:17 -0500
+Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYly-0006ti-60
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:05:59 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYm9-0006u7-Vl
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:06:11 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798556756; bh=NYweAwzFl/iXh5vP95Pg/GJQhdk0Dz6w13li6oujTQ8=;
+ t=1798556768; bh=Yv9ERXZ6Due12qUOPqemgpXS+BIbOeZ4sln1A9bieng=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=HsDQ2HU6RJ0M7UjrIIVY5u7qAOgavlXNfDGRyTy2jaE0XrTkCwjn9rNX7qUHcLdjH
- Rzk1WRgiIWZESj0hrR7zMg5PqJHVjyD0TcB3r6J2IyPa9d5dxFtEj9704cqxIK5P/2
- TYSmCtCwIAFFklVWs2KyvFtGOsjcnb1PC4ShNEQI=
-Received: by be1-7.in.mailobj.net [192.168.91.17] with ESMTP
+ b=V8GhXc/74w9Ah5kRp6N9mV7y1cRy47hDjdzId8XfO4u3wP8ZorTutD9K9PDRiiY+A
+ uPVi11sjOZr01mGtTBPGra+TSMIjXZ9V2Uz/g0GK02F6x+7vtB3r0Mbr0/ldBaGq0Q
+ sDPFMLOa4IqG/nuNxhqSJVXO36fzEOSZi0q2nW/M=
+Received: by be1-2.in.mailobj.net [192.168.91.12] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:05:56 +0100 (CET)
-X-EA-Auth: Z71v2LTUb+UpxUs7oVbRfTS+ithgEHRCxlFMlfg4ZF3H7iBGLl0ru9zvL/N4xBWLvncy5HiRmHJTZqM6gWXlRQuByX+nzZXd
+ Tue, 29 Dec 2026 16:06:08 +0100 (CET)
+X-EA-Auth: FvjAwlAIJeUqphyLCNZsv7H/JOoaIMv6XTYBmLsxZqhmK+VRXoskMDmS7InYKSGt/LAoB7x2mOJpU8VwZXUrZxbZj31YYynD
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 055/159] hw/misc/allwinner-r40-ccu: Convert to Resettable
+Subject: [PULL 056/159] hw/misc/allwinner-r40-dramc: Convert to Resettable
  interface
-Date: Tue, 29 Dec 2026 15:53:46 +0100
-Message-ID: <20261229145532.53540-56-philmd@mailo.com>
+Date: Tue, 29 Dec 2026 15:53:47 +0100
+Message-ID: <20261229145532.53540-57-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -41,7 +41,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.11; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -70,46 +70,46 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
-Convert hw/misc/allwinner-r40-ccu.c from the deprecated
+Convert hw/misc/allwinner-r40-dramc.c from the deprecated
 device_class_set_legacy_reset() interface to the three-phase Resettable
 interface, implementing the hold phase.
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 Reviewed-by: Niek Linnenbank <nieklinnenbank@gmail.com>
-Message-ID: <20261204-misc-resettable-allwinner-v1-5-1810f5380311@gmail.com>
+Message-ID: <20261204-misc-resettable-allwinner-v1-6-1810f5380311@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/misc/allwinner-r40-ccu.c | 7 ++++---
+ hw/misc/allwinner-r40-dramc.c | 7 ++++---
  1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/hw/misc/allwinner-r40-ccu.c b/hw/misc/allwinner-r40-ccu.c
-index 00840e985072..3eb89f8223d6 100644
---- a/hw/misc/allwinner-r40-ccu.c
-+++ b/hw/misc/allwinner-r40-ccu.c
-@@ -137,9 +137,9 @@ static const MemoryRegionOps allwinner_r40_ccu_ops = {
+diff --git a/hw/misc/allwinner-r40-dramc.c b/hw/misc/allwinner-r40-dramc.c
+index 8e6aa7c3106d..028d2370d407 100644
+--- a/hw/misc/allwinner-r40-dramc.c
++++ b/hw/misc/allwinner-r40-dramc.c
+@@ -401,9 +401,9 @@ static const MemoryRegionOps allwinner_r40_dualrank_detect_ops = {
      .impl.min_access_size = 4,
  };
  
--static void allwinner_r40_ccu_reset(DeviceState *dev)
-+static void allwinner_r40_ccu_hold_reset(Object *obj, ResetType type)
+-static void allwinner_r40_dramc_reset(DeviceState *dev)
++static void allwinner_r40_dramc_hold_reset(Object *obj, ResetType type)
  {
--    AwR40ClockCtlState *s = AW_R40_CCU(dev);
-+    AwR40ClockCtlState *s = AW_R40_CCU(obj);
+-    AwR40DramCtlState *s = AW_R40_DRAMC(dev);
++    AwR40DramCtlState *s = AW_R40_DRAMC(obj);
  
-     memset(s->regs, 0, sizeof(s->regs));
- 
-@@ -188,8 +188,9 @@ static const VMStateDescription allwinner_r40_ccu_vmstate = {
- static void allwinner_r40_ccu_class_init(ObjectClass *klass, const void *data)
+     /* Set default values for registers */
+     memset(&s->dramcom, 0, sizeof(s->dramcom));
+@@ -487,8 +487,9 @@ static const VMStateDescription allwinner_r40_dramc_vmstate = {
+ static void allwinner_r40_dramc_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
--    device_class_set_legacy_reset(dc, allwinner_r40_ccu_reset);
-+    rc->phases.hold = allwinner_r40_ccu_hold_reset;
-     dc->vmsd = &allwinner_r40_ccu_vmstate;
- }
- 
+-    device_class_set_legacy_reset(dc, allwinner_r40_dramc_reset);
++    rc->phases.hold = allwinner_r40_dramc_hold_reset;
+     dc->vmsd = &allwinner_r40_dramc_vmstate;
+     dc->realize = allwinner_r40_dramc_realize;
+     device_class_set_props(dc, allwinner_r40_dramc_properties);
 -- 
 2.55.0
 
