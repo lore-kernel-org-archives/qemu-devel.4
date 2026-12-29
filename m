@@ -1,48 +1,49 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE96D606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 18:34:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B06D606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 18:34:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=NuU9xWY/;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rev.ng header.i=@rev.ng header.a=rsa-sha256 header.s=dkim header.b=t+xfBw46
+	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=c2FTuRbX;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rev.ng header.i=@rev.ng header.a=rsa-sha256 header.s=dkim header.b=FATZRhhW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
 	 s=lists1p-gnu-org; h=From:MIME-Version:References:In-Reply-To:Date:Subject:
-	To; bh=eH8EBgnr5pNk3l6zhj6b8Th/FtbCvO/DzgXWzyZZvik=; b=NuU9xWY/rssdW2VKftWlGM
-	xmbaVBSSImSqGLhuIDrdkw1C9n1JCLjh1lLYVgCaKKbnuJ1LhTBjCnUXOxJS/GgDUmRrU1jonFXOr
-	4OyJQTSddTtKUsEcSwMWT2GYNRw6MKRepDjPfemPzQ7/uHA1nJpO/VtDjb81BJyaWEWTJeqVEUpym
-	tTqF6B2A5TxRltA/LisABmmaLXg8aseKoZEVMwedvFqImfS7tc3hPmvAg7LsgYpQDQuQkrzArE9Ct
-	jXHhfz3x9kZBobf2+RVQ62eXS6UaZWR50Md2XxVesD9HswGHG3gktkkgu3fXdq69vjhglbwvFw98Z
-	3BNdEnPff+Pw==;
+	To; bh=7/mMCk/3Pdg0kz4W43g5IWZ6WducfZRQvvI4EftXLcU=; b=c2FTuRbX1tuzgVUZ6HYZfm
+	8xmS+icEW3cXqNr/X/iQDY1C8h6PcwoqKL7LZYDzPP2v2XBpggxMQAI8Vnh7NgaElaKTZS7wRB7vJ
+	9IGmICAA4oc88/qQwD000RQ6kdNnTy0gphtLOkfNdOZxUCE85PM3CNLPxiseQRbsDM2TtpM4wJc+t
+	xqt+T7kgSrQmlKquWB0MjuUZw8fIgcj9eR4MHu+LDTSfMALXEro/YMWD1iYpqAFcEpkkgrBdWg/lU
+	zc0zL3IRuoVDBR/9fk9Cf7Wg+wjSrEfYKwGe7UDaw2Wvxyu8DEzj7udkWBJowkpeAhsDzDDdnjDEA
+	9fkBoad2EwEA==;
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xibyY-0003F3-JB; Tue, 29 Dec 2026 13:31:12 -0500
+	id 1xiby9-0002r6-7R; Tue, 29 Dec 2026 13:30:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibvD-0004fw-HS
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:27:55 -0500
+ (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibvd-0004sn-Ol
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:28:15 -0500
 Received: from rev.ng ([94.130.142.21])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibv5-00016h-QW
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:27:42 -0500
+ (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibvT-0003KT-Sh
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:28:05 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rev.ng;
  s=dkim; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
  Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
  List-Post:List-Owner:List-Archive:List-Unsubscribe:List-Unsubscribe-Post:
- List-Help; bh=eH8EBgnr5pNk3l6zhj6b8Th/FtbCvO/DzgXWzyZZvik=; b=t+xfBw468ckxe79
- FeUVv/XaA2a+e5erTg1NMmuBRVf9mE146xciaQ8GAOvYetcu6hyro+YTkZRMkOfltlwAWzo8BFhjC
- h855OmlYBH2C6ddNUWn88EXCX+ocvcCHsed0a3ZlhxDrBWCb7kgQMnikPtpHLe3thGKUXDFmYPa7T
- 5E=;
+ List-Help; bh=7/mMCk/3Pdg0kz4W43g5IWZ6WducfZRQvvI4EftXLcU=; b=FATZRhhWeDUSrvd
+ 8uavRJiv32HK0Tv5Hp6Ntxa6kdflZ2nxcbFziozL8WNH4fovFganBMwgJubFGjqd92OHu3vfYZU1d
+ LkFniqHxWi3lauQhD6x5SvSVenfTLF0GbPzAwaJ9pMNpwoNkOdw8tNCQKqgk/3RhJgXae/8bQUjPh
+ hs=;
 To: qemu-devel@nongnu.org
 Cc: ale@rev.ng, dev@anjo.sh, brian.cain@oss.qualcomm.com,
  philmd@oss.qualcomm.com, pierrick.bouvier@oss.qualcomm.com,
  richard.henderson@linaro.org, Anton Johansson <anjo@rev.ng>
-Subject: [PATCH v3 21/56] helper-to-tcg: Introduce TcgV structure
-Date: Tue, 29 Dec 2026 19:32:36 +0100
-Message-ID: <20261229183312.27880-22-anjo@rev.ng>
+Subject: [PATCH v3 37/56] helper-to-tcg: TcgGenPass,
+ propagate constant expressions
+Date: Tue, 29 Dec 2026 19:32:52 +0100
+Message-ID: <20261229183312.27880-38-anjo@rev.ng>
 In-Reply-To: <20261229183312.27880-1-anjo@rev.ng>
 References: <20261229183312.27880-1-anjo@rev.ng>
 X-Archived-By: <archiver.kernel.org>
@@ -76,34 +77,41 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Adds a structure representing everything a LLVM value might map to in
-TCG, this includes:
+In a forward pass over the instructions, fold and propagate constant
+expressions to `TcgV`s with a string representing the expression.
 
-  * TCGv_i* (IrValue);
-  * TCGv_ptr (IrPtr);
-  * TCGLabel (IrLabel);
-  * 123123ull (IrImmediate);
-  * TCGv_ptr + offset (IrPtrToVector).
-
-Every `TcgV` value is assigned an increasing identifier, a kind
-(list above), a size, and optionally a name along with some extra
-flags.  Two values are considered equal if their identifiers are equal.
-For instance, this can mean one identifier might describe different LLVM
-sizes at different points in a function, which is very useful when mapping
-semantics from LLVM IR to TCG.
+This needs to be performed before register allocation where `TcgV`
+registers are assigned to `Value`s to get the best register reuse.
+Register allocation is also performed in a backwards pass over the
+instructions, so these two passes cannot be nicely combined.
 
 Signed-off-by: Anton Johansson <anjo@rev.ng>
 ---
- subprojects/helper-to-tcg/include/TcgType.hpp | 301 ++++++++++++++++++
- 1 file changed, 301 insertions(+)
- create mode 100644 subprojects/helper-to-tcg/include/TcgType.hpp
+ subprojects/helper-to-tcg/meson.build         |   1 +
+ .../src/TcgGenPass/MapConstantExpressions.cpp | 352 ++++++++++++++++++
+ .../src/TcgGenPass/TcgGenPass.cpp             |   8 +
+ .../src/TcgGenPass/ValueMapping.hpp           |  14 +
+ 4 files changed, 375 insertions(+)
+ create mode 100644 subprojects/helper-to-tcg/src/TcgGenPass/MapConstantExpressions.cpp
 
-diff --git a/subprojects/helper-to-tcg/include/TcgType.hpp b/subprojects/helper-to-tcg/include/TcgType.hpp
+diff --git a/subprojects/helper-to-tcg/meson.build b/subprojects/helper-to-tcg/meson.build
+index c208cccb88..da5fab9d80 100644
+--- a/subprojects/helper-to-tcg/meson.build
++++ b/subprojects/helper-to-tcg/meson.build
+@@ -53,6 +53,7 @@ sources = [
+     'src/TcgGenPass/TcgEmit.cpp',
+     'src/TcgGenPass/LinearizeBlocks.cpp',
+     'src/TcgGenPass/MapArguments.cpp',
++    'src/TcgGenPass/MapConstantExpressions.cpp',
+ ]
+ 
+ clang = bindir / 'clang'
+diff --git a/subprojects/helper-to-tcg/src/TcgGenPass/MapConstantExpressions.cpp b/subprojects/helper-to-tcg/src/TcgGenPass/MapConstantExpressions.cpp
 new file mode 100644
-index 0000000000..3a5d58e61e
+index 0000000000..4b430a926b
 --- /dev/null
-+++ b/subprojects/helper-to-tcg/include/TcgType.hpp
-@@ -0,0 +1,301 @@
++++ b/subprojects/helper-to-tcg/src/TcgGenPass/MapConstantExpressions.cpp
+@@ -0,0 +1,352 @@
 +//
 +//  Copyright(c) 2026 rev.ng Labs Srl. All Rights Reserved.
 +//
@@ -121,290 +129,391 @@ index 0000000000..3a5d58e61e
 +//  along with this program; if not, see <http://www.gnu.org/licenses/>.
 +//
 +
-+#pragma once
++#include "ValueMapping.hpp"
 +
 +#include "Error.hpp"
-+#include "LlvmCompat.hpp"
++#include "MapDebugInfoAnalysis.hpp"
++#include "MapTcgGlobalAnalysis.hpp"
++#include "PseudoInst.hpp"
++#include "TcgEmit.hpp"
++#include "TcgType.hpp"
 +
-+#include <llvm/ADT/ArrayRef.h>
-+#include <llvm/ADT/StringRef.h>
++#include <llvm/IR/BasicBlock.h>
++#include <llvm/IR/Constants.h>
 +#include <llvm/IR/DerivedTypes.h>
-+#include <llvm/Support/raw_ostream.h>
++#include <llvm/IR/Function.h>
++#include <llvm/IR/Instructions.h>
++#include <llvm/IR/Module.h>
 +
-+#include <assert.h>
-+#include <stdint.h>
-+#include <utility> // std::pair
++using namespace llvm;
 +
-+// Data representing allowed vector and value sizes.
++//
++// Functions for mapping an LLVM Value to a TcgV
++//
 +
-+// Sizes corresponding to a TCGv_i* register.
-+enum AllowedTcgSize : uint8_t {
-+    T32 = 32,
-+    T64 = 64,
-+    T128 = 128,
-+};
-+
-+// Sizes corresponding of allowed LLVM values, operations smaller than
-+// `AllowedTcgSize` act on these sizes.
-+enum AllowedLlvmSize : uint8_t {
-+    I1 = 1,
-+    I8 = 8,
-+    I16 = 16,
-+    I32 = 32,
-+    I64 = 64,
-+};
-+
-+// Despite limiting sizes to an enum, when assigned from runtime values they may
-+// still differ.
-+inline bool verifyLlvmSize(AllowedLlvmSize S) {
-+    switch (S) {
-+    case I1:
-+    case I8:
-+    case I16:
-+    case I32:
-+    case I64:
-+        return true;
-+    default:
-+        return false;
-+    };
++// Prints a C representation of a ConstantInt
++static void printConstantInt(raw_ostream &OS, const ConstantInt *C) {
++    SmallString<20> ResultStr;
++    auto *Int = cast<ConstantInt>(C);
++    const APInt Value = Int->getUniqueInteger();
++    const unsigned BitWidth = Int->getBitWidth();
++    if (BitWidth == 1) {
++        // Emit i1 as bool.
++        OS << ((Value.getBoolValue()) ? "true" : "false");
++    } else if (BitWidth == 8 or BitWidth == 16) {
++        // Emit i8 and i16 as unsigned constants to avoid accidental sign
++        // extensions due to C integer promotion rules.
++        Value.toString(ResultStr, 10, false);
++        OS << ResultStr;
++    } else if (BitWidth == 64 and !Int->isNegative() and Int->uge(0xefff)) {
++        // Emit non-negative i64 (minimum value is a heuristic) as hex-formatted
++        // integers, these often occur in vector expressions and are easier to
++        // read.
++        Value.toString(ResultStr, 16, false, true);
++        OS << ResultStr;
++    } else {
++        // Emit i32 and i64 as signed integers.
++        const char *SuffixStr = "";
++        if (Value.ugt(UINT32_MAX) or C->getBitWidth() == 64) {
++            SuffixStr = (Int->isZero() or Int->isNegative()) ? "ll" : "ull";
++        }
++        bool IsMax =
++            (Int->isNegative()) ? Value.isMaxSignedValue() : Value.isMaxValue();
++        bool IsMin = Int->isNegative() and Value.isMinSignedValue();
++        unsigned Bitwidth = Value.getBitWidth();
++        if (IsMax) {
++            OS << "INT" << Bitwidth << "_MAX";
++        } else if (IsMin) {
++            OS << "INT" << Bitwidth << "_MIN";
++        } else {
++            Value.toString(ResultStr, 10, Value.isNegative(), true);
++            OS << ResultStr << SuffixStr;
++        }
++    }
 +}
 +
-+// Size of an integer value, combining a TCG and LLVM size.
-+struct ValueSize {
-+    AllowedTcgSize TcgBitWidth;
-+    AllowedLlvmSize LlvmBitWidth;
-+
-+    static llvm::Expected<ValueSize> fromBitWidth(size_t BitWidth) {
-+        ValueSize Ret;
-+        if (BitWidth <= 32) {
-+            Ret.TcgBitWidth = T32;
-+        } else if (BitWidth <= 64) {
-+            Ret.TcgBitWidth = T64;
-+        } else {
-+            Ret.TcgBitWidth = T128;
-+        }
-+        Ret.LlvmBitWidth = (AllowedLlvmSize)BitWidth;
-+        // There's no runtime sanity checks that an enum is not just any integer
-+        // value, so verify manually.
-+        if (verifyLlvmSize(Ret.LlvmBitWidth)) {
-+            return Ret;
-+        } else {
-+            return mkError("Invalid bit width");
-+        }
++static Expected<TcgV> mapIntegerConstant(StringBuilder &SB,
++                                         TempAllocationData &TAD,
++                                         const ConstantInt *V) {
++    auto Size = ValueSize::fromLlvmType(cast<IntegerType>(V->getType()));
++    if (!Size) {
++        return Size.takeError();
 +    }
-+
-+    static llvm::Expected<ValueSize> fromLlvmType(const llvm::IntegerType *Ty) {
-+        return fromBitWidth(Ty->getBitWidth());
++    auto Tcg = TcgV::makeTemp(*Size, IrImmediate);
++    StringStream SS(SB);
++    // Negative literals are of type `int`, cast to zero-extend narrow ones.
++    const int BitWidth = Tcg.llvmBitWidth();
++    if ((BitWidth == 8 or BitWidth == 16) and V->isNegative()) {
++        SS << "(uint" << BitWidth << "_t) ";
 +    }
-+};
-+
-+struct VectorSize {
-+    uint8_t ElementCount;
-+    AllowedLlvmSize ElementBitWidth;
-+
-+    size_t bytes() const { return (ElementCount * ElementBitWidth) / 8; }
-+
-+    static llvm::Expected<VectorSize> fromLlvmType(llvm::VectorType *Ty) {
-+        auto *IntTy = llvm::dyn_cast<llvm::IntegerType>(Ty->getElementType());
-+        if (!IntTy) {
-+            return mkError(
-+                "Vectors of non-integer element type not supported!\n");
-+        }
-+        VectorSize Ret{
-+            (uint8_t)compat::getVectorElementCount(Ty),
-+            (AllowedLlvmSize)IntTy->getBitWidth(),
-+        };
-+        // There's no runtime sanity checks that an enum is not just any integer
-+        // value, so verify manually.
-+        if (verifyLlvmSize(Ret.ElementBitWidth)) {
-+            return Ret;
-+        } else {
-+            return mkError("Invalid bit width");
-+        }
-+    }
-+};
-+
-+union TcgSize {
-+    VectorSize Vec;
-+    ValueSize Val;
-+};
-+
-+// clang-format off
-+enum TcgKind : uint8_t {
-+    IrInvalid     = 0,
-+    IrValue       = 1 << 0, // TCG register value (TCGv_i*)
-+    IrImmediate   = 1 << 1, // Immediate argument to TCG operation ([u]int*_t)
-+    IrPtr         = 1 << 2, // TCG host pointer (TCGv_ptr)
-+    IrPtrToVector = 1 << 3, // Target "gvec" vector (intptr_t)
-+    IrLabel       = 1 << 4, // TCG label (TCGv_label)
-+};
-+// clang-format on
-+
-+// clang-format off
-+enum TcgFlag : uint8_t {
-+    // This `TcgV` represents an inline C expression in `Name` that can be
-+    // printed upon each use without needing to be defined.  Extends
-+    // `IrImmediate`-style semantics to the other kinds.
-+    ConstantExpression = 1 << 0,
-+    // This `TcgV` is mapped to an argument in the function being translated,
-+    // take extra care not to clobber.
-+    MappedToArgument   = 1 << 1,
-+};
-+// clang-format on
-+
-+// Describes a single value to be output in TCG, discriminated by `TcgKind`.
-+//
-+// This data is designed to be copied around and each value is identified via a
-+// unique `Id`, as a result the "same" `TcgV` can take on e.g. different sizes
-+// at different points in function, which allows one TCG variable to represent
-+// multiple smaller "logical" LLVM sizes.
-+//
-+// TODO:
-+//
-+//  * Vectors `IrPtrToVector` are currently split in two, they have a `TcgV`
-+//    which represents a pointer to the base of the vector, along with an offset
-+//    in `VectorOffset`.  This is very ad-hoc and not too nice to work with.
-+//
-+//  * `TcgV`s are designed to be copied around and therefore need to remain
-+//    small.  On LLVM 18 for Hexagon roughly ~1.5% out of the 23k `TcgV`s use
-+//    `VectorOffset`.  Storing it out-of-line makes sense and removes 16-bytes
-+//    in size.  `Name` on the other hand is used for ~60% of `TcgV` half of
-+//    those uses are to represent an integer literal.
-+//
-+struct TcgV {
-+    uint16_t Id = 0;
-+    TcgKind Kind = IrInvalid;
-+    TcgSize Size;
-+    uint8_t Flags = 0;
-+    // When `Kind == PtrToVector`, an inline offset expression is kept in
-+    // `VectorOffset`.
-+    llvm::StringRef VectorOffset;
-+    // `Name` holds A C expression that can be printed when refrerring to this
-+    // value, can be a variable name copied from debug info, an integer literal,
-+    // a ternary expression, etc.
-+    llvm::StringRef Name;
-+
-+    // Static id used to identify `TcgV`s
-+    inline static uint16_t IdCounter = 0;
-+    static void resetId() { IdCounter = 0; }
-+    static uint16_t getId() { return IdCounter++; }
-+
-+    // Helper functions for accessing size fields.
-+    ValueSize intSize() const {
-+        assert(Kind == IrImmediate or Kind == IrValue);
-+        return Size.Val;
-+    }
-+
-+    VectorSize vecSize() const {
-+        assert(Kind == IrPtrToVector);
-+        return Size.Vec;
-+    }
-+
-+    bool isSet(TcgFlag F) const { return (Flags & F) != 0; }
-+
-+    // `IrImmediate` and `ConstantExpression`s can be emitted as is, everything
-+    // else needs to be defined first these are "temporaries".
-+    bool isTemp() const {
-+        return Kind != IrImmediate and !isSet(ConstantExpression);
-+    }
-+
-+    // Return as `int` to reduce casts when printing and to ease comparisons.
-+    int tcgBitWidth() const { return intSize().TcgBitWidth; }
-+    int llvmBitWidth() const { return intSize().LlvmBitWidth; }
-+
-+    static TcgV makeVector(VectorSize Size) {
-+        return TcgV({}, {.Vec = Size}, IrPtrToVector);
-+    }
-+
-+    static TcgV makeImmediate(llvm::StringRef Name, ValueSize Size) {
-+        return TcgV(Name, {.Val = Size}, IrImmediate);
-+    }
-+
-+    static TcgV makeTemp(ValueSize Size, TcgKind Kind) {
-+        return TcgV({}, {.Val = Size}, Kind);
-+    }
-+
-+    static TcgV makeConstantExpression(llvm::StringRef Expression,
-+                                       ValueSize Size, TcgKind Kind) {
-+        TcgV Tcg(Expression, {.Val = Size}, Kind);
-+        Tcg.Flags |= ConstantExpression;
-+        return Tcg;
-+    }
-+
-+    static TcgV makeLabel() { return TcgV({}, {.Val = {T32, I32}}, IrLabel); }
-+
-+    TcgV() = default;
-+
-+    TcgV(llvm::StringRef Name, TcgSize Size, TcgKind Kind)
-+        : Id(getId()), Kind(Kind), Size(Size), Name(Name) {}
-+
-+    // Equality between two values it determined only by the assigned id,
-+    // consider a 16- to 8-bit truncation:
-+    //
-+    //   %1 = trunc i8, i16 %0,
-+    //
-+    // which after identity mapping becomes
-+    //
-+    //   %1 = call i8 @IdentityMap.i16.i8(i16 %0).
-+    //
-+    // Identity mapping will copy the `TcgV` assigned to `%0` to `%1`, but `%1`
-+    // will retain its `LlvmSize` needed to emit correctly sized operations down
-+    // the line.  Despite differing in `LlvmSize` both `%0` and `%1` will be
-+    // emitted as the same TCG value with type `TCGv_i32`.
-+    bool operator==(const TcgV &Other) const { return Other.Id == Id; }
-+    bool operator!=(const TcgV &Other) const { return !operator==(Other); }
-+
-+    // Print out struct fields, useful for debugging.
-+    void dump(llvm::raw_ostream &Out) const {
-+        Out << "TcgV " << Id;
-+        if (!Name.empty()) {
-+            Out << " (" << Name << ")";
-+        }
-+        Out << ":\n";
-+        Out << "  Kind: ";
-+        switch (Kind) {
-+        case IrInvalid:
-+            Out << "IrInvalid\n";
-+            break;
-+        case IrValue:
-+            Out << "IrValue\n";
-+            break;
-+        case IrImmediate:
-+            Out << "IrImmediate\n";
-+            break;
-+        case IrPtr:
-+            Out << "IrPtr\n";
-+            break;
-+        case IrPtrToVector:
-+            Out << "IrPtrToVector\n";
-+            break;
-+        case IrLabel:
-+            Out << "IrLabel\n";
-+            break;
-+        }
-+        if (Kind == IrPtrToVector) {
-+            Out << "  VectorElementCount: " << (int)Size.Vec.ElementCount
-+                << "\n";
-+            Out << "  VectorElementBitWidth: " << (int)Size.Vec.ElementBitWidth
-+                << "\n";
-+        } else {
-+            Out << "  TcgSize: " << (int)Size.Val.TcgBitWidth << "\n";
-+            Out << "  LlvmSize: " << (int)Size.Val.LlvmBitWidth << "\n";
-+        }
-+        Out << "  Flags: " << llvm::format_hex(Flags, 4) << "\n";
-+    }
-+};
-+
-+// Helper function for verifying that a set of `TcgV` are of acceptable types,
-+// use with flags like
-+//
-+//   assertKinds({{Dst, IrPtr}, {Src, IrValue | IrImmediate}))
-+//
-+inline void assertKinds(llvm::ArrayRef<std::pair<const TcgV, uint8_t>> Pairs) {
-+    for (auto &[Tcg, Flag] : Pairs) {
-+        assert(Tcg.Kind & Flag);
-+    }
++    printConstantInt(SS, V);
++    Tcg.Name = SS.ref();
++    return TAD.map(V, Tcg);
 +}
++
++static Expected<TcgV> mapVectorConstant(StringBuilder &SB,
++                                        TempAllocationData &TAD, const Value *V,
++                                        VectorType *VecTy) {
++    auto *Const = dyn_cast<Constant>(V);
++    if (!Const) {
++        return mkError("Non-constant vector");
++    }
++
++    auto Size = VectorSize::fromLlvmType(VecTy);
++    if (!Size) {
++        return Size.takeError();
++    }
++    auto Tcg = TcgV::makeVector(*Size);
++
++    // At this point, splatted vectors should have been converted to calls to
++    // @VecSplat, to more closely match TCG and benefit from future variable
++    // assignments.
++    assert(!Const->getSplatValue());
++
++    // Map constant elements of vector where elements differ
++    //   <32 x i32> <i32 1, i32 2, ..., i32 16>
++    StringStream SS(SB);
++    SS << "{";
++    for (unsigned I = 0; I < Size->ElementCount; ++I) {
++        ConstantInt *C = cast<ConstantInt>(Const->getAggregateElement(I));
++        printConstantInt(SS, C);
++        if (I + 1 < Size->ElementCount) {
++            SS << ", ";
++        }
++    }
++    SS << "}";
++    Tcg.Name = SS.ref();
++    Tcg.Flags |= ConstantExpression;
++
++    return TAD.map(V, Tcg);
++}
++
++// Given a LLVM value, assigns a TcgV by type (integer, pointer, vector).  If
++// the given value has already been mapped to a TcgV, return it.
++static Expected<TcgV> mapConstant(StringBuilder &SB, TempAllocationData &TAD,
++                                  const Value *V) {
++    // Return previously mapped value
++    auto It = TAD.Map.find(V);
++    if (It != TAD.Map.end()) {
++        return It->second;
++    }
++
++    Type *Ty = V->getType();
++    if (auto *ConstInt = dyn_cast<ConstantInt>(V)) {
++        return mapIntegerConstant(SB, TAD, ConstInt);
++    } else if (isa<VectorType>(Ty)) {
++        return mapVectorConstant(SB, TAD, V, cast<VectorType>(Ty));
++    }
++
++    return mkError("Unable to map value ", V);
++}
++
++// Iterate forward over the linearized blocks `Blocks` and propagate/construct
++// constant expressions of instructions known at translation time.
++Error propagateConstantExpressions(const LinearBlocks &Blocks,
++                                   const AnnotationMapTy &AnnotationMap,
++                                   const DebugInfoMapTy &DebugInfo,
++                                   const TcgGlobalMapTy &TcgGlobals,
++                                   TempAllocationData &TAD, CEmitter &CE) {
++    SmallVector<Value *, 16> Worklist;
++    for (BasicBlock *BB : Blocks) {
++        for (Instruction &I : *BB) {
++            // `switch` needs some special attention, with LLVM 22 case values
++            // are no longer stored as operands, so the operand mapping below
++            // fails.
++            if (auto *Switch = dyn_cast<SwitchInst>(&I)) {
++                for (auto &Case : Switch->cases()) {
++                    Expected<TcgV> T =
++                        mapConstant(CE.strings(), TAD, Case.getCaseValue());
++                    // Try and map all operands irregardless of earlier
++                    // failures.
++                    (void)T;
++                }
++                continue;
++            }
++
++            // Skip all instructions for which all operands have not been
++            // mapped, at this point we're only mapping constant expressions, so
++            // this is equivalent to all operands being constant expressions.
++            bool SkipInstruction = false;
++            SmallVector<TcgV, 4> Ops;
++            for (Value *V : getOperands(&I)) {
++                // Try and map `V` as a constant, or return previously mapped
++                // value. At this point any previously mapped value must be an
++                // argument to the function.
++                Expected<TcgV> T = mapConstant(CE.strings(), TAD, V);
++                if (!T or T->Kind == IrValue or T->Kind == IrPtr) {
++                    // Do not break out here, we still need to map all operands,
++                    // consider
++                    //
++                    //   call @func(i32 %nonconst, i32 0).
++                    SkipInstruction = true;
++                    continue;
++                }
++                Ops.push_back(*T);
++            }
++            if (SkipInstruction) {
++                continue;
++            }
++
++            switch (I.getOpcode()) {
++            case Instruction::SExt:
++            case Instruction::ZExt: {
++                auto *IntTy = dyn_cast<IntegerType>(I.getType());
++                if (!IntTy) {
++                    continue;
++                }
++                auto Size = ValueSize::fromLlvmType(IntTy);
++                if (!Size) {
++                    return Size.takeError();
++                }
++                Signedness S =
++                    (I.getOpcode() == Instruction::SExt) ? Signed : Unsigned;
++                TAD.Map[&I] = CE.extend(S, Ops[0], *Size);
++            } break;
++            case Instruction::Trunc: {
++                auto Trunc = cast<TruncInst>(&I);
++                auto *IntTy = dyn_cast<IntegerType>(Trunc->getDestTy());
++                if (!IntTy) {
++                    continue;
++                }
++                auto Size = ValueSize::fromLlvmType(IntTy);
++                if (!Size) {
++                    return Size.takeError();
++                }
++                TAD.Map[&I] = CE.trunc(Ops[0], *Size);
++            } break;
++            case Instruction::Add:
++            case Instruction::And:
++            case Instruction::AShr:
++            case Instruction::LShr:
++            case Instruction::Mul:
++            case Instruction::UDiv:
++            case Instruction::SDiv:
++            case Instruction::Or:
++            case Instruction::Shl:
++            case Instruction::Sub:
++            case Instruction::Xor: {
++                auto Bin = cast<BinaryOperator>(&I);
++                if (!isa<IntegerType>(Bin->getType())) {
++                    continue;
++                }
++                assert(Ops[0].Kind == Ops[1].Kind);
++                TAD.Map[&I] = CE.binop(Bin->getOpcode(), Ops[0], Ops[1]);
++            } break;
++            case Instruction::ICmp: {
++                auto *ICmp = cast<ICmpInst>(&I);
++                assert(Ops[0].Kind == Ops[1].Kind);
++                TAD.Map[&I] = CE.compare(ICmp->getPredicate(), Ops[0], Ops[1]);
++            } break;
++            case Instruction::Call: {
++                auto *Call = cast<CallInst>(&I);
++
++                // Rule out calls which are marked as returning integer
++                // immediates first, then handle specific pseudo instructions.
++
++                Type *RetTy = Call->getType();
++
++                if (auto IntTy = dyn_cast<IntegerType>(RetTy)) {
++                    auto It = AnnotationMap.find(Call->getCalledFunction());
++                    if (It != AnnotationMap.end() and
++                        It->second.isSet(
++                            FunctionAnnotation::ReturnsImmediate)) {
++                        auto Size = ValueSize::fromLlvmType(IntTy);
++                        if (!Size) {
++                            return Size.takeError();
++                        }
++                        auto Tcg = TcgV::makeTemp(*Size, IrImmediate);
++                        Tcg.Name = DebugInfo.getVarName(Call);
++                        Tcg.Kind = IrImmediate;
++                        TAD.Map[Call] = Tcg;
++                        continue;
++                    }
++                }
++
++                switch (PseudoInst::fromCall(Call)) {
++                case PseudoInst::IdentityMap: {
++                    TcgV Tcg = Ops[0];
++                    if (auto *IntTy = dyn_cast<IntegerType>(RetTy)) {
++                        auto Size = ValueSize::fromLlvmType(IntTy);
++                        if (!Size) {
++                            return Size.takeError();
++                        }
++                        assert(Tcg.Kind == IrImmediate);
++                        Tcg.Size.Val = *Size;
++                        TAD.Map[&I] = Tcg;
++                        continue;
++                    } else if (auto *VecTy = dyn_cast<VectorType>(RetTy)) {
++                        auto Size = VectorSize::fromLlvmType(VecTy);
++                        if (!Size) {
++                            return Size.takeError();
++                        }
++                        Tcg.Kind = IrPtrToVector;
++                        Tcg.Size.Vec = *Size;
++                    } else {
++                        abort();
++                    }
++                    Tcg.Flags |= ConstantExpression;
++                    TAD.Map[&I] = Tcg;
++                } break;
++                case PseudoInst::PtrAdd: {
++                    TAD.Map[&I] = CE.ptrAdd(Ops[0], Ops[1]);
++                } break;
++                case PseudoInst::Movcond: {
++                    auto LlvmPred = static_cast<ICmpInst::Predicate>(
++                        cast<ConstantInt>(Call->getOperand(0))->getZExtValue());
++                    const TcgV Cond = CE.compare(LlvmPred, Ops[1], Ops[2]);
++                    TAD.Map[&I] = CE.ternary(Cond, Ops[3], Ops[4]);
++                } break;
++                case PseudoInst::AccessGlobalArray: {
++                    const uint64_t TypeIndex =
++                        cast<ConstantInt>(Call->getArgOperand(0))
++                            ->getZExtValue();
++                    const uint64_t Offset =
++                        cast<ConstantInt>(Call->getArgOperand(1))
++                            ->getZExtValue();
++                    assert(TypeIndex < TcgGlobals.size());
++                    auto It = TcgGlobals[TypeIndex].find(Offset);
++                    assert(It != TcgGlobals[TypeIndex].end());
++                    if (Ops[2].Kind != IrImmediate) {
++                        return mkError(
++                            "Global array access with non-immediate index");
++                    }
++                    TAD.Map[&I] = CE.globalArrayAccess(It->second, Ops[2]);
++                } break;
++                case PseudoInst::AccessGlobalValue: {
++                    const uint64_t TypeIndex =
++                        cast<ConstantInt>(Call->getArgOperand(0))
++                            ->getZExtValue();
++                    const uint64_t Offset =
++                        cast<ConstantInt>(Call->getArgOperand(1))
++                            ->getZExtValue();
++                    assert(TypeIndex < TcgGlobals.size());
++                    auto It = TcgGlobals[TypeIndex].find(Offset);
++                    assert(It != TcgGlobals[TypeIndex].end());
++                    TAD.Map[&I] = CE.globalAccess(It->second);
++                } break;
++                default:
++                    continue;
++                }
++            } break;
++            default:
++                continue;
++            }
++        }
++    }
++    return Error::success();
++}
+diff --git a/subprojects/helper-to-tcg/src/TcgGenPass/TcgGenPass.cpp b/subprojects/helper-to-tcg/src/TcgGenPass/TcgGenPass.cpp
+index 5e397ce860..4ab71b8213 100644
+--- a/subprojects/helper-to-tcg/src/TcgGenPass/TcgGenPass.cpp
++++ b/subprojects/helper-to-tcg/src/TcgGenPass/TcgGenPass.cpp
+@@ -170,6 +170,14 @@ static Expected<TranslatedFunction> translateFunction(
+         if (auto Err = mapArguments(*F, Annotations, DebugInfo, TAD); Err) {
+             return Err;
+         }
++
++        // Make a forward pass over the IR, and propagate constant expressions
++        // forward, assigning them to values in `TempAllocationData`.
++        if (auto Err = propagateConstantExpressions(
++                Blocks, Annotations, DebugInfo, TcgGlobals, TAD, CE);
++            Err) {
++            return Err;
++        }
+     }
+ 
+     SmallVector<TcgV, 4> CArgs;
+diff --git a/subprojects/helper-to-tcg/src/TcgGenPass/ValueMapping.hpp b/subprojects/helper-to-tcg/src/TcgGenPass/ValueMapping.hpp
+index 25cf70f857..a2f5e91d8d 100644
+--- a/subprojects/helper-to-tcg/src/TcgGenPass/ValueMapping.hpp
++++ b/subprojects/helper-to-tcg/src/TcgGenPass/ValueMapping.hpp
+@@ -17,8 +17,11 @@
+ 
+ #pragma once
+ 
++#include "LinearizeBlocks.hpp"
+ #include "MapAnnotationAnalysis.hpp"
+ #include "MapDebugInfoAnalysis.hpp"
++#include "MapTcgGlobalAnalysis.hpp"
++#include "TcgEmit.hpp"
+ #include "TcgType.hpp"
+ 
+ #include <llvm/ADT/SmallSet.h>
+@@ -88,3 +91,14 @@ llvm::Error mapArguments(const llvm::Function &F,
+                          const AnnotationMapTy &AnnotationMap,
+                          const DebugInfoMapTy &DebugInfo,
+                          TempAllocationData &TAD);
++
++// Pass over linearized `Blocks`, mapping immediates and constant expressions to
++// `TcgV`.  Builds composite constant expressions as well, such as a ternary
++// operator on immediate arguments.
++//
++// Defined in MapConstantExpressions.cpp
++llvm::Error propagateConstantExpressions(const LinearBlocks &Blocks,
++                                         const AnnotationMapTy &AnnotationMap,
++                                         const DebugInfoMapTy &DebugInfo,
++                                         const TcgGlobalMapTy &TcgGlobals,
++                                         TempAllocationData &TAD, CEmitter &CE);
 -- 
 2.52.0
 
