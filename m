@@ -1,89 +1,104 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBA00606A682
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:42:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30D1B606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:46:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DjhVgkRy
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZOii6Z86
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiZLC-0003AW-Dh; Tue, 29 Dec 2026 10:42:22 -0500
+	id 1xiZPU-0005G1-GU; Tue, 29 Dec 2026 10:46:48 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <iush.wrk@gmail.com>)
- id 1xiZKx-00037k-8e
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:42:09 -0500
-Received: from mail-dy1-x132b.google.com ([2607:f8b0:4864:20::132b])
+ (Exim 4.90_1) (envelope-from <timpambor@gmail.com>)
+ id 1xiZPT-0005Fl-Ge
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:46:47 -0500
+Received: from mail-dy1-x1336.google.com ([2607:f8b0:4864:20::1336])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <iush.wrk@gmail.com>)
- id 1xiZKv-0001Cv-DX
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:42:06 -0500
-Received: by mail-dy1-x132b.google.com with SMTP id
- 5a478bee46e88-38ab8092b33so9771876eec.1
- for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 07:42:04 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <timpambor@gmail.com>)
+ id 1xiZPR-0001Ou-ON
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:46:47 -0500
+Received: by mail-dy1-x1336.google.com with SMTP id
+ 5a478bee46e88-33fb4680717so11975811eec.1
+ for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 07:46:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798559204; cv=none;
+ d=google.com; s=arc-20260327;
+ b=MLTbLSg5LRMUM+/OgAvzm6QFTY3WZzG8VSfitTCGni7fsojWywWA1rdbHOErEg7mWS
+ jFk3QsTkGDvo5WR0/2GYdHFClvfQssMPl7WtrgDbcWJCtjHyXRQkD2fK3DQMKvRCV9Z/
+ bdCw7mcebPpkcDQFY28SYXmJ05Yo+pS07p0iO+cbYMo55eQYY4fA95KenkakGMCnFQF9
+ Q3HkjuY1GTn5Hjg9x6mv45svy5fjXGNc+7ouwns9rBSavwoE5ff4rY08ffALlZnZsieW
+ UVNuXfacPbeJofb7Zhm6n80KImG6rQJSPIjXkqgRDCSZQqWF2KOpyJHWlpwQR4l5uwma
+ i32Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=zexDHzr5qQGhUZ5P52/Ull5UxRwB80fs/8YzLl6lJAU=;
+ fh=gHf00iq5vRadGsbsQpS52LPov5Bf6joNKbU/cys29Ko=;
+ b=OmBd7BA7eRozX9A+rLfckq1XaYCzO0iGmHhgdVWoNIIdlEPCM1CG1VLX5riip11tR0
+ q01vy+/XBqHbfo4CTFxu6dY8g6yVMMXCvKce5zaevnp3HSXaLIX1aO1KuGseb3FM6fMe
+ bsT5k8KF9XCLpXeOD2LJT696UCp20JCX60LeHn+7qcH5lxd0GEZEuI9iNzDfzD8B6rnz
+ EaqcXaRoFVGIZfvJ94JnVQHjddJtiSTjsLPVC346CPI0v207Vdpjcy6LGEdPo4gzG/PL
+ Ymm4IANoWCFoUx6nVO2qQGgmWhUpfvfgA0ukw6fe32lhPArpVa4qwp6yNUuuyMAkGm2j
+ OpeQ==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798558923; x=1799163723; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=kERW9p3woSMZZDnIcthTVQgSSPl6x+li+rDfu6GgPI8=;
- b=DjhVgkRy0iyjMM0XEPZA8q3XgR6pQj0qog2Mtf40JlZ673xEMIHxGMroOilKN9OAU7
- QlJ6cotgV9XGRlE58rMreYJbmSfwteXZPJmTb+HVZm9qTXPmCEOliiN5C7uys5NaTMH/
- 1J0+OwlsLv7pMLG3TVchAi6tCGRIOSTzWU9F8KcCGRIYX3KO8ewkSIcnyaGKixiN0Z0o
- cuXAIvKU7pp9BHSpwmVaUqHr0NgYwywyHwFNO1v4FnzFmUdMALv2ZE9hoyYPpcpRZxtf
- stoV1wGLPBeFLzPVOQxMFikJP1gIuhEAePcmC5fbQuSMdjOKXyr1rBJ4vY3KxCQfU1GA
- flYQ==
+ d=gmail.com; s=20260707; t=1798559204; x=1799164004; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:to:subject:message-id:date
+ :from:in-reply-to:references:mime-version:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=zexDHzr5qQGhUZ5P52/Ull5UxRwB80fs/8YzLl6lJAU=;
+ b=ZOii6Z86HkR5mCNs5QHYJNKzHc+ayv+Wtbq7V/0GFkWnHkIUbnEpQ4ROsyMVG7MUhT
+ Sg5xaLV51YupDJxW8SSSbXAhuonSlSv8ifoghIqK8DKrSI8JZm1acoPpWQ2K0/bWmeaW
+ TXgsBPgcpoX7Ln5RGgHTycaToOzprqFMqsHqp7sBGKl0Q1lmGuuljlkrLGEfKe7RL8ky
+ vlDp8wfMLitLdSaoeFYeqQIVGMe59CMUfLdQQO63t8CJg+AN3tOWvvs9HAByxPVHqZjZ
+ AckiFVbLwl4t6bF9u9kfOrmJ1Y6Rphw8PqoRijfRXm4fuyEi8mvlDdFpH6eMY4CQC9DI
+ 6vTQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798558923; x=1799163723;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=kERW9p3woSMZZDnIcthTVQgSSPl6x+li+rDfu6GgPI8=;
- b=0J49MWwp55znRNWB1npDuapbHIRJEnkPVKj+AQSXkYXcgTZt0oJ9cZxVqnB1onT2w9
- cPIwtExi1Gp4/Bh61S5WpFXyOECCZC00eZ3LQ+cZuYXZ1ELvy9Z5HJzrjBpIvYLDrCdL
- LYoDTXsCHFDxmZ6l2e5jGeYn2XGaiaKGfPPbEe3i9elhDtcifFKam6Qm7bcGsiUAS9/Y
- bSaDkyArMes8JLqr1GiehUNKrgLGZrggfAVzThYMmPf0yUeicHiqQa2xhNbEvyEzZzB8
- +TsUPk67BPdFvFJI/R32L2JZK2P/E4tA9dxxXWI0OAm1WWqRsnstlXOXfn8DF2Ka8bj8
- 0Vzg==
-X-Gm-Message-State: AB4q+uE4ekoOCL2s2FfN2a3HvuKVkgH1nhUulaJ7F7No+76aq/ioBL7N
- RxqjdoqoKzg4G9g17kQH6WX0gysbU5FnG4Vx8DlQF6i/z3fX3A2MYCDy
-X-Gm-Gg: AZFdTZdJls/TmIMdtAD7gA6UtOrxE/S1p+wA3QNBvEZqv62cOrsGubw5txZlbLcG4WC
- JjR9yFFXSKxHk+0WLkE8ULnazLmdsUqxvsbtko5m4BhQBp8vWKqtYjVXRyG7tDi0XZy8LnDZnrT
- 4QP0uwVLIycnve+H24q/5fVgA7zf1SuwuY7nJz0OoudtBtSiZDFTjdKfTTHJhJgN8ufl5EOhmY2
- G6yvCIfWCF64fK13sH2Pdxg9VY5a+8qf34LkKNYsNpbSWnkmgCw1/H7xU6aQMhkDfr1at99r36a
- yDBbXLfl0azj8Y17ZOyB8pCBkVEof0xNaDlFCQ+h5zriiUN065I09fj7a9X89+evsMS1jlCLAu3
- e4L45+EXrcSFZrK/RaY/RxbVw6VrieQ1WfOtBJJTPrJ0C6Jb7wFx+e+d9CO3FX2BDXYqUE6s7NI
- 6dch0PFk8EhtkQBgOdrntZHTifMXeuvMyl6WufKRQQrCbRvPeChkzdElM3G0r5zVHSYpFqpeAZL
- NUtITb9qzyJc4EGsBdkbZXADsFqgYe2+Kur146ek48lNlw/YF6nloINY/VHXHonkcRLsSU3l+Uc
- Bg6LPvik37Hxm4NwxZTjT8t9QEYPwVQWx25h4XZutUqU4Msk9RQ4lww7w10L01tavj/Ks9ptOkY
- Via4jui/0outOvo2t1b/eGpiHLzAt6GIEbhYWs+UsNTOLM2vh844QryVeZrvi7hjkgn3srQ==
-X-Received: by 2002:a05:7300:2149:b0:386:b070:6f1c with SMTP id
- 5a478bee46e88-38b278e4026mr37997341eec.21.1798558923414; 
- Tue, 29 Dec 2026 07:42:03 -0800 (PST)
-Received: from t14.dsi.edu.net ([106.51.251.74])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38adaa0ad4fsm78479683eec.15.2026.12.29.07.41.59
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 07:42:02 -0800 (PST)
-From: ahhyoushh <iush.wrk@gmail.com>
-To: alex.bennee@linaro.org
-Cc: qemu-devel@nongnu.org, mjt@tls.msk.ru, takano32@gmail.com, deller@gmx.de,
- pbonzini@redhat.com, marcandre.lureau@redhat.com, berrange@redhat.com,
- pierrick.bouvier@oss.qualcomm.com
-Subject: Re: [RFC PATCH] tests/tcg: restore sparc64-linux-user tests
-Date: Tue, 29 Dec 2026 21:10:11 +0530
-Message-ID: <20261229154011.1241016-1-iush.wrk@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261229144328.3024415-1-alex.bennee@linaro.org>
-References: <20261229144328.3024415-1-alex.bennee@linaro.org>
+ d=1e100.net; s=20260707; t=1798559204; x=1799164004;
+ h=content-transfer-encoding:content-type:to:subject:message-id:date
+ :from:in-reply-to:references:mime-version:x-gm-gg:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=zexDHzr5qQGhUZ5P52/Ull5UxRwB80fs/8YzLl6lJAU=;
+ b=Txqs6iEHwzgVOzsZ8a4hZqeDrBHpAdTwDSEDmmwL+1IbM6Af1OILN8cuk0ixx4S07g
+ 5EKbSl9RGhcfn2Cmej3JtTAtHUyzA3ML2tzO1RKiwM+j7X0R/Uf/IotbziPEjqJv7hfa
+ kJz9bUentzm1V8lWck3sqqAzxEmgwGxbVgOzYG11zn6M4KsIpOqYDzUYBI+N6Rvu6B9S
+ NfTosXNFUvuDYGb1UrvsHvyQn7rizCuN1Pdm2hDwAjfADulULzsTxComd7fp8UTe7iQ6
+ 6uqkNbhtT/aKwJJJMmb9IhyyosyuduKA4O+sJwsY2p3/Vj1ojJ+N2FY39xgBulCxR5bk
+ toUw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErF+hJsNNCbuPpYuiT9u2As/22ir0NVSLGx09Q4qXIRdFycEn8cLrPI20ehEM3kdKBPHJt9LAsemjqi1@nongnu.org
+X-Gm-Message-State: AB4q+uFAOYlJs8rI+bzMown2DXk0AxYt64IsB06g/iq6beamce3ELuIM
+ hr7MQbaf2EHk3K6XWLVQyWWFg7yplGrx9VTzVA/Y+X+ZJWTskkC9JnLmycL5ma/yxhHqCSIzDlQ
+ lWNZP1kJTQAHdnzkm44zMGmFEt19bOyo=
+X-Gm-Gg: AZFdTZcxycWjBO17FqtfRHY0P5psM9ofMnqc7KcBQ60jjIp8friIc0w5P93MDbncGom
+ BOldco8TPLmQdd/AchQMUR7aWrtxaNmT21Rn/J0G8q+EaXOOA56eqD09trMfC8g6FTEHyQsZYWM
+ EIhXGZnoynLKKvc1AFaLz8wdJrXQNZQTVZEiiS7CMwXn7lKnDBRwF/Asd/nN+2qWjw4uy+PQFin
+ Nmvu52w/7z3hlNYn6D58eOmAHHRbN+oZOXNwyqjsnmVTl/Vpgo7WBX2tmEUIliBjNaV1CAYujSj
+ 5InzWWEsZd4QS4+kRIFf8ahz6e2PvfsrWiR+j3kGMIn4Ew/sAQF4rgC2y58T0m9Q+czLutYAp0J
+ QRt35Ju/5D9u7AkixIcJ5ftenz4Zii/zOSfewk/eTulljXCcxIJXgci/CcQWnhJCHS5FrJ0z4Yd
+ yUG3CIdQbhFdxh+gnu
+X-Received: by 2002:a05:7300:d70b:b0:38a:9f0f:35df with SMTP id
+ 5a478bee46e88-38b27aebe58mr34154465eec.28.1798559203795; Tue, 29 Dec 2026
+ 07:46:43 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::132b;
- envelope-from=iush.wrk@gmail.com; helo=mail-dy1-x132b.google.com
+References: <20261229-qtest-accept-clear-timeout-v1-1-779678a3cc52@gmail.com>
+ <azPFHJ1NS2KINL30@tulp>
+In-Reply-To: <azPFHJ1NS2KINL30@tulp>
+From: Tim Pambor <timpambor@gmail.com>
+Date: Tue, 29 Dec 2026 16:46:32 +0100
+X-Gm-Features: Aa3M54piTArdmiiWL0090HqJniP9hVaG98HQ6dEg2xfq1WVZy7c1166goCRC5Ds
+Message-ID: <CAOX+r5_7p=ZWXg2=oGuSM3S4VdARjpr7PWEhKQbso-epdFCMKw@mail.gmail.com>
+Subject: Re: [PATCH] qtest: clear SO_RCVTIMEO on accepted sockets
+To: Roman Bogorodskiy <bogorodskiy@gmail.com>, Fabiano Rosas <farosas@suse.de>,
+ Laurent Vivier <lvivier@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+ Tim Pambor <timpambor@gmail.com>, qemu-devel@nongnu.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1336;
+ envelope-from=timpambor@gmail.com; helo=mail-dy1-x1336.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -102,21 +117,28 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Alex,
+On Tue, Dec 29, 2026 at 3:37=E2=80=AFPM Roman Bogorodskiy <bogorodskiy@gmai=
+l.com> wrote:
+>
+> Hi,
+>
+> I have a similar change in my series which fixes all the test suite on
+> FreeBSD [1]. Specifically, that is patch 04/10 of that series.
+>
+> 1: https://patchew.org/QEMU/20261223145742.35177-1-bogorodskiy@gmail.com/
+>
 
-Patch 2/2 of my FNADD/FNHADD series [1] adds the same SPARC64 cross-compiler options and Meson registration. The changes outside tests/tcg/sparc64/ are identical apart from the MAINTAINERS entry.
+Hi Roman,
 
-Could you take a look at how I’ve registered the FNADD and FNHADD tests in tests/tcg/sparc64/meson.build to avoid conflicts when merging?
+I had missed it. It works for me, thanks.
 
-[1] https://lore-kernel.gnuweeb.org/qemu-devel/20261224085907.3257824-3-iush.wrk@gmail.com/
-
-Thanks,
-Ayush
+Best regards,
+Tim
 
