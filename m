@@ -1,86 +1,87 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22E42606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 11:54:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87AAF606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 11:54:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=fVahst8H
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=c266Gqbd
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiVlo-00017s-Eg; Tue, 29 Dec 2026 06:53:36 -0500
+	id 1xiVm5-0001WT-6C; Tue, 29 Dec 2026 06:53:53 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xiVlm-00017X-9I
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 06:53:34 -0500
-Received: from mail-dl1-x1234.google.com ([2607:f8b0:4864:20::1234])
+ id 1xiVm2-0001VA-R7
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 06:53:50 -0500
+Received: from mail-dy1-x132d.google.com ([2607:f8b0:4864:20::132d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xiVlk-0003hl-7d
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 06:53:34 -0500
-Received: by mail-dl1-x1234.google.com with SMTP id
- a92af1059eb24-1b5ade5e0c1so9048745c88.1
- for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 03:53:31 -0800 (PST)
+ id 1xiVm1-0006DF-36
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 06:53:50 -0500
+Received: by mail-dy1-x132d.google.com with SMTP id
+ 5a478bee46e88-38af265f23cso13592537eec.1
+ for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 03:53:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1798545210; x=1799150010; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=1Fk6jBXRD+hZHRXeF+2eSyWHA1aT73WGpn7xOnMVlYA=;
- b=fVahst8HfGUgsyzwx63bllVYaZFwcvu4VyiQB3zS5Bq8pg4BEFcXQ+WB21MImHIRJB
- Tz9EukQxm6jry3L6i8PzQPPKosXdoUjuqV6vyQ4mte7upq5smL/q1ZSPz0Pessv7x4TN
- g4IEZVfmhQ7T+ZRvqC7b3i1sBPtd6MuuE79V0AdpxYYKOIX2QYmP3ayxfXpP8meW/lEo
- U7vrJ86ozL8iCsMKbskGTJV0R32Wq8J0VKepz5yVjEkmCNloqPlUR23XOxWrWQS8ibdi
- GyQNIETqPoNGcmc3qNRHtEoiXw1OhIMrUCqO9USZe8yBp7TDzZKq0fdfMeX+Uq62ymyD
- Giuw==
+ d=linaro.org; s=google; t=1798545227; x=1799150027; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=fsYiiZw6O5B+AFxMP5Dpu+QUyNy1fIeQHSrCa4UGljE=;
+ b=c266GqbdCj7EEVsPYIC0qGXw2nd4I/8gF2vMoJm7uedvfMEGLvtW4wDPE6AzRDX82z
+ mdByO33RCb3cIhYeRt2X8V9lSY/mWMBxeTyG7sqdHY6tUZc5niyTSshl/yp4N7O57hTB
+ pQb1zvZk6BCMX3//OduS97yBffqL0H11eUY0vSLiyKStmejWXQG5bcORP3B71Jyb3U9X
+ NGF5EhQ7+ILc6Oqs65th83bC/Je0eLbytzOS3QmHqHEoTQtAwd8HwiREBlVhRkL6p98a
+ PrFOCUrTRiam/Lo/Ds62lgGNUEhbVA22CSc4GYxYI4c4NlCx2UgeaFuKOY7viDYPPvLu
+ w+Ag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798545210; x=1799150010;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=1Fk6jBXRD+hZHRXeF+2eSyWHA1aT73WGpn7xOnMVlYA=;
- b=k4B9wJJaHWyL8M03bdFJO+WwkXHbVoE8pzgsy/SIzSpqSeQ15Wit7yfS6r7xcGkYT6
- LjEnXbHxLiI1zBgAqaXcJK3uHmgXUHSJTE46+AwRwtL2DWWuTkCljGILSJDinTh+ywyk
- 7rS49qwPB2mzf0X8UxUtbn3zrPp2qCmOkphpo4SOtmp28X8Rfuq6OUdiFJ/hua9PSfkQ
- 9+anqrWJl0bARDm8IP7L8Xq54jlW0Mka/A751s83t9Ko0zl4Bm15tuelwdnJ/Sj++Glv
- SMWNFw/lzzavis0eF7lPGJtCSDFU/0m3bXsConU8IVxrgNFeqNpP2GI1WBFnQm+3YIlv
- Rmeg==
-X-Gm-Message-State: AB4q+uE5iH6Bj84cFzJde/8H58Zm0dy9sA2P7PtgMPX+drgtWeEAjc0O
- CFiGZL2/+86ro2xNHxrnus3BcyJFPjcPAiLftMN2Q1qroycCeFBspDUm5YYuM/q+XM5Jpwmu5Tr
- itWGyPdM=
-X-Gm-Gg: AZFdTZf06K0FxpUZzZAFkEpICQeStKprLO/A1IzmgiAUpTPuPkTadQQrXh65ncf+Tji
- +2XbcYs6HbrDOsmuf4vg+o/v1RRqxeO7ceoBPj06BwyLAFptUgl7yPgeY0VcvoilgEx35MAYGQA
- ec46/iFEN1KegjFwMcyGZtD/cCL4PP1fFHfiGhFvtzGndRuaBYEaQPCr/2UHIeODmp5WSIYD2s0
- rDc5f7ZCnYLvv9tff/Xv3XJ9PbZThImgS/OurKJKQeZZZFlw3YfJAQb9WeovY9K+Y4pX7yXYdJy
- 5X0SwhkgFZrb2+ksQAFbsV5mj07wlXt9oGA0D92+Mq8+FFmqNqvbyUiNy+vDQ8UnCwx1Tuu4mAT
- tjqmplSnHiEMl8E+IVYG6RHLDX+bGq72YTC+V7vSKqElRqrn+q7YjLCjkwEXjCKYMrmiSAJ7mKs
- x0f+X7Tq+L2n/t3lf2SgmXpk89UFesXMLIzfHryfaWsRVHzXr5K/BdcEORJbl00FjpyuXznH8nT
- 2H9bE133uBUeGNJ1ZpNgIXZGk8BIeMLf3L7kslR/3twzADZFlrSOzUwYiXT7hrlqea3mJE17U6N
- 4x/+zcyUYF9knB8zGu/CEqWYpSHNjaxKOw2nyrY1Ro8gKl8Umj0zBHl8IS70duYUAJvcb5oMXQ=
- =
-X-Received: by 2002:a05:7301:1e90:b0:38d:3bb6:c2e9 with SMTP id
- 5a478bee46e88-38d3bb6c67dmr14085608eec.16.1798545210411; 
- Tue, 29 Dec 2026 03:53:30 -0800 (PST)
+ d=1e100.net; s=20260707; t=1798545227; x=1799150027;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=fsYiiZw6O5B+AFxMP5Dpu+QUyNy1fIeQHSrCa4UGljE=;
+ b=D9IVMuiZAzuWGTevakBdLlC+W4u8oQUmmSQ+iQ25j7/eK2aGM+Zplzv7jCh54hpE0d
+ IcmPXigBlnpPBW1WUkJYE+zE8+cIlAXM9p0SJBQ8fU5adNAc1CECBKZIAjUOB1BSh9hS
+ 3JbnBDtRt2Yg0UuxXQYCbq1ZDjpF8WG7qBIbt3wlxMbf5DoqJGZ9v8TAMK6po0hXq9b3
+ IwbkOBgnb5XpyB1QVtdDZLTQ2MDmMaPaqEKdTy+3cAiTaKTaY4Zkru7ZAt54vIzn6iGc
+ SUISstjk78qlXmbB+Ve5A0hncxD+M+Bj9ypcJOBAsje9mzPhDViFak0oQKL+5cmTeut0
+ 3f/g==
+X-Gm-Message-State: AB4q+uG69lAKeB9I7au+wX3WuecA/Sm1FtS6b4VYZYkzGWnO4Ai/GGeb
+ i3ePKSlSAo1u6VtFzPBE/SsPHwMJwSo32NCh/iEph0cgBH0J7UAQN2d/oYeFExmH8iIp4+kMXcn
+ 9YlBBwaE=
+X-Gm-Gg: AZFdTZfbeG1ZleeCXzoDHIj5vPJ0PbflKiSIx60RqsACN+du9b7co0p4oAVCizJ6A3D
+ yY1zpoR2d78REOOv2zPv2Gv5g9GRuSi4OMebcuCx/C858OjW6r5nxfYswfaeOcYQ7oV7OXyAwgH
+ vUsxp5pWvICym0f2QoiuhSKlnzdNrLxPlbD/tf5d0NRfa1+VQ2zKz9tHUsQRV9wdSr+EZmradBz
+ 6lFjyLNICtxrDgWlOo5FSfRlTkwMXOGGyUAE2a/YnvES6m7R8jxqCm3gWZSJuk50DyDFvLlIWjb
+ lG9WIfclZCPYYGueQxdmnmtiGthQFyGWQMiIWSnSAfEmqGxoLPhIlONKf5+Njg1Wpv+cqch9N64
+ HgsH5Cl7eFeYgyie7jHqLEMF1ZM36dyWecuWhuAD/5DUt6Phq0oBomjKnAsiYsr0PrRlJo8Ctfk
+ f9qnnr6wGjCkmubczUkIgGGVExp8Zyl9cJvW3hMWjnz5KZK1exW51IK3G646u1JjrAJpOtj0xni
+ /8IcI/U9DaI4wvz2MaX7VAUybEMNVAzLX2VZQ7I9C+boSwJbhPLqnqRuKDJgnWKOymgT8JMPUa8
+ fXEg6LgbP08EwC0wQNy97gF16omvcALNGX9v6yVmPZcHfRkpWsAk
+X-Received: by 2002:a05:7300:7256:b0:38a:44df:5d19 with SMTP id
+ 5a478bee46e88-38b277eaaa9mr30520358eec.19.1798545227334; 
+ Tue, 29 Dec 2026 03:53:47 -0800 (PST)
 Received: from stoup ([43.252.115.83]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38d38c24c0asm35541513eec.18.2026.12.29.03.53.28
+ 5a478bee46e88-38d38c24c0asm35541513eec.18.2026.12.29.03.53.45
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 03:53:30 -0800 (PST)
+ Tue, 29 Dec 2026 03:53:47 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
-Cc: WX Chen <wxchen0913@gmail.com>
-Subject: [PULL 04/36] tcg: introduce signed and unsigned vector-scalar min
- operations in gvec
-Date: Tue, 29 Dec 2026 22:52:41 +1100
-Message-ID: <20261229115314.2458236-6-richard.henderson@linaro.org>
+Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Brian Cain <brian.cain@oss.qualcomm.com>
+Subject: [PULL 11/36] target/hexagon: Use 64-bit TB flags
+Date: Tue, 29 Dec 2026 22:52:48 +1100
+Message-ID: <20261229115314.2458236-13-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261229115314.2458236-1-richard.henderson@linaro.org>
 References: <20261229115314.2458236-1-richard.henderson@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1234;
- envelope-from=richard.henderson@linaro.org; helo=mail-dl1-x1234.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::132d;
+ envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x132d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -106,191 +107,120 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: WX Chen <wxchen0913@gmail.com>
+From: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 
-Introduce signed and unsigned vector-scalar min operations in the
-common gvec layer.
+TranslationBlock::flags and TCGTBCPUState::flags are now
+64-bit, use matching types for the values derived from them.
 
-Other targets could reuse these operations for instructions with
-immediate operands, such as Arm SVE SMIN and UMIN or LoongArch LSX
-VMINI and LASX XVMINI. As in tcg_gen_gvec_addi(), a wrapper could
-pass tcg_constant_i64(imm) as the scalar operand.
-
-Signed-off-by: WX Chen <wxchen0913@gmail.com>
-Reviewed-by: Richard Henderson <richard.henderson@linaro.org>
+Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Reviewed-by: Brian Cain <brian.cain@oss.qualcomm.com>
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
-Message-ID: <20261225-feat-vmin-vmax-gvec-v1-2-55a147ed3dd2@gmail.com>
+Message-ID: <20261223103130.81198-6-philmd@mailo.com>
 ---
- accel/tcg/tcg-runtime.h          | 10 +++++
- include/tcg/tcg-op-gvec-common.h |  5 +++
- accel/tcg/tcg-runtime-gvec.c     | 24 +++++++++++
- tcg/tcg-op-gvec.c                | 74 ++++++++++++++++++++++++++++++++
- 4 files changed, 113 insertions(+)
+ target/hexagon/cpu.c       | 16 ++++++++--------
+ target/hexagon/translate.c | 16 ++++++++--------
+ 2 files changed, 16 insertions(+), 16 deletions(-)
 
-diff --git a/accel/tcg/tcg-runtime.h b/accel/tcg/tcg-runtime.h
-index 003c963bc7..f4e248eb70 100644
---- a/accel/tcg/tcg-runtime.h
-+++ b/accel/tcg/tcg-runtime.h
-@@ -176,6 +176,16 @@ DEF_HELPER_FLAGS_4(gvec_umax16, TCG_CALL_NO_RWG, void, ptr, ptr, ptr, i32)
- DEF_HELPER_FLAGS_4(gvec_umax32, TCG_CALL_NO_RWG, void, ptr, ptr, ptr, i32)
- DEF_HELPER_FLAGS_4(gvec_umax64, TCG_CALL_NO_RWG, void, ptr, ptr, ptr, i32)
- 
-+DEF_HELPER_FLAGS_4(gvec_smins8, TCG_CALL_NO_RWG, void, ptr, ptr, i64, i32)
-+DEF_HELPER_FLAGS_4(gvec_smins16, TCG_CALL_NO_RWG, void, ptr, ptr, i64, i32)
-+DEF_HELPER_FLAGS_4(gvec_smins32, TCG_CALL_NO_RWG, void, ptr, ptr, i64, i32)
-+DEF_HELPER_FLAGS_4(gvec_smins64, TCG_CALL_NO_RWG, void, ptr, ptr, i64, i32)
-+
-+DEF_HELPER_FLAGS_4(gvec_umins8, TCG_CALL_NO_RWG, void, ptr, ptr, i64, i32)
-+DEF_HELPER_FLAGS_4(gvec_umins16, TCG_CALL_NO_RWG, void, ptr, ptr, i64, i32)
-+DEF_HELPER_FLAGS_4(gvec_umins32, TCG_CALL_NO_RWG, void, ptr, ptr, i64, i32)
-+DEF_HELPER_FLAGS_4(gvec_umins64, TCG_CALL_NO_RWG, void, ptr, ptr, i64, i32)
-+
- DEF_HELPER_FLAGS_3(gvec_neg8, TCG_CALL_NO_RWG, void, ptr, ptr, i32)
- DEF_HELPER_FLAGS_3(gvec_neg16, TCG_CALL_NO_RWG, void, ptr, ptr, i32)
- DEF_HELPER_FLAGS_3(gvec_neg32, TCG_CALL_NO_RWG, void, ptr, ptr, i32)
-diff --git a/include/tcg/tcg-op-gvec-common.h b/include/tcg/tcg-op-gvec-common.h
-index 6d3c2bae57..901ad439eb 100644
---- a/include/tcg/tcg-op-gvec-common.h
-+++ b/include/tcg/tcg-op-gvec-common.h
-@@ -397,6 +397,11 @@ void tcg_gen_gvec_smax(unsigned vece, uint32_t dofs, uint32_t aofs,
- void tcg_gen_gvec_umax(unsigned vece, uint32_t dofs, uint32_t aofs,
-                        uint32_t bofs, uint32_t oprsz, uint32_t maxsz);
- 
-+void tcg_gen_gvec_smins(unsigned vece, uint32_t dofs, uint32_t aofs,
-+                        TCGv_i64 scalar, uint32_t oprsz, uint32_t maxsz);
-+void tcg_gen_gvec_umins(unsigned vece, uint32_t dofs, uint32_t aofs,
-+                        TCGv_i64 scalar, uint32_t oprsz, uint32_t maxsz);
-+
- void tcg_gen_gvec_and_var(unsigned vece, TCGv_ptr dbase, uint32_t dofs,
-                           TCGv_ptr abase, uint32_t aofs,
-                           TCGv_ptr bbase, uint32_t bofs,
-diff --git a/accel/tcg/tcg-runtime-gvec.c b/accel/tcg/tcg-runtime-gvec.c
-index 67a741e45e..3857707e7c 100644
---- a/accel/tcg/tcg-runtime-gvec.c
-+++ b/accel/tcg/tcg-runtime-gvec.c
-@@ -1543,6 +1543,30 @@ void HELPER(gvec_umax64)(void *d, void *a, void *b, uint32_t desc)
-     clear_high(d, oprsz, desc);
- }
- 
-+#define DO_MINMAXS(NAME, TYPE, OP)                                         \
-+void HELPER(NAME)(void *d, void *a, uint64_t b64, uint32_t desc)           \
-+{                                                                          \
-+    intptr_t oprsz = simd_oprsz(desc);                                     \
-+    TYPE b = b64;                                                          \
-+    for (intptr_t i = 0; i < oprsz; i += sizeof(TYPE)) {                   \
-+        TYPE val = *(TYPE *)(a + i);                                       \
-+        *(TYPE *)(d + i) = OP(val, b);                                     \
-+    }                                                                      \
-+    clear_high(d, oprsz, desc);                                            \
-+}
-+
-+DO_MINMAXS(gvec_smins8,  int8_t,   MIN)
-+DO_MINMAXS(gvec_smins16, int16_t,  MIN)
-+DO_MINMAXS(gvec_smins32, int32_t,  MIN)
-+DO_MINMAXS(gvec_smins64, int64_t,  MIN)
-+
-+DO_MINMAXS(gvec_umins8,  uint8_t,  MIN)
-+DO_MINMAXS(gvec_umins16, uint16_t, MIN)
-+DO_MINMAXS(gvec_umins32, uint32_t, MIN)
-+DO_MINMAXS(gvec_umins64, uint64_t, MIN)
-+
-+#undef DO_MINMAXS
-+
- void HELPER(gvec_bitsel)(void *d, void *a, void *b, void *c, uint32_t desc)
+diff --git a/target/hexagon/cpu.c b/target/hexagon/cpu.c
+index b3a43cd93e..3b0156b6c5 100644
+--- a/target/hexagon/cpu.c
++++ b/target/hexagon/cpu.c
+@@ -376,13 +376,13 @@ static TCGTBCPUState hexagon_get_tb_cpu_state(CPUState *cs)
  {
-     intptr_t oprsz = simd_oprsz(desc);
-diff --git a/tcg/tcg-op-gvec.c b/tcg/tcg-op-gvec.c
-index 51f92d1007..3a9c43c1b2 100644
---- a/tcg/tcg-op-gvec.c
-+++ b/tcg/tcg-op-gvec.c
-@@ -2527,6 +2527,43 @@ void tcg_gen_gvec_smin(unsigned vece, uint32_t dofs, uint32_t aofs,
-                           tcg_env, bofs, oprsz, maxsz);
+     CPUHexagonState *env = cpu_env(cs);
+     vaddr pc = env->gpr[HEX_REG_PC];
+-    uint32_t hex_flags = 0;
++    uint64_t hex_flags = 0;
+ #ifndef CONFIG_USER_ONLY
+     HexagonCPU *cpu;
+ #endif
+ 
+     if (pc == env->gpr[HEX_REG_SA0]) {
+-        hex_flags = FIELD_DP32(hex_flags, TB_FLAGS, IS_TIGHT_LOOP, 1);
++        hex_flags = FIELD_DP64(hex_flags, TB_FLAGS, IS_TIGHT_LOOP, 1);
+     }
+     if (pc & PCALIGN_MASK) {
+         env->cause_code = HEX_CAUSE_PC_NOT_ALIGNED;
+@@ -391,18 +391,18 @@ static TCGTBCPUState hexagon_get_tb_cpu_state(CPUState *cs)
+ 
+ #ifndef CONFIG_USER_ONLY
+     cpu = env_archcpu(env);
+-    hex_flags = FIELD_DP32(hex_flags, TB_FLAGS, MMU_INDEX,
++    hex_flags = FIELD_DP64(hex_flags, TB_FLAGS, MMU_INDEX,
+                            cpu_mmu_index(env_cpu(env), false));
+-    hex_flags = FIELD_DP32(hex_flags, TB_FLAGS, HVX_COPROC_ENABLED,
++    hex_flags = FIELD_DP64(hex_flags, TB_FLAGS, HVX_COPROC_ENABLED,
+                            cpu->hvx_ctx[0] &&
+                            GET_SSR_FIELD(SSR_XE, env->t_sreg[HEX_SREG_SSR]));
+-    hex_flags = FIELD_DP32(hex_flags, TB_FLAGS, CPU_MODE,
++    hex_flags = FIELD_DP64(hex_flags, TB_FLAGS, CPU_MODE,
+                            get_cpu_mode(env));
+     /* Single-step applies only to user and guest mode packets */
+-    hex_flags = FIELD_DP32(hex_flags, TB_FLAGS, SS_ACTIVE,
++    hex_flags = FIELD_DP64(hex_flags, TB_FLAGS, SS_ACTIVE,
+                            GET_SSR_FIELD(SSR_SS, env->t_sreg[HEX_SREG_SSR]) &&
+                            get_cpu_mode(env) != HEX_CPU_MODE_MONITOR);
+-    hex_flags = FIELD_DP32(hex_flags, TB_FLAGS, HMX_COPROC_ENABLED,
++    hex_flags = FIELD_DP64(hex_flags, TB_FLAGS, HMX_COPROC_ENABLED,
+                            cpu->hmx &&
+                            GET_SSR_FIELD(SSR_XE2, env->t_sreg[HEX_SREG_SSR]));
+     /* Like the MMU index, this runs per TB lookup: read SYSCFG unlocked. */
+@@ -411,7 +411,7 @@ static TCGTBCPUState hexagon_get_tb_cpu_state(CPUState *cs)
+                                hexagon_globalreg_read_syscfg_unlocked(
+                                    cpu->globalregs)));
+ #else
+-    hex_flags = FIELD_DP32(hex_flags, TB_FLAGS, MMU_INDEX, MMU_USER_IDX);
++    hex_flags = FIELD_DP64(hex_flags, TB_FLAGS, MMU_INDEX, MMU_USER_IDX);
+ #endif
+ 
+     return (TCGTBCPUState){ .pc = pc, .flags = hex_flags };
+diff --git a/target/hexagon/translate.c b/target/hexagon/translate.c
+index e288b769e2..df617befb3 100644
+--- a/target/hexagon/translate.c
++++ b/target/hexagon/translate.c
+@@ -1720,34 +1720,34 @@ static void hexagon_tr_init_disas_context(DisasContextBase *dcbase,
+ {
+     DisasContext *ctx = container_of(dcbase, DisasContext, base);
+     HexagonCPU *hex_cpu = env_archcpu(cpu_env(cs));
+-    uint32_t hex_flags = dcbase->tb->flags;
++    uint64_t hex_flags = dcbase->tb->flags;
+ 
+-    ctx->mem_idx = FIELD_EX32(hex_flags, TB_FLAGS, MMU_INDEX);
++    ctx->mem_idx = FIELD_EX64(hex_flags, TB_FLAGS, MMU_INDEX);
+ #ifndef CONFIG_USER_ONLY
+     ctx->hlx_coproc_enabled = hex_cpu->hlx != NULL &&
+                               hex_cpu->hlx->contexts_bitmap != 0;
+     ctx->hlx_check_emitted = false;
+ #endif
+     ctx->branch_cond = TCG_COND_NEVER;
+-    ctx->is_tight_loop = FIELD_EX32(hex_flags, TB_FLAGS, IS_TIGHT_LOOP);
++    ctx->is_tight_loop = FIELD_EX64(hex_flags, TB_FLAGS, IS_TIGHT_LOOP);
+     ctx->short_circuit = hex_cpu->cfg.short_circuit;
+     ctx->hex_def = HEXAGON_CPU_GET_CLASS(hex_cpu)->hex_def;
+     ctx->ieee_fp_extension = hex_cpu->cfg.ieee_fp_extension;
+ #ifndef CONFIG_USER_ONLY
+     ctx->hvx_coproc_enabled =
+-        FIELD_EX32(hex_flags, TB_FLAGS, HVX_COPROC_ENABLED);
++        FIELD_EX64(hex_flags, TB_FLAGS, HVX_COPROC_ENABLED);
+     ctx->hvx_check_emitted = false;
+-    ctx->pmu_enabled = FIELD_EX32(hex_flags, TB_FLAGS, PMU_ENABLED);
++    ctx->pmu_enabled = FIELD_EX64(hex_flags, TB_FLAGS, PMU_ENABLED);
+     memset(&ctx->pmu_pend, 0, sizeof(ctx->pmu_pend));
+-    ctx->cpu_mode = FIELD_EX32(hex_flags, TB_FLAGS, CPU_MODE);
+-    ctx->ss_active = FIELD_EX32(hex_flags, TB_FLAGS, SS_ACTIVE);
++    ctx->cpu_mode = FIELD_EX64(hex_flags, TB_FLAGS, CPU_MODE);
++    ctx->ss_active = FIELD_EX64(hex_flags, TB_FLAGS, SS_ACTIVE);
+     if (ctx->ss_active) {
+         /* Step one packet, and let endloop0 branch within the packet */
+         ctx->base.max_insns = 1;
+         ctx->is_tight_loop = false;
+     }
+     ctx->hmx_coproc_enabled =
+-        FIELD_EX32(hex_flags, TB_FLAGS, HMX_COPROC_ENABLED);
++        FIELD_EX64(hex_flags, TB_FLAGS, HMX_COPROC_ENABLED);
+     ctx->hmx_check_emitted = false;
+ #endif
  }
- 
-+void tcg_gen_gvec_smins(unsigned vece, uint32_t dofs, uint32_t aofs,
-+                        TCGv_i64 scalar, uint32_t oprsz, uint32_t maxsz)
-+{
-+    static const GVecGen2s op[4] = {
-+        {
-+            .fniv = tcg_gen_smin_vec,
-+            .fno = gen_helper_gvec_smins8,
-+            .opt_opc = vecop_list_smin,
-+            .vece = MO_8,
-+        },
-+        {
-+            .fniv = tcg_gen_smin_vec,
-+            .fno = gen_helper_gvec_smins16,
-+            .opt_opc = vecop_list_smin,
-+            .vece = MO_16,
-+        },
-+        {
-+            .fni4 = tcg_gen_smin_i32,
-+            .fniv = tcg_gen_smin_vec,
-+            .fno = gen_helper_gvec_smins32,
-+            .opt_opc = vecop_list_smin,
-+            .vece = MO_32,
-+        },
-+        {
-+            .fni8 = tcg_gen_smin_i64,
-+            .fniv = tcg_gen_smin_vec,
-+            .fno = gen_helper_gvec_smins64,
-+            .opt_opc = vecop_list_smin,
-+            .prefer_i64 = true,
-+            .vece = MO_64,
-+        },
-+    };
-+
-+    tcg_debug_assert(vece <= MO_64);
-+    tcg_gen_gvec_2s(dofs, aofs, oprsz, maxsz, scalar, &op[vece]);
-+}
-+
- static const TCGOpcode vecop_list_umin[] = { INDEX_op_umin_vec, 0 };
- 
- void tcg_gen_gvec_umin_var(unsigned vece, TCGv_ptr dbase, uint32_t dofs,
-@@ -2566,6 +2603,43 @@ void tcg_gen_gvec_umin(unsigned vece, uint32_t dofs, uint32_t aofs,
-                           tcg_env, bofs, oprsz, maxsz);
- }
- 
-+void tcg_gen_gvec_umins(unsigned vece, uint32_t dofs, uint32_t aofs,
-+                        TCGv_i64 scalar, uint32_t oprsz, uint32_t maxsz)
-+{
-+    static const GVecGen2s op[4] = {
-+        {
-+            .fniv = tcg_gen_umin_vec,
-+            .fno = gen_helper_gvec_umins8,
-+            .opt_opc = vecop_list_umin,
-+            .vece = MO_8,
-+        },
-+        {
-+            .fniv = tcg_gen_umin_vec,
-+            .fno = gen_helper_gvec_umins16,
-+            .opt_opc = vecop_list_umin,
-+            .vece = MO_16,
-+        },
-+        {
-+            .fni4 = tcg_gen_umin_i32,
-+            .fniv = tcg_gen_umin_vec,
-+            .fno = gen_helper_gvec_umins32,
-+            .opt_opc = vecop_list_umin,
-+            .vece = MO_32,
-+        },
-+        {
-+            .fni8 = tcg_gen_umin_i64,
-+            .fniv = tcg_gen_umin_vec,
-+            .fno = gen_helper_gvec_umins64,
-+            .opt_opc = vecop_list_umin,
-+            .prefer_i64 = true,
-+            .vece = MO_64,
-+        },
-+    };
-+
-+    tcg_debug_assert(vece <= MO_64);
-+    tcg_gen_gvec_2s(dofs, aofs, oprsz, maxsz, scalar, &op[vece]);
-+}
-+
- static const TCGOpcode vecop_list_smax[] = { INDEX_op_smax_vec, 0 };
- 
- void tcg_gen_gvec_smax_var(unsigned vece, TCGv_ptr dbase, uint32_t dofs,
 -- 
 2.53.0
 
