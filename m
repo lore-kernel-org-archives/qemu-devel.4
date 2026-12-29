@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5209606A682
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:12:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A8DD606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:12:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=bDznzn13
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=Nau8UK0P
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYri-0003xb-FX; Tue, 29 Dec 2026 10:11:54 -0500
+	id 1xiYrj-00047T-Ox; Tue, 29 Dec 2026 10:11:55 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYqC-0003TY-Pp
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:10:28 -0500
-Received: from msg-4.mailo.com ([213.182.54.15] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYqm-0003gG-0E
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:11:01 -0500
+Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYq9-0006oY-BY
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:10:19 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYqi-0006qg-4r
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:10:54 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798557015; bh=7QwR+VMaAycIdMXSBEYeBLubaslWddVPn58NK10MPQQ=;
+ t=1798557049; bh=41Z8IGsypt18LoUKaOKT22t6RfPr85NtMY5LCUiO9sc=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=bDznzn13HnbWuQGvpJju5YTfpXisUkK3v/yTG579YynfOr+xxVd3T3F3/h5H9s0P+
- /rZx2EaA39fQfP3HqALIW8OliZvao8L6t+/IzEYVKfrLpzDn7qgfVtxqaTK/RqmoTj
- exRT+qB8BwmH309XN2ja+ENkq3FH9BjbDzbAmkjA=
-Received: by be1-5.in.mailobj.net [192.168.91.15] with ESMTP
+ b=Nau8UK0PVZMFRj7WKMUyXC1tZd1vx+zuY3sst5T8eGY52M5cV/5DSWrZx4v0SL537
+ TWWYsvSG9gKsmagwQqJ/YjgPSXLCdipowR0e39/3hUjY62kxvTYEOIYrvY48VL9MGk
+ /0nzerlptaCG4W/muScBtyqWmILlGGQP4zha1jOE=
+Received: by be1-6.in.mailobj.net [192.168.91.16] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:10:15 +0100 (CET)
-X-EA-Auth: 0vn3Q20kmE5aCKvcd8wKpbJSYWuK+lLEKl6zuhqQw7/p5k2PHWco7zqFy4tYdqknEeVZcqVaZ9xMNHDTGHmgHT/5Ud6fhdFf
+ Tue, 29 Dec 2026 16:10:49 +0100 (CET)
+X-EA-Auth: +zzjT4dLjyxl/2DDG+6EuaCD9AoCS2f3OkJmfrt435STz4LHyNrWA05LjzIsi7Oc9Fv/H1VayulpLz2tT2R9FTpXxL3kkTXZ
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 078/159] hw/scsi/lasi_ncr710: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:54:09 +0100
-Message-ID: <20261229145532.53540-79-philmd@mailo.com>
+Subject: [PULL 081/159] hw/scsi/mptsas: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:54:12 +0100
+Message-ID: <20261229145532.53540-82-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -40,7 +40,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.15; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.12; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -71,57 +71,58 @@ From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 Replace the deprecated device_class_set_legacy_reset() with the
 three-phase ResettableClass interface by setting phases.hold directly,
-as TYPE_SYS_BUS_DEVICE does not implement a parent reset method.
+as TYPE_PCI_DEVICE does not implement a parent reset method.
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261130-scsi-resettable-v1-3-5ad16e5754e5@gmail.com>
+Message-ID: <20261130-scsi-resettable-v1-6-5ad16e5754e5@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/scsi/lasi_ncr710.c | 8 +++++---
+ hw/scsi/mptsas.c | 8 +++++---
  1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/hw/scsi/lasi_ncr710.c b/hw/scsi/lasi_ncr710.c
-index 62608d039c1e..ff597f68ac64 100644
---- a/hw/scsi/lasi_ncr710.c
-+++ b/hw/scsi/lasi_ncr710.c
-@@ -14,6 +14,7 @@
+diff --git a/hw/scsi/mptsas.c b/hw/scsi/mptsas.c
+index 5df124c0ce50..6ef2f331d2f8 100644
+--- a/hw/scsi/mptsas.c
++++ b/hw/scsi/mptsas.c
+@@ -25,6 +25,7 @@
  #include "qemu/osdep.h"
- #include "hw/scsi/lasi_ncr710.h"
- #include "hw/scsi/ncr53c710.h"
+ #include "hw/pci/pci.h"
+ #include "hw/core/qdev-properties.h"
 +#include "hw/core/resettable.h"
- #include "hw/core/sysbus.h"
- #include "qemu/timer.h"
- #include "qemu/log.h"
-@@ -234,9 +235,9 @@ DeviceState *lasi_ncr710_init(MemoryRegion *addr_space, hwaddr hpa,
-     return dev;
+ #include "system/dma.h"
+ #include "hw/pci/msi.h"
+ #include "qemu/iov.h"
+@@ -1340,9 +1341,9 @@ static void mptsas_scsi_uninit(PCIDevice *dev)
+     msi_uninit(dev);
  }
  
--static void lasi_ncr710_reset(DeviceState *dev)
-+static void lasi_ncr710_reset_hold(Object *obj, ResetType type)
+-static void mptsas_reset(DeviceState *dev)
++static void mptsas_reset_hold(Object *obj, ResetType type)
  {
--    LasiNCR710State *s = LASI_NCR710(dev);
-+    LasiNCR710State *s = LASI_NCR710(obj);
-     trace_lasi_ncr710_device_reset();
-     ncr710_soft_reset(&s->ncr710);
-     /* A device reset clears EA and FC1; only ISTAT.RST keeps them. */
-@@ -247,13 +248,14 @@ static void lasi_ncr710_reset(DeviceState *dev)
- static void lasi_ncr710_class_init(ObjectClass *klass, const void *data)
- {
-     DeviceClass *dc = DEVICE_CLASS(klass);
-+    ResettableClass *rc = RESETTABLE_CLASS(klass);
+-    MPTSASState *s = MPT_SAS(dev);
++    MPTSASState *s = MPT_SAS(obj);
  
-     dc->realize = lasi_ncr710_realize;
-     dc->unrealize = lasi_ncr710_unrealize;
+     mptsas_hard_reset(s);
+ }
+@@ -1424,6 +1425,7 @@ static void mptsas1068_class_init(ObjectClass *oc, const void *data)
+ {
+     DeviceClass *dc = DEVICE_CLASS(oc);
+     PCIDeviceClass *pc = PCI_DEVICE_CLASS(oc);
++    ResettableClass *rc = RESETTABLE_CLASS(oc);
+ 
+     pc->realize = mptsas_scsi_realize;
+     pc->exit = mptsas_scsi_uninit;
+@@ -1434,7 +1436,7 @@ static void mptsas1068_class_init(ObjectClass *oc, const void *data)
+     pc->subsystem_id = 0x8000;
+     pc->class_id = PCI_CLASS_STORAGE_SCSI;
+     device_class_set_props(dc, mptsas_properties);
+-    device_class_set_legacy_reset(dc, mptsas_reset);
++    rc->phases.hold = mptsas_reset_hold;
+     dc->vmsd = &vmstate_mptsas;
+     dc->desc = "LSI SAS 1068";
      set_bit(DEVICE_CATEGORY_STORAGE, dc->categories);
-     dc->fw_name = "scsi";
-     dc->desc = "HP-PARISC LASI NCR710 SCSI adapter";
--    device_class_set_legacy_reset(dc, lasi_ncr710_reset);
-+    rc->phases.hold = lasi_ncr710_reset_hold;
-     dc->vmsd = &vmstate_lasi_ncr710;
-     dc->user_creatable = false;
- }
 -- 
 2.55.0
 
