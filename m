@@ -1,48 +1,48 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44FB9606A682
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 18:29:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 085B3606A695
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 18:29:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=GsOh92CP;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rev.ng header.i=@rev.ng header.a=rsa-sha256 header.s=dkim header.b=muhOMdHI
+	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=brhPlsp2;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rev.ng header.i=@rev.ng header.a=rsa-sha256 header.s=dkim header.b=TZg325aB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
 	 s=lists1p-gnu-org; h=From:MIME-Version:References:In-Reply-To:Date:Subject:
-	To; bh=Ca2IWMEST8PDKK68DCv2w26G0epXCHt3lrTvbbAoorQ=; b=GsOh92CPtvM+d+gewjbCo2
-	Ss49uGZaERgNhp/2eUA3duVt81INTloCYw7FgirHNl1BsZOminetqZCVQXEKXrnlbA1x/Y85yWa5O
-	6uQZNkHB+vb8JOaRMkCZ28Yx+bYF/vrK+hSxIdZOmz0neXi+Qz/ae4ZtiGhcNxfW+UVh7rsOiNr2G
-	izqriJWFj3Ym8Wwx/2S5Yaq2Vf4qWRs6GhdnHL+GLUjulPjqO5Xjmr85GEiJGjAa59ch90Noj1Csw
-	/4++Iz5xeUBzCkpLt7i6JMXREe1kEszg7tyimsrA6Eszt6TZF0thP/xcQMVJ8LgESLGNworTWSl2N
-	HQM3YKv4o1YQ==;
+	To; bh=jQyawfRKpiWX2EyeWOqiw+88FC1N4LjOPIX9eoRfsBQ=; b=brhPlsp2lvMUWSNoDIohjF
+	J//fF9GwrHI4EewwZBReWCQITzrYqS94EmV7FMO6/ZBCjOQtNFrInqcQX3ApbmW5Lf3UtspVYhB7u
+	CWvSniJ6bnCH8IoSAIXrzgzeF+OuCWlTUwSyqS2TAbYt+PQHlwHyz+9X1UO4RZ1mRyAuAuYG0Lmpe
+	4kf5lRwBh7GioVThsmA/64NsdfMznURAnjtGUctkbIXYgZw0tWM3Rjz1+7tvrE/QHsoBZVfgbOkIA
+	5Lj5TwYST0wRXypChxpKok+soLkN40tNhJZqojYxuWT/R6ebE82ZiodfzLcja0K0SjYRdakOtSFax
+	iwMSYwEyeqJA==;
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xibwF-0005ZB-J9; Tue, 29 Dec 2026 13:28:49 -0500
+	id 1xibuf-0004OR-7u; Tue, 29 Dec 2026 13:27:09 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibv8-0004dn-DA
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:27:44 -0500
+ (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibud-0004NM-Bo
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:27:07 -0500
 Received: from rev.ng ([94.130.142.21])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibv5-0000sh-K8
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:27:38 -0500
+ (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibuZ-0006Fo-Pk
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:27:07 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rev.ng;
  s=dkim; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
  Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
  List-Post:List-Owner:List-Archive:List-Unsubscribe:List-Unsubscribe-Post:
- List-Help; bh=Ca2IWMEST8PDKK68DCv2w26G0epXCHt3lrTvbbAoorQ=; b=muhOMdHI9MxGcfh
- N7PPIe1/L6t5gjML4GJ//tN274PYOAtwNzYdYdURDSx+zpCWTwRTKt5kzLikbh8l7+o+Y185jjM19
- GBFvvTXWwMvhwBmOhaozG20V41bUclyL3TBKEH9kAJtVI8/I7c7iSyAnWrxyXRmHj9+kUqxz04fTb
- t4=;
+ List-Help; bh=jQyawfRKpiWX2EyeWOqiw+88FC1N4LjOPIX9eoRfsBQ=; b=TZg325aBPbNBgmG
+ 5i1rA8Zjj1BABSfnRp9/PIUpFwVXu473C9gYwxzsG+VrhL61iUm2KHmsXv2E7cP6Ss+dvFFUurrCI
+ 11e6fJvdMhUaUXV7fXKN6VBbOG4i9J6BwYtOJnEHtdAw6nnjl3O6vEQuvt7aV6gPwSZ5pcyylHm0C
+ gg=;
 To: qemu-devel@nongnu.org
 Cc: ale@rev.ng, dev@anjo.sh, brian.cain@oss.qualcomm.com,
  philmd@oss.qualcomm.com, pierrick.bouvier@oss.qualcomm.com,
  richard.henderson@linaro.org, Anton Johansson <anjo@rev.ng>
-Subject: [PATCH v3 20/56] helper-to-tcg: Add guest vector layout description
-Date: Tue, 29 Dec 2026 19:32:35 +0100
-Message-ID: <20261229183312.27880-21-anjo@rev.ng>
+Subject: [PATCH v3 06/56] helper-to-tcg: Introduce get-llvm-ir.py
+Date: Tue, 29 Dec 2026 19:32:21 +0100
+Message-ID: <20261229183312.27880-7-anjo@rev.ng>
 In-Reply-To: <20261229183312.27880-1-anjo@rev.ng>
 References: <20261229183312.27880-1-anjo@rev.ng>
 X-Archived-By: <archiver.kernel.org>
@@ -76,282 +76,208 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Vectors are represented as arrays of host-endian blocks at least 64 bits in
-size, the size of which is configurable.  Lane 0 in each block may be
-placed either at the most- or least-significant bytes.
+Introduces a new python helper script to convert a set of QEMU .c files to
+LLVM IR .ll using clang.  Compile flags are found by looking at
+compile_commands.json, and llvm-link is used to link together all LLVM
+modules into a single module.
 
-This covers a wide range of QEMU targets' vector representations.
-
-Vector layout information is used later when mapping constant
-expressions such as constant vectors, and when emitting helper functions
-for performing size-changing operations.
-
-Signed-off-by: Anton Johansson <anjo@rev.ng>
 Reviewed-by: Alessandro Di Federico <ale@rev.ng>
+Signed-off-by: Anton Johansson <anjo@rev.ng>
 ---
- .../include/CmdLineCategories.hpp             |   1 +
- .../helper-to-tcg/include/VectorLayout.hpp    | 143 ++++++++++++++++++
- subprojects/helper-to-tcg/src/Pipeline.cpp    |  43 +++++-
- 3 files changed, 186 insertions(+), 1 deletion(-)
- create mode 100644 subprojects/helper-to-tcg/include/VectorLayout.hpp
+ subprojects/helper-to-tcg/get-llvm-ir.py | 164 +++++++++++++++++++++++
+ subprojects/helper-to-tcg/meson.build    |   8 ++
+ 2 files changed, 172 insertions(+)
+ create mode 100755 subprojects/helper-to-tcg/get-llvm-ir.py
 
-diff --git a/subprojects/helper-to-tcg/include/CmdLineCategories.hpp b/subprojects/helper-to-tcg/include/CmdLineCategories.hpp
-index d0eebe46df..def8ab748f 100644
---- a/subprojects/helper-to-tcg/include/CmdLineCategories.hpp
-+++ b/subprojects/helper-to-tcg/include/CmdLineCategories.hpp
-@@ -18,3 +18,4 @@
- #include <llvm/Support/CommandLine.h>
- 
- extern llvm::cl::OptionCategory CatPipeline;
-+extern llvm::cl::OptionCategory CatVector;
-diff --git a/subprojects/helper-to-tcg/include/VectorLayout.hpp b/subprojects/helper-to-tcg/include/VectorLayout.hpp
-new file mode 100644
-index 0000000000..808612725b
+diff --git a/subprojects/helper-to-tcg/get-llvm-ir.py b/subprojects/helper-to-tcg/get-llvm-ir.py
+new file mode 100755
+index 0000000000..e542ddbea4
 --- /dev/null
-+++ b/subprojects/helper-to-tcg/include/VectorLayout.hpp
-@@ -0,0 +1,143 @@
-+//
-+//  Copyright(c) 2026 rev.ng Labs Srl. All Rights Reserved.
-+//
-+//  This program is free software; you can redistribute it and/or modify
-+//  it under the terms of the GNU General Public License as published by
-+//  the Free Software Foundation; either version 2 of the License, or
-+//  (at your option) any later version.
-+//
-+//  This program is distributed in the hope that it will be useful,
-+//  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+//  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+//  GNU General Public License for more details.
-+//
-+//  You should have received a copy of the GNU General Public License
-+//  along with this program; if not, see <http://www.gnu.org/licenses/>.
-+//
++++ b/subprojects/helper-to-tcg/get-llvm-ir.py
+@@ -0,0 +1,164 @@
++#!/usr/bin/env python3
 +
-+#pragma once
++##
++##  Copyright(c) 2026 rev.ng Labs Srl. All Rights Reserved.
++##
++##  This program is free software; you can redistribute it and/or modify
++##  it under the terms of the GNU General Public License as published by
++##  the Free Software Foundation; either version 2 of the License, or
++##  (at your option) any later version.
++##
++##  This program is distributed in the hope that it will be useful,
++##  but WITHOUT ANY WARRANTY; without even the implied warranty of
++##  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++##  GNU General Public License for more details.
++##
++##  You should have received a copy of the GNU General Public License
++##  along with this program; if not, see <http://www.gnu.org/licenses/>.
++##
 +
-+#include <llvm/ADT/ArrayRef.h>
-+#include <llvm/ADT/SmallVector.h>
++import argparse
++import json
++import os
++import shlex
++import sys
++import subprocess
 +
-+#include <algorithm>
-+#include <assert.h>
-+#include <stddef.h>
-+#include <stdint.h>
 +
-+// Vector Layout
-+//
-+// Vector layouts among QEMU guests is quite diverse, this header aims to be
-+// simple but still capture a large subset of targets.
-+//
-+// Guest vectors are assumed to be divided into host-endian blocks of a
-+// configurable size (>= 64-bit and power-of-two), with block 0 always being at
-+// the lowest address.  Blocks in turn are divided into 64-bit columns which are
-+// used when interfacing with QEMUs `gvec` API.
-+//
-+// Below is a 32-byte <32 x i8> guest vector consisting of 16-byte blocks,
-+// 8-byte columns, and 1-byte lanes for each element in the vector.  Elements
-+// count from 1-32 in hex to indicate their position in memory.  Note this
-+// example is for a little-endian host with `LeastSignificant` lane preference
-+// meaning lane 0 is at the least significant bytes of each block.
-+//
-+//   Guest vector <32 x i8> {1, 2, 3, ..., 32}
-+//   +---------------------------------+---------------------------------+
-+//   |              BLOCK 0            |              BLOCK 1            |
-+//   +----------------+----------------+----------------+----------------+
-+//   |    COLUMN 0    |    COLUMN 1    |    COLUMN 2    |    COLUMN 3    |
-+//   |0102030405060708|090A0B0C0D0E0F10|1112131415161718|191A1B1C1D1E1F20|
-+//
-+//   LOW ADDRESS                                              HIGH ADDRESS
-+//
-+// On a big-endian host, the vector would instead be expressed in memory as
-+//
-+//   Guest vector <32 x i8> {1, 2, 3, ..., 32}
-+//   +---------------------------------+---------------------------------+
-+//   |              BLOCK 0            |              BLOCK 1            |
-+//   +----------------+----------------+----------------+----------------+
-+//   |    COLUMN 1    |    COLUMN 0    |    COLUMN 3    |    COLUMN 2    |
-+//   |100F0E0D0C0B0A09|0807060504030201|201F1E1D1C1B1A19|1817161514131211|
-+//
-+//   LOW ADDRESS                                              HIGH ADDRESS
-+//
-+// with the column order having shifted to make sure the host-endian blocks
-+// retain the same value.  Blocks are also allowed to be equal or greater in
-+// size that the guest vector, at which point the entire memory view of the
-+// vector would reverse when going from a little to big-endian host.
-+//
-+// The lane preference may also be changed to `MostSignificant` which for the
-+// little-endian example places lane 0 and the highest address of block 0.
-+// Note, that `MostSignificant` on little-endian and `LeastSignificant` on
-+// big-endian hosts are equivalent in their memory representation, but will
-+// differ in how they are emitted in C:
-+//
-+//   // MostSignificant, little endian
-+//   uint64_t vec[] = {0x90A0B0C0D0E0F10, 0x102030405060708, ...};
-+//
-+//   // LeastSignificant, big endian
-+//   uint64_t vec[] = {0x100F0E0D0C0B0A09, 0x807060504030201, ...};
-+//
++def run_command(command):
++    proc = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
++    out = proc.communicate()
++    if proc.wait() != 0:
++        sys.exit(f"Command: {' '.join(command)} exited with {proc.returncode}\n"
++                 f"output:\n{out}\n")
 +
-+enum LanePreference {
-+    LeastSignificant,
-+    MostSignificant,
-+};
 +
-+struct VectorLayout {
-+    bool HostBigEndian = false;
-+    LanePreference Lane0 = LeastSignificant;
-+    size_t BlockBytes = 8;
++def find_compile_commands(compile_commands_path, clang_path, input_path, target):
++    with open(compile_commands_path, "r") as f:
++        compile_commands = json.load(f)
++        for compile_command in compile_commands:
++            path = compile_command["file"]
++            if os.path.basename(path) != os.path.basename(input_path):
++                continue
 +
-+    size_t index(bool Reverse, size_t Count, size_t I, size_t J) const {
-+        if (Reverse) {
-+            return Count * I + (J ^ (Count - 1));
-+        } else {
-+            return Count * I + J;
-+        }
++            os.chdir(compile_command["directory"])
++            command = compile_command["command"]
++
++            # If building multiple targets there's a chance
++            # input files share the same path and name.
++            # This could cause us to find the wrong compile
++            # command, we use the target path to distinguish
++            # between these.
++            if not target in command:
++                continue
++
++            argv = shlex.split(command)
++            argv[0] = clang_path
++
++            return argv
++
++    raise ValueError(f"Unable to find compile command for {input_path}")
++
++
++def generate_llvm_ir(
++    compile_commands_path, clang_path, output_path, input_path, target,
++    depfile_path, depfile_target
++):
++    command = find_compile_commands(
++        compile_commands_path, clang_path, input_path, target
++    )
++
++    flags_to_remove = {
++        # Added by QEMU as a hardening flag, initializes all stack
++        # variables to 0, makes sense in C but not TCG where it would
++        # result in excessive zeroing.
++        "-ftrivial-auto-var-init=zero",
++        # Added by QEMU for GCC, not supported by clang.
++        "-fzero-init-padding-bits=all",
 +    }
 +
-+    // Return the index into a linear array of lane L in column C
-+    size_t indexLane(size_t LanesPerColumn, size_t C, size_t L) const {
-+        const bool Reverse = (Lane0 == MostSignificant);
-+        return index(Reverse, LanesPerColumn, C, L);
-+    }
++    # Remove
++    #   - Generation of makefile rules (-MD, and -MQ,-MF target);
++    #   - Output of object files (-o target);
++    #   - Excessive zero-initialization of block-scope variables
++    #     (-ftrivial-auto-var-init=zero);
++    #   - Flags only supported by GCC (-fzero-init-padding-bits=all);
++    #   - And any optimization flags (-O).
++    for i, arg in reversed(list(enumerate(command))):
++        if arg in {"-MQ", "-o", "-MF"}:
++            del command[i : i + 2]
++        elif arg.startswith("-O") or arg == "-MD" or arg in flags_to_remove:
++            del command[i]
 +
-+    // Return the index into a linear array of
-+    size_t indexBlock(size_t BlocksPerVec, size_t I) const {
-+        const bool Reverse = (HostBigEndian ^ (Lane0 == MostSignificant));
-+        return index(Reverse, BlocksPerVec, 0, I);
-+    }
++    # Emit makefile rules with the final output as target, so the rules
++    # for all inputs can be concatenated into a single depfile.
++    if depfile_path:
++        command += ["-MD", "-MF", depfile_path, "-MT", depfile_target]
 +
-+    // Given a logical LLVM vector `Lanes` with zero-exented elements of size
-+    // `LaneBits`, pack the element corresponding to column `C` to a 64-bit
-+    // integer.  Lanes past the end of the vector are treated as 0.
-+    uint64_t packColumn(llvm::ArrayRef<uint64_t> Lanes, size_t LaneBits,
-+                        size_t C) const {
-+        const size_t LanesPerColumn = 64 / LaneBits;
-+        uint64_t Column = 0;
-+        for (size_t L = 0; L < LanesPerColumn; ++L) {
-+            const size_t Index = indexLane(LanesPerColumn, C, L);
-+            if (Index < Lanes.size()) {
-+                Column |= Lanes[Index] << (LaneBits * L);
-+            }
-+        }
-+        return Column;
-+    }
++    # Define a HELPER_TO_TCG macro for translation units wanting to
++    # conditionally include or exclude code during translation to TCG.
++    # Disable optimization (-O0) and make sure clang doesn't emit optnone
++    # attributes (-disable-O0-optnone) which inhibit further optimization.
++    # Optimization will be performed at a later stage in the helper-to-tcg
++    # pipeline.  Disable unknown warning options (to clang) which might be
++    # added when compiling with GCC.
++    command += [
++        "-Wno-unknown-warning-option",
++        "-c",
++        "-emit-llvm",
++        "-DHELPER_TO_TCG_IR_GEN",
++        "-O0",
++        "-g",
++        "-Xclang",
++        "-disable-O0-optnone",
++    ]
++    if output_path:
++        command += ["-o", output_path]
 +
-+    // Given a logical LLVM vector `Lanes` with zero-exented elements of size
-+    // `LaneBits`, pack all lanes into 64-bit columns, returned in host-order.
-+    // Lanes past the end of the vector are treated as 0.
-+    llvm::SmallVector<uint64_t, 8> packColumns(llvm::ArrayRef<uint64_t> Lanes,
-+                                               size_t LaneBits) const {
-+        assert(BlockBytes >= 8);
-+        const size_t ColumnCount = (Lanes.size() * (LaneBits / 8) + 7) / 8;
-+        const size_t ColumnsPerBlock = std::min(ColumnCount, BlockBytes / 8);
-+        llvm::SmallVector<uint64_t, 8> Columns(ColumnCount);
-+        for (size_t C = 0; C < ColumnCount; ++C) {
-+            Columns[indexBlock(ColumnsPerBlock, C)] =
-+                packColumn(Lanes, LaneBits, C);
-+        }
-+        return Columns;
-+    }
-+};
-diff --git a/subprojects/helper-to-tcg/src/Pipeline.cpp b/subprojects/helper-to-tcg/src/Pipeline.cpp
-index c65bc821f2..0f3f8982c0 100644
---- a/subprojects/helper-to-tcg/src/Pipeline.cpp
-+++ b/subprojects/helper-to-tcg/src/Pipeline.cpp
-@@ -15,11 +15,13 @@
- //  along with this program; if not, see <http://www.gnu.org/licenses/>.
- //
- 
-+#include "Error.hpp"
- #include "HelperName.hpp"
- #include "LlvmCompat.hpp"
- #include "MapAnnotationAnalysis.hpp"
- #include "MapDebugInfoAnalysis.hpp"
- #include "PrepareForOptPass.hpp"
-+#include "VectorLayout.hpp"
- 
- #include <llvm/Analysis/AliasAnalysis.h>
- #include <llvm/Analysis/CGSCCPassManager.h>
-@@ -37,7 +39,9 @@
- #include <llvm/Passes/PassBuilder.h>
- #include <llvm/Support/CommandLine.h>
- #include <llvm/Support/Debug.h>
-+#include <llvm/Support/FormatVariadic.h>
- #include <llvm/Support/InitLLVM.h>
-+#include <llvm/Support/MathExtras.h>
- #include <llvm/Support/SourceMgr.h>
- #include <llvm/Support/TargetSelect.h>
- #include <llvm/Target/TargetMachine.h>
-@@ -49,6 +53,7 @@
- using namespace llvm;
- 
- cl::OptionCategory CatPipeline("Pipeline Options");
-+cl::OptionCategory CatVector("Vector Layout Options");
- 
- cl::opt<std::string>
-     HelperPrefix("helper-prefix",
-@@ -71,6 +76,27 @@ static cl::opt<std::string>
-               cl::init(""), cl::cat(CatPipeline));
- #endif
- 
-+static llvm::cl::opt<bool> VecForceBigEndian(
-+    "vec-force-big-endian",
-+    cl::desc("Force emission of vector operations as if on a big-endian host."),
-+    cl::init(false), cl::cat(CatVector));
++    run_command(command)
 +
-+static llvm::cl::opt<size_t>
-+    VecBlockBytes("vec-block-bytes",
-+                  cl::desc("Sets the size of the host-endian blocks vector "
-+                           "used to represent target vectors."),
-+                  cl::init(64), cl::cat(CatVector));
 +
-+static llvm::cl::opt<LanePreference> VecLane0(
-+    "vec-lane-0",
-+    cl::desc("Set whether lane 0 is treated as the high- or low-end "
-+             "bytes of the vector blocks ([most|least]-significant)."),
-+    cl::values(clEnumVal(LeastSignificant,
-+                         "Vector lane 0 is in the least-significant bytes"),
-+               clEnumVal(MostSignificant,
-+                         "Vector lane 0 is in the most-significant bytes")),
-+    cl::init(LeastSignificant), cl::cat(CatVector));
++def main():
++    parser = argparse.ArgumentParser(
++        description="Produce the LLVM IR of a given .c file."
++    )
++    parser.add_argument(
++        "--compile-commands", required=True, help="Path to compile_commands.json"
++    )
++    parser.add_argument("--clang", default="clang", help="Path to clang.")
++    parser.add_argument("--llvm-link", default="llvm-link", help="Path to llvm-link.")
++    parser.add_argument("-o", "--output", required=True, help="Output .bc file path")
++    parser.add_argument(
++        "--depfile", help="Output makefile rules listing dependencies of --output"
++    )
++    parser.add_argument(
++        "--target-path", help="Path to QEMU target dir. (e.q. target/i386)"
++    )
++    parser.add_argument("inputs", nargs="+", help=".c file inputs")
++    args = parser.parse_args()
 +
- // Define a TargetTransformInfo (TTI) subclass, this allows for overriding
- // common per-llvm-target information expected by other LLVM passes, such
- // as the width of the largest scalar/vector registers.  Needed for consistent
-@@ -111,7 +137,7 @@ class TcgTTI : public BasicTTIImplBase<TcgTTI> {
- 
- int main(int argc, char **argv) {
-     InitLLVM X(argc, argv);
--    cl::HideUnrelatedOptions(CatPipeline);
-+    cl::HideUnrelatedOptions({&CatPipeline, &CatVector});
- 
-     InitializeAllTargets();
-     InitializeAllTargetMCs();
-@@ -137,10 +163,25 @@ int main(int argc, char **argv) {
-     }
- #endif
- 
-+    if (!isPowerOf2_32(VecBlockBytes) or VecBlockBytes < 8) {
-+        compat::reportFatalUsageError(mkError(
-+            formatv("--{0} must be a power-of-two and at least 8 bytes.",
-+                    VecBlockBytes.ArgStr)
-+                .str()));
-+    }
++    outputs = []
++    depfiles = []
++    for input in args.inputs:
++        output = os.path.basename(input) + ".bc"
++        depfile = output + ".d" if args.depfile else None
++        generate_llvm_ir(
++            args.compile_commands, args.clang, output, input, args.target_path,
++            depfile, args.output
++        )
++        outputs.append(output)
++        if depfile:
++            depfiles.append(depfile)
 +
-     LLVMContext Context;
-     SMDiagnostic Err;
-     std::unique_ptr<Module> M = parseIRFile(InputFile, Err, Context);
- 
-+    // After we have a module we can get the data layout and determine host
-+    // endianness.
-+    VectorLayout VL = {
-+        .HostBigEndian = VecForceBigEndian or M->getDataLayout().isBigEndian(),
-+        .Lane0 = VecLane0,
-+        .BlockBytes = VecBlockBytes,
-+    };
++    run_command([args.llvm_link] + outputs + ["-o", args.output])
 +
-     // Create a new TargetMachine to represent a TCG target,
-     // we use x86_64 as a base and derive from that using a
-     // TargetTransformInfo to provide allowed scalar and vector
++    # Concatenate all .d files.
++    if args.depfile:
++        with open(args.depfile, "w") as out:
++            for d in depfiles:
++                with open(d, "r") as f:
++                    out.write(f.read())
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/subprojects/helper-to-tcg/meson.build b/subprojects/helper-to-tcg/meson.build
+index c7e2ab5dac..35045df7eb 100644
+--- a/subprojects/helper-to-tcg/meson.build
++++ b/subprojects/helper-to-tcg/meson.build
+@@ -40,6 +40,14 @@ endif
+ sources = [
+ ]
+ 
++clang = bindir / 'clang'
++llvm_link = bindir / 'llvm-link'
++
++get_llvm_ir_cmd = [python, meson.current_source_dir() / 'get-llvm-ir.py',
++                   '--compile-commands', 'compile_commands.json',
++                   '--clang', clang,
++                   '--llvm-link', llvm_link]
++
+ pipeline = executable('helper-to-tcg', sources,
+                       include_directories: ['include'] + [incdir],
+                       link_args: [ldflags] + [libs] + [syslibs],
 -- 
 2.52.0
 
