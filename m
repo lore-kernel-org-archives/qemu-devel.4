@@ -1,39 +1,40 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CFC0606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6D3D606A31F
 	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 22:16:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=Eh7EZPlc
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=Gzhd3+7F
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xifUE-00017T-1f; Tue, 29 Dec 2026 17:16:06 -0500
+	id 1xifTu-0000aO-HZ; Tue, 29 Dec 2026 17:15:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifUC-00014J-6p
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:16:04 -0500
-Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifTh-0000TV-LD
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:15:36 -0500
+Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifUA-0002P0-Cj
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:16:03 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xifTe-0001Mq-KJ
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 17:15:32 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798582560; bh=QFEK174QnsXO7KX8TlPl2eLHCbtnMAnkQ7yrVfl6fK8=;
+ t=1798582528; bh=cKOphXvnDC5BGN6gMhPtMBjVK+OqFa51M8fw6RaYTsk=;
  h=X-EA-Auth:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=Eh7EZPlc2UR8FQXq9lUOySzsP7mqSYkwOCVgzkruyw/iZPKqeI1YdjdMY9eGp2FYZ
- asPJXSFJqa447D5g5Y2OPUSOVr/1a0hlqjm0/Q0jVb3LIPaBQxmp6fB//89M0CQ8OD
- Q0/vvK0wurK7wlvu41f3UtUpuBEmLGAxyScJiIm8=
-Received: by be1-5.in.mailobj.net [192.168.91.15] with ESMTP
+ b=Gzhd3+7F04gqBUan2HNr2jVy4v1klvbjZ/eOiBFmk+46vc8vWXXt1YK0jn7myxUvF
+ uzX73z9A+klUHVcxPtePvAt411jbAmVwxAEKdBcdIQRSxt8XqyzPO7GFll0hmHR60Z
+ wcR1rQK2VFHpZg1lzgLQ3O/O8i+/Iifwqd7NrtaQ=
+Received: by be1-1.in.mailobj.net [192.168.91.11] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 23:16:00 +0100 (CET)
-X-EA-Auth: bCZHULHpDp51qvVnfaiKmf+FVoBbVEgcuy41+ovbFxFZpcbcFFbbnyy31h2EEMboUHwi1i6tEssm0bxdeiN3tP31zz0fpadJ
+ Tue, 29 Dec 2026 23:15:28 +0100 (CET)
+X-EA-Auth: W4kBvR3VA4zxWN3NzKkY0qkhDwmM2Q9bDxTxc832D92DueUryZt+8TxRyIFKtcT9lDtkLGFZCrCP6aISdFEJtrSMPlPdeLKE
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: 
 Cc: qemu-devel@nongnu.org
-Subject: [PULL 135/159] hw/dma/i8257: Factor i8257_dma_addr() out
-Date: Tue, 29 Dec 2026 23:14:59 +0100
-Message-ID: <20261229221505.12870-6-philmd@mailo.com>
+Subject: [PULL 132/159] hw/dma/xlnx_dpdma: add a mandatory dma-axi link
+ property
+Date: Tue, 29 Dec 2026 23:14:56 +0100
+Message-ID: <20261229221505.12870-3-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -41,7 +42,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.12; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -68,53 +69,97 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+From: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
 
-Move the address computation into a helper, to prepare
-fixing decrement mode. No functional change.
+Instead of accessing system memory, add a link property for it.
+As the device is not user creatable, make it mandatory, and set it
+where it's used.
 
+Name it "dma-axi" to make it clear this is the DMA AXI master
+interface of the controller.
+
+Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Message-ID: <20261216231232.85017-6-pierrick.bouvier@oss.qualcomm.com>
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Message-ID: <20261216153336.84683-2-philmd@oss.qualcomm.com>
 ---
- hw/dma/i8257.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ include/hw/dma/xlnx_dpdma.h |  1 +
+ hw/arm/xlnx-zynqmp.c        |  4 ++++
+ hw/dma/xlnx_dpdma.c         | 15 ++++++++++++++-
+ 3 files changed, 19 insertions(+), 1 deletion(-)
 
-diff --git a/hw/dma/i8257.c b/hw/dma/i8257.c
-index 8ff4cbf4972a..d9ee8060b904 100644
---- a/hw/dma/i8257.c
-+++ b/hw/dma/i8257.c
-@@ -407,12 +407,20 @@ static bool i8257_is_verify_transfer(I8257Regs *r)
-     return (r->mode & 0x0c) == 0;
+diff --git a/include/hw/dma/xlnx_dpdma.h b/include/hw/dma/xlnx_dpdma.h
+index 0d506db7be2f..b38d4434275d 100644
+--- a/include/hw/dma/xlnx_dpdma.h
++++ b/include/hw/dma/xlnx_dpdma.h
+@@ -37,6 +37,7 @@ struct XlnxDPDMAState {
+     /*< public >*/
+     MemoryRegion iomem;
+     AddressSpace dma_axi_as;
++    MemoryRegion *dma_axi_mr;
+     uint32_t registers[XLNX_DPDMA_REG_ARRAY_SIZE];
+     uint8_t *data[6];
+     uint64_t datalen[6];
+diff --git a/hw/arm/xlnx-zynqmp.c b/hw/arm/xlnx-zynqmp.c
+index 979e55e30571..0ec2e25055b4 100644
+--- a/hw/arm/xlnx-zynqmp.c
++++ b/hw/arm/xlnx-zynqmp.c
+@@ -804,6 +804,10 @@ static void xlnx_zynqmp_realize(DeviceState *dev, Error **errp)
+     sysbus_mmio_map(SYS_BUS_DEVICE(&s->dp), 0, DP_ADDR);
+     sysbus_connect_irq(SYS_BUS_DEVICE(&s->dp), 0, gic_spi[DP_IRQ]);
+ 
++    if (!object_property_set_link(OBJECT(&s->dpdma), "dma-axi",
++                                  OBJECT(system_memory), errp)) {
++        return;
++    }
+     if (!sysbus_realize(SYS_BUS_DEVICE(&s->dpdma), errp)) {
+         return;
+     }
+diff --git a/hw/dma/xlnx_dpdma.c b/hw/dma/xlnx_dpdma.c
+index 943f905f47ec..0816a13c6b2e 100644
+--- a/hw/dma/xlnx_dpdma.c
++++ b/hw/dma/xlnx_dpdma.c
+@@ -23,6 +23,8 @@
+  */
+ 
+ #include "qemu/osdep.h"
++#include "qapi/error.h"
++#include "hw/core/qdev-properties.h"
+ #include "qemu/cutils.h"
+ #include "qemu/log.h"
+ #include "qemu/module.h"
+@@ -580,7 +582,12 @@ static void xlnx_dpdma_realize(DeviceState *dev, Error **errp)
+ {
+     XlnxDPDMAState *s = XLNX_DPDMA(dev);
+ 
+-    address_space_init(&s->dma_axi_as, get_system_memory(), "xlnx-dpdma-axi");
++    if (!s->dma_axi_mr) {
++        error_setg(errp, "'dma-axi' link not set");
++        return;
++    }
++
++    address_space_init(&s->dma_axi_as, s->dma_axi_mr, "xlnx-dpdma-axi");
  }
  
-+/* Return the memory address of byte @pos of the current transfer */
-+static hwaddr i8257_dma_addr(I8257State *d, I8257Regs *r, int pos)
-+{
-+    hwaddr addr = ((r->pageh & 0x7f) << 24) | (r->page << 16) | r->now[ADDR];
-+
-+    return addr + pos;
-+}
-+
- static int i8257_dma_read_memory(IsaDma *obj, int nchan, void *buf, int pos,
-                                  int len)
- {
-     I8257State *d = I8257(obj);
-     I8257Regs *r = &d->regs[nchan & 3];
--    hwaddr addr = ((r->pageh & 0x7f) << 24) | (r->page << 16) | r->now[ADDR];
-+    hwaddr addr = i8257_dma_addr(d, r, 0);
+ static void xlnx_dpdma_unrealize(DeviceState *dev)
+@@ -608,11 +615,17 @@ static void xlnx_dpdma_reset(DeviceState *dev)
+     }
+ }
  
-     if (i8257_is_verify_transfer(r)) {
-         /*
-@@ -453,7 +461,7 @@ static int i8257_dma_write_memory(IsaDma *obj, int nchan, void *buf, int pos,
++static const Property xlnx_dpdma_properties[] = {
++    DEFINE_PROP_LINK("dma-axi", XlnxDPDMAState, dma_axi_mr, TYPE_MEMORY_REGION,
++                     MemoryRegion *),
++};
++
+ static void xlnx_dpdma_class_init(ObjectClass *oc, const void *data)
  {
-     I8257State *s = I8257(obj);
-     I8257Regs *r = &s->regs[nchan & 3];
--    hwaddr addr = ((r->pageh & 0x7f) << 24) | (r->page << 16) | r->now[ADDR];
-+    hwaddr addr = i8257_dma_addr(s, r, 0);
+     DeviceClass *dc = DEVICE_CLASS(oc);
  
-     if (i8257_is_verify_transfer(r)) {
-         return len;
+     dc->realize = xlnx_dpdma_realize;
++    device_class_set_props(dc, xlnx_dpdma_properties);
+     dc->unrealize = xlnx_dpdma_unrealize;
+     dc->vmsd = &vmstate_xlnx_dpdma;
+     device_class_set_legacy_reset(dc, xlnx_dpdma_reset);
 -- 
 2.55.0
 
