@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD45606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:03:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4386606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:03:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=CIF32MUR
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=f0ptpndo
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYjX-0001EB-KX; Tue, 29 Dec 2026 10:03:29 -0500
+	id 1xiYjb-0001Vu-VM; Tue, 29 Dec 2026 10:03:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYiy-0000lW-IL
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:02:56 -0500
-Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYj8-0000w5-SG
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:03:09 -0500
+Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYix-0006Y5-1U
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:02:52 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYj6-0006YY-NW
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:03:02 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798556567; bh=HZ+MKvHjEurQ/qgMHpVwvMx8PbsUU+JVqnOVIcPDbV8=;
+ t=1798556578; bh=5rY+KrCyjrNeSdYoC4UZPXW3rCU43P/HgbdzZouPwn4=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=CIF32MURT3S0oQfmU5cPo3TOvDg7bzvi0g6UH4qyciSl53P0YdLXXv82TAn7l+RbI
- hC2EP9g9kWNRJ3E0ehM/VMlQrZ+hy4NnGR4iA5E9KCmtZ70y+oFcf5yeelB/DoIM68
- y2HmDsVvNBetxUk5hBX446IpVEce6s6lxcnkCSYk=
-Received: by be1-1.in.mailobj.net [192.168.91.11] with ESMTP
+ b=f0ptpndosB8wlVeUn2Z9nKlutgklCPA4/E0r0ouDq+qVhdRdrnLOiShn052SNGMeW
+ 39I9cMhrgcYgNE1ZP85VE14HWaEvXghFdoxHvwZYveuv22id2tu65gl3e6rFP4HxbE
+ tpLzLMkNGllH4PBT61KtzSDEFrZIxtYU8+prI1VM=
+Received: by be1-4.in.mailobj.net [192.168.91.14] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:02:47 +0100 (CET)
-X-EA-Auth: 0xYmLj3wFwh9HRuBItmfYKnC1UL3bLW4Y7oC8HD7dM2vJtTy6LrPOg/m+a9z4o/UEAUADlr/JaiXmbVeSObjxXcfyvvX6Qrh
+ Tue, 29 Dec 2026 16:02:58 +0100 (CET)
+X-EA-Auth: Mrw7o0NY4QNAhr+cM6tjlr0UJ4IOMJAjyGo9JoGPQxPr9Nu8vYWKP7fZ3hCaBCcnKcrZovnskWncXrks6jmxT2kQPbB3Evwn
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 039/159] hw/ide/macio: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:53:30 +0100
-Message-ID: <20261229145532.53540-40-philmd@mailo.com>
+Subject: [PULL 040/159] hw/ide/mmio: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:53:31 +0100
+Message-ID: <20261229145532.53540-41-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -40,7 +40,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.11; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.12; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -71,42 +71,42 @@ From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 Replace the transitional device_class_set_legacy_reset() wrapper with
 the ResettableClass interface by implementing the hold phase in
-macio_ide_reset_hold().
+mmio_ide_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261130-ide-resettable-v1-5-b4601db78a8d@gmail.com>
+Message-ID: <20261130-ide-resettable-v1-6-b4601db78a8d@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/ide/macio.c | 6 +++---
+ hw/ide/mmio.c | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/hw/ide/macio.c b/hw/ide/macio.c
-index 6f62d0188492..7ce36dcb29df 100644
---- a/hw/ide/macio.c
-+++ b/hw/ide/macio.c
-@@ -364,9 +364,9 @@ static const VMStateDescription vmstate_pmac = {
-     }
+diff --git a/hw/ide/mmio.c b/hw/ide/mmio.c
+index 00819d559d87..2f795e4c743a 100644
+--- a/hw/ide/mmio.c
++++ b/hw/ide/mmio.c
+@@ -51,9 +51,9 @@ struct MMIOIDEState {
+     MemoryRegion iomem1, iomem2;
  };
  
--static void macio_ide_reset(DeviceState *dev)
-+static void macio_ide_reset_hold(Object *obj, ResetType type)
+-static void mmio_ide_reset(DeviceState *dev)
++static void mmio_ide_reset_hold(Object *obj, ResetType type)
  {
--    MACIOIDEState *d = MACIO_IDE(dev);
-+    MACIOIDEState *d = MACIO_IDE(obj);
+-    MMIOIDEState *s = MMIO_IDE(dev);
++    MMIOIDEState *s = MMIO_IDE(obj);
  
-     ide_bus_reset(&d->bus, IDE_RESET_HARDWARE);
+     ide_bus_reset(&s->bus, IDE_RESET_HARDWARE);
  }
-@@ -468,7 +468,7 @@ static void macio_ide_class_init(ObjectClass *oc, const void *data)
+@@ -150,7 +150,7 @@ static void mmio_ide_class_init(ObjectClass *oc, const void *data)
      DeviceClass *dc = DEVICE_CLASS(oc);
  
-     dc->realize = macio_ide_realizefn;
--    device_class_set_legacy_reset(dc, macio_ide_reset);
-+    RESETTABLE_CLASS(oc)->phases.hold = macio_ide_reset_hold;
-     device_class_set_props(dc, macio_ide_properties);
-     dc->vmsd = &vmstate_pmac;
-     set_bit(DEVICE_CATEGORY_STORAGE, dc->categories);
+     dc->realize = mmio_ide_realizefn;
+-    device_class_set_legacy_reset(dc, mmio_ide_reset);
++    RESETTABLE_CLASS(oc)->phases.hold = mmio_ide_reset_hold;
+     device_class_set_props(dc, mmio_ide_properties);
+     dc->vmsd = &vmstate_ide_mmio;
+ }
 -- 
 2.55.0
 
