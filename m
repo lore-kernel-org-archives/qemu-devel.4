@@ -1,39 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5B5E606A335
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 14:57:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42200606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 14:57:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=C7ghpzpH
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=OKInMNMY
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYcL-0005Mi-H2; Tue, 29 Dec 2026 09:56:01 -0500
+	id 1xiYdq-0007GH-CK; Tue, 29 Dec 2026 09:57:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYcJ-0005M9-Ps
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:56:00 -0500
-Received: from msg-4.mailo.com ([213.182.54.15] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYdO-00070w-7D
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:57:10 -0500
+Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYcH-0003ao-Q7
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:55:59 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYdL-0005Qk-QG
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:57:05 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798556155; bh=IKv4IaBKBP21CNQNkNgQDwXdSA3Nmg+yapl2T5DtZ/A=;
+ t=1798556222; bh=i0/OyT0lwW+KNlp9OhM/fPXSPHSVH6QjQ36PRFnR6Ko=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=C7ghpzpHiL7OI6Hf0QWjqlaK5OM66Op/JkMKMm8j99yfSL+xzD7oXEPt8DA/GdIBq
- OAu/aIJ/1zrmCyPXHwGYdpBDUvcoX5IzeXqS399mNtNtdx/pB7zCshReG46hwiadXl
- QeFfePD0ssSJGtPttzmq4DUPnmFhCVBz3YT79nnY=
-Received: by be1-6.in.mailobj.net [192.168.91.16] with ESMTP
+ b=OKInMNMYvPoUYITqzh4r2if2KSFsZw+zrslFquPU+2kv3hnomxSu8WyaZctyFIPkR
+ HHVl1YA3/bQFmI/kNL+PKijhs1Gfmuc+UQDTiZgTsQrC03tjsSWt53FolOdzJWEPU1
+ rkOuBIM40/xpo++wWKlZlVgLzmZDemP1ZNg0LYw4=
+Received: by be1-3.in.mailobj.net [192.168.91.13] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 15:55:55 +0100 (CET)
-X-EA-Auth: vUHRde6BjUX96NDjUJd5Rb6lU/C3NZ5dN00yYJiWNYtY/Gln/daV8ndNblvxzAWlK3UA3urEYgFTe6QDUai+5AqyGQn6X6FY
+ Tue, 29 Dec 2026 15:57:02 +0100 (CET)
+X-EA-Auth: 08ABlLn5eslDCKnHWFANthBQclPi+n3v8S8x8fR2R28aW/Q0i9RkndUyHYyC0j2ZNlGELQalQ6l7edJoLJ3PoDMmkEgEyW8i
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 002/159] hw/s390x/ccw: Remove deprecated s390-ccw-virtio-5.2
- machine
-Date: Tue, 29 Dec 2026 15:52:53 +0100
-Message-ID: <20261229145532.53540-3-philmd@mailo.com>
+Subject: [PULL 008/159] hw/audio/hda-codec: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:52:59 +0100
+Message-ID: <20261229145532.53540-9-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -41,7 +40,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.15; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -68,44 +67,60 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Philippe Mathieu-Daudé <philmd@linaro.org>
+From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
-This machine has been supported for a period of more than 6 years.
-According to our versioned machine support policy (see commit
-ce80c4fa6ff "docs: document special exception for machine type
-deprecation & removal") it can now be removed.
+Replace the deprecated device_class_set_legacy_reset() with the
+three-phase ResettableClass interface by setting phases.hold directly,
+as TYPE_HDA_CODEC_DEVICE does not implement a parent reset method.
 
-Signed-off-by: Philippe Mathieu-Daudé <philmd@linaro.org>
-Reviewed-by: Thomas Huth <thuth@redhat.com>
-Message-ID: <20251017133002.61410-6-philmd@linaro.org>
+Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+Reviewed-by: Bin Meng <bin.meng@processmission.com>
+Message-ID: <20261130-audio-resettable-v1-4-8c05d5953617@gmail.com>
+[PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/s390x/s390-virtio-ccw.c | 12 ------------
- 1 file changed, 12 deletions(-)
+ hw/audio/hda-codec.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/hw/s390x/s390-virtio-ccw.c b/hw/s390x/s390-virtio-ccw.c
-index 447f5084438a..12ce7f3ceeb2 100644
---- a/hw/s390x/s390-virtio-ccw.c
-+++ b/hw/s390x/s390-virtio-ccw.c
-@@ -1277,18 +1277,6 @@ static void ccw_machine_6_0_class_options(MachineClass *mc)
+diff --git a/hw/audio/hda-codec.c b/hw/audio/hda-codec.c
+index ee0d18c4caa1..06ace750a92a 100644
+--- a/hw/audio/hda-codec.c
++++ b/hw/audio/hda-codec.c
+@@ -20,6 +20,7 @@
+ #include "qemu/osdep.h"
+ #include "hw/pci/pci.h"
+ #include "hw/core/qdev-properties.h"
++#include "hw/core/resettable.h"
+ #include "intel-hda.h"
+ #include "migration/vmstate.h"
+ #include "qemu/host-utils.h"
+@@ -726,9 +727,9 @@ static int hda_audio_post_load(void *opaque, int version)
+     return 0;
  }
- DEFINE_CCW_MACHINE(6, 0);
  
--static void ccw_machine_5_2_instance_options(MachineState *machine)
--{
--    ccw_machine_6_0_instance_options(machine);
--}
--
--static void ccw_machine_5_2_class_options(MachineClass *mc)
--{
--    ccw_machine_6_0_class_options(mc);
--    compat_props_add(mc->compat_props, hw_compat_5_2, hw_compat_5_2_len);
--}
--DEFINE_CCW_MACHINE(5, 2);
--
- static void ccw_machine_register_types(void)
+-static void hda_audio_reset(DeviceState *dev)
++static void hda_audio_reset_hold(Object *obj, ResetType type)
  {
-     type_register_static(&ccw_machine_info);
+-    HDAAudioState *a = HDA_AUDIO(dev);
++    HDAAudioState *a = HDA_AUDIO(obj);
+     HDAAudioStream *st;
+     int i;
+ 
+@@ -842,12 +843,13 @@ static void hda_audio_base_class_init(ObjectClass *klass, const void *data)
+ {
+     DeviceClass *dc = DEVICE_CLASS(klass);
+     HDACodecDeviceClass *k = HDA_CODEC_DEVICE_CLASS(klass);
++    ResettableClass *rc = RESETTABLE_CLASS(klass);
+ 
+     k->exit = hda_audio_exit;
+     k->command = hda_audio_command;
+     k->stream = hda_audio_stream;
+     set_bit(DEVICE_CATEGORY_SOUND, dc->categories);
+-    device_class_set_legacy_reset(dc, hda_audio_reset);
++    rc->phases.hold = hda_audio_reset_hold;
+     dc->vmsd = &vmstate_hda_audio;
+     device_class_set_props(dc, hda_audio_properties);
+ }
 -- 
 2.55.0
 
