@@ -1,48 +1,48 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24C2C606A335
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 18:30:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0FDD606A6A1
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 18:30:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=r6klP94Q;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rev.ng header.i=@rev.ng header.a=rsa-sha256 header.s=dkim header.b=VIPlY18F
+	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=kGMOv75a;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rev.ng header.i=@rev.ng header.a=rsa-sha256 header.s=dkim header.b=FuAmHo22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
 	 s=lists1p-gnu-org; h=From:MIME-Version:References:In-Reply-To:Date:Subject:
-	To; bh=Vsoz7KO8PtOc0ePqD+vHS4VGMUiuk4Px5YIprSTIuPc=; b=r6klP94Qj9zkQaS/78segW
-	BVC1CIqnwy17er+F3TV5gOHrOTswoUVWFdJ3oKG9gOP5esf2W9XoGJgXIbPnBcjk+UjG4d3wdK8z0
-	J77N5ImI6QW0LeQVXvuj9xYY75lydmLN6JOqYLdcHr7PkaHwOsi4rzaqjm6YzS5gTabo9rkYuj8CA
-	RWOeV557hBRzTC3X9ZC8KEYRAmZRj3DRs0M7kNCa9lesd7xtvm1FpMS9WNF0p01w7QWJ1bBIZhs6L
-	Rd8Si10x3rhIl7m3rl7M0gzRnJxbZyb/j4xTorCGg1T5Bi01beMVmkYAQCHaTt3ju56mz//5aLUWO
-	ckcHV5cNIFZw==;
+	To; bh=cCnT0JcQycl6MqCU2uKjKDyr13RMgqaZL9SW34osgsc=; b=kGMOv75a0U4rZ4M1E/VXFO
+	0ghaYt7E4jzCHz9hZ4qMiu8ssDSGksk6PU1+FJOMiUE8PbG/UWjx51v88g/XWfdnTgOo2+TxBr5sZ
+	bLxxJhc8900uRIsujQmyjFJoVkEj/xtkNomO311w9iMfqyL0lCNKkXaX3maj5zRC7IkbAAg+ZKt7B
+	ZhAKc6MTwFtiKAjauGHRtvqhntg5e3TatGPjdcEvHUDPkFbaux4xHLuHYxnB5yXpUoK6oSpmg9R4M
+	g6n4xoNuFhGukXo0wOu6T+ZngrSXfmybPOwiqT2Q1/KpoTpiPjT0Q5KoddaoivXK1eZyoWT8JR6bN
+	Gy9m44gtVAhQ==;
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xibwg-0006Ko-95; Tue, 29 Dec 2026 13:29:14 -0500
+	id 1xibx5-00079Z-TR; Tue, 29 Dec 2026 13:29:42 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibvj-0004yB-MA
+ (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibvj-0004yC-M4
  for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:28:22 -0500
 Received: from rev.ng ([94.130.142.21])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibve-0004HX-Tt
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:28:14 -0500
+ (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibvg-0004Nv-E6
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:28:15 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rev.ng;
  s=dkim; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
  Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
  List-Post:List-Owner:List-Archive:List-Unsubscribe:List-Unsubscribe-Post:
- List-Help; bh=Vsoz7KO8PtOc0ePqD+vHS4VGMUiuk4Px5YIprSTIuPc=; b=VIPlY18FZVuRgPU
- KxduEoRPV6K+sjkYb1PskzvrC/vOeyOP54WTiVFTRn004PvfEMTqXl+1m6D5Fm3xZfhtM/ogD4OSN
- CUks6reZ5Pg10S2VIbmQs2PFrrTxhcxmQN7rahsA6epRzbrbKzlztF4qfHAvK3WOad57xFkAuydFs
- 6U=;
+ List-Help; bh=cCnT0JcQycl6MqCU2uKjKDyr13RMgqaZL9SW34osgsc=; b=FuAmHo22+4BZD8x
+ jouw7C98YcDHJJDsH3KOhl5ZKXlGfP3aaaA2v8IMfJLYwtIiGtrETNfiLPHb/eZpNSpD4B37TzcCA
+ uL9dc/gaVVWrYh8zR48AR9FJYk1tZHgWb98ZeGoYzf/PHOLrWb6mBplmxIwHD4zfS9cblLLNtIoNP
+ 1I=;
 To: qemu-devel@nongnu.org
 Cc: ale@rev.ng, dev@anjo.sh, brian.cain@oss.qualcomm.com,
  philmd@oss.qualcomm.com, pierrick.bouvier@oss.qualcomm.com,
  richard.henderson@linaro.org, Anton Johansson <anjo@rev.ng>
-Subject: [PATCH v3 42/56] test: helper-to-tcg docker tests
-Date: Tue, 29 Dec 2026 19:32:57 +0100
-Message-ID: <20261229183312.27880-43-anjo@rev.ng>
+Subject: [PATCH v3 43/56] target/hexagon: Prioritize overrides over idef-parser
+Date: Tue, 29 Dec 2026 19:32:58 +0100
+Message-ID: <20261229183312.27880-44-anjo@rev.ng>
 In-Reply-To: <20261229183312.27880-1-anjo@rev.ng>
 References: <20261229183312.27880-1-anjo@rev.ng>
 X-Archived-By: <archiver.kernel.org>
@@ -76,129 +76,145 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Adds a docker container with LLVM versions 18-23 and a docker test for
-building helper-to-tcg and running end-to-end tests along with running
-check-tcg, for testing targets such as Hexagon.
+idef-parser incorrectly translates instructions with overrides, due to
+the overrides file never being read.  Use the hex-common.py wrapper for
+adding arguments to also remove some boilerplate.
 
 Signed-off-by: Anton Johansson <anjo@rev.ng>
-Reviewed-by: Alessandro Di Federico <ale@rev.ng>
 ---
- tests/docker/dockerfiles/debian-llvm.docker | 50 +++++++++++++++++++++
- tests/docker/test-helper-to-tcg             | 48 ++++++++++++++++++++
- 2 files changed, 98 insertions(+)
- create mode 100644 tests/docker/dockerfiles/debian-llvm.docker
- create mode 100755 tests/docker/test-helper-to-tcg
+ target/hexagon/gen_idef_parser_funcs.py | 13 ++++---------
+ target/hexagon/genptr.c                 |  6 ------
+ target/hexagon/meson.build              | 18 ++++++++----------
+ 3 files changed, 12 insertions(+), 25 deletions(-)
 
-diff --git a/tests/docker/dockerfiles/debian-llvm.docker b/tests/docker/dockerfiles/debian-llvm.docker
-new file mode 100644
-index 0000000000..ca6dc45c21
---- /dev/null
-+++ b/tests/docker/dockerfiles/debian-llvm.docker
-@@ -0,0 +1,50 @@
-+FROM docker.io/library/debian:13-slim
+diff --git a/target/hexagon/gen_idef_parser_funcs.py b/target/hexagon/gen_idef_parser_funcs.py
+index 494353e1ef..bc83e81236 100644
+--- a/target/hexagon/gen_idef_parser_funcs.py
++++ b/target/hexagon/gen_idef_parser_funcs.py
+@@ -44,17 +44,9 @@
+ ## them are inputs ("in" prefix), while some others are outputs.
+ ##
+ def main():
+-    parser = argparse.ArgumentParser(
++    args = hex_common.parse_common_args(
+         "Emit instruction implementations that can be fed to idef-parser"
+     )
+-    parser.add_argument("semantics", help="semantics file")
+-    parser.add_argument("overrides_hmx", help="HMX overrides file")
+-    parser.add_argument("out", help="output file")
+-    args = parser.parse_args()
+-    hex_common.read_semantics_file(args.semantics)
+-    hex_common.read_overrides_file(args.overrides_hmx)
+-    hex_common.calculate_attribs()
+-    hex_common.init_registers()
+     tagregs = hex_common.get_tagregs()
+     tagimms = hex_common.get_tagimms()
+ 
+@@ -67,6 +59,9 @@ def main():
+             ## Skip instructions that explicitly request no idef-parser
+             if "A_NO_IDEF_PARSER" in hex_common.attribdict[tag]:
+                 continue
++            ## Skip instructions with overrides
++            if hex_common.skip_qemu_helper(tag):
++                continue
+             ## Skip the priv instructions
+             if "A_PRIV" in hex_common.attribdict[tag]:
+                 continue
+diff --git a/target/hexagon/genptr.c b/target/hexagon/genptr.c
+index b2b924414b..0f4d4dcff7 100644
+--- a/target/hexagon/genptr.c
++++ b/target/hexagon/genptr.c
+@@ -885,7 +885,6 @@ static void gen_compare(TCGCond cond, TCGv res, TCGv arg1, TCGv arg2)
+     tcg_gen_movcond_tl(cond, res, arg1, arg2, one, zero);
+ }
+ 
+-#ifndef CONFIG_HEXAGON_IDEF_PARSER
+ static inline void gen_loop0r(DisasContext *ctx, TCGv RsV, int riV)
+ {
+     fIMMEXT(riV);
+@@ -932,7 +931,6 @@ static inline void gen_comparei(TCGCond cond, TCGv res, TCGv arg1, int arg2)
+ {
+     gen_compare(cond, res, arg1, tcg_constant_tl(arg2));
+ }
+-#endif
+ 
+ static void gen_cond_jumpr(DisasContext *ctx, TCGv dst_pc,
+                            TCGCond cond, TCGv pred)
+@@ -1111,7 +1109,6 @@ static void gen_cond_set_cfi(DisasContext *ctx, bool sense, TCGv pred,
+     gen_set_label(skip);
+ }
+ 
+-#ifndef CONFIG_HEXAGON_IDEF_PARSER
+ /* frame = ((LR << 32) | FP) ^ (FRAMEKEY << 32)) */
+ static TCGv_i64 gen_frame_scramble(void)
+ {
+@@ -1121,7 +1118,6 @@ static TCGv_i64 gen_frame_scramble(void)
+     tcg_gen_concat_i32_i64(frame, hex_gpr[HEX_REG_FP], tmp);
+     return frame;
+ }
+-#endif
+ 
+ /* frame ^= (int64_t)FRAMEKEY << 32 */
+ static void gen_frame_unscramble(TCGv_i64 frame)
+@@ -1152,7 +1148,6 @@ void gen_framecheck(DisasContext *ctx, TCGv_i32 addr, TCGv_i32 ea)
+ #endif
+ }
+ 
+-#ifndef CONFIG_HEXAGON_IDEF_PARSER
+ static void gen_allocframe(DisasContext *ctx, TCGv r29, int framesize)
+ {
+     TCGv r30 = get_result_gpr(ctx, HEX_REG_FP);
+@@ -1175,7 +1170,6 @@ static void gen_deallocframe(DisasContext *ctx, TCGv_i64 r31_30, TCGv r30)
+     tcg_gen_mov_i64(r31_30, frame);
+     tcg_gen_addi_tl(r29, r30, 8);
+ }
+-#endif
+ 
+ static void gen_return(DisasContext *ctx, TCGv_i64 dst, TCGv src)
+ {
+diff --git a/target/hexagon/meson.build b/target/hexagon/meson.build
+index 23fa3f65fd..d8caaca25e 100644
+--- a/target/hexagon/meson.build
++++ b/target/hexagon/meson.build
+@@ -324,6 +324,9 @@ hexagon_softmmu_ss.add(files(
+     'common-semi-target.c',
+ ))
+ 
++helper_dep = [semantics_generated]
++helper_in = [semantics_generated, gen_tcg_h, gen_tcg_hvx_h, gen_tcg_sys_h, gen_tcg_hmx_h]
 +
-+RUN apt update && \
-+    DEBIAN_FRONTEND=noninteractive apt install -yy eatmydata && \
-+    DEBIAN_FRONTEND=noninteractive eatmydata \
-+    apt install -y --no-install-recommends \
-+        bison \
-+        bzip2 \
-+        ca-certificates \
-+        flex \
-+        gawk \
-+        libfdt-dev \
-+        libmpc-dev \
-+        libmpfr-dev \
-+        libglib2.0-dev \
-+        libpixman-1-dev \
-+        make \
-+        ninja-build \
-+        rsync \
-+        pkgconf \
-+        wget \
-+        lsb-release \
-+        gnupg \
-+        meson \
-+        python3-pip \
-+        python3-setuptools \
-+        python3-venv \
-+        python3-wheel
-+
-+ENV DEF_TARGET_LIST=hexagon-linux-user
-+
-+# Debian 13 has LLVM 18 and 19 in its' repositories.
-+RUN DEBIAN_FRONTEND=noninteractive eatmydata \
-+    apt install -y --no-install-recommends \
-+        clang-18 llvm-18-dev \
-+        clang-19 llvm-19-dev
-+
-+# Use apt.llvm.org for LLVM 20+.
-+RUN wget https://apt.llvm.org/llvm.sh && chmod +x llvm.sh
-+RUN ./llvm.sh 20 all
-+RUN ./llvm.sh 21 all
-+RUN ./llvm.sh 22 all
-+RUN ./llvm.sh 23 all
-+
-+ENV TOOLCHAIN_RELEASE=22.1.8
-+ENV TOOLCHAIN_URL=https://artifacts.codelinaro.org/artifactory/codelinaro-toolchain-for-hexagon/${TOOLCHAIN_RELEASE}________/hexagon-debs-${TOOLCHAIN_RELEASE}________.tar.gz
-+RUN mkdir -p /tmp/hexagon-debs && \
-+    wget -qO- "$TOOLCHAIN_URL" | tar -xzC /tmp/hexagon-debs && \
-+    DEBIAN_FRONTEND=noninteractive apt-get install -y /tmp/hexagon-debs/*.deb && \
-+    rm -rf /tmp/hexagon-debs
-diff --git a/tests/docker/test-helper-to-tcg b/tests/docker/test-helper-to-tcg
-new file mode 100755
-index 0000000000..60ea4ea066
---- /dev/null
-+++ b/tests/docker/test-helper-to-tcg
-@@ -0,0 +1,48 @@
-+#!/bin/bash -e
-+#
-+# Run helper-to-tcg end-to-end tests, along with check-tcg for
-+# selected targets.
-+#
-+# Copyright (c) 2026 rev.ng Labs Srl.
-+#
-+# SPDX-License-Identifier: GPL-2.0-or-later
-+
-+. common.rc
-+
-+TEST_COMMAND=""
-+TARGET_LIST=""
-+
-+cd "$BUILD_DIR"
-+
-+# Checks helper-to-tcg builds and passes unit tests
-+# for targetted LLVM versions.  Run meson from QEMU source so helper-to-tcg tests can find
-+# `tcg-global-mappings.h`.
-+for version in {18..23}; do
-+    llvm_config=llvm-config-${version}
-+    build_dir="${BUILD_DIR}/build-helper-to-tcg-${version}"
-+    cxx=$(${llvm_config} --bindir)/clang++
-+    [ ! -d ${build_dir} ] && mkdir ${build_dir}
-+    CXX=${cxx} meson setup ${build_dir} ${QEMU_SRC}/subprojects/helper-to-tcg -Dllvm_config_path=${llvm_config}
-+    meson compile -C ${build_dir}
-+    meson test -C ${build_dir} --suite 'helper-to-tcg:helper-to-tcg'
-+done
-+
-+# Runs check-tcg for all LLVM versions
-+llvm_config_main=llvm-config-18
-+bin_main=$(${llvm_config_main} --bindir)
-+for version in {18..23}; do
-+    llvm_config=llvm-config-${version}
-+    build_dir=build-qemu-${version}
-+    bin=$(${llvm_config} --bindir)
-+    cxx=${bin}/clang++
-+    cc=${bin}/clang
-+    [ ! -d ${build_dir} ] && mkdir ${build_dir}
-+
-+    pushd ${build_dir}
-+
-+    TARGET_LIST=${TARGET_LIST:-$DEF_TARGET_LIST} \
-+    build_qemu "--cc=${cc} --cxx=${cxx} -Dhelper-to-tcg:llvm_config_path=${llvm_config} --enable-debug-tcg"
-+    check_qemu check-tcg
-+
-+    popd
-+done
+ #
+ # Step 4.5
+ # We use flex/bison based idef-parser to generate TCG code for a lot
+@@ -338,9 +341,9 @@ if idef_parser_enabled and ('hexagon-linux-user' in target_dirs or
+     idef_parser_input_generated = custom_target(
+         'idef_parser_input.h.inc',
+         output: 'idef_parser_input.h.inc',
+-        depends: [semantics_generated],
+-        depend_files: [hex_common_py, gen_tcg_hmx_h],
+-        command: [python, files('gen_idef_parser_funcs.py'), semantics_generated, gen_tcg_hmx_h, '@OUTPUT@'],
++        depends: helper_dep,
++        depend_files: [hex_common_py, gen_tcg_h, gen_tcg_hvx_h, gen_tcg_sys_h, gen_tcg_hmx_h],
++        command: [python, files('gen_idef_parser_funcs.py'), helper_in, '@OUTPUT@']
+     )
+ 
+     compiler = meson.get_compiler('c').cmd_array()
+@@ -409,13 +412,8 @@ if idef_parser_enabled and ('hexagon-linux-user' in target_dirs or
+ 
+     # Setup input and dependencies for the next step, this depends on whether or
+     # not idef-parser is enabled
+-    helper_dep = [semantics_generated, idef_generated_tcg_c, idef_generated_tcg]
+-    helper_in = [semantics_generated, gen_tcg_h, gen_tcg_hvx_h, gen_tcg_sys_h, gen_tcg_hmx_h, '--idef-parser', idef_generated_list]
+-else
+-    # Setup input and dependencies for the next step, this depends on whether or
+-    # not idef-parser is enabled
+-    helper_dep = [semantics_generated]
+-    helper_in = [semantics_generated, gen_tcg_h, gen_tcg_hvx_h, gen_tcg_sys_h, gen_tcg_hmx_h]
++    helper_dep += [idef_generated_tcg_c, idef_generated_tcg]
++    helper_in += ['--idef-parser', idef_generated_list]
+ endif
+ 
+ #
 -- 
 2.52.0
 
