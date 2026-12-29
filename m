@@ -1,38 +1,39 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B2E606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:13:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E14E5606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:14:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=OTL0Kcor
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=Uf+joHxr
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYtL-0002UG-FE; Tue, 29 Dec 2026 10:13:37 -0500
+	id 1xiYth-0002pm-Ft; Tue, 29 Dec 2026 10:14:00 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYt7-0002NS-7d
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:13:22 -0500
-Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYtS-0002fS-R5
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:13:44 -0500
+Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYt3-0002tD-LB
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:13:19 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYtP-0003jt-4U
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:13:41 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798557195; bh=26UHdgPL22hFIkpmc7FMb3G8DVBxJyryWUDxDrJDqNI=;
+ t=1798557217; bh=1StZc7SLFuqyfFI3a8cAaD/IQo82RYfv6NTPQiXjQwQ=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=OTL0KcorD771+a+HgPNXf4yLUROYyL8JiQpPrDjVhdtwe3fFCOGavBFb/cwxOO2QT
- zAmLNq1i5ZJDln50UsJF8r0kb2KpCuXsAjYjGKZ+S85xz2hMIcdQB1JUUGkuDiOmps
- wF3E+fTzDcNm5PgA1vWWzeajkodsi1/7OMcKA3Ic=
-Received: by be1-3.in.mailobj.net [192.168.91.13] with ESMTP
+ b=Uf+joHxrk5Yt4KEi7VxMQIv3bnQVW1OGHLuFxIqTcfRIg+aonwlJiPBZKB+r0j49W
+ 1EGr2LEfP/ri5hXxjXLMu3/d0hRubM8Fmr1Rematfyz2P7xrBlmEUKJ3G1eZbry7i4
+ 1x0HF2Qm9W5/NfWO6b3XK87liYP38jnqc4XqqPlc=
+Received: by be1-1.in.mailobj.net [192.168.91.11] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:13:15 +0100 (CET)
-X-EA-Auth: YLZqeLmZZy1ybrJmBD2kn5+w+Ts5VRacKUJiGaaJd8c0H7NfhXapmq9/zKKqDk1muIGzNki/JeGLRIPV6QgBTR5khyQcSvjP
+ Tue, 29 Dec 2026 16:13:37 +0100 (CET)
+X-EA-Auth: iSER3qMbq7W4KN/2pfPd92cNyGuWRUBXgXWQg63966VQZe2qAYziOwX8qc1z8wO8dJOD4GSX9KjR1kQkaTVC6GlXuIdzwhRN
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 094/159] hw/tpm/tpm_tis_isa: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:54:25 +0100
-Message-ID: <20261229145532.53540-95-philmd@mailo.com>
+Subject: [PULL 096/159] hw/tricore/tricore_testdevice: Drop empty legacy reset
+ handler
+Date: Tue, 29 Dec 2026 15:54:27 +0100
+Message-ID: <20261229145532.53540-97-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -40,7 +41,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.11; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.12; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -69,58 +70,55 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
-Replace the deprecated device_class_set_legacy_reset() with the
-Resettable interface by implementing the hold phase in
-tpm_tis_isa_reset_hold().
-
-Also drop the void return statement on tpm_tis_reset().
+tricore_testdevice_reset() is an empty no-op and TYPE_TRICORE_TESTDEVICE
+inherits directly from TYPE_SYS_BUS_DEVICE which does not implement a
+reset method. Remove the empty callback, its legacy reset registration,
+and the now-empty class_init function.
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
-Reviewed-by: Stefan Berger <stefanb@linux.ibm.com>
-Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261130-b4-tpm-resettable-v1-2-8222931a1f92@gmail.com>
+Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Message-ID: <20261201-tricore-resettable-v1-1-784df2009941@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/tpm/tpm_tis_isa.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ hw/tricore/tricore_testdevice.c | 12 ------------
+ 1 file changed, 12 deletions(-)
 
-diff --git a/hw/tpm/tpm_tis_isa.c b/hw/tpm/tpm_tis_isa.c
-index da3a932b0331..7780388b9bcd 100644
---- a/hw/tpm/tpm_tis_isa.c
-+++ b/hw/tpm/tpm_tis_isa.c
-@@ -83,12 +83,12 @@ static enum TPMVersion tpm_tis_isa_get_tpm_version(TPMIf *ti)
-     return tpm_tis_get_tpm_version(s);
+diff --git a/hw/tricore/tricore_testdevice.c b/hw/tricore/tricore_testdevice.c
+index 2eb16731e90e..b543c43c1aea 100644
+--- a/hw/tricore/tricore_testdevice.c
++++ b/hw/tricore/tricore_testdevice.c
+@@ -36,10 +36,6 @@ static uint64_t tricore_testdevice_read(void *opaque, hwaddr offset,
+     return 0xdeadbeef;
  }
  
--static void tpm_tis_isa_reset(DeviceState *dev)
-+static void tpm_tis_isa_reset_hold(Object *obj, ResetType type)
- {
--    TPMStateISA *isadev = TPM_TIS_ISA(dev);
-+    TPMStateISA *isadev = TPM_TIS_ISA(obj);
-     TPMState *s = &isadev->state;
- 
--    return tpm_tis_reset(s, true);
-+    tpm_tis_reset(s, true);
+-static void tricore_testdevice_reset(DeviceState *dev)
+-{
+-}
+-
+ static const MemoryRegionOps tricore_testdevice_ops = {
+     .read = tricore_testdevice_read,
+     .write = tricore_testdevice_write,
+@@ -58,19 +54,11 @@ static void tricore_testdevice_init(Object *obj)
+                           "tricore_testdevice", 0x4);
  }
  
- static const Property tpm_tis_isa_properties[] = {
-@@ -168,13 +168,14 @@ static void tpm_tis_isa_class_init(ObjectClass *klass, const void *data)
-     DeviceClass *dc = DEVICE_CLASS(klass);
-     TPMIfClass *tc = TPM_IF_CLASS(klass);
-     AcpiDevAmlIfClass *adevc = ACPI_DEV_AML_IF_CLASS(klass);
-+    ResettableClass *rc = RESETTABLE_CLASS(klass);
+-static void tricore_testdevice_class_init(ObjectClass *klass, const void *data)
+-{
+-    DeviceClass *dc = DEVICE_CLASS(klass);
+-
+-    device_class_set_legacy_reset(dc, tricore_testdevice_reset);
+-}
+-
+ static const TypeInfo tricore_testdevice_info = {
+     .name          = TYPE_TRICORE_TESTDEVICE,
+     .parent        = TYPE_SYS_BUS_DEVICE,
+     .instance_size = sizeof(TriCoreTestDeviceState),
+     .instance_init = tricore_testdevice_init,
+-    .class_init    = tricore_testdevice_class_init,
+ };
  
-     device_class_set_props(dc, tpm_tis_isa_properties);
-     dc->vmsd  = &vmstate_tpm_tis_isa;
-     tc->model = TPM_MODEL_TPM_TIS;
-     tc->ppi_enabled = true;
-     dc->realize = tpm_tis_isa_realizefn;
--    device_class_set_legacy_reset(dc, tpm_tis_isa_reset);
-+    rc->phases.hold = tpm_tis_isa_reset_hold;
-     tc->request_completed = tpm_tis_isa_request_completed;
-     tc->get_version = tpm_tis_isa_get_tpm_version;
-     set_bit(DEVICE_CATEGORY_MISC, dc->categories);
+ static void tricore_testdevice_register_types(void)
 -- 
 2.55.0
 
