@@ -1,38 +1,39 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7E1E606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:09:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3954606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:09:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=c12esbXT
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=ol10+RDn
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYov-0008HA-1d; Tue, 29 Dec 2026 10:09:01 -0500
+	id 1xiYpJ-00013V-Kz; Tue, 29 Dec 2026 10:09:25 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYnp-0007BR-HS
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:07:54 -0500
-Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYmx-0006ol-Hs
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:07:06 -0500
+Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYnn-0002Tw-Kc
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:07:53 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYmt-0006wy-Nl
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:06:58 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798556869; bh=Vih3/JxsdmkNgKB+VvwbV2UfxRSQlwWUgnBcLkapwhM=;
+ t=1798556813; bh=HYpd+rXQk7Qk/X5yANxOxM4j/wW+y1ibj0fmUAhEf6E=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=c12esbXTalkWHKU0H4BrsHw745yyWTZkp2bwsRz7KMJlN00kmaXecui/o/g0tGQOb
- RmNjYbybdMPwoxPK4UnZ1TeHCBY2nDXT7AZqhLHd9BBknV/Q0zzLa0O3Afli2QROSg
- +uKJAgqaZyRFuF+VerBNKevKWM8GUuUyZSg8ZOzM=
-Received: by be1-1.in.mailobj.net [192.168.91.11] with ESMTP
+ b=ol10+RDn+PPaZ3pRB+6Ba8W6KOKyhf0g6Ahn+tDyFHFghQMthBxVuIjsWo204ZGK2
+ yW+Eo1fWQ3OKtuiatZNx5QURWY3kJ8ACQyBOXvY/gAv2t45TdWPbsDGbtT6l1nWx2+
+ d5MQ7SXcfgLE1axQALjaNO5VD2ITNlM0i6KPj+fM=
+Received: by be1-6.in.mailobj.net [192.168.91.16] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:07:49 +0100 (CET)
-X-EA-Auth: ftJUorBI25UUeLIEABlRWRu82H1hfSAAtEO9Dbb0LOgx7pu6/Lp5hzzusAT6aVs9VPkzUUYaOfyLhDc0UlPKXmr8OXlSydN7
+ Tue, 29 Dec 2026 16:06:53 +0100 (CET)
+X-EA-Auth: KV1JiagEQ/OwHIxFlJ9Oo3Vdlc2k3OPdzCR4vZSMlDJMYQlQXwJ2r9oi2uBJTb6w7MJ4WK6EWSSDk/pzle8BYJtW/eK4Kfxp
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 065/159] hw/ppc/ppc4xx_devs: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:53:56 +0100
-Message-ID: <20261229145532.53540-66-philmd@mailo.com>
+Subject: [PULL 060/159] hw/pci-bridge: Convert gen_pcie_downstream_port to
+ Resettable interface
+Date: Tue, 29 Dec 2026 15:53:51 +0100
+Message-ID: <20261229145532.53540-61-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -40,7 +41,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.11; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -69,111 +70,64 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
-Replace the deprecated device_class_set_legacy_reset() with the
-three-phase ResettableClass interface by setting phases.hold directly on
-the PPC4xx MAL, PLB, and EBC DCR device models.
+Replace the deprecated device_class_set_legacy_reset() in
+gen_pcie_downstream_port.c with the ResettableClass hold phase.
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261130-ppc-resettable-v1-2-dc9f7fe881e4@gmail.com>
+Message-ID: <20261127-pci-bridge-resettable-v1-1-cdf15c9252c5@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/ppc/ppc4xx_devs.c | 27 +++++++++++++++++----------
- 1 file changed, 17 insertions(+), 10 deletions(-)
+ hw/pci-bridge/gen_pcie_downstream_port.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/hw/ppc/ppc4xx_devs.c b/hw/ppc/ppc4xx_devs.c
-index ae1ac4f46727..4543dfd31d75 100644
---- a/hw/ppc/ppc4xx_devs.c
-+++ b/hw/ppc/ppc4xx_devs.c
-@@ -26,6 +26,7 @@
- #include "target/ppc/cpu.h"
- #include "hw/ppc/ppc4xx.h"
+diff --git a/hw/pci-bridge/gen_pcie_downstream_port.c b/hw/pci-bridge/gen_pcie_downstream_port.c
+index 3084a208a851..d7f4399202e0 100644
+--- a/hw/pci-bridge/gen_pcie_downstream_port.c
++++ b/hw/pci-bridge/gen_pcie_downstream_port.c
+@@ -21,6 +21,7 @@
+ #include "hw/pci/pcie_port.h"
  #include "hw/core/qdev-properties.h"
+ #include "hw/core/qdev-properties-system.h"
 +#include "hw/core/resettable.h"
- #include "qapi/error.h"
+ #include "migration/vmstate.h"
+ #include "qom/object.h"
  
- /*****************************************************************************/
-@@ -49,9 +50,9 @@ enum {
-     MAL0_RCBS1    = 0x1E1,
- };
- 
--static void ppc4xx_mal_reset(DeviceState *dev)
-+static void ppc4xx_mal_reset_hold(Object *obj, ResetType type)
- {
--    Ppc4xxMalState *mal = PPC4xx_MAL(dev);
-+    Ppc4xxMalState *mal = PPC4xx_MAL(obj);
- 
-     mal->cfg = 0x0007C000;
-     mal->esr = 0x00000000;
-@@ -127,7 +128,7 @@ static void dcr_write_mal(void *opaque, int dcrn, uint32_t val)
-     switch (dcrn) {
-     case MAL0_CFG:
-         if (val & 0x80000000) {
--            ppc4xx_mal_reset(DEVICE(mal));
-+            ppc4xx_mal_reset_hold(OBJECT(mal), RESET_TYPE_COLD);
-         }
-         mal->cfg = val & 0x00FFC087;
-         break;
-@@ -240,8 +241,10 @@ static void ppc4xx_mal_class_init(ObjectClass *oc, const void *data)
- {
-     DeviceClass *dc = DEVICE_CLASS(oc);
- 
-+    ResettableClass *rc = RESETTABLE_CLASS(oc);
-+
-     dc->realize = ppc4xx_mal_realize;
--    device_class_set_legacy_reset(dc, ppc4xx_mal_reset);
-+    rc->phases.hold = ppc4xx_mal_reset_hold;
-     /* Reason: only works as function of a ppc4xx SoC */
-     dc->user_creatable = false;
-     device_class_set_props(dc, ppc4xx_mal_properties);
-@@ -304,9 +307,9 @@ static void dcr_write_plb(void *opaque, int dcrn, uint32_t val)
-     }
+@@ -69,14 +70,14 @@ static void gen_downstream_write_config(PCIDevice *d, uint32_t address,
+     pcie_aer_write_config(d, address, val, len);
  }
  
--static void ppc405_plb_reset(DeviceState *dev)
-+static void ppc405_plb_reset_hold(Object *obj, ResetType type)
+-static void gen_downstream_reset(DeviceState *qdev)
++static void gen_downstream_reset_hold(Object *obj, ResetType type)
  {
--    Ppc4xxPlbState *plb = PPC4xx_PLB(dev);
-+    Ppc4xxPlbState *plb = PPC4xx_PLB(obj);
+-    PCIDevice *d = PCI_DEVICE(qdev);
++    PCIDevice *d = PCI_DEVICE(obj);
  
-     plb->acr = 0x00000000;
-     plb->bear = 0x00000000;
-@@ -330,8 +333,10 @@ static void ppc405_plb_class_init(ObjectClass *oc, const void *data)
- {
-     DeviceClass *dc = DEVICE_CLASS(oc);
- 
-+    ResettableClass *rc = RESETTABLE_CLASS(oc);
-+
-     dc->realize = ppc405_plb_realize;
--    device_class_set_legacy_reset(dc, ppc405_plb_reset);
-+    rc->phases.hold = ppc405_plb_reset_hold;
-     /* Reason: only works as function of a ppc4xx SoC */
-     dc->user_creatable = false;
- }
-@@ -486,9 +491,9 @@ static void dcr_write_ebc(void *opaque, int dcrn, uint32_t val)
-     }
+     pcie_cap_deverr_reset(d);
+     pcie_cap_slot_reset(d);
+     pcie_cap_arifwd_reset(d);
+-    pci_bridge_reset(qdev);
++    pci_bridge_reset(DEVICE(obj));
  }
  
--static void ppc405_ebc_reset(DeviceState *dev)
-+static void ppc405_ebc_reset_hold(Object *obj, ResetType type)
+ static void gen_downstream_realize(PCIDevice *d, Error **errp)
+@@ -170,6 +171,7 @@ static void gen_pcie_downstream_port_class_init(ObjectClass *klass,
  {
--    Ppc4xxEbcState *ebc = PPC4xx_EBC(dev);
-+    Ppc4xxEbcState *ebc = PPC4xx_EBC(obj);
-     int i;
+     DeviceClass *dc = DEVICE_CLASS(klass);
+     PCIDeviceClass *k = PCI_DEVICE_CLASS(klass);
++    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     ebc->addr = 0x00000000;
-@@ -516,8 +521,10 @@ static void ppc405_ebc_class_init(ObjectClass *oc, const void *data)
- {
-     DeviceClass *dc = DEVICE_CLASS(oc);
- 
-+    ResettableClass *rc = RESETTABLE_CLASS(oc);
-+
-     dc->realize = ppc405_ebc_realize;
--    device_class_set_legacy_reset(dc, ppc405_ebc_reset);
-+    rc->phases.hold = ppc405_ebc_reset_hold;
-     /* Reason: only works as function of a ppc4xx SoC */
-     dc->user_creatable = false;
+     k->config_write = gen_downstream_write_config;
+     k->realize = gen_downstream_realize;
+@@ -178,7 +180,7 @@ static void gen_pcie_downstream_port_class_init(ObjectClass *klass,
+     k->device_id = PCI_DEVICE_ID_REDHAT_PCIE_DSP;
+     set_bit(DEVICE_CATEGORY_BRIDGE, dc->categories);
+     dc->desc = "PCI Express Downstream Port";
+-    device_class_set_legacy_reset(dc, gen_downstream_reset);
++    rc->phases.hold = gen_downstream_reset_hold;
+     dc->vmsd = &vmstate_gen_pcie_downstream_port;
+     device_class_set_props(dc, gen_pcie_downstream_port_props);
  }
 -- 
 2.55.0
