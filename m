@@ -1,38 +1,39 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9853B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5B5E606A335
 	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 14:57:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=bVMytgYo
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=C7ghpzpH
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYdJ-0006g9-4y; Tue, 29 Dec 2026 09:57:01 -0500
+	id 1xiYcL-0005Mi-H2; Tue, 29 Dec 2026 09:56:01 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYdC-0006bo-2P
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:56:54 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYcJ-0005M9-Ps
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:56:00 -0500
 Received: from msg-4.mailo.com ([213.182.54.15] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYdA-0003qW-EF
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:56:53 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYcH-0003ao-Q7
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 09:55:59 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798556211; bh=aRww3W3i334gYvtxUN2cqG/av4ymbt0bX6IyBdKPPSY=;
+ t=1798556155; bh=IKv4IaBKBP21CNQNkNgQDwXdSA3Nmg+yapl2T5DtZ/A=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=bVMytgYo8dCm4FhX5sHitwXMzu2Vov5sBeTxizQBDkRPMLl/YrqpWUXluTTv5HdUw
- 8IYL1QyM7IBOZE0cUGku6uCbZsdfWxXSynSH8gJ1wXNEwPXxRW0kt8xP17xLvPiejT
- V99YpnqwGqH8jP/S9rHlSnD6CHA2+AkXBn4t9EtI=
-Received: by be1-1.in.mailobj.net [192.168.91.11] with ESMTP
+ b=C7ghpzpHiL7OI6Hf0QWjqlaK5OM66Op/JkMKMm8j99yfSL+xzD7oXEPt8DA/GdIBq
+ OAu/aIJ/1zrmCyPXHwGYdpBDUvcoX5IzeXqS399mNtNtdx/pB7zCshReG46hwiadXl
+ QeFfePD0ssSJGtPttzmq4DUPnmFhCVBz3YT79nnY=
+Received: by be1-6.in.mailobj.net [192.168.91.16] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 15:56:51 +0100 (CET)
-X-EA-Auth: z7PxBrMK5qNUgB3RG5m1vwaW7g2tIsjNOlY0Ndtn32ff8r+WHQQb49zVQQd6F9MaDn+G043lXMYFsEqnPQL3xgVtNyW2q749
+ Tue, 29 Dec 2026 15:55:55 +0100 (CET)
+X-EA-Auth: vUHRde6BjUX96NDjUJd5Rb6lU/C3NZ5dN00yYJiWNYtY/Gln/daV8ndNblvxzAWlK3UA3urEYgFTe6QDUai+5AqyGQn6X6FY
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 007/159] hw/audio/intel-hda: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:52:58 +0100
-Message-ID: <20261229145532.53540-8-philmd@mailo.com>
+Subject: [PULL 002/159] hw/s390x/ccw: Remove deprecated s390-ccw-virtio-5.2
+ machine
+Date: Tue, 29 Dec 2026 15:52:53 +0100
+Message-ID: <20261229145532.53540-3-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -67,61 +68,44 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+From: Philippe Mathieu-Daudé <philmd@linaro.org>
 
-Replace the deprecated device_class_set_legacy_reset() with the
-three-phase ResettableClass interface by setting phases.hold directly,
-as TYPE_PCI_DEVICE does not implement a parent reset method.
+This machine has been supported for a period of more than 6 years.
+According to our versioned machine support policy (see commit
+ce80c4fa6ff "docs: document special exception for machine type
+deprecation & removal") it can now be removed.
 
-Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
-Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261130-audio-resettable-v1-3-8c05d5953617@gmail.com>
-[PMD: Description wrapped to 72 chars]
+Signed-off-by: Philippe Mathieu-Daudé <philmd@linaro.org>
+Reviewed-by: Thomas Huth <thuth@redhat.com>
+Message-ID: <20251017133002.61410-6-philmd@linaro.org>
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/audio/intel-hda.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ hw/s390x/s390-virtio-ccw.c | 12 ------------
+ 1 file changed, 12 deletions(-)
 
-diff --git a/hw/audio/intel-hda.c b/hw/audio/intel-hda.c
-index 514df06885ee..18b1cdf61baf 100644
---- a/hw/audio/intel-hda.c
-+++ b/hw/audio/intel-hda.c
-@@ -20,6 +20,7 @@
- #include "qemu/osdep.h"
- #include "hw/pci/pci.h"
- #include "hw/core/qdev-properties.h"
-+#include "hw/core/resettable.h"
- #include "hw/pci/msi.h"
- #include "monitor/qdev.h"
- #include "qemu/timer.h"
-@@ -1073,10 +1074,10 @@ static const MemoryRegionOps intel_hda_mmio_ops = {
- 
- /* --------------------------------------------------------------------- */
- 
--static void intel_hda_reset(DeviceState *dev)
-+static void intel_hda_reset_hold(Object *obj, ResetType type)
- {
-     BusChild *kid;
--    IntelHDAState *d = INTEL_HDA(dev);
-+    IntelHDAState *d = INTEL_HDA(obj);
-     HDACodecDevice *cdev;
- 
-     intel_hda_regs_reset(d);
-@@ -1228,12 +1229,13 @@ static void intel_hda_class_init(ObjectClass *klass, const void *data)
- {
-     DeviceClass *dc = DEVICE_CLASS(klass);
-     PCIDeviceClass *k = PCI_DEVICE_CLASS(klass);
-+    ResettableClass *rc = RESETTABLE_CLASS(klass);
- 
-     k->realize = intel_hda_realize;
-     k->exit = intel_hda_exit;
-     k->vendor_id = PCI_VENDOR_ID_INTEL;
-     k->class_id = PCI_CLASS_MULTIMEDIA_HD_AUDIO;
--    device_class_set_legacy_reset(dc, intel_hda_reset);
-+    rc->phases.hold = intel_hda_reset_hold;
-     dc->vmsd = &vmstate_intel_hda;
-     device_class_set_props(dc, intel_hda_properties);
+diff --git a/hw/s390x/s390-virtio-ccw.c b/hw/s390x/s390-virtio-ccw.c
+index 447f5084438a..12ce7f3ceeb2 100644
+--- a/hw/s390x/s390-virtio-ccw.c
++++ b/hw/s390x/s390-virtio-ccw.c
+@@ -1277,18 +1277,6 @@ static void ccw_machine_6_0_class_options(MachineClass *mc)
  }
+ DEFINE_CCW_MACHINE(6, 0);
+ 
+-static void ccw_machine_5_2_instance_options(MachineState *machine)
+-{
+-    ccw_machine_6_0_instance_options(machine);
+-}
+-
+-static void ccw_machine_5_2_class_options(MachineClass *mc)
+-{
+-    ccw_machine_6_0_class_options(mc);
+-    compat_props_add(mc->compat_props, hw_compat_5_2, hw_compat_5_2_len);
+-}
+-DEFINE_CCW_MACHINE(5, 2);
+-
+ static void ccw_machine_register_types(void)
+ {
+     type_register_static(&ccw_machine_info);
 -- 
 2.55.0
 
