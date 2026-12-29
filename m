@@ -1,73 +1,73 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE1D606A31F
-	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 00:31:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 003D9606A31F
+	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 00:31:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lezr0kLd
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qP6ga7ay
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xihaD-0001bd-1g; Tue, 29 Dec 2026 19:30:25 -0500
+	id 1xihaE-0001c7-6a; Tue, 29 Dec 2026 19:30:26 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zhengxiuyuan3@gmail.com>)
- id 1xiglG-0005Ox-UL
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 18:37:46 -0500
-Received: from mail-qt1-x82d.google.com ([2607:f8b0:4864:20::82d])
+ id 1xiglC-0005Ms-8r
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 18:37:42 -0500
+Received: from mail-qt1-x835.google.com ([2607:f8b0:4864:20::835])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <zhengxiuyuan3@gmail.com>)
- id 1xiglE-00064S-5s
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 18:37:45 -0500
-Received: by mail-qt1-x82d.google.com with SMTP id
- d75a77b69052e-5608ce4f308so70007571cf.3
- for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 15:37:43 -0800 (PST)
+ id 1xigl9-00060j-Tt
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 18:37:41 -0500
+Received: by mail-qt1-x835.google.com with SMTP id
+ d75a77b69052e-55eafee7931so95105461cf.3
+ for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 15:37:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798587463; x=1799192263; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1798587459; x=1799192259; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=LaAG9DWG6C/UwhWmqtqsfSOnHszLyCn5JECIwi9c+Fw=;
- b=lezr0kLdC6mbIFGGwwcLYQNgNjuoBqBhQcnWSqV2EnODFU4rJXEXa6lqUTXYgGDdSo
- rfICebjKG0eComtbsFQPvoDEph8RzcR0hgHvRG6ULplf5HS8O/g9tCilvqs4arg7qs/k
- TtneauOIrnCaCJ+HgWgpFpp0oqsQ3nizbnsktyTKhQ+mlofgNqA0K+ESwcRhuNgwLzCR
- i0sO/Ylqd+0gLS7GSnWT9l3I/sWaGTE4hl8gn1ppFkMB5bqh3KphSdo63x1AJtN6xs2q
- MI7roEu8FqYuixPj73zKj/3IC+u+SoQVq2pN68geKYGWw0v9TPNMYoQs1s9/DCYBqFzC
- ONpA==
+ bh=Z1A4dsqgMmXIw347DdlLNuZUiP1cwcAxdQCsauowqbk=;
+ b=qP6ga7ay12lcL9bvuB27w9r/bT/lGPgwVu2My6uYkgSi3Ouei/a1OqjFmvtzp88be0
+ PQx+5Xk/mo6uayVuLYjObnbFvYmNwlro4aKudjyaf8VpFZ8pFZrL7GwxjAjk53eW9Wpz
+ 1zKcJMrK68NjDMvU7j6CoyK7vqOVUqmfxyw+sl95sMHtmoqcVNas+Gjoz5Sk3xz0HAfH
+ vb+xxizUeSySIFu8hCWrLtj27bYxunjVT4duJKjnF/lyoR6JOMVOw8EO1zQKqUOLf0fH
+ UM8GT3rjPIZDPv6Avb8SZKAZ4NpxVYIMCvpMYvlV2nZKAbcbDgbf+O837m8Sui8LDMTg
+ jf9Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798587463; x=1799192263;
+ d=1e100.net; s=20260707; t=1798587459; x=1799192259;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=LaAG9DWG6C/UwhWmqtqsfSOnHszLyCn5JECIwi9c+Fw=;
- b=SnrOGyol2DGv52z36pgwq5CvOC49O1ThS5yLdUtAaRAGQGNftiX08Ut8qrzBjIwnQ5
- eml5GC+Zx+RhvNyeKBCqg2J7B3gBeVmStW4IZq2l2HC5H+YDfWAYbXee3vXpU3VBUtnF
- IsUn1CeLsG4kWtFIb9Q+03JxOK5DmydG6hbZM8XpNCDgCVScSu3D0qTtSr1gtf3mIdev
- Ax5M4OZhYZq2A+/WzY5uLmKwBPcjtewCycft09F94g3N3pgFk5j8T2sVTioDx/QNOaIu
- Htq5UUytPMFfc5+f31lFniwc5KX/vL8YpedRTR1z+vcOeR4y4FDTzE6jWvwtv/xl+c5z
- QGtg==
-X-Gm-Message-State: AB4q+uFvDYA1UzHW9TuwflXCUy7+VWwsJJDqLWWvHjBrtE6dti/2hq9W
- G+Vv6H7EJncn8WYxga2LPBEAZyzT/a+P5XdNtPpMeL5jDgBnbXt9qzZe7r8to42h7lk=
-X-Gm-Gg: AZFdTZeiC2+RIwzRE0eS8tHzAzduQbIIlREDTI6w0JSvwRF6Li3AKdtYoAAGFJbLpFd
- VyFI1L1ism86twWvEoFjRjQx7sQRBiEuXdeEcbzUnGgDJyg9v6KVBXZKq58lRwHncsKdq9l5a2L
- Dym4uawPtPHH+QJezNVFFjYSlGDAMsWnrRzAoyYvGJ1yLqEXLoZ+7tn7clQPZHlEs7oVhWB7OyX
- QoX3fwyGQtDGVa6u5bVEf6sI9QhgNDxSDqsyzq6HLsbIiR6Rvzv9RFbeBQHvjeED+O+I6Uzqqp8
- L0knl0J0Tj/3rntz+rrzA4dGw5Z8JixDcPX4oNjTK+VQv7mYkyDIVTd5QTeJCsuhr0XMkb6k0dx
- dyHr7MambCFfSOS7mmOPkYGbjdXBcvV2IWXcJitykcJRt530MuK3NbIPJVm8eLq09KNLKc4e3cd
- tNhZYgYO7erQ8Uoq7/dMu9wN0Bp3DtM9KcJRaY0R5GstXegZWtbCuyrcAqxe309EGInC6l7sTHn
- +Ajo2bd8wExBz3iBWBVrGSXkYebD5r5W41MkaWZPMFf64Dd0q+2O1L2eeBiJfHCJoZQsmeLkEyk
- v8qPHjTfeq5OM1m/XMisU0ZjcNy7k8pHaKv0lvAwO5v4Xb2cmyi8RWFV0ihiWSvsgQuLZofOM1K
- xVpG8fZ3bIkCZ5EetIzDiSjX6G5wGM4oPVLHL+tyBofDYvB5RdAPYCW3OxfZVispNSBewDi87/l
- wxeA==
-X-Received: by 2002:a05:622b:1d4:20b0:560:81bc:9e85 with SMTP id
- d75a77b69052e-5608f45d71fmr343348011cf.16.1798587462994; 
- Tue, 29 Dec 2026 15:37:42 -0800 (PST)
+ bh=Z1A4dsqgMmXIw347DdlLNuZUiP1cwcAxdQCsauowqbk=;
+ b=EKaXDr9jtubkkDheKAGbe2YlrKTKtu9p0gGGFvYaTCpGMPdfeq6HP86i9hONKmNEo+
+ B3gG+4fcEjj1NXxZtW3JM5bKLjjXVhKGHxjmYiedG1pryTtmYPuCHSG0iWGG9F0ty70X
+ 4+dhp9EPs/r3zfmBvSodXj7L+NZ1kd17e4s3N1INjdt3jK/wqjy/zXrK8oU76PlEQeQ1
+ 7v3XVLOwLEK48Z0JCs5D4sKHJz3LpkRwwVcqzSL/AYMhDIcSdAi6B9tipfmirp329za6
+ oguksE+iNn5MNgtWSQb7BMCQbWuFN1igaSYN2XTLyAQJF5orQOgcYLVn598WN/F9Q7st
+ hlHg==
+X-Gm-Message-State: AB4q+uGoxlb5riROlESlrae961cOFJ17cZ18n0PYEUH2IjVR5RmvpOFv
+ zKUd8Kk4RZEwc0gHfaNt2zNU+HO1oDuv1uQD+ZY3U/zWqGl0lDl36KwB7ff4161wCSQ=
+X-Gm-Gg: AZFdTZfi8Dls2z+RY/N/qpscmyfzDaJCR5s0p5Ug6wSpX5zkbUHsec5/tVRdLSxHPeO
+ 5ROafmFh2hARiocy5yDcuv7ck84hK21Ov5LMll7iGRHzdcGoW6iWjtaLqYPDfG09VNXqTdyKoDX
+ c87Tz4kTASSHgJqOvR30FOKnDe9uOm4N1Rnlk33KfPNAVhRHLEyxwpFQaqSsyJQDkp8DdiOiPxU
+ +bJIOBaB1/by2V4hoEJV+qbu/qthUHpNJneMmZelyziEMe9OhYbzJxTxEnFRXUONeybGoWgG5Gg
+ XS5SxBm8iIsfVbMl8rD82L/XFOnARwo90oDP69NRrcoPUgVW6pnxQEntetn3s6GN0PxYuibmwcE
+ zKrB1QkiGROgR94Z9yRzp6mU3iyJ45oscm0ujlR9KvrdqKLO4OLhoutJU+4BEGNn8VnXpVrh9d+
+ 9xPFCL2SiLVC2DIYLH9jSpv3nGSx6I2CtwjdHdyBnMNqfv1fbzwvvpEP4nMmDtHKPgFBjWhVrrj
+ q4UQKmU8J/H92p3qqBluqokpJfwUnNjTqTaWc4xwmXZWfcMIK1ki0lBeLcffDQszrH2BEIpg/ls
+ iRG9zdH04XVaGVpcIr009Jm5rUk1Rssn6HSPF5CSIUUPQjbw/Zy6jT8DEs+w4C7FJ5XcdOsCA6F
+ 9O11an3nbmJ7CVvhpIpie62YPtUNOKXbtDC8RtHp4tY4Q75B1yrPwFy6kOnP4utk6Ebe5bcB60b
+ uWnaM=
+X-Received: by 2002:a05:622a:34a:b0:560:8d2f:6fc9 with SMTP id
+ d75a77b69052e-5608f51413cmr378358231cf.74.1798587459008; 
+ Tue, 29 Dec 2026 15:37:39 -0800 (PST)
 Received: from garret-gcp.us-east4-c.c.peppy-appliance-482116-q3.internal
  (99.74.48.34.bc.googleusercontent.com. [34.48.74.99])
  by smtp.gmail.com with ESMTPSA id
- d75a77b69052e-5606a698462sm265122361cf.29.2026.12.29.15.37.42
+ d75a77b69052e-5606a698462sm265122361cf.29.2026.12.29.15.37.38
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 15:37:42 -0800 (PST)
+ Tue, 29 Dec 2026 15:37:38 -0800 (PST)
 From: Xiuyuan Zheng <zhengxiuyuan3@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: Palmer Dabbelt <palmer@dabbelt.com>,
@@ -77,18 +77,17 @@ Cc: Palmer Dabbelt <palmer@dabbelt.com>,
  LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
  Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org,
  qemu-stable@nongnu.org
-Subject: [PATCH 2/2] tests/tcg/riscv32: Test VS timer interrupts when toggling
- STCE
-Date: Tue, 29 Dec 2026 23:37:13 +0000
-Message-ID: <1be9c2a65908c8f626ac9eeb45fdfd707ced901a.1798585424.git.zhengxiuyuan3@gmail.com>
+Subject: [PATCH 1/2] target/riscv: Fix STCE enable check in write_henvcfgh()
+Date: Tue, 29 Dec 2026 23:37:12 +0000
+Message-ID: <fd2064e8ae26faf1f6d575efef039b9b25c26cc5.1798585424.git.zhengxiuyuan3@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1798585424.git.zhengxiuyuan3@gmail.com>
 References: <cover.1798585424.git.zhengxiuyuan3@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::82d;
- envelope-from=zhengxiuyuan3@gmail.com; helo=mail-qt1-x82d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::835;
+ envelope-from=zhengxiuyuan3@gmail.com; helo=mail-qt1-x835.google.com
 X-Spam_score_int: -1
 X-Spam_score: -0.2
 X-Spam_bar: /
@@ -109,96 +108,46 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add an RV32 regression test for GitLab issue 5146.
+On RV32, henvcfg.STCE is accessed through bit 31 of henvcfgh,
+while HENVCFG_STCE represents bit 63 of the full register.
 
-Set vstimecmp to zero while henvcfgh.STCE is clear, then verify
-that mip.VSTIP is initially clear, becomes set when STCE is
-enabled, and clears again when STCE is disabled.
+write_henvcfgh() correctly uses the shifted value valh to detect
+STCE changes, but uses the unshifted value val when notifying
+riscv_timer_stce_changed(). Consequently, the enable argument is
+always false, preventing the VS timer from being armed when STCE
+is set.
 
-Avoid rewriting vstimecmp between checks, since doing so would
-trigger a timer update and mask the original bug.
+Use valh for the enable check, consistent with write_menvcfgh().
 
-AI-used-for: tests
+Fixes: dff5f515409f ("target/riscv: Enable/Disable S/VS-mode Timer when STCE bit is changed")
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5146
+Cc: qemu-stable@nongnu.org
+AI-used-for: code
 Signed-off-by: Xiuyuan Zheng <zhengxiuyuan3@gmail.com>
 ---
- tests/tcg/riscv32/system/meson.build   |  5 +++
- tests/tcg/riscv32/test-henvcfgh-stce.S | 45 ++++++++++++++++++++++++++
- 2 files changed, 50 insertions(+)
- create mode 100644 tests/tcg/riscv32/test-henvcfgh-stce.S
+ target/riscv/tcg/csr.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tests/tcg/riscv32/system/meson.build b/tests/tcg/riscv32/system/meson.build
-index 44388af..400a93b 100644
---- a/tests/tcg/riscv32/system/meson.build
-+++ b/tests/tcg/riscv32/system/meson.build
-@@ -23,6 +23,11 @@ tests += {
- }
+diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
+index c6e63d6..fcb6e21 100644
+--- a/target/riscv/tcg/csr.c
++++ b/target/riscv/tcg/csr.c
+@@ -3789,7 +3789,7 @@ static RISCVException write_henvcfgh(CPURISCVState *env, int csrno,
+     }
  
- tests += {
-+  'test-henvcfgh-stce.S': {
-+    'cflags': cflags,
-+    'qemu_args': ['-cpu', 'max', qemu_args],
-+  },
-+
-   'test-mstatush-mpelp.S': {
-     'cflags': cflags,
-     'qemu_args': ['-cpu', 'max', qemu_args],
-diff --git a/tests/tcg/riscv32/test-henvcfgh-stce.S b/tests/tcg/riscv32/test-henvcfgh-stce.S
-new file mode 100644
-index 0000000..5eacfe8
---- /dev/null
-+++ b/tests/tcg/riscv32/test-henvcfgh-stce.S
-@@ -0,0 +1,45 @@
-+/*
-+ * Check that toggling henvcfgh.STCE updates mip.VSTIP without another
-+ * write to vstimecmp (GitLab #5146).
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+#define ENVCFGH_STCE (1 << 31)
-+#define MIP_VSTIP    (1 << 6)
-+
-+	.option	norvc
-+	.text
-+	.global	_start
-+_start:
-+	lla	t0, fail
-+	csrw	mtvec, t0
-+
-+	/* Set an expired compare value while the VS timer is disabled. */
-+	li	t0, ENVCFGH_STCE
-+	csrs	menvcfgh, t0
-+	csrc	henvcfgh, t0
-+	csrw	vstimecmph, zero
-+	csrw	vstimecmp, zero
-+	csrr	t1, mip
-+	andi	t1, t1, MIP_VSTIP
-+	bnez	t1, fail
-+
-+	csrs	henvcfgh, t0
-+	csrr	t1, mip
-+	andi	t1, t1, MIP_VSTIP
-+	beqz	t1, fail
-+
-+	csrc	henvcfgh, t0
-+	csrr	t1, mip
-+	andi	t1, t1, MIP_VSTIP
-+	bnez	t1, fail
-+
-+	li	t1, 0x5555	/* FINISHER_PASS */
-+	j	finish
-+fail:
-+	li	t1, 0x13333	/* FINISHER_FAIL, code 1 */
-+finish:
-+	li	t0, 0x100000
-+	sw	t1, 0(t0)
-+	j	.
+     if (stce_changed) {
+-        riscv_timer_stce_changed(env, false, !!(val & HENVCFG_STCE));
++        riscv_timer_stce_changed(env, false, !!(valh & HENVCFG_STCE));
+     }
+ 
+     return RISCV_EXCP_NONE;
 
