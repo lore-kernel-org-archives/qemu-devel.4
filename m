@@ -1,48 +1,48 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8503606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAD65606A682
 	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 18:34:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=ZZagkhtz;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rev.ng header.i=@rev.ng header.a=rsa-sha256 header.s=dkim header.b=lmtMb6ZZ
+	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=KLrLmgta;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rev.ng header.i=@rev.ng header.a=rsa-sha256 header.s=dkim header.b=nTPv5vzc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
 	 s=lists1p-gnu-org; h=From:MIME-Version:References:In-Reply-To:Date:Subject:
-	To; bh=mb1dEwswhnWdsO39eK1FtREHfBxcze6BR4zGGmRsSRk=; b=ZZagkhtzxYxo2G++ZLLaBz
-	bqP7eIMkAwqC2eXYnRC7RclsU6jH9TrKygZs91K/eLwcvWqOxb+GT/MyCclZmx/WMKawnCeZGx9fk
-	YkN6qvejrQqNAH2JkJzbO02jL94HKiwPWI0GbyqwKtFN7xqL3GK/sk5LCg7h1k2Lv11mxm6KOynA2
-	p940WVNszJtXOhBtlz1nYJZoKx2q6U6sWkwoLzsYJsrXo6Ix+WmP1dIeMXK/5GV6uW/DoGv7uyS7E
-	OTAZPkjmVeCt6abj5PxZwfomRbitivtuwYf2RKJzjE8v+6ElylWFz7QXC5O2z5cBjWRlnfdcxVM5a
-	zp36xak7z1gw==;
+	To; bh=lFDNX+4GWSs+Tnk6ANxBEqMC7WqVov6/cSB0j0s1TdU=; b=KLrLmgtagnBIa46vOsYRRK
+	xlv9vp6N4a6weESqNR++C+T5wh0LM4cvAwp/RHtQ0GusqjKQIJxzl0hXs7qQl/iRlTPI7xaUqYoGp
+	4mfhv7KkdNmHbVGpFjSE8/dzZtw6RI9ZVjX/EsO381FGbeZIr8i5SV/Gk6iat+HK8bSADxj6pTrxf
+	5DsqRtyDpFHWyDYB1OE8iGqBj0tZg8J5UVxsViR56HtqmsmBxvJDuzMPmMPB/CCgOYCxIBXfWtkio
+	Pixxy3fhnkmDfYMW1+uYZ94eSMiLV5MMlRewa7nilq+9dtYKRN8TsSxHQQODYuSSIe7WsnyVDuuDE
+	qofdB4jSZWtw==;
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xibxH-0007V9-GW; Tue, 29 Dec 2026 13:29:51 -0500
+	id 1xibwi-0006Yh-G7; Tue, 29 Dec 2026 13:29:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibvm-0004zu-1H
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:28:25 -0500
+ (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibvT-0004je-1w
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:28:03 -0500
 Received: from rev.ng ([94.130.142.21])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibvk-0004gS-EZ
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:28:17 -0500
+ (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xibvF-0002Ac-4K
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 13:27:50 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rev.ng;
  s=dkim; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
  Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
  List-Post:List-Owner:List-Archive:List-Unsubscribe:List-Unsubscribe-Post:
- List-Help; bh=mb1dEwswhnWdsO39eK1FtREHfBxcze6BR4zGGmRsSRk=; b=lmtMb6ZZ6pfrWWD
- r9nPOUaH3Fo2Mhb264T4DyosVfPBB+KrkQhCf7krXpynO1gv2x+VluOeQsEUQDgfZ7fYuZ9OT/jR3
- a6iM0bjUpfu8whl+undEmii8sV8CtGKO4Z7pF9FP5ljWS1PdEEffNMwPIKxdl/GdcJNRKGosxEQt0
- bA=;
+ List-Help; bh=lFDNX+4GWSs+Tnk6ANxBEqMC7WqVov6/cSB0j0s1TdU=; b=nTPv5vzcdIfgF69
+ IYoxDtX3zPp6NgevXAYvpECTNmikhMxXBnrEZLqlrC1TJlwphIDsndONyYxfOeMhLvXi4k+XGEqim
+ TXz93mAa2x0mPQXT/ZzZwxDPnYY3tfrOBnL/ipyM9+1CcS0HRwtnbhTVFN7jkz4wFi5HfQvrptHC8
+ os=;
 To: qemu-devel@nongnu.org
 Cc: ale@rev.ng, dev@anjo.sh, brian.cain@oss.qualcomm.com,
  philmd@oss.qualcomm.com, pierrick.bouvier@oss.qualcomm.com,
  richard.henderson@linaro.org, Anton Johansson <anjo@rev.ng>
-Subject: [PATCH v3 46/56] target/hexagon: Add temporary vector storage
-Date: Tue, 29 Dec 2026 19:33:01 +0100
-Message-ID: <20261229183312.27880-47-anjo@rev.ng>
+Subject: [PATCH v3 27/56] helper-to-tcg: PrepareForTcgPass, transform GEPs
+Date: Tue, 29 Dec 2026 19:32:42 +0100
+Message-ID: <20261229183312.27880-28-anjo@rev.ng>
 In-Reply-To: <20261229183312.27880-1-anjo@rev.ng>
 References: <20261229183312.27880-1-anjo@rev.ng>
 X-Archived-By: <archiver.kernel.org>
@@ -76,36 +76,658 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When helper-to-tcg emits vector code it sometimes need storage for
-intermediate temporary vectors.  Add a `tmp_vmem` field when using
-helper-to-tcg that gets passed via `--temp-vector-block=tmp_vmem`.
+getelementptr (GEP) instructions in LLVM IR represent general pointer
+arithmetic (struct field access, array indexing, ...).  From the
+perspective of TCG, three distinct cases are important and are
+transformed into pseudo instructions respectively:
 
-Note, the Hexagon frontend already has a block of memory set aside
-for temporary vector storage `tmp_VReg`, which is used by HVX helpers.
-helper-to-tcg cannot reuse this field without doing extra occupancy
-tracking, since we might ovewrite temporaries written by existing HVX
-helpers.
+  * Struct accesses whose offset into the struct map to a TCG global are
+    transformed into `call @AccessGlobalValue(structindex, offset)`;
+
+  * Struct accesses whose offset into the struct map to an array of TCG
+    globals are transformed into `call @AccessGlobalArray(structindex,
+    offset, index)`;
+
+  * Otherwise, access is converted to general pointer arithmetic in LLVM IR using
+    `call @PtrAdd(...)`.
+
+These three cases are treated differently in the backend and all other
+GEPs are considered erroneous.  GEPs with indices coming from `select`
+instructions are split into multiple GEPs, otherwise the total offset
+is unknown and we cannot map them to globals.
 
 Signed-off-by: Anton Johansson <anjo@rev.ng>
 ---
- target/hexagon/cpu.h | 4 ++++
- 1 file changed, 4 insertions(+)
+ subprojects/helper-to-tcg/meson.build         |   1 +
+ .../PrepareForTcgPass/PrepareForTcgPass.cpp   |  14 +-
+ .../src/PrepareForTcgPass/TransformGEPs.cpp   | 523 ++++++++++++++++++
+ .../src/PrepareForTcgPass/TransformGEPs.hpp   |  45 ++
+ 4 files changed, 582 insertions(+), 1 deletion(-)
+ create mode 100644 subprojects/helper-to-tcg/src/PrepareForTcgPass/TransformGEPs.cpp
+ create mode 100644 subprojects/helper-to-tcg/src/PrepareForTcgPass/TransformGEPs.hpp
 
-diff --git a/target/hexagon/cpu.h b/target/hexagon/cpu.h
-index 3cb5ecee93..9ee138c007 100644
---- a/target/hexagon/cpu.h
-+++ b/target/hexagon/cpu.h
-@@ -244,6 +244,10 @@ typedef struct CPUArchState {
-     MMVector future_VRegs[VECTOR_TEMPS_MAX] QEMU_ALIGNED(16);
-     MMVector tmp_VRegs[VECTOR_TEMPS_MAX] QEMU_ALIGNED(16);
+diff --git a/subprojects/helper-to-tcg/meson.build b/subprojects/helper-to-tcg/meson.build
+index f49099f945..fc56209123 100644
+--- a/subprojects/helper-to-tcg/meson.build
++++ b/subprojects/helper-to-tcg/meson.build
+@@ -46,6 +46,7 @@ sources = [
+     'src/PrepareForOptPass/PrepareForOptPass.cpp',
+     'src/PseudoInst.cpp',
+     'src/PrepareForTcgPass/PrepareForTcgPass.cpp',
++    'src/PrepareForTcgPass/TransformGEPs.cpp',
+ ]
  
-+#ifdef TARGET_HELPER_TO_TCG
-+    uint8_t tmp_vmem[1024] QEMU_ALIGNED(16);
-+#endif
+ clang = bindir / 'clang'
+diff --git a/subprojects/helper-to-tcg/src/PrepareForTcgPass/PrepareForTcgPass.cpp b/subprojects/helper-to-tcg/src/PrepareForTcgPass/PrepareForTcgPass.cpp
+index f01504e217..852f11e3d4 100644
+--- a/subprojects/helper-to-tcg/src/PrepareForTcgPass/PrepareForTcgPass.cpp
++++ b/subprojects/helper-to-tcg/src/PrepareForTcgPass/PrepareForTcgPass.cpp
+@@ -16,6 +16,9 @@
+ //
+ 
+ #include "PrepareForTcgPass.hpp"
++#include "MapDebugInfoAnalysis.hpp"
++#include "MapTcgGlobalAnalysis.hpp"
++#include "TransformGEPs.hpp"
+ 
+ #include <llvm/ADT/PostOrderIterator.h>
+ #include <llvm/ADT/SCCIterator.h>
+@@ -160,5 +163,14 @@ PreservedAnalyses PrepareForTcgPass::run(Module &M,
+     for (Function &F : M) {
+         demotePhis(F);
+     }
+-    return PreservedAnalyses::none();
++    const auto &Mappings = MAM.getResult<MapTcgGlobalAnalysis>(M);
++    const auto &DebugInfo = MAM.getResult<MapDebugInfoAnalysis>(M);
++    for (Function &F : M) {
++        transformGEPs(M, F, Mappings.Globals, Mappings.TypeIndexMap, DebugInfo);
++    }
++    // The mapping table is unchanged, and the generated pseudo instructions
++    // refer to the type indices assigned by this analysis.
++    PreservedAnalyses PA;
++    PA.preserve<MapTcgGlobalAnalysis>();
++    return PA;
+ }
+diff --git a/subprojects/helper-to-tcg/src/PrepareForTcgPass/TransformGEPs.cpp b/subprojects/helper-to-tcg/src/PrepareForTcgPass/TransformGEPs.cpp
+new file mode 100644
+index 0000000000..4d24b299e4
+--- /dev/null
++++ b/subprojects/helper-to-tcg/src/PrepareForTcgPass/TransformGEPs.cpp
+@@ -0,0 +1,523 @@
++//
++//  Copyright(c) 2026 rev.ng Labs Srl. All Rights Reserved.
++//
++//  This program is free software; you can redistribute it and/or modify
++//  it under the terms of the GNU General Public License as published by
++//  the Free Software Foundation; either version 2 of the License, or
++//  (at your option) any later version.
++//
++//  This program is distributed in the hope that it will be useful,
++//  but WITHOUT ANY WARRANTY; without even the implied warranty of
++//  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++//  GNU General Public License for more details.
++//
++//  You should have received a copy of the GNU General Public License
++//  along with this program; if not, see <http://www.gnu.org/licenses/>.
++//
 +
-     MMQReg future_QRegs[NUM_QREGS] QEMU_ALIGNED(16);
- 
-     /* Active HLX context, or NULL when disabled or unavailable. */
++#include "TransformGEPs.hpp"
++#include "Error.hpp"
++#include "MapDebugInfoAnalysis.hpp"
++#include "PseudoInst.hpp"
++
++#include <llvm/ADT/SmallSet.h>
++#include <llvm/ADT/SmallVector.h>
++#include <llvm/ADT/iterator_range.h>
++#include <llvm/IR/DerivedTypes.h>
++#include <llvm/IR/Function.h>
++#include <llvm/IR/IRBuilder.h>
++#include <llvm/IR/InstIterator.h>
++#include <llvm/IR/Module.h>
++#include <llvm/IR/Operator.h>
++#include <llvm/IR/PatternMatch.h>
++#include <llvm/IR/Value.h>
++#include <llvm/Support/Debug.h>
++#include <llvm/Transforms/Utils/Local.h>
++
++#define DEBUG_TYPE "transform-geps"
++
++using namespace llvm;
++using namespace PatternMatch;
++
++// collectIndices will, given a `getelementptr` (GEP) instruction, construct an
++// array of `GepIndex` structs keeping track of the total offset into the struct
++// along with some access information.  For instance,
++//
++//   struct SubS {
++//      uint8_t a;
++//      uint8_t b;
++//      uint8_t c;
++//   };
++//
++//   struct S {
++//      uint64_t i;
++//      struct SubS sub[3];
++//   };
++//
++//   void f(struct S *s, int idx) {
++//      S->sub[idx].a = ...
++//      S->sub[idx].b = ...
++//      S->sub[idx].c = ...
++//   }
++//
++// would correspond to the following GEPs
++//
++//   getelementptr %struct.S, ptr %s, i64 0, i32 1, %idx, i32 0
++//   getelementptr %struct.S, ptr %s, i64 0, i32 1, %idx, i32 1
++//   getelementptr %struct.S, ptr %s, i64 0, i32 1, %idx, i32 2
++//
++// or the following GepIndex's
++//
++//   {`0`,20,false}, {`1`,8,false}, {`%idx`,4,true}, {`0`,0,false};
++//   {`0`,20,false}, {`1`,8,false}, {`%idx`,4,true}, {`1`,0,false};
++//   {`0`,20,false}, {`1`,8,false}, {`%idx`,4,true}, {`2`,0,false};
++//
++
++// Represents a single index in `getelementptr`
++struct GepIndex {
++    // Index value
++    Value *V;
++    // Size indexed
++    uint64_t Size;
++    // Wether the index corresponds to a C `array[index]` access.  Non-constant
++    // array accesses cannot be folded into an offset that is easily mapped to a
++    // TCG global, we allow a single array access and map `array[index].field`
++    // to `tcg_array[index]`.  All non-array offsets are assumed to be constants
++    // and are folded into a single constant used to identify the TCG global
++    // being mapped.
++    bool IsArrayAccess = false;
++};
++
++using GepIndices = SmallVector<GepIndex, 2>;
++
++// Represents a `getelementptr` that's been reduced to global access.
++struct GlobalAccessInfo {
++    uint64_t Offset;
++    StringRef BaseTypeName;
++    // Array access information, corresponds to `GepIndex::Value` and
++    // `GepIndex::Size` when `GepIndex::IsArrayAccess` is set.  Only allow a
++    // single level or array accesses.
++    Value *ArrayIndex;
++    uint64_t ArrayIndexSize;
++};
++
++using GlobalAccessMap = DenseMap<Value *, GlobalAccessInfo>;
++
++static Expected<GepIndices> collectIndices(const DataLayout &DL,
++                                           GEPOperator *Gep) {
++    Type *PtrOpTy = Gep->getPointerOperandType();
++    if (!PtrOpTy->isPointerTy() or Gep->getType()->isVectorTy()) {
++        return mkError("GEPs on vectors are not handled!");
++    }
++    Type *InternalTy = Type::getIntNTy(Gep->getContext(), 64);
++    auto *One = ConstantInt::get(InternalTy, 1u);
++
++    GepIndices Result;
++    Type *CurrentTy = PtrOpTy;
++
++    // Handle initial pointer dereference
++    auto Begin = Gep->idx_begin();
++    {
++        CurrentTy = Gep->getSourceElementType();
++        size_t FixedSize = DL.getTypeAllocSize(CurrentTy).getFixedValue();
++        Result.push_back(
++            GepIndex{*Begin, FixedSize,
++                     /* IsArrayAccess= */ !isa<ConstantInt>(*Begin)});
++        ++Begin;
++    }
++
++    for (auto &Arg : make_range(Begin, Gep->idx_end())) {
++        switch (CurrentTy->getTypeID()) {
++        case Type::ArrayTyID: {
++            CurrentTy = cast<ArrayType>(CurrentTy)->getElementType();
++            size_t FixedSize = DL.getTypeAllocSize(CurrentTy).getFixedValue();
++            Result.push_back(
++                GepIndex{Arg.get(), FixedSize, /* IsArrayAccess= */ true});
++        } break;
++        case Type::StructTyID: {
++            auto *StructTy = cast<StructType>(CurrentTy);
++            auto *Constant = cast<ConstantInt>(Arg.get());
++            if (Constant->getBitWidth() > DL.getPointerSizeInBits()) {
++                return mkError(
++                    "GEP to struct with unsupported index bit width!");
++            }
++            uint64_t ConstantValue = Constant->getZExtValue();
++            uint64_t ElementOffset =
++                DL.getStructLayout(StructTy)->getElementOffset(ConstantValue);
++            CurrentTy = StructTy->getTypeAtIndex(ConstantValue);
++            Result.push_back(GepIndex{One, ElementOffset});
++        } break;
++        default:
++            return mkError("GEP unsupported index type");
++        }
++    }
++
++    return Result;
++}
++
++// Takes indices associated with a `getelementptr` instruction and expands
++// it into pointer math.
++static void replaceGEPWithPointerMath(Module &M, Instruction *ParentInst,
++                                      GEPOperator *Gep,
++                                      const GepIndices &Indices) {
++    assert(Indices.size() > 0);
++    IRBuilder<> Builder(ParentInst);
++    Value *PtrOp = Gep->getPointerOperand();
++
++    // Sum indices to get the total offset from the base pointer
++    Value *PrevV = nullptr;
++    for (auto &Index : Indices) {
++        Value *Mul = Builder.CreateMul(
++            Index.V, ConstantInt::get(Index.V->getType(), Index.Size));
++        if (PrevV) {
++            uint32_t BitWidthLeft =
++                cast<IntegerType>(PrevV->getType())->getIntegerBitWidth();
++            uint32_t BitWidthRight =
++                cast<IntegerType>(Mul->getType())->getIntegerBitWidth();
++            if (BitWidthLeft < BitWidthRight) {
++                PrevV = Builder.CreateZExt(PrevV, Mul->getType());
++            } else if (BitWidthLeft > BitWidthRight) {
++                Mul = Builder.CreateZExt(Mul, PrevV->getType());
++            }
++            PrevV = Builder.CreateAdd(PrevV, Mul);
++        } else {
++            PrevV = Mul;
++        }
++    }
++
++    Gep->replaceAllUsesWith(PseudoInst::createCall(
++        Builder, PseudoInst::PtrAdd, Gep->getType(), {PtrOp, PrevV}));
++}
++
++// Takes indices associated with a getelementpointer instruction and expands
++// it into pointer math.
++static Value *replaceGEPWithGlobalAccess(Module &M, Instruction *ParentInst,
++                                         GEPOperator *Gep, size_t TypeIndex,
++                                         uint64_t BaseOffset,
++                                         Value *ArrayIndex) {
++    CallInst *Call;
++    IRBuilder<> Builder(ParentInst);
++    Type *IndexTy = Type::getIntNTy(M.getContext(), 64);
++    auto *ConstBaseOffset = ConstantInt::get(IndexTy, BaseOffset);
++    auto *ConstTypeIndex = ConstantInt::get(IndexTy, TypeIndex);
++    if (ArrayIndex) {
++        Call = PseudoInst::createCall(
++            Builder, PseudoInst::AccessGlobalArray, Gep->getType(),
++            {ConstTypeIndex, ConstBaseOffset, ArrayIndex});
++    } else {
++        Call = PseudoInst::createCall(Builder, PseudoInst::AccessGlobalValue,
++                                      Gep->getType(),
++                                      {ConstTypeIndex, ConstBaseOffset});
++    }
++    Gep->replaceAllUsesWith(Call);
++    return cast<Value>(Call);
++}
++
++// Returns true if the access `Info` matches the mapped global defined by
++// `Global`, `Offset`.
++static bool accessMatchesGlobal(const GlobalAccessInfo &Info,
++                                const TcgGlobal &Global,
++                                const uint32_t Offset) {
++    if (Global.NumElements == 1 or Info.ArrayIndex) {
++        // Match exact offset if a single element is being accessed
++        //
++        //   env->pc
++        //
++        // or if an array is being accessed by a non-constant index
++        //
++        //   uint32_t index = ...
++        //   env->gpr[index]
++        //
++        // where index is not known at translation time.
++        //
++        // In the latter case the index is used as-is as an element index
++        // into the mapped array, so the indexed element size must match the
++        // stride of the mapped global, e.g. reject a byte offset
++        //
++        //   getelementptr i8, ptr %0, i64 %offset
++        //
++        // into a mapped `uint32_t gpr[]`.  For a mapped array of structs the
++        // indexed element is the struct, whose size is the stride.
++        if (Info.ArrayIndex and Global.NumElements > 1 and
++            Info.ArrayIndexSize != Global.Stride) {
++            return false;
++        }
++        return Info.Offset == Offset;
++    } else {
++        // Match an array access with constant index
++        //
++        //   env->gpr[16]
++        //
++        // by making sure that accessed offset falls within the span of the
++        // mapped array field, and that the offset matches the stride of the
++        // element being accessed. The latter is required to handle mapped array
++        // of structs.
++        assert(Global.Stride > 0);
++        return Info.Offset >= Offset and
++               Info.Offset < Offset + Global.NumElements * Global.Stride and
++               (Info.Offset - Offset) % Global.Stride == 0;
++    }
++}
++
++// Reduce the input `getelementptr` into an `structindex` identifying the base
++// type, a constant `offset`, and an optional array access `index`.  The GEP can
++// then be transformed to pseudo instructions `@AccessGlobalValue(structindex,
++// offset)` or `@AccessGlobalArray(structindex, offset, index)`, or pointer math
++// if it cannot be mapped to a global.  Return `true` if the input GEP can be
++// erased.
++static bool lowerGEP(Module &M, const TcgGlobalMapTy &TcgGlobals,
++                     GlobalAccessMap &GAMap,
++                     const StringMap<size_t> &TypeIndexMap,
++                     const DebugInfoMapTy &DebugInfo, const GepIndices &Indices,
++                     Instruction *ParentInst, GEPOperator *Gep) {
++    GlobalAccessInfo Info{};
++
++    Value *PtrOp = Gep->getPointerOperand();
++    bool PossibleGlobalAccess = isa<Argument>(PtrOp);
++    if (auto It = GAMap.find(PtrOp); It != GAMap.end()) {
++        // If the pointer operand is a previously mapped GEP, copy over info.
++        Info = It->second;
++        // We only insert into `GAMap` for mapped global accesses.
++        PossibleGlobalAccess = true;
++    } else if (auto It = DebugInfo.find(PtrOp); It != DebugInfo.end()) {
++        Info.BaseTypeName = It->second.BaseTypeName;
++        PossibleGlobalAccess =
++            PossibleGlobalAccess and TypeIndexMap.count(Info.BaseTypeName);
++    }
++
++    // Fold into `Offset` and track array access.
++    for (const GepIndex &Index : Indices) {
++        if (Index.IsArrayAccess) {
++            if (Info.ArrayIndex) {
++                // Only allow a single level of array accesses for globals.
++                PossibleGlobalAccess = false;
++            }
++            Info.ArrayIndex = Index.V;
++            Info.ArrayIndexSize = Index.Size;
++        } else if (auto *Const = dyn_cast<ConstantInt>(Index.V)) {
++            Info.Offset += Const->getZExtValue() * Index.Size;
++        }
++    }
++
++    LLVM_DEBUG({
++        dbgs() << "For " << *Gep << "\n";
++        dbgs() << "  possible global access: " << PossibleGlobalAccess << "\n";
++    });
++
++    if (PossibleGlobalAccess) {
++        if (!isa<ConstantExpr>(Gep)) {
++            bool HasOnlyGEPUsers = true;
++            for (auto *U : cast<Instruction>(Gep)->users()) {
++                if (!isa<GEPOperator>(U)) {
++                    HasOnlyGEPUsers = false;
++                    break;
++                }
++            }
++            if (HasOnlyGEPUsers) {
++                GAMap[cast<Value>(Gep)] = Info;
++                return true;
++            }
++        }
++
++        const size_t Index = TypeIndexMap.lookup(Info.BaseTypeName);
++
++        // Array accesses, particularly those to an array at the beginning of a
++        // mapped structs, e.g. `uint32_t v = env->gpr[40]`, might appear either
++        // as
++        //
++        //   getelementptr struct.CPUArchState, ptr %0, i64 0, i64 40,
++        //
++        // or
++        //
++        //   getelementptr i8, ptr %0, i64 160.
++        //
++        // The former and simpler one being more common in older LLVM versions.
++        // For the latter we need to manually compute the array index.
++        for (const auto &[Offset, Global] : TcgGlobals[Index]) {
++            if (accessMatchesGlobal(Info, Global, Offset)) {
++                Value *ArrayIndexV = Info.ArrayIndex;
++                if (!ArrayIndexV and Global.NumElements > 1) {
++                    // If it's a constant array access, compute the index.
++                    uint64_t ArrayIndex =
++                        (Info.Offset - Offset) / Global.Stride;
++                    Info.Offset = Offset;
++                    ArrayIndexV = ConstantInt::get(
++                        Type::getInt64Ty(M.getContext()), ArrayIndex);
++                }
++
++                LLVM_DEBUG(dbgs() << "  replacing with global access\n");
++                Value *Access = replaceGEPWithGlobalAccess(
++                    M, ParentInst, Gep, Index, Info.Offset, ArrayIndexV);
++                GAMap[Access] = Info;
++                return !isa<ConstantExpr>(Gep);
++            }
++        }
++    }
++
++    LLVM_DEBUG(dbgs() << "  replacing with pointer math\n");
++    replaceGEPWithPointerMath(M, ParentInst, Gep, Indices);
++    return !isa<ConstantExpr>(Gep);
++}
++
++static GEPOperator *getGEPOperator(Instruction *I) {
++    // If the instructions is directly a GEP, simply return it.
++    auto *GEP = dyn_cast<GEPOperator>(I);
++    if (GEP) {
++        return GEP;
++    }
++
++    // Hard-code handling of GEPs that appear as an inline operand to loads
++    // and stores.
++    if (isa<LoadInst>(I)) {
++        auto *Load = cast<LoadInst>(I);
++        auto *ConstExpr = dyn_cast<ConstantExpr>(Load->getPointerOperand());
++        if (ConstExpr) {
++            return dyn_cast<GEPOperator>(ConstExpr);
++        }
++    } else if (isa<StoreInst>(I)) {
++        auto *Store = dyn_cast<StoreInst>(I);
++        auto *ConstExpr = dyn_cast<ConstantExpr>(Store->getPointerOperand());
++        if (ConstExpr) {
++            return dyn_cast<GEPOperator>(ConstExpr);
++        }
++    }
++
++    return nullptr;
++}
++
++// LLVM's optimizer might merge multiple accesses into a single `getelementptr`
++// with a `select` index, such as:
++//
++//   %idx = select i1 %c, i64 A, i64 B
++//   %p   = getelementptr i8, ptr %env, i64 %idx
++//
++//   %v   = load i32, ptr %p
++//
++//   store i32 %w, ptr %p
++//
++// this keeps us from folding the indices of `getelementptr` into a global
++// access.  Split the above into:
++//
++//   %pa  = getelementptr i8, ptr %env, i64 A
++//   %pb  = getelementptr i8, ptr %env, i64 B
++//
++//   %v   = select i1 %c, (load %pa), (load %pb)
++//
++//   store (select i1 %c, %w, (load %pa)), %pa
++//   store (select i1 %c, (load %pb), %w), %pb
++//
++// where `A` and `B` are accessed unconditionally and then selected on.
++static void
++splitSelectOfConstantsGEP(SmallVector<Instruction *, 4> &InstToErase,
++                          GetElementPtrInst *Gep) {
++    // Find a single index of the form [zext|sext] select(%c, A, B)
++    unsigned SelectIdx = 0;
++    Value *Cond = nullptr;
++    ConstantInt *A = nullptr, *B = nullptr;
++    for (unsigned I = 1; I < Gep->getNumOperands(); ++I) {
++        Value *C;
++        ConstantInt *CA, *CB;
++        if (match(Gep->getOperand(I),
++                  m_Select(m_Value(C), m_ConstantInt(CA), m_ConstantInt(CB)))) {
++            if (Cond) {
++                // Only handle a single select index.
++                return;
++            }
++            SelectIdx = I;
++            Cond = C;
++            A = CA;
++            B = CB;
++        }
++    }
++    if (!Cond) {
++        return;
++    }
++
++    // All users need to be loads/stores through the GEP.
++    for (User *U : Gep->users()) {
++        if (!isa<LoadInst>(U) and !isa<StoreInst>(U)) {
++            return;
++        }
++    }
++
++    // Create one GEP per constant.
++    auto *GepA = cast<GetElementPtrInst>(Gep->clone());
++    auto *GepB = cast<GetElementPtrInst>(Gep->clone());
++    GepA->setOperand(SelectIdx, A);
++    GepB->setOperand(SelectIdx, B);
++    IRBuilder<> Builder(Gep);
++    Builder.Insert(GepA);
++    Builder.Insert(GepB);
++
++    for (User *U : Gep->users()) {
++        auto *I = cast<Instruction>(U);
++        IRBuilder<> Builder(I);
++        if (auto *Load = dyn_cast<LoadInst>(U)) {
++            Type *Ty = Load->getType();
++            Value *LoadA = Builder.CreateLoad(Ty, GepA);
++            Value *LoadB = Builder.CreateLoad(Ty, GepB);
++            Load->replaceAllUsesWith(Builder.CreateSelect(Cond, LoadA, LoadB));
++        } else {
++            auto *Store = cast<StoreInst>(U);
++            Value *V = Store->getValueOperand();
++            Type *Ty = V->getType();
++            Value *OldA = Builder.CreateLoad(Ty, GepA);
++            Value *OldB = Builder.CreateLoad(Ty, GepB);
++            Builder.CreateStore(Builder.CreateSelect(Cond, V, OldA), GepA);
++            Builder.CreateStore(Builder.CreateSelect(Cond, OldB, V), GepB);
++        }
++        InstToErase.push_back(I);
++    }
++
++    InstToErase.push_back(cast<Instruction>(Gep));
++}
++
++void transformGEPs(Module &M, Function &F, const TcgGlobalMapTy &TcgGlobals,
++                   const StringMap<size_t> &TypeIndexMap,
++                   const DebugInfoMapTy &DebugInfo) {
++    // In program order, see below.
++    SmallVector<Instruction *, 8> InstToErase;
++    GlobalAccessMap GAMap;
++
++    LLVM_DEBUG(dbgs() << "Transforming GEPs for:" << F.getName() << "\n");
++
++    {
++        SmallVector<Instruction *, 4> InstToErase;
++        for (auto &I : instructions(F)) {
++            if (auto *Gep = dyn_cast<GetElementPtrInst>(&I)) {
++                splitSelectOfConstantsGEP(InstToErase, Gep);
++            }
++        }
++        for (Instruction *I : InstToErase) {
++            I->eraseFromParent();
++        }
++    }
++
++    for (auto &I : instructions(F)) {
++        GEPOperator *GEP = getGEPOperator(&I);
++        if (!GEP) {
++            continue;
++        }
++
++        Expected<GepIndices> Indices = collectIndices(M.getDataLayout(), GEP);
++        if (!Indices) {
++            LLVM_DEBUG({
++                dbgs() << "Failed collecting GEP indices for:\n\t" << I << "\n";
++                dbgs() << "Reason: " << Indices.takeError() << "\n";
++            });
++            continue;
++        }
++
++        bool ShouldErase = lowerGEP(M, TcgGlobals, GAMap, TypeIndexMap,
++                                    DebugInfo, Indices.get(), &I, GEP);
++        if (ShouldErase) {
++            InstToErase.push_back(&I);
++        }
++    }
++
++    // Cleanup users first.
++    for (Instruction *I : reverse(InstToErase)) {
++        assert(I->use_empty());
++        I->eraseFromParent();
++    }
++}
+diff --git a/subprojects/helper-to-tcg/src/PrepareForTcgPass/TransformGEPs.hpp b/subprojects/helper-to-tcg/src/PrepareForTcgPass/TransformGEPs.hpp
+new file mode 100644
+index 0000000000..abe1effc06
+--- /dev/null
++++ b/subprojects/helper-to-tcg/src/PrepareForTcgPass/TransformGEPs.hpp
+@@ -0,0 +1,45 @@
++//
++//  Copyright(c) 2026 rev.ng Labs Srl. All Rights Reserved.
++//
++//  This program is free software; you can redistribute it and/or modify
++//  it under the terms of the GNU General Public License as published by
++//  the Free Software Foundation; either version 2 of the License, or
++//  (at your option) any later version.
++//
++//  This program is distributed in the hope that it will be useful,
++//  but WITHOUT ANY WARRANTY; without even the implied warranty of
++//  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++//  GNU General Public License for more details.
++//
++//  You should have received a copy of the GNU General Public License
++//  along with this program; if not, see <http://www.gnu.org/licenses/>.
++//
++
++#pragma once
++
++#include "MapDebugInfoAnalysis.hpp"
++#include "MapTcgGlobalAnalysis.hpp"
++#include <llvm/ADT/StringMap.h>
++#include <llvm/IR/Function.h>
++#include <llvm/IR/Module.h>
++
++//
++// Transform of module that converts `getelementptr` (GEP) operators to
++// pseudo instructions, either:
++//
++//   1. `call @AccessGlobalArray(StructIndex, Offset, Index)`
++//      if `Offset` is mapped to a global TCG array;
++//
++//   2. `call @AccessGlobalValue(StructIndex, Offset)`
++//      if `Offset` is mapped to a global TCG value;
++//
++//   3. Pointer math, if above fails.
++//
++// `StructIndex` is a an increasing integer assigned to each mapped struct type,
++// usually only `CPUArchState` is mapped, so `StructIndex` would be 0.
++//
++
++void transformGEPs(llvm::Module &M, llvm::Function &F,
++                   const TcgGlobalMapTy &TcgGlobals,
++                   const llvm::StringMap<size_t> &TypeIndexMap,
++                   const DebugInfoMapTy &DebugInfo);
 -- 
 2.52.0
 
