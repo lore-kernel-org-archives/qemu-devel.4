@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 355EC606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:01:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 297A0606A31F
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:01:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=QOZoik9h
+	dkim=pass (1024-bit key, unprotected) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=ePOTxtk4
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiYgq-0003FT-4D; Tue, 29 Dec 2026 10:00:43 -0500
+	id 1xiYhH-0004kP-Nq; Tue, 29 Dec 2026 10:01:10 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYgJ-0002N4-FG
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:00:07 -0500
-Received: from msg-4.mailo.com ([213.182.54.15] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYgz-0003bu-EI
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:00:49 -0500
+Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYgH-000430-A6
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:00:06 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xiYgx-0007Ru-NL
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 10:00:49 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798556400; bh=BwInMlJiJzFQpOBuvET+nn3meo9jwuBE5x2fTTVsPpw=;
+ t=1798556445; bh=Qw8jJB+ElrTXmqtQkruB8Kh+PDbJES3RACpsr7yPWQU=;
  h=X-EA-Auth:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=QOZoik9h7QxDDEJw++hVQRziF77gILv+GVF63JVoBoKVDxDFowK8vlduIFHyt7YC8
- 8wEsTMDGdbL7NTXL4iDJpKqWXEweR6MsyvCjvOrI29mSgm8xENJ6DB6ApBHBYWAzdA
- 8bYJswwxD2+ath+GXdOPZfIOq4nyA/JqSwaPnpmM=
-Received: by be1-6.in.mailobj.net [192.168.91.16] with ESMTP
+ b=ePOTxtk4/wqbupJzfBzITOMyxy5bTAy2pHssTacilb1JqlaB/VMGSLVeAgOpwQgPB
+ fNF0awXMwwfUUY0yi9enotookVCzVBTCvsfKjpy92bRwfO277mOlEAJDx9LS1AeWV4
+ SpWR/dcgmf818nNosEDg+FhdVnUOauXRVN84yBkM=
+Received: by be1-7.in.mailobj.net [192.168.91.17] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 16:00:00 +0100 (CET)
-X-EA-Auth: iO4GeWpdrM1PK8xOnTZGMy9JibJ/i93jSMPCGyzZIVpTKE/iFXfTZVYD7+Qo90B4i463ymR6mXgmz4CrwXkKasstgzo3DQgw
+ Tue, 29 Dec 2026 16:00:45 +0100 (CET)
+X-EA-Auth: FkaGeGDbR1Yfc6QTnJ26aksap34Ij5v+82Y6/i841mkE57Q7d81LaNjLKMEIc5US8QsNnV9hxjY0CJ5/bkD74GiSStMM17vF
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
-Subject: [PULL 024/159] hw/fsi/lbus: Convert to Resettable interface
-Date: Tue, 29 Dec 2026 15:53:15 +0100
-Message-ID: <20261229145532.53540-25-philmd@mailo.com>
+Subject: [PULL 028/159] hw/i2c/exynos4210_i2c: Convert to Resettable interface
+Date: Tue, 29 Dec 2026 15:53:19 +0100
+Message-ID: <20261229145532.53540-29-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -40,7 +40,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.15; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.11; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -71,47 +71,45 @@ From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
 Replace the deprecated device_class_set_legacy_reset() with the
 Resettable interface by implementing the hold phase in
-fsi_scratchpad_reset_hold().
+exynos4210_i2c_reset_hold().
 
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
-Reviewed-by: Cédric Le Goater <clg@kaod.org>
 Reviewed-by: Bin Meng <bin.meng@processmission.com>
-Message-ID: <20261130-fsi-resettable-v1-3-199ff0ffb3d9@gmail.com>
+Message-ID: <20261130-i2c-resettable-v1-2-20fd09c9c35f@gmail.com>
 [PMD: Description wrapped to 72 chars]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/fsi/lbus.c | 7 ++++---
+ hw/i2c/exynos4210_i2c.c | 7 ++++---
  1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/hw/fsi/lbus.c b/hw/fsi/lbus.c
-index cae29e0658b2..b73659b2c128 100644
---- a/hw/fsi/lbus.c
-+++ b/hw/fsi/lbus.c
-@@ -84,9 +84,9 @@ static void fsi_scratchpad_realize(DeviceState *dev, Error **errp)
-                           ldev, TYPE_FSI_SCRATCHPAD, 0x400);
- }
+diff --git a/hw/i2c/exynos4210_i2c.c b/hw/i2c/exynos4210_i2c.c
+index 9fac588e82ee..95f558330c78 100644
+--- a/hw/i2c/exynos4210_i2c.c
++++ b/hw/i2c/exynos4210_i2c.c
+@@ -284,9 +284,9 @@ static const VMStateDescription exynos4210_i2c_vmstate = {
+     }
+ };
  
--static void fsi_scratchpad_reset(DeviceState *dev)
-+static void fsi_scratchpad_reset_hold(Object *obj, ResetType type)
+-static void exynos4210_i2c_reset(DeviceState *d)
++static void exynos4210_i2c_reset_hold(Object *obj, ResetType type)
  {
--    FSIScratchPad *s = SCRATCHPAD(dev);
-+    FSIScratchPad *s = SCRATCHPAD(obj);
+-    Exynos4210I2CState *s = EXYNOS4_I2C(d);
++    Exynos4210I2CState *s = EXYNOS4_I2C(obj);
  
-     memset(s->regs, 0, sizeof(s->regs));
- }
-@@ -94,10 +94,11 @@ static void fsi_scratchpad_reset(DeviceState *dev)
- static void fsi_scratchpad_class_init(ObjectClass *klass, const void *data)
+     s->i2ccon  = 0x00;
+     s->i2cstat = 0x00;
+@@ -312,9 +312,10 @@ static void exynos4210_i2c_init(Object *obj)
+ static void exynos4210_i2c_class_init(ObjectClass *klass, const void *data)
  {
      DeviceClass *dc = DEVICE_CLASS(klass);
 +    ResettableClass *rc = RESETTABLE_CLASS(klass);
  
-     dc->bus_type = TYPE_FSI_LBUS;
-     dc->realize = fsi_scratchpad_realize;
--    device_class_set_legacy_reset(dc, fsi_scratchpad_reset);
-+    rc->phases.hold = fsi_scratchpad_reset_hold;
+     dc->vmsd = &exynos4210_i2c_vmstate;
+-    device_class_set_legacy_reset(dc, exynos4210_i2c_reset);
++    rc->phases.hold = exynos4210_i2c_reset_hold;
  }
  
- static const TypeInfo fsi_scratchpad_info = {
+ static const TypeInfo exynos4210_i2c_type_info = {
 -- 
 2.55.0
 
