@@ -1,40 +1,39 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04531606A31F
-	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 21:50:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1FE1606A68A
+	for <qemu-devel@archiver.kernel.org>; Tue, 29 Dec 2026 21:50:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=VLVuHTfw
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=YQylBNvC
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xif4x-0002bv-EE; Tue, 29 Dec 2026 16:49:59 -0500
+	id 1xif51-0002dH-H4; Tue, 29 Dec 2026 16:50:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xif4i-0002ZY-EG
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 16:49:46 -0500
-Received: from msg-4.mailo.com ([213.182.54.15] helo=mailo.com)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xif4v-0002bq-IV
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 16:49:57 -0500
+Received: from msg-2.mailo.com ([213.182.54.12] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xif4g-0006ZL-SC
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 16:49:44 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xif4s-0007SN-Vc
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 16:49:57 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1798580981; bh=Hx1lGurK72eyHfWgImdSHVEVoSaf60F8Mo+s91dcsoI=;
+ t=1798580991; bh=Xp/U6zf9ImYm0DyMuaMoBocfVqWAiYfs3xx2u5Unehk=;
  h=X-EA-Auth:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=VLVuHTfwW4DvxbsnTx7mcuDOMxzs8npI3ovEPw6fdcJHnDqJhsKfRlafyf0M8ngU6
- s8MB2wKGke4yU5q6Ybk4Xu7OpIFR/3+5y9M+p0dVXPmlyWbyJcQr/hBOE/Dp++IqI6
- s3ikeP8LSS+O9sRz73JF+vu9HR+tEl6Do/kpO+iY=
-Received: by be1-2.in.mailobj.net [192.168.91.12] with ESMTP
+ b=YQylBNvCIk93nkhA4JW7Z/BrUxGI6I7h1RDWjo6wcZPdtygZdDJaqkqa6gfKUO5wI
+ lILiGnYHvGocZlqv/6w0MV4MACz7Q5FUEYkEG6Qh0qSLgu14u2vdWh/JqkiIKXEMz+
+ Tv9G8Az4chFvKbqpvD7Ylm4sTes2TADxs8i6oEyY=
+Received: by be1-8.in.mailobj.net [192.168.91.18] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Tue, 29 Dec 2026 22:49:41 +0100 (CET)
-X-EA-Auth: kJI4lIo4ryHjyF0eNwf1dA3bB8hTyeeYPxXW4h95FV4Bh2c6DrGk4OUOeBIm5eckUQbydF9lPsfWUjgee6qFpsJXyqB5rdtE
+ Tue, 29 Dec 2026 22:49:51 +0100 (CET)
+X-EA-Auth: gaXva5tAIBtU+NwbuVh9qiHEamWAs/HljX3lVFjHwUSXL4lqZCdHTs8KEPCBcj3otmlseeaA7x1+ShByiM9OHpPUaHjC/JPq
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: 
 Cc: qemu-devel@nongnu.org
-Subject: [PULL 118/159] hw/block: m25p80: Use 512-byte pages for fixed-page
- Spansion parts
-Date: Tue, 29 Dec 2026 22:49:22 +0100
-Message-ID: <20261229214929.8443-2-philmd@mailo.com>
+Subject: [PULL 119/159] hw/block: m25p80: Correct AT25 EEPROM page sizes
+Date: Tue, 29 Dec 2026 22:49:23 +0100
+Message-ID: <20261229214929.8443-3-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261229145532.53540-1-philmd@mailo.com>
 References: <20261229145532.53540-1-philmd@mailo.com>
@@ -42,7 +41,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=213.182.54.15; envelope-from=philmd@mailo.com;
+Received-SPF: pass client-ip=213.182.54.12; envelope-from=philmd@mailo.com;
  helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -71,43 +70,35 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Bin Meng <bin.meng@processmission.com>
 
-S25FL256S, S25FL512S and S70FL01GS have 512-byte programming pages.
-Their device table entries have inherited the default 256-byte page
-size since they were introduced.
+AT25128A and AT25256A use 64-byte WRITE pages, but their model entries
+inherit the default 256-byte geometry. Set the page size to 64 bytes.
 
-Set the page size for these three parts to 512 bytes so page-based
-operations use the correct device geometry.
-
-Fixes: 82a2499011a7 ("m25p80: Initial implementation of SPI flash device")
+Fixes: 1435bcd6122d ("block: m25p80: at25128a/at25256a models")
 Signed-off-by: Bin Meng <bin.meng@processmission.com>
 Tested-by: Cédric Le Goater <clg@kaod.org>
-Message-ID: <20261209005639.2765223-4-bin.meng@processmission.com>
+Message-ID: <20261209005639.2765223-5-bin.meng@processmission.com>
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 ---
- hw/block/m25p80.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ hw/block/m25p80.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/hw/block/m25p80.c b/hw/block/m25p80.c
-index e15c7c65fd98..065ff9b00fc9 100644
+index 065ff9b00fc9..26f8ddb99e85 100644
 --- a/hw/block/m25p80.c
 +++ b/hw/block/m25p80.c
-@@ -290,10 +290,13 @@ static const FlashPartInfo known_devices[] = {
+@@ -195,8 +195,10 @@ static const FlashPartInfo known_devices[] = {
+      * Atmel EEPROMS - it is assumed, that don't care bit in command
+      * is set to 0. Block protection is not supported.
       */
-     { INFO("s25sl032p",   0x010215, 0x4d00,  64 << 10,  64, ER_4K) },
-     { INFO("s25sl064p",   0x010216, 0x4d00,  64 << 10, 128, ER_4K) },
--    { INFO("s25fl256s0",  0x010219, 0x4d00, 256 << 10, 128, 0) },
-+    { INFO("s25fl256s0",  0x010219, 0x4d00, 256 << 10, 128, 0),
-+      .page_size = 512 },
-     { INFO("s25fl256s1",  0x010219, 0x4d01,  64 << 10, 512, 0) },
--    { INFO6("s25fl512s",  0x010220, 0x4d0080, 256 << 10, 256, 0) },
--    { INFO6("s70fl01gs",  0x010221, 0x4d0080, 256 << 10, 512, 0) },
-+    { INFO6("s25fl512s",  0x010220, 0x4d0080, 256 << 10, 256, 0),
-+      .page_size = 512 },
-+    { INFO6("s70fl01gs",  0x010221, 0x4d0080, 256 << 10, 512, 0),
-+      .page_size = 512 },
-     { INFO("s25sl12800",  0x012018, 0x0300, 256 << 10,  64, 0) },
-     { INFO("s25sl12801",  0x012018, 0x0301,  64 << 10, 256, 0) },
-     { INFO("s25fl129p0",  0x012018, 0x4d00, 256 << 10,  64, 0) },
+-    { INFO("at25128a-nonjedec", 0x0,     0,         1, 131072, EEPROM) },
+-    { INFO("at25256a-nonjedec", 0x0,     0,         1, 262144, EEPROM) },
++    { INFO("at25128a-nonjedec", 0x0,     0,         1, 131072, EEPROM),
++      .page_size = 64 },
++    { INFO("at25256a-nonjedec", 0x0,     0,         1, 262144, EEPROM),
++      .page_size = 64 },
+ 
+     /* EON -- en25xxx */
+     { INFO("en25f32",     0x1c3116,      0,  64 << 10,  64, ER_4K) },
 -- 
 2.55.0
 
