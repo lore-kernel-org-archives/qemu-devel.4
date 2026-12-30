@@ -1,61 +1,61 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D167606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFEA6606A335
 	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 10:12:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=X/I0wvFy
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LJ+s1jLJ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiqdP-0000Es-34; Wed, 30 Dec 2026 05:10:19 -0500
+	id 1xiqdo-0001ce-3x; Wed, 30 Dec 2026 05:10:44 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xiqdN-0000Bw-Bt
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 05:10:17 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ id 1xiqdf-00013c-Ky
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 05:10:39 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xiqdK-0003lZ-OC
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 05:10:17 -0500
+ id 1xiqdc-00061R-Oi
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 05:10:34 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1798625414;
+ s=mimecast20190719; t=1798625432;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=Nb+GUJr6k1uZqOUAhPQ98t2XQ4ltO6ba0Tk7pmc5tb8=;
- b=X/I0wvFyccXz/49SzctXXOzua8z0GYKOynwm43pGfmX+j3TgV8lV820gi5sW8of4butyId
- w7SZ7LzrqpTOKbro+JMWKEQIi0AS+x4/uKS1bSJKxMyfIKVd0l77lLgmxrfACeMKj7ummc
- V25esc+GoVhUvg0nxVSeoVXRWkkeCxM=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ bh=5wGZh14mlYA3c8hWUe77lwlKitUYCoQuJhNX8pQ5JA0=;
+ b=LJ+s1jLJISInKxPjVs7rRskbDJWxEhmqYGcOMCtf6ABPh6btmLDpaA8Ek17pYprCRtWc3l
+ uchmoeWBpKWAcifxHQzf1x/8s1ApbQoUiF6uXD6ZWxqVX/zLgouKj0HxSWVFTnaF9x/hYK
+ VQyZk0wm/HaABAy5XIBo/WfjM0vo5js=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-677-6T0wTzTeOmGzqq5iG_rMZg-1; Wed,
- 30 Dec 2026 10:10:11 +0000
-X-MC-Unique: 6T0wTzTeOmGzqq5iG_rMZg-1
-X-Mimecast-MFC-AGG-ID: 6T0wTzTeOmGzqq5iG_rMZg_1798625410
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-168-h0SxKD-dNtubXYpk4sT12Q-1; Wed,
+ 30 Dec 2026 10:10:27 +0000
+X-MC-Unique: h0SxKD-dNtubXYpk4sT12Q-1
+X-Mimecast-MFC-AGG-ID: h0SxKD-dNtubXYpk4sT12Q_1798625426
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id D426119560AF; Wed, 30 Dec 2026 10:10:10 +0000 (UTC)
+ by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id BD57B180049F; Wed, 30 Dec 2026 10:10:26 +0000 (UTC)
 Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
- by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id C0EAE3001D9B; Wed, 30 Dec 2026 10:10:09 +0000 (UTC)
+ by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id AFDD218005BD; Wed, 30 Dec 2026 10:10:25 +0000 (UTC)
 From: =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-Date: Wed, 30 Dec 2026 14:09:03 +0400
-Subject: [PATCH v9 20/25] hw/display/vhost-user-gpu: fix the 2D scanout
- surface ownership
+Date: Wed, 30 Dec 2026 14:09:08 +0400
+Subject: [PATCH v9 25/25] contrib/vhost-user-gpu: use the stride of the
+ exported dmabuf
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261230-issue-4848-v9-20-9f9056a52521@redhat.com>
+Message-Id: <20261230-issue-4848-v9-25-9f9056a52521@redhat.com>
 References: <20261230-issue-4848-v9-0-9f9056a52521@redhat.com>
 In-Reply-To: <20261230-issue-4848-v9-0-9f9056a52521@redhat.com>
 To: qemu-devel@nongnu.org
@@ -64,35 +64,34 @@ Cc: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>,
  =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>, 
  "Michael S. Tsirkin" <mst@redhat.com>, 
  Stefano Garzarella <sgarzare@redhat.com>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4361;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6536;
  i=marcandre.lureau@redhat.com; h=from:subject:message-id;
- bh=w3LKBAwE/lY4MbuW3rYqalvbly0xqx0goXZS7rSLOjI=;
- b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrNNg8CGP7meF3WRCiTywupfkd6nwFaXoxOaYir
- i1ThOUPH06JAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCazTYPAAKCRDa6OEJdZac
- 5bIcEACmbDvXLkuFwL2ZNW56yvYBkJchYoowqSc0lc0jJXufZOvrYHez0UWS2s19admHqjALxtU
- 5hFoob9sDYNsIPpNUm8ZJx5t1Pyk0S6bVltw0LUIv2HORpKJZXoKiYLGFgJDhHk6ym2eTeZrmH/
- SfeWCZhyH4aBFPoNWx5PdpX5i7AxDhBkeC28q5IwhjhoHoQFj2g2niX50gy3lozXw4r1ZoX089V
- apWKBkcUvUdtd04992s9k7VjuK3MuBja/RlOlFAOJbAEJV+BBy13UosxINO5qL8DXecA3keVrrs
- o0qhJJwqiU37XRkKKS6MnGcyYkgBipepcF3xu5bI3LhHA+1ufwxFXo3BQ1tb5soUAyMuKNAtyEI
- GCFcpcPmuAd0jYe51A0pP5cC3gvBCWvr2KXVcfUyhDSQ/jBuGAC1ojVZhx3GnOhIyhd006iNNWH
- ZtMlMwAkmxdgX03LtfHS9SVg9puXiJC26V/476LoRQn6D1PYBWOQJUTOFE/b7zvqGUXCU7OcITX
- y5xQm6Mhtjnzl4T6lU/2oOpFCj5l388FT/0iAoWQFZZj/0cSRLwat0fW//Mo8uqSARL+BQz3D2S
- ZTenU78u4OKtq15ipUJRkSgDkta6cDfRQ66OmaXRJP6Mdvdcy7a3S3+U5COacShDUfOrwpPBpct
- s0kbPsBdUHLrNrA==
+ bh=7NjzGzZ4n00UEd23E6xvQQiMnQsvAeJErj0KvJ+SEQU=;
+ b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrNNg87FsjEH3mI+OTnffjb9kdXqu3jYIWEATfS
+ 5fThSle59WJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCazTYPAAKCRDa6OEJdZac
+ 5TdjD/9xTYwEj1iI+OHbLrtkANyEA/O2TheqGTfgRtFSmlVXzgA7+IK95o2fYojgZUHLXZ3Zt0w
+ yuQfguswm/AY4Zt28TQwcyjFGB0mcozqK1S1OoRp3UFJYy+j8pY2+ntdoM2CYvma2zhAFU89qB3
+ RVzmMFKGAS7oVA0j4x70jcaNFnPEVid1pJAFWGSFlBEYl9OK9HxNNj2LpekCUvgaIbFZbyGDplW
+ 3TqTZAyPuR/l0QalxvoVHRrF7ffmqLDjmXDUP+7cowFZ46gjPAGYdwpll6GEBekMDWlZktL3+qf
+ MKd8sK988S9o1TON8K3SaJmy5tbcW1HYLaxylYjvRQi45EOCjd8ZUUdxZE+ZwQL54qZJ5vQCI8J
+ glDvet73rni0AafraDJppdXP0Zhv55OrRar52GwoDrbyBo9QcN9YcWY8QmnpOo/pCZ8Ny5sOUXE
+ jmbybnAg3MPJkTgddGl1ppsVTtuzxHeAGcR0nQqLnRuSgyRYj0iW6KQwedq9BoedST875oEBx/r
+ Ex+z9OOKJ9ffSadL7dw6L7HSgWXowiWMrSLfpYu+kJsN5NWr44MvNKA0fp5mScol0mHvlYHvpdk
+ rfLaph1TOpq4HXD75gVzUr28aSzR89i1dxy9GCqLx14PUukbOtqBJHJeR/ocbSzvw7H/fJwjzzy
+ sUGoq+q1uot7JXA==
 X-Developer-Key: i=marcandre.lureau@redhat.com; a=openpgp;
  fpr=87A9BD933F87C606D276F62DDAE8E10975969CE5
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
-Received-SPF: pass client-ip=170.10.129.124;
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+Received-SPF: pass client-ip=170.10.133.124;
  envelope-from=marcandre.lureau@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -3
-X-Spam_score: -0.4
-X-Spam_bar: /
-X-Spam_report: (-0.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.914,
+X-Spam_score_int: -36
+X-Spam_score: -3.7
+X-Spam_bar: ---
+X-Spam_report: (-3.7 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.914,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -111,116 +110,171 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VHOST_USER_GPU_SCANOUT creates virtio_gpu_scanout::ds, which the next
-VHOST_USER_GPU_UPDATE installs on the console. Nothing tracks who owns
-it afterwards.
+virgl_renderer_get_fd_for_texture2() returns the stride and offset that
+eglExportDMABUFImageMESA() gave the exported dmabuf. Use that stride.
+Reject a scanout with a non-zero offset, as the scanout message has no
+field to carry it.
 
-Disabling the scanout (width == 0) installs a placeholder surface
-through qemu_console_set_surface(), which frees the surface it replaces,
-leaving ds dangling. The next VHOST_USER_GPU_UPDATE then composites into
-the freed surface and installs it again. A surface not installed yet is
-leaked instead when another scanout message replaces it.
+This fixes dmabuf import/shared with Intel driver when the resolution
+stride is not 256-byte aligned.
 
-Free ds only when the console did not install it, clear it whenever the
-scanout changes, and drop updates that arrive without a scanout surface.
+Reject multi-planar textures for now. Left for later (after 11.2
+release): add new message / field for offset and multi-planes.
 
-Fixes: 267f664658fe ("hw/display: add vhost-user-vga & gpu-pci")
+Reviewed-by: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
 Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 ---
- hw/display/vhost-user-gpu.c | 39 ++++++++++++++++++++++++++++++++++-----
- 1 file changed, 34 insertions(+), 5 deletions(-)
+ contrib/vhost-user-gpu/virgl.c | 78 +++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 66 insertions(+), 12 deletions(-)
 
-diff --git a/hw/display/vhost-user-gpu.c b/hw/display/vhost-user-gpu.c
-index d45bcb41157d..5cf8dda682ee 100644
---- a/hw/display/vhost-user-gpu.c
-+++ b/hw/display/vhost-user-gpu.c
-@@ -194,6 +194,19 @@ vhost_user_gpu_unblock(VhostUserGPU *g)
-     vhost_user_gpu_send_msg(g, &msg);
- }
+diff --git a/contrib/vhost-user-gpu/virgl.c b/contrib/vhost-user-gpu/virgl.c
+index b08f715bf1cb..52cd3f287799 100644
+--- a/contrib/vhost-user-gpu/virgl.c
++++ b/contrib/vhost-user-gpu/virgl.c
+@@ -19,6 +19,23 @@
+ 
+ #include <epoxy/gl.h>
  
 +/*
-+ * A surface not installed on the console is owned by the device, the
-+ * installed one is freed by qemu_console_set_surface().
++ * VIRGL_CHECK_VERSION available since libvirglrenderer 1.0.1 and was fixed
++ * in 1.1.0. Undefine bugged version of the macro and provide our own.
 + */
-+static void
-+vhost_user_gpu_clear_scanout_ds(struct virtio_gpu_scanout *s)
-+{
-+    if (s->ds && s->ds != qemu_console_surface(s->con)) {
-+        qemu_free_displaysurface(s->ds);
-+    }
-+    s->ds = NULL;
-+}
++#if defined(VIRGL_CHECK_VERSION) && \
++    VIRGL_VERSION_MAJOR == 1 && VIRGL_VERSION_MINOR < 1
++#undef VIRGL_CHECK_VERSION
++#endif
 +
- static void
- vhost_user_gpu_edid_reply(VhostUserGPU *g, uint32_t type, uint32_t scanout_id)
++#ifndef VIRGL_CHECK_VERSION
++#define VIRGL_CHECK_VERSION(major, minor, micro) \
++    (VIRGL_VERSION_MAJOR > (major) || \
++     (VIRGL_VERSION_MAJOR == (major) && VIRGL_VERSION_MINOR > (minor)) || \
++     (VIRGL_VERSION_MAJOR == (major) && VIRGL_VERSION_MINOR == (minor) && \
++      VIRGL_VERSION_MICRO >= (micro)))
++#endif
++
+ void
+ vg_virgl_update_cursor_data(VuGpu *g, uint32_t resource_id,
+                             gpointer data)
+@@ -350,18 +367,25 @@ virgl_resource_detach_backing(VuGpu *g,
+ static int
+ virgl_get_resource_info_modifiers(uint32_t resource_id,
+                                   struct virgl_renderer_resource_info *info,
+-                                  uint64_t *modifiers)
++                                  uint64_t *modifiers,
++                                  int *planes)
  {
-@@ -272,16 +285,22 @@ vhost_user_gpu_handle_display(VhostUserGPU *g, VhostUserGpuMsg *msg)
+     int ret;
+ #ifdef VIRGL_RENDERER_RESOURCE_INFO_EXT_VERSION
+-    struct virgl_renderer_resource_info_ext info_ext;
++    struct virgl_renderer_resource_info_ext info_ext = { 0 };
+     ret = virgl_renderer_resource_get_info_ext(resource_id, &info_ext);
+     if (ret) {
+         return ret;
+     }
+ 
+     *info = info_ext.base;
+-    *modifiers = info_ext.modifiers;
++    if (info_ext.has_dmabuf_export) {
++        *modifiers = info_ext.modifiers;
++        *planes = info_ext.planes;
++    } else {
++        *modifiers = 0;
++        *planes = 1;
++    }
+ #else
+     ret = virgl_renderer_resource_get_info(resource_id, info);
+     if (ret) {
+@@ -373,6 +397,7 @@ virgl_get_resource_info_modifiers(uint32_t resource_id,
+      * getting the modifiers was not possible.
+      */
+     *modifiers = 0;
++    *planes = 1;
+ #endif
+ 
+     return 0;
+@@ -399,8 +424,9 @@ virgl_cmd_set_scanout(VuGpu *g,
+ 
+     if (ss.resource_id) {
+         uint64_t modifiers = 0;
++        int planes = 1;
+         ret = virgl_get_resource_info_modifiers(ss.resource_id, &info,
+-                                                &modifiers);
++                                                &modifiers, &planes);
+         if (ret) {
+             g_critical("%s: illegal resource specified %d\n",
+                        __func__, ss.resource_id);
+@@ -408,6 +434,12 @@ virgl_cmd_set_scanout(VuGpu *g,
              return;
          }
  
-+        if (m->width != 0 &&
-+            !virtio_gpu_scanout_size_valid(m->width, m->height)) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                "vhost-user-gpu: invalid scanout %u size: %ux%u\n",
-+                m->scanout_id, m->width, m->height);
-+            break;
++        if (planes > 1) {
++            g_critical("%s: multi-planar resource %d is not supported\n",
++                       __func__, ss.resource_id);
++            cmd->error = VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER;
++            return;
 +        }
-+
-         g->parent_obj.enable = 1;
-         s = &g->parent_obj.scanout[m->scanout_id];
-         con = s->con;
- 
-+        vhost_user_gpu_clear_scanout_ds(s);
-+
-         if (m->width == 0) {
-             qemu_console_set_surface(con, NULL);
--        } else if (!virtio_gpu_scanout_size_valid(m->width, m->height)) {
--            qemu_log_mask(LOG_GUEST_ERROR,
--                          "vhost-user-gpu: invalid scanout %u size: %ux%u\n",
--                          m->scanout_id, m->width, m->height);
-         } else {
-             s->ds = qemu_create_displaysurface(m->width, m->height);
-             /* replace surface on next update */
-@@ -321,7 +340,8 @@ vhost_user_gpu_handle_display(VhostUserGPU *g, VhostUserGpuMsg *msg)
+         if (!virtio_gpu_scanout_bounds_valid(ss.r.x, ss.r.y,
+                                              ss.r.width, ss.r.height,
+                                              info.width, info.height)) {
+@@ -419,20 +451,42 @@ virgl_cmd_set_scanout(VuGpu *g,
+             cmd->error = VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER;
+             return;
          }
- 
-         g->parent_obj.enable = 1;
--        con = g->parent_obj.scanout[m->scanout_id].con;
-+        s = &g->parent_obj.scanout[m->scanout_id];
-+        con = s->con;
-         dmabuf = g->dmabuf[m->scanout_id];
- 
-         if (dmabuf) {
-@@ -330,6 +350,7 @@ vhost_user_gpu_handle_display(VhostUserGPU *g, VhostUserGpuMsg *msg)
-         }
- 
-         if (fd == -1) {
-+            vhost_user_gpu_clear_scanout_ds(s);
-             qemu_console_gl_scanout_disable(con);
-             g->dmabuf[m->scanout_id] = NULL;
-             break;
-@@ -340,6 +361,8 @@ vhost_user_gpu_handle_display(VhostUserGPU *g, VhostUserGpuMsg *msg)
-             modifier = m2->modifier;
-         }
- 
-+        vhost_user_gpu_clear_scanout_ds(s);
+-        if (info.stride <= 0) {
 +
-         dmabuf = qemu_dmabuf_new(m->width, m->height,
-                                  &offset, &stride, 0, 0,
-                                  m->fd_width, m->fd_height,
-@@ -388,6 +411,12 @@ vhost_user_gpu_handle_display(VhostUserGPU *g, VhostUserGpuMsg *msg)
- 
-         s = &g->parent_obj.scanout[m->scanout_id];
-         con = s->con;
-+        if (!s->ds) {
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "vhost-user-gpu: no 2D scanout surface"
-+                          " for scanout %u\n", m->scanout_id);
-+            break;
++        int fd = -1;
++        int stride = info.stride;
++        int offset = 0;
++        bool exported = false;
++
++#if VIRGL_CHECK_VERSION(0, 7, 0)
++        exported = virgl_renderer_get_fd_for_texture2(info.tex_id, &fd,
++                                                      &stride, &offset) == 0;
++#endif
++        if (!exported) {
++            stride = info.stride;
++            offset = 0;
++            if (virgl_renderer_get_fd_for_texture(info.tex_id, &fd) < 0) {
++                g_critical("%s: failed to get fd for texture\n", __func__);
++                cmd->error = VIRTIO_GPU_RESP_ERR_INVALID_RESOURCE_ID;
++                return;
++            }
 +        }
-         pixman_image_t *image =
-             pixman_image_create_bits(PIXMAN_x8r8g8b8,
-                                      m->width,
++        assert(fd >= 0);
++
++        if (stride <= 0) {
+             g_critical("%s: illegal stride %d for resource %d\n",
+-                       __func__, info.stride, ss.resource_id);
++                       __func__, stride, ss.resource_id);
++            close(fd);
+             cmd->error = VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER;
+             return;
+         }
+ 
+-        int fd = -1;
+-        if (virgl_renderer_get_fd_for_texture(info.tex_id, &fd) < 0) {
+-            g_critical("%s: failed to get fd for texture\n", __func__);
+-            cmd->error = VIRTIO_GPU_RESP_ERR_INVALID_RESOURCE_ID;
++        if (offset) {
++            /* the scanout message has no field to carry the buffer offset */
++            g_critical("%s: unsupported dmabuf offset %d\n", __func__, offset);
++            close(fd);
++            cmd->error = VIRTIO_GPU_RESP_ERR_UNSPEC;
+             return;
+         }
+-        assert(fd >= 0);
+         VhostUserGpuMsg msg = {
+             .payload.dmabuf_scanout.scanout_id = ss.scanout_id,
+             .payload.dmabuf_scanout.x =  ss.r.x,
+@@ -441,7 +495,7 @@ virgl_cmd_set_scanout(VuGpu *g,
+             .payload.dmabuf_scanout.height = ss.r.height,
+             .payload.dmabuf_scanout.fd_width = info.width,
+             .payload.dmabuf_scanout.fd_height = info.height,
+-            .payload.dmabuf_scanout.fd_stride = info.stride,
++            .payload.dmabuf_scanout.fd_stride = stride,
+             .payload.dmabuf_scanout.fd_flags = info.flags,
+             .payload.dmabuf_scanout.fd_drm_fourcc = info.drm_fourcc
+         };
 
 -- 
 2.56.1.663.g77904e546de3
