@@ -1,114 +1,109 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03F0C606A31F
-	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 16:36:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C671D606A686
+	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 16:53:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=WCcGUIU7
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eu3/sBC1;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=MiaMldRI
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiweD-0005LY-Nx; Wed, 30 Dec 2026 11:35:33 -0500
+	id 1xiwug-00006O-NS; Wed, 30 Dec 2026 11:52:34 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <max.chou@sifive.com>)
- id 1xiwdf-000574-Cr
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 11:35:01 -0500
-Received: from mail-ot1-x32b.google.com ([2607:f8b0:4864:20::32b])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <max.chou@sifive.com>)
- id 1xiwdd-0001xU-Is
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 11:34:59 -0500
-Received: by mail-ot1-x32b.google.com with SMTP id
- 46e09a7af769-868794f0d31so822971a34.3
- for <qemu-devel@nongnu.org>; Wed, 30 Dec 2026 08:34:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798648496; cv=none;
- d=google.com; s=arc-20260327;
- b=hdS7PHepJ+u3789gZIP0G1tiH5zOpkBufdXuQzBPriCGb2qO9oTMvGmBQdSJE2alif
- eW4gHJBHh9GfsXt23wEiTIkr1q6D11ow1pyoEA3LHFIFOb0Sv8DHzlcI/7i83ELawAqX
- lwRgRI2FZ2S9ZRc3xCoBC1Z2RoX1J3JTRYBImeejmaDETBo3GcqvcftNWY4iaz8kthYD
- 8SLqN4C70mGjjOVwuQ6+BOkNqpOqvopWZUu4h7/6es3gw5hf6mWHjuxsyEqE8zPaTCnQ
- IczoznNS/lv2XGdAuwsK731warv9O9SUC0wwBuHB8fU4PG5/fgtXFa13oP1zuqaUODEo
- c22g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=eIwMVBBoNBuoJo2wrTE3KWNlJ2u/aJp9TB2NAMRkMRM=;
- fh=p3SHTbFOq2qdK7GmMtM7YnQy/Cmke069VqjuwX302jM=;
- b=EDZyGbc3gcgVtlBv3FqqzAgsjWk9nzyjoRyVX/mrCXdfFzmGSz1B0JNBFSGlAbtUE1
- Oxp5yWayxDcSyfPh4k2RXBtOEeypDmhanlPDY8PoDx65oZj6i/dG3uzYlRPFBj7DUIg+
- 68Rte/kZHya/orENkRVpBEJFJNcsD0XrSNezQtA4XBCJIBAgw1q4D2DMDBBt3N9mHo38
- 6YPSpjx4gZaPITkwWLaxSIJ+LJtagss1ZqpTRGVyJNNAZU5j0t6++jZqk7WtXooVR5S6
- xQBmx/tWjN0d4JzvlTj/KqpT+V3JRykNlyPB7BRf5Dqf94H/R3DB5E4f+KMn55deV3MB
- lEZQ==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xiwub-0008WN-H8
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 11:52:29 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xiwuY-0003tq-Dy
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 11:52:29 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1798649542;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=/I7wED+Efjx4Tu0sWxgIYsfA3KPOya+cT94CQ5H2rxE=;
+ b=eu3/sBC1zbSEkHS0XpE8hvnHdz+mSAo2rAY7ZEHnkBOTqEEOXLjDX+CIZtoOyHx2uFhsar
+ Z23TvjLDA7GgOVsR1zkxn1oPYGbklprpTSdww77LtOvNERTy0eNasZL5kXLr6awQiQbnxS
+ gQjHeOuQCMtnJLwhJ7WlCxIYj+0OUkY=
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com
+ [209.85.219.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-91-gr9RfIqPN22h6aTSHzwx3w-1; Wed, 30 Dec 2026 16:52:15 +0000
+X-MC-Unique: gr9RfIqPN22h6aTSHzwx3w-1
+X-Mimecast-MFC-AGG-ID: gr9RfIqPN22h6aTSHzwx3w_1798649534
+Received: by mail-qv1-f70.google.com with SMTP id
+ 6a1803df08f44-924912a7277so29117076d6.3
+ for <qemu-devel@nongnu.org>; Wed, 30 Dec 2026 08:52:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=sifive.com; s=google; t=1798648496; x=1799253296; darn=nongnu.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=eIwMVBBoNBuoJo2wrTE3KWNlJ2u/aJp9TB2NAMRkMRM=;
- b=WCcGUIU7YJpwRKID9FpuccCgpPkcFB6VO255rPlWwqc4yOSDmOqhFbwdu4LSAtQRBm
- OBdukVzOfYJgEHogkSq6vw+voTGjPiS4E0f7tDtJAUirvSE+QSNApNYWJzrMKuC7lSUa
- nkptc15uvUO9hgFE70Q9IUYOthGqHKDCIiwDg6uh1ruUzXi+0V6hmDGgbead5SWThfxO
- xtmgmQZNV9CsKSOycl/Bktt2DAacersuR8DnOwvrcwkhV244B0XTWnYAU1F16qQxiiTd
- u/OuSfVrXC1f3zCoafl/ka/+x6z0ixJtnbewXFiXa2WFYIyyW0vM0u+WUSUpMzrUt4MP
- aOyg==
+ d=redhat.com; s=google; t=1798649534; x=1799254334; darn=nongnu.org;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=/I7wED+Efjx4Tu0sWxgIYsfA3KPOya+cT94CQ5H2rxE=;
+ b=MiaMldRIZ2kxeM8c2IBnJbw50dPH8mIoBYa3gahD6Wf5dZqY3qTYqPHWgpImbVBqkP
+ XnqE9+K3tvH3zjTvJPNF57k8ytgg3jZ2nhmx06uVyNYuU6SJIDvj+QPc0VkxtYzSXUpI
+ YTM3zCW+FKu0Jr8CEMoL4YFOZooAJRrRS9alqYfhM/J613c5blfHLHeHTnfBbHLqTPFI
+ FFn0VdtyYQyyKNTBVt/iBSXfWk1L1nxptNNSbQb3jJbH9h7JxCGeIj5NdPM/yLBtbLtR
+ DZd1ht4ZBnixctBKdWf4j/8GhnPbjZj1RE6XMUiU3/9ChHjb84Kze8689AktfNLXDqmN
+ kYxQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798648496; x=1799253296;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=eIwMVBBoNBuoJo2wrTE3KWNlJ2u/aJp9TB2NAMRkMRM=;
- b=VFYxzwRmE9q6ppMr8+4kSYkkVdMAzmh7yxQIJJsUcLqhsHQGVSilLpic5AfCpZSsZf
- weL9xZTC+622OeGGeF3CWJSwg2T1iDwnB56zVF108hTti3ui/509uzZvW0y+Em5Brk57
- Xu1ZHZF5X8wGqkc7u/5uH3+DPEEVwQifaNtpFkIj5mmJFdzUfyqwMvWx8v1zytmI/iMP
- ilaG0FVa9jpt4CEZdYM05ZgBSbOnOSdA6I0l2KnD3tfeb64qjKfYOCg38vozokjyGD45
- 5IszEVRJYz8Wd9PLfy5Epop2GAOte16eXxgXVLY8Sy6WxnR2xUnE+2En4Bl1ERa7oqQ0
- izwQ==
+ d=1e100.net; s=20260707; t=1798649534; x=1799254334;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=/I7wED+Efjx4Tu0sWxgIYsfA3KPOya+cT94CQ5H2rxE=;
+ b=dD2hfokGjf4v/qy1gNcQXriHzbruoQwDCmNcPTLtKIf0vkpeZd9jkSI0WA5DY9gFIT
+ kSgqTogVH1sUExzd1Eu//FyLawLsBrjxF9nSFnoKKTtPx6DRJn10nnny41QW+f6Bu+H+
+ bRpcNqKmfhcDVBA+C5BHOaMrHRDcB7M0dP2Qjzws80W3FJoIXmm+Iz7rn9UYh1EqOXky
+ HycD8ykNNApn1tv3hlSnww7/MhIvRr6oj+iJ/1VXGuawzjP+r7UhXvRvqhk12jH3RYFB
+ cEazTmFV66FCy67bxo94t3uM6CCkjxDIs8g7xYlvbl2ZBk0hf3UhJ4v+CKu8P1f4FYHS
+ eZVA==
 X-Forwarded-Encrypted: i=1;
- AL+hErFY59AyxR8M5zMTFHYA/LeMpGSl9xz8h/P5p0HamfSKQ/GjBSjCIY7gvdCalbCYUIEMWgS0yUP4S4jy@nongnu.org
-X-Gm-Message-State: AB4q+uHRaP5QO1Cm1lRIm3BiL0XZkB3795+MyJDEl5k+yR78XOfyNBdE
- J6ELsmy0LSeEq347NCvWEgcL2eGEJ+zRPjwmUpkA88A/dE1K6y/cbnokjXYB58ovBYeqVqbQ4w/
- WPCm8yoozieJzFJ8dp4hL73URmXZPPtxJH0zWVi+7qA==
-X-Gm-Gg: AZFdTZcfaW6XYi9ODBKtEe1Gaj6sV3DZRc9++B7fSlyEpSRujDRtS1DFCXmSrUAsHX4
- HfeznsqR7tq+/hnts7JgANzxxcMO1BnQlg7t7aofnWykipMlf+EUsag0XQMda87rJf1apSqY6kg
- T3nbvVM9QKNiHrW0S8NXKpOGQ+XjQqJ9VtRpHdQKwM185i3G6i3zMdkrtHdGkdBhVwHn/9yQxAD
- dNUaRIjx0WMlYvsysE2cx+BMYcK+O9/e6eNr3TQ490ZZ83hXbYnjRP4TmP2kOFwlOtlZrS8MARp
- t87E2XhAvggScryFcuPHoEiNcximj8OrDRMBHRQaKi6vuAKf/2fSQ+NpQd/3xKJyOuY8Yi+YWTX
- TnHiN+Sbo4+LaUH1S5l+iGPeEMVwIDw9AQG3eOmpN7AvXPE2DTCcBLeqj8n/aNA3VB3IxE2Nkv/
- 3BCNnI4ob5jOSUoK6jTHVnlEjI7p1TLwqlFLTpjUrRm83wzTr3tPbzMZ8NHXz/t50UK1cTRCODG
- Fkr
-X-Received: by 2002:a05:6809:2408:10b0:58c:f9b1:98dd with SMTP id
- 5614622812f47-58cf9b19beemr10338743b6e.7.1798648495714; Wed, 30 Dec 2026
- 08:34:55 -0800 (PST)
+ AL+hErGn2m+VnObDLwKDfeUSydPBuUQHVRgndXP1fqSf/YZ12WTyCmEW3B44WdHncou0CTkv8H5gYvnqh29K@nongnu.org
+X-Gm-Message-State: AB4q+uEck5CFWEEEFTC6nELMQrOXjZh8VyUt6RlFJt1yobX9iaz7uomh
+ 777A2kM1L4oNy9lW8E083UN6OPg11fG9aDFOpa8OAsyZ+ztHOE6h8FJHPHpw6F/6TqLLbLqAmHm
+ wOioQafVPEc+yvmmW3LM3YooRPraH7f6n+d//ClikpoR3iqCDdnbfjgkB
+X-Gm-Gg: AZFdTZd0p7wPLyYlO7w++pqs/rj+JDWuOYvRZ1BHCj5tUBic5JquCYkfHt0uuoVw8Op
+ OzGoEkHenhOn8FitpLVZRzFUn/Bg42/cWIMjIC6dcSswyBfzMRqR/tnetLrRwmD6X4k38Z8qvqe
+ T2Rx9xVXewlge+zmRKAGlitwIHDHiyq69/5gX2ImsSDrxWMFjTgMGycoEHsVcx3QLKmZBVFP6QL
+ qjtOdq7/JZ5mnGw7A5gCIW8ZPPpyIhkMVKVM5gHV6FK+i/ZmX8sdDn4+Ldvdjrm8RclZvSbE1DK
+ sfKH2vS4Jq8ME3ZTKTltCT1xESYBGUMtRXMDvbCDNNnKhlPjHcqD8z7h/LK//a8vl8pZXu68GTn
+ GOL+VeKqa+DMh2i1J6CzEg+fjsYlDrEdc+3rcPdLrpgp0K1fnV3uANnA=
+X-Received: by 2002:a05:6214:1c4e:b0:924:9f1e:1439 with SMTP id
+ 6a1803df08f44-9249fe09788mr470538996d6.18.1798649533803; 
+ Wed, 30 Dec 2026 08:52:13 -0800 (PST)
+X-Received: by 2002:a05:6214:1c4e:b0:924:9f1e:1439 with SMTP id
+ 6a1803df08f44-9249fe09788mr470538556d6.18.1798649533281; 
+ Wed, 30 Dec 2026 08:52:13 -0800 (PST)
+Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
+ 6a1803df08f44-9246ef15f87sm289122026d6.8.2026.12.30.08.52.12
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 30 Dec 2026 08:52:12 -0800 (PST)
+Date: Wed, 30 Dec 2026 11:52:11 -0500
+From: Peter Xu <peterx@redhat.com>
+To: Vladimir Sementsov-Ogievskiy <vsementsov@yandex-team.ru>
+Cc: farosas@suse.de, pbonzini@redhat.com, qemu-devel@nongnu.org
+Subject: Re: [PATCH] migration: Keep MigrationState alive during device
+ shutdown
+Message-ID: <azU2u28Mhu0PW4sF@zhexu-thinkpadt14gen5.rmtcaon.csb>
+References: <20261230150606.2147690-1-vsementsov@yandex-team.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261225-test-riscv-fs-tb-flags-v1-1-716a59b0267a@gmail.com>
- <b0c64c1a-fcbf-45a2-8059-649fd583dab6@oss.qualcomm.com>
-In-Reply-To: <b0c64c1a-fcbf-45a2-8059-649fd583dab6@oss.qualcomm.com>
-From: Max Chou <max.chou@sifive.com>
-Date: Thu, 31 Dec 2026 00:34:45 +0800
-X-Gm-Features: Aa3M54pmm7wmTscYE2sVhEj9T9I6CidEnYc1of6UGsLaAZU8f8OnBMA2LNAHpAU
-Message-ID: <CANiaA1u7_jgdTFYc84UrFnYO=nWSdnumgY94d=PD86uzGXBJCg@mail.gmail.com>
-Subject: Re: [PATCH RFC] target/riscv: fix mstatus.FS dirty tracking across
- chained TBs
-To: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Cc: WX Chen <wxchen0913@gmail.com>, qemu-devel@nongnu.org, 
- Palmer Dabbelt <palmer@dabbelt.com>,
- Alistair Francis <alistair.francis@wdc.com>, 
- Weiwei Li <liwei1518@gmail.com>, LIU Zhiwei <zhiwei_liu@linux.alibaba.com>, 
- Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org
-Content-Type: multipart/alternative; boundary="000000000000a9c8a40663dc7c2f"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::32b;
- envelope-from=max.chou@sifive.com; helo=mail-ot1-x32b.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, HTML_MESSAGE=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261230150606.2147690-1-vsementsov@yandex-team.ru>
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=peterx@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -35
+X-Spam_score: -3.6
+X-Spam_bar: ---
+X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.751,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -120,88 +115,149 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---000000000000a9c8a40663dc7c2f
-Content-Type: text/plain; charset="UTF-8"
+On Wed, Dec 30, 2026 at 06:06:05PM +0300, Vladimir Sementsov-Ogievskiy wrote:
+> When a VFIO device fails to stop during vm_shutdown(), its VM state
+> change handler calls migration_file_set_error(). This takes the
+> migration object's qemu_file_lock, which may already have been
+> destroyed by migration_shutdown().
+> 
+> A VFIO stop timeout may trigger an assertion:
+> 
+>   ../util/qemu-thread-posix.c: qemu_mutex_lock_impl:
+>   Assertion `mutex->initialized' failed.
+> 
+>   #6  __assert_fail
+>   #7  qemu_mutex_lock_impl
+>   #8  qemu_mutex_lock_impl
+>   #9  qemu_lockable_mutex_lock
+>   #10 qemu_lockable_lock
+>   #11 qemu_lockable_auto_lock
+>   #12 migration_file_set_error (ret=-110, ...)
+>   #13 vfio_vmstate_change (..., running=false, state=RUN_STATE_SHUTDOWN)
+>   #14 vm_state_notify (..., state=RUN_STATE_SHUTDOWN)
+>   #15 do_vm_stop (state=RUN_STATE_SHUTDOWN, send_stop=false)
+>   #16 vm_shutdown
+>   #17 qemu_cleanup
+>   #18 qemu_default_main
+>   #19 main
+> 
+> Cancel migration early as before, but keep the main thread's reference
+> until the end of qemu_cleanup() so device callbacks can report errors.
 
-On Wed, Dec 30, 2026 at 04:00 Daniel Henrique Barboza <
-daniel.barboza@oss.qualcomm.com> wrote:
+I recall once when I was looking at similar issues, I was trying to reset
+current_migration to NULL using some singleton approach, but obviously that
+didn't land (which I totally forgot which lands and which didn't..) so the
+pointer is always non-null even if the object is freed..
 
->
-> Please add a:
->
-> Fixes: 055b0d88ee ("target/riscv: Set mstatus.FS dirty when scalar FP
-> raises exceptions")
->
->
-> The patch LGTM:
->
->
-> Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
->
->
-> But it would be nice to hear if Max has comments/reservations about it.
-> Max,
-> feel free to chime in.
->
->
-> Thanks,
-> Daniel
->
+What I was planning to do is to make all migration functions exported in
+misc.h (available to non-migration code) to not crash even if s==NULL (for
+case of vfio set file error, it'll just return immediately).
 
+So indeed I don't think I have good alternatives, but still one nitpick
+below,
 
-Hi Daniel,
+> 
+> Signed-off-by: Vladimir Sementsov-Ogievskiy <vsementsov@yandex-team.ru>
+> ---
+>  include/migration/misc.h |  1 +
+>  migration/migration.c    | 11 ++++++++---
+>  system/runstate.c        | 11 +++++++++--
+>  3 files changed, 18 insertions(+), 5 deletions(-)
+> 
+> diff --git a/include/migration/misc.h b/include/migration/misc.h
+> index 86cc7eefd66..bdca95963e5 100644
+> --- a/include/migration/misc.h
+> +++ b/include/migration/misc.h
+> @@ -55,6 +55,7 @@ void qemu_loadvm_start_load_thread(MigrationLoadThread function,
+>  /* migration/migration.c */
+>  void migration_object_init(void);
+>  void migration_shutdown(void);
+> +void migration_object_finalize(void);
 
-Thanks for the ping. I'm planning to review this patch soon and will share
-my feedback with you and the list.
+Shall we not call it "finalize"?  finalize should be imo reserved for cases
+where it really finalize an object, here afaiu we still don't know if the
+object will be alive (migration thread holding another one)?
 
-Regards,
-rnax
+>  
+>  bool migration_is_running(void);
+>  bool migration_thread_is_self(void);
+> diff --git a/migration/migration.c b/migration/migration.c
+> index 5686209ab11..1a052c8959a 100644
+> --- a/migration/migration.c
+> +++ b/migration/migration.c
+> @@ -400,10 +400,10 @@ void migration_shutdown(void)
+>      colo_shutdown();
+>      /*
+>       * Cancel the current migration - that will (eventually)
+> -     * stop the migration using this structure
+> +     * stop the migration using this structure.
+> +     * Keep the structure alive until migration_object_finalize().
+>       */
+>      migration_cancel();
+> -    object_unref(OBJECT(current_migration));
+>  
+>      /*
+>       * Cancel outgoing migration of dirty bitmaps. It should
+> @@ -419,6 +419,11 @@ void migration_shutdown(void)
+>      dirty_bitmap_mig_cancel_incoming();
+>  }
+>  
+> +void migration_object_finalize(void)
+> +{
+> +    object_unref(OBJECT(current_migration));
+> +}
+> +
+>  /* For outgoing */
+>  MigrationState *migrate_get_current(void)
+>  {
+> @@ -4061,7 +4066,7 @@ void migration_start_outgoing(MigrationState *s)
+>  
+>      /*
+>       * Take a refcount to make sure the migration object won't get freed by
+> -     * the main thread already in migration_shutdown().
+> +     * the main thread in migration_object_finalize().
+>       *
+>       * The refcount will be released at the end of the thread function.
+>       */
+> diff --git a/system/runstate.c b/system/runstate.c
+> index 56bfc5b07da..d2a7d8fb71f 100644
+> --- a/system/runstate.c
+> +++ b/system/runstate.c
+> @@ -1140,8 +1140,8 @@ void qemu_cleanup(int status)
+>      gdb_exit(status);
+>  
+>      /*
+> -     * cleaning up the migration object cancels any existing migration
+> -     * try to do this early so that it also stops using devices.
+> +     * Cancel any existing migration early so that it stops using
+> +     * devices.
+>       */
+>      migration_shutdown();
+>  
+> @@ -1179,5 +1179,12 @@ void qemu_cleanup(int status)
+>      qemu_chr_cleanup();
+>      qemu_display_cleanup();
+>      user_creatable_cleanup();
+> +
+> +    /*
+> +     * Device shutdown callbacks can still report migration errors
+> +     * until this point.
+> +     */
+> +    migration_object_finalize();
+> +
+>      /* TODO: unref root container, check all devices are ok */
+>  }
+> -- 
+> 2.43.0
+> 
 
---000000000000a9c8a40663dc7c2f
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div>On Wed, Dec 30, 2026 at 04:00 Daniel Henrique Barboza &lt;<a href=3D"m=
-ailto:daniel.barboza@oss.qualcomm.com">daniel.barboza@oss.qualcomm.com</a>&=
-gt; wrote:</div><div><div class=3D"gmail_quote gmail_quote_container"><bloc=
-kquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:=
-1px solid rgb(204,204,204);padding-left:1ex" dir=3D"auto">
-<br>
-Please add a:<br>
-<br>
-Fixes: 055b0d88ee (&quot;target/riscv: Set mstatus.FS dirty when scalar FP =
-raises exceptions&quot;)<br>
-<br>
-<br>
-The patch LGTM:<br>
-<br>
-<br>
-Reviewed-by: Daniel Henrique Barboza &lt;<a href=3D"mailto:daniel.barboza@o=
-ss.qualcomm.com" target=3D"_blank">daniel.barboza@oss.qualcomm.com</a>&gt;<=
-br>
-<br>
-<br>
-But it would be nice to hear if Max has comments/reservations about it.=C2=
-=A0 Max,<br>
-feel free to chime in.<br>
-<br>
-<br>
-Thanks,<br>
-Daniel<br>
-</blockquote><div dir=3D"auto"><br></div><div dir=3D"auto"><br></div><div d=
-ir=3D"auto"><div style=3D"font-size:inherit" dir=3D"auto">Hi Daniel,<br sty=
-le=3D"font-size:inherit"><br style=3D"font-size:inherit">Thanks for the pin=
-g. I&#39;m planning to review this patch soon and will share my feedback wi=
-th you and the list.<br style=3D"font-size:inherit"><br style=3D"font-size:=
-inherit">Regards,<br style=3D"font-size:inherit">rnax</div></div></div></di=
-v>
-
---000000000000a9c8a40663dc7c2f--
+-- 
+Peter Xu
 
