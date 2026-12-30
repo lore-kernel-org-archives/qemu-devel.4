@@ -1,72 +1,72 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 171B8606A31F
-	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 21:35:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8671A606A31F
+	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 23:06:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=wAoWklJ4
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=odbRZ8Yw
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xj1KM-0000kx-2r; Wed, 30 Dec 2026 16:35:22 -0500
+	id 1xj2jz-0005JR-J3; Wed, 30 Dec 2026 18:05:57 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <quintin.kong@foxmail.com>)
- id 1xj1KJ-0000kl-NN
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 16:35:19 -0500
-Received: from out203-205-221-245.mail.qq.com ([203.205.221.245])
+ id 1xj2jq-0005Ip-2u; Wed, 30 Dec 2026 18:05:48 -0500
+Received: from out162-62-57-49.mail.qq.com ([162.62.57.49])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <quintin.kong@foxmail.com>)
- id 1xj1KE-0003yM-VD
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 16:35:19 -0500
+ id 1xj2jl-0005HQ-Lc; Wed, 30 Dec 2026 18:05:45 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
- s=s201512; t=1798666503;
- bh=tEV1wypHBRg/qh0VmJadrzsWaGRjIzLHYXUT0Buk6g4=;
+ s=s201512; t=1798671930;
+ bh=8NnYwo4qKr1DXMlf8BulG5M1iBNdpOaGBLIC4BxOGhE=;
  h=From:To:Cc:Subject:Date;
- b=wAoWklJ4CH/LtwGHWPjHY7XOtCOkRBzBUIY3XfvsqbbcHB2004r/AWJa4AhwEHfPh
- 2ZSLowf+OTJMD2G4OT7pTaa+6Cx/CGAEXF/wwf/kXwY8YRxj8kqodQ2FvV/wM4eXla
- 0PuXXTR16BRRv+YTatM1voGOQwoHB85mLlqrr4qs=
+ b=odbRZ8YwSCKr+o/cY01Zv7ORiq3ymVpWXC1QSR1haL+hdqnHmNs0xKB159Gq1nggs
+ ktvUgoAHWKnTS8czCVvltc8IFXTte6xK2KmQGpmRIIUgFMDI4tx7XhaTaVMjOsV3+8
+ EjCFweXfnmmdcF352EyqtggisrkQPLKXTZmfhi1w=
 Received: from Dell265.tail216f96.ts.net ([198.137.20.39])
- by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
- id 8BB870F7; Thu, 31 Dec 2026 05:34:59 +0800
-X-QQ-mid: xmsmtpt1798666499t1x22h5r8
-Message-ID: <tencent_E7DE8BD510CDAF8E20673FC1A9F36D1A9C07@qq.com>
-X-QQ-XMAILINFO: MllZffuBkEb5v5vPjIMNQzOghv0HHFFHoeq1bHs7LgPggD7rdODzFcMaFPePNP
- Vbmwa4i30HNxuQzsE/9zJyV4XZz99L9AanIA5kLHnVByfp83IwpC4q4fE3L7Jvjgt8NQ/OUSNB1T
- zHTpxntZsSOXOCqCY54x5m2cvojeC9v7TZJ0El+nynJmbsYsTYR9w7lDPa3ZMFkq8+TPG3BhER6Y
- jvgJSUr205oNTQy8xaRDJSfDOlVKCXVnHGmTCxAAu4g+JVhdSeowgrG3CfCoXANQ20z3UpPIUPdj
- 8GngDFmf1/tMPpGu/PzeZH+208ow3d/eLfoQszo2MXUqXR4fU8IffaO7vIFBHVViHVSdIcMBu+q2
- orrf8d4DatoU/SMRDPB0nOItx3zlp0TBbk+SqCPj7Ljq/p4nElEC7libCNZjPpYG8yeUD+ls8tjD
- mS+opJWTOQ4LQb36z+z9T0uH9pUiC+cpdHGHjl7fBjAfHkSYNERKILSZ1E4Hmgp3z4J3P2p98tV7
- i9V4ovKqRmtNMadwRDq5FAUQGaLDUZkBXMdHDcRh3W5ZiQGOqiancst+5eeRdk+BoiMgWJjfYrWC
- Yz1KhiJpGi1S1sc7MlOdaFoqMmRJYh2XNef+/jXzPjhj5MAcYj4ETaLHWhGu2Lp4dDcd5PAfr6aq
- 2FNJgeCMMhW6ajAAPk/De+JkJfr2p2vI09rBzzWkJpwV8kVWKHhYyNx6U3EFFDa2UGzrdVulo2jI
- 3AzYNMkehfTca7cK/BRT6q6ePmqL40iO/iBvPGfV8EgQstU97pdWKU3jZVo/J+SjW08GeZL70UAi
- /FHdx0PHULm6ljFDWnIcHGK51EHxfzIgPCTZEqOfBfXiWDZrvCmTxomVjJJ7B6GtTn5VFIX7gyJ9
- Dkql1uFMX8dLyp0b/bLRQ9NarixZd17pLYJ5JVFNkN1QRbeMoiTa5uievNeCq7hNlqi3Nzg9cwdx
- iFTKdHTTbvlREzHEePHWNokac8k5+IS6ifo/W3dW+oH6oDaTTJWC2vTHP39JJjYFY3DPiQ4lbZKx
- prSxaZ/hVMzl+sxz8ax6AvkE9NR9tabbR5B6CuU2JgqBUXr+NfLmP+fpLeXytswinry6ImZw==
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+ by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
+ id 15991490; Thu, 31 Dec 2026 07:05:25 +0800
+X-QQ-mid: xmsmtpt1798671925tx449wy7z
+Message-ID: <tencent_F1FFB91ECD706FD36A94266747ADB385E006@qq.com>
+X-QQ-XMAILINFO: McwOTXfJnVVLPPKyxKlxRBjC8uMykBNFhDCbiYX1MGnPE4zptk9WlB36XpSBEZ
+ znaSC6/UZ/HkZD/R5VTb9z4nTEbhghdtRsRjMfhEDEVlbkj/3ceOVsm3Hg3dTo7fBn1ivo6ad87g
+ tusABV06Fw7fkd3gEgnTuwA/ByqrDdRLbpSKEz1DicGkwFO4EHwhhFh0DQKcZtEos9WV8+Z0mXoB
+ FWacMrjmwxE92sVOD4GqEUh/aFrnuaJYCQ+gXnCPz+GzhAu/X8VyEuc7JOQsWCxP4YiHAtZ9VGX2
+ oE4x4qnMZiBlQDSLQVkqbUuP35aO2sTpHGnkaDPSj4txTUC0de0Ih3aiUXpPG79Qo3FXMBzpiEdr
+ 0Re+PRT4tKBgy7+YQC/Ylqr3gzpr3Wud8rN4/SU6VvHxSqVa0ovWa+qb3UiXiwK6Amsz/51/muiy
+ AH5Z5QaYJ4LyICk91DGQMgsQCYEjMtQr1glZEiX0OtkFf4yyKQaT3k0R+HHYw04HJgnQRDB22ZG0
+ icQJH3FgPQw7dxEcHzH/WC4mG2nLj0yB3E9xzs4zUOcAKrEsAUoVCAryWBAvzCAGDSXaS8iBxcm9
+ i0pNzlCIksQdxR9jkW31CXTMkdsKipn1UG0drkXuRLp8RQq+DnDC3bU2POUUSDJ7KEB/HZSQPLmR
+ 9ch50Mcl3s2gfapDVJ/aZ+FhowFKXjlPGl2LwJVDoB0weB6zYynYYyZBTgTZNF4tWo2lLE0EBxQf
+ vzJ3CKFJ5kz+i0aaEF1SIFfwSpmgjlIuAO8/XXEIkSj6rMdsLI6zUDofeEeTgxFAUMqmooPjP6EL
+ 3pnnQE17ApyNVAytDYeeoXPiW2KcYCjCiunJ+z0yELa82j67BuhEZh2/AcfJo8TT/XPGR3KeTzTo
+ bINGmOSSzET7b+mSCkoWngbGpfGNaCZu9hjujwUFv5BFnUOQ4XcJAYUE0AWAW+/OSq/eJRZah4X7
+ nA6+Rws/MSqwI0gBzoH1Zko1dIIRW4RNs8MsR1fQ//65F7jtShZRhW60OViJFyls5Y94a+lK6SWG
+ rAgE9Ylv7XuEMqJsjWhOywXwywSxmngXCijcgJF4uVYY/XdjX0RDp8HAnLsY6XdgyTORs6iEnsos
+ ocWhIORwl3E/+jFTdzkjmoFRz9VgQxHBMZRRCVUPmb2pw48tbgd0He1l2rAjL5zTGFnuqF
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
 From: Quintin Kong <quintin.kong@foxmail.com>
-To: qemu-devel@nongnu.org
-Cc: richard.henderson@linaro.org,
-	pbonzini@redhat.com
-Subject: [PATCH] accel/tcg: Always call cpu_exec_exit() in
- cpu_exec_step_atomic()
-Date: Wed, 30 Dec 2026 16:34:58 -0500
-X-OQ-MSGID: <20261230213458.3714870-1-quintin.kong@foxmail.com>
+To: qemu-devel@nongnu.org,
+	qemu-ppc@nongnu.org
+Cc: npiggin@gmail.com,
+	rathc@linux.ibm.com
+Subject: [PATCH] target/ppc: Check CPU features for xxspltw and xxspltib
+Date: Wed, 30 Dec 2026 18:05:24 -0500
+X-OQ-MSGID: <20261230230524.3856466-1-quintin.kong@foxmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=203.205.221.245;
- envelope-from=quintin.kong@foxmail.com; helo=out203-205-221-245.mail.qq.com
+Received-SPF: pass client-ip=162.62.57.49;
+ envelope-from=quintin.kong@foxmail.com; helo=out162-62-57-49.mail.qq.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HELO_STATIC_HOST=-0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ HELO_STATIC_HOST=-0.001, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H3=0.001,
+ RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -87,118 +87,113 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a program has more than one thread and a misaligned atomic
-instruction causes a page fault, QEMU loses the arithmetic flags. After a
-signal handler repairs the page and the instruction runs again, the
-program continues with the wrong flags. On a real x86 processor, the
-flags are preserved.
+The instructions xxspltw and xxspltib abort QEMU on CPUs without VSX.
+Such a CPU does not know these instructions, so Linux should report
+SIGILL to the program. Instead, QEMU itself crashes.
 
-The reason is that cpu_exec_step_atomic() skips cpu_exec_exit(), which
-writes the flags back, when the instruction faults. Call it in both
-cases, and add a test. Move cpu_exec_enter() to the start of the
-function, so that the two calls are always paired.
+In November 2021, both instructions were moved to QEMU's new decoder. The
+old code checked that the CPU has them, but this check got lost in the
+move. Put the checks back, and add a test.
 
-AI-used-for: code(partial), test
+This also makes xxspltib illegal on POWER7 and POWER8, because it was
+added in POWER9.
+
+Fixes: 30dfca8d8f83 ("target/ppc: moved XXSPLTW to using decodetree")
+Fixes: 6166fced10f6 ("target/ppc: moved XXSPLTIB to using decodetree")
+AI-used-for: code(partial), tests
 Signed-off-by: Quintin Kong <quintin.kong@foxmail.com>
 
 ---
- accel/tcg/cpu-exec.c                  |    6 +++--
- tests/tcg/x86_64/atomic-fault-flags.c |   44 +++++++++++++++++++++++++++++++++
- tests/tcg/x86_64/meson.build          |    1 +
- 3 files changed, 49 insertions(+), 2 deletions(-)
+ target/ppc/translate/vsx-impl.c.inc |  3 +++
+ tests/tcg/ppc64/meson.build         |  8 +++++++-
+ tests/tcg/ppc64/vsx-splat-illegal.c | 40 +++++++++++++++++++++++++++++++++++++
+ 3 files changed, 50 insertions(+), 1 deletion(-)
 
-diff --git a/accel/tcg/cpu-exec.c b/accel/tcg/cpu-exec.c
-index cba4e63..82dc093 100644
---- a/accel/tcg/cpu-exec.c
-+++ b/accel/tcg/cpu-exec.c
-@@ -554,6 +554,8 @@ void cpu_exec_step_atomic(CPUState *cpu)
-     TranslationBlock *tb;
-     int tb_exit;
+diff --git a/target/ppc/translate/vsx-impl.c.inc b/target/ppc/translate/vsx-impl.c.inc
+index 95003be..67154e7 100644
+--- a/target/ppc/translate/vsx-impl.c.inc
++++ b/target/ppc/translate/vsx-impl.c.inc
+@@ -1637,6 +1637,7 @@ static bool trans_XXSPLTW(DisasContext *ctx, arg_XX2_uim *a)
+ {
+     int tofs, bofs;
  
-+    cpu_exec_enter(cpu);
++    REQUIRE_INSNS_FLAGS2(ctx, VSX);
+     REQUIRE_VSX(ctx);
+ 
+     tofs = vsr_full_offset(a->xt);
+@@ -1654,6 +1655,8 @@ static bool trans_XXSPLTW(DisasContext *ctx, arg_XX2_uim *a)
+ 
+ static bool trans_XXSPLTIB(DisasContext *ctx, arg_X_imm8 *a)
+ {
++    REQUIRE_INSNS_FLAGS2(ctx, ISA300);
 +
-     if (sigsetjmp(cpu->jmp_env, 0) == 0) {
-         start_exclusive();
-         g_assert(cpu == current_cpu);
-@@ -583,15 +585,15 @@ void cpu_exec_step_atomic(CPUState *cpu)
-             mmap_unlock();
-         }
- 
--        cpu_exec_enter(cpu);
-         /* execute the generated code */
-         trace_exec_tb(tb, s.pc);
-         cpu_tb_exec(cpu, tb, &tb_exit);
--        cpu_exec_exit(cpu);
+     if (a->xt < 32) {
+         REQUIRE_VSX(ctx);
      } else {
-         cpu_exec_longjmp_cleanup(cpu);
+diff --git a/tests/tcg/ppc64/meson.build b/tests/tcg/ppc64/meson.build
+index fb0bb7f..e004ebb 100644
+--- a/tests/tcg/ppc64/meson.build
++++ b/tests/tcg/ppc64/meson.build
+@@ -52,7 +52,13 @@ if 'qemu-ppc64' in emulators
+       'folder': 'ppc64',
+       'gdb_arch': 'ppc64',
+       'qemu': emulators['qemu-ppc64'],
+-      'tests': tests,
++      # Little-endian CPUs always have VSX, so this test is big-endian only.
++      'tests': tests + [{
++        'vsx-splat-illegal.c': {
++          'cflags': ['-nostdlib', '-mcpu=970'],
++          'qemu_args': ['-cpu', '970'],
++        },
++      }],
      }
- 
-+    cpu_exec_exit(cpu);
-+
-     /*
-      * As we start the exclusive region before codegen we must still
-      * be in the region if we longjump out of either the codegen or
-diff --git a/tests/tcg/x86_64/atomic-fault-flags.c b/tests/tcg/x86_64/atomic-fault-flags.c
+   }
+ endif
+diff --git a/tests/tcg/ppc64/vsx-splat-illegal.c b/tests/tcg/ppc64/vsx-splat-illegal.c
 new file mode 100644
-index 0000000..dc7f78c
+index 0000000..bd2cb26
 --- /dev/null
-+++ b/tests/tcg/x86_64/atomic-fault-flags.c
-@@ -0,0 +1,44 @@
++++ b/tests/tcg/ppc64/vsx-splat-illegal.c
+@@ -0,0 +1,40 @@
 +/* SPDX-License-Identifier: GPL-2.0-or-later */
 +/*
-+ * Test that a misaligned atomic instruction keeps the flags when it faults.
-+ * The second thread makes QEMU use cpu_exec_step_atomic().
++ * Test that xxspltw and xxspltib raise SIGILL on a CPU without VSX.
++ * Do not use libc, because it may need a newer CPU.
 + */
-+#include <assert.h>
-+#include <pthread.h>
-+#include <signal.h>
-+#include <sys/mman.h>
-+#include <unistd.h>
++#include <asm/unistd.h>
++#include <linux/signal.h>
 +
-+#define FLAGS 0xd700    /* SF, ZF, AF, PF and CF in AH */
++static void syscall4(long nr, long a, long b, long c, long d)
++{
++    register long r0 asm("r0") = nr;
++    register long r3 asm("r3") = a;
++    register long r4 asm("r4") = b;
++    register long r5 asm("r5") = c;
++    register long r6 asm("r6") = d;
 +
-+static char *page;
++    asm volatile("sc" : "+r"(r0), "+r"(r3), "+r"(r4), "+r"(r5), "+r"(r6)
++                 : : "r7", "r8", "r9", "r10", "r11", "r12", "cr0", "ctr",
++                 "memory");
++}
 +
 +static void handler(int sig)
 +{
-+    mprotect(page, 4096, PROT_READ | PROT_WRITE);
++    static int count;
++
++    if (++count == 2) {
++        syscall4(__NR_exit, 0, 0, 0, 0);
++    }
++    asm volatile(".long 0xf00002d0");   /* xxspltib 0,0 */
++    syscall4(__NR_exit, 1, 0, 0, 0);
 +}
 +
-+static void *idle(void *arg)
++void _start(void)
 +{
-+    pause();
-+    return NULL;
++    struct sigaction sa = { .sa_handler = handler, .sa_flags = SA_NODEFER };
++
++    syscall4(__NR_rt_sigaction, SIGILL, (long)&sa, 0, sizeof(sa.sa_mask));
++    asm volatile(".long 0xf0000290");   /* xxspltw 0,0,0 */
++    syscall4(__NR_exit, 1, 0, 0, 0);
 +}
-+
-+int main(void)
-+{
-+    struct sigaction sa = { .sa_handler = handler };
-+    pthread_t thread;
-+    int flags = FLAGS;
-+    long value = 1;
-+
-+    page = mmap(NULL, 4096, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+    assert(page != MAP_FAILED);
-+    assert(sigaction(SIGSEGV, &sa, NULL) == 0);
-+    assert(pthread_create(&thread, NULL, idle, NULL) == 0);
-+
-+    asm volatile("sahf\n\txchg %1, (%2)\n\tlahf"
-+                 : "+a"(flags), "+r"(value) : "r"(page + 3) : "memory", "cc");
-+
-+    assert(flags == FLAGS);
-+    return 0;
-+}
-diff --git a/tests/tcg/x86_64/meson.build b/tests/tcg/x86_64/meson.build
-index 5de9469..b990b7c 100644
---- a/tests/tcg/x86_64/meson.build
-+++ b/tests/tcg/x86_64/meson.build
-@@ -56,6 +56,7 @@ tests += {
- 
- tests += {
-   'adox.c': {'cflags': ['-O2']},
-+  'atomic-fault-flags.c': {'cflags': ['-pthread']},
-   'cmpxchg.c': {},
-   'cross-modifying-code.c': {
-     'cflags': ['-pthread', '-Wl,--no-warn-rwx-segments']
 
 
