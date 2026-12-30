@@ -1,31 +1,31 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97C6B606A68D
-	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 08:13:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 530C0606A68E
+	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 08:13:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ovhcloud.com header.i=@ovhcloud.com header.a=rsa-sha256 header.s=mailout header.b=KpJxK9Si
+	dkim=pass (1024-bit key) header.d=ovhcloud.com header.i=@ovhcloud.com header.a=rsa-sha256 header.s=mailout header.b=ca/zO4LN
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiomZ-000201-9O; Wed, 30 Dec 2026 03:11:39 -0500
+	id 1xiomd-00023C-1c; Wed, 30 Dec 2026 03:11:43 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <guillaume.vincke@ovhcloud.com>)
- id 1xiomX-0001yq-M6
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 03:11:37 -0500
-Received: from 1.mo508.mail-out.ovh.net ([5.135.90.176])
+ id 1xioma-00021e-Fj
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 03:11:40 -0500
+Received: from 1.mo15.mail-out.ovh.net ([5.135.90.178])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <guillaume.vincke@ovhcloud.com>)
- id 1xiomT-00045n-GG
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 03:11:37 -0500
-Received: from DAGFR11EX3.OVH.local (unknown [10.110.43.203])
- by mo508.mail-out.ovh.net (Postfix) with ESMTPS id 4jzjT7722fz7xXZ;
- Wed, 30 Dec 2026 08:11:23 +0000 (UTC)
+ id 1xiomU-0004LU-20
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 03:11:40 -0500
+Received: from DAGFR11EX3.OVH.local (unknown [10.109.254.242])
+ by mo15.mail-out.ovh.net (Postfix) with ESMTPS id 4jzjT92gPpz45nH;
+ Wed, 30 Dec 2026 08:11:25 +0000 (UTC)
 Received: from ovhcloud.com (109.190.254.61) by DAGFR11EX3.OVH.local
  (172.16.2.113) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Wed, 30 Dec
- 2026 09:11:23 +0100
+ 2026 09:11:24 +0100
 From: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
 To: <qemu-devel@nongnu.org>
 CC: <qemu-block@nongnu.org>, Eric Blake <eblake@redhat.com>, Vladimir
@@ -33,9 +33,10 @@ CC: <qemu-block@nongnu.org>, Eric Blake <eblake@redhat.com>, Vladimir
  <kwolf@redhat.com>, Hanna Reitz <hreitz@redhat.com>,
  =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>, Guillaume
  Vincke <guillaume.vincke@ovhcloud.com>
-Subject: [PATCH v6 3/6] nbd/client-connection: Hand over a non-blocking channel
-Date: Wed, 30 Dec 2026 09:10:56 +0100
-Message-ID: <20261230081059.506764-4-guillaume.vincke@ovhcloud.com>
+Subject: [PATCH v6 6/6] iotests: Add coverage for NBD connect thread start
+ delay
+Date: Wed, 30 Dec 2026 09:10:59 +0100
+Message-ID: <20261230081059.506764-7-guillaume.vincke@ovhcloud.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261230081059.506764-1-guillaume.vincke@ovhcloud.com>
 References: <20261230081059.506764-1-guillaume.vincke@ovhcloud.com>
@@ -46,24 +47,24 @@ Content-Type: text/plain
 X-ClientProxiedBy: CAS4.OVH.local (172.16.1.4) To DAGFR11EX3.OVH.local
  (172.16.2.113)
 X-OVH-CORPLIMIT-SKIP: true
-x-ovh-tracer-id: 13595241377271398844
+x-ovh-tracer-id: 13595522850817130940
 X-VR-SPAMSTATE: OK
 X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTFMPXU0f7l3IA/z16RFlg727Eiu2oQqNZF+3Eftp2oakItN0vgXdENlh/oZmQzXbgWzLncP7DjwRKuwUF2XDzgbVBgFJn8fM4LUeyakz5Buwug+2yPIPYVn83T194FTTI/ciPZSeBC5hH64383bmTvlYlBt2U/5sK7QnGPqW9iOKdtV6OAowfdxqBroV/bs7GInORRI2jZmMdp1tp4bX9+jTBJg0IptuBL8B4HdrQN/hrNX8SvjJtgED437JuYVZI6/b+9dZukkGbVD/Ai/Zzhs5dTbkI+lzzHcRvK6yOsnOh1TKw50ZktWJEqyLx1bIifJ4fOdIbIqBceDuCeI0aV7NWi3Gnn/ckjseIZcReBOqms8iW+cudyvoRg0/Run/X5q/bZuhvk7Ur0HbzA36TrHF/b6mC1tjSMjO+pcStVYhbeO9aC+7pyRnZZv10cY6t1wuQtl8EsIrI7vC80oIje6YRyY0nhFiwUIlT0zSUmXeoWdHVXD2Os5/PMq0Blz2T8+CNtxdFCCdcbK5BBvrFAf8U5J/biv3VLtwW6u3HLE4LKXKiazQfAmrKOWziSlh1XkJmyrBKmUD7OUzvvcUli8S4EUzBjARzVQ71JELcmaM2n2C1UAURqAhXDzFU8cUzbxMj4813/cTkF8AwczVsEktAlcEkmFwSY9d0YH6ES7BA
-DKIM-Signature: a=rsa-sha256; bh=VcufcM0Qqo3SmuAh9adSRqTkDcU5PmmMmm4PprqVAls=; 
+X-VR-SPAMCAUSE: dmFkZTFjry9qsTfGRdtwPx3SNyWkQbx9zKxaY72Iat1rsleGGJWH7PNOoVQFsHEdW6H5joUEPWfhDOJDjcjqfp2VL7S67b+oXJzqNCGEiRRx/Cfs/lCxayvq5Uq2FkmCF5lW6QLtRfVODSVxpctXkT8yryRGd1Ocl3pzqUFFYME+K/K5ecPZz9poT55dmrrqIPkVN3a2fcUojE7Cl3PUgI3463u94gS4b5jmr1fkHlENTNOmtB7InwjwTw7+BTVoAmrq0Flk6u9er9vPjVVtHVpsJ5wkB5343atohywuo6D40ddUsEKiXSBncJPzBL4eADojFI4oRam6dH87uB+CQx0OL1SmiNyUNcRv9dFl0eJN0aWaNUzJ2sFQ9oRb31qh14ZryfopV0dQMKtBAIFSv5AmHqmjLIRnsjkxtPSjDY1OV1h5eNu3n3faNGf3EwEJxQ/feARS4GBHLKBXg0xivbIrE2PavxFU/AkktVIO4PyPFW3irpr52S7LvSmpPwqoGyhcfZ7IHCGGYkn3ExJdFe3gmazzh7xj/EJuw1ZHCri6uB4WLj2afDVhRE/C03jDZKYBu/6mIq9qQe+hl01360/aHBM8a8MmTqHBPGrTgnvXucry6VBZx3ujqmZaE4e1ixiEQABdZlKy1+k7A/VwkoYfbXMf9iIKc4iiYOvQhxxebfCRlw
+DKIM-Signature: a=rsa-sha256; bh=z3V6lvuG7TxLHYzYvBm4mweiudbPxSltTK1mlNFZsiA=; 
  c=relaxed/relaxed; d=ovhcloud.com; h=From; s=mailout;
- t=1798618284; v=1; 
- b=KpJxK9SiapStKSKvuZngvZeNu5ywCbXMEF0ORmCmO5SvsPl9oFWVjgKP5q8PCwxSyD7w7UOT
- I4SJ5gf6okWWuIGrm14ju8hajqAvcvNKtT3vjKmTpL4gqCsYmILTgGp5l09buTcheOTscgQByhG
- bk817p4CFCODd1BBF7C3fXbU=
-Received-SPF: pass client-ip=5.135.90.176;
- envelope-from=guillaume.vincke@ovhcloud.com; helo=1.mo508.mail-out.ovh.net
+ t=1798618285; v=1; 
+ b=ca/zO4LNhXrrWhGpI8DA0cGDV9bDGmItipiblsEpE+Ea241lnMX3yQz/QwB24c8cmuyanvpJ
+ QGXd0Za5oQTbAIQ8ZD8Su575C2K184gIVvXsj/5SUw5HS3UllrgjLCvhdxPB1K3qb/tGERYueW5
+ zVeXpayMcbk5EIoMsR8xpKKI=
+Received-SPF: pass client-ip=5.135.90.178;
+ envelope-from=guillaume.vincke@ovhcloud.com; helo=1.mo15.mail-out.ovh.net
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -84,77 +85,427 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Set the channel to non-blocking mode in the connect thread, right after
-the connection is established, and document that
-nbd_co_establish_connection() returns a non-blocking channel.
+Test the connect thread starting condition with reconnect-delay=0 when
+the server disconnects after a successful handshake but before running
+operations. Prior to watching the channel for peer disconnection, this
+test would demonstrate two I/O errors. The tests 264 and 277 covering
+reconnection do not use reconnect-delay=0 so this case is not exercised.
 
-No functional change as the only caller already sets the channel
-non-blocking after picking it up.
+Add a test that provokes multiple errors in order to put an NBD client
+in the above-mentioned situation and shows that the first operation
+starts the connect thread and leads to successful subsequent I/O.
 
-This prepares for a later patch, which reads from the parked channel in
-the event loop.
+As a TCP socket, unlike a UNIX socket, does not raise G_IO_HUP when
+only the peer closes its side, the test runs for both cases
+independently.
+
+Add a second test that runs the same actions on a TLS-backed
+connection. As NBD servers may, unlike qemu-nbd, send a close_notify
+before closing, this test uses a minimal custom NBD server to mimic
+them. Before shutting it down, the server socket is set to non-blocking
+to avoid waiting for a close_notify response from the client, as it
+will never arrive from a parked channel.
+
+As in common.tls, a fixed key is used and the certificates are
+generated at each run.
 
 Signed-off-by: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
+Tested-by: Eric Blake <eblake@redhat.com>
+Reviewed-by: Eric Blake <eblake@redhat.com>
 ---
- nbd/client-connection.c | 31 +++++++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
+ tests/qemu-iotests/tests/nbd-stale-connection | 101 +++++++++
+ .../tests/nbd-stale-connection.out            |  36 +++
+ .../tests/nbd-stale-tls-connection            | 208 ++++++++++++++++++
+ .../tests/nbd-stale-tls-connection.out        |  14 ++
+ 4 files changed, 359 insertions(+)
+ create mode 100755 tests/qemu-iotests/tests/nbd-stale-connection
+ create mode 100644 tests/qemu-iotests/tests/nbd-stale-connection.out
+ create mode 100755 tests/qemu-iotests/tests/nbd-stale-tls-connection
+ create mode 100644 tests/qemu-iotests/tests/nbd-stale-tls-connection.out
 
-diff --git a/nbd/client-connection.c b/nbd/client-connection.c
-index 3ab746045a..0e46852a4e 100644
---- a/nbd/client-connection.c
-+++ b/nbd/client-connection.c
-@@ -149,6 +149,28 @@ static void nbd_client_connection_do_free(NBDClientConnection *conn)
-     g_free(conn);
- }
- 
-+/* Called with conn->mutex held. */
-+static QIOChannel *nbd_client_connection_channel(NBDClientConnection *conn)
-+{
-+    return conn->ioc ?: QIO_CHANNEL(conn->sioc);
-+}
+diff --git a/tests/qemu-iotests/tests/nbd-stale-connection b/tests/qemu-iotests/tests/nbd-stale-connection
+new file mode 100755
+index 0000000000..4db9acd5af
+--- /dev/null
++++ b/tests/qemu-iotests/tests/nbd-stale-connection
+@@ -0,0 +1,101 @@
++#!/usr/bin/env python3
++# group: rw auto quick
++#
++# Test the NBD client stale channel discard
++#
++# Copyright (C) 2026 OVHcloud
++#
++# SPDX-License-Identifier: GPL-2.0-or-later
 +
-+/* Called with conn->mutex held. */
-+static void nbd_client_connection_drop_channel(NBDClientConnection *conn)
-+{
-+    QIOChannel *ioc;
++import dataclasses
++import socket
++import time
++import iotests
 +
-+    assert(conn->sioc);
-+    ioc = nbd_client_connection_channel(conn);
 +
-+    qio_channel_close(ioc, NULL);
-+    object_unref(OBJECT(conn->ioc));
-+    object_unref(OBJECT(conn->sioc));
++iotests.script_initialize(supported_fmts=['qcow2'])
++nbd_sock = iotests.file_path('nbd-sock', base_dir=iotests.sock_dir)
++disk = iotests.file_path('disk')
++iotests.qemu_img_create('-f', iotests.imgfmt, disk, '1M')
 +
-+    conn->ioc = NULL;
-+    conn->sioc = NULL;
-+}
++def wait_for_connector_state(virtm, node_name, state):
++    with iotests.Timeout(30, f"connect-thread did not reach '{state}' state"):
++        while True:
++            client = virtm.qmp('x-debug-query-nbd-client', node_name=node_name)
++            if client['return'].get('connector', {}).get('state') == state:
++                return
++            time.sleep(0.1)
 +
- /*
-  * Connect to @addr and do NBD negotiation if @info is not null. If @tlscreds
-  * are given @outioc is returned. @outioc is provided only on success.  The call
-@@ -237,6 +259,13 @@ static void *connect_thread_func(void *opaque)
-         error_free(conn->err);
-         conn->err = local_err;
- 
-+        if (ret == 0 &&
-+            !qio_channel_set_blocking(nbd_client_connection_channel(conn),
-+                                      false, &conn->err)) {
-+            nbd_client_connection_drop_channel(conn);
-+            ret = -1;
-+        }
 +
-         if (ret < 0) {
-             object_unref(OBJECT(conn->sioc));
-             conn->sioc = NULL;
-@@ -353,6 +382,8 @@ nbd_client_connection_take_channel(NBDClientConnection *conn,
-  * nbd_co_establish_connection(). "IN" fields of info as well as related only to
-  * nbd_receive_export_list() would be zero (see description of NBDExportInfo in
-  * include/block/nbd.h).
-+ *
-+ * On success, returns a channel in non-blocking mode.
-  */
- QIOChannel *coroutine_fn
- nbd_co_establish_connection(NBDClientConnection *conn, NBDExportInfo *info,
++@dataclasses.dataclass
++class TestCase:
++    name: str
++    server: dict[str, str]
++    args: list[str]
++
++
++def free_port() -> int:
++    with socket.socket() as s:
++        s.bind(('127.0.0.1', 0))
++        return s.getsockname()[1]
++
++
++unix = TestCase(
++    name='unix',
++    server={'type': 'unix', 'path': nbd_sock},
++    args=['-k', nbd_sock]
++)
++
++port = str(free_port())
++tcp = TestCase(
++    name='tcp',
++    server={'type': 'inet', 'host': '127.0.0.1', 'port': port},
++    args=['-b', '127.0.0.1', '-p', port]
++)
++
++for tc in [unix, tcp]:
++    iotests.log(f'##### {tc.name} #####')
++
++    with iotests.VM() as vm:
++
++        vm.launch()
++
++        args = tc.args + ['-f', iotests.imgfmt, disk]
++        with iotests.qemu_nbd_popen(*args):
++            vm.cmd('blockdev-add', {
++                'driver': 'nbd',
++                'node-name': 'nbd0',
++                'server': tc.server,
++            })
++            iotests.log('=== NBD Device connected ===')
++            iotests.log(vm.qmp(
++                'x-qemu-io', device='nbd0', command='write -P 0x5a 0 64k'))
++
++        iotests.log('=== NBD server down. Detect the break and start the '
++                    'connect thread ===')
++        # client was in CONNECTED state a new operation updates to CONNECTING
++        iotests.log(
++            vm.qmp('x-qemu-io', device='nbd0', command='write -P 0x5a 0 64k'))
++
++        with iotests.qemu_nbd_popen(*args):
++            iotests.log('=== NBD server up. Wait for the connect thread to '
++                        'park the channel ===')
++            # in CONNECTING, the operation starts the connect thread
++            iotests.log(vm.qmp(
++                'x-qemu-io', device='nbd0', command='write -P 0x5a 0 64k'))
++            # wait for the connect thread to get a new channel and stop
++            wait_for_connector_state(vm, 'nbd0', 'parked')
++
++        wait_for_connector_state(vm, 'nbd0', 'idle')
++        iotests.log('=== NBD server down. The parked channel is dropped ===')
++
++        with iotests.qemu_nbd_popen(*args):
++            iotests.log('=== NBD server up. Restart the connect thread ===')
++            iotests.log(vm.qmp(
++                'x-qemu-io', device='nbd0', command='write -P 0x5a 0 64k'))
++            # Wait for it to succeed
++            iotests.log('=== Wait for the connect thread to park the new '
++                        'channel. Subsequent operations are successful ===')
++            wait_for_connector_state(vm, 'nbd0', 'parked')
++            iotests.log(vm.qmp(
++                'x-qemu-io', device='nbd0', command='write -P 0x5a 0 64k'))
+diff --git a/tests/qemu-iotests/tests/nbd-stale-connection.out b/tests/qemu-iotests/tests/nbd-stale-connection.out
+new file mode 100644
+index 0000000000..c465ef8c70
+--- /dev/null
++++ b/tests/qemu-iotests/tests/nbd-stale-connection.out
+@@ -0,0 +1,36 @@
++##### unix #####
++Start NBD server
++=== NBD Device connected ===
++{"return": {}}
++Kill NBD server
++=== NBD server down. Detect the break and start the connect thread ===
++{"error": {"class": "GenericError", "desc": "write failed: Input/output error"}}
++Start NBD server
++=== NBD server up. Wait for the connect thread to park the channel ===
++{"error": {"class": "GenericError", "desc": "write failed: Input/output error"}}
++Kill NBD server
++=== NBD server down. The parked channel is dropped ===
++Start NBD server
++=== NBD server up. Restart the connect thread ===
++{"error": {"class": "GenericError", "desc": "write failed: Input/output error"}}
++=== Wait for the connect thread to park the new channel. Subsequent operations are successful ===
++{"return": {}}
++Kill NBD server
++##### tcp #####
++Start NBD server
++=== NBD Device connected ===
++{"return": {}}
++Kill NBD server
++=== NBD server down. Detect the break and start the connect thread ===
++{"error": {"class": "GenericError", "desc": "write failed: Input/output error"}}
++Start NBD server
++=== NBD server up. Wait for the connect thread to park the channel ===
++{"error": {"class": "GenericError", "desc": "write failed: Input/output error"}}
++Kill NBD server
++=== NBD server down. The parked channel is dropped ===
++Start NBD server
++=== NBD server up. Restart the connect thread ===
++{"error": {"class": "GenericError", "desc": "write failed: Input/output error"}}
++=== Wait for the connect thread to park the new channel. Subsequent operations are successful ===
++{"return": {}}
++Kill NBD server
+diff --git a/tests/qemu-iotests/tests/nbd-stale-tls-connection b/tests/qemu-iotests/tests/nbd-stale-tls-connection
+new file mode 100755
+index 0000000000..6159423866
+--- /dev/null
++++ b/tests/qemu-iotests/tests/nbd-stale-tls-connection
+@@ -0,0 +1,208 @@
++#!/usr/bin/env python3
++# group: rw quick
++#
++# Test the NBD client stale TLS-backed channel discard
++#
++# Copyright (C) 2026 OVHcloud
++#
++# SPDX-License-Identifier: GPL-2.0-or-later
++
++import atexit
++import os
++import shutil
++import socket
++import ssl
++import struct
++import subprocess
++import threading
++import time
++
++import iotests
++
++
++iotests.script_initialize(supported_fmts=['qcow2'])
++if shutil.which('openssl') is None:
++    iotests.notrun('openssl not found')
++nbd_sock = iotests.file_path('nbd-sock', base_dir=iotests.sock_dir)
++disk = iotests.file_path('disk')
++iotests.qemu_img_create('-f', iotests.imgfmt, disk, '1M')
++volume_size = 1 * 1024 * 1024
++
++tls_dir = os.path.join(iotests.test_dir, 'tls')
++os.mkdir(tls_dir)
++# fixed key with certificates generated at each run
++KEY = """-----BEGIN PRIVATE KEY-----
++MC4CAQAwBQYDK2VwBCIEIJCvGQw5KXFRjE0qzvZMKv0lpCatSL392cvg7JrmoQRO
++-----END PRIVATE KEY-----
++"""
++with open(os.path.join(tls_dir, 'server-key.pem'), 'w', encoding='ascii') as f:
++    f.write(KEY)
++atexit.register(shutil.rmtree, tls_dir, True)
++
++
++def openssl_req(*args):
++    common = ['openssl',
++              'req', '-x509',
++              '-key', 'server-key.pem',
++              '-days', '1']
++    cmd = common + list(args)
++    subprocess.run(cmd, check=True, cwd=tls_dir,
++                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
++
++
++openssl_req('-subj', '/CN=ca',
++            '-out', 'ca-cert.pem')
++openssl_req('-CA', 'ca-cert.pem',
++            '-CAkey', 'server-key.pem',
++            '-subj', '/CN=localhost',
++            '-addext', 'basicConstraints=CA:FALSE',
++            '-out', 'server-cert.pem')
++tls_object = (
++    f'tls-creds-x509,id=tls0,endpoint=server,dir={tls_dir},verify-peer=off'
++)
++
++
++def recv_exact(conn, length):
++    buff = b''
++    while len(buff) < length:
++        chunk = conn.recv(length - len(buff))
++        if not chunk:
++            raise ConnectionError("Failed to read")
++        buff += chunk
++    return buff
++
++
++class MockTLSNBDServer:
++    NBD_INIT_MAGIC = 0x4e42444d41474943  # "NBDMAGIC"
++    NBD_OPTS_MAGIC = 0x49484156454f5054  # "IHAVEOPT"
++    NBD_REP_MAGIC = 0x0003e889045565a9
++    NBD_FLAG_FIXED_NEWSTYLE = 1
++    NBD_FLAG_NO_ZEROES = 2
++    NBD_OPT_STARTTLS = 5
++    NBD_OPT_GO = 7
++    NBD_REP_ACK = 1
++    NBD_REP_INFO = 3
++    NBD_REP_ERR_UNSUP = 0x80000001  # (1 << 31) | 1
++    NBD_INFO_EXPORT = 0
++    NBD_FLAG_HAS_FLAGS = 1
++
++    def __init__(self):
++        self._thread = threading.Thread(target=self.run)
++        self._close = threading.Event()
++        self._sock = socket.socket(socket.AF_UNIX)
++        self._ssl_ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
++        self._ssl_ctx.load_cert_chain(os.path.join(tls_dir, 'server-cert.pem'),
++                                      os.path.join(tls_dir, 'server-key.pem'))
++
++    def __enter__(self):
++        if os.path.exists(nbd_sock):
++            os.remove(nbd_sock)
++        self._sock.bind(nbd_sock)
++        self._sock.listen(1)
++        self._thread.start()
++        return self
++
++    def __exit__(self, exc_type, exc, tb):
++        self._close.set()
++        self._thread.join()
++        os.remove(nbd_sock)
++
++    @staticmethod
++    def send_reply(conn, opt, resp, data=b''):
++        conn.sendall(struct.pack(
++            '>QIII', MockTLSNBDServer.NBD_REP_MAGIC,
++            opt, resp, len(data)) + data)
++
++    def run(self):
++        conn, _ = self._sock.accept()
++        conn.sendall(struct.pack(
++            '>QQH', self.NBD_INIT_MAGIC, self.NBD_OPTS_MAGIC,
++            self.NBD_FLAG_FIXED_NEWSTYLE | self.NBD_FLAG_NO_ZEROES))
++        recv_exact(conn, 4)
++        while True:
++            _, opt, length = struct.unpack('>QII', recv_exact(conn, 16))
++            recv_exact(conn, length)
++
++            if opt == self.NBD_OPT_STARTTLS:
++                self.send_reply(conn, opt, self.NBD_REP_ACK)
++                conn = self._ssl_ctx.wrap_socket(conn, server_side=True)
++            elif opt == self.NBD_OPT_GO:
++                data = struct.pack(
++                    '>HQH', self.NBD_INFO_EXPORT,
++                    volume_size, self.NBD_FLAG_HAS_FLAGS)
++                self.send_reply(conn, opt, self.NBD_REP_INFO, data)
++                self.send_reply(conn, opt, self.NBD_REP_ACK)
++                break
++            else:
++                self.send_reply(conn, opt, self.NBD_REP_ERR_UNSUP)
++
++        conn.setblocking(False)  # don't wait for the peer's close_notify
++        self._close.wait()
++        try:
++            conn.unwrap()
++        except ssl.SSLWantReadError:
++            # a parked channel does not reply
++            pass
++        conn.close()
++        self._sock.close()
++
++
++def wait_for_connector_state(virtm, node_name, state):
++    with iotests.Timeout(30, f"connect-thread did not reach '{state}' state"):
++        while True:
++            client = virtm.qmp('x-debug-query-nbd-client', node_name=node_name)
++            if client['return'].get('connector', {}).get('state') == state:
++                return
++            time.sleep(0.1)
++
++
++with iotests.VM() as vm:
++    vm.add_object(f"tls-creds-x509,id=tls0,endpoint=client,dir={tls_dir}")
++    vm.launch()
++
++    with iotests.qemu_nbd_popen('-k', nbd_sock,
++                                '-f', iotests.imgfmt,
++                                '--object', tls_object,
++                                '--tls-creds', 'tls0',
++                                disk):
++        vm.cmd('blockdev-add', {
++            'driver': 'nbd',
++            'node-name': 'nbd0',
++            'server': {'type': 'unix', 'path': nbd_sock},
++            'tls-creds': 'tls0',
++            'tls-hostname': 'localhost',
++        })
++        iotests.log('=== NBD Device connected ===')
++        iotests.log(
++            vm.qmp('x-qemu-io', device='nbd0', command='write -P 0x5a 0 64k'))
++
++    iotests.log('=== NBD server down. Detect the break and start the connect '
++                'thread ===')
++    # client was in CONNECTED state a new operation updates to CONNECTING
++    iotests.log(
++        vm.qmp('x-qemu-io', device='nbd0', command='write -P 0x5a 0 64k'))
++
++    with MockTLSNBDServer():
++        iotests.log('=== Mock NBD server up ===')
++        # in CONNECTING, the operation starts the connect thread
++        iotests.log(
++            vm.qmp('x-qemu-io', device='nbd0', command='write -P 0x5a 0 64k'))
++        # wait for the connect thread to get a new channel and stop
++        wait_for_connector_state(vm, 'nbd0', 'parked')
++
++    iotests.log('=== Mock NBD server down. `close_notify` sent ===')
++    wait_for_connector_state(vm, 'nbd0', 'idle')
++
++    # reconnect qemu nbd
++    with iotests.qemu_nbd_popen('-k', nbd_sock,
++                                '-f', iotests.imgfmt,
++                                '--object', tls_object,
++                                '--tls-creds', 'tls0',
++                                disk):
++        iotests.log('=== NBD server up ===')
++        iotests.log(
++            vm.qmp('x-qemu-io', device='nbd0', command='write -P 0x5a 0 64k'))
++        wait_for_connector_state(vm, 'nbd0', 'parked')
++        # next operation succeeds
++        iotests.log(
++            vm.qmp('x-qemu-io', device='nbd0', command='write -P 0x5a 0 64k'))
+diff --git a/tests/qemu-iotests/tests/nbd-stale-tls-connection.out b/tests/qemu-iotests/tests/nbd-stale-tls-connection.out
+new file mode 100644
+index 0000000000..a900453519
+--- /dev/null
++++ b/tests/qemu-iotests/tests/nbd-stale-tls-connection.out
+@@ -0,0 +1,14 @@
++Start NBD server
++=== NBD Device connected ===
++{"return": {}}
++Kill NBD server
++=== NBD server down. Detect the break and start the connect thread ===
++{"error": {"class": "GenericError", "desc": "write failed: Input/output error"}}
++=== Mock NBD server up ===
++{"error": {"class": "GenericError", "desc": "write failed: Input/output error"}}
++=== Mock NBD server down. `close_notify` sent ===
++Start NBD server
++=== NBD server up ===
++{"error": {"class": "GenericError", "desc": "write failed: Input/output error"}}
++{"return": {}}
++Kill NBD server
 -- 
 2.43.0
 
