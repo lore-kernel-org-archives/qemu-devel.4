@@ -1,90 +1,71 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FCE7606A31F
-	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 02:33:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AC88606A31F
+	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 03:40:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=npdYa4YX
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=TXokr0Nf
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xijUN-0003LG-UY; Tue, 29 Dec 2026 21:32:31 -0500
+	id 1xikXN-0005Wd-8f; Tue, 29 Dec 2026 22:39:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <koazy271@gmail.com>)
- id 1xijUI-0003KX-Ht
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 21:32:27 -0500
-Received: from mail-pf1-x431.google.com ([2607:f8b0:4864:20::431])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <koazy271@gmail.com>)
- id 1xijUG-0003ai-EI
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 21:32:25 -0500
-Received: by mail-pf1-x431.google.com with SMTP id
- d2e1a72fcca58-8f262056765so3331260b3a.0
- for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 18:32:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798597940; x=1799202740; darn=nongnu.org;
- h=mime-version:content-transfer-encoding:content-type:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=e3wkGQtXKGz3MCmwqedgieNjsg3MvfFXiv2a3GhAl44=;
- b=npdYa4YXrJneNHFSARb2ToZvsNRAb//9dDth8qctUBXe/+6s196HnTs6mkPGMqemWB
- /Asqvks7pKAIamgNzKHofJxPtYysxBNyrYOCKuKZfbRQZaBvgYd5znkF+hXw4GPs44I2
- HX/SDyZGoWkC4uYR2/zV+Val8aCpOjWcoDvBnuo/S5ty7wo6YObJYtGwU/HTkHezAicm
- UboYcxQF11oEwxQPYqv2qMkhoPo/+Cf538h1m5zmQUHbKf8Z0WKaYVVWzwuro8J87Hy9
- 8V2i+12rQVq9k6W/zLcNz/MXhiY3OGtPlpylem2yd6ya7f1G6peO269S3liB/okuT3Ya
- voGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798597940; x=1799202740;
- h=mime-version:content-transfer-encoding:content-type:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=e3wkGQtXKGz3MCmwqedgieNjsg3MvfFXiv2a3GhAl44=;
- b=rKG4N3KmRT3CHRHm3yqlN1gk2dBD9pA/hYOPrW15pPsXwl2RrUQMO/ym4rYXdkE8Vy
- 6oc4LKA5g0aD/EbfxlrRiAuHGhJp8oKkRkUif8Q8GNmGkSrf3L863bEnNKZ6I/NF+VO9
- TIaJX08sSSetSgYelAKlVXeHGkG40myhePdno7eYZFdwzgTyy5Sr4X0CoMvvta3SsRaR
- XbXCwe+vt4csrkt2PLEiPy2z/i8Jcf24j6DeRrpIDq+SvDeiTNdTEKCsBHRh1ceJFFPD
- bpOywBldEt8JVo3cPPcUo45XitMsZCi5YXize76Lw8VOq40W91JN+KUI+w7PmQG37x6o
- 4TzA==
-X-Gm-Message-State: AB4q+uETkI/f85pDsLU1dk6j/ONA3TcMZBywYEj6CLUsWNFW4yJG4aiE
- p4lMmJAQeoGoVnkJxspBVqomyV4ls4I+o/RZq1vQFZetv8zCaGi4spaq7P/RkY2UE+KTnA==
-X-Gm-Gg: AZFdTZf5AFWH1JoR2Q1U3cQCC2ThdjtP/Enxk5zsF1H/ZTH8+Y6dgkG7AAXOnySwBmr
- cSPbJEB31KDR4vXRZFE2GGO8oMnOj0ALwyWGkpM6dBthnRiIsyPRV/BAv8KwUl6KocVFEhZTmcU
- RoNrqM+K695Hoy8n8rZuAaPIAa4eUap9N8vJ3ikuRSO5xk+JCw9qQIP6Mrt2VAcewnumVgLVwrz
- l+PckzElpEjjrSrtlF782UghL9YNcSB6dxH+k+LpxBejOxA7+37YI3RHqB2W2DjP5g6dFHM2WTJ
- sFYe8cpMhL3SPE3/AW3PiivMiYO6HFmOFUkcVEUczX0AeG4ss5AVj9REsWfuCrclMuRJfxkjHmQ
- xPRJJHlViZUe8gt+J8F07s3WD1uxL7/1uExOZIDHL9BqeVDy41QMtTL8mf9trIYqahST9fN0gxC
- zwUoly2wSFXOxaLXpcC26EPvqUAwH2GKN2ASKr8mOyE6sleypB7FONTp1mQkKqVGDePgJn6J52l
- ZM2sr0nkuWChGSEJ/HrPv59/fZFpXCX5OE1wpIKIeVq0IkT+P67fmmMxjETXZ2GtNGsdss5FbCH
- 5APfd7yWLdzvyYqcs5K3+HON9B7ryWftp0b1tlmaYVsRZs/deJ7wfnVNT8SjaxDYQEVQJ/A4HYV
- njhVEYG70yCtm
-X-Received: by 2002:a17:90b:3c83:b0:3b9:730d:678c with SMTP id
- 98e67ed59e1d1-3bbbb42112dmr15727786a91.20.1798597940288; 
- Tue, 29 Dec 2026 18:32:20 -0800 (PST)
-Received: from [192.168.1.100] ([175.152.159.8])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3bb815599a7sm49021562a91.5.2026.12.29.18.32.17
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 18:32:20 -0800 (PST)
-From: koazy <koazy271@gmail.com>
+ (Exim 4.90_1) (envelope-from <quintin.kong@foxmail.com>)
+ id 1xikXH-0005Vc-5J
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 22:39:35 -0500
+Received: from out203-205-221-221.mail.qq.com ([203.205.221.221])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <quintin.kong@foxmail.com>)
+ id 1xikX9-0002l1-UB
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 22:39:33 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+ s=s201512; t=1798601960;
+ bh=DtveAOXGVzmzw4eFenmQ4YaFBDkMlPOZdT1j20Km/AU=;
+ h=From:To:Cc:Subject:Date;
+ b=TXokr0NfJmc0M2zSLHpmwZBdo4QxUVxo7rRvnZe+Sz5O67xeKlsuN1gw70yDE9p60
+ RgKzDZQobz5QTHRbBru4jAI019I/2OXRU8+6Mnxzz3GHxTxrxkuScN96THj7fi8isi
+ 7ma9hV9QXp7VeC80id6RLckfjx6Im1CSxhvkBAAI=
+Received: from Dell265.tail216f96.ts.net ([198.137.20.39])
+ by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+ id 9D123AE8; Wed, 30 Dec 2026 11:39:17 +0800
+X-QQ-mid: xmsmtpt1798601957tewu8g11v
+Message-ID: <tencent_F8AC626A8674543A53087E9CC3D1A8F5CE0A@qq.com>
+X-QQ-XMAILINFO: OdpilHhB3DiumS3WZMNGx7R0d8teP3YmxDlbcdYxyHFtsoPnxy8p7sw4R9zzLx
+ vb8jiuChfBO1GuSVIJkk+xdVJldC45F7NvGF/I1QkQSAseT8xXea00Od+uWjBv0Ddi4RfDNRCucl
+ 5gWEES3dJ1OSB9ZMdss4AfOewMMXhfp3xmh48jHT75wQ7+cYRpoiEiLEelsTcImB4mWSrYwKtztr
+ azfVRtWepXedtExjO5Er3Z9gSS96M78MTG9JvgkbztFhmn0M/9xSitwo6wzPeNMXbpzrxFOYtJy9
+ gNmTaZgjdrdhW9tWOv4hMO1zE+7iXRZbGPX4OI86RhwO/fDSYBTfY7ZRgi+BScxhOIzv8nnNYBz9
+ dENlBwHqWvEQVGZ5KYDbyO58v2vLSDccyDFlUbdbz2s2es3WX89mXjogU1WcYX1QnTvQ/1KnOJ/A
+ d99MBFj40hwHeWp0uIHPbPtmCPg3IxQAs8T/8tQAZ6iuGpQkuI9Kh/9wJYY9we12atLf2T0LxOG5
+ rveoKGcLQznkinvWcqaLDNvIKvIj/fXEJQMEjywx8UVGMQ3sEEJ/91Hb9+cFMTHV/Znr9HmE8FZg
+ oIdwou5ylemHLQru1YoO8NaV3G6sdOA7oC5EWP7j1GxNmpd7YTD7P3T+ADP70h0VjF1HFpQ8CjDd
+ q8LXvOUPC4uz0TTc6UqkUHfTdB/hC3tpAO4I636Y7o2bpCsYw9aoc86gJntDhTQbvlcj0fUka3GF
+ 8SoNV/S3Epybz1jef7T+3505E5bGKpDmsU/OPSiyVPrrjvgQvVJcY3C+904TLIT3HCcLsMzyCjEf
+ f+YhdOB967euOJScC9w0mpGzk8nE5ev4RO1xg45v8nrGwPFM9Ly9X3MFmXkCWp+X5bYb64xY0tua
+ t7gZ+FDWptzkugAWvTKJ2XnucoAnygbZnQfAYcVCEQVFbtwEB9R4Qj0AzZwL7g+hygCoWt8PjePg
+ 6fKTS/Q+FqQ2jyVxVYulyhHsp76rM8HFYk4T7m3WG7FZkqJLFCG8ZS3qiZ64bzb0suY2Y57xPhqn
+ 0l7EMQEhmjXYqq/5FbifVIJTggTfB6u+Zjt3bT64rhO2pV5QrNCKxAMrMMttxmv7cgPldiWj2q5K
+ OstOGr
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+From: Quintin Kong <quintin.kong@foxmail.com>
 To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, mjt@tls.msk.ru, pbonzini@redhat.com,
- mtosatti@redhat.com, zhao1.liu@intel.com, kvm@vger.kernel.org
-Subject: [RFC PATCH stable-10.0] hide unsupported CET features
-Date: Wed, 30 Dec 2026 10:27:32 +0800
-Message-ID: <179859765290.16416.14577085476427611956@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Cc: deller@gmx.de
+Subject: [PATCH] linux-user/i386: Clear the direction flag for signal handlers
+Date: Tue, 29 Dec 2026 22:39:16 -0500
+X-OQ-MSGID: <20261230033916.4188446-1-quintin.kong@foxmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::431;
- envelope-from=koazy271@gmail.com; helo=mail-pf1-x431.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=203.205.221.221;
+ envelope-from=quintin.kong@foxmail.com; helo=out203-205-221-221.mail.qq.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HELO_STATIC_HOST=-0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -97,85 +78,137 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-20.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With -cpu host,migratable=off, stock v10.0.16 exposed SHSTK
-(CPUID.7.0:ECX[7]) and XSAVES, but did not enumerate CET_USER.
-CPUID.0xD.1:ECX[11] was clear and CPUID.0xD.11:EAX was zero.
+The direction flag (DF) in x86 sets the direction of string
+instructions: the addresses go up if DF is clear, and down if it is set.
 
-The proposed fix does not add CET state support. In
-kvm_arch_get_supported_cpuid() it masks off the SHSTK and IBT bits
-for CPUID leaf 7 subleaf 0.
+When a signal arrives while DF is set, QEMU leaves it set for the signal
+handler. For example, if the memory holds "1234567message" and the
+handler copies "message" with "rep movsb", QEMU copies "234567m" instead:
+the "m" and the six bytes before it. This also overwrites the memory
+before the destination.
 
-This deliberately disables guest CET protection (both SHSTK and
-IBT). It avoids new migration state, but still changes guest-visible
-CPU features, which may itself affect migration between hosts or
-versions.
+Linux clears DF before it calls the handler, as the ABI requires on
+function entry. Do the same in setup_frame() and setup_rt_frame(), and
+add a test.
 
-Verification so far is limited to build and synthetic checks.
-The patched QEMU 10.0.17 builds for x86_64 KVM, all 42 existing
-cases in test-x86-cpuid-compat passed, and a 5,276-vector CPUID
-check confirms that only the SHSTK and IBT bits change.
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5306
+AI-used-for: tests
+Signed-off-by: Quintin Kong <quintin.kong@foxmail.com>
 
-AI-used-for: code
-Signed-off-by: koazy <koazy271@gmail.com>
 ---
- target/i386/cpu.h     | 4 ++++
- target/i386/kvm/kvm.c | 6 ++++++
- 2 files changed, 10 insertions(+)
+ linux-user/i386/signal.c     |    4 ++--
+ tests/tcg/i386/meson.build   |    1 +
+ tests/tcg/i386/signal-df.c   |   48 ++++++++++++++++++++++++++++++++++++++++++
+ tests/tcg/x86_64/meson.build |    1 +
+ 4 files changed, 52 insertions(+), 2 deletions(-)
 
-diff --git a/target/i386/cpu.h b/target/i386/cpu.h
-index d5484f0..a884ee7 100644
---- a/target/i386/cpu.h
-+++ b/target/i386/cpu.h
-@@ -887,6 +887,8 @@ uint64_t x86_cpu_get_supported_feature_word(X86CPU *cpu, FeatureWord w);
- #define CPUID_7_0_ECX_WAITPKG           (1U << 5)
- /* Additional AVX-512 Vector Byte Manipulation Instruction */
- #define CPUID_7_0_ECX_AVX512_VBMI2      (1U << 6)
-+/* CET shadow stack */
-+#define CPUID_7_0_ECX_CET_SHSTK         (1U << 7)
- /* Galois Field New Instructions */
- #define CPUID_7_0_ECX_GFNI              (1U << 8)
- /* Vector AES Instructions */
-@@ -930,6 +932,8 @@ uint64_t x86_cpu_get_supported_feature_word(X86CPU *cpu, FeatureWord w);
- #define CPUID_7_0_EDX_TSX_LDTRK         (1U << 16)
- /* Architectural LBRs */
- #define CPUID_7_0_EDX_ARCH_LBR          (1U << 19)
-+/* CET indirect branch tracking */
-+#define CPUID_7_0_EDX_CET_IBT           (1U << 20)
- /* AMX_BF16 instruction */
- #define CPUID_7_0_EDX_AMX_BF16          (1U << 22)
- /* AVX512_FP16 instruction */
-diff --git a/target/i386/kvm/kvm.c b/target/i386/kvm/kvm.c
-index 3896b12..7ebd9d8 100644
---- a/target/i386/kvm/kvm.c
-+++ b/target/i386/kvm/kvm.c
-@@ -490,12 +490,18 @@ uint32_t kvm_arch_get_supported_cpuid(KVMState *s, uint32_t function,
-         if (host_tsx_broken()) {
-             ret &= ~(CPUID_7_0_EBX_RTM | CPUID_7_0_EBX_HLE);
-         }
-+    } else if (function == 7 && index == 0 && reg == R_ECX) {
-+        /* QEMU lacks the CET state needed for shadow stacks. */
-+        ret &= ~CPUID_7_0_ECX_CET_SHSTK;
-     } else if (function == 7 && index == 0 && reg == R_EDX) {
-         /* Not new instructions, just an optimization.  */
-         uint32_t edx;
-         host_cpuid(7, 0, &unused, &unused, &unused, &edx);
-         ret |= edx & CPUID_7_0_EDX_FSRM;
+diff --git a/linux-user/i386/signal.c b/linux-user/i386/signal.c
+index 9650fac..ad00cd1 100644
+--- a/linux-user/i386/signal.c
++++ b/linux-user/i386/signal.c
+@@ -522,7 +522,7 @@ void setup_frame(int sig, struct target_sigaction *ka,
+     cpu_x86_load_seg(env, R_ES, __USER_DS);
+     cpu_x86_load_seg(env, R_SS, __USER_DS);
+     cpu_x86_load_seg(env, R_CS, __USER_CS);
+-    env->eflags &= ~TF_MASK;
++    env->eflags &= ~(TF_MASK | DF_MASK);
+ }
+ #endif
  
-+        /* IBT also requires the CET control registers. */
-+        ret &= ~CPUID_7_0_EDX_CET_IBT;
+@@ -613,7 +613,7 @@ void setup_rt_frame(int sig, struct target_sigaction *ka,
+     cpu_x86_load_seg(env, R_ES, __USER_DS);
+     cpu_x86_load_seg(env, R_CS, __USER_CS);
+     cpu_x86_load_seg(env, R_SS, __USER_DS);
+-    env->eflags &= ~TF_MASK;
++    env->eflags &= ~(TF_MASK | DF_MASK);
+     return;
+ 
+ give_sigsegv:
+diff --git a/tests/tcg/i386/meson.build b/tests/tcg/i386/meson.build
+index d80522a..d11527d 100644
+--- a/tests/tcg/i386/meson.build
++++ b/tests/tcg/i386/meson.build
+@@ -9,6 +9,7 @@ tests += {
+     'cflags': ['-ffreestanding', '-fno-stack-protector', '-nostdlib'],
+   },
+   'modify-ldt.c': {},
++  'signal-df.c': {},
+   'test-aes.c': {'cflags': ['-O1', '-msse2', '-maes']},
+   'test-i386-adcox.c': {'cflags': ['-O2']},
+   'test-i386-blendv.c': {'cflags': ['-msse4.1']},
+diff --git a/tests/tcg/i386/signal-df.c b/tests/tcg/i386/signal-df.c
+new file mode 100644
+index 0000000..c0fe296
+--- /dev/null
++++ b/tests/tcg/i386/signal-df.c
+@@ -0,0 +1,48 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++/*
++ * Test that the direction flag is clear on entry to a signal handler,
++ * and that it is restored on return.
++ */
++#include <assert.h>
++#include <signal.h>
++#include <stdio.h>
++#include <string.h>
 +
-         /*
-          * Linux v4.17-v4.20 incorrectly return ARCH_CAPABILITIES on SVM hosts.
-          * We can detect the bug by checking if MSR_IA32_ARCH_CAPABILITIES is
--- 
-2.52.0.windows.1
++static const char text[] = "1234567message";
++static char buf[17];
++
++static void handler(int sig)
++{
++    const char *from = text + 7;    /* "message" */
++    char *to = buf + 8;
++    long len = 7;
++
++    /* If DF is set, this copies "234567m" to buf + 2 instead. */
++    asm volatile("rep movsb\n\tcld"
++                 : "+S"(from), "+D"(to), "+c"(len) : : "memory", "cc");
++}
++
++static void test(int flags)
++{
++    struct sigaction sa = { .sa_handler = handler, .sa_flags = flags };
++    char c[2], *p = c + 1;
++
++    memset(buf, '.', 16);
++    assert(sigaction(SIGTRAP, &sa, NULL) == 0);
++
++    /* The handler runs at int3.  DF must be set again for stosb. */
++    asm volatile("std\n\tint3\n\tstosb\n\tcld"
++                 : "+D"(p) : "a"(0) : "memory", "cc");
++
++    fprintf(stderr, "%s\n", buf);
++    assert(strcmp(buf, "........message.") == 0);
++    assert(p == c);
++}
++
++int main(void)
++{
++    /* On i386, these use different signal frames. */
++    test(0);
++    test(SA_SIGINFO);
++    return 0;
++}
+diff --git a/tests/tcg/x86_64/meson.build b/tests/tcg/x86_64/meson.build
+index 5de9469..b99a425 100644
+--- a/tests/tcg/x86_64/meson.build
++++ b/tests/tcg/x86_64/meson.build
+@@ -26,6 +26,7 @@ test_mmx_h = custom_target('test_mmx_h',
+ 
+ tests += {
+   '../i386/modify-ldt.c': {},
++  '../i386/signal-df.c': {},
+   '../i386/test-i386-ssse3.c': {},
+   '../i386/test-3dnow.c': {
+     'cflags': ['-I', meson.current_build_dir(),
 
 
