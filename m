@@ -1,88 +1,86 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A32BB606A31F
-	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 03:59:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92E95606A31F
+	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 04:00:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KhW5JfXh
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=weYL4k3f
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xikpy-0000On-Hn; Tue, 29 Dec 2026 22:58:54 -0500
+	id 1xikpv-0000Md-0h; Tue, 29 Dec 2026 22:58:51 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jcmvbkbc@gmail.com>)
- id 1xikpx-0000O3-Ea
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 22:58:53 -0500
-Received: from mail-dl1-x1236.google.com ([2607:f8b0:4864:20::1236])
+ id 1xikpt-0000MA-L5
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 22:58:49 -0500
+Received: from mail-dl1-x122f.google.com ([2607:f8b0:4864:20::122f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <jcmvbkbc@gmail.com>)
- id 1xikpv-0003zV-Mf
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 22:58:53 -0500
-Received: by mail-dl1-x1236.google.com with SMTP id
- a92af1059eb24-1aefd1bf74aso6610583c88.1
- for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 19:58:51 -0800 (PST)
+ id 1xikps-0003Ni-0G
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 22:58:49 -0500
+Received: by mail-dl1-x122f.google.com with SMTP id
+ a92af1059eb24-1d854b2c2bbso1143709c88.1
+ for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 19:58:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798603130; x=1799207930; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=8w/SsqW5qc7RvWLwF2gaZSm8NV4BRwcwrY1Yczm1xcA=;
- b=KhW5JfXhfxO4oB181YYVERdVq6yh9AJWDj4Oc/p5UO34DQ+0PWmmhtzoR2xUZHh5eP
- qumZnwazU5mU831PvlOsrESjOFA+sG8J7BrfFOpz1AR4LhOeJhYl8+AbVJOs6hU2bwJC
- fFeNICbp6sPV/70eAP3dKNrrfMAmCyeG/yyUwM1q8xKix0gbT/EY/kJm9NdO61gva65j
- GKMowSs9kEJCmofEAN+fOdyU1XlggJ0qOQtLgDEqU2bByLVUZ43piIjrJWUKojoLReV+
- SbF5jM/ihJYUuidH/TldKk8elkj67Cyv+hm3CD8PlFA8ZjBZUweUz2ainxTm1esOK6P8
- E4DA==
+ d=gmail.com; s=20260707; t=1798603126; x=1799207926; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=DgD58iZ172W1ZGP9vYeUJ9FDBnjcowPa2PdpFqFZU84=;
+ b=weYL4k3fzddRItB7RGdiC/hR/rH7Js3aVU/pnhYywiJ0pwUXNtp/ZfLecXWqwSSbqa
+ oyzwC0F8iXfUr+VnGla6KD7o64dgAz6aVHMY4WD/oDDaR548tmOfOuxJtjK8kpM+qmql
+ IO4mnLoElqH0cK/FnWL17LqDkXI83C+2njL1JviJe9JMGrVHsT2KDEDD96KNsSdmRML9
+ gdA2ICkEc4m95+NLZVA6gfpbu516V4F7iLa0ljURAQqC7xHXBmCXF5UwPSnHwdmg47Ga
+ au/Bi/nXXFu5dHqIvlxLASGJ664X6DwX8XRX+Af7Roxr/8lo94YP5akVBS6kwPFofxnv
+ DpMg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798603130; x=1799207930;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=8w/SsqW5qc7RvWLwF2gaZSm8NV4BRwcwrY1Yczm1xcA=;
- b=mk5VHd3GUJKvaed2FfKDsncnacj4JN0D1j0tIu61najiOIcEp2RLQf/nPBJdrSfoIn
- feY5D9Djn96MBfd0M5gTFnCmhXMGdtdUBWpqUGox6T5qRk7o4Xv7bTxJbh1pC4XMzX5Y
- cUeDXvFD0vTGVLr13WbDC989eZLVEbj4CJoSROUfjDLdi1woaesLKqU+eyCfijJFflL0
- szd8trbkYFD0oc/FZnIwLiEFn8bDg6G2EE4oMcM5UK0MWjmHHaxRbJtk6I+xRk428y0u
- TRsliDz67q9VIAbS7pJaNugepE8mbwEmIwf8xH8IQsJnV1iiuqYoGKYAiY5po/VKrTLr
- wfRw==
-X-Gm-Message-State: AB4q+uEcSIWTPrd1YAv4xbeLayZ9y+K75gIgC0htkOUaQMJ0IWTQbHlw
- CwTW56IdN1lMY1HA6VXCOUhywL4nqRyKo/cQpKg4vfdp9n6NRHiG6dklJFSbfQ==
-X-Gm-Gg: AZFdTZetXimAcvBREZOurIXwPwoV7bbPqetDYtnhlRE9IhEk9MWUeHCzFYIIRbpE6NS
- dBDj//PPrr7omvVsEc4ewMNsl/kc9+l9nruUgQSbIOypPG6Jamxbofm9gcXN5Da62fxVf6M2zlb
- GmsbIz+wYt79K5f6unnOhJZpqNAznXzwiEiNt9sxq9h58ygR18DR+VC6F3GnnPPSqQ2IfcvFxvw
- ZHsDyjn/iPt+mTNoqXwVl5fjndUd1envYSDgLapNMkRbBLiM7VrZaNspxTnZzfGTBniKUZouyaM
- fJfvUOFaF9wCYLo5kyN5bH/zQGFQPhtT2NeUaHe2wXC4LB6WA24LSksTqdX2JbrXdv1jmHL9H9f
- b+XNJ5ufFwfebGz0IiKwKSs8Q+5nFxfo1fgZ04A1AUeChSoq3lW3nB9bR3YK12wA03YtVQvneJR
- M4x74Q9StSTAK1ZQq3nn/ECGwTs0IX5z/h8+qnAvvb1+1LsAkus4vGLxRBiftPE5+4teIQ7+rkE
- yKh9+W2eZSnTfwKzU+tH5KxDy031ItLe8HiZvV3L7l1lcOCgrmmW7yYqAU1c87A1b5o1HxeZUw7
- glBkTtuG4QvBk1DdC2IObpwEbpumc0VdEvTjyE9ctmzyVwN25hb4UD3COJjHeGPPdIw6TbF5PSE
- Dd/Jib2a+ZVYHuLoljw3GX1voIyNxYa+C4Z5H/FJKIOQAi/Zkl8DPONblyvo=
-X-Received: by 2002:a05:701a:6999:20b0:159:f192:5290 with SMTP id
- a92af1059eb24-1c8b752562dmr26178687c88.13.1798603130029; 
- Tue, 29 Dec 2026 19:58:50 -0800 (PST)
+ d=1e100.net; s=20260707; t=1798603126; x=1799207926;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=DgD58iZ172W1ZGP9vYeUJ9FDBnjcowPa2PdpFqFZU84=;
+ b=1OF4EC//sluPC5U6SpBUA9mWV6IzkaN8b9OyQ3hiKyucNKfWZ6br6nSBEdegDk/i4Y
+ Fw9TudjJWxemlVporKJsiuZI+EuXpVdJZ642zI9qwaqGsKwzevn3OTU0mTm6nwtK2pkZ
+ E6mUygpBv84lHEUOMRux4CEXvn5FNwFhRtJnvhAS0phZtCN/jC6tsYkZbEeWJlXrM1KW
+ hCDceS+HbqO9P1m277ce3yf8Ndc8v9hMnjY/XhNVWXmAutBHocoktR2QE2U3LmogeHKD
+ d7Gg7ki1dP1g6lmrU4iMx++Lw7HHnBqUOliuC71Dor6W6n2gKtODCMByH6zLTLNtaDo9
+ pe0A==
+X-Gm-Message-State: AB4q+uGTmdMMtzsQu+9inQMd2moGXussgWdKe6eP0WZapjm9PWPVGTL2
+ Gfc/uvrKrDjE2hPzVdOKOtDSgJiIMe/Tgz0mFI/6v42qhmW4nG/+dwT5EIrjtw==
+X-Gm-Gg: AZFdTZf118aYpvG2yeMxjlIZgEBcs+mlLDMC0VDqwlhw4apdR3p5oHL472FLqnFkRS9
+ GHFnIkMzesB/S1i1tCYC+RxjVU/r/46BV2n/EiuXBWeBy5j1y5GgBLkPM5y44eypcjXrbHIdfb1
+ a0TlJxYwGUHsM4p4eZAzZMu/g+hXPRGV3CEmZcDwF9Y3f5plYKb4ARkxZ/yoLTgr3dFd8oA03ZA
+ 6pnRG0op97h6wngcqVr1VCiuDt+MVNP8SZYhfJ2p2WcHOkrty/5HUzB+91qTLmFYpMramVPFGg+
+ OLnRpLwT0axr1ZEK42EEpHPnnzJbhqdj/PXls9ftcK10Q5+3YkSw+ykgvPLfxUDWn2+AJxldaAz
+ grXFQge38ITuYL1PMyvwt5lTrC82h91GfpGPAJsTtMY0M3EWo8xG4JuOBPX+B9MSwZWeM2AZg6E
+ VGt/G3WayTTttNIJImU5OO5IUo+keVWA6P11i4Hv3BvosL9etsAxJtmkFnphaocU//QLP901i3w
+ dPsg+jFImBnTy8EGq3TZZOPC4h/lCtUSqtj/KCm56CDQfZTeOmMyRd5i6d+K5eGS5IigQNS4GaV
+ Mdsof0ODsQ5NU5Gif/mff8JTw5rwaXWYFrypaiCKn+pbTddpEbA6SbIeCrOxsw506oo5Zv6l6k6
+ 0gePuIZgUve5Y24sqhAE5JFn+Rs/ixXfy9GbGlgb+l0JXDbtZpp0R30XDQvQ=
+X-Received: by 2002:a05:7023:c9ca:20b0:14a:a6dc:9cbf with SMTP id
+ a92af1059eb24-1c9b9c974abmr26463871c88.4.1798603126024; 
+ Tue, 29 Dec 2026 19:58:46 -0800 (PST)
 Received: from octofox.hsd1.ca.comcast.net
  ([2601:647:4d7e:c9e0:7e96:f111:eed0:93b1])
  by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1c1601896besm92819138c88.12.2026.12.29.19.58.49
+ a92af1059eb24-1c1601896besm92819138c88.12.2026.12.29.19.58.45
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 19:58:49 -0800 (PST)
+ Tue, 29 Dec 2026 19:58:45 -0800 (PST)
 From: Max Filippov <jcmvbkbc@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  Paolo Bonzini <pbonzini@redhat.com>, Laurent Vivier <lvivier@redhat.com>,
  Fabiano Rosas <farosas@suse.de>, Max Filippov <jcmvbkbc@gmail.com>
-Subject: [PATCH 5/5] tests/tcg/xtensa: add test for external registers
-Date: Tue, 29 Dec 2026 19:58:16 -0800
-Message-ID: <20261230035817.4057284-6-jcmvbkbc@gmail.com>
+Subject: [PATCH 0/5] target/xtensa: verify translator function arguments
+Date: Tue, 29 Dec 2026 19:58:11 -0800
+Message-ID: <20261230035817.4057284-1-jcmvbkbc@gmail.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261230035817.4057284-1-jcmvbkbc@gmail.com>
-References: <20261230035817.4057284-1-jcmvbkbc@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1236;
- envelope-from=jcmvbkbc@gmail.com; helo=mail-dl1-x1236.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::122f;
+ envelope-from=jcmvbkbc@gmail.com; helo=mail-dl1-x122f.google.com
 X-Spam_score_int: 0
 X-Spam_score: 0.0
 X-Spam_bar: /
@@ -102,76 +100,43 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	FROM_LOCAL_NOVOWEL,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Check that rer from an external register either succeeds and overwrites
-its output register or throws an illegal operation exception.
+Functions used to generate IR code for xtensa opcodes silently assume
+that core configuration provides all expected arguments. This is not
+necessarily true because they come from an independent source. An
+example of mismatch is provided by the `rer` and `wer` opcodes that have
+no operands in non-SMP LX3 and LX4 configurations, but have two operands
+in later releases and in SMP-capable configurations.
+Record arguments expected by the translator functions in opcode
+descriptions, verify that the configuration provides enough and use a
+translation function that issues a diagnostic message and throws an
+exception otherwise.
+Split this change into two parts, one minimal that only covers known
+issues with `rer` and `wer` and may be backported, and one for every
+other opcode.
 
-Signed-off-by: Max Filippov <jcmvbkbc@gmail.com>
----
- tests/tcg/xtensa/meson.build          |  1 +
- tests/tcg/xtensa/test_external_regs.S | 34 +++++++++++++++++++++++++++
- 2 files changed, 35 insertions(+)
+Max Filippov (5):
+  target/xtensa: fix boolean register use in translate_compare_*
+  target/xtensa: constify XtensaOpcodeOps
+  target/xtensa: add prototype to the XtensaOpcodeOps
+  target/xtensa: add prototypes for all defined opcodes
+  tests/tcg/xtensa: add test for external registers
+
+ target/xtensa/cpu.h                   |   8 +-
+ target/xtensa/helper.c                |  30 +-
+ target/xtensa/translate.c             | 636 +++++++++++++++++++++++++-
+ tests/tcg/xtensa/meson.build          |   1 +
+ tests/tcg/xtensa/test_external_regs.S |  34 ++
+ 5 files changed, 699 insertions(+), 10 deletions(-)
  create mode 100644 tests/tcg/xtensa/test_external_regs.S
 
-diff --git a/tests/tcg/xtensa/meson.build b/tests/tcg/xtensa/meson.build
-index 627fb14a7f5c..153750aef627 100644
---- a/tests/tcg/xtensa/meson.build
-+++ b/tests/tcg/xtensa/meson.build
-@@ -42,6 +42,7 @@ foreach core: cores
-     'test_clamps.S': setup,
-     'test_dfp0_arith.S': setup,
-     'test_exclusive.S': setup,
-+    'test_external_regs.S': setup,
-     'test_extui.S': setup,
-     'test_flix.S': setup,
-     'test_fp0_arith.S': setup,
-diff --git a/tests/tcg/xtensa/test_external_regs.S b/tests/tcg/xtensa/test_external_regs.S
-new file mode 100644
-index 000000000000..27ab8e4921b7
---- /dev/null
-+++ b/tests/tcg/xtensa/test_external_regs.S
-@@ -0,0 +1,34 @@
-+#include "macros.inc"
-+
-+test_suite external_regs
-+
-+#if XCHAL_HAVE_EXTERN_REGS
-+
-+test rer
-+    set_vector kernel, .Lrer_exception_handler
-+    movi    a2, 0
-+    movi    a3, 0x56789abc
-+    mov     a4, a3
-+.Lrer:
-+    /*rer   a3, a2*/
-+#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
-+    .byte   0x30, 0x62, 0x40
-+#elif __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
-+    .byte   0x03, 0x26, 0x04
-+#else
-+#error Unsupported byte order
-+#endif
-+    assert  ne, a3, a4
-+    j       1f
-+.Lrer_exception_handler:
-+    rsr     a2, exccause
-+    assert  eqi, a2, 0
-+    rsr     a2, epc1
-+    movi    a3, .Lrer
-+    assert  eq, a2, a3
-+1:
-+test_end
-+
-+#endif
-+
-+test_suite_end
 -- 
 2.47.3
 
