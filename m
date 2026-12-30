@@ -1,25 +1,27 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 317A7606A693
-	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 08:13:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97C6B606A68D
+	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 08:13:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ovhcloud.com header.i=@ovhcloud.com header.a=rsa-sha256 header.s=mailout header.b=MZ3aPdtf
+	dkim=pass (1024-bit key) header.d=ovhcloud.com header.i=@ovhcloud.com header.a=rsa-sha256 header.s=mailout header.b=KpJxK9Si
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiomb-00022A-3v; Wed, 30 Dec 2026 03:11:41 -0500
+	id 1xiomZ-000201-9O; Wed, 30 Dec 2026 03:11:39 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <guillaume.vincke@ovhcloud.com>)
- id 1xiomZ-00020B-Ee; Wed, 30 Dec 2026 03:11:39 -0500
-Received: from 2.mo15.mail-out.ovh.net ([5.135.90.179])
+ id 1xiomX-0001yq-M6
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 03:11:37 -0500
+Received: from 1.mo508.mail-out.ovh.net ([5.135.90.176])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <guillaume.vincke@ovhcloud.com>)
- id 1xiomU-0004DF-3I; Wed, 30 Dec 2026 03:11:39 -0500
+ id 1xiomT-00045n-GG
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 03:11:37 -0500
 Received: from DAGFR11EX3.OVH.local (unknown [10.110.43.203])
- by mo15.mail-out.ovh.net (Postfix) with ESMTPS id 4jzjT842wzz45nC;
- Wed, 30 Dec 2026 08:11:24 +0000 (UTC)
+ by mo508.mail-out.ovh.net (Postfix) with ESMTPS id 4jzjT7722fz7xXZ;
+ Wed, 30 Dec 2026 08:11:23 +0000 (UTC)
 Received: from ovhcloud.com (109.190.254.61) by DAGFR11EX3.OVH.local
  (172.16.2.113) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Wed, 30 Dec
@@ -31,10 +33,9 @@ CC: <qemu-block@nongnu.org>, Eric Blake <eblake@redhat.com>, Vladimir
  <kwolf@redhat.com>, Hanna Reitz <hreitz@redhat.com>,
  =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>, Guillaume
  Vincke <guillaume.vincke@ovhcloud.com>
-Subject: [PATCH v6 4/6] nbd/client-connection: Wait for AioContext detaches on
- release
-Date: Wed, 30 Dec 2026 09:10:57 +0100
-Message-ID: <20261230081059.506764-5-guillaume.vincke@ovhcloud.com>
+Subject: [PATCH v6 3/6] nbd/client-connection: Hand over a non-blocking channel
+Date: Wed, 30 Dec 2026 09:10:56 +0100
+Message-ID: <20261230081059.506764-4-guillaume.vincke@ovhcloud.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261230081059.506764-1-guillaume.vincke@ovhcloud.com>
 References: <20261230081059.506764-1-guillaume.vincke@ovhcloud.com>
@@ -45,24 +46,24 @@ Content-Type: text/plain
 X-ClientProxiedBy: CAS4.OVH.local (172.16.1.4) To DAGFR11EX3.OVH.local
  (172.16.2.113)
 X-OVH-CORPLIMIT-SKIP: true
-x-ovh-tracer-id: 13595241376338493884
+x-ovh-tracer-id: 13595241377271398844
 X-VR-SPAMSTATE: OK
 X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTFjry9qsTfGRdtwPx3SNyWkQbx9zKxaY72Iat1rsleGGJWH7PNOoVQFsHEdW6H5joUEPWfhDOJDjcjqfp2VL7S67b+oXJzqNCGEiRRx/Cfs/lCxayvq5Uq2FkmCF5lW6QLtRfVODSVxpctXkT8yryRGd1Ocl3pzqUFFYME+K/K5ecPZz9poT55dmrrqIPkVN3a2fcUojE7Cl3PUgI3463u94gS4b5jmr1fkHlENTNOmtB7InwjwTw7+BTVoAmrq0Flk6u9er9vPjVVtHVpsJ5wkB5343atohywuo6D40ddUsEKiXSBncJPzBL4eADojFI4oRam6dH87uB+CQx0OL1Smt5mPDssrDvoy/e2iZ7XlgqWnPbQIzGmwroWdkIGrGdZ/+Gzfzlhq6gletYhvUp6yntNxy++hZtDXR/scisObpVgh5GJQwrrw2gMdNceg+vQ1CR/3qKdXmlVNWVZRh1LqrYt5S2vo1AzA/blL/zN0BefYfj/71WKoRRKfKeqo7eVMsUQHgCk5HYIMPZgtgoDgwtc5bzw/6z7sEcrgcAwbSmTWi57YgogvIzIX2fEC+gTj5a3nkEkxe7xbKJpmMH+N1e4+AHvpCHTLx3st8xK1MmSK0cm6Bdc1eHSIPZbUZPesIHDyjfQwg5Oo93p6Q5HQMFZ+fKL3R32Sfn4CEdmOog
-DKIM-Signature: a=rsa-sha256; bh=CxGt1qcSbpHHhF6epWfKpetfTImRhzEIMY1E+wh4NqE=; 
+X-VR-SPAMCAUSE: dmFkZTFMPXU0f7l3IA/z16RFlg727Eiu2oQqNZF+3Eftp2oakItN0vgXdENlh/oZmQzXbgWzLncP7DjwRKuwUF2XDzgbVBgFJn8fM4LUeyakz5Buwug+2yPIPYVn83T194FTTI/ciPZSeBC5hH64383bmTvlYlBt2U/5sK7QnGPqW9iOKdtV6OAowfdxqBroV/bs7GInORRI2jZmMdp1tp4bX9+jTBJg0IptuBL8B4HdrQN/hrNX8SvjJtgED437JuYVZI6/b+9dZukkGbVD/Ai/Zzhs5dTbkI+lzzHcRvK6yOsnOh1TKw50ZktWJEqyLx1bIifJ4fOdIbIqBceDuCeI0aV7NWi3Gnn/ckjseIZcReBOqms8iW+cudyvoRg0/Run/X5q/bZuhvk7Ur0HbzA36TrHF/b6mC1tjSMjO+pcStVYhbeO9aC+7pyRnZZv10cY6t1wuQtl8EsIrI7vC80oIje6YRyY0nhFiwUIlT0zSUmXeoWdHVXD2Os5/PMq0Blz2T8+CNtxdFCCdcbK5BBvrFAf8U5J/biv3VLtwW6u3HLE4LKXKiazQfAmrKOWziSlh1XkJmyrBKmUD7OUzvvcUli8S4EUzBjARzVQ71JELcmaM2n2C1UAURqAhXDzFU8cUzbxMj4813/cTkF8AwczVsEktAlcEkmFwSY9d0YH6ES7BA
+DKIM-Signature: a=rsa-sha256; bh=VcufcM0Qqo3SmuAh9adSRqTkDcU5PmmMmm4PprqVAls=; 
  c=relaxed/relaxed; d=ovhcloud.com; h=From; s=mailout;
  t=1798618284; v=1; 
- b=MZ3aPdtfU9kZ+d3vgLY4UrLb0DtH0MF1ar8mVZ8hWxX8XFjGs4w+5vE3sh7njoSJLzUzd/Te
- ojG1hdhqeFegod6zLSGXYfpyH3kwGBizgyF7pU6BwW9hNjLnKLC6HxfsGn+Yu4/9zVBq6pJI2x3
- nyK7MUsH63ly1KsR2QJKPJ0w=
-Received-SPF: pass client-ip=5.135.90.179;
- envelope-from=guillaume.vincke@ovhcloud.com; helo=2.mo15.mail-out.ovh.net
+ b=KpJxK9SiapStKSKvuZngvZeNu5ywCbXMEF0ORmCmO5SvsPl9oFWVjgKP5q8PCwxSyD7w7UOT
+ I4SJ5gf6okWWuIGrm14ju8hajqAvcvNKtT3vjKmTpL4gqCsYmILTgGp5l09buTcheOTscgQByhG
+ bk817p4CFCODd1BBF7C3fXbU=
+Received-SPF: pass client-ip=5.135.90.176;
+ envelope-from=guillaume.vincke@ovhcloud.com; helo=1.mo508.mail-out.ovh.net
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -83,71 +84,77 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A detach from an AioContext is only complete once the old context has
-run what was pending in it. Count the detaches in flight, decrement the
-count from a BH scheduled in the old context, and make
-nbd_client_connection_release() detach its AioContext, then wait for
-the count to drop to zero.
+Set the channel to non-blocking mode in the connect thread, right after
+the connection is established, and document that
+nbd_co_establish_connection() returns a non-blocking channel.
 
-This prepares for the next patch, which adds an event handler that may
-still be pending when the connection is released.
+No functional change as the only caller already sets the channel
+non-blocking after picking it up.
+
+This prepares for a later patch, which reads from the parked channel in
+the event loop.
 
 Signed-off-by: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
 ---
- nbd/client-connection.c | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ nbd/client-connection.c | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
 diff --git a/nbd/client-connection.c b/nbd/client-connection.c
-index 0e46852a4e..9be03bee0f 100644
+index 3ab746045a..0e46852a4e 100644
 --- a/nbd/client-connection.c
 +++ b/nbd/client-connection.c
-@@ -62,6 +62,12 @@ struct NBDClientConnection {
-      */
-     Error *err;
- 
-+    /*
-+     * Count of context detaches whose old context has not yet run what was
-+     * pending in it. Accessed with atomic ops.
-+     */
-+    unsigned int detaches_in_flight;
-+
-     /* All further fields are accessed only under mutex */
-     bool running; /* thread is running now */
-     bool detached; /* thread is detached and should cleanup the state */
-@@ -313,6 +319,10 @@ void nbd_client_connection_release(NBDClientConnection *conn)
-         return;
-     }
- 
-+    /* Stop callbacks and wait for those still pending in any context */
-+    nbd_client_connection_detach_aio_context(conn);
-+    AIO_WAIT_WHILE_UNLOCKED(NULL, qatomic_read(&conn->detaches_in_flight) > 0);
-+
-     WITH_QEMU_LOCK_GUARD(&conn->mutex) {
-         assert(!conn->detached);
-         if (conn->running) {
-@@ -339,9 +349,22 @@ void nbd_client_connection_attach_aio_context(NBDClientConnection *conn,
-     }
+@@ -149,6 +149,28 @@ static void nbd_client_connection_do_free(NBDClientConnection *conn)
+     g_free(conn);
  }
  
-+static void dec_and_kick_bh(void *opaque)
++/* Called with conn->mutex held. */
++static QIOChannel *nbd_client_connection_channel(NBDClientConnection *conn)
 +{
-+    unsigned int *v = opaque;
-+
-+    qatomic_dec(v);
-+    aio_wait_kick();
++    return conn->ioc ?: QIO_CHANNEL(conn->sioc);
 +}
 +
- void nbd_client_connection_detach_aio_context(NBDClientConnection *conn)
- {
-     WITH_QEMU_LOCK_GUARD(&conn->mutex) {
-+        /* Complete the detach in the old context, after pending callbacks */
-+        qatomic_inc(&conn->detaches_in_flight);
-+        aio_bh_schedule_oneshot(conn->ctx, dec_and_kick_bh,
-+                                &conn->detaches_in_flight);
++/* Called with conn->mutex held. */
++static void nbd_client_connection_drop_channel(NBDClientConnection *conn)
++{
++    QIOChannel *ioc;
 +
-         conn->ctx = NULL;
-     }
- }
++    assert(conn->sioc);
++    ioc = nbd_client_connection_channel(conn);
++
++    qio_channel_close(ioc, NULL);
++    object_unref(OBJECT(conn->ioc));
++    object_unref(OBJECT(conn->sioc));
++
++    conn->ioc = NULL;
++    conn->sioc = NULL;
++}
++
+ /*
+  * Connect to @addr and do NBD negotiation if @info is not null. If @tlscreds
+  * are given @outioc is returned. @outioc is provided only on success.  The call
+@@ -237,6 +259,13 @@ static void *connect_thread_func(void *opaque)
+         error_free(conn->err);
+         conn->err = local_err;
+ 
++        if (ret == 0 &&
++            !qio_channel_set_blocking(nbd_client_connection_channel(conn),
++                                      false, &conn->err)) {
++            nbd_client_connection_drop_channel(conn);
++            ret = -1;
++        }
++
+         if (ret < 0) {
+             object_unref(OBJECT(conn->sioc));
+             conn->sioc = NULL;
+@@ -353,6 +382,8 @@ nbd_client_connection_take_channel(NBDClientConnection *conn,
+  * nbd_co_establish_connection(). "IN" fields of info as well as related only to
+  * nbd_receive_export_list() would be zero (see description of NBDExportInfo in
+  * include/block/nbd.h).
++ *
++ * On success, returns a channel in non-blocking mode.
+  */
+ QIOChannel *coroutine_fn
+ nbd_co_establish_connection(NBDClientConnection *conn, NBDExportInfo *info,
 -- 
 2.43.0
 
