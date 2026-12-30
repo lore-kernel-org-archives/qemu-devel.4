@@ -1,87 +1,151 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0AFF606A31F
-	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 17:35:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBDFB606A31F
+	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 17:35:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=10xengineers.ai header.i=@10xengineers.ai header.a=rsa-sha256 header.s=google header.b=a1KtLaAQ
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k39BREps;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aqCd0wuh
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xixYx-00014z-0O; Wed, 30 Dec 2026 12:34:12 -0500
+	id 1xixa7-0001Xw-Dn; Wed, 30 Dec 2026 12:35:23 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <bilal.ali@10xengineers.ai>)
- id 1xixYg-00014K-5S
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 12:33:54 -0500
-Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <bilal.ali@10xengineers.ai>)
- id 1xixYd-00014S-Ot
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 12:33:53 -0500
-Received: by mail-wm1-x331.google.com with SMTP id
- 5b1f17b1804b1-4bdbc3dd062so51599305e9.0
- for <qemu-devel@nongnu.org>; Wed, 30 Dec 2026 09:33:50 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
+ id 1xixa5-0001TX-7U
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 12:35:21 -0500
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
+ id 1xixa2-0006uZ-LT
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 12:35:20 -0500
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BUGprp12331720
+ for <qemu-devel@nongnu.org>; Wed, 30 Dec 2026 17:35:16 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ 017JMHy09GStcj6a+BASbCxT7oBXVqMsT8edELdOIds=; b=k39BREps11GsP/lU
+ A9/fOx4804nexBt450nF3l5/gWavdNdPgiV7AyeVy7ZlRbj8egYykuGbiQByG87f
+ +Zau0/6rMmmh51LjtZvvwaAgKKqY2y+ZXP/rYvjo/cB7IL9uAaAfGUd7Zxs8klA/
+ hO8fvOftf60VFZy2pf5E4I6usWUsrtlf5cJQyGLsmi7VcrCYfyeFRmI0ArOx6mBP
+ Ti3X3+jx15F6sX7rkOYREzW2GnVutvEigoIc8K+6v475roRiNretg/jnIc+Lf6zb
+ lZVc5/DpCjCW2InCNDCI1W4FD03ZvetMJVhwPCTfY+9EhE1VVplKXlaO32y/pONU
+ pCILAA==
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com
+ [209.85.219.72])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvuayt3j8-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-devel@nongnu.org>; Wed, 30 Dec 2026 17:35:16 +0000 (GMT)
+Received: by mail-qv1-f72.google.com with SMTP id
+ 6a1803df08f44-92499e7d218so124474066d6.2
+ for <qemu-devel@nongnu.org>; Wed, 30 Dec 2026 09:35:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=10xengineers.ai; s=google; t=1798652029; x=1799256829; darn=nongnu.org;
- h=message-id:date:cc:to:subject:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=xsplgt5NkTrShT5ppM4i5xnN70iiNKq8O11TOx8CvHc=;
- b=a1KtLaAQIGcrjDvSvj+8LSPzxgqc5nidU4BBgxGcYGas5BjgiChHpkMreV4uynYlf9
- yB9k8MP4oHzkmBQjYRMGemrZWSWglKQBNsAurGI7t4D5ILc0dJ9vrqUnQ8yPhi8U7mjT
- ko2KcPPbktpD4b97eip0O2d37o44wlU/rEGykESZE45ZFB5aYFUtMqUnEsgZ72nn/N0/
- qCpGslqvlkEHI5TgfxZ0ksOCHD3rKjbj8d1vb71ItPrVb/4FImmsNGbftHhDViTNJXKv
- MaUR9YTw8tpZgV/RXpRRpqoXYJumImJOR3yiRY+WVPEpBH5NB+4ZfDhiOxGkYPxp7Pz4
- 060w==
+ d=oss.qualcomm.com; s=google; t=1798652115; x=1799256915; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=017JMHy09GStcj6a+BASbCxT7oBXVqMsT8edELdOIds=;
+ b=aqCd0wuhj6k6aR4g/DEylBmZ7eBGXj2rLzWwrrIaXtwJxEqYIFKfIeiFM1WVFcvTXm
+ OXVqPj0JEGMIafAnW/Ze3tD0EjOMDfQDm5572Q0tyPH697SjL7RHHlqASKdMZymZs98P
+ 1k6UxeJpqt3FXwOdzWCJjOocQ7IQFjnOA/FBeUN2sp7wNNWb+89YYnjxRTA2R9vwA4rN
+ g1UK79edaLSP8GXJn5kWeDkfCtNKQ1s39NNH3ssMx1Sj34XeOZWtmBCgoLFoSGgFsq9v
+ ShgJDKQtXzvtgAzFVGsCZ2QEBA3AYrJxOzE/VgP8BHHowPmBBJC9XEI0nMGudEDRo92r
+ 1WFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798652029; x=1799256829;
- h=message-id:date:cc:to:subject:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=xsplgt5NkTrShT5ppM4i5xnN70iiNKq8O11TOx8CvHc=;
- b=a0KPYWVU7qOM5GFLjuTvX5eY0nffBeGfFJsZ2+XMoK7ziz+lBLaFxoalivDXNEUSNB
- 8gxVK8fILC9Ug+vmqlbYk3aAImKw3O7tOiqPM1yYRcN/X4yJW8/o90zyh6ax765e4Xj+
- wxI+j9Z9tVusPyXc2vJzruzspPATA8amOOMji85bVbNfNi8A94u8DvYaK0tFE3VtJElE
- GmWbki9GVeH9jmWlc60SnW1whZXbD1+zQUrOzTUA5d1hKFF8j0lJDwaPPEVJnLUVNCHf
- uq0sfjLrqxmyQcmsZ3wEm1l3ZZGoUkQt+bKIK49OBlnoXwy4i2yh66FP+HkyjSRvvSSM
- IDGA==
-X-Gm-Message-State: AB4q+uEu3SC/aHzyhPlfDQkGQH58lqvCClFt0GZBAPnMstK9V+2iUbsY
- rzAvouAiOOjmi5nufbusd+tIaiUScOYXRjVEBmgewaZT41arM2ZfB1bUWwv9U5GLQWprvJP7LVB
- B67nj
-X-Gm-Gg: AZFdTZfX0X5vGXT+Aan2BDC4WsLIV3nOHFAepVioEQkovy+Jbh/DAfQwMSC1G3s4IC9
- b0EGDEDLpHEjAPPoMWS+JJGj8N3etuXsbRQMj/mAGit4nqABZNFHCQJihEGJccCPu5XAlanNxrj
- RyjfYxeZu7TwFie1jw2h+cAJqIZXM6xTC9PwGk9nCg13fgd2rlHOg+Q/2+C4USmPP43C+8lM754
- R8F+5R6lqm70W9ZEvXt75AIQlrIoA67R+bGS8W67vhQnpQgHTAPL9zVnfRhwcPA5UObasAzZ4ze
- se1NkJzRNlmbRPsJiTMsHVT72oa+1AEvmMfpkptPYnKRGLYsP12jjde27PAacOXn0IqtptCn7Ej
- +h5Xb7F49U8sSeW8vhCeLOLV4gfoj2Kyv61UAvKHG6ELw2xYfBWSoAhviD5/pKfOmw/DvP2HdFV
- M09209Wv8AgUCmMtvuCzNouzhBGo7vaHjx/L6SFJxg+uOvWNTwxRfYS1YnIC39hyRHAphEFRnEU
- j8NRgrI/vSsDL6XZbAiL1RjBUk6IKtetE6qe+MR/92utYK4OHYhUgir1xIO42YNKOa7IuGHcLuO
- FcpPpkaFlEzwKTTgjWKD7VrSJyKkf7g+EWuVeUhCTBRRPsy5B+L3lIWiNcDR
-X-Received: by 2002:a05:600c:a47:b0:4bb:e7e2:ad1b with SMTP id
- 5b1f17b1804b1-4bdcf8b79d0mr458814185e9.6.1798652029211; 
- Wed, 30 Dec 2026 09:33:49 -0800 (PST)
-Received: from [192.168.100.150] ([182.180.105.19])
+ d=1e100.net; s=20260707; t=1798652115; x=1799256915;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=017JMHy09GStcj6a+BASbCxT7oBXVqMsT8edELdOIds=;
+ b=RXodCvBeW9WjVihfBx9DlSAZYjU8D51iZbElSTz4+YskTGhwjYIZ+9hVXAZIgVUCv8
+ LzWtM47ahfc35pmKQeeAMQK7WIrNrWPRSCstj9I2hhWKOdbqXc14TzS+ki36zcm8/tOH
+ eQHAQwMbTtHoWUadcS300nYOM9P0Q+fstjxK9mgdxq4X5DCHG+3v/sAveis3/M1blVUL
+ yWpunDCuIBtV/s1cq0Z5TFU5Zw4/EN65quDKsdILBXorI1wiat511Mxu7IFa5Rt8tVeh
+ fz6C4HQw3oCn+y9meD2Kkf0ajk1eQCOC7eqbVS+T31ZXYZfbCetj+GG3VUjU5iYSKaen
+ Kc+w==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFm0BJ9Bis0kaK9g3nqf/lyms5520rk6Ak0H4IWG79kpJwZ7jLFOJ8pV4N4FZ4ej8e9aLvAzEkJ4Enj@nongnu.org
+X-Gm-Message-State: AB4q+uEGEBl8EdJcYcQF1pTGILsWbZP+zd0Qw+ybttHRkvICkv8EtQ52
+ 7izlM45b0XhaVopLttIjJPOFKZcnfXYRAQRaR6matt1j9uyO3XF5J3dtaqbVSVX32OGo0xc8w0A
+ KECaAWBHaMu6ajhdJx4notA0mn7sc2iGwpAMfdQyt2HvMkn3gjS8jHiLC0w==
+X-Gm-Gg: AZFdTZcZsnMj4YrAFGJPBIMySU/h4jY6K8s30K2pms0r1By58b67G0ZSEwXoHZVH+ur
+ pH/dI0xEd3xxC+MbAPS1VVyyR24NqDW5Uzqz3X3eMVCorxiMTRtG8lzXwTWVZ1HSUCTMVEbKOwx
+ swdfQ8ui4ffVLGRoqKY3pYkCDiZidozpQeRxlsjzEZGrN9PBwQopihzj1uVRW/T2mAKzpW71u8d
+ YQTozFeF6Rk6Vwz61Yos5JrRQ/RqKcFfQIWFVXpW5txFYjbswK/NirAH8Sb6WjcnU3gqI02p7l9
+ +umhW6ThSttTZGIEDF7TkXNVOkIkThOWHZVcMxNMCKrze4N7N0K9l07o4mqg5X5/oSoozoQGHm+
+ xjsCMzrfb5In6O29JuHQA0/gFbG8zo5vmQSJsobz9DzvFMcUKUL4Dk8ZjdD+K+0qeu8oQhr14hf
+ shoqy02fa1X+tTOamwltv9
+X-Received: by 2002:ad4:5e88:0:b0:924:3fe6:f0ca with SMTP id
+ 6a1803df08f44-9249fc88f38mr443792176d6.30.1798652115474; 
+ Wed, 30 Dec 2026 09:35:15 -0800 (PST)
+X-Received: by 2002:ad4:5e88:0:b0:924:3fe6:f0ca with SMTP id
+ 6a1803df08f44-9249fc88f38mr443791646d6.30.1798652114840; 
+ Wed, 30 Dec 2026 09:35:14 -0800 (PST)
+Received: from [192.168.68.102] ([187.101.184.254])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdcc57fe06sm734939725e9.1.2026.12.30.09.33.47
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Dec 2026 09:33:48 -0800 (PST)
-From: BilalAli10x <bilal.ali@10xengineers.ai>
-Subject: [PATCH] target/riscv: set GVA for address traps taken from V=1
-To: qemu-devel@nongnu.org
-Cc: qemu-riscv@nongnu.org, Alistair Francis <alistair.francis@wdc.com>,
- Palmer Dabbelt <palmer@dabbelt.com>, Weiwei Li <liwei1518@gmail.com>,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu@processmission.com>
-Date: Wed, 30 Dec 2026 22:33:45 +0500
-Message-ID: <179865202597.3179887.1639362341806787850@10xengineers.ai>
-Received-SPF: pass client-ip=2a00:1450:4864:20::331;
- envelope-from=bilal.ali@10xengineers.ai; helo=mail-wm1-x331.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+ 6a1803df08f44-92499e66774sm237788966d6.44.2026.12.30.09.35.12
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 30 Dec 2026 09:35:14 -0800 (PST)
+Message-ID: <091fa94e-183d-4ef8-a715-47c1a0b32a42@oss.qualcomm.com>
+Date: Wed, 30 Dec 2026 14:35:11 -0300
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 00/18] hw/riscv, target/riscv: initial e-trace support
+To: Alistair Francis <Alistair.Francis@wdc.com>,
+ "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>
+Cc: "antikostya2@gmail.com" <antikostya2@gmail.com>,
+ "qemu-riscv@nongnu.org" <qemu-riscv@nongnu.org>,
+ "chao.liu@processmission.com" <chao.liu@processmission.com>,
+ "liwei1518@gmail.com" <liwei1518@gmail.com>,
+ "zhiwei_liu@linux.alibaba.com" <zhiwei_liu@linux.alibaba.com>
+References: <20261021231346.2452179-1-daniel.barboza@oss.qualcomm.com>
+ <e9fc8f95af8b496179b449b5551db0128d0b312a.camel@wdc.com>
+From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <e9fc8f95af8b496179b449b5551db0128d0b312a.camel@wdc.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA2NyBTYWx0ZWRfX1ar/gDWdi585
+ yLTPgfn71C09jv4IsBv9kwmHyxQWQ7vlgYqj4WMkNVKWB3j03Ow7dAZkqJiN64lKxiOTYMKYM5p
+ QfTCkTPwQa+sdzCFAINhaiJAn1HitRE=
+X-Authority-Analysis: v=2.4 cv=cMx1IVeN c=1 sm=1 tr=0 ts=6b3540d4 cx=c_pps
+ a=7E5Bxpl4vBhpaufnMqZlrw==:117 a=qAKiuLvaSKVNwkkSVXEQxw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=V1jnuoLLAAAA:20 a=JfrnYn6hAAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
+ a=d54SmWIYNtugzQG-BaoA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=pJ04lnu7RYOZP9TFuWaZ:22 a=1CNFftbPRP8L7MoqJWF3:22 a=bA3UWDv6hWIuX7UZL3qL:22
+X-Proofpoint-GUID: E5Udo4JBsx2DvNj6PE3fguflcsc583-B
+X-Proofpoint-ORIG-GUID: E5Udo4JBsx2DvNj6PE3fguflcsc583-B
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA2NyBTYWx0ZWRfX1uq1zhZK9d9N
+ rb0Nokpxzt347nAiwXBqWUFXCSPS5fcpwfYkHkaOisXK3Nu40PzFCluciUM7f3Ivh2f7lhaSdW8
+ Dugj89z6gxfoBDnMKLUjEQzu+XzeMc0D1sm6M/hgHNxfMOEF8cGeatVmK+p2GcaFo21IWaNqwBq
+ zdy2XVffeIfbMOGmtAV3Yt08jYI/Njz6YnQg80HwZLFi9YhISjujTDdWtXmCYGG08aZEpUryLon
+ ZGGq0wSMjIGVrKsMMBou/K50jaXcC4nhOlDSTxgxisyxmeszDyxDqS62xlR2r244lYddFfi62Vs
+ /rOeBCW+JNDnvOvOHQ00uP0MrInDHfqEModbz6gelhqrjwZHhqNFgvKpELbuvYdI5F/vX05QMdr
+ 5W/J+ByZC4Tpu9U9hJ3ad6BO10enXzajWVet3s365BwHfA4sVQXDGRcMlxGLEmm+Zvc8v39r5AI
+ /6seLvtpJVCQ87G2M7g==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-30_04,2026-12-29_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 bulkscore=0 priorityscore=1501 clxscore=1015 adultscore=0
+ malwarescore=0 phishscore=0 lowpriorityscore=0 suspectscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300067
+Received-SPF: pass client-ip=205.220.168.131;
+ envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -94,253 +158,135 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-The hypervisor spec says that for any trap (breakpoint, address
-misaligned, access fault, page fault, or guest-page fault) that writes
-a guest virtual address to mtval or stval, GVA is set to 1.
 
-For these causes, riscv_cpu_do_interrupt() sets GVA from
-env->two_stage_lookup only. That flag is set by riscv_cpu_tlb_fill(),
-riscv_cpu_do_transaction_failed() and riscv_cpu_do_unaligned_access(),
-but some faults are raised directly with badaddr set:
 
-- instruction address misaligned on a jump (gen_exception_inst_addr_mis)
-- misaligned SC, and SC to an MMIO address (sc_probe_write)
-- cbo.clean/flush/inval to an MMIO address (check_zicbom_access)
+On 11/11/2026 12:53 AM, Alistair Francis wrote:
+> On Wed, 2026-10-21 at 20:13 -0300, Daniel Henrique Barboza wrote:
+>> Hi,
+>>
+>> It's time for a refresher of the hwtrace/e-trace support for RISC-V.
+>> It
+>> has been awhile since v3 and we have Konstantin posting patches to
+>> implement N-trace on top of it.
+>>
+>> For this new version a couple of design changes were made, most
+>> notably
+>> the FDT functions are now hosted in fdt-common.c and we're using an
+>> EXT_TB_FLAG to enable/disable the trace session instead of using a
+>> TCG
+>> global.
+>>
+>> A new patch was also added to describe what we're implementing and
+>> some
+>> design decisions made w.r.t TCG instrumentation and encoder
+>> parameters.
+>>
+>> This emulation is being used to support the development of the Linux
+>> RISC-V
+>> e-trace driver framework.  Newest version can be found here:
+> 
+> Can you link do the documentation?
+> 
+> Is this based on
+> https://github.com/riscv-non-isa/riscv-trace-spec/releases/tag/v2.1 ?
 
-Taken from VS-mode or VU-mode, these write a guest virtual address to
-mtval or stval, but leave mstatus.GVA or hstatus.GVA at 0.
+Yes sir.  I'll add a link to that in the next version.
 
-Any address written to tval for a trap taken from V=1 is a guest
-virtual address, so also set GVA when V was 1. two_stage_lookup is
-still needed for HLV/HSV from V=0.
 
-Add a test that takes each of these traps from VS-mode to M-mode and
-checks mcause, mtval and mstatus.GVA, plus a misaligned sc.w from
-M-mode that must leave GVA clear.
+Thanks,
+Daniel
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5270
-Fixes: ec352d0cab58 ("target/riscv: Add proper two-stage lookup exception detection")
-Fixes: a703a1fd9529 ("target/riscv/tcg: use 'write_gva' to write mstatus.GVA")
-Signed-off-by: BilalAli10x <bilal.ali@10xengineers.ai>
----
- target/riscv/tcg/cpu_helper.c                 |   4 +-
- tests/tcg/riscv64/system/meson.build          |   6 +
- tests/tcg/riscv64/test-mstatus-gva-vs-traps.S | 157 ++++++++++++++++++
- 3 files changed, 165 insertions(+), 2 deletions(-)
- create mode 100644 tests/tcg/riscv64/test-mstatus-gva-vs-traps.S
 
-diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
-index fa891a9b..9e1ff18b 100644
---- a/target/riscv/tcg/cpu_helper.c
-+++ b/target/riscv/tcg/cpu_helper.c
-@@ -2247,7 +2247,7 @@ void riscv_cpu_do_interrupt(CPUState *cs)
-             if (always_storeamo) {
-                 cause = promote_load_fault(cause);
-             }
--            write_gva = env->two_stage_lookup;
-+            write_gva = env->two_stage_lookup || env->virt_enabled;
-             tval = env->badaddr;
-             if (env->two_stage_indirect_lookup) {
-                 /*
-@@ -2271,7 +2271,7 @@ void riscv_cpu_do_interrupt(CPUState *cs)
-         case RISCV_EXCP_INST_ADDR_MIS:
-         case RISCV_EXCP_INST_ACCESS_FAULT:
-         case RISCV_EXCP_INST_PAGE_FAULT:
--            write_gva = env->two_stage_lookup;
-+            write_gva = env->two_stage_lookup || env->virt_enabled;
-             tval = env->badaddr;
-             if (env->two_stage_indirect_lookup) {
-                 /*
-diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
-index f3e3a90e..7865838c 100644
---- a/tests/tcg/riscv64/system/meson.build
-+++ b/tests/tcg/riscv64/system/meson.build
-@@ -212,6 +212,12 @@ tests += {
-     'qemu_args': ['-cpu', 'max', qemu_args],
-   },
- 
-+  'test-mstatus-gva-vs-traps.S': {
-+    'cflags': cflags + ['-march=rv64gcvh'],
-+    'qemu_args': ['-cpu', 'rv64,h=true,c=false,zca=false,zcd=false,zicbom=true',
-+                  qemu_args],
-+  },
-+
-   'test-hs-csrs-vs-trap.S': {
-     'cflags': cflags,
-     'qemu_args': ['-cpu', 'max', qemu_args],
-diff --git a/tests/tcg/riscv64/test-mstatus-gva-vs-traps.S b/tests/tcg/riscv64/test-mstatus-gva-vs-traps.S
-new file mode 100644
-index 00000000..6dfe4e03
---- /dev/null
-+++ b/tests/tcg/riscv64/test-mstatus-gva-vs-traps.S
-@@ -0,0 +1,157 @@
-+/*
-+ * Test that traps from VS-mode which write a guest virtual address to
-+ * mtval also set mstatus.GVA, and that the same traps from M-mode leave
-+ * it clear.
-+ *
-+ * Covered: misaligned jump target, misaligned sc.w, sc.w and cbo.clean
-+ * to an MMIO address. These faults are not raised through the TLB fill
-+ * or unaligned access hooks.
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+#define MSTATUS_MPP		(3 << 11)
-+#define MSTATUS_MPV		(1 << 39)
-+#define MSTATUS_GVA		(1 << 38)
-+#define ENVCFG_CBCFE		(1 << 6)
-+
-+#define CAUSE_INST_ADDR_MIS	0
-+#define CAUSE_STORE_ADDR_MIS	6
-+#define CAUSE_STORE_ACCESS	7
-+
-+#define MMIO_ADDR		0x10000000	/* virt UART */
-+
-+/* cbo.clean (a0) */
-+#define CBO_CLEAN_A0		.word 0x0015200f
-+
-+	.option	norvc
-+	.text
-+	.global	_start
-+_start:
-+	lla	t0, mtrap
-+	csrw	mtvec, t0
-+	csrw	medeleg, zero
-+
-+	li	t0, -1
-+	csrw	pmpaddr0, t0
-+	li	t0, 0x1f		/* NAPOT, RWX */
-+	csrw	pmpcfg0, t0
-+
-+	li	t0, ENVCFG_CBCFE
-+	csrs	menvcfg, t0
-+	csrs	henvcfg, t0
-+	csrw	hgatp, zero
-+	csrw	vsatp, zero
-+
-+	/*
-+	 * Each case sets:
-+	 *   s1 = expected mcause, s2 = expected mtval,
-+	 *   s3 = expected mstatus.GVA, s4 = where mtrap continues.
-+	 */
-+
-+	/* Misaligned jump target from VS-mode. */
-+	lla	s2, target
-+	addi	s2, s2, 2
-+	li	s1, CAUSE_INST_ADDR_MIS
-+	li	s3, MSTATUS_GVA
-+	lla	s4, 1f
-+	lla	a0, vs_jump
-+	j	enter_vs
-+1:
-+	/* Misaligned sc.w from VS-mode. */
-+	lla	s2, buf
-+	addi	s2, s2, 2
-+	li	s1, CAUSE_STORE_ADDR_MIS
-+	li	s3, MSTATUS_GVA
-+	lla	s4, 1f
-+	lla	a0, vs_sc
-+	j	enter_vs
-+1:
-+	/* The same from M-mode: GVA must be clear again. */
-+	lla	s2, buf
-+	addi	s2, s2, 2
-+	li	s1, CAUSE_STORE_ADDR_MIS
-+	li	s3, 0
-+	lla	s4, 1f
-+	mv	a0, s2
-+	sc.w	t0, zero, (a0)
-+	j	fail
-+1:
-+	/* sc.w to MMIO from VS-mode. */
-+	li	s2, MMIO_ADDR
-+	li	s1, CAUSE_STORE_ACCESS
-+	li	s3, MSTATUS_GVA
-+	lla	s4, 1f
-+	lla	a0, vs_sc
-+	j	enter_vs
-+1:
-+	/* cbo.clean to MMIO from VS-mode. */
-+	li	s2, MMIO_ADDR
-+	li	s1, CAUSE_STORE_ACCESS
-+	li	s3, MSTATUS_GVA
-+	lla	s4, 1f
-+	lla	a0, vs_cbo
-+	j	enter_vs
-+1:
-+	li	a0, 0
-+	j	_exit
-+
-+	/* mret to the VS-mode code at a0, passing s2 in a1. */
-+enter_vs:
-+	li	t0, MSTATUS_MPP
-+	csrc	mstatus, t0
-+	li	t0, (1 << 11) | MSTATUS_MPV	/* MPP = S, MPV = 1 */
-+	csrs	mstatus, t0
-+	csrw	mepc, a0
-+	mv	a1, s2
-+	mret
-+
-+vs_jump:
-+	jr	a1
-+vs_sc:
-+	sc.w	t0, zero, (a1)
-+	ecall
-+vs_cbo:
-+	mv	a0, a1
-+	CBO_CLEAN_A0
-+	ecall
-+
-+	.balign	8
-+target:
-+	nop
-+	nop
-+	ecall
-+
-+	.balign	4
-+mtrap:
-+	csrr	t0, mcause
-+	bne	t0, s1, fail
-+	csrr	t0, mtval
-+	bne	t0, s2, fail
-+	csrr	t0, mstatus
-+	li	t1, MSTATUS_GVA
-+	and	t0, t0, t1
-+	bne	t0, s3, fail
-+	jr	s4
-+
-+fail:
-+	li	a0, 1
-+_exit:
-+	lla	a1, semiargs
-+	li	t0, 0x20026		/* ADP_Stopped_ApplicationExit */
-+	sd	t0, 0(a1)
-+	sd	a0, 8(a1)
-+	li	a0, 0x20		/* TARGET_SYS_EXIT_EXTENDED */
-+	.balign	16
-+	slli	zero, zero, 0x1f
-+	ebreak
-+	srai	zero, zero, 0x7
-+	j	.
-+
-+	.data
-+	.balign	16
-+semiargs:
-+	.space	16
-+	.balign	16
-+buf:
-+	.space	16
--- 
-2.43.7
+> 
+> Alistair
+> 
+>>
+>> ("[PATCH v6 00/14] Linux RISC-V trace framework and drivers")
+>> https://lists.infradead.org/pipermail/linux-riscv/2026-September/100456.html
+>>
+>> Patches based on alistair/riscv-to-apply.next.
+>>
+>> Changes from v3:
+>> - patch 5:
+>>    - move FDT creation code to fdt-common.c
+>> - patch 7:
+>>    - move trace_helper.c to tcg subdir
+>>    - use "CPU_TRACE_RUNNING" EXT_TB_FLAG and ctx->cpu_trace_running
+>> for insn instrumentation
+>>      instead of using a TCG global
+>> - patch 14:
+>>    - use ctx->cpu_trace_running in gen_trace_branch()
+>> - patch 16:
+>>    - use ctx->cpu_trace_running in gen_trace_branch()
+>> - patch 18 (new):
+>>    - add documentation
+>> - v3 link:
+>> https://lore.kernel.org/qemu-devel/20251229184656.2224369-1-daniel.barboza@oss.qualcomm.com/
+>>
+>> Daniel Henrique Barboza (18):
+>>    hw/riscv: Trace Encoder initial impl
+>>    hw/riscv: Trace RAM Sink initial impl
+>>    hw/riscv/trace-encoder: add trace start/stop logic
+>>    hw/riscv/virt.c: add trace encoders and trace ram sinks
+>>    hw/riscv/virt.c add trace encoder and ramsink fdt nodes
+>>    hw/riscv: add e-trace message helpers
+>>    target/riscv: add initial trace instrumentation
+>>    hw/riscv/trace-encoder: write e-trace packets to RAM sink
+>>    test/qtest: add riscv-trace-test.c
+>>    hw/riscv/rv-trace-messages.c: add encoded trap message
+>>    hw/riscv, target/riscv: send trace trap messages
+>>    target/riscv, hw/riscv: send trace ppccd packets
+>>    hw/riscv/trace: add format2 msg helper
+>>    hw/riscv, target/riscv: send resync updiscon trace packets
+>>    hw/riscv/rv-trace-messages: add format 1 msgs with branch info
+>>    hw/riscv/trace-encoder: send branches info
+>>    hw/riscv/trace: update branch bit in sync messages
+>>    docs/specs: document RISC-V hwtrace (e-trace) support
+>>
+>>   docs/specs/index.rst                          |   1 +
+>>   docs/specs/riscv-hwtrace.rst                  |  96 +++
+>>   hw/riscv/Kconfig                              |   5 +
+>>   hw/riscv/fdt-common.c                         |  70 ++
+>>   hw/riscv/meson.build                          |   3 +-
+>>   hw/riscv/rv-trace-messages.c                  | 373 +++++++++++
+>>   hw/riscv/rv-trace-messages.h                  |  40 ++
+>>   hw/riscv/trace-encoder.c                      | 610
+>> ++++++++++++++++++
+>>   hw/riscv/trace-encoder.h                      |  62 ++
+>>   hw/riscv/trace-events                         |   9 +
+>>   hw/riscv/trace-ram-sink.c                     | 263 ++++++++
+>>   hw/riscv/trace-ram-sink.h                     |  83 +++
+>>   hw/riscv/virt.c                               | 128 ++++
+>>   include/hw/riscv/fdt-common.h                 |   4 +
+>>   include/hw/riscv/virt.h                       |   2 +
+>>   target/riscv/cpu.h                            |  12 +
+>>   target/riscv/helper.h                         |   6 +
+>>   target/riscv/tcg/cpu_helper.c                 |  26 +-
+>>   .../tcg/insn_trans/trans_privileged.c.inc     |  11 +
+>>   target/riscv/tcg/insn_trans/trans_rvi.c.inc   |  13 +
+>>   target/riscv/tcg/meson.build                  |   6 +
+>>   target/riscv/tcg/tcg-cpu.c                    |   9 +
+>>   target/riscv/tcg/trace_helper.c               |  62 ++
+>>   target/riscv/tcg/translate.c                  |  16 +
+>>   tests/qtest/meson.build                       |   2 +-
+>>   tests/qtest/riscv-trace-test.c                | 120 ++++
+>>   26 files changed, 2029 insertions(+), 3 deletions(-)
+>>   create mode 100644 docs/specs/riscv-hwtrace.rst
+>>   create mode 100644 hw/riscv/rv-trace-messages.c
+>>   create mode 100644 hw/riscv/rv-trace-messages.h
+>>   create mode 100644 hw/riscv/trace-encoder.c
+>>   create mode 100644 hw/riscv/trace-encoder.h
+>>   create mode 100644 hw/riscv/trace-ram-sink.c
+>>   create mode 100644 hw/riscv/trace-ram-sink.h
+>>   create mode 100644 target/riscv/tcg/trace_helper.c
+>>   create mode 100644 tests/qtest/riscv-trace-test.c
 
 
