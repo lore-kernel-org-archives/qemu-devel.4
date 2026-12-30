@@ -1,72 +1,96 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AC88606A31F
-	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 03:40:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13114606A31F
+	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 03:59:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=TXokr0Nf
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hLfnbvhb
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xikXN-0005Wd-8f; Tue, 29 Dec 2026 22:39:41 -0500
+	id 1xikpw-0000Nd-Nm; Tue, 29 Dec 2026 22:58:52 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <quintin.kong@foxmail.com>)
- id 1xikXH-0005Vc-5J
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 22:39:35 -0500
-Received: from out203-205-221-221.mail.qq.com ([203.205.221.221])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <quintin.kong@foxmail.com>)
- id 1xikX9-0002l1-UB
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 22:39:33 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
- s=s201512; t=1798601960;
- bh=DtveAOXGVzmzw4eFenmQ4YaFBDkMlPOZdT1j20Km/AU=;
- h=From:To:Cc:Subject:Date;
- b=TXokr0NfJmc0M2zSLHpmwZBdo4QxUVxo7rRvnZe+Sz5O67xeKlsuN1gw70yDE9p60
- RgKzDZQobz5QTHRbBru4jAI019I/2OXRU8+6Mnxzz3GHxTxrxkuScN96THj7fi8isi
- 7ma9hV9QXp7VeC80id6RLckfjx6Im1CSxhvkBAAI=
-Received: from Dell265.tail216f96.ts.net ([198.137.20.39])
- by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
- id 9D123AE8; Wed, 30 Dec 2026 11:39:17 +0800
-X-QQ-mid: xmsmtpt1798601957tewu8g11v
-Message-ID: <tencent_F8AC626A8674543A53087E9CC3D1A8F5CE0A@qq.com>
-X-QQ-XMAILINFO: OdpilHhB3DiumS3WZMNGx7R0d8teP3YmxDlbcdYxyHFtsoPnxy8p7sw4R9zzLx
- vb8jiuChfBO1GuSVIJkk+xdVJldC45F7NvGF/I1QkQSAseT8xXea00Od+uWjBv0Ddi4RfDNRCucl
- 5gWEES3dJ1OSB9ZMdss4AfOewMMXhfp3xmh48jHT75wQ7+cYRpoiEiLEelsTcImB4mWSrYwKtztr
- azfVRtWepXedtExjO5Er3Z9gSS96M78MTG9JvgkbztFhmn0M/9xSitwo6wzPeNMXbpzrxFOYtJy9
- gNmTaZgjdrdhW9tWOv4hMO1zE+7iXRZbGPX4OI86RhwO/fDSYBTfY7ZRgi+BScxhOIzv8nnNYBz9
- dENlBwHqWvEQVGZ5KYDbyO58v2vLSDccyDFlUbdbz2s2es3WX89mXjogU1WcYX1QnTvQ/1KnOJ/A
- d99MBFj40hwHeWp0uIHPbPtmCPg3IxQAs8T/8tQAZ6iuGpQkuI9Kh/9wJYY9we12atLf2T0LxOG5
- rveoKGcLQznkinvWcqaLDNvIKvIj/fXEJQMEjywx8UVGMQ3sEEJ/91Hb9+cFMTHV/Znr9HmE8FZg
- oIdwou5ylemHLQru1YoO8NaV3G6sdOA7oC5EWP7j1GxNmpd7YTD7P3T+ADP70h0VjF1HFpQ8CjDd
- q8LXvOUPC4uz0TTc6UqkUHfTdB/hC3tpAO4I636Y7o2bpCsYw9aoc86gJntDhTQbvlcj0fUka3GF
- 8SoNV/S3Epybz1jef7T+3505E5bGKpDmsU/OPSiyVPrrjvgQvVJcY3C+904TLIT3HCcLsMzyCjEf
- f+YhdOB967euOJScC9w0mpGzk8nE5ev4RO1xg45v8nrGwPFM9Ly9X3MFmXkCWp+X5bYb64xY0tua
- t7gZ+FDWptzkugAWvTKJ2XnucoAnygbZnQfAYcVCEQVFbtwEB9R4Qj0AzZwL7g+hygCoWt8PjePg
- 6fKTS/Q+FqQ2jyVxVYulyhHsp76rM8HFYk4T7m3WG7FZkqJLFCG8ZS3qiZ64bzb0suY2Y57xPhqn
- 0l7EMQEhmjXYqq/5FbifVIJTggTfB6u+Zjt3bT64rhO2pV5QrNCKxAMrMMttxmv7cgPldiWj2q5K
- OstOGr
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: Quintin Kong <quintin.kong@foxmail.com>
+ (Exim 4.90_1) (envelope-from <jcmvbkbc@gmail.com>)
+ id 1xikpv-0000Mf-3D
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 22:58:51 -0500
+Received: from mail-dl1-x122b.google.com ([2607:f8b0:4864:20::122b])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <jcmvbkbc@gmail.com>)
+ id 1xikpt-0003c0-9e
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 22:58:50 -0500
+Received: by mail-dl1-x122b.google.com with SMTP id
+ a92af1059eb24-1b7839816d1so9419578c88.1
+ for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 19:58:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798603128; x=1799207928; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=iIWtyt8aT4FIPMxTyAuUSRrT0YnEZa9kUS/YPTVG7sc=;
+ b=hLfnbvhbpFandC3eV40ukjJtGrKgRZMK/H9m+KZzZUJ8IHwvH+9+5nzpThVZQctwTy
+ GQRLDtx4rU68lJ6VJW8lr31L2Z8EyD7llcThV9Mmv3cigrSqPNRbP8DGIW9JBijm934p
+ aXPZb8Wdz3DlHm1HNCoLNjR4Yru8AvHhkj0wL81lCLGMLhkD7/242AjuGfl79X2g30GH
+ X96NmAAoGRp7DvFoLvlqAXGxXDlwpNFosUXk1iV2BOTJ0C+Tn79bDaka9BitRph6BdQB
+ JF42WAL2iUge19vB42NWP4tTac/1JOucTQePx9ZJEtmj4gL0k0Ws6bVzMJBC73LgpO+h
+ bGjg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798603128; x=1799207928;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=iIWtyt8aT4FIPMxTyAuUSRrT0YnEZa9kUS/YPTVG7sc=;
+ b=kTuUlVyWxyIP+pNzlYNnEZvoIbcI+x9oEmO8k+d5xjCPogw9GWnrdook1d6MZRGEvq
+ eGEuYOkM9in2Bzo7fOKHszWiB40gKbLi7q9K/v1TJHhgUUvt3ffcJ1ut/N0pKOdQg4Hj
+ w/WKwGMcfxxfFdd4lAw84Y7iu5ZKHONiAoOLBp5seAhpj8HNpAIWqkFNdJXuojqL4AMg
+ B9k50lxXzQEUEbff1hNNbzfVcgs0WwMz20JTz4WDeTlNY4AhfskYhtFxice6bbytLlo6
+ Fb71X+/eUs+3tlbKS5ZSg1XWOtY/IwdcrWsvhtgHX8oqSejVPJnvXh+niSl+Pl8pzo2V
+ fYbA==
+X-Gm-Message-State: AB4q+uHDx7k6CxlK5Lc0LX5KLnbMbnEIXc3YDVnbqs/Z6JoRypigxDS0
+ OKcUPgx+Zsr/w08d3ygTekwbnX9QhiIzUs3cMDpMgScXCKadTwLs1CkhIgvS+w==
+X-Gm-Gg: AZFdTZdU8mqLpC5xVshcvo1Wt2F+O6v7qiuP24HKqa05m8pdznjDhLugP7XgNHf+K+e
+ 0WZjG+a1IuDY7FUztQHV0kF3bRVc6FnxF1GnYptrEkU+7pz84nF+Rq2E7TtyNRIWiuLku3A1wHb
+ oRRxrHajE3RMexWNv5hFcVGPd7DvSc+7JadU3+b5GOtmzbpOyBOOgbZF2Q5ZPq3RwkTolcXRxUf
+ aMEq+9rMbeRmxVHUG9NRlZXVPnbUBZElzS3gWe9GOd9dCP3OyZUfm88UDl5yqzAnC4DABBaF331
+ J9Spn8DFiEgS7DOE8f6lCjIsbfB3PeWJcMhxy4Le4q+lcv5NzMqcE/KRU4kF831lMXbg85qfKhF
+ DX4qpMv5F9uXBa6Xyj+o5j2vMzqdrUXM0ih4B0gjrOVTn+7ZUEfn7kVCbupoRAUyPjo6ED2+BQh
+ eZNtuYlLlwpu0lw+942bVMjid2LSPSHxgOpWJW8l9GlxczOirlFSQo2H2DcA9oXiz8mwDYoWYy9
+ g/HrfYbtAwllPt6clmVoyb4AWYuXsDRGAqhrAS25FT+w8Uho2JO/Xr8RvIZ/ig693rl069asBbD
+ ceAVg2M6/gVfDvE38/arRoITYA2kGG/vTVV6425tb5CrWeSMSJkHsRaHP57ndJYsJKbhLZ/WBOJ
+ bWXgq+c2reKIxjWEQLq1qnNLPRoHifHu/0+9lcu6jON8/twDbPNVFUGNo538=
+X-Received: by 2002:a05:7023:e46:10b0:1b6:b42:34eb with SMTP id
+ a92af1059eb24-1c9b8c29d6emr25896330c88.20.1798603127534; 
+ Tue, 29 Dec 2026 19:58:47 -0800 (PST)
+Received: from octofox.hsd1.ca.comcast.net
+ ([2601:647:4d7e:c9e0:7e96:f111:eed0:93b1])
+ by smtp.gmail.com with ESMTPSA id
+ a92af1059eb24-1c1601896besm92819138c88.12.2026.12.29.19.58.46
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 29 Dec 2026 19:58:47 -0800 (PST)
+From: Max Filippov <jcmvbkbc@gmail.com>
 To: qemu-devel@nongnu.org
-Cc: deller@gmx.de
-Subject: [PATCH] linux-user/i386: Clear the direction flag for signal handlers
-Date: Tue, 29 Dec 2026 22:39:16 -0500
-X-OQ-MSGID: <20261230033916.4188446-1-quintin.kong@foxmail.com>
-X-Mailer: git-send-email 2.43.0
+Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Laurent Vivier <lvivier@redhat.com>,
+ Fabiano Rosas <farosas@suse.de>, Max Filippov <jcmvbkbc@gmail.com>
+Subject: [PATCH 2/5] target/xtensa: constify XtensaOpcodeOps
+Date: Tue, 29 Dec 2026 19:58:13 -0800
+Message-ID: <20261230035817.4057284-3-jcmvbkbc@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261230035817.4057284-1-jcmvbkbc@gmail.com>
+References: <20261230035817.4057284-1-jcmvbkbc@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=203.205.221.221;
- envelope-from=quintin.kong@foxmail.com; helo=out203-205-221-221.mail.qq.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HELO_STATIC_HOST=-0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=2607:f8b0:4864:20::122b;
+ envelope-from=jcmvbkbc@gmail.com; helo=mail-dl1-x122b.google.com
+X-Spam_score_int: 0
+X-Spam_score: 0.0
+X-Spam_bar: /
+X-Spam_report: (0.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
+ DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ FROM_LOCAL_NOVOWEL=0.5, HK_RANDOM_ENVFROM=0.6, HK_RANDOM_FROM=0.999,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -78,137 +102,91 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	FROM_LOCAL_NOVOWEL,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The direction flag (DF) in x86 sets the direction of string
-instructions: the addresses go up if DF is clear, and down if it is set.
+Constify users of XtensaOpcodeOps pointers: there's nothing in these
+structures that the users may need to change.
 
-When a signal arrives while DF is set, QEMU leaves it set for the signal
-handler. For example, if the memory holds "1234567message" and the
-handler copies "message" with "rep movsb", QEMU copies "234567m" instead:
-the "m" and the six bytes before it. This also overwrites the memory
-before the destination.
-
-Linux clears DF before it calls the handler, as the ABI requires on
-function entry. Do the same in setup_frame() and setup_rt_frame(), and
-add a test.
-
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5306
-AI-used-for: tests
-Signed-off-by: Quintin Kong <quintin.kong@foxmail.com>
-
+Signed-off-by: Max Filippov <jcmvbkbc@gmail.com>
 ---
- linux-user/i386/signal.c     |    4 ++--
- tests/tcg/i386/meson.build   |    1 +
- tests/tcg/i386/signal-df.c   |   48 ++++++++++++++++++++++++++++++++++++++++++
- tests/tcg/x86_64/meson.build |    1 +
- 4 files changed, 52 insertions(+), 2 deletions(-)
+ target/xtensa/cpu.h       | 2 +-
+ target/xtensa/helper.c    | 4 ++--
+ target/xtensa/translate.c | 6 +++---
+ 3 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/linux-user/i386/signal.c b/linux-user/i386/signal.c
-index 9650fac..ad00cd1 100644
---- a/linux-user/i386/signal.c
-+++ b/linux-user/i386/signal.c
-@@ -522,7 +522,7 @@ void setup_frame(int sig, struct target_sigaction *ka,
-     cpu_x86_load_seg(env, R_ES, __USER_DS);
-     cpu_x86_load_seg(env, R_SS, __USER_DS);
-     cpu_x86_load_seg(env, R_CS, __USER_CS);
--    env->eflags &= ~TF_MASK;
-+    env->eflags &= ~(TF_MASK | DF_MASK);
- }
- #endif
+diff --git a/target/xtensa/cpu.h b/target/xtensa/cpu.h
+index 3440c27862b0..3baf9febd82d 100644
+--- a/target/xtensa/cpu.h
++++ b/target/xtensa/cpu.h
+@@ -474,7 +474,7 @@ typedef struct XtensaConfig {
  
-@@ -613,7 +613,7 @@ void setup_rt_frame(int sig, struct target_sigaction *ka,
-     cpu_x86_load_seg(env, R_ES, __USER_DS);
-     cpu_x86_load_seg(env, R_CS, __USER_CS);
-     cpu_x86_load_seg(env, R_SS, __USER_DS);
--    env->eflags &= ~TF_MASK;
-+    env->eflags &= ~(TF_MASK | DF_MASK);
-     return;
+     void *isa_internal;
+     xtensa_isa isa;
+-    XtensaOpcodeOps **opcode_ops;
++    const XtensaOpcodeOps **opcode_ops;
+     const XtensaOpcodeTranslators **opcode_translators;
+     xtensa_regfile a_regfile;
+     void ***regfile;
+diff --git a/target/xtensa/helper.c b/target/xtensa/helper.c
+index 5a0e86551465..d951edac2741 100644
+--- a/target/xtensa/helper.c
++++ b/target/xtensa/helper.c
+@@ -103,7 +103,7 @@ static void init_libisa(XtensaConfig *config)
+     opcodes = xtensa_isa_num_opcodes(config->isa);
+     formats = xtensa_isa_num_formats(config->isa);
+     regfiles = xtensa_isa_num_regfiles(config->isa);
+-    config->opcode_ops = g_new(XtensaOpcodeOps *, opcodes);
++    config->opcode_ops = g_new(const XtensaOpcodeOps *, opcodes);
  
- give_sigsegv:
-diff --git a/tests/tcg/i386/meson.build b/tests/tcg/i386/meson.build
-index d80522a..d11527d 100644
---- a/tests/tcg/i386/meson.build
-+++ b/tests/tcg/i386/meson.build
-@@ -9,6 +9,7 @@ tests += {
-     'cflags': ['-ffreestanding', '-fno-stack-protector', '-nostdlib'],
-   },
-   'modify-ldt.c': {},
-+  'signal-df.c': {},
-   'test-aes.c': {'cflags': ['-O1', '-msse2', '-maes']},
-   'test-i386-adcox.c': {'cflags': ['-O2']},
-   'test-i386-blendv.c': {'cflags': ['-msse4.1']},
-diff --git a/tests/tcg/i386/signal-df.c b/tests/tcg/i386/signal-df.c
-new file mode 100644
-index 0000000..c0fe296
---- /dev/null
-+++ b/tests/tcg/i386/signal-df.c
-@@ -0,0 +1,48 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+/*
-+ * Test that the direction flag is clear on entry to a signal handler,
-+ * and that it is restored on return.
-+ */
-+#include <assert.h>
-+#include <signal.h>
-+#include <stdio.h>
-+#include <string.h>
-+
-+static const char text[] = "1234567message";
-+static char buf[17];
-+
-+static void handler(int sig)
-+{
-+    const char *from = text + 7;    /* "message" */
-+    char *to = buf + 8;
-+    long len = 7;
-+
-+    /* If DF is set, this copies "234567m" to buf + 2 instead. */
-+    asm volatile("rep movsb\n\tcld"
-+                 : "+S"(from), "+D"(to), "+c"(len) : : "memory", "cc");
-+}
-+
-+static void test(int flags)
-+{
-+    struct sigaction sa = { .sa_handler = handler, .sa_flags = flags };
-+    char c[2], *p = c + 1;
-+
-+    memset(buf, '.', 16);
-+    assert(sigaction(SIGTRAP, &sa, NULL) == 0);
-+
-+    /* The handler runs at int3.  DF must be set again for stosb. */
-+    asm volatile("std\n\tint3\n\tstosb\n\tcld"
-+                 : "+D"(p) : "a"(0) : "memory", "cc");
-+
-+    fprintf(stderr, "%s\n", buf);
-+    assert(strcmp(buf, "........message.") == 0);
-+    assert(p == c);
-+}
-+
-+int main(void)
-+{
-+    /* On i386, these use different signal frames. */
-+    test(0);
-+    test(SA_SIGINFO);
-+    return 0;
-+}
-diff --git a/tests/tcg/x86_64/meson.build b/tests/tcg/x86_64/meson.build
-index 5de9469..b99a425 100644
---- a/tests/tcg/x86_64/meson.build
-+++ b/tests/tcg/x86_64/meson.build
-@@ -26,6 +26,7 @@ test_mmx_h = custom_target('test_mmx_h',
+     for (i = 0; i < formats; ++i) {
+         assert(xtensa_format_num_slots(config->isa, i) <= MAX_INSN_SLOTS);
+@@ -111,7 +111,7 @@ static void init_libisa(XtensaConfig *config)
  
- tests += {
-   '../i386/modify-ldt.c': {},
-+  '../i386/signal-df.c': {},
-   '../i386/test-i386-ssse3.c': {},
-   '../i386/test-3dnow.c': {
-     'cflags': ['-I', meson.current_build_dir(),
+     for (i = 0; i < opcodes; ++i) {
+         const char *opc_name = xtensa_opcode_name(config->isa, i);
+-        XtensaOpcodeOps *ops = NULL;
++        const XtensaOpcodeOps *ops = NULL;
+ 
+         assert(xtensa_opcode_num_operands(config->isa, i) <= MAX_OPCODE_ARGS);
+         if (!config->opcode_translators) {
+diff --git a/target/xtensa/translate.c b/target/xtensa/translate.c
+index 686010acce75..f6e3141c71e2 100644
+--- a/target/xtensa/translate.c
++++ b/target/xtensa/translate.c
+@@ -594,7 +594,7 @@ struct opcode_arg_info {
+ };
+ 
+ struct slot_prop {
+-    XtensaOpcodeOps *ops;
++    const XtensaOpcodeOps *ops;
+     OpcodeArg arg[MAX_OPCODE_ARGS];
+     struct opcode_arg_info in[MAX_OPCODE_ARGS];
+     struct opcode_arg_info out[MAX_OPCODE_ARGS];
+@@ -874,7 +874,7 @@ static void disas_xtensa_insn(CPUXtensaState *env, DisasContext *dc)
+         xtensa_opcode opc;
+         int opnd, vopnd, opnds;
+         OpcodeArg *arg = slot_prop[slot].arg;
+-        XtensaOpcodeOps *ops;
++        const XtensaOpcodeOps *ops;
+ 
+         xtensa_format_get_slot(isa, fmt, slot, dc->insnbuf, dc->slotbuf);
+         opc = xtensa_opcode_decode(isa, fmt, slot, dc->slotbuf);
+@@ -1091,7 +1091,7 @@ static void disas_xtensa_insn(CPUXtensaState *env, DisasContext *dc)
+ 
+     for (slot = 0; slot < slots; ++slot) {
+         struct slot_prop *pslot = ordered[slot];
+-        XtensaOpcodeOps *ops = pslot->ops;
++        const XtensaOpcodeOps *ops = pslot->ops;
+ 
+         ops->translate(dc, pslot->arg, ops->par);
+     }
+-- 
+2.47.3
 
 
