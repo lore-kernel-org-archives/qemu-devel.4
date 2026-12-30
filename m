@@ -1,87 +1,87 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73D36606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73DD5606A335
 	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 06:51:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pzG5L41w
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ufR3mz/0
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xinVd-0001BX-Ia; Wed, 30 Dec 2026 01:50:05 -0500
+	id 1xinWH-0002nZ-1B; Wed, 30 Dec 2026 01:50:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <equinoxisadev@gmail.com>)
- id 1xinVb-00018e-Oe
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 01:50:03 -0500
-Received: from mail-pl1-x62c.google.com ([2607:f8b0:4864:20::62c])
+ id 1xinWE-0002ZV-13
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 01:50:42 -0500
+Received: from mail-pl1-x633.google.com ([2607:f8b0:4864:20::633])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <equinoxisadev@gmail.com>)
- id 1xinVS-0006yw-EZ
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 01:50:00 -0500
-Received: by mail-pl1-x62c.google.com with SMTP id
- d9443c01a7336-2f59c999af7so47751195ad.2
- for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 22:49:49 -0800 (PST)
+ id 1xinWB-0004LM-Fm
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 01:50:41 -0500
+Received: by mail-pl1-x633.google.com with SMTP id
+ d9443c01a7336-2f7726a6457so32494925ad.2
+ for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 22:50:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798613389; x=1799218189; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1798613438; x=1799218238; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=YQZXKUfmHsI9mwzflRhnUHgsW+p1cYxg/loIX6NFS0o=;
- b=pzG5L41wVfmVfhbLI1VpYl3gOlUJiSYIHG5mPZAZIwloZ9ynA3IjP4Q+cFwbXgrcfo
- skviszL+mtGOG2uS6SR1vr2wUh8k7RNL8VoZz2yUYS6VQjaoigBZPBiTC8tKZg0lALtK
- BqU47GVZMhsZT/9LTRKcYcGz8UacN+3f9rUls7KD4tsJZjGX2KQ3NT0OYKCeldPn/FtT
- XZN/8LsJ042DPNMzz7HWy8Ici0yDKxRnsK4tS8tOakGmT2XXBCu2Rjvsb7N94aviF78F
- idIyyaHOAIBZa3JcCc3rsJq5F2ESV50y+kXhI4oRXm4PqlfuBLmXa4pe09KX8N2znzAO
- RH7Q==
+ bh=5gPNudGX0ISz/2c/OpMpkb+66ZeHeySaR1PWj6rwJto=;
+ b=ufR3mz/0HsQyldqQHKspXWBCRe4wtYXlEhBE12+75va91b1vLFHfniKEvkO+bBj3Hz
+ AIH8n/aEMrR801OIVQE69h0jw9fAcostUGdVxCTHJyCaWFQLsZwJySfTuiBT8t/US+/l
+ hBueAIq3Rnaufp6uddHIbwUxSoGzPVQbsyc2LXduixszyFf76mLLf+50o5rWYA2+zqMg
+ QtQOtWp6WPfRoIZ0JjRo00KLPj1dy5XW5yh2k3sMxVsXVAQJKWKSx6+aMRQMD1wWNv0S
+ n6csCIQtu6tfi4R3gZLThn2JnszS+DWThT1AHueay2cR6pRlvZU0H2sPFcS1tdr+evjH
+ ytgw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798613389; x=1799218189;
+ d=1e100.net; s=20260707; t=1798613438; x=1799218238;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=YQZXKUfmHsI9mwzflRhnUHgsW+p1cYxg/loIX6NFS0o=;
- b=tx11e+DmwS/cweWa4rSfU3TSueTbsNYOM3RrU5W8W3SEW8jhfJurJ7cGfWvrZKr1yC
- 9QU1CPaiaGdlUQsrt1im8BiGYAlYQY4q2OxJQzEKJiGis5UnHGATz9P6vvFFdtHk7ab+
- 9SQ7qADnjtkGwlwS2CLm9MCQUFdTG3d+Uo/tq6VkUtD23aCC2aanTobYk+Bp745KAcSB
- /Mj+zolc/9fkXyokyMJQikIY0Wd7ea0WTHYH5FKtLEPzVDVqEY8FlgMoqb0MzfFqEII8
- TvudzoiDLqZ9pfs8SdE7TbgO0i8fFMI6FLaah864XdY+ZzRRdsnUc2528b+q1fR2yYI+
- NX+g==
-X-Gm-Message-State: AB4q+uE5OGA5mLac1etfBZ0fTyXR3Zld2H/RFJPKaO0ltYhjq2dotAga
- FfKma0E+bbXcwHo61um5+5aIEwdHjzsi9WxztA8Ysg2tZPsIDL6FnddX0PzI96bTWEw=
-X-Gm-Gg: AZFdTZc7b8IZF4jGxqqzRYdS5fjGvGoE8m4haBTINWnioA7Y93HgAAz0kXrtv6AQgvN
- CrpIXrGZLsHSX/uu+qJ0vEG8YWxKKQQTn5azZ5/JFU84Uf/qUGbk3wgmiaihYExfgS0CCsH+urM
- 9MewbkXJ/WrsGvfwcVZxqko+4Ih10tgxjM3/KhyQZjesdXMc//YVpeGYdGTMciNqKgOtk3xFNrF
- 0rHTImOxWPiLO4xbDNx6bosguJj9T4mjOCElhdvtB5U+OfX17oOUFgn53G+0upgECIKBfK+lyo8
- DO8Bcb3PWSiZtEs/FJ59Kn6+hJe1xUWaTXL0MEfbMb4PZf8vte4R/dNN0yWlTRcysDjor54xy26
- c+dTFdBtt49d41+a5OgSZkFdyKviUMEye1RR08zYpQRrud+fvjj7B1odrsdG/knDES/wnk1oHeX
- aZUQOkq6c9i/h8zNbkhTjAvAPYsSJuJV/9LiVTymxJt18odergDQErYO2oHc1xPBNhFPYJNiRRc
- XkoxQRs7LERP0HZSQIHT/Rue2NS2dpSsbYc4s6ksJCQ+v8FkpadksyQV/EGLwPvSKgdG4SoRYqx
- qaY6GtZ417179C3f00SWM4e6qM65nZA7vRLJnK2J0LrzV0IYzhyc+oSXyq6R77cV6D5gg8Jvg/L
- JXIvkL6Ua
-X-Received: by 2002:a17:902:f708:b0:2f0:7e65:bf0b with SMTP id
- d9443c01a7336-2f7722fe812mr217781215ad.24.1798613388754; 
- Tue, 29 Dec 2026 22:49:48 -0800 (PST)
+ bh=5gPNudGX0ISz/2c/OpMpkb+66ZeHeySaR1PWj6rwJto=;
+ b=2uDspVjAneu7iFSS3VyOU5JdyCboVloWj56pXJbqZ5yXB1GSyAtk4adzuO7k1RQ0x9
+ OWSCjQLoSYkMZgSjcXtao24aXgkWquT9Au/WjIorHtT+6w4JnD+UX8LPbJs9T7Low4hO
+ bFkSDMk9l9vGzryRnOaSfgHuSEb844XdaZtI5xFTsKCpK8Mji2mGQY0HRAXdqD4xkTuC
+ 6ubjIMADYqXXn31IvUtAupkxzgLxmTrpgjC7FV4Zx+w6C9bhz1bPLkCX5mFFOH3zKy5i
+ WF6ZKlTPNIlgT3SUAcIcCSsvWWOTMEN8RY1I17KYAqNBzcLNeGDL6xMMCJges1Q+W1sA
+ nnkA==
+X-Gm-Message-State: AB4q+uFOeyeQ0MT93zXCay8xJGc7yIyk7/UlWhAG0tCYSMJUCYk0e+z5
+ M4JOFN8Vn6SyE0xYeylDWDyS7O94nV/cgMUmGr46sisoUOhq5/FeJbrHBn6wQocczdk=
+X-Gm-Gg: AZFdTZes1ImHzMZcqbCPKI3VwXSRPP+qMHJicoHSf9V51pUWTxWKDMAFHYrt+VXd4+R
+ tck3PUJDtnu7952htsvGb6uOSIEDIMRLdN9YhBrSvt601qv+gx+C5Fou+et0uZzHYz5Wi3cfreg
+ JjIk8pa7S3ynMRpVMSSJs+s9JexILDyo2A9uNCEGQwos5Z7z0XDMTrc3xeopQJ0MrI73bwdjLv+
+ qBLMylJysmckHtIA69US+WQgOwzXP6I3aZmvJjZBd16TTR2UtKw1/jXoMPptK3JdE13zo5qx3Iv
+ zFFqQdZ19N8i1Q2kLF1GHkLC8BZEjTwGaa6y3ZmI+Mdajpjw6DzLtdVz05d1OATGOkGix4uNTo0
+ 3quridEd87L52+jNYRgMPMtxGm3N+D1i1Ll206i9i2qFkQ35F7fUofQ7aAO9IdKumF0+3CouAyy
+ Pug5iUbsXGbrU/mCww/9lpoEd4EarL7TNFr+bIH2k0gKWcZb/6XRGbPtrNrHNucnPJNMm/13znl
+ xymGp9V4WoXHR8GihwPCDbIm39t+M6hYxgJhAlZz/WF/L18NUqziby8fhgSBBc2s7/H2fCueQFh
+ ah2tbFxzNVI1VJbku990L4klTu3/hTIJn19UbL7sCULkujSP9xpkkqi29yiQEHXCDdyshi8NE0X
+ NEl7L6xO2
+X-Received: by 2002:a17:902:ce81:b0:2f0:2250:7abd with SMTP id
+ d9443c01a7336-2f77228eb5cmr217498165ad.10.1798613437964; 
+ Tue, 29 Dec 2026 22:50:37 -0800 (PST)
 Received: from omarchy ([183.82.109.90]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f7c58b880fsm103366795ad.15.2026.12.29.22.49.45
+ d9443c01a7336-2f7c58b880fsm103366795ad.15.2026.12.29.22.50.34
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 22:49:48 -0800 (PST)
+ Tue, 29 Dec 2026 22:50:37 -0800 (PST)
 From: Vemasani Karthikeya Naidu <equinoxisadev@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: deller@gmx.de, mr_lalley@yahoo.com, pbonzini@redhat.com, fam@euphon.net,
  farosas@suse.de, lvivier@redhat.com, pierrick.bouvier@oss.qualcomm.com,
  Vemasani Karthikeya Naidu <equinoxisadev@gmail.com>
-Subject: [PATCH 04/17] hw/scsi/scsi-tape: implement fixed-block READ(6) and
- record joining
-Date: Wed, 30 Dec 2026 12:17:41 +0530
-Message-ID: <264914269eda4b20e2cee042b32bbc2cfa9a3084.1798611984.git.equinoxisadev@gmail.com>
+Subject: [PATCH 17/17] tests/qtest/virtio-scsi: add scsi-tape EOM and I/O
+ error tests
+Date: Wed, 30 Dec 2026 12:17:54 +0530
+Message-ID: <88e675e133f9087f3c42b3d80b5c0e96bf678056.1798611984.git.equinoxisadev@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1798611984.git.equinoxisadev@gmail.com>
 References: <cover.1798611984.git.equinoxisadev@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62c;
- envelope-from=equinoxisadev@gmail.com; helo=mail-pl1-x62c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::633;
+ envelope-from=equinoxisadev@gmail.com; helo=mail-pl1-x633.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -108,288 +108,280 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Craig Lalley <mr_lalley@yahoo.com>
+Add three virtio-scsi qtests (tape-eom-io-error, tape-write-io-error,
+and tape-volume-overflow) using blkdebug write error injection and
+capacity-mb=1 to verify IO_ERROR vs VOLUME_OVERFLOW handling.
 
-Add fixed-mode READ(6) support with a 16 MiB total transfer limit,
-2 MiB per-record length validation, deferred CHECK CONDITION reporting
-on mid-transfer filemarks/EOD/ILI/errors, and the join-records property
-for cutting fixed blocks across record boundaries.
-
-Synchronize intra-record reads to a record boundary before starting a
-variable-mode READ(6).
-
-Signed-off-by: Craig Lalley <mr_lalley@yahoo.com>
-AI-used-for: code
 Signed-off-by: Vemasani Karthikeya Naidu <equinoxisadev@gmail.com>
+AI-used-for: tests
 Reviewed-by: Helge Deller <deller@gmx.de>
 ---
- hw/scsi/scsi-tape.c | 178 +++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 177 insertions(+), 1 deletion(-)
+ tests/qtest/virtio-scsi-test.c | 238 +++++++++++++++++++++++++++++++++
+ 1 file changed, 238 insertions(+)
 
-diff --git a/hw/scsi/scsi-tape.c b/hw/scsi/scsi-tape.c
-index 223a8fa1ad..25b33e76cd 100644
---- a/hw/scsi/scsi-tape.c
-+++ b/hw/scsi/scsi-tape.c
-@@ -43,6 +43,8 @@ OBJECT_DECLARE_SIMPLE_TYPE(SCSITapeState, SCSI_TAPE)
- #define SCSI_TAPE_MIN_BUFLEN            256
- /* Largest record advertised by READ BLOCK LIMITS and variable transfers. */
- #define SCSI_TAPE_MAX_BLOCK_LEN         (2 * MiB)
-+/* Largest total transfer accepted for a fixed-mode READ(6)/WRITE(6). */
-+#define SCSI_TAPE_MAX_FIXED_XFER        (16 * MiB)
- /* Largest transfer accepted for non-media commands. */
- #define SCSI_TAPE_MAX_OTHER_XFER        (64 * KiB)
+diff --git a/tests/qtest/virtio-scsi-test.c b/tests/qtest/virtio-scsi-test.c
+index 55feb9e222..be8b3b0141 100644
+--- a/tests/qtest/virtio-scsi-test.c
++++ b/tests/qtest/virtio-scsi-test.c
+@@ -775,6 +775,185 @@ static void test_tape_early_warning(void *obj, void *data,
+     tape_finish(vs);
+ }
  
-@@ -70,10 +72,20 @@ struct SCSITapeState {
-     /* Byte offset in the image of the next record header; 0 is BOP. */
-     uint64_t pos;
- 
++/*
++ * Inject write errors at sector boundaries (512, 1024, 1536) so the
++ * data/marker writes succeed and only the trailing end-of-medium marker
++ * write in scsi_tape_mark_end() fails.  Each command must report
++ * ABORTED COMMAND (IO_ERROR) rather than GOOD.
++ */
++static void test_tape_eom_io_error(void *obj, void *data,
++                                   QGuestAllocator *t_alloc)
++{
++    QVirtioSCSI *scsi = obj;
++    QVirtioSCSIQueues *vs;
++    struct virtio_scsi_cmd_resp resp;
++    const uint8_t write_504[VIRTIO_SCSI_CDB_SIZE] = { WRITE_6, 0, 0, 1, 0xf8 };
++    const uint8_t write_500[VIRTIO_SCSI_CDB_SIZE] = { WRITE_6, 0, 0, 1, 0xf4 };
++    const uint8_t wfm_1[VIRTIO_SCSI_CDB_SIZE] = { WRITE_FILEMARKS, 0, 0, 0, 1 };
++    const uint8_t erase_short[VIRTIO_SCSI_CDB_SIZE] = { ERASE, 0 };
++    const uint8_t erase_long[VIRTIO_SCSI_CDB_SIZE] = { ERASE, 1 };
++    uint8_t buf[504];
++
++    memset(buf, 0x55, sizeof(buf));
++
++    alloc = t_alloc;
++    vs = qvirtio_scsi_init_queues(scsi->vdev);
++    tape_start(vs);
++
 +    /*
-+     * Bytes of the record at @pos already returned by fixed-mode READ(6).
-+     * With "join-records", fixed-mode blocks need not line up with
-+     * records, so a read may stop in the middle of a record; 0 means "on
-+     * a record boundary".
++     * WRITE(6) of 504 bytes occupies [0, 512); the EOM marker at 512
++     * hits blkdebug's sector 1 error rule (once=on).
 +     */
-+    uint32_t rec_consumed;
++    tape_cmd(vs, write_504, NULL, 0, buf, 504, &resp);
++    tape_assert_sense(&resp, ABORTED_COMMAND, 0x00, 0x06);
 +
-     /* Block length used for fixed-mode transfers ("block-size"). */
-     uint32_t block_size;
-     /* Report EOM at every end of data ("eom-at-eod"). */
-     bool eom_at_eod;
-+    /* Fixed-mode reads cut blocks across records ("join-records"). */
-+    bool join_records;
- 
-     /* Exact host-file byte length for raw and qcow2-over-file backends. */
-     bool has_exact_len;
-@@ -213,6 +225,25 @@ static void scsi_tape_skip_gap(SCSITapeState *s)
-     s->pos += 4;
- }
- 
++    /*
++     * Advance to offset 1020 with a 500-byte record (512 + 508 = 1020,
++     * EOM at [1020, 1024) succeeds), then WRITE FILEMARKS puts the
++     * filemark at [1020, 1024) and its EOM at 1024 (sector 2, once=on).
++     */
++    g_assert_cmphex(tape_cmd(vs, write_500, NULL, 0, buf, 500, &resp),
++                    ==, GOOD);
++    tape_cmd(vs, wfm_1, NULL, 0, NULL, 0, &resp);
++    tape_assert_sense(&resp, ABORTED_COMMAND, 0x00, 0x06);
++
++    /*
++     * Advance to offset 1532 with a 500-byte record (1024 + 508 = 1532,
++     * EOM at [1532, 1536) succeeds), then short ERASE puts the gap at
++     * [1532, 1536) and its EOM at 1536 (sector 3, once=off).
++     */
++    g_assert_cmphex(tape_cmd(vs, write_500, NULL, 0, buf, 500, &resp),
++                    ==, GOOD);
++    tape_cmd(vs, erase_short, NULL, 0, NULL, 0, &resp);
++    tape_assert_sense(&resp, ABORTED_COMMAND, 0x00, 0x06);
++
++    /*
++     * Long ERASE at offset 1536 truncates cleanly, then its EOM write
++     * at 1536 hits the persistent sector 3 rule again.
++     */
++    tape_cmd(vs, erase_long, NULL, 0, NULL, 0, &resp);
++    tape_assert_sense(&resp, ABORTED_COMMAND, 0x00, 0x06);
++
++    tape_finish(vs);
++}
++
 +/*
-+ * Commands that count whole records (SPACE, variable-mode READ) cannot
-+ * start in the middle of a record.  If a fixed-mode READ with
-+ * "join-records" stopped inside one, the part already returned counts
-+ * as read and the record is passed.
++ * Inject write errors inside scsi_tape_write_record() and
++ * scsi_tape_write_marker(): host I/O failures must report ABORTED COMMAND
++ * (IO_ERROR), not VOLUME_OVERFLOW.
 + */
-+static void scsi_tape_sync_to_record_boundary(SCSITapeState *s)
++static void test_tape_write_io_error(void *obj, void *data,
++                                     QGuestAllocator *t_alloc)
 +{
-+    uint32_t len = 0;
++    QVirtioSCSI *scsi = obj;
++    QVirtioSCSIQueues *vs;
++    struct virtio_scsi_cmd_resp resp;
++    const uint8_t select_6[VIRTIO_SCSI_CDB_SIZE] = { MODE_SELECT, 0x10,
++                                                     0, 0, 12 };
++    uint8_t select_256[12] = { 0, 0, 0x10, 8, 0, 0, 0, 0, 0, 0, 1, 0 };
++    const uint8_t write_100[VIRTIO_SCSI_CDB_SIZE] = { WRITE_6, 0, 0, 0, 100 };
++    const uint8_t write_2blk[VIRTIO_SCSI_CDB_SIZE] = { WRITE_6, 1, 0, 0, 2 };
++    const uint8_t write_748[VIRTIO_SCSI_CDB_SIZE] = { WRITE_6, 0, 0,
++                                                      0x02, 0xec };
++    const uint8_t wfm_2[VIRTIO_SCSI_CDB_SIZE] = { WRITE_FILEMARKS, 0, 0, 0, 2 };
++    const uint8_t erase_short[VIRTIO_SCSI_CDB_SIZE] = { ERASE, 0 };
++    uint8_t buf[748];
++    bool bop;
 +
-+    if (s->rec_consumed == 0) {
-+        return;
-+    }
-+    s->rec_consumed = 0;
-+    if (scsi_tape_peek_record(s, &len) == TAP_REC_DATA) {
-+        scsi_tape_skip_data(s, len);
-+    }
++    memset(buf, 0xaa, sizeof(buf));
++
++    alloc = t_alloc;
++    vs = qvirtio_scsi_init_queues(scsi->vdev);
++    tape_start(vs);
++
++    /*
++     * Variable WRITE(6) at pos 0 hits blkdebug sector 0 (once=on) on the
++     * record header write; position must remain at BOP.
++     */
++    tape_cmd(vs, write_100, NULL, 0, buf, 100, &resp);
++    tape_assert_sense(&resp, ABORTED_COMMAND, 0x00, 0x06);
++    g_assert_cmpuint(tape_read_position(vs, &bop), ==, 0);
++    g_assert(bop);
++
++    /*
++     * Fixed WRITE(6) of two 256-byte blocks: block 0 writes [0, 264)
++     * cleanly, block 1 crosses offset 512 (sector 1, once=on) and fails
++     * with IO_ERROR rather than VOLUME_OVERFLOW.
++     */
++    g_assert_cmphex(tape_cmd(vs, select_6, NULL, 0, select_256,
++                             sizeof(select_256), &resp), ==, GOOD);
++    tape_cmd(vs, write_2blk, NULL, 0, buf, 512, &resp);
++    tape_assert_sense(&resp, ABORTED_COMMAND, 0x00, 0x06);
++    g_assert_cmpuint(tape_read_position(vs, &bop), ==, 1);
++
++    /*
++     * Advance from offset 264 to 1020 with a 748-byte record (756 bytes
++     * on medium, EOM at [1020, 1024)), then WRITE FILEMARKS count=2 writes
++     * the first filemark at [1020, 1024) and fails the second at 1024
++     * (sector 2, once=off).
++     */
++    g_assert_cmphex(tape_cmd(vs, write_748, NULL, 0, buf, 748, &resp),
++                    ==, GOOD);
++    tape_cmd(vs, wfm_2, NULL, 0, NULL, 0, &resp);
++    tape_assert_sense(&resp, ABORTED_COMMAND, 0x00, 0x06);
++    g_assert_cmpuint(tape_read_position(vs, &bop), ==, 3);
++
++    /* Short ERASE at offset 1024 hits persistent sector 2 on the gap write. */
++    tape_cmd(vs, erase_short, NULL, 0, NULL, 0, &resp);
++    tape_assert_sense(&resp, ABORTED_COMMAND, 0x00, 0x06);
++
++    tape_finish(vs);
 +}
 +
- /* Sense data */
- 
- static const SCSISense scsi_tape_sense_filemark = {
-@@ -265,8 +296,133 @@ static void scsi_tape_defer_check_condition_info(SCSITapeReq *r,
-     r->deferred_check = true;
- }
- 
-+static void scsi_tape_defer_check_condition(SCSITapeReq *r, SCSISense sense)
-+{
-+    scsi_req_build_sense(&r->req, sense);
-+    r->deferred_check = true;
-+}
-+
- /* Commands */
- 
 +/*
-+ * Fixed-mode READ(6): @want bytes is the requested number of blocks times
-+ * the block length.  Each record is one block.  A record of any other
-+ * length is an incorrect-length block (SCSI-2 10.2.4): the read stops
-+ * after it with ILI, none of its data is returned, and INFORMATION
-+ * counts the blocks not read, that one included.
-+ *
-+ * With "join-records" the blocks are instead cut from the record stream
-+ * irrespective of record boundaries, so one record may feed several
-+ * blocks (and several commands) and one block may span several records.
++ * Exceeding capacity-mb=1 must still report VOLUME_OVERFLOW + EOM with
++ * the unwritten residue for WRITE(6), WRITE FILEMARKS, and short ERASE.
 + */
-+static int scsi_tape_read6_fixed(SCSITapeReq *r, uint32_t want)
++static void test_tape_volume_overflow(void *obj, void *data,
++                                      QGuestAllocator *t_alloc)
 +{
-+    SCSITapeState *s = SCSI_TAPE(r->req.dev);
-+    uint32_t blocks_req = want / s->block_size;
-+    uint32_t got = 0;
-+    bool stopped = false;
-+    bool has_info = true;
-+    SCSISense sense = SENSE_CODE(NO_SENSE);
-+    uint8_t bits = 0;
++    QVirtioSCSI *scsi = obj;
++    QVirtioSCSIQueues *vs;
++    struct virtio_scsi_cmd_resp resp;
++    const uint8_t write_512k[VIRTIO_SCSI_CDB_SIZE] = { WRITE_6, 0,
++                                                       0x08, 0x00, 0x00 };
++    const uint8_t write_fill[VIRTIO_SCSI_CDB_SIZE] = { WRITE_6, 0,
++                                                       0x07, 0xff, 0xe8 };
++    const uint8_t wfm_2[VIRTIO_SCSI_CDB_SIZE] = { WRITE_FILEMARKS, 0, 0, 0, 2 };
++    const uint8_t erase_short[VIRTIO_SCSI_CDB_SIZE] = { ERASE, 0 };
++    g_autofree uint8_t *big = g_malloc0(524288);
 +
-+    while (got < want && !stopped) {
-+        uint32_t len = 0;
-+        uint32_t avail, n;
++    alloc = t_alloc;
++    vs = qvirtio_scsi_init_queues(scsi->vdev);
++    tape_start(vs);
 +
-+        switch (scsi_tape_peek_record(s, &len)) {
-+        case TAP_REC_DATA:
-+            if (len > SCSI_TAPE_MAX_BLOCK_LEN) {
-+                sense = SENSE_CODE(READ_ERROR);
-+                has_info = false;
-+                stopped = true;
-+                break;
-+            }
-+            if (!s->join_records && len != s->block_size) {
-+                scsi_tape_skip_data(s, len);
-+                bits = SENSE_ILI;
-+                stopped = true;
-+                break;
-+            }
-+            if (s->rec_consumed >= len) {
-+                /* Fully consumed (or empty) record: move on. */
-+                scsi_tape_skip_data(s, len);
-+                s->rec_consumed = 0;
-+                break;
-+            }
-+            avail = len - s->rec_consumed;
-+            n = MIN(avail, want - got);
-+            if (blk_pread(s->qdev.conf.blk, s->pos + 4 + s->rec_consumed,
-+                          n, r->buf + got, 0) < 0) {
-+                sense = SENSE_CODE(IO_ERROR);
-+                has_info = false;
-+                stopped = true;
-+                break;
-+            }
-+            got += n;
-+            if (n == avail) {
-+                scsi_tape_skip_data(s, len);
-+                s->rec_consumed = 0;
-+            } else {
-+                s->rec_consumed += n;
-+            }
-+            break;
-+        case TAP_REC_ERASE_GAP:
-+            scsi_tape_skip_gap(s);
-+            break;
-+        case TAP_REC_FILEMARK:
-+            /* Stop after the filemark; the records behind it stay. */
-+            scsi_tape_skip_filemark(s);
-+            sense = scsi_tape_sense_filemark;
-+            bits = SENSE_FILEMARK;
-+            stopped = true;
-+            break;
-+        case TAP_REC_END_MEDIUM:
-+            sense = scsi_tape_sense_eod;
-+            bits = scsi_tape_eod_bits(s);
-+            stopped = true;
-+            break;
-+        case TAP_REC_IOERR:
-+            sense = SENSE_CODE(IO_ERROR);
-+            has_info = false;
-+            stopped = true;
-+            break;
-+        }
-+    }
++    /* 512 KiB record (524296 bytes on medium): fits, triggers early warning. */
++    tape_cmd(vs, write_512k, NULL, 0, big, 524288, &resp);
++    tape_assert_sense(&resp, 0x40 | NO_SENSE, 0x00, 0x02);
++    g_assert_cmpuint(tape_sense_info(&resp), ==, 0);
 +
-+    r->buflen = got;
-+    if (stopped) {
-+        /*
-+         * INFORMATION is the number of blocks not read.  An
-+         * incorrect-length record, or with "join-records" a trailing
-+         * partial block, is not counted as read and is flagged with ILI.
-+         */
-+        uint32_t information = blocks_req - got / s->block_size;
-+        bool ili = (bits & SENSE_ILI) || (got % s->block_size) != 0;
++    /* A second 512 KiB record exceeds 1 MiB: VOLUME_OVERFLOW, residue 512K. */
++    tape_cmd(vs, write_512k, NULL, 0, big, 524288, &resp);
++    tape_assert_sense(&resp, 0x40 | VOLUME_OVERFLOW, 0x00, 0x02);
++    g_assert_cmpuint(tape_sense_info(&resp), ==, 524288);
 +
-+        trace_scsi_tape_read6(s->qdev.id, r->req.lun, r->req.tag, 1, 0,
-+                              want, got, ili, information);
-+        if (got == 0) {
-+            if (has_info) {
-+                scsi_tape_check_condition_info(r, sense, bits, information);
-+            } else {
-+                scsi_tape_check_condition(r, sense);
-+            }
-+            return 0;
-+        }
-+        if (!has_info) {
-+            scsi_tape_defer_check_condition(r, sense);
-+        } else {
-+            scsi_tape_defer_check_condition_info(r, sense,
-+                                                 bits | (ili ? SENSE_ILI : 0),
-+                                                 information);
-+        }
-+        return got;
-+    }
-+    trace_scsi_tape_read6(s->qdev.id, r->req.lun, r->req.tag, 1, 0,
-+                          want, got, 0, 0);
-+    return got;
++    /* Fill up to 1048568 bytes (8 bytes left: room for 1 marker + EOM). */
++    tape_cmd(vs, write_fill, NULL, 0, big, 524264, &resp);
++    tape_assert_sense(&resp, 0x40 | NO_SENSE, 0x00, 0x02);
++
++    /* WRITE FILEMARKS count=2 writes 1 filemark and overflows (residue 1). */
++    tape_cmd(vs, wfm_2, NULL, 0, NULL, 0, &resp);
++    tape_assert_sense(&resp, 0x40 | VOLUME_OVERFLOW, 0x00, 0x02);
++    g_assert_cmpuint(tape_sense_info(&resp), ==, 1);
++
++    /* Short ERASE has no room left (only 4 bytes for EOM): VOLUME_OVERFLOW. */
++    tape_cmd(vs, erase_short, NULL, 0, NULL, 0, &resp);
++    tape_assert_sense(&resp, 0x40 | VOLUME_OVERFLOW, 0x00, 0x02);
++    g_assert_cmpuint(tape_sense_info(&resp), ==, 0);
++
++    tape_finish(vs);
 +}
 +
- /* Variable-mode READ(6): one record per command. */
- static int scsi_tape_read6_variable(SCSITapeReq *r, uint32_t xfer, bool sili)
+ static void tape_setup(GString *cmd_line, const char *options)
  {
-@@ -277,6 +433,8 @@ static int scsi_tape_read6_variable(SCSITapeReq *r, uint32_t xfer, bool sili)
-     bool over, under, ili = false;
-     int32_t information = 0;
- 
-+    scsi_tape_sync_to_record_boundary(s);
-+
-     /* Erase gaps are neither data blocks nor tape marks (SCSI-2 10.1.4). */
-     while ((kind = scsi_tape_peek_record(s, &len)) == TAP_REC_ERASE_GAP) {
-         scsi_tape_skip_gap(s);
-@@ -339,13 +497,23 @@ static int scsi_tape_read6_variable(SCSITapeReq *r, uint32_t xfer, bool sili)
-     return n;
+     int fd;
+@@ -807,6 +986,57 @@ static void *virtio_scsi_setup_tape_capacity(GString *cmd_line, void *arg)
+     return arg;
  }
  
-+/*
-+ * A fixed-block transfer of one or more blocks while no block length is
-+ * set (variable-block mode) has no defined size.
-+ */
-+static bool scsi_tape_fixed_without_length(SCSITapeState *s, uint8_t *cdb)
++static void *virtio_scsi_setup_tape_eom_io_error(GString *cmd_line, void *arg)
 +{
-+    return s->block_size == 0 && (ldl_be_p(&cdb[1]) & 0xffffff) != 0;
++    int fd;
++
++    fd = g_file_open_tmp("qtest-tape.XXXXXX", &tape_path, NULL);
++    g_assert(fd >= 0);
++    close(fd);
++    g_string_append_printf(
++        cmd_line,
++        " -blockdev driver=file,filename=%s,node-name=tape-file"
++        " -blockdev driver=blkdebug,image=tape-file,node-name=tape-dbg"
++        ",inject-error.0.event=none,inject-error.0.iotype=write"
++        ",inject-error.0.errno=5,inject-error.0.sector=1"
++        ",inject-error.0.once=on"
++        ",inject-error.1.event=none,inject-error.1.iotype=write"
++        ",inject-error.1.errno=5,inject-error.1.sector=2"
++        ",inject-error.1.once=on"
++        ",inject-error.2.event=none,inject-error.2.iotype=write"
++        ",inject-error.2.errno=5,inject-error.2.sector=3"
++        ",inject-error.2.once=off"
++        " -device scsi-tape,drive=tape-dbg,lun=0,scsi-id=1",
++        tape_path);
++    return arg;
 +}
 +
- static int scsi_tape_read6(SCSITapeReq *r, uint8_t *cdb)
++static void *virtio_scsi_setup_tape_write_io_error(GString *cmd_line,
++                                                   void *arg)
++{
++    int fd;
++
++    fd = g_file_open_tmp("qtest-tape.XXXXXX", &tape_path, NULL);
++    g_assert(fd >= 0);
++    close(fd);
++    g_string_append_printf(
++        cmd_line,
++        " -blockdev driver=file,filename=%s,node-name=tape-file"
++        " -blockdev driver=blkdebug,image=tape-file,node-name=tape-dbg"
++        ",inject-error.0.event=none,inject-error.0.iotype=write"
++        ",inject-error.0.errno=5,inject-error.0.sector=0"
++        ",inject-error.0.once=on"
++        ",inject-error.1.event=none,inject-error.1.iotype=write"
++        ",inject-error.1.errno=5,inject-error.1.sector=1"
++        ",inject-error.1.once=on"
++        ",inject-error.2.event=none,inject-error.2.iotype=write"
++        ",inject-error.2.errno=5,inject-error.2.sector=2"
++        ",inject-error.2.once=off"
++        " -device scsi-tape,drive=tape-dbg,lun=0,scsi-id=1",
++        tape_path);
++    return arg;
++}
++
+ static void *virtio_scsi_hotplug_setup(GString *cmd_line, void *arg)
  {
-+    SCSITapeState *s = SCSI_TAPE(r->req.dev);
-     bool fixed = cdb[1] & 0x01;
-     bool sili = cdb[1] & 0x02;
-     uint32_t xfer = r->req.cmd.xfer;
- 
--    if (fixed) {
-+    if (fixed && (sili || scsi_tape_fixed_without_length(s, cdb))) {
-         scsi_tape_check_condition(r, SENSE_CODE(INVALID_FIELD));
-         return 0;
+     g_string_append(cmd_line,
+@@ -899,6 +1129,14 @@ static void register_virtio_scsi_test(void)
+         opts.before = virtio_scsi_setup_tape_capacity;
+         qos_add_test("tape-early-warning", "virtio-scsi",
+                      test_tape_early_warning, &opts);
++        qos_add_test("tape-volume-overflow", "virtio-scsi",
++                     test_tape_volume_overflow, &opts);
++        opts.before = virtio_scsi_setup_tape_eom_io_error;
++        qos_add_test("tape-eom-io-error", "virtio-scsi",
++                     test_tape_eom_io_error, &opts);
++        opts.before = virtio_scsi_setup_tape_write_io_error;
++        qos_add_test("tape-write-io-error", "virtio-scsi",
++                     test_tape_write_io_error, &opts);
      }
-@@ -353,6 +521,9 @@ static int scsi_tape_read6(SCSITapeReq *r, uint8_t *cdb)
-         /* Not an error; nothing is transferred and the tape does not move */
-         return 0;
-     }
-+    if (fixed) {
-+        return scsi_tape_read6_fixed(r, xfer);
-+    }
-     return scsi_tape_read6_variable(r, xfer, sili);
- }
  
-@@ -405,6 +576,9 @@ static bool scsi_tape_xfer_refused(const SCSIRequest *req, const uint8_t *buf)
- {
-     switch (buf[0]) {
-     case READ_6:
-+        if (buf[1] & 0x01) {
-+            return req->cmd.xfer > SCSI_TAPE_MAX_FIXED_XFER;
-+        }
-         return req->cmd.xfer > SCSI_TAPE_MAX_BLOCK_LEN;
-     default:
-         return req->cmd.xfer > SCSI_TAPE_MAX_OTHER_XFER;
-@@ -558,6 +732,7 @@ static void scsi_tape_realize(SCSIDevice *dev, Error **errp)
-     s->qdev.type = TYPE_TAPE;
-     s->qdev.blocksize = s->block_size;
-     s->pos = 0;
-+    s->rec_consumed = 0;
-     s->loaded = blk_is_inserted(s->qdev.conf.blk);
-     if (s->loaded) {
-         scsi_tape_refresh_exact_length(s);
-@@ -572,6 +747,7 @@ static const Property scsi_tape_properties[] = {
-     DEFINE_PROP_STRING("product", SCSITapeState, product),
-     DEFINE_PROP_STRING("ver", SCSITapeState, ver),
-     DEFINE_PROP_BOOL("eom-at-eod", SCSITapeState, eom_at_eod, false),
-+    DEFINE_PROP_BOOL("join-records", SCSITapeState, join_records, false),
- };
- 
- static void scsi_tape_class_init(ObjectClass *klass, const void *data)
+     opts.before = virtio_scsi_setup_iothread;
 -- 
 2.56.1
 
