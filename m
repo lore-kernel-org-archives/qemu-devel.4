@@ -1,75 +1,58 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC155606A31F
-	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 15:39:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D223606A31F
+	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 15:44:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=eik.bme.hu header.i=@eik.bme.hu header.a=rsa-sha256 header.s=eik.bme.hu header.b=dTx8cd0q
+	dkim=pass (4096-bit key) header.d=crudebyte.com header.i=@crudebyte.com header.a=rsa-sha256 header.s=kylie header.b=Cg5DAxMm
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xivlL-00043V-Dq; Wed, 30 Dec 2026 10:38:51 -0500
+	id 1xivqT-0004zQ-DG; Wed, 30 Dec 2026 10:44:09 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <balaton@eik.bme.hu>)
- id 1xivlD-00042Q-P8
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 10:38:47 -0500
-Received: from zero.eik.bme.hu ([152.66.115.2])
+ (Exim 4.90_1) (envelope-from <qemu_oss@crudebyte.com>)
+ id 1xivqR-0004z7-C2; Wed, 30 Dec 2026 10:44:07 -0500
+Received: from kylie.crudebyte.com ([5.189.157.229])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <balaton@eik.bme.hu>)
- id 1xivl9-00066Y-W3
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 10:38:43 -0500
-Received: from localhost (localhost [127.0.0.1])
- by zero.eik.bme.hu (Postfix) with ESMTP id 53D8B60C099;
- Wed, 30 Dec 2026 16:38:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=eik.bme.hu;
- s=eik.bme.hu; t=1798645115;
- bh=RRx9RNEFJFtmP8bVUpit94kTX6Na4lDwHuXm74as0M4=;
- h=Date:From:To:cc:Subject:In-Reply-To:References;
- b=dTx8cd0qw2aGRNUqe81k+q/9/BtIRKmx+mwNPHLcOgJZ1OsyrPlnf+JqHr9XpoH/c
- 0+n3ieSvTjoxufIdKxkM2rs5NJ0VeQ7Op3u8p35sxtDsJQIlAbWc2USA60z0X68+05
- YF5ZhrtI+A+b2iWKjzqE/SNvvZWVzG0KrX+iKM8DgQpcn2Q3Pm2UTlIfIjVtDlyyVK
- 6FYO6+7G12doDWgz+mnImvBohkPrurx8W/onRzO6WpKrxTPdGtB616YDkXhDrW2XBG
- P/xAHJrb2YIYw+HhbDan0lwTn/WVoXSLaG/55ZsdcE4G2pqLQKNTihaO2Rf+FQbltP
- sdcragW66eX+A==
-X-Virus-Scanned: amavis at eik.bme.hu
-Received: from zero.eik.bme.hu ([127.0.0.1])
- by localhost (zero.eik.bme.hu [127.0.0.1]) (amavis, port 10028) with ESMTP
- id zsPhIAh5UplN; Wed, 30 Dec 2026 16:38:32 +0100 (CET)
-Received: by zero.eik.bme.hu (Postfix, from userid 432)
- id CE23B60C098; Wed, 30 Dec 2026 16:38:32 +0100 (CET)
-Received: from localhost (localhost [127.0.0.1])
- by zero.eik.bme.hu (Postfix) with ESMTP id CBAA7139B4A;
- Wed, 30 Dec 2026 16:38:32 +0100 (CET)
-Date: Wed, 30 Dec 2026 16:38:32 +0100 (CET)
-From: BALATON Zoltan <balaton@eik.bme.hu>
-To: Helge Deller <deller@kernel.org>
-cc: qemu-devel@nongnu.org, Fabiano Rosas <farosas@suse.de>, 
- Alexander Bulekov <alxndr@bu.edu>, Stefan Hajnoczi <stefanha@redhat.com>, 
- Fam Zheng <fam@euphon.net>, Paolo Bonzini <pbonzini@redhat.com>, 
- Darren Kenny <darren.kenny@oracle.com>, 
- Laurent Vivier <lvivier@redhat.com>, Craig Lalley <mr_lalley@yahoo.com>, 
- Jens von Bulow <jens@tnt.co.za>, 
- =?ISO-8859-15?Q?Philippe_Mathieu-Daud=E9?= <philmd@oss.qualcomm.com>, 
- =?ISO-8859-15?Q?Philippe_Mathieu-Daud=E9?= <philmd@mailo.com>, 
- Helge Deller <deller@gmx.de>
-Subject: Re: [PULL 1/7] hw/scsi/lsi53c895a: Factor out
- lsi_reset_operating_registers()
-In-Reply-To: <20261229203750.48144-2-deller@kernel.org>
-Message-ID: <68aa9bf5-51b2-d88a-13cf-f8e50a0f508b@eik.bme.hu>
-References: <20261229203750.48144-1-deller@kernel.org>
- <20261229203750.48144-2-deller@kernel.org>
+ (Exim 4.90_1) (envelope-from <qemu_oss@crudebyte.com>)
+ id 1xivqP-0004az-Mq; Wed, 30 Dec 2026 10:44:07 -0500
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ d=crudebyte.com; s=kylie; h=Content-Type:Content-Transfer-Encoding:
+ MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+ Content-ID:Content-Description;
+ bh=Yxkf2QFGxW+PEkj4CVsxEkQN6hhR610lUzrjctkdk3E=; b=Cg5DAxMmzbTKE+dN+dHfKz6FJg
+ hghnAwq7TATN49bR4AiKSN+cXdjNQj48mp1otJihS3Rsigi4WEtLbrI0djFywBEbnRmfrP92CzzJW
+ i86q/gRX5x5mEYdWGf8oB7EIf0Z8PlxY9NpyeCk4YUgtNc+QRia12uPbwuUjG1+AYKC/9enxhGePy
+ 0AMTIaqzPi3vsb3RY/P/NezpbE56P/uGac6MgoRUuu/tk5+cmoLNf5rSuCe7xSJYab3ArVgJJF2ub
+ DC6CCOynLQpW355TAQWIZUREydL6bNfRmrr4RY8bhxCzAbpxpcWM5gffgBdcKfeuNzy5RijWEvPUt
+ hzRHuixWyAsWaKOTbEXPMDfKnelsvcyiVw6qgyoVEDbUUZv/xA9ZsRinMS7AcrPSMlUPi22vcWUeA
+ 5CddSnvzlgRxj5IAUYLqSbs+QU24ma55dHAGxG6M9lnzudLK/bOg+aQgAWamtHhNfXzNj/jCAfK4z
+ sXGZJpXK1Z0TNLiKYcicLephh1f3ivDWCZLuxp0nPhNAHFpsqhFqECkab9k4jmLxic7CPhfDKJkW0
+ 84HdOGT99YdKt35vt5H7E/s9scz0T23Y2OT/07zOmi70UxbkKTcV268lVIn/zWLP5Y37CIUnYJ4qG
+ jr/LChELACEYTXMP9Wbe280oL1ApR/cqLDcF3dUq4=;
+From: Christian Schoenebeck <qemu_oss@crudebyte.com>
+To: qemu-devel@nongnu.org
+Cc: qemu-stable@nongnu.org, groug@kaod.org,
+ Abdul Wahid Khan <wahidzk0091@gmail.com>
+Subject: Re: [PATCH v3 1/8] hw/9pfs: make FID type assignment atomic across
+ yields
+Date: Wed, 30 Dec 2026 16:44:02 +0100
+Message-ID: <6336538.lOV4Wx5bFT@weasel>
+In-Reply-To: <20261230150601.3818463-1-wahidzk0091@gmail.com>
+References: <1af9b2a21d327b9ccd2d7e562170015837e43aa0.1798454312.git.qemu_oss@crudebyte.com>
+ <20261230150601.3818463-1-wahidzk0091@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/mixed;
- boundary="3866299591-407186943-1798645112=:17131"
-Received-SPF: pass client-ip=152.66.115.2; envelope-from=balaton@eik.bme.hu;
- helo=zero.eik.bme.hu
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
+Received-SPF: pass client-ip=5.189.157.229;
+ envelope-from=qemu_oss@crudebyte.com; helo=kylie.crudebyte.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -82,92 +65,33 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+On Wednesday, 30 December 2026 16:06:01 CET Abdul Wahid Khan wrote:
+> Hi Christian,
+> 
+> The seekdir crash appears to be a consequence of the same unclaim bug rather
+> than a separate issue.
+> 
+> On ed28ef47, On ed28ef47, unmodified apart from a debug print I tested two
+> inputs that triggered the crash in 6 out of 100 and 10 out of 100 runs,
+> respectively. After changing the rejected request to skip the unclaim,
+> neither input crashed in 100 runs each.
 
---3866299591-407186943-1798645112=:17131
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8BIT
+Ah OK, so it was a direct consequence of this unmerged series, not a separate 
+bug on its own yet to be resolved on master.
 
-On Tue, 29 Dec 2026, Helge Deller wrote:
-> From: Craig Lalley <mr_lalley@yahoo.com>
->
-> Move the register reset code to its own function, so a software
-> reset can use it without going through lsi_soft_reset().
->
-> No functional change.
+> Since ed28ef47 hasn't been merged yet, I don't think a confidential report
+> is necessary in this case.
 
-This is too late for this series but it would be nice to wait for review 
-before a pull. At least 1-2 weeks is usual especially when there's no rush 
-before a freeze.
+Yes, fine then. Thanks!
 
-> Reported-by: Jens von Bulow <jens@tnt.co.za>
-> Signed-off-by: Craig Lalley <mr_lalley@yahoo.com>
+/Christian
 
-Please use AI-used-for tag if needed as described in
-https://www.qemu.org/docs/master/devel/llm-usage.html
-(The reason is that LLMs tend to make different mistakes than people so it 
-helps review to know what to look for.)
 
-One more comment below at the end.
-
-> Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-> Signed-off-by: Philippe Mathieu-Daudé <philmd@mailo.com>
-> Signed-off-by: Helge Deller <deller@gmx.de>
-> ---
-> hw/scsi/lsi53c895a.c | 16 +++++++++++++---
-> 1 file changed, 13 insertions(+), 3 deletions(-)
->
-> diff --git a/hw/scsi/lsi53c895a.c b/hw/scsi/lsi53c895a.c
-> index 2a7c6e9c8d..ebc83cc60d 100644
-> --- a/hw/scsi/lsi53c895a.c
-> +++ b/hw/scsi/lsi53c895a.c
-> @@ -270,9 +270,13 @@ static lsi_request *get_pending_req(LSIState *s)
->     return NULL;
-> }
->
-> -static void lsi_soft_reset(LSIState *s)
-> +/*
-> + * Reset the controller's own operating registers and sequencer state to
-> + * their defaults without touching PCI configuration space, the SCSI bus,
-> + * or attached SCSI devices.
-> + */
-> +static void lsi_reset_operating_registers(LSIState *s)
-> {
-> -    trace_lsi_reset();
->     s->carry = 0;
->
->     s->msg_action = LSI_MSG_ACTION_COMMAND;
-> @@ -339,9 +343,15 @@ static void lsi_soft_reset(LSIState *s)
->     s->sbc = 0;
->     s->csbc = 0;
->     s->sbr = 0;
-> +    timer_del(s->scripts_timer);
-> +}
-> +
-> +static void lsi_soft_reset(LSIState *s)
-> +{
-> +    trace_lsi_reset();
-> +    lsi_reset_operating_registers(s);
->     assert(QTAILQ_EMPTY(&s->queue));
->     assert(!s->current);
-> -    timer_del(s->scripts_timer);
-> }
-
-This leaves only two asserts in this function which looks odd. Why are 
-these only needed here and not in other resets? It looks like these 
-asserts should be moved elsewhere and this function (thus this patch) is 
-not necessary. It's still not too late to clarify this and maybe fix it as 
-a follow up.
-
-Regards,
-BALATON Zoltan
---3866299591-407186943-1798645112=:17131--
 
