@@ -1,96 +1,61 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D9FF606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60AC8606A683
 	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 15:07:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mS3GSTwR
+	dkim=pass (1024-bit key, unprotected) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=RU3C0pu3
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xivFy-0006p8-Q1; Wed, 30 Dec 2026 10:06:26 -0500
+	id 1xivG6-0006qL-V6; Wed, 30 Dec 2026 10:06:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <wahidzk0091@gmail.com>)
- id 1xivFj-0006o2-Uw
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 10:06:16 -0500
-Received: from mail-pj1-x1030.google.com ([2607:f8b0:4864:20::1030])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <wahidzk0091@gmail.com>)
- id 1xivFi-0000Od-Dw
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 10:06:11 -0500
-Received: by mail-pj1-x1030.google.com with SMTP id
- 98e67ed59e1d1-3b9515fb1b8so4523608a91.3
- for <qemu-devel@nongnu.org>; Wed, 30 Dec 2026 07:06:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798643168; x=1799247968; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=UBEDbTxSvh2G0dcpQRT21eM4O5RZovajZzCagblPOGM=;
- b=mS3GSTwRxzXeLK3yzFYyhFSSbXTWaN2Iy3uXCfdI3CPCRh4mufT2LnFul9EdejURqw
- 4h5dSW9xMKYVH1/nhYRD65vw7g3Rlo2IlseJzL0kZsYa4Xl/8jC/9ssvPCml4gyz3SI7
- 5o+AaVELUKqUwma/CFhJKY+LV//51M1+9WoYrkdM6rOkUdJc0ly4uuGrrLKSZS5qqeSW
- IPcz5Z43q+FRMAsrLS2qXiO+ATs1iEui/0VJVU/SpYpOXhfeCgPixfjbEqX7Tz4MUjaM
- pXlIVQjiM5N2r2C25YPNjk5LTCBAK5eGfWw4jKpZMYxl3vh9PfsS7wZok4b4nW85uvBD
- OUrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798643168; x=1799247968;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=UBEDbTxSvh2G0dcpQRT21eM4O5RZovajZzCagblPOGM=;
- b=G62+liM0XdOMh7x6ufm7Kty8XwbXEvbtfGAHLBwucKnFzbtSmdldzu91b8/mU61xB3
- 2dA+gf8FDq8pda76xFaTsFoU5mzTfj3Qk73bDpyRbnkqZ5JiJAdGtCYYb/U0x7NOeKF4
- CAoiuSVOIi+9nvFfsZ08pDg5ybCJIr5pdYYEzNfOU8MmJpYRepCDrnjHwjrEYkcXe3jc
- oOL44cQ7pg2K0aqG5XhxMFTtA9tZmjUP5KFrgtyCYOBfbSOKbG8i7cVOkwYDcfPr9Vgs
- Ybkmp8Q8lNaoq5sS+97esNcZfHCyVXm/EaqIgfywcR2ABaOdlksM79B4bNNLrs76v6Ic
- Q/NQ==
-X-Gm-Message-State: AB4q+uEyT+MiAqmB0cIrhcj2MQHFt13eLY/L6HOAA9GQ2H0ojCEPlz6m
- oRklfsMthDT0a/Q6bCEEuVMOw9RKbaPeuCVt4k63TvwfDpKZgtCN2asidMXuln5BLbA=
-X-Gm-Gg: AZFdTZfnN6wqqNrXEyu7poB0K2juPdtTWjEpHBGgZ64HxLUE3LxqNSwxzQ5hlvoN14U
- wVdTxBF4dRkzl5bGQJiwAwXqSnweXHYOxOpS6gF8ldlJjGab/Iw3FcxUtAmE5hXNy4c1dq1OD95
- vvi9if+rlfnWHZv/tng9yVrSGH0TUFDEUjNgnLFcNuZuf0ZSbuAsVw+VhXsxoHcxrwlnJWesHdD
- nSMs1T5ya0sPgi9gft4nrw+QGpeufpGbGAbCZEk3JbDKiFFXKC97PJz2hPEZYAdgA9SN0oMvULG
- IEBbR4LYr3MzOWNiTp9Gl7YdPUlh3ztb8ixhucp9cIf4gpgGPXWdMt4mBpTvlZha67PEiMjOh2b
- T4U6+djwbWxdLcnQ0JVsE3mTwcX1vx8DG/9fKfVtwY131dNq/HC3uP9ENugjyKVqtWUKf8JJ32v
- gzEHwmBS5KpqMBAk8fKAxKU8hnwnCMDvdTgcD5c9Z8R+YVLGCiFg529LH4q3O8SnXpOowYVqGB+
- ES4rsHBXo3Tkfk5Jli0hETvYlqElZmZkeupWsAPiTrqve51MiKt2JZMZUgmJbJ5P9yDchnizkOm
- 7c+SlxQpyHgnbDSN1eVIpywevy09EJSY45y/kkzlIPAAM/JHors9vrR2JuMVGItn/qdT/dB4Wye
- 0cRSolfBvmjDt
-X-Received: by 2002:a17:90b:274b:b0:3b5:aa21:c5e2 with SMTP id
- 98e67ed59e1d1-3bbbb7c6b95mr23857788a91.49.1798643167738; 
- Wed, 30 Dec 2026 07:06:07 -0800 (PST)
-Received: from anon-laptop ([2401:4900:8901:5abd:e8c9:f171:1951:c115])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3bcdd41d7d7sm6319984a91.16.2026.12.30.07.06.05
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Dec 2026 07:06:07 -0800 (PST)
-From: Abdul Wahid Khan <wahidzk0091@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org,
-	qemu_oss@crudebyte.com,
-	groug@kaod.org
-Subject: Re: [PATCH v3 1/8] hw/9pfs: make FID type assignment atomic across
- yields
-Date: Wed, 30 Dec 2026 20:36:01 +0530
-Message-ID: <20261230150601.3818463-1-wahidzk0091@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <1af9b2a21d327b9ccd2d7e562170015837e43aa0.1798454312.git.qemu_oss@crudebyte.com>
-References: <1af9b2a21d327b9ccd2d7e562170015837e43aa0.1798454312.git.qemu_oss@crudebyte.com>
+ (Exim 4.90_1) (envelope-from <vsementsov@yandex-team.ru>)
+ id 1xivG2-0006po-1R
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 10:06:30 -0500
+Received: from forwardcorp1d.mail.yandex.net
+ ([2a02:6b8:c41:1300:1:45:d181:df01])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <vsementsov@yandex-team.ru>)
+ id 1xivFy-0001JM-Uw
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 10:06:29 -0500
+Received: from mail-nwsmtp-smtp-corp-main-50
+ (mail-nwsmtp-smtp-corp-main-50.yp-c.yandex.net)
+ by forwardcorp1d.mail.yandex.net (postfix) with ESMTPS id A20D981051;
+ Wed, 30 Dec 2026 18:06:18 +0300 (MSK)
+Received: from i115954770.yandex-team.ru
+ by mail-nwsmtp-smtp-corp-main-50 with ESMTPSA id H6pock5UM4Y0-InyndXvD;
+ Wed, 30 Dec 2026 18:06:18 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
+ s=default; t=1798643178;
+ bh=EoiW4SZovhiZGq7289BbqoSfeYREjyWrpsByqg/1ozA=;
+ h=Message-ID:Date:Cc:Subject:To:From;
+ b=RU3C0pu3im61DSwfTc9yCEccDefAUnoc8uEPral9pjW/udYnTr3+okANJtl3Er7Xd
+ nmfGMt7WTkVOXFihDvgBw6Vdmmwix72CTpZ7JRPK4WHRm2GTEDqUxK4WaTUpoSHElB
+ ASiDNcBE1WzBfT1BHPwLBp05yNJwnac2h4JhVdt8=
+Authentication-Results: mail-nwsmtp-smtp-corp-main-50;
+ dkim=pass header.i=@yandex-team.ru
+From: Vladimir Sementsov-Ogievskiy <vsementsov@yandex-team.ru>
+To: peterx@redhat.com
+Cc: farosas@suse.de, pbonzini@redhat.com, qemu-devel@nongnu.org,
+ vsementsov@yandex-team.ru
+Subject: [PATCH] migration: Keep MigrationState alive during device shutdown
+Date: Wed, 30 Dec 2026 18:06:05 +0300
+Message-ID: <20261230150606.2147690-1-vsementsov@yandex-team.ru>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1030;
- envelope-from=wahidzk0091@gmail.com; helo=mail-pj1-x1030.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+Received-SPF: pass client-ip=2a02:6b8:c41:1300:1:45:d181:df01;
+ envelope-from=vsementsov@yandex-team.ru; helo=forwardcorp1d.mail.yandex.net
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, UNPARSEABLE_RELAY=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -102,21 +67,128 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Christian,
+When a VFIO device fails to stop during vm_shutdown(), its VM state
+change handler calls migration_file_set_error(). This takes the
+migration object's qemu_file_lock, which may already have been
+destroyed by migration_shutdown().
 
-The seekdir crash appears to be a consequence of the same unclaim bug rather than a separate issue.
+A VFIO stop timeout may trigger an assertion:
 
-On ed28ef47, On ed28ef47, unmodified apart from a debug print I tested two inputs that triggered the crash in 6 out of 100 and 10 out of 100 runs, respectively. After changing the rejected request to skip the unclaim, neither input crashed in 100 runs each.
+  ../util/qemu-thread-posix.c: qemu_mutex_lock_impl:
+  Assertion `mutex->initialized' failed.
 
-Since ed28ef47 hasn't been merged yet, I don't think a confidential report is necessary in this case.
+  #6  __assert_fail
+  #7  qemu_mutex_lock_impl
+  #8  qemu_mutex_lock_impl
+  #9  qemu_lockable_mutex_lock
+  #10 qemu_lockable_lock
+  #11 qemu_lockable_auto_lock
+  #12 migration_file_set_error (ret=-110, ...)
+  #13 vfio_vmstate_change (..., running=false, state=RUN_STATE_SHUTDOWN)
+  #14 vm_state_notify (..., state=RUN_STATE_SHUTDOWN)
+  #15 do_vm_stop (state=RUN_STATE_SHUTDOWN, send_stop=false)
+  #16 vm_shutdown
+  #17 qemu_cleanup
+  #18 qemu_default_main
+  #19 main
 
-Regards,
-Abdul Wahid Khan
+Cancel migration early as before, but keep the main thread's reference
+until the end of qemu_cleanup() so device callbacks can report errors.
+
+Signed-off-by: Vladimir Sementsov-Ogievskiy <vsementsov@yandex-team.ru>
+---
+ include/migration/misc.h |  1 +
+ migration/migration.c    | 11 ++++++++---
+ system/runstate.c        | 11 +++++++++--
+ 3 files changed, 18 insertions(+), 5 deletions(-)
+
+diff --git a/include/migration/misc.h b/include/migration/misc.h
+index 86cc7eefd66..bdca95963e5 100644
+--- a/include/migration/misc.h
++++ b/include/migration/misc.h
+@@ -55,6 +55,7 @@ void qemu_loadvm_start_load_thread(MigrationLoadThread function,
+ /* migration/migration.c */
+ void migration_object_init(void);
+ void migration_shutdown(void);
++void migration_object_finalize(void);
+ 
+ bool migration_is_running(void);
+ bool migration_thread_is_self(void);
+diff --git a/migration/migration.c b/migration/migration.c
+index 5686209ab11..1a052c8959a 100644
+--- a/migration/migration.c
++++ b/migration/migration.c
+@@ -400,10 +400,10 @@ void migration_shutdown(void)
+     colo_shutdown();
+     /*
+      * Cancel the current migration - that will (eventually)
+-     * stop the migration using this structure
++     * stop the migration using this structure.
++     * Keep the structure alive until migration_object_finalize().
+      */
+     migration_cancel();
+-    object_unref(OBJECT(current_migration));
+ 
+     /*
+      * Cancel outgoing migration of dirty bitmaps. It should
+@@ -419,6 +419,11 @@ void migration_shutdown(void)
+     dirty_bitmap_mig_cancel_incoming();
+ }
+ 
++void migration_object_finalize(void)
++{
++    object_unref(OBJECT(current_migration));
++}
++
+ /* For outgoing */
+ MigrationState *migrate_get_current(void)
+ {
+@@ -4061,7 +4066,7 @@ void migration_start_outgoing(MigrationState *s)
+ 
+     /*
+      * Take a refcount to make sure the migration object won't get freed by
+-     * the main thread already in migration_shutdown().
++     * the main thread in migration_object_finalize().
+      *
+      * The refcount will be released at the end of the thread function.
+      */
+diff --git a/system/runstate.c b/system/runstate.c
+index 56bfc5b07da..d2a7d8fb71f 100644
+--- a/system/runstate.c
++++ b/system/runstate.c
+@@ -1140,8 +1140,8 @@ void qemu_cleanup(int status)
+     gdb_exit(status);
+ 
+     /*
+-     * cleaning up the migration object cancels any existing migration
+-     * try to do this early so that it also stops using devices.
++     * Cancel any existing migration early so that it stops using
++     * devices.
+      */
+     migration_shutdown();
+ 
+@@ -1179,5 +1179,12 @@ void qemu_cleanup(int status)
+     qemu_chr_cleanup();
+     qemu_display_cleanup();
+     user_creatable_cleanup();
++
++    /*
++     * Device shutdown callbacks can still report migration errors
++     * until this point.
++     */
++    migration_object_finalize();
++
+     /* TODO: unref root container, check all devices are ok */
+ }
+-- 
+2.43.0
+
 
