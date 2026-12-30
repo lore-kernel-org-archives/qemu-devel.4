@@ -1,95 +1,96 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2734F606A31F
-	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 12:40:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8518606A683
+	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 12:46:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wrrHoR4R
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nw+FjR/M
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xisyx-0005gK-NG; Wed, 30 Dec 2026 07:40:43 -0500
+	id 1xit4V-0000Sf-JA; Wed, 30 Dec 2026 07:46:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <haoyucheng2000@gmail.com>)
- id 1xio67-0005mA-MS
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 02:27:47 -0500
-Received: from mail-pj1-x102c.google.com ([2607:f8b0:4864:20::102c])
+ (Exim 4.90_1) (envelope-from <makovick@gmail.com>)
+ id 1xit4P-0000Pb-UK
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 07:46:22 -0500
+Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <haoyucheng2000@gmail.com>)
- id 1xio65-0006Oc-QA
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 02:27:47 -0500
-Received: by mail-pj1-x102c.google.com with SMTP id
- 98e67ed59e1d1-3b9c1371301so3206733a91.3
- for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 23:27:45 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <makovick@gmail.com>)
+ id 1xit4O-0005Mv-9O
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 07:46:21 -0500
+Received: by mail-wm1-x335.google.com with SMTP id
+ 5b1f17b1804b1-4bdb10988eeso55706455e9.1
+ for <qemu-devel@nongnu.org>; Wed, 30 Dec 2026 04:46:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798615664; x=1799220464; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=sJCWt+f7wJHPISP6WPCOfSjwUJuGuoBK779ZTK931QY=;
- b=wrrHoR4RZ7qL5JVy1jEHXcppTMthqh2wHhTBEFtUjDQ/8sCBnl/Q1EgIKhFgaLEvhz
- DnLl0tc+MhCbWtAGpBSJq+b8JYcf2bJEYK0LsXy5pXu2fSVcfuWGUwWI+BUzbsuHlD81
- LAFZwwU5HlQG33o70TH/XUOmG53IU+PbP0bkFWT+9pL+AJbP597jyVe4dPKxmiZAFarj
- IZqoB9Q65pHraT8d5xazw25+5F6OQMN47OzBbDgI6CaZWEWtw7VzHgPLowjvZ04Ib4vo
- BNrcQivGZGfs7HqBiWp7SbG5vfzOpb/iPDVpsyVGX1Xxs22fOpx2yE5nxhR+8/Wg5TVX
- nlaw==
+ d=gmail.com; s=20260707; t=1798634778; x=1799239578; darn=nongnu.org;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=nafmoTyUY0DBBpiG81N7wiLvEwCjQCIidv/zRL7H2VI=;
+ b=nw+FjR/Mc5QC7I43rMJ/lvoUvtD8lOfBBbX4zYcdLoiksHS8CpFJGGFWS3+65cEWW2
+ Mbkynsc7rNRPBBeFMn4hhYd8Z8WiT/H2KskWMfxh9FU7MjxhjyPI0+Ev8aZuUo8XjQp7
+ kARGvlu9G4E29KBcVMfS1AeAPjVXVSQ+IVkAc5lRP/m3i81Yi87+bi3wTzBP3DRm5ub4
+ iFE3qmiSh0DC7UdtAIM8ACFpLMde6cekRTpCzpaHs7+UpT9ke3FDDaaEGv3kE19xiZzz
+ Uh7T/86O6L2q2jqmcdFFoQG1R0qI05A1F81GBTlnbcMClMQmcMgzaUA+Bvp/CH5DNLEJ
+ cDrQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798615664; x=1799220464;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=sJCWt+f7wJHPISP6WPCOfSjwUJuGuoBK779ZTK931QY=;
- b=BX4A6G2czyO3DYpCoL15MUWkwmKiY1lM7+iAsA/DI5F0xBK3DnO6NAo1v8vY4nLrm/
- KK+AyixIDu9ngnd27GF7Pz0S3lm1C2fG9hi1qbjPEw07j1pogrkto8xX9bGg8jfmT9wA
- 0OH46O192ss9hk+DeTRIvymVlAtXRDSHGxL6yYZ+GuOD6TmZt3O70uBMbCmfv+DSOZEZ
- tHDob3BftUeewjBtwXsc6BgjRVhS0nvEfaXsXm924c4pMVKXX2GIO2Upxrb84+a0J/F4
- 9q76nzhmhYBFrf1rYgmikQkeadZLFfNWIDIlxdNcm3UKQCXdCL/LpjYFoB6PT8itAxFs
- uhiA==
-X-Gm-Message-State: AB4q+uFV0w9zL8lIOzgj+14OdIe2ZTkkv1QCOouitCazRKsMnycr/3hN
- K3ODa/g+Rj8Y5U5e6SruCvP0vcSYpC9dX/ic1u9t7ACRebInG6KTTHl4xrSA46k8RmWB0sTw
-X-Gm-Gg: AZFdTZc0H4bPz1hRjFOVJgtx/w/OFQwTOxVTxZPYPuGRMUmu6jqQtf4cOWOdE879avG
- M7gZmiJe5aLCaMdth2wHnN9Eg9FTZmjcfch2qnumF2Twot5s8NSeFG1geA/stS53dy2z5qph9eb
- 3OiY9uOhQR64785X/WEIxlFSePNJRypJQ5RIMx1WKNKZE1R2V25tyymskC5fbJ5HoNqBi8hPzz5
- P/IoAd8M3vYFysydDxatGBP2Z/2N4t/3dbprpe70DIV61SATjcPK7w1szGcBJBgWSibKSqiXRoL
- sfNBIZTc6SW4te+MuUWNLhD+z+rxkwCgp36f5f0+6+VwUmTgIsOQB+cDdKAOLf+rv6a+m9ZHcP6
- YiajOEljv8k6Otf2UwH+9WFEEschKdEk1Rc4PpF1SAzBLSI16fBul7nIx8mSCZF7pjhnvAmXPcL
- LlXXtO6H7Q7QHVeLZp4yUCPNSjlo7ywzpLM8Qa7rgHSNBb7+Ld1HnIPtvQmoEjtCY6cidQFHaq4
- /Rvig+kn1zDDWUNyeeYBDyhZ3yZ2HFerTHRIracZifLyVRIbaJII1734MqX3WrwTwbKfn0DBy+k
- ws5uQ7dseseKqwvKfmAP9B8quilvCOJjyi40NyM1kCt1fM9uoek7sx/BV+1jaAB5aPvT9E763DV
- fGBXJHbPI+GNdSfy8cjK3wy/aKiLplWbzNeNQU5+bJm9i3w==
-X-Received: by 2002:a17:90b:588d:b0:3b4:ac3:8af2 with SMTP id
- 98e67ed59e1d1-3bbbb5c11f7mr18782870a91.27.1798615663500; 
- Tue, 29 Dec 2026 23:27:43 -0800 (PST)
-Received: from localhost.localdomain (n11649145110.netvigator.com.
- [116.49.145.110]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3bc0099250bsm34332782a91.2.2026.12.29.23.27.41
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Tue, 29 Dec 2026 23:27:43 -0800 (PST)
-From: Haoyu Cheng <haoyucheng2000@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: Paolo Bonzini <pbonzini@redhat.com>,
- =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
- Haoyu Cheng <haoyucheng2000@gmail.com>
-Subject: [PATCH] Refactor Makefile: restore arch, helper,
- and tool targets information in 'make help'
-Date: Wed, 30 Dec 2026 15:27:35 +0800
-Message-ID: <20261230072735.35543-1-haoyucheng2000@gmail.com>
-X-Mailer: git-send-email 2.54.0
+ d=1e100.net; s=20260707; t=1798634778; x=1799239578;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=nafmoTyUY0DBBpiG81N7wiLvEwCjQCIidv/zRL7H2VI=;
+ b=ZEYTnYwkel8dleDDcwB8JhX5aAZXAiinL0zAo+rTU+xuBA/qqcWApJQvYAL2t0FmuR
+ Sb0Mfpz9DUo/QzFTddY27qpXq56PVIF3b2VmvT2kQjQ7MuCYrx4+EVMroM0DTMnalNDr
+ L5eNUOEw2FOe0BjkRiOrBs6O16R3JaY9oxkUnpb/pc74MoZUdB1Jie9CV7yGUyjvfNVs
+ hbxaeMWnSyUovfCWrTaIZsFq8GS6f6Akxei3ACFxL/wCLHEUKy/azkKITyjt/Lwm+Z7u
+ mF0RYcYJ26ZWXgz5oKYhfZ2NldSesHlA+gJY+mKacH+CsMFJbW1Aofxxw53OSP4CFC2E
+ Y9kg==
+X-Gm-Message-State: AB4q+uF2pbpvEiFKctNIW2oRvJek3IN4Ppm5fo/UORQK25WXRUOY9nLH
+ yNKzpBu+Zrt0+breAZswsuI844kyFXDEcz3k0JcomFsoHxypUcWNH+MMsaIngA==
+X-Gm-Gg: AZFdTZdH6REdZjrtBCmpsfvFuYwxGZUiXW+PQlZxr3HxWih2JjMFl8JZGhEk9PU1T27
+ rXYleJmQjrmG3P/tB9FeZ+EqvAxbX4Bk3ix4yM8F9Ti/08Nf7DcDls0tc+pDsOFmpXJiVUqMwYr
+ 4iYtxtZhTkfNsRTlDb6LAXLHvd4E5lEUom11FXDwprMfr9+EvLvgz3hCQ1l3g1Li7Fdl2CFrsWQ
+ NaTdIGm5sGc9ad4r2gMejCKmmuPAZz7JCMN0X2EC1lE+siA++DPdAun4ldoU/myIgP9M9TNMXt6
+ PT5VSow6ShtH5lPsKmWVK29WR2z+pP0Wdc91/E31j74fXavKaeLzhtRek+870UD4Vd+73Yry+Fg
+ OvlGtGpb0tOYM1BP7/iWcznwO58dW+WSJ8mtLXuUh+6ry+4BAzK7b6WdkGQWxiyXbjS1Cy9Wkli
+ FF3RIagSGE/z+cYzBJSpDhASpzaT2cAAw6ixaQZrvGBt8GQ0jX91DkdqHEJdiCF7hv4dtVVrxhl
+ LoAou9Z6/xuglBgjAeef+w0zST6ZAg3+O+iUCNEdZYlDBFxEqqlspLwizSnsgTxu/ML5b9NMhHo
+ D2WnHcbdpoE1gsFhuO/ZqgNrhrx74UVwqWHPs5uLLSA+RaGGtanmgec=
+X-Received: by 2002:a05:600c:34d3:b0:4bd:c114:f2a6 with SMTP id
+ 5b1f17b1804b1-4bdcf8cc1a8mr409770475e9.16.1798634778074; 
+ Wed, 30 Dec 2026 04:46:18 -0800 (PST)
+Received: from [192.168.0.10] ([2a03:ab00:1000:1b60:331a:b316:78f6:effc])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bdb734a072sm789585365e9.8.2026.12.30.04.46.16
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 30 Dec 2026 04:46:17 -0800 (PST)
+From: Jindrich Makovicka <makovick@gmail.com>
+Date: Wed, 30 Dec 2026 13:46:04 +0100
+Subject: [PATCH] ui/gtk: wrap drawing area in GdkWindow if needed
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102c;
- envelope-from=haoyucheng2000@gmail.com; helo=mail-pj1-x102c.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261230-gtk-wrap-drawing-area-v1-1-e9d1d1ad715f@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrDsQo0j1KqWL0YzpKKQysVUQ7
+ 27U5Vv8v0FkFY7QZBso/yXKNyTkjwy6DwXPKC4ZrLFVbguDfh5xUZrQKS0SPJIyIRmu6FlSXzs
+ LqZ2Ue1mv7+t9O/7agbv5nMG+H/qKjt55AAAA
+X-Change-ID: 20261230-gtk-wrap-drawing-area-a0e6a84af9d2
+To: qemu-devel@nongnu.org
+Cc: =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>, 
+ Jindrich Makovicka <makovick@gmail.com>
+X-Mailer: b4 0.16.0
+Received-SPF: pass client-ip=2a00:1450:4864:20::335;
+ envelope-from=makovick@gmail.com; helo=mail-wm1-x335.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Wed, 30 Dec 2026 07:40:39 -0500
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -100,103 +101,62 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-After the Meson transition, 'make help' no
-longer lists architecture, helper, or tool targets.
+When using -display gtk,gl=on , gd_update_cursor affects the whole
+QEMU window including the title bar and menu, not just guest screen.
 
-Restore these three sections in Makefile using the post-Meson target:
-1.  derive system, fuzzer, and user-mode targets from $(TARGET_DIRS)
-2. list active helper and tool targets (including subdir paths and qemu-ga)
+Ensure the drawing area always has its own GdkWindow to limit
+gdk_window_set_cursor reach.
 
-Verified 'make help' and 'make -n <target>' on macOS (aarch64-softmmu),
-on an unconfigured tree, and with overridden TARGET_DIRS/EXESUF/ninja-targets.
-
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/227
-AI-used-for: code
-Signed-off-by: Haoyu Cheng <haoyucheng2000@gmail.com>
+Signed-off-by: Jindrich Makovicka <makovick@gmail.com>
 ---
- Makefile | 53 +++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
+When using -display gtk,gl=on , gd_update_cursor affects the whole
+QEMU window including the title bar and menu, not just guest screen.
 
-diff --git a/Makefile b/Makefile
-index 9dda1b3c89..b15769323b 100644
---- a/Makefile
-+++ b/Makefile
-@@ -288,6 +288,45 @@ include $(SRC_PATH)/tests/vm/Makefile.include
- print-help-run = printf "  %-30s - %s\\n" "$1" "$2"
- print-help = @$(call print-help-run,$1,$2)
+Ensure the drawing area always has its own GdkWindow to limit
+gdk_window_set_cursor reach.
+---
+ ui/gtk.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/ui/gtk.c b/ui/gtk.c
+index 8d312d6a4b..e51a1f46f2 100644
+--- a/ui/gtk.c
++++ b/ui/gtk.c
+@@ -2511,7 +2511,18 @@ add_gfx_console(GtkDisplayState *s, QemuConsole *con)
+     gtk_widget_set_can_focus(vc->gfx.drawing_area, TRUE);
  
-+help-arch-targets = \
-+	$(foreach t, $(TARGET_DIRS), \
-+	  $(if $(filter %-softmmu, $(t)), \
-+	    $(foreach b, $(filter $(patsubst %-softmmu,qemu-system-%$(EXESUF),$(t)), $(ninja-targets)), \
-+	      $(call print-help-run,$(b),Build for $(t));) \
-+	    $(foreach b, $(filter $(patsubst %-softmmu,qemu-system-%w$(EXESUF),$(t)), $(ninja-targets)), \
-+	      $(call print-help-run,$(b),Build for $(t) (Windows GUI));) \
-+	    $(foreach b, $(filter $(patsubst %-softmmu,qemu-fuzz-%$(EXESUF),$(t)), $(ninja-targets)), \
-+	      $(call print-help-run,$(b),Build fuzzer for $(t));), \
-+	    $(foreach b, $(filter $(patsubst %-bsd-user,qemu-%$(EXESUF),$(patsubst %-linux-user,qemu-%$(EXESUF),$(t))), $(ninja-targets)), \
-+	      $(call print-help-run,$(b),Build for $(t));)))
-+
-+help-helper-targets = $(strip \
-+	$(foreach t, \
-+	  qemu-bridge-helper$(EXESUF) \
-+	  qemu-pr-helper$(EXESUF) \
-+	  qemu-vmsr-helper$(EXESUF) \
-+	  contrib/vhost-user-blk/vhost-user-blk$(EXESUF) \
-+	  contrib/vhost-user-bridge/vhost-user-bridge$(EXESUF) \
-+	  contrib/vhost-user-gpu/vhost-user-gpu$(EXESUF) \
-+	  contrib/vhost-user-input/vhost-user-input$(EXESUF) \
-+	  contrib/vhost-user-scsi/vhost-user-scsi$(EXESUF), \
-+	  $(filter $(t), $(ninja-targets))))
-+
-+help-tool-targets = $(strip \
-+	$(foreach t, \
-+	  qemu-ga \
-+	  qemu-keymap$(EXESUF) \
-+	  contrib/elf2dmp/elf2dmp$(EXESUF) \
-+	  contrib/ivshmem-client/ivshmem-client$(EXESUF) \
-+	  contrib/ivshmem-server/ivshmem-server$(EXESUF) \
-+	  qemu-nbd$(EXESUF) \
-+	  storage-daemon/qemu-storage-daemon$(EXESUF) \
-+	  qemu-img$(EXESUF) \
-+	  qemu-io$(EXESUF) \
-+	  qemu-edid$(EXESUF) \
-+	  tools/qemu-vnc/qemu-vnc$(EXESUF), \
-+	  $(filter $(t), $(ninja-targets))))
-+
- .PHONY: update-linux-vdso
- update-linux-vdso:
- 	@for m in $(SRC_PATH)/linux-user/*/Makefile.vdso; do \
-@@ -305,6 +344,20 @@ help:
- 	$(call print-help,cscope,Generate cscope index)
- 	$(call print-help,sparse,Run sparse on the QEMU source)
- 	@echo  ''
-+	@$(if $(strip $(help-arch-targets)), \
-+		echo 'Architecture specific targets:'; \
-+		$(help-arch-targets) \
-+		echo '')
-+	@$(if $(help-helper-targets), \
-+		echo 'Helper targets:'; \
-+		$(foreach t, $(help-helper-targets), \
-+		$(call print-help-run,$(t),Build $(notdir $(t:%$(EXESUF)=%)));) \
-+		echo '')
-+	@$(if $(help-tool-targets), \
-+		echo 'Tools targets:'; \
-+		$(foreach t, $(help-tool-targets), \
-+		$(call print-help-run,$(t),Build $(notdir $(t:%$(EXESUF)=%)) tool);) \
-+		echo '')
- 	@echo  'Cleaning targets:'
- 	$(call print-help,clean,Remove most generated files but keep the config)
- 	$(call print-help,distclean,Remove all generated files)
--- 
-2.54.0 (Apple Git-157)
+     vc->type = GD_VC_GFX;
+-    vc->tab_item = vc->gfx.drawing_area;
++    if (!gtk_widget_get_has_window(vc->gfx.drawing_area)) {
++        /*
++         * Widgets without their own GdkWindow (such as GtkGLArea) share the
++         * parent window, so setting the cursor on them would affect the whole
++         * toplevel window. Wrap them in a GtkEventBox to give them a dedicated
++         * GdkWindow.
++         */
++        vc->tab_item = gtk_event_box_new();
++        gtk_container_add(GTK_CONTAINER(vc->tab_item), vc->gfx.drawing_area);
++    } else {
++        vc->tab_item = vc->gfx.drawing_area;
++    }
+     vc->focus = vc->gfx.drawing_area;
+     gtk_notebook_append_page(GTK_NOTEBOOK(s->notebook),
+                              vc->tab_item, gtk_label_new(vc->label));
+
+---
+base-commit: a8576ec53c3204c6335270e7b71270da272bf56a
+change-id: 20261230-gtk-wrap-drawing-area-a0e6a84af9d2
+
+Best regards,
+--  
+Jindrich Makovicka
 
 
