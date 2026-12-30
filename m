@@ -1,119 +1,68 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 240EE606A31F
-	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 07:34:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB226606A683
+	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 08:12:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=quwVnohh
+	dkim=pass (1024-bit key, unprotected) header.d=ovhcloud.com header.i=@ovhcloud.com header.a=rsa-sha256 header.s=mailout header.b=oHl6EI36
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xioBL-0006Gb-Iu; Wed, 30 Dec 2026 02:33:11 -0500
+	id 1xioma-00021Q-C0; Wed, 30 Dec 2026 03:11:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rathc@linux.ibm.com>)
- id 1xioBI-0006GD-VV; Wed, 30 Dec 2026 02:33:08 -0500
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+ (Exim 4.90_1) (envelope-from <guillaume.vincke@ovhcloud.com>)
+ id 1xiomY-0001zQ-3b
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 03:11:38 -0500
+Received: from 1.mo508.mail-out.ovh.net ([5.135.90.176])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rathc@linux.ibm.com>)
- id 1xioBG-0003z9-FP; Wed, 30 Dec 2026 02:33:08 -0500
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BU70MiR467878; Wed, 30 Dec 2026 07:33:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pp1; bh=lolkbO
- dKTR0dKdt/19TGirRJu8XVUdRjCg5MxxBSafU=; b=quwVnohhW1W1CpsMGssLMW
- hGhrsT2SnX2rmpJyE6XceSsB8GiyKlrgvaq2/O3NaSlRNA9D1iSN/PvzluUXASVV
- ZU0zV5WbXcuRo8CilbAHeQRxkJwKY9hsHdqQDTm8x2O/YXOUJ0rA6a22BVD6tVbc
- mZQyJaQ1ZANHrqgvd0S4Rclnll+yKNuJYl3Ao5ic/XvfwpsVQOJzOqocRJ+hecrC
- vQenn8aHtWPOaqx1siClkOCJxi2j8miGmqFONZjUgE2fDwNvhd+EMNhqhNmGGJpt
- ukGU7jsZ5pw9Skz1ctTxoHTeK2yAm+YjXdF19cwdp2TBX611QVLXJkcY8c3v586w
- ==
-Received: from ppma13.dal12v.mail.ibm.com
- (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt40e4y36-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Wed, 30 Dec 2026 07:33:03 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
- by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BU6YboU2970528; Wed, 30 Dec 2026 07:33:03 GMT
-Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
- by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jvpquh3qf-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Wed, 30 Dec 2026 07:33:03 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com
- [10.39.53.230])
- by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6BU7X1C96554112
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 30 Dec 2026 07:33:01 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 6F12C5805F;
- Wed, 30 Dec 2026 07:33:01 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 7A52458054;
- Wed, 30 Dec 2026 07:32:58 +0000 (GMT)
-Received: from [9.111.29.56] (unknown [9.111.29.56])
- by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
- Wed, 30 Dec 2026 07:32:58 +0000 (GMT)
-Message-ID: <e7f8c002-69f0-48f4-9f3b-a6ee79d2e664@linux.ibm.com>
-Date: Wed, 30 Dec 2026 13:02:56 +0530
+ (Exim 4.90_1) (envelope-from <guillaume.vincke@ovhcloud.com>)
+ id 1xiomT-0003tv-Oj
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 03:11:37 -0500
+Received: from DAGFR11EX3.OVH.local (unknown [10.110.58.128])
+ by mo508.mail-out.ovh.net (Postfix) with ESMTPS id 4jzjT64Zkqz7xVN;
+ Wed, 30 Dec 2026 08:11:22 +0000 (UTC)
+Received: from ovhcloud.com (109.190.254.61) by DAGFR11EX3.OVH.local
+ (172.16.2.113) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Wed, 30 Dec
+ 2026 09:11:21 +0100
+From: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
+To: <qemu-devel@nongnu.org>
+CC: <qemu-block@nongnu.org>, Eric Blake <eblake@redhat.com>, Vladimir
+ Sementsov-Ogievskiy <vsementsov@yandex-team.ru>, Kevin Wolf
+ <kwolf@redhat.com>, Hanna Reitz <hreitz@redhat.com>,
+ =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>, Guillaume
+ Vincke <guillaume.vincke@ovhcloud.com>
+Subject: [PATCH v6 0/6] nbd/client-connection: Fix client returning a closed
+ channel
+Date: Wed, 30 Dec 2026 09:10:53 +0100
+Message-ID: <20261230081059.506764-1-guillaume.vincke@ovhcloud.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/3] spapr: nested: Fix the return codes for
- H_GUEST_{GET,SET}_STATE and H_GUEST_RUN_VCPU
-To: Utkarsh Verma <uverma@linux.ibm.com>, qemu-devel@nongnu.org,
- qemu-ppc@nongnu.org
-Cc: Amit Machhiwal <amachhiw@linux.ibm.com>,
- Gautam Menghani <gautam@linux.ibm.com>,
- Harsh Prateek Bora <harshpb@linux.ibm.com>,
- Nicholas Piggin <npiggin@gmail.com>, qemu-stable@nongnu.org
-References: <20261228084548.191523-1-uverma@linux.ibm.com>
- <20261228084548.191523-3-uverma@linux.ibm.com>
-Content-Language: en-US
-From: Chinmay Rath <rathc@linux.ibm.com>
-In-Reply-To: <20261228084548.191523-3-uverma@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyOSBTYWx0ZWRfX3zowG9Ro2q/2
- av6YetZzO7i2gz2vuhtvE/vzKOBK/om36iNGY3pzMkmQoQ1/t9W8PTGtAcoxfDK3onhGVv8gGYP
- VyPj7aYvbrqmyDq29KDqZtPU3p2H3Uw=
-X-Proofpoint-ORIG-GUID: mmcYPtE6tA5123UAiwIC--s4z_eeA7ii
-X-Proofpoint-GUID: ctNn9OL5oXBlXE904aSRfOVaVtGDTlr6
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyOSBTYWx0ZWRfX74ebiBu+B1Ev
- JUPyPKZydb6VlDa6tvEznEG7cjHIjIgI1b5AhhMmjAn8fK5j35sJI4KEjfaaAcXZ08B7bH/VPHt
- kWbpY7NoKo2drbqjW7d5ZYdLr0Kt6cDEyADOc7DFFGVktTNEFFsxONMfoCp42Ek+GhXLL9Pl/Lt
- 5yWuZnrslSmb3j5kSJrrT7JyCa7XIJQEXi6++ytReTJPxolLksnh02cRrC2+elFq23PnOCUAStp
- v6XhLIBI3tF0+6A5Fr4Vedu+/wLgHJOb66tCg8JzmtC8kqPvPAjeBsUH29GmkFT+DrSMvbDi1JT
- mi32xbNW65qCao7/6DGAQBQo869r5yTNz3+ZGBFphOq4oGKkQ8iRk6qyshy6rYu67zM9/i9h44e
- Qko2Fns8aCQUPBqsFW2wop7UZVnRkVT+4nFEwX2uqaHOB9c14HMQG90JzDdrXeSavBB1wd8u+em
- AJGyOqjVrs/ITC9Pb6A==
-X-Authority-Analysis: v=2.4 cv=bufZl0ai c=1 sm=1 tr=0 ts=6b34b3b0 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=69wJf7TsAAAA:8
- a=VnNF1IyMAAAA:8 a=HLEQhsbV3l83Kw46Ii4A:9 a=QEXdDO2ut3YA:10
- a=Fg1AiH1G6rFz08G2ETeA:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-30_01,2026-12-29_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0 adultscore=0
- bulkscore=0 malwarescore=0 impostorscore=0 phishscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300029
-Received-SPF: pass client-ip=148.163.158.5; envelope-from=rathc@linux.ibm.com;
- helo=mx0b-001b2d01.pphosted.com
-X-Spam_score_int: -26
-X-Spam_score: -2.7
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: CAS4.OVH.local (172.16.1.4) To DAGFR11EX3.OVH.local
+ (172.16.2.113)
+X-OVH-CORPLIMIT-SKIP: true
+x-ovh-tracer-id: 13594678427353170364
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTGCp/FlwUyEh6FD45stpVl2QS54QxinvpJ1v95swRivKG+2bSxv8jtMc5v76HdJG4aaYlTclUl+nYACTcWAKyRmeHRtyjzKC2R4r4GRVg4x6612GKui5+4tGJLVjiJigWfBxGilZOPqRTjMmGBg0EFx7QVhyGBe/ofsGo1LOflBqCor4Tj/XV2sA+Tu19K1dtkGZKX+gILBM4VToMKraCDZjhL/kXKTh2uoUMTvs/JYibajWUoGcqlvo5kC+inh9Gi9ZnPMI/AE+Qd5fx5G2JqEIChgLoXzHiVSs0hh/I+PLeylOC7e9nSrle7D7Ril56IOUyx0LNcw8nGZXODkF0UzA7m01mIU9RKW+S9LlnA+sKexUISaw8SHhU8LinVpROaTMakal6ajoD9Pf/ilfzgWT2QhiDxYISoQMcNFvU8e8Pn7yNHU3F7p1JyrPDfk62g/eUmQRG513JYYA/g2K8QedQuM/QVUPMLRTOQjaxx/Ucl40/O7pUCuSpQUQkHHXbI9YcjFaHnFKFuiidCjRD1LFxDC7dQnM7M+llao29JVUILzZmNhEuG4H4MM2L1LeQUralvGG6yIMPguMJmBjfbtA800o8J0zrSRJwYHKoaroLih0/3Y5/hnTIL2i0wPR2ww+/+wDCn36Fu2bv1jSkDugF0l6wCAEFlJYSofyXxmLw
+DKIM-Signature: a=rsa-sha256; bh=TRpqfNhMzkg94sMAobwWLwURFa8+H7+MIkIdJljI59w=; 
+ c=relaxed/relaxed; d=ovhcloud.com; h=From; s=mailout;
+ t=1798618282; v=1; 
+ b=oHl6EI36bRbDzxP0fr9HXzssVxsHy7CmSZbxq+heQbrsz7IdMqFp35utjo9k4IBvUCICw8Bw
+ RfsIiDxTV66HaL/1a7JHiCOwA9LynGLO3BKAsRBCvPLMj/MMh+DumIKkqxHcVdJ6GXqQT5lnw0b
+ h00fbO1GHIp+q0CVgyhOp0/8=
+Received-SPF: pass client-ip=5.135.90.176;
+ envelope-from=guillaume.vincke@ovhcloud.com; helo=1.mo508.mail-out.ovh.net
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -125,229 +74,102 @@ List-Post: <mailto:qemu-devel@nongnu.org>
 List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
+Reply-To: guillaume.vincke@ovhcloud.com
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+NBD client relies on lazy reconnection on error. There is a case where
+nbd_co_establish_connection() will hand back a channel disconnected by
+its peer. This leads to the request running on the dead channel. When
+reconnect-delay is set to 0 (the default), this bug prevents the
+nbd-connect thread from running on the first operation. This patch set
+addresses this specific case.
 
-On 12/28/26 14:15, Utkarsh Verma wrote:
-> Instead of returning H_P3 for any kind of error in
-> H_GUEST_{GET,SET}_STATE and H_GUEST_RUN_VCPU hcalls, return proper error
-> code.
-> Additionally add the missing return code values: H_INVALID_ELEMENT_ID,
-> H_INVALID_ELEMENT_SIZE, H_INPUT_BUFFER_NOT_DEFINED, and
-> H_INPUT_BUFFER_TOO_SMALL (values taken from Table 180 in PAPR v10.60)
->
-> Fixes: 64c43909b297 ("spapr: nested: Introduce H_GUEST_[GET|SET]_STATE hcalls.")
-> Cc: qemu-stable@nongnu.org
-> Signed-off-by: Utkarsh Verma <uverma@linux.ibm.com>
-Thanks for addressing the comments from v2. LGTM.
-Reviewed-by: Chinmay Rath <rathc@linux.ibm.com>
-> ---
->   hw/ppc/spapr_nested.c         | 45 +++++++++++++++++++++++------------
->   include/hw/ppc/spapr.h        |  4 ++++
->   include/hw/ppc/spapr_nested.h |  1 +
->   3 files changed, 35 insertions(+), 15 deletions(-)
->
-> diff --git a/hw/ppc/spapr_nested.c b/hw/ppc/spapr_nested.c
-> index b1e744eff8..3ce2271ad6 100644
-> --- a/hw/ppc/spapr_nested.c
-> +++ b/hw/ppc/spapr_nested.c
-> @@ -1112,7 +1112,12 @@ static void log_element(struct guest_state_element *element,
->                     be64_to_cpu(*(uint64_t *)element->value));
->   }
->   
-> -static bool guest_state_request_check(struct guest_state_request *gsr)
-> +static target_ulong gsr_buf_too_small(struct guest_state_request *gsr)
-> +{
-> +    return gsr->hcall == H_GUEST_RUN_VCPU ? H_INPUT_BUFFER_TOO_SMALL : H_P5;
-> +}
-> +
-> +static target_ulong guest_state_request_check(struct guest_state_request *gsr)
->   {
->       int64_t num_elements, len = gsr->len;
->       struct guest_state_buffer *gsb = gsr->gsb;
-> @@ -1122,7 +1127,7 @@ static bool guest_state_request_check(struct guest_state_request *gsr)
->   
->       /* gsb->num_elements = 0 == 32 bits long */
->       if (len < (int64_t)sizeof(gsb->num_elements)) {
-> -        return false;
-> +        return gsr_buf_too_small(gsr);
->       }
->   
->       num_elements = be32_to_cpu(gsb->num_elements);
-> @@ -1133,7 +1138,7 @@ static bool guest_state_request_check(struct guest_state_request *gsr)
->       while (num_elements) {
->   
->           if (len < (int64_t)offsetof(struct guest_state_element, value)) {
-> -            return false;
-> +            return gsr_buf_too_small(gsr);
->           }
->           id = be16_to_cpu(element->id);
->           size = be16_to_cpu(element->size);
-> @@ -1144,14 +1149,14 @@ static bool guest_state_request_check(struct guest_state_request *gsr)
->           /* buffer size too small */
->           if (len < (int64_t)(offsetof(struct guest_state_element, value) +
->                               size)) {
-> -            return false;
-> +            return gsr_buf_too_small(gsr);
->           }
->   
->           type = guest_state_element_type_find(id);
->           if (!type) {
->               qemu_log_mask(LOG_GUEST_ERROR, "Element ID %04x unknown\n", id);
->               log_element(element, gsr);
-> -            return false;
-> +            return H_INVALID_ELEMENT_ID;
->           }
->   
->           if (id == GSB_HV_VCPU_IGNORED_ID) {
-> @@ -1162,14 +1167,14 @@ static bool guest_state_request_check(struct guest_state_request *gsr)
->               qemu_log_mask(LOG_GUEST_ERROR, "Size mismatch. Element ID:%04x."
->                             "Size Exp:%i Got:%i\n", id, type->size, size);
->               log_element(element, gsr);
-> -            return false;
-> +            return H_INVALID_ELEMENT_SIZE;
->           }
->   
->           if ((type->flags & GUEST_STATE_ELEMENT_TYPE_FLAG_READ_ONLY) &&
->               (gsr->flags & GUEST_STATE_REQUEST_SET)) {
->               qemu_log_mask(LOG_GUEST_ERROR, "Trying to set a read-only Element "
->                             "ID:%04x.\n", id);
-> -            return false;
-> +            return H_INVALID_ELEMENT_ID;
->           }
->   
->           if (type->flags & GUEST_STATE_ELEMENT_TYPE_FLAG_HOST_WIDE) {
-> @@ -1177,14 +1182,14 @@ static bool guest_state_request_check(struct guest_state_request *gsr)
->               if (!(gsr->flags & GUEST_STATE_REQUEST_HOST_WIDE)) {
->                   qemu_log_mask(LOG_GUEST_ERROR, "trying to get/set a host wide "
->                                 "Element ID:%04x.\n", id);
-> -                return false;
-> +                return H_INVALID_ELEMENT_ID;
->               }
->           } else  if (type->flags & GUEST_STATE_ELEMENT_TYPE_FLAG_GUEST_WIDE) {
->               /* guest wide element type */
->               if (!(gsr->flags & GUEST_STATE_REQUEST_GUEST_WIDE)) {
->                   qemu_log_mask(LOG_GUEST_ERROR, "trying to get/set a guest wide "
->                                 "Element ID:%04x.\n", id);
-> -                return false;
-> +                return H_INVALID_ELEMENT_ID;
->               }
->           } else {
->               /* thread wide element type */
-> @@ -1192,14 +1197,14 @@ static bool guest_state_request_check(struct guest_state_request *gsr)
->                                 GUEST_STATE_REQUEST_HOST_WIDE)) {
->                   qemu_log_mask(LOG_GUEST_ERROR, "trying to get/set a thread wide"
->                               " Element ID:%04x.\n", id);
-> -                return false;
-> +                return H_INVALID_ELEMENT_ID;
->               }
->           }
->   next_element:
->           element = guest_state_element_next(element, &len, &num_elements);
->   
->       }
-> -    return true;
-> +    return H_SUCCESS;
->   }
->   
->   static bool is_gsr_invalid(struct guest_state_request *gsr,
-> @@ -1470,11 +1475,13 @@ static target_ulong getset_state(SpaprMachineState *spapr,
->       struct guest_state_element *element;
->       struct guest_state_element_type *type;
->       int64_t lenleft, num_elements;
-> +    target_ulong rc;
->   
->       lenleft = gsr->len;
->   
-> -    if (!guest_state_request_check(gsr)) {
-> -        return H_P3;
-> +    rc = guest_state_request_check(gsr);
-> +    if (rc != H_SUCCESS) {
-> +        return rc;
->       }
->   
->       num_elements = be32_to_cpu(gsr->gsb->num_elements);
-> @@ -1526,12 +1533,16 @@ static target_ulong map_and_getset_state(PowerPCCPU *cpu,
->       gsr->gsb = address_space_map(CPU(cpu)->as, gsr->buf, (uint64_t *)&len,
->                                    is_write, MEMTXATTRS_UNSPECIFIED);
->       if (!gsr->gsb) {
-> -        rc = H_P3;
-> +        if (gsr->hcall == H_GUEST_RUN_VCPU) {
-> +            rc = H_INPUT_BUFFER_NOT_DEFINED;
-> +        } else {
-> +            rc = H_P4;
-> +        }
->           goto out1;
->       }
->   
->       if (len != gsr->len) {
-> -        rc = H_P3;
-> +        rc = gsr_buf_too_small(gsr);
->           goto out1;
->       }
->   
-> @@ -1569,11 +1580,13 @@ static target_ulong h_guest_getset_state(PowerPCCPU *cpu,
->       }
->   
->       if (set) {
-> +        gsr.hcall = H_GUEST_SET_STATE;
->           if (flags & ~H_GUEST_SET_STATE_FLAGS_MASK) {
->               return H_PARAMETER;
->           }
->           gsr.flags |= GUEST_STATE_REQUEST_SET;
->       } else {
-> +        gsr.hcall = H_GUEST_GET_STATE;
->           /*
->            * No reserved fields to be set in flags nor both
->            * GUEST/HOST wide bits
-> @@ -1744,6 +1757,7 @@ static void exit_process_output_buffer(SpaprMachineState *spapr,
->       gsr.gsb = gsb;
->       gsr.len = VCPU_OUT_BUF_MIN_SZ;
->       gsr.flags = 0; /* get + never guest wide */
-> +    gsr.hcall = H_GUEST_RUN_VCPU;
->       getset_state(spapr, guest, vcpuid, &gsr);
->   
->       address_space_unmap(CPU(cpu)->as, gsb, len, true, len);
-> @@ -1884,6 +1898,7 @@ static target_ulong h_guest_run_vcpu(PowerPCCPU *cpu,
->       gsr.buf = vcpu->runbufin.addr;
->       gsr.len = vcpu->runbufin.size;
->       gsr.flags = GUEST_STATE_REQUEST_SET; /* Thread wide + writing */
-> +    gsr.hcall = H_GUEST_RUN_VCPU;
->       rc = map_and_getset_state(cpu, spapr,  guest, vcpuid, &gsr);
->       if (rc == H_SUCCESS) {
->           nested_papr_run_vcpu(cpu, lpid, vcpu);
-> diff --git a/include/hw/ppc/spapr.h b/include/hw/ppc/spapr.h
-> index 98a9099b8a..f35716311a 100644
-> --- a/include/hw/ppc/spapr.h
-> +++ b/include/hw/ppc/spapr.h
-> @@ -359,7 +359,11 @@ struct SpaprMachineState {
->   #define H_OVERLAP         -68
->   #define H_STATE           -75
->   #define H_IN_USE          -77
-> +#define H_INVALID_ELEMENT_ID               -79
-> +#define H_INVALID_ELEMENT_SIZE             -80
->   #define H_INVALID_ELEMENT_VALUE            -81
-> +#define H_INPUT_BUFFER_NOT_DEFINED         -82
-> +#define H_INPUT_BUFFER_TOO_SMALL           -83
->   #define H_UNSUPPORTED_FLAG -256
->   #define H_MULTI_THREADS_ACTIVE -9005
->   
-> diff --git a/include/hw/ppc/spapr_nested.h b/include/hw/ppc/spapr_nested.h
-> index f7be0d5a95..91edaf5c92 100644
-> --- a/include/hw/ppc/spapr_nested.h
-> +++ b/include/hw/ppc/spapr_nested.h
-> @@ -400,6 +400,7 @@ struct guest_state_request {
->       int64_t buf;
->       int64_t len;
->       uint16_t flags;
-> +    uint64_t hcall;
->   };
->   
->   /*
+Found while searching for a way to force client reconnection to simplify
+the resize of idle nodes which will be the subject of another patch set.
+
+v1: https://patchew.org/QEMU/20260925155346.357703-1-guillaume.vincke@ovhcloud.com/
+v2: https://patchew.org/QEMU/20261016084136.233836-1-guillaume.vincke@ovhcloud.com/
+v3: https://patchew.org/QEMU/20261105164124.249395-1-guillaume.vincke@ovhcloud.com/
+v4: https://patchew.org/QEMU/20261130124444.256725-1-guillaume.vincke@ovhcloud.com/
+v5: https://patchew.org/QEMU/20261207154749.2403703-1-guillaume.vincke@ovhcloud.com/
+
+v1 -> v2:
+- patch 1: Pick up Eric Blake's formatting changes.
+- patch 2: Start the connect thread after the NBD server so the test no
+longer depends on the 1s connect retry, which made v1 fail in CI. Raise
+the connect wait to 1s.
+
+v2 -> v3:
+- patch 2: Restrict the test to qcow2. The luks CI failure was the
+missing key-secret and the parallels failure was the dirty-image repair
+message. Neither was timing.
+
+v3 -> v4:
+- patch 1: Add Eric Blake's Reviewed-by.
+- patch 2 (new): Detect closed TLS channels. A server may send
+  close_notify before closing, which the raw socket peek reads as data.
+- patch 3: Wait for the connect thread to park with
+  x-debug-query-nbd-client instead of sleeping. Add a TLS test with
+  a minimal NBD server that sends close_notify.
+
+v4 -> v5:
+- Change approach to detect a closed socket, as suggested by Daniel
+  P. Berrangé.
+- Merge the plain and TLS fixes into patch 2.
+- Drop all Reviewed-by and Tested-by tags, as the code and tests
+  changed.
+- patch 1 (new): Factor out the channel hand-over, so the next patch
+  removes the watch in one place.
+- patch 2: Watch the channel with qio_channel_add_watch instead of
+  peeking. Watch both G_IO_HUP and G_IO_IN to support UNIX sockets and
+  TCP. G_IO_HUP alone does not catch a TCP peer FIN.
+- patch 3: Add nbd-stale-connection to the auto group. Use a
+  pre-computed fixed key instead of generating one every run. Add a TCP
+  case to the nbd-stale-connection test.
+
+v5 -> v6:
+- patch 1: Add Eric Blake's Reviewed-by.
+- patch 2 (new): Store the AioContext the client connection runs in.
+- patch 3 (new): Address Eric's review on socket mode by always handing
+  over channels in non-blocking mode.
+- patch 4 (new): Address Eric's use after free review comment by
+  detaching the connection from its AioContext and waiting until no
+  context can still run its event handlers when releasing.
+- patch 5: Watch the channel with qio_channel_set_aio_fd_handler() in the
+  AioContext of the node instead of qio_channel_add_watch(). Drop the
+  g_source_is_destroyed() to address Daniel's review comment.
+- patch 6: Add Eric Blake's Tested-by and Reviewed-by.
+
+Guillaume Vincke (6):
+  nbd/client-connection: Factor out channel hand-over
+  nbd: Store the AioContext in the client connection
+  nbd/client-connection: Hand over a non-blocking channel
+  nbd/client-connection: Wait for AioContext detaches on release
+  nbd/client-connection: Fix client returning a closed channel
+  iotests: Add coverage for NBD connect thread start delay
+
+ include/block/nbd.h                           |   4 +
+ block/nbd.c                                   |   7 +
+ nbd/client-connection.c                       | 190 +++++++++++++---
+ tests/qemu-iotests/tests/nbd-stale-connection | 101 +++++++++
+ .../tests/nbd-stale-connection.out            |  36 +++
+ .../tests/nbd-stale-tls-connection            | 208 ++++++++++++++++++
+ .../tests/nbd-stale-tls-connection.out        |  14 ++
+ 7 files changed, 532 insertions(+), 28 deletions(-)
+ create mode 100755 tests/qemu-iotests/tests/nbd-stale-connection
+ create mode 100644 tests/qemu-iotests/tests/nbd-stale-connection.out
+ create mode 100755 tests/qemu-iotests/tests/nbd-stale-tls-connection
+ create mode 100644 tests/qemu-iotests/tests/nbd-stale-tls-connection.out
+
+
+base-commit: a8576ec53c3204c6335270e7b71270da272bf56a
+-- 
+2.43.0
+
 
