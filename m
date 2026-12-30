@@ -1,86 +1,87 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D12B6606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED4E8606A335
 	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 06:50:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cyyzLOu0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cpVtNlWf
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xinVr-0001Mu-HO; Wed, 30 Dec 2026 01:50:19 -0500
+	id 1xinVc-0001Aa-MP; Wed, 30 Dec 2026 01:50:04 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <equinoxisadev@gmail.com>)
- id 1xinVq-0001Mg-4T
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 01:50:18 -0500
-Received: from mail-pl1-x62d.google.com ([2607:f8b0:4864:20::62d])
+ id 1xinVW-00016O-D3
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 01:49:59 -0500
+Received: from mail-pl1-x62e.google.com ([2607:f8b0:4864:20::62e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <equinoxisadev@gmail.com>)
- id 1xinVo-0001Hw-8b
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 01:50:17 -0500
-Received: by mail-pl1-x62d.google.com with SMTP id
- d9443c01a7336-2f717c96531so41667135ad.3
- for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 22:50:15 -0800 (PST)
+ id 1xinVH-0005nq-1J
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 01:49:51 -0500
+Received: by mail-pl1-x62e.google.com with SMTP id
+ d9443c01a7336-2f738ca2b60so36745515ad.2
+ for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 22:49:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798613415; x=1799218215; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1798613381; x=1799218181; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=1t7iGd9tp8YL/N5OxYPIj0eGT5UEY5DQ2vXx+DKaWAo=;
- b=cyyzLOu0k5wE/TfYPpGxPOpk9NiJa5nVdaHbHiK5HIIvPIJ/lH58nhPN9EPlCJB5bH
- OsklHfvx0miASKKXgWHUV0AqtWRxfbB3hck9DVS9uZszd+0GY6oavmY7HWXzaNpBjF+6
- 7noIUnB8q1O53Suso05q0RkBmNejA8PC7fsLS3D3GG11WtAHRQ29R5SdG3JnOB1BBa1P
- U2hwEb4CbjDa/V2lOBhc3osiUaBZUgaes2V1lE04qjNBfVo+moXLVTnsfyJra58LyUhA
- oiIb1au1+f2JFmp84Uj244AET1e+AXxDc+byPIgnpRuVHSWEzFMFXy/QxD3zPs0SWuHK
- SJkg==
+ bh=UTKaGmkiwL7BBtlLFBVQtEDkKFCPMQH5J7sGyIiDo84=;
+ b=cpVtNlWfHGggwt7uSIblVBSD+WXD+2QBq2gziIfpya7JBmpF2+vO0Gn1NlwuyJ2BV+
+ Iv9fmIelkCiPtzO9HGRlXblQ/IhBl9zlm1lBJpzVW46bX7bxhKjfLz237iw+dV1BXqZK
+ PueIO/rejrWTPiN4E/nfpNtS/GCKHeNrEnKYfIDaAPDJFYSqH2X5kRBAYbw3/R7g4mw6
+ MMPLh5hWLYdMyPHHnwl++v3qb7Asyi38s5hVS8bijMRhs9jIsUw8CX7y4niDb+jWR8Ot
+ YNIR1B5mDbeSBPc3dRaqb+k61ubSWNu70k1ROtAbcfzU/VVYFBt61HTMUrXFIlNkdlT3
+ CcGA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798613415; x=1799218215;
+ d=1e100.net; s=20260707; t=1798613381; x=1799218181;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=1t7iGd9tp8YL/N5OxYPIj0eGT5UEY5DQ2vXx+DKaWAo=;
- b=iT6eWOFgdoOeubPW6juAMUkwcrboZexZ5pKJ/WXAT0GmlSqhIBs54Ih4wrH8aVUUV6
- ofsJA7cNUklqeoK9U4GfD5Oaden4ShAduWSF6jOaglwQs4ZMDc/V0AzELTuoJ2RPlS0B
- L36pq54LrcMrpav+WY4LN1/saKwjvCg1FgxKZQ8bUzBbaTZVlbkkCSlE5co9tdseF2h0
- 8lSfKWUS2/kbT6W+2pnX7+1GMU8Rb6TsuiVv+kp5GyTsDB2GPORxyyWDezv01RAIXQ0n
- C/21htwANMzHY1+BQJI9KJ4ZzisjtJhT89jFtlk7RkFh0JI7bHek9RsA0UPix6fh3DiI
- 5HAg==
-X-Gm-Message-State: AB4q+uEEg24WSu3M8WP3UmcBWDPhY9kDiintsamuZrFq7EgnJqAyhAni
- 2DquZSv7aUjIvOOCDuzIxTsRXUNO0sfUpmNpFgkQcFxlXDw3wlqNN28IY/VnCLZAJXY=
-X-Gm-Gg: AZFdTZevgIGCJSi+e/quvGenYMrW5T0xM5eFU1DPVi2gtjBzmN5BW8z41xaEVs8tMrs
- s8hw4OJbI5nUBLtyS7eIkQlmk4RLtFH21P8VQog+Ca6vUgvfxMstetSg1DSIN29vfV2VUUxEKBW
- UEGI14V2oaby13v106Ys3nbfqHgUFTdD0OpvS7mUuzOSNdFi8fduzh8i4tjiV5BB812mcXUzpr1
- kaiT/MAZ2soB4pca2thRXEPQY0dt68enLWJ/6OaVd8+HHvWSd09mNW5lXRQABREcmDmjKf48ETO
- np0/84YGrIu0jYozUWtLJN9J6WQZnfqJfpNUTH2pPCyqzCHI3gsIdJfpzE9kxqFPLLj2A1aJIB2
- zta5YD+KDoZbSbb53ukAYEkb2DZpSR14ZkzvPB2RgtN7xHBRQ/rJEb3zOKaoPbcc8dlTvlUbpPV
- 8HnhmSlZue1k8iURG3eKK7n6BsGURoo8Qkxi5zy3blB83ltki9Cad+goyGu+ub1SKGqbxsaFcHB
- ToxYreFi47yE0l9nMMsZgwzdQXc8TQ9clTPYVO1Vw9UXP61+W6hzpJRZ9NzGs8Wa9CQtx9A2V8+
- urWPDewqtG2v4kZNPL2LUeEVZVWnTGpVvYSoADrwuhpDddPKqgl21J2Fg78bikMwD/6c+p79Lrg
- 6UBnWYG39
-X-Received: by 2002:a17:902:ce8d:b0:2f5:335:9ccf with SMTP id
- d9443c01a7336-2f77214863cmr197386285ad.44.1798613414804; 
- Tue, 29 Dec 2026 22:50:14 -0800 (PST)
+ bh=UTKaGmkiwL7BBtlLFBVQtEDkKFCPMQH5J7sGyIiDo84=;
+ b=14lyVrVOxQ4mqNGNtvFP8NIMHu5ovKO+VmjkJVUB8HSNLFUL3Tf+lAitsj7ub8Wikt
+ 46ojuZ9r7KNC0SGaoJpeHWJ91FTxrX5c/DpyvykdoQKcC72L3MCGlWHH/tpfdTXUO26K
+ SQjbyK54BU11Nn3bafghBI2sBH4H58PILn6KwDw/AkLO19xaZav4oWgoVW7hTqGOe+oD
+ cpwFUmGPjSYWH7muBXvfaKWH8g1y2tf0g6PMqwsAth9u0HYUijrDiRXtfF3ss35UMhEj
+ Fc/R56Aii+W4yNmAuobrqkzhYicnSVYut4nfQ7zb3G2t9xCBzGzvuMqnnjqN2L8a82w1
+ V2bA==
+X-Gm-Message-State: AB4q+uGK9xeGAAgJgS83RkCFsllMYuWB4DqCLhtU0zde8uCoDR5aZbi3
+ VG7zHDWihsHb5uDJsea8J9/UYn6DzGmLmKLSxvNkobcXLX3J++KlAr1MJOAPBvlN5KQ=
+X-Gm-Gg: AZFdTZeNgv+7SponsguCFScWT9Vbxf+UbtBKH8F1Ku9GbJcJ5t8I9uAosEvNquzprOU
+ G+LfbXaoMIRNoL5skrhOQa8w3DQwySXiRJTi8X+c+Wz9GPqpZ/eT48jjGJp7rd5XSQabS8PLyHk
+ QnIbuNwYP3ctAAqJwfWw+/eIJunTuaVlCAI8xXbyVLn09Pdw/8CT1yfGReEKFTPX2AqjU1kISQX
+ UUzSYO7yzfdTU1VKnBDHAsn0r7y8Ica2xnia0FB3WtWeoEpWSES9w6caUTxpn/TnjkMccvbU6fr
+ DABtbzgNm1+1Hhwp2wWiDrmxTKRJvPu3Smd3xrvnhNNRaiUCo4DHBN4xs8MSrwHkh/QjKRKPDRp
+ BKgfqonbtAABtFIclgmcswP0gi5SWfn+iweL+S4itgPNiKpJYrM3/I3D/XKLpLimHPF4+Rm2lPw
+ TDRHlksRQpQY83T1MkJhn+TqlUlZUVooXgZBW/mx9nKUhwjVtfvOjUV66yZTlz39wcxU8M5zIZC
+ YNpgOBpWSn7iHq2S2ra1Xp/Pg1yG08/mIq6X7YAU1HpKYbZO4ARbpBVm//6gRXReW2UwxCHf0oX
+ bWfoHAV26jv8GKrXOOm+jUa6W5VhVUzNYsjFNHyAf8g2XvsKXtaUhWHHEz9vN162foih688lVwJ
+ WvabmTL1o
+X-Received: by 2002:a17:902:d4c4:b0:2f7:6ab3:1716 with SMTP id
+ d9443c01a7336-2f7723d8448mr217953545ad.55.1798613381256; 
+ Tue, 29 Dec 2026 22:49:41 -0800 (PST)
 Received: from omarchy ([183.82.109.90]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f7c58b880fsm103366795ad.15.2026.12.29.22.50.11
+ d9443c01a7336-2f7c58b880fsm103366795ad.15.2026.12.29.22.49.37
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 22:50:14 -0800 (PST)
+ Tue, 29 Dec 2026 22:49:41 -0800 (PST)
 From: Vemasani Karthikeya Naidu <equinoxisadev@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: deller@gmx.de, mr_lalley@yahoo.com, pbonzini@redhat.com, fam@euphon.net,
  farosas@suse.de, lvivier@redhat.com, pierrick.bouvier@oss.qualcomm.com,
  Vemasani Karthikeya Naidu <equinoxisadev@gmail.com>
-Subject: [PATCH 11/17] hw/scsi/scsi-tape: implement LOG SENSE
-Date: Wed, 30 Dec 2026 12:17:48 +0530
-Message-ID: <478d6a6cee76ace82a2f1a085f2ad29b4cc142d7.1798611984.git.equinoxisadev@gmail.com>
+Subject: [PATCH 02/17] hw/scsi: add scsi-tape device skeleton and basic
+ commands
+Date: Wed, 30 Dec 2026 12:17:39 +0530
+Message-ID: <41a59ca49166a9cfb248aa8fa863cef6d5918539.1798611984.git.equinoxisadev@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1798611984.git.equinoxisadev@gmail.com>
 References: <cover.1798611984.git.equinoxisadev@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62d;
- envelope-from=equinoxisadev@gmail.com; helo=mail-pl1-x62d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62e;
+ envelope-from=equinoxisadev@gmail.com; helo=mail-pl1-x62e.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -109,139 +110,369 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Craig Lalley <mr_lalley@yahoo.com>
 
-Add LOG SENSE for supported log pages (0x00), write error counters
-(0x02), and read error counters (0x03), tracking bytes read and bytes
-written during READ(6) and WRITE(6) and adding the scsi_tape_log_sense
-trace event.
+Add the scsi-tape device registration (CONFIG_SCSI_TAPE), request
+infrastructure, transfer-length validation, and non-motion commands:
+TEST UNIT READY, INQUIRY (standard and VPD page 0x00), REQUEST SENSE,
+and READ BLOCK LIMITS (advertising a 2 MiB maximum block length and
+1-byte minimum).
+
+Report exact response lengths in r->buflen and cap non-media transfer
+allocations at 64 KiB before allocating the request buffer.
 
 Signed-off-by: Craig Lalley <mr_lalley@yahoo.com>
 AI-used-for: code
 Signed-off-by: Vemasani Karthikeya Naidu <equinoxisadev@gmail.com>
 Reviewed-by: Helge Deller <deller@gmx.de>
 ---
- hw/scsi/scsi-tape.c  | 64 ++++++++++++++++++++++++++++++++++++++++++++
- hw/scsi/trace-events |  1 +
- 2 files changed, 65 insertions(+)
+ hw/scsi/Kconfig     |   5 +
+ hw/scsi/meson.build |   1 +
+ hw/scsi/scsi-tape.c | 309 ++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 315 insertions(+)
+ create mode 100644 hw/scsi/scsi-tape.c
 
+diff --git a/hw/scsi/Kconfig b/hw/scsi/Kconfig
+index 5743ee9b4d..06e7cab178 100644
+--- a/hw/scsi/Kconfig
++++ b/hw/scsi/Kconfig
+@@ -1,6 +1,11 @@
+ config SCSI
+     bool
+ 
++config SCSI_TAPE
++    bool
++    default y
++    depends on SCSI
++
+ config LSI_SCSI_PCI
+     bool
+     default y if PCI_DEVICES
+diff --git a/hw/scsi/meson.build b/hw/scsi/meson.build
+index 69fde0cf84..1c62115d8e 100644
+--- a/hw/scsi/meson.build
++++ b/hw/scsi/meson.build
+@@ -8,6 +8,7 @@ scsi_ss.add(files(
+   'scsi-disk.c',
+   'scsi-generic.c',
+ ))
++scsi_ss.add(when: 'CONFIG_SCSI_TAPE', if_true: files('scsi-tape.c'))
+ scsi_ss.add(when: 'CONFIG_ESP', if_true: files('esp.c'))
+ scsi_ss.add(when: 'CONFIG_ESP_PCI', if_true: files('esp-pci.c'))
+ scsi_ss.add(when: 'CONFIG_LSI_SCSI_PCI', if_true: files('lsi53c895a.c'))
 diff --git a/hw/scsi/scsi-tape.c b/hw/scsi/scsi-tape.c
-index 9e77e22fa9..180a3dfa55 100644
---- a/hw/scsi/scsi-tape.c
+new file mode 100644
+index 0000000000..b30c3339c9
+--- /dev/null
 +++ b/hw/scsi/scsi-tape.c
-@@ -107,6 +107,10 @@ struct SCSITapeState {
-     bool compression;           /* DCE, data compression pages */
-     bool buffered_mode;         /* BUF, mode parameter header */
- 
-+    /* Counters for LOG SENSE. */
-+    uint64_t bytes_read;
-+    uint64_t bytes_written;
+@@ -0,0 +1,309 @@
++/*
++ * SCSI sequential-access (tape) device emulation
++ *
++ * Copyright (c) 2026 Craig Lalley
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ *
++ * The medium is a host file in the SIMH ".tap" format: every data record
++ * is a 32-bit little-endian length header, the record bytes, one pad byte
++ * when the length is odd, and a copy of the length header as a trailer.
++ * A filemark is a lone header word of 0x00000000, an erase gap a lone
++ * 0xfffffffe, and 0xffffffff (or the end of the file) is end of medium.
++ *
++ * By default the drive identifies itself as an HP C1537A (DDS-3) with
++ * firmware L708; the "vendor", "product" and "ver" properties override
++ * that.
++ */
 +
-     char *vendor;
-     char *product;
-     char *ver;
-@@ -367,6 +371,7 @@ static int scsi_tape_write_record(SCSITapeState *s, const uint8_t *data,
-     }
-     scsi_tape_skip_data(s, len);
-     scsi_tape_note_extent(s, s->pos);
-+    s->bytes_written += len;
-     return 0;
- }
- 
-@@ -707,6 +712,7 @@ static int scsi_tape_read6_fixed(SCSITapeReq *r, uint32_t want)
-     }
- 
-     r->buflen = got;
-+    s->bytes_read += got;
-     if (stopped) {
-         /*
-          * INFORMATION is the number of blocks not read.  An
-@@ -789,6 +795,7 @@ static int scsi_tape_read6_variable(SCSITapeReq *r, uint32_t xfer, bool sili)
-     }
-     scsi_tape_skip_data(s, len);
-     r->buflen = n;
-+    s->bytes_read += n;
- 
-     /*
-      * Incorrect length: with SILI clear, a record shorter or longer than
-@@ -1221,6 +1228,59 @@ invalid:
-     scsi_tape_check_condition(r, SENSE_CODE(INVALID_PARAM));
- }
- 
-+/* Log pages */
++#include "qemu/osdep.h"
++#include "qapi/error.h"
++#include "qemu/cutils.h"
++#include "qemu/module.h"
++#include "qemu/units.h"
++#include "hw/scsi/scsi.h"
++#include "scsi/constants.h"
++#include "system/block-backend.h"
++#include "hw/block/block.h"
++#include "hw/core/qdev-properties.h"
++#include "hw/core/qdev-properties-system.h"
++#include "qom/object.h"
 +
-+static uint8_t *scsi_tape_log_param(uint8_t *p, uint16_t code, int size,
-+                                    uint64_t value)
++#define TYPE_SCSI_TAPE "scsi-tape"
++OBJECT_DECLARE_SIMPLE_TYPE(SCSITapeState, SCSI_TAPE)
++
++/* 0 is variable-block mode */
++#define SCSI_TAPE_DEFAULT_BLOCK_SIZE    0
++#define SCSI_TAPE_MIN_BUFLEN            256
++/* Largest record advertised by READ BLOCK LIMITS and variable transfers. */
++#define SCSI_TAPE_MAX_BLOCK_LEN         (2 * MiB)
++/* Largest transfer accepted for non-media commands. */
++#define SCSI_TAPE_MAX_OTHER_XFER        (64 * KiB)
++
++#define SCSI_TAPE_DEFAULT_VENDOR        "HP"
++#define SCSI_TAPE_DEFAULT_PRODUCT       "C1537A"
++#define SCSI_TAPE_DEFAULT_VERSION       "L708"
++#define SCSI_TAPE_INQUIRY_LEN           96
++
++struct SCSITapeState {
++    SCSIDevice qdev;
++
++    /* Byte offset in the image of the next record header; 0 is BOP. */
++    uint64_t pos;
++
++    /* Block length used for fixed-mode transfers ("block-size"). */
++    uint32_t block_size;
++
++    /* A medium is present and the drive is loaded. */
++    bool loaded;
++
++    char *vendor;
++    char *product;
++    char *ver;
++};
++
++typedef struct SCSITapeReq {
++    SCSIRequest req;
++    uint8_t *buf;
++    uint32_t buflen;
++} SCSITapeReq;
++
++/* Sense data */
++
++static void scsi_tape_check_condition(SCSITapeReq *r, SCSISense sense)
 +{
-+    stw_be_p(&p[0], code);
-+    p[2] = 0;
-+    p[3] = size;
-+    if (size == 8) {
-+        stq_be_p(&p[4], value);
-+    } else {
-+        stl_be_p(&p[4], value);
-+    }
-+    return p + 4 + size;
++    scsi_req_build_sense(&r->req, sense);
++    scsi_req_complete(&r->req, CHECK_CONDITION);
 +}
 +
-+/*
-+ * LOG SENSE: supported pages (0x00), write error counters (0x02) and
-+ * read error counters (0x03).  The emulated medium has no errors, so only
-+ * the bytes-processed counters move.
-+ */
-+static int scsi_tape_emulate_log_sense(SCSITapeReq *r, uint8_t *outbuf)
++/* Commands */
++
++static int scsi_tape_emulate_inquiry(SCSITapeReq *r, uint8_t *outbuf)
 +{
 +    SCSITapeState *s = SCSI_TAPE(r->req.dev);
-+    uint8_t page = r->req.cmd.buf[2] & 0x3f;
-+    uint8_t *p = outbuf + 4;
-+    uint64_t bytes;
++    uint8_t *cdb = r->req.cmd.buf;
 +
-+    switch (page) {
-+    case 0x00:
-+        *p++ = 0x00;
-+        *p++ = 0x02;
-+        *p++ = 0x03;
-+        break;
-+    case 0x02:
-+    case 0x03:
-+        bytes = page == 0x02 ? s->bytes_written : s->bytes_read;
-+        p = scsi_tape_log_param(p, 0x0003, 4, 0);      /* errors corrected */
-+        p = scsi_tape_log_param(p, 0x0005, 8, bytes);  /* bytes processed */
-+        p = scsi_tape_log_param(p, 0x0006, 4, 0);      /* uncorrected */
-+        break;
-+    default:
++    if (cdb[1] & 0x01) {
++        /* EVPD: only the list of supported VPD pages is implemented. */
++        if (cdb[2] != 0x00) {
++            scsi_tape_check_condition(r, SENSE_CODE(INVALID_FIELD));
++            return -1;
++        }
++        memset(outbuf, 0, 5);
++        outbuf[0] = TYPE_TAPE;
++        outbuf[1] = 0x00;           /* page code */
++        outbuf[3] = 1;              /* page length */
++        outbuf[4] = 0x00;           /* supported pages: 0x00 */
++        return 5;
++    }
++    if (cdb[2] != 0) {
 +        scsi_tape_check_condition(r, SENSE_CODE(INVALID_FIELD));
 +        return -1;
 +    }
 +
-+    outbuf[0] = page;
-+    outbuf[1] = 0;
-+    stw_be_p(&outbuf[2], p - outbuf - 4);
-+    trace_scsi_tape_log_sense(s->qdev.id, page, p - outbuf);
-+    return p - outbuf;
++    memset(outbuf, 0, SCSI_TAPE_INQUIRY_LEN);
++    outbuf[0] = TYPE_TAPE;
++    outbuf[1] = 0x80;               /* RMB: removable medium */
++    outbuf[2] = 0x02;               /* SCSI-2 */
++    outbuf[3] = 0x02;               /* response data format */
++    outbuf[4] = SCSI_TAPE_INQUIRY_LEN - 5;
++    strpadcpy((char *)&outbuf[8], 8, s->vendor, ' ');
++    strpadcpy((char *)&outbuf[16], 16, s->product, ' ');
++    memcpy(&outbuf[32], s->ver, MIN(4, strlen(s->ver)));
++    return SCSI_TAPE_INQUIRY_LEN;
 +}
 +
- static int scsi_tape_emulate_inquiry(SCSITapeReq *r, uint8_t *outbuf)
- {
-     SCSITapeState *s = SCSI_TAPE(r->req.dev);
-@@ -1388,6 +1448,10 @@ static int32_t scsi_tape_send_command(SCSIRequest *req, uint8_t *buf)
-         r->awaiting_data_out = true;
-         return -(int32_t)req->cmd.xfer;
- 
-+    case LOG_SENSE:
-+        buflen = scsi_tape_emulate_log_sense(r, outbuf);
++static int scsi_tape_emulate_read_block_limits(uint8_t *outbuf)
++{
++    memset(outbuf, 0, 6);
++    outbuf[1] = (SCSI_TAPE_MAX_BLOCK_LEN >> 16) & 0xff;
++    outbuf[2] = (SCSI_TAPE_MAX_BLOCK_LEN >> 8) & 0xff;
++    outbuf[3] = SCSI_TAPE_MAX_BLOCK_LEN & 0xff;
++    outbuf[5] = 1;
++    return 6;
++}
++
++static bool scsi_tape_xfer_refused(const SCSIRequest *req, const uint8_t *buf)
++{
++    return req->cmd.xfer > SCSI_TAPE_MAX_OTHER_XFER;
++}
++
++/* Commands that are answered whether or not a medium is loaded. */
++static bool scsi_tape_cmd_needs_no_medium(uint8_t opcode)
++{
++    switch (opcode) {
++    case INQUIRY:
++    case REQUEST_SENSE:
++        return true;
++    default:
++        return false;
++    }
++}
++
++static int32_t scsi_tape_send_command(SCSIRequest *req, uint8_t *buf)
++{
++    SCSITapeReq *r = DO_UPCAST(SCSITapeReq, req, req);
++    SCSITapeState *s = SCSI_TAPE(req->dev);
++    uint8_t *outbuf;
++    int buflen = 0;
++
++    if (scsi_tape_xfer_refused(req, buf)) {
++        scsi_tape_check_condition(r, SENSE_CODE(INVALID_FIELD));
++        return 0;
++    }
++
++    if (!r->buf) {
++        r->buflen = MAX(SCSI_TAPE_MIN_BUFLEN, req->cmd.xfer);
++        r->buf = g_malloc0(r->buflen);
++    }
++    outbuf = r->buf;
++
++    if (!s->loaded && !scsi_tape_cmd_needs_no_medium(buf[0])) {
++        scsi_tape_check_condition(r, SENSE_CODE(NO_MEDIUM));
++        return 0;
++    }
++
++    switch (buf[0]) {
++    case TEST_UNIT_READY:
 +        break;
 +
-     default:
-         scsi_tape_check_condition(r, SENSE_CODE(INVALID_OPCODE));
-         break;
-diff --git a/hw/scsi/trace-events b/hw/scsi/trace-events
-index b8f4c7da17..8307bcf606 100644
---- a/hw/scsi/trace-events
-+++ b/hw/scsi/trace-events
-@@ -422,3 +422,4 @@ scsi_generic_pr_state_preempt(uint64_t key, uint8_t resv_type) "key=0x%" PRIx64
- scsi_tape_read6(int target, int lun, uint32_t tag, int fixed, int sili, uint32_t xfer, uint32_t delivered, int ili, uint32_t info) "target %d lun %d tag 0x%x fixed %d sili %d xfer %u delivered %u ili %d info 0x%x"
- scsi_tape_mode_sense(int target, int ten, int page, int dbd, int len) "target %d MODE SENSE ten %d page 0x%02x dbd %d len %d"
- scsi_tape_mode_select(int target, uint32_t block_size, int buffered, int compression) "target %d MODE SELECT block_size %u buffered %d compression %d"
-+scsi_tape_log_sense(int target, int page, int len) "target %d LOG SENSE page 0x%02x len %d"
++    case INQUIRY:
++        buflen = scsi_tape_emulate_inquiry(r, outbuf);
++        break;
++
++    case REQUEST_SENSE:
++        /* Pending sense data is returned by the SCSI bus layer. */
++        buflen = scsi_build_sense_buf(outbuf, r->buflen,
++                                      SENSE_CODE(NO_SENSE), true);
++        break;
++
++    case READ_BLOCK_LIMITS:
++        buflen = scsi_tape_emulate_read_block_limits(outbuf);
++        break;
++
++    default:
++        scsi_tape_check_condition(r, SENSE_CODE(INVALID_OPCODE));
++        break;
++    }
++
++    /* A CHECK CONDITION above has already completed the request. */
++    if (req->status != -1) {
++        return 0;
++    }
++    if (buflen <= 0) {
++        scsi_req_complete(req, GOOD);
++        return 0;
++    }
++    r->buflen = (uint32_t)buflen;
++    return buflen;
++}
++
++static void scsi_tape_read_data(SCSIRequest *req)
++{
++    SCSITapeReq *r = DO_UPCAST(SCSITapeReq, req, req);
++    uint32_t n = MIN(r->buflen, req->cmd.xfer);
++
++    if (n) {
++        /* The whole reply is handed over in one go; the next call ends it. */
++        r->buflen = 0;
++        scsi_req_data(req, n);
++        return;
++    }
++    scsi_req_complete(req, GOOD);
++}
++
++static uint8_t *scsi_tape_get_buf(SCSIRequest *req)
++{
++    SCSITapeReq *r = DO_UPCAST(SCSITapeReq, req, req);
++
++    return r->buf;
++}
++
++static void scsi_tape_free_request(SCSIRequest *req)
++{
++    SCSITapeReq *r = DO_UPCAST(SCSITapeReq, req, req);
++
++    g_free(r->buf);
++}
++
++static const SCSIReqOps scsi_tape_reqops = {
++    .size         = sizeof(SCSITapeReq),
++    .free_req     = scsi_tape_free_request,
++    .send_command = scsi_tape_send_command,
++    .read_data    = scsi_tape_read_data,
++    .get_buf      = scsi_tape_get_buf,
++};
++
++static SCSIRequest *scsi_tape_new_request(SCSIDevice *d, uint32_t tag,
++                                          uint32_t lun, uint8_t *buf,
++                                          void *hba_private)
++{
++    return scsi_req_alloc(&scsi_tape_reqops, d, tag, lun, hba_private);
++}
++
++static void scsi_tape_realize(SCSIDevice *dev, Error **errp)
++{
++    SCSITapeState *s = SCSI_TAPE(dev);
++    bool read_only;
++
++    if (!s->qdev.conf.blk) {
++        error_setg(errp, "drive property not set");
++        return;
++    }
++
++    read_only = !blk_is_inserted(s->qdev.conf.blk) ||
++                !blk_supports_write_perm(s->qdev.conf.blk);
++    if (!blkconf_apply_backend_options(&s->qdev.conf, read_only, false,
++                                       errp)) {
++        return;
++    }
++
++    if (!s->vendor) {
++        s->vendor = g_strdup(SCSI_TAPE_DEFAULT_VENDOR);
++    }
++    if (!s->product) {
++        s->product = g_strdup(SCSI_TAPE_DEFAULT_PRODUCT);
++    }
++    if (!s->ver) {
++        s->ver = g_strdup(SCSI_TAPE_DEFAULT_VERSION);
++    }
++
++    s->qdev.type = TYPE_TAPE;
++    s->qdev.blocksize = s->block_size;
++    s->pos = 0;
++    s->loaded = blk_is_inserted(s->qdev.conf.blk);
++}
++
++static const Property scsi_tape_properties[] = {
++    DEFINE_PROP_DRIVE("drive", SCSITapeState, qdev.conf.blk),
++    DEFINE_PROP_UINT32("block-size", SCSITapeState, block_size,
++                       SCSI_TAPE_DEFAULT_BLOCK_SIZE),
++    DEFINE_PROP_STRING("vendor", SCSITapeState, vendor),
++    DEFINE_PROP_STRING("product", SCSITapeState, product),
++    DEFINE_PROP_STRING("ver", SCSITapeState, ver),
++};
++
++static void scsi_tape_class_init(ObjectClass *klass, const void *data)
++{
++    DeviceClass *dc = DEVICE_CLASS(klass);
++    SCSIDeviceClass *sc = SCSI_DEVICE_CLASS(klass);
++
++    sc->realize = scsi_tape_realize;
++    sc->alloc_req = scsi_tape_new_request;
++    dc->desc = "virtual SCSI tape drive (SIMH .tap image)";
++    device_class_set_props(dc, scsi_tape_properties);
++}
++
++static const TypeInfo scsi_tape_info = {
++    .name          = TYPE_SCSI_TAPE,
++    .parent        = TYPE_SCSI_DEVICE,
++    .instance_size = sizeof(SCSITapeState),
++    .class_init    = scsi_tape_class_init,
++};
++
++static void scsi_tape_register_types(void)
++{
++    type_register_static(&scsi_tape_info);
++}
++
++type_init(scsi_tape_register_types)
 -- 
 2.56.1
 
