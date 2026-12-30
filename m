@@ -1,45 +1,45 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C726C606A335
-	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 05:54:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF10E606A335
+	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 05:54:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=EmUzauO8
+	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=kpKbULUM
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1ximcH-0007tO-Fq; Wed, 30 Dec 2026 00:52:53 -0500
+	id 1ximbL-00064l-SX; Wed, 30 Dec 2026 00:51:56 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jamin_lin@aspeedtech.com>)
- id 1ximZg-00052m-62; Wed, 30 Dec 2026 00:50:13 -0500
+ id 1ximZX-0004zI-SK; Wed, 30 Dec 2026 00:50:04 -0500
 Received: from mail-japaneastazlp170120005.outbound.protection.outlook.com
  ([2a01:111:f403:c405::5] helo=TYPPR03CU001.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jamin_lin@aspeedtech.com>)
- id 1ximZb-0007HO-Pu; Wed, 30 Dec 2026 00:50:10 -0500
+ id 1ximZV-0005vo-Li; Wed, 30 Dec 2026 00:50:03 -0500
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XNXentN1SiLV5OE+BAg7ItJOMI3DqqRS5EeLOSyMJXs+IQPz5nNnOpoE+2PpR3An3jxiQib3awE+iKuavda1G+ea5y4veLwbLYlXXSUxvCxh6uBOzkBowkllpAplQU/USAElA73wj6AbvkiFnJK3IXQgYHHI47ZAMbEy5xoyj1imhNluMwUOsRmWlr/zPgwD0Rkl+pZQivmOBgMwrMjMuU8LcbthTgT1URXVVboSdsqh4sdLS7rh97jM3MofRlv3O91r9WwJJ569r3duAVRhp2/dIjACVaJ+vbufo+HPgqiMdPmZFzvaw3mczqcs0jbhKxc83JKQYpvCvXbHVO5I9Q==
+ b=v3O3XahWcc5OYTR4EmfNPBy9mP1XxrNBzdY3HvrkOMplyauNehMnyWd8sUPYCrLVLbYFuGJUiq8U8JxYIkcnoGQ/oUarWL2G40z18uGCP7jGOdsY5CK5ddrT9gG+hdPIRiT7xsFwUJApYYrb5Il8TAryC0lBr2lgxNsem1S2rvGOIex0S9TkQfetTHK4NGvsyoJnJil3nVGhbtUTQj6Anq2jjTLWTuKdqpG90YfCMQqqlbfzNhdYVuTwxn+jFsEfaHoKDaYbYss/yUDG8YJsyxsBO8Wl1wff27Ic+QqSVsawOmnakQ4y6kkX2TZb0E/q0NJrWZ1+w7kXvRzhywylLw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lU47q24tTHSJdOyBbQ/7CPJUemJS+ymUgFQzr+f9+1k=;
- b=t6Vm22EipmSb5rtpKeGUhuPSlbFKVAiw+hzl62aQncEttoIjk9T2EJLoSNssMNbtBJl5PoZ/JjB7WITmHI8bRJyaycTw5/AY5kjInHTFPSuwIh2fw8sAQJlcz+6uTe08fLXX9iIZ6ZLQjtkzrRgntRwgvBCrHKoUd7hXGqY20Ac3+FUtE4YJ417oX+N6cNAMt/+XSxf3JygqlQXnAo0GaxMrY0TczQVXjHQJ1mJi1Y2f6Bc4+/Alu4U3Fr8MjQKw1EiW6hyi1GXpuRaTpkECXk5gb4p8ZywlajK9YS4OuT7R2JcrunCg6RIda73NuXCNlGjCZiGPjws2Ax82zp5YSA==
+ bh=i9wTGjCABXS9CGN1YW5yp/c+T8Zjo/j4SSI2WBiY5qA=;
+ b=nYgZdA6XsmQJwOTrT4whUN/4Brpy9c0QQA6hGGmN///JlGkbDNG1rB1B0g98+NP3ZEM35M5/w0vyQBEwJCS6r37RwK7pC7waWLURT45gLMxd3EZnrYw8wX8fuxwatzqbgezCBMprgECP/L5kpT0wlI5s4GgFcy+boAHjZ8z7D8lnwY7UAkpEXBzXGkT58N/gWMfEqMzGqqgCwuSdHJoaSrMAEY7yupvcmp6p8e4BF/LqRcSAGp69zvXHrtOQhYPQ71ZFzLh5RZc3fnUZrHKobZP6csmNN3amsOmpC9rJWOf5Zj9HO9CFPlLR3KYUFRnZdabXKvjx9k0vaiKy+wzBsw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=aspeedtech.com; dmarc=pass action=none
  header.from=aspeedtech.com; dkim=pass header.d=aspeedtech.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aspeedtech.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lU47q24tTHSJdOyBbQ/7CPJUemJS+ymUgFQzr+f9+1k=;
- b=EmUzauO8Gq9rRBzLR8diMNqofStqapct3jfxjVVTbFxK03Gj4TqKhdowL0ZU9mkBO2CqnS2sAoEGydYKmLoWdeV4gapGXX4xH6tzvxw1Ibp6kdZGgFGdBCTaIk0WHBkxn77Cqi2CPfKFENkab16M5psPc0KDJyMDffsZyzlLRghNaxkTaIKExs88HmJ6sEG9BWGlbObU+KpGhI9heU500414vIsVPfqxnOSEQhChr5CI0dcqLUEHbt7I1sk+RY/isBdTv/MS3g1EQ8TkZSC5zwiRxfJmIC9KRnXLiOXT1hGDjaPWpeSFI/ZuHaW0BFMn+g6HjZPWnduBTgXDnJmCzg==
+ bh=i9wTGjCABXS9CGN1YW5yp/c+T8Zjo/j4SSI2WBiY5qA=;
+ b=kpKbULUMbBzgw80J/4gVufeKaCXIWrF4YU5mY/KtontD0rUbeBi8UPr3pS4G+560bAWQ9doM3vp2jwCXr+ndFz+dl9U30UZ2joWX0R7/C1vsvVZl42ia7/9b1VBJYyfJGIjFJLFdjx+oVOliKkxZbV2GR8+hudQXgw0nWAFgpOWwdOQ62T9cfNzcd6Cyg9aYDG4Q2etvYJT1tW5UnMqCi3UfYK9FhO/ca50kfqzFBkjkfVBfTJN5zS/iqFPnRyxuGOGIkep8Rx5zM5dgp/JwubNKdRvjyctHZlg8pA4/04ex0g1ZYqLssOkZYgnxA4QoZ5N8lm3BBOMBSi3QCD1Iaw==
 Received: from SEZPR06MB7362.apcprd06.prod.outlook.com (2603:1096:101:253::10)
- by SI4PR06MB8921.apcprd06.prod.outlook.com with HTTP via P2P;
- Wed, 30 Dec 2026 05:50:03 +0000
+ by JH0PR06MB7326.apcprd06.prod.outlook.com with HTTP via P2P;
+ Wed, 30 Dec 2026 05:49:55 +0000
 Received: from SEZPR06MB7362.apcprd06.prod.outlook.com
  ([fe80::cd2d:35d2:a702:1de6]) by SEZPR06MB7362.apcprd06.prod.outlook.com
  ([fe80::cd2d:35d2:a702:1de6%7]) with mapi id 15.21.0755.013; Wed, 30 Dec 2026
- 05:50:03 +0000
+ 05:49:55 +0000
 From: Jamin Lin <jamin_lin@aspeedtech.com>
 To: =?iso-8859-1?Q?C=E9dric_Le_Goater?= <clg@kaod.org>, Peter Maydell
  <peter.maydell@linaro.org>, Kane Chen <kane_chen@aspeedtech.com>, Pierrick
@@ -47,13 +47,11 @@ To: =?iso-8859-1?Q?C=E9dric_Le_Goater?= <clg@kaod.org>, Peter Maydell
  <qemu-arm@nongnu.org>, "open list:All patches CC here"
  <qemu-devel@nongnu.org>
 CC: Jamin Lin <jamin_lin@aspeedtech.com>, Troy Lee <troy_lee@aspeedtech.com>
-Subject: [PATCH v1 18/27] docs/specs/aspeed-intc: Describe the AST2700
- interrupt routing
-Thread-Topic: [PATCH v1 18/27] docs/specs/aspeed-intc: Describe the AST2700
- interrupt routing
-Thread-Index: AQHdmCGdjl+pZ3sQYESOsK379/G10A==
-Date: Wed, 30 Dec 2026 05:50:02 +0000
-Message-ID: <20261230054939.2760302-19-jamin_lin@aspeedtech.com>
+Subject: [PATCH v1 12/27] hw/intc/aspeed_intc: Remove the old SSP models
+Thread-Topic: [PATCH v1 12/27] hw/intc/aspeed_intc: Remove the old SSP models
+Thread-Index: AQHdmCGY0gvRwIbvDEqov+WHj+7VfA==
+Date: Wed, 30 Dec 2026 05:49:55 +0000
+Message-ID: <20261230054939.2760302-13-jamin_lin@aspeedtech.com>
 References: <20261230054939.2760302-1-jamin_lin@aspeedtech.com>
 In-Reply-To: <20261230054939.2760302-1-jamin_lin@aspeedtech.com>
 Accept-Language: zh-TW, en-US
@@ -62,52 +60,52 @@ X-MS-Has-Attach:
 X-MS-TNEF-Correlator: 
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=aspeedtech.com;
-x-ms-traffictypediagnostic: SEZPR06MB7362:EE_|SI4PR06MB8921:EE_
+x-ms-traffictypediagnostic: SEZPR06MB7362:EE_|JH0PR06MB7326:EE_
 x-ms-publictraffictype: Email
-client-request-id: e34cbf99-ef23-45d1-bca6-77f188334f09
-request-id: 81a3c374-c38c-4ce9-e4f0-08df6638bfad
-x-ms-office365-filtering-correlation-id: 81a3c374-c38c-4ce9-e4f0-08df6638bfad
+client-request-id: 31d361d6-daa8-4bdd-9f49-e22082ae310a
+request-id: 3b01f030-60b9-4e9f-c676-08df6638bb2e
+x-ms-office365-filtering-correlation-id: 3b01f030-60b9-4e9f-c676-08df6638bb2e
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam: BCL:0;
- ARA:13230040|1800799024|376014|23010399003|261223233116899003|366016|22082099003|18002099003|10067099003|261026121527099003|261021123027099003|261009223027099003|261022075727099003|261102123227099003|261021121427099003|56012099006|38070700021|3023799007;
-x-microsoft-antispam-message-info: d0R5LV/eNX5MCZFAaZkU5/se533O6TYcSanK+B0lNV8V4vTC04lWSG9DlXa0eNA55U1+oKLspmjNzPvMEQ2uwb/xfnGkxzgAuCDxDUGjph980/8K2/kt+HekwZsnig1lLQ+inFz8A7z+OB1KbEQ4eH08CSI+0TyRswD64VAdSlyFfVRoofDbeDQjoqE9uFynsntvLE1pNHgH+6GtVkmzHaR+PmxccVS/oQ9QvW4owCUCgfy2DwYl1upyiWo+HSe55cpL2OlzwjFhQT6Nf7Ip8gRlSHCZPka9d0rCWM3zJkOMNhWWTe2tZW7+Eo0d6seRaCqnY9Gyk+vmfyd3UpsCoPH6FfdbE8Dfuhj5eUKA/uGF8Bg7BRWC9lNiXpQfo+eTQKOvxWcC+qtu0U711QeEti3oQ1OAuYLdEITvbxdp18rCFgRGuaDh/mH9DH8o9OMjze3n6V/eUZJSIuiVziLopAQprIHvE7V3MTpcTd+23QivYpGzsNaHy8yOZ+3Bo3dg4EcFWZlMX+A/7Mjrcg35VxRRHnzQeFn2cWSJwALwo0/V/rr46OFjGpVoyngIsP6lzLwuCudw81gRCvQ2BlpX0SdTTp35VjmzUcGK5Jv7eour13W3CaLLi69dFodkIW5W8m/fYLjbKxmExOcEzFeNaL40aa01sHqO4miW+/I8tFdiGq2RWH0EN7QxI+qejcKH+gCP7qLOq6AG3ujQ0eOy7YOxwMQwoIH1AwpDaI9IxLc=
+ ARA:13230040|376014|261223233116899003|23010399003|1800799024|366016|5023799004|56012099006|38070700021|22082099003|18002099003|261026140227099003|261028144727099003|261022105027099003|261102123227099003|261009223027099003|261021121427099003|261009221227099003|261021123027099003|10067099003;
+x-microsoft-antispam-message-info: dH8bLP4ekPSECFXpFSZ0X58pP+ptbqHbFWYGHO4d26fdB8vgrtRCjAqoHlCYp8cmSBAQdDZPC0vRRifsoWApc4+jgvBrYNEQtaWCjs0dtlYL5nMJZ1Tb8f5jep3Vw29xvAsxmOvgWduErJwP3oqmNl/B242yyw3Ovzi/m4sXACfgU+4G3cNZ5yLtzWSJUI9JUxcOGZJpIH4tfASzrcAABh1aCNOUMfmewBczvua6hLbGZEyrLtQ0fk89SO6NN+CwSQr7esREjSfyYeQ/jm2h1Tz4cdIyEUbD5Kqb+VRg2CJaJl0VGysMzh20hI6QetOwblpdej4D0D6TCa3auO20y3cw4UW6tbzzbHDWcCiNBBnvZiDdaVkCTKV1CJtRka/lRmEh2uzlKSPP06yYh6uECaIItJiYbb7gYI5Sk5VV/1l5/3sKyUjIPhS9ctfYayAWy0GcND5mFGIMYsgww1M9boT9uMLiDx9FdjL+3Y9BaTLIIiqD0ZsGl96QmVFXPD0Qzp26PceXcL5op2EjxGLnnHooks7zmCiHurtbr4dhn4AU+8WCa0hn7csQycky+pd4+2Z5J5KCcPAoofrIzgkVomj1BaKT5qjAHtOb77llnXyyxtMdbEhMyw/9YGNYqYkazKp4iv7gQYAygnQXr/PHR7r0R4TmsfuD11ZxFNJkS/uHH2hZCQJFaTLjAAVbpz/YkrE5ye1K01dOiNOdXN+22gODDyBchYKLJ45529BbbCw=
 x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(376014)(23010399003)(261223233116899003)(366016)(22082099003)(18002099003)(10067099003)(261026121527099003)(261021123027099003)(261009223027099003)(261022075727099003)(261102123227099003)(261021121427099003)(56012099006)(38070700021)(3023799007);
+ SFS:(13230040)(376014)(261223233116899003)(23010399003)(1800799024)(366016)(5023799004)(56012099006)(38070700021)(22082099003)(18002099003)(261026140227099003)(261028144727099003)(261022105027099003)(261102123227099003)(261009223027099003)(261021121427099003)(261009221227099003)(261021123027099003)(10067099003);
  DIR:OUT; SFP:1102; 
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?nPKxANMsQwc1DKHLFNniknq7j24Tbbxd8iGxz0iQOV33TtIEcGKaWJePnh?=
- =?iso-8859-1?Q?7ec6rvSTwUhcIi7dkC2072tUhrCVHTqm7etMyuQf9CUDad4UihEsi4i4Is?=
- =?iso-8859-1?Q?JGQK95Jixayl59Sab9pnVWZQb0BwsWtFArwgjs/Oc1sLm7f6uI1XQPsfJe?=
- =?iso-8859-1?Q?wrzmwydZjkOC+wsoSGBO8NqmgWYv7zSX0BadfI3nHDO0ZGkCvpOkpt1dps?=
- =?iso-8859-1?Q?OrzRKv1MQ80RiqrQBiNWYYFU11EzrX85vYijsFETOPFesGnl3aAp/FApI3?=
- =?iso-8859-1?Q?S+1FuW9On5kmnQc0pj4IRZrdXoNrVyJXxUEoQTrKqffnuj7pPP0xM3ZDQM?=
- =?iso-8859-1?Q?+7681KK8Fhu8Og6vxwY5n3MjIkI5hcpL/iif7O9xOsZh3buK0KwMkG5nuS?=
- =?iso-8859-1?Q?NqifrPxAq1lMO525PDqqw3fqnrYNjHdoT9F6LuDi97bvDV1Cz845uMM3FG?=
- =?iso-8859-1?Q?RcrrKPQi6/FUl/ZBAZAcSkk/cik61FHRr7s1b/lFRzSg88mhvOI6t4iA48?=
- =?iso-8859-1?Q?aEBL+VqmJA46AbbYpHJniBtouZno2Df3mVZ54mEPmt9eqsCnfn1EQa9vor?=
- =?iso-8859-1?Q?8CI5NubxIrGHh7HTcB2tag2vQnr6s5KKLbu3yJXCtpIjvbnYfKVUzSd+H4?=
- =?iso-8859-1?Q?PvnfK2z04mCp84gRGxYSpKJBxFGWkdK4uegc3cE7zs1E8i1U+UvY8WR8pi?=
- =?iso-8859-1?Q?ZWUEFF0g6djGr4Q12BGx0vEr8myKqh2Vi1r1g5k8iwN0+Nyzex8QBUMCAn?=
- =?iso-8859-1?Q?M2poH/CyTdGh77AjVICoscjEODBDCYM+008FfulC0TUYZi8uVW7YLdG9ua?=
- =?iso-8859-1?Q?Em3nqnVEjsw5I0bt44wjb5lV+TFNetGVswt0tPz2MrcIcdOiDo7qyF6EHW?=
- =?iso-8859-1?Q?Z6y7jRAP4iN8y9KgnKpCnFdbvp8I2WJ9MBqGnJyr5+ZqqeD8q6x712QpRC?=
- =?iso-8859-1?Q?jo5JxLjqWF5HnLzx/8Q1uhGZ7vumIWE4hgGYwtgwHqRHWhXGip85WgXShm?=
- =?iso-8859-1?Q?f2TT+4dYVSe0YmAGMQbRCgH5dde4xsyejjjtqbwroxUdADO39LqMO8l1fn?=
- =?iso-8859-1?Q?UP4ofOtGC7c87pU00J2aKtz9DJ6rCbiEr6w/hmKZqMTgmvFo2gI7UMQMoa?=
- =?iso-8859-1?Q?H7mqzPdWMnuqPTXwVOW53taV91m2TsfUjCbCDmAdZbYBQ8DCIGYpAb/qaX?=
- =?iso-8859-1?Q?BGTulTTr8wou3w8FQKZopK4HnNNH4Afuqhq8mZOMCsNz5Jgo5kKeYwpeYS?=
- =?iso-8859-1?Q?NHOOiULx7UHlDNgSq+OPoNJFsTvswIezIvHY5PIi4dl9cymkdWBMFICRWw?=
- =?iso-8859-1?Q?QhV9CeF2GM6SKC4sGYffsByvsmndjwnnXmsV0uByp1F3SYl7ISmlqNMioo?=
- =?iso-8859-1?Q?KsuegWRF11fk4/tv3d7zuFi8b3D1iEHa/7iW2pBCSnjpVBx16IZS4ohDXw?=
- =?iso-8859-1?Q?YiNoocpUMqLHPOVfQ8XTHmnqoOntXhNeQMjchkKE/ZHoebQX2daSIYvCX9?=
- =?iso-8859-1?Q?TDq7ni7BC8it3VCN02jClJiFpGtIQEcDxJQBuHxG3d01/muf2wI5nkAAdo?=
- =?iso-8859-1?Q?pngYB6zCvYaX1yW1VhTG6eNkR82aEVIiW5tRXf+WVwHltzCJwrx9D+9P0Z?=
- =?iso-8859-1?Q?pujA71rwVKvWZerev/0GPLM085Lr6wqIl02gM9kpAksCZPqGJZ9pW9yaK0?=
- =?iso-8859-1?Q?oiiHdOcpLC6mlQzsp6VEHKfG9RPB8vgqhqlRHwQBzIt9yhLTGmck/q8ajQ?=
- =?iso-8859-1?Q?pY16FpX/C1JzqljrfHMS4GgEYmd6KSby4ARFuBbQ5zV1jBYqGBL6eSR2ab?=
- =?iso-8859-1?Q?RRHbvrtylw=3D=3D?=
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?IAnv/oxC6EKMuSpVUbA+xrRGRnP9ggJU4hACkkkx3R/QETC3t/Zf8PTKnu?=
+ =?iso-8859-1?Q?G3boCf1M0K3EVD22OUhN6f7pfs38uXYBOdra1FiSoU1NiIMCFO3xhz0D8S?=
+ =?iso-8859-1?Q?95ZdXnEUn9ZwoD5WSWSrFV5guTDmHk3lTux6i0Et+HQREl692cg1bvMKPa?=
+ =?iso-8859-1?Q?84E3O09A8af/avZ8kgtqhb8OsKSQQIzEPi52+zS6VO+o8MMkC0xwZMfNBe?=
+ =?iso-8859-1?Q?f7fYk59TEtLjSgc/ADKdvCVPXW5QrvqtyEv6UkwnsDb0fVYQTorz1Mwk1Y?=
+ =?iso-8859-1?Q?F5rIRqGUJgmimhTR+0GQe51A40PY/AzpuK/RKTm0QK1H2pQ2tMTEro6ec5?=
+ =?iso-8859-1?Q?oIAv/jeLV3Yh4WGR4CFeFXS0Uts6JdLBbrNYD5WzELE8hIyUcP7B0hQ2di?=
+ =?iso-8859-1?Q?8jCkSKTAQ/yIhEJgJ0mh19lGpms3atKXLSN2EL8zHgSXu2rdk2QZwHc+Aa?=
+ =?iso-8859-1?Q?pfjDb2BxbNO65wpA0f47+ormNUhPIzPohO1bFn2fK8gXKWO/p48Uebihnm?=
+ =?iso-8859-1?Q?SYLmCI2RWDiBjDl15D2VWzUXv/C07HmqfgnnEV/4yE2R/DrNJXr8nxHRSc?=
+ =?iso-8859-1?Q?1w3VeMVoI/WiWLUsKYKa9yZmAwRtJefXILkLujknAcmwXp9BU3vh6SX/0M?=
+ =?iso-8859-1?Q?WtDRhQANLzLRjd91pLpwEesDdQynvGm4947pn1xXXDp2GWr5KAZe2QOGZn?=
+ =?iso-8859-1?Q?Nzja1TOODGSfdN1TgWFA5Z3mhU55sBnikS9/vuYoerwUJt/it7T/DV5zfl?=
+ =?iso-8859-1?Q?Eb5hYA6zmyrWsIQ7BxSxS4OrKKNRMAbIZMw5VHgsJkTMyII0OdiuCZ4Ibz?=
+ =?iso-8859-1?Q?OLF6YEUA+9zBjccIjj7N6ib7R8qiXvum+6VeKopYMOTdJe4s494GdBC2bB?=
+ =?iso-8859-1?Q?xUF1BWPttQtubHRVfR2AIA8TMlwbF9GHDhqIrr0k8aX0VRaUCuPFQs/olW?=
+ =?iso-8859-1?Q?g5kFJ6mhHeaC34BmP1CXapu1HZFihVNrUS01CcrK5/OKs1wnGwLsyuBIps?=
+ =?iso-8859-1?Q?iDJvUM54qh5BiFyiJoh8rkyzJLV4vgxDCvj5x+YS05rrfYmzlMisMoHRRt?=
+ =?iso-8859-1?Q?1pErWpkYHnfWO3H9RXm8rSAbzfiMhMdJYHhCgXNb94W05x9AnhXYq9+zCH?=
+ =?iso-8859-1?Q?GC6kUEbD0Xay9U22rng323yhRyPqRnW0K1qrZxWaD5sw/s78+TX//ml2Ma?=
+ =?iso-8859-1?Q?6qc4BEfZVs0rZwdoZyh051jSPTb+KYBFVH1UT7krUQuI/vkrRqHbJoigVS?=
+ =?iso-8859-1?Q?muOPcxIuV7BWbfrLyQ46ZbOe2MK4Jlql7IGBWyWkIZCT5e5eELxZqjUSxc?=
+ =?iso-8859-1?Q?76rmlFZMTJ0Lo+OdD4l2BpXsBnwWQJtIAbCbHK+pQnBt7kGLnzhnH+Amee?=
+ =?iso-8859-1?Q?7KCgp1ToEX0AkRb+OyA9la87h9hRCjPxE31b2Hn6UQgHDx0/Oen50UNdwX?=
+ =?iso-8859-1?Q?mMma8TTKEkWwI341mc0aSh/o9qivPFb1tWqc2fksBq9+0zyjatkwscCegu?=
+ =?iso-8859-1?Q?6sUL8VNSMkTki9fwuOmdaxpcLYV6tKyNUX4uw8RY2Cmg82SOk7ayowK1si?=
+ =?iso-8859-1?Q?4JPhTBnA7oMyjdkfsxLfOQwPpLc1kMZ60hMogNsk876Uw8dk7VBvSG8mzJ?=
+ =?iso-8859-1?Q?A2YQ2j2PWZxRGOwSq9NjzsUtuJDOJN1SkYFCs+w9LC2QB8utVMSubrT/Kb?=
+ =?iso-8859-1?Q?hD+k5infg46jiVsOy6/KquG/lKWBEH4AXMBfjqcThSl+EXieLgXWnO5hMu?=
+ =?iso-8859-1?Q?nVMmzFCI6Ux2Xu7ooEa3XV4YTwU8CKn8rbm6nNxzndG26hSRCxvr9N+87t?=
+ =?iso-8859-1?Q?cBBToQAF4Q=3D=3D?=
 Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
@@ -115,13 +113,13 @@ MIME-Version: 1.0
 X-OriginatorOrg: aspeedtech.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: SEZPR06MB7362.apcprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 81a3c374-c38c-4ce9-e4f0-08df6638bfad
-X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Dec 2026 05:50:02.9825 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3b01f030-60b9-4e9f-c676-08df6638bb2e
+X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Dec 2026 05:49:55.3331 (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 43d4aa98-e35b-4575-8939-080e90d5a249
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: JxrzM7Po482b5XZBV8+NJ4zg7t1XyIDCI0L6ZyrGHsMI+It3cVehimO+N/WGg2i4QadFiJx4QP21IYtqVxHG35LJzLMU3DshFz1KuA7rkQo=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SI4PR06MB8921
+X-MS-Exchange-CrossTenant-userprincipalname: +PacCLSq9ZTA1SfkH5c9L7uJwisBZT9bCyMvBRCP/ZduaMHkIa999lVPr+tuqYJOQkWdOAfw6R/1txTlEn1kZKSRoJ50BzWnZDIgCy4Y+Cc=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: JH0PR06MB7326
 Received-SPF: pass client-ip=2a01:111:f403:c405::5;
  envelope-from=jamin_lin@aspeedtech.com;
  helo=TYPPR03CU001.outbound.protection.outlook.com
@@ -150,419 +148,219 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The document only has the PSP and its GIC. Update it for the SSP and the=0A=
-TSP:=0A=
+The SSP uses the INTC and INTCIO of the PSP. Nothing uses the SSP INTC and=
 =0A=
-1. The route value which sends an interrupt to each processor.=0A=
-2. A block diagram of INT0 to INT127, which do not use INTCIO.=0A=
-3. A block diagram of INT256 to INT287, which go to INTCIO first, and then=
-=0A=
-   to INTC. It shows that only the interrupts with the same route are=0A=
-   merged.=0A=
-=0A=
-Remove the text and the pin table of GIC 192 to 201, because the new diagra=
-m=0A=
-of INT256 to INT287 shows the same pins.=0A=
+SSP INTCIO models, so remove them.=0A=
 =0A=
 Signed-off-by: Jamin Lin <jamin_lin@aspeedtech.com>=0A=
 ---=0A=
- docs/specs/aspeed-intc.rst | 198 +++++++++++++++++++++++--------------=0A=
- 1 file changed, 124 insertions(+), 74 deletions(-)=0A=
+ include/hw/intc/aspeed_intc.h |   2 -=0A=
+ hw/intc/aspeed_intc.c         | 133 ----------------------------------=0A=
+ 2 files changed, 135 deletions(-)=0A=
 =0A=
-diff --git a/docs/specs/aspeed-intc.rst b/docs/specs/aspeed-intc.rst=0A=
-index 892a74a0c3..cf138b05ad 100644=0A=
---- a/docs/specs/aspeed-intc.rst=0A=
-+++ b/docs/specs/aspeed-intc.rst=0A=
-@@ -3,7 +3,7 @@ ASPEED Interrupt Controller=0A=
- =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=0A=
+diff --git a/include/hw/intc/aspeed_intc.h b/include/hw/intc/aspeed_intc.h=
+=0A=
+index cb29babf9f..ab495d4117 100644=0A=
+--- a/include/hw/intc/aspeed_intc.h=0A=
++++ b/include/hw/intc/aspeed_intc.h=0A=
+@@ -16,8 +16,6 @@=0A=
+ #define TYPE_ASPEED_2700_INTCIO TYPE_ASPEED_INTC "io-ast2700"=0A=
+ #define TYPE_ASPEED_2700_INTCIOEXP1 TYPE_ASPEED_INTC "-ast2700-ioexp1"=0A=
+ #define TYPE_ASPEED_2700_INTCIOEXP2 TYPE_ASPEED_INTC "-ast2700-ioexp2"=0A=
+-#define TYPE_ASPEED_2700SSP_INTC TYPE_ASPEED_INTC "-ast2700ssp"=0A=
+-#define TYPE_ASPEED_2700SSP_INTCIO TYPE_ASPEED_INTC "io-ast2700ssp"=0A=
+ #define TYPE_ASPEED_2700TSP_INTC TYPE_ASPEED_INTC "-ast2700tsp"=0A=
+ #define TYPE_ASPEED_2700TSP_INTCIO TYPE_ASPEED_INTC "io-ast2700tsp"=0A=
  =0A=
- AST2700=0A=
---------=0A=
-+=3D=3D=3D=3D=3D=3D=3D=0A=
- There are a total of 480 interrupt sources in AST2700. Due to the limitati=
-on of=0A=
- interrupt numbers of processors, the interrupts are merged every 32 source=
-s for=0A=
- interrupt numbers greater than 127.=0A=
-@@ -16,79 +16,129 @@ Interrupt Mapping=0A=
- - INTC: Handles interrupt sources 0 - 127 and integrates signals from INTC=
-IO.=0A=
- - INTCIO: Handles interrupt sources 128 - 319 independently.=0A=
+diff --git a/hw/intc/aspeed_intc.c b/hw/intc/aspeed_intc.c=0A=
+index e1518cc826..62a51653e1 100644=0A=
+--- a/hw/intc/aspeed_intc.c=0A=
++++ b/hw/intc/aspeed_intc.c=0A=
+@@ -708,28 +708,6 @@ static void aspeed_intc_write(void *opaque, hwaddr off=
+set, uint64_t data,=0A=
+     }=0A=
+ }=0A=
  =0A=
--QEMU Support=0A=
--------------=0A=
--Currently, only GIC 192 to 201 are supported, and their source interrupts =
-are=0A=
--from INTCIO and connected to INTC at input pin 0 and output pins 0 to 9 fo=
-r=0A=
--GIC 192-201.=0A=
+-static void aspeed_ssp_intc_write(void *opaque, hwaddr offset, uint64_t da=
+ta,=0A=
+-                                        unsigned size)=0A=
+-{=0A=
+-    AspeedINTCState *s =3D ASPEED_INTC(opaque);=0A=
+-    const char *name =3D object_get_typename(OBJECT(s));=0A=
+-    uint32_t reg =3D offset >> 2;=0A=
 -=0A=
--Design for GICINT 196=0A=
-----------------------=0A=
--The orgate has interrupt sources ranging from 0 to 31, with its output pin=
-=0A=
--connected to INTCIO "T0 GICINT_196". The output pin is then connected to I=
-NTC=0A=
--"GIC_192_201" at bit 4, and its bit 4 output pin is connected to GIC 196.=
-=0A=
+-    trace_aspeed_intc_write(name, offset, size, data);=0A=
 -=0A=
--INTC GIC_192_201 Output Pin Mapping=0A=
-------------------------------------=0A=
--The design of INTC GIC_192_201 have 10 output pins, mapped as following:=
-=0A=
+-    switch (reg) {=0A=
+-    case R_SSPINT160_169_EN:=0A=
+-        aspeed_intc_enable_handler(s, offset, data);=0A=
+-        break;=0A=
+-    case R_SSPINT160_169_STATUS:=0A=
+-        aspeed_intc_status_handler_multi_outpins(s, offset, data);=0A=
+-        break;=0A=
+-    default:=0A=
+-        s->regs[reg] =3D data;=0A=
+-        break;=0A=
+-    }=0A=
+-}=0A=
 -=0A=
--=3D=3D=3D=3D  =3D=3D=3D=3D=0A=
--Bit   GIC=0A=
--=3D=3D=3D=3D  =3D=3D=3D=3D=0A=
--0     192=0A=
--1     193=0A=
--2     194=0A=
--3     195=0A=
--4     196=0A=
--5     197=0A=
--6     198=0A=
--7     199=0A=
--8     200=0A=
--9     201=0A=
--=3D=3D=3D=3D  =3D=3D=3D=3D=0A=
--=0A=
--Block Diagram of GICINT 196 for AST2700 A1=0A=
--------------------------------------------------------------------------=
-=0A=
-+Interrupt Routing=0A=
-+-----------------=0A=
-+Each interrupt goes to only one processor. The firmware selects the proces=
-sor=0A=
-+with the route value of the interrupt:=0A=
-+=0A=
-+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D  =3D=3D=3D  =
-=3D=3D=3D=0A=
-+Interrupt         PSP  SSP  TSP=0A=
-+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D  =3D=3D=3D  =
-=3D=3D=3D=0A=
-+INT0 to INT127    0    1    2=0A=
-+INT128 to INT319  0    2    3=0A=
-+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D  =3D=3D=3D  =
-=3D=3D=3D=0A=
-+=0A=
-+For example, to send an interrupt to the SSP:=0A=
-+=0A=
-+- UART4 is INT8, so set its route to 1 in INTC.=0A=
-+- UART0 is INT263, so set its route to 2 in INTCIO.=0A=
-+=0A=
-+The default route is 0, so all the interrupts go to the PSP.=0A=
-+=0A=
-+Block Diagram of INT0 to INT127=0A=
-+-------------------------------=0A=
-+INT0 to INT127 do not use INTCIO. They are connected to INTC, which has th=
-eir=0A=
-+route registers.=0A=
-+=0A=
-+The interrupts go from left to right. ``-->`` is one interrupt line, and=
-=0A=
-+``=3D=3D>`` is the interrupts with this route. Each interrupt has its own =
-route and=0A=
-+its own output pins, so there is no OR.=0A=
-+=0A=
-+For example, UART4 is INT8 and uses ``int-in[8]``. If its route is 1, it g=
-oes to=0A=
-+``ssp-int-out[8]`` and NVIC 8 of the SSP.=0A=
-+=0A=
-+.. code-block::=0A=
-+=0A=
-+                      INTC (CPU die)=0A=
-+                      +---------------------------------------------------=
-----------------------------------------+=0A=
-+                      |                +----------------------------------=
-----+                                   |=0A=
-+                      |                | INT0-31 route: 0x200, 0x300, 0x40=
-0   |           +--------------------+  |=0A=
-+   SDMC   (INT0)   -->| int-in[0]   -->| INT0                             =
-    |           | PSP                |  |    PSP GIC=0A=
-+                      | int-in[1]   -->| INT1                             =
-    |           | psp-int-out[0]     |--|--> GIC 0=0A=
-+                      | int-in[2]   -->| INT2                             =
-    | route 0   | psp-int-out[1]     |--|--> GIC 1=0A=
-+                      | int-in[3]   -->| INT3                             =
-    |=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D>|     ...            |  |=0A=
-+   HACE   (INT4)   -->| int-in[4]   -->| INT4                             =
-    |           | psp-int-out[8]     |--|--> GIC 8=0A=
-+   XDMA   (INT5)   -->| int-in[5]   -->| INT5                             =
-    |           |     ...            |  |=0A=
-+                      | int-in[6]   -->| INT6                             =
-    |           | psp-int-out[127]   |--|--> GIC 127=0A=
-+                      | int-in[7]   -->| INT7                             =
-    |           +--------------------+  |=0A=
-+   UART4  (INT8)   -->| int-in[8]   -->| INT8                             =
-    |                                   |=0A=
-+                      | int-in[9]   -->| INT9                             =
-    |           +--------------------+  |=0A=
-+                      | int-in[10]  -->| INT10                            =
-    |           | SSP                |  |    SSP NVIC=0A=
-+                      | int-in[11]  -->| INT11                            =
-    |           | ssp-int-out[0]     |--|--> NVIC 0=0A=
-+   SCU    (INT12)  -->| int-in[12]  -->| INT12                            =
-    | route 1   | ssp-int-out[1]     |--|--> NVIC 1=0A=
-+   RTC    (INT13)  -->| int-in[13]  -->| INT13                            =
-    |=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D>|     ...            |  |=0A=
-+                      | int-in[14]  -->| INT14                            =
-    |           | ssp-int-out[8]     |--|--> NVIC 8=0A=
-+   EMMC   (INT15)  -->| int-in[15]  -->| INT15                            =
-    |           |     ...            |  |=0A=
-+                      |    ...         | ...                              =
-    |           | ssp-int-out[127]   |--|--> NVIC 127=0A=
-+                      |                | INT96-127 route: 0x20C, 0x30C, 0x=
-40C |           +--------------------+  |=0A=
-+                      | int-in[118] -->| INT118                           =
-    |                                   |=0A=
-+                      | int-in[119] -->| INT119                           =
-    |           +--------------------+  |=0A=
-+                      | int-in[120] -->| INT120                           =
-    |           | TSP                |  |    TSP NVIC=0A=
-+                      | int-in[121] -->| INT121                           =
-    |           | tsp-int-out[0]     |--|--> NVIC 0=0A=
-+                      | int-in[122] -->| INT122                           =
-    | route 2   | tsp-int-out[1]     |--|--> NVIC 1=0A=
-+                      | int-in[123] -->| INT123                           =
-    |=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D>|     ...            |  |=0A=
-+                      | int-in[124] -->| INT124                           =
-    |           | tsp-int-out[8]     |--|--> NVIC 8=0A=
-+                      | int-in[125] -->| INT125                           =
-    |           |     ...            |  |=0A=
-+                      | int-in[126] -->| INT126                           =
-    |           | tsp-int-out[127]   |--|--> NVIC 127=0A=
-+                      | int-in[127] -->| INT127                           =
-    |           +--------------------+  |=0A=
-+                      |                +----------------------------------=
-----+                                   |=0A=
-+                      +---------------------------------------------------=
-----------------------------------------+=0A=
-+=0A=
-+Block Diagram of INT256 to INT287=0A=
-+---------------------------------=0A=
-+INT256 to INT287 are connected to INTCIO first, and then to INTC. They are=
-=0A=
-+group 4, so they only use ``psp-group-in[4]``, ``ssp-group-in[4]`` and=0A=
-+``tsp-group-in[4]`` of INTC.=0A=
-+=0A=
-+The first interrupt of INTCIO is INT128, so ``in[0]`` is INT128 and ``in[1=
-28]``=0A=
-+is INT256.=0A=
-+=0A=
-+Each interrupt has its own route, so the interrupts of one group can go to=
-=0A=
-+different processors. Only the interrupts with the same route are merged b=
-y the=0A=
-+OR. Bit 0 is INT256 and bit 31 is INT287.=0A=
-+=0A=
-+For example, if the route of UART0 is 0, and the route of UART1 and UART2 =
-is 2,=0A=
-+UART0 goes to GIC 196. UART1 and UART2 are merged and go to NVIC 164 of th=
-e SSP.=0A=
+ static void aspeed_tsp_intc_write(void *opaque, hwaddr offset, uint64_t da=
+ta,=0A=
+                                         unsigned size)=0A=
+ {=0A=
+@@ -861,38 +839,6 @@ static void aspeed_intcio_write(void *opaque, hwaddr o=
+ffset, uint64_t data,=0A=
+     }=0A=
+ }=0A=
  =0A=
- .. code-block::=0A=
+-static void aspeed_ssp_intcio_write(void *opaque, hwaddr offset, uint64_t =
+data,=0A=
+-                                unsigned size)=0A=
+-{=0A=
+-    AspeedINTCState *s =3D ASPEED_INTC(opaque);=0A=
+-    const char *name =3D object_get_typename(OBJECT(s));=0A=
+-    uint32_t reg =3D offset >> 2;=0A=
+-=0A=
+-    trace_aspeed_intc_write(name, offset, size, data);=0A=
+-=0A=
+-    switch (reg) {=0A=
+-    case R_SSPINT160_EN:=0A=
+-    case R_SSPINT161_EN:=0A=
+-    case R_SSPINT162_EN:=0A=
+-    case R_SSPINT163_EN:=0A=
+-    case R_SSPINT164_EN:=0A=
+-    case R_SSPINT165_EN:=0A=
+-        aspeed_intc_enable_handler(s, offset, data);=0A=
+-        break;=0A=
+-    case R_SSPINT160_STATUS:=0A=
+-    case R_SSPINT161_STATUS:=0A=
+-    case R_SSPINT162_STATUS:=0A=
+-    case R_SSPINT163_STATUS:=0A=
+-    case R_SSPINT164_STATUS:=0A=
+-    case R_SSPINT165_STATUS:=0A=
+-        aspeed_intc_status_handler(s, offset, data);=0A=
+-        break;=0A=
+-    default:=0A=
+-        s->regs[reg] =3D data;=0A=
+-        break;=0A=
+-    }=0A=
+-}=0A=
+-=0A=
+ static void aspeed_tsp_intcio_write(void *opaque, hwaddr offset, uint64_t =
+data,=0A=
+                                 unsigned size)=0A=
+ {=0A=
+@@ -947,28 +893,6 @@ static const MemoryRegionOps aspeed_intcio_ops =3D {=
+=0A=
+     }=0A=
+ };=0A=
  =0A=
--   |----------------------------------------------------------------------=
----------------------------------|=0A=
--   |                                                   AST2700 A1 Design  =
-                                 |=0A=
--   |           To GICINT196                                               =
-                                 |=0A=
--   |                                                                      =
-                                 |=0A=
--   |   ETH1    |-----------|                    |-------------------------=
--|        |--------------|       |=0A=
--   |   ------->|0          |                    |         INTCIO          =
- |        |  orgates[0]  |       |=0A=
--   |   ETH2    |          4|   orgates[0]------>|inpin[0]-------->outpin[0=
-]|------->| 0            |       |=0A=
--   |   ------->|1         5|   orgates[1]------>|inpin[1]-------->outpin[1=
-]|------->| 1            |       |=0A=
--   |   ETH3    |          6|   orgates[2]------>|inpin[2]-------->outpin[2=
-]|------->| 2            |       |=0A=
--   |   ------->|2        19|   orgates[3]------>|inpin[3]-------->outpin[3=
-]|------->| 3  OR[0:9]   |-----| |=0A=
--   |   UART0   |         20|-->orgates[4]------>|inpin[4]-------->outpin[4=
-]|------->| 4            |     | |=0A=
--   |   ------->|7        21|   orgates[5]------>|inpin[5]-------->outpin[5=
-]|------->| 5            |     | |=0A=
--   |   UART1   |         22|   orgates[6]------>|inpin[6]-------->outpin[6=
-]|------->| 6            |     | |=0A=
--   |   ------->|8        23|   orgates[7]------>|inpin[7]-------->outpin[7=
-]|------->| 7            |     | |=0A=
--   |   UART2   |         24|   orgates[8]------>|inpin[8]-------->outpin[8=
-]|------->| 8            |     | |=0A=
--   |   ------->|9        25|   orgates[9]------>|inpin[9]-------->outpin[9=
-]|------->| 9            |     | |=0A=
--   |   UART3   |         26|                    |-------------------------=
--|        |--------------|     | |=0A=
--   |   ------->|10       27|                                              =
-                               | |=0A=
--   |   UART5   |         28|                                              =
-                               | |=0A=
--   |   ------->|11       29|                                              =
-                               | |=0A=
--   |   UART6   |           |                                              =
-                               | |=0A=
--   |   ------->|12       30|     |----------------------------------------=
--------------------------------| |=0A=
--   |   UART7   |         31|     |                                        =
-                                 |=0A=
--   |   ------->|13         |     |                                        =
-                                 |=0A=
--   |   UART8   |  OR[0:31] |     |                |-----------------------=
-------|          |----------|    |=0A=
--   |   ------->|14         |     |                |            INTC       =
-      |          |     GIC  |    |=0A=
--   |   UART9   |           |     |                |inpin[0:0]--------->out=
-pin[0]|--------->|192       |    |=0A=
--   |   ------->|15         |     |                |inpin[0:1]--------->out=
-pin[1]|--------->|193       |    |=0A=
--   |   UART10  |           |     |                |inpin[0:2]--------->out=
-pin[2]|--------->|194       |    |=0A=
--   |   ------->|16         |     |                |inpin[0:3]--------->out=
-pin[3]|--------->|195       |    |=0A=
--   |   UART11  |           |     |--------------> |inpin[0:4]--------->out=
-pin[4]|--------->|196       |    |=0A=
--   |   ------->|17         |                      |inpin[0:5]--------->out=
-pin[5]|--------->|197       |    |=0A=
--   |   UART12  |           |                      |inpin[0:6]--------->out=
-pin[6]|--------->|198       |    |=0A=
--   |   ------->|18         |                      |inpin[0:7]--------->out=
-pin[7]|--------->|199       |    |=0A=
--   |           |-----------|                      |inpin[0:8]--------->out=
-pin[8]|--------->|200       |    |=0A=
--   |                                              |inpin[0:9]--------->out=
-pin[9]|--------->|201       |    |=0A=
--   |                                              |-----------------------=
-------|          |----------|    |=0A=
--   |                                                                      =
-                                 |=0A=
--   |                                                                      =
-                                 |=0A=
--   |----------------------------------------------------------------------=
----------------------------------|=0A=
-+                      INTCIO (I/O die)                                    =
-                                                              INTC (CPU die=
-)=0A=
-+                      +---------------------------------------------------=
---------------------------------------------------------+     +------------=
---------------------------+=0A=
-+                      |            +--------------------------------------=
--+                                                      |     |            =
-                          |=0A=
-+                      |            | INT256-287 route: 0x090, 0x0B0, 0x0D0=
- |           +---------------------------------------+  |     | PSP: enable=
- 0x1B00, status 0x1B04    |    PSP GIC=0A=
-+   ETH1   (INT256) -->| in[128] -->| INT256                               =
- |           | PSP: enable 0x140, status 0x144       |  |     | psp-group-i=
-n[0] --> psp-group-out[0] |--> GIC 192=0A=
-+   ETH2   (INT257) -->| in[129] -->| INT257                               =
- |           |                                       |  |     | psp-group-i=
-n[1] --> psp-group-out[1] |--> GIC 193=0A=
-+   ETH3   (INT258) -->| in[130] -->| INT258                               =
- |           | bit 0  --+                            |  |     | psp-group-i=
-n[2] --> psp-group-out[2] |--> GIC 194=0A=
-+                      | in[131] -->| INT259                               =
- | route 0   | bit 1  --+                            |  |     | psp-group-i=
-n[3] --> psp-group-out[3] |--> GIC 195=0A=
-+                      | in[132] -->| INT260                               =
- |=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D>|  ...     +--> OR --> psp-group-out[4] |-=
--|---->| psp-group-in[4] --> psp-group-out[4] |--> GIC 196=0A=
-+                      | in[133] -->| INT261                               =
- |           | bit 30 --+                            |  |     | psp-group-i=
-n[5] --> psp-group-out[5] |--> GIC 197=0A=
-+                      | in[134] -->| INT262                               =
- |           | bit 31 --+                            |  |     | psp-group-i=
-n[6] --> psp-group-out[6] |--> GIC 198=0A=
-+   UART0  (INT263) -->| in[135] -->| INT263                               =
- |           +---------------------------------------+  |     | psp-group-i=
-n[7] --> psp-group-out[7] |--> GIC 199=0A=
-+   UART1  (INT264) -->| in[136] -->| INT264                               =
- |                                                      |     | psp-group-i=
-n[8] --> psp-group-out[8] |--> GIC 200=0A=
-+   UART2  (INT265) -->| in[137] -->| INT265                               =
- |                                                      |     | psp-group-i=
-n[9] --> psp-group-out[9] |--> GIC 201=0A=
-+   UART3  (INT266) -->| in[138] -->| INT266                               =
- |                                                      |     |            =
-                          |=0A=
-+   UART5  (INT267) -->| in[139] -->| INT267                               =
- |           +---------------------------------------+  |     | SSP: enable=
- 0x2B00, status 0x2B04    |    SSP NVIC=0A=
-+   UART6  (INT268) -->| in[140] -->| INT268                               =
- |           | SSP: enable 0x1C0, status 0x1C4       |  |     | ssp-group-i=
-n[0] --> ssp-group-out[0] |--> NVIC 160=0A=
-+   UART7  (INT269) -->| in[141] -->| INT269                               =
- |           |                                       |  |     | ssp-group-i=
-n[1] --> ssp-group-out[1] |--> NVIC 161=0A=
-+   UART8  (INT270) -->| in[142] -->| INT270                               =
- |           | bit 0  --+                            |  |     | ssp-group-i=
-n[2] --> ssp-group-out[2] |--> NVIC 162=0A=
-+   UART9  (INT271) -->| in[143] -->| INT271                               =
- | route 2   | bit 1  --+                            |  |     | ssp-group-i=
-n[3] --> ssp-group-out[3] |--> NVIC 163=0A=
-+   UART10 (INT272) -->| in[144] -->| INT272                               =
- |=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D>|  ...     +--> OR --> ssp-group-out[4] |-=
--|---->| ssp-group-in[4] --> ssp-group-out[4] |--> NVIC 164=0A=
-+   UART11 (INT273) -->| in[145] -->| INT273                               =
- |           | bit 30 --+                            |  |     | ssp-group-i=
-n[5] --> ssp-group-out[5] |--> NVIC 165=0A=
-+   UART12 (INT274) -->| in[146] -->| INT274                               =
- |           | bit 31 --+                            |  |     | ssp-group-i=
-n[6] --> ssp-group-out[6] |--> NVIC 166=0A=
-+                      | in[147] -->| INT275                               =
- |           +---------------------------------------+  |     | ssp-group-i=
-n[7] --> ssp-group-out[7] |--> NVIC 167=0A=
-+                      | in[148] -->| INT276                               =
- |                                                      |     | ssp-group-i=
-n[8] --> ssp-group-out[8] |--> NVIC 168=0A=
-+                      | in[149] -->| INT277                               =
- |                                                      |     | ssp-group-i=
-n[9] --> ssp-group-out[9] |--> NVIC 169=0A=
-+                      | in[150] -->| INT278                               =
- |                                                      |     |            =
-                          |=0A=
-+                      | in[151] -->| INT279                               =
- |           +---------------------------------------+  |     | TSP: enable=
- 0x3B00, status 0x3B04    |    TSP NVIC=0A=
-+                      | in[152] -->| INT280                               =
- |           | TSP: enable 0x240, status 0x244       |  |     | tsp-group-i=
-n[0] --> tsp-group-out[0] |--> NVIC 160=0A=
-+                      | in[153] -->| INT281                               =
- |           |                                       |  |     | tsp-group-i=
-n[1] --> tsp-group-out[1] |--> NVIC 161=0A=
-+                      | in[154] -->| INT282                               =
- |           | bit 0  --+                            |  |     | tsp-group-i=
-n[2] --> tsp-group-out[2] |--> NVIC 162=0A=
-+                      | in[155] -->| INT283                               =
- | route 3   | bit 1  --+                            |  |     | tsp-group-i=
-n[3] --> tsp-group-out[3] |--> NVIC 163=0A=
-+   EHCI3  (INT284) -->| in[156] -->| INT284                               =
- |=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D>|  ...     +--> OR --> tsp-group-out[4] |-=
--|---->| tsp-group-in[4] --> tsp-group-out[4] |--> NVIC 164=0A=
-+   EHCI4  (INT285) -->| in[157] -->| INT285                               =
- |           | bit 30 --+                            |  |     | tsp-group-i=
-n[5] --> tsp-group-out[5] |--> NVIC 165=0A=
-+                      | in[158] -->| INT286                               =
- |           | bit 31 --+                            |  |     | tsp-group-i=
-n[6] --> tsp-group-out[6] |--> NVIC 166=0A=
-+   PCIE2  (INT287) -->| in[159] -->| INT287                               =
- |           +---------------------------------------+  |     | tsp-group-i=
-n[7] --> tsp-group-out[7] |--> NVIC 167=0A=
-+                      |            +--------------------------------------=
--+                                                      |     | tsp-group-i=
-n[8] --> tsp-group-out[8] |--> NVIC 168=0A=
-+                      |                                                   =
-                                                        |     | tsp-group-i=
-n[9] --> tsp-group-out[9] |--> NVIC 169=0A=
-+                      |                                                   =
-                                                        |     |            =
-                          |=0A=
-+                      +---------------------------------------------------=
---------------------------------------------------------+     +------------=
---------------------------+=0A=
+-static const MemoryRegionOps aspeed_ssp_intc_ops =3D {=0A=
+-    .read =3D aspeed_intc_read,=0A=
+-    .write =3D aspeed_ssp_intc_write,=0A=
+-    .endianness =3D DEVICE_LITTLE_ENDIAN,=0A=
+-    .impl.min_access_size =3D 4,=0A=
+-    .valid =3D {=0A=
+-        .min_access_size =3D 4,=0A=
+-        .max_access_size =3D 4,=0A=
+-    }=0A=
+-};=0A=
+-=0A=
+-static const MemoryRegionOps aspeed_ssp_intcio_ops =3D {=0A=
+-    .read =3D aspeed_intcio_read,=0A=
+-    .write =3D aspeed_ssp_intcio_write,=0A=
+-    .endianness =3D DEVICE_LITTLE_ENDIAN,=0A=
+-    .impl.min_access_size =3D 4,=0A=
+-    .valid =3D {=0A=
+-        .min_access_size =3D 4,=0A=
+-        .max_access_size =3D 4,=0A=
+-    }=0A=
+-};=0A=
+-=0A=
+ static const MemoryRegionOps aspeed_tsp_intc_ops =3D {=0A=
+     .read =3D aspeed_intc_read,=0A=
+     .write =3D aspeed_tsp_intc_write,=0A=
+@@ -1183,53 +1107,6 @@ static void aspeed_2700_intcio_class_init(ObjectClas=
+s *klass, const void *data)=0A=
+     aic->has_group_route_regs =3D true;=0A=
+ }=0A=
+ =0A=
+-static AspeedINTCIRQ aspeed_2700ssp_intc_irqs[ASPEED_INTC_MAX_INPIN_GROUPS=
+] =3D {=0A=
+-    {0, 0, 10, R_SSPINT160_169_EN, R_SSPINT160_169_STATUS,=0A=
+-     ASPEED_INTC_ROUTE_SSP},=0A=
+-};=0A=
+-=0A=
+-static void aspeed_2700ssp_intc_class_init(ObjectClass *klass, const void =
+*data)=0A=
+-{=0A=
+-    DeviceClass *dc =3D DEVICE_CLASS(klass);=0A=
+-    AspeedINTCClass *aic =3D ASPEED_INTC_CLASS(klass);=0A=
+-=0A=
+-    dc->desc =3D "ASPEED 2700 SSP INTC Controller";=0A=
+-    aic->num_lines =3D 32;=0A=
+-    aic->num_inpin_groups =3D 1;=0A=
+-    aic->num_outpin_groups =3D 10;=0A=
+-    aic->nr_regs =3D 0x2B08 >> 2;=0A=
+-    aic->reg_ops =3D &aspeed_ssp_intc_ops;=0A=
+-    aic->inpin_group_names =3D aspeed_intc_inpin_group_names;=0A=
+-    aic->irq_table =3D aspeed_2700ssp_intc_irqs;=0A=
+-    aic->irq_table_count =3D ARRAY_SIZE(aspeed_2700ssp_intc_irqs);=0A=
+-}=0A=
+-=0A=
+-static AspeedINTCIRQ=0A=
+-aspeed_2700ssp_intcio_irqs[ASPEED_INTC_MAX_INPIN_GROUPS] =3D {=0A=
+-    {0, 0, 1, R_SSPINT160_EN, R_SSPINT160_STATUS, ASPEED_INTC_ROUTE_SSP},=
+=0A=
+-    {1, 1, 1, R_SSPINT161_EN, R_SSPINT161_STATUS, ASPEED_INTC_ROUTE_SSP},=
+=0A=
+-    {2, 2, 1, R_SSPINT162_EN, R_SSPINT162_STATUS, ASPEED_INTC_ROUTE_SSP},=
+=0A=
+-    {3, 3, 1, R_SSPINT163_EN, R_SSPINT163_STATUS, ASPEED_INTC_ROUTE_SSP},=
+=0A=
+-    {4, 4, 1, R_SSPINT164_EN, R_SSPINT164_STATUS, ASPEED_INTC_ROUTE_SSP},=
+=0A=
+-    {5, 5, 1, R_SSPINT165_EN, R_SSPINT165_STATUS, ASPEED_INTC_ROUTE_SSP},=
+=0A=
+-};=0A=
+-=0A=
+-static void aspeed_2700ssp_intcio_class_init(ObjectClass *klass,=0A=
+-                                             const void *data)=0A=
+-{=0A=
+-    DeviceClass *dc =3D DEVICE_CLASS(klass);=0A=
+-    AspeedINTCClass *aic =3D ASPEED_INTC_CLASS(klass);=0A=
+-=0A=
+-    dc->desc =3D "ASPEED 2700 SSP INTC IO Controller";=0A=
+-    aic->num_lines =3D 32;=0A=
+-    aic->num_inpin_groups =3D 6;=0A=
+-    aic->num_outpin_groups =3D 6;=0A=
+-    aic->nr_regs =3D 0x1d8 >> 2;=0A=
+-    aic->reg_ops =3D &aspeed_ssp_intcio_ops;=0A=
+-    aic->irq_table =3D aspeed_2700ssp_intcio_irqs;=0A=
+-    aic->irq_table_count =3D ARRAY_SIZE(aspeed_2700ssp_intcio_irqs);=0A=
+-}=0A=
+-=0A=
+ static AspeedINTCIRQ aspeed_2700tsp_intc_irqs[ASPEED_INTC_MAX_INPIN_GROUPS=
+] =3D {=0A=
+     {0, 0, 10, R_TSPINT160_169_EN, R_TSPINT160_169_STATUS,=0A=
+      ASPEED_INTC_ROUTE_TSP},=0A=
+@@ -1296,16 +1173,6 @@ static const TypeInfo aspeed_intc_types[] =3D {=0A=
+         .parent =3D TYPE_ASPEED_INTC,=0A=
+         .class_init =3D aspeed_2700_intcio_class_init,=0A=
+     },=0A=
+-    {=0A=
+-        .name =3D TYPE_ASPEED_2700SSP_INTC,=0A=
+-        .parent =3D TYPE_ASPEED_INTC,=0A=
+-        .class_init =3D aspeed_2700ssp_intc_class_init,=0A=
+-    },=0A=
+-    {=0A=
+-        .name =3D TYPE_ASPEED_2700SSP_INTCIO,=0A=
+-        .parent =3D TYPE_ASPEED_INTC,=0A=
+-        .class_init =3D aspeed_2700ssp_intcio_class_init,=0A=
+-    },=0A=
+     {=0A=
+         .name =3D TYPE_ASPEED_2700TSP_INTC,=0A=
+         .parent =3D TYPE_ASPEED_INTC,=0A=
 -- =0A=
 2.43.0=0A=
 
