@@ -1,61 +1,60 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40D36606A31F
-	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 10:10:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC77606A31F
+	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 10:10:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cDI3O26z
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Vzwn91qS
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiqcm-0007vC-Jd; Wed, 30 Dec 2026 05:09:40 -0500
+	id 1xiqdH-0008Rl-AX; Wed, 30 Dec 2026 05:10:11 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xiqck-0007ut-7O
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 05:09:38 -0500
+ id 1xiqdG-0008Qd-2T
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 05:10:10 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xiqci-00065Y-1K
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 05:09:37 -0500
+ id 1xiqdE-0002v1-9k
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 05:10:09 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1798625375;
+ s=mimecast20190719; t=1798625407;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=DvD3ltmPEinE7xcWJHImKZi1xBh9/RY71IOL6jrpm/8=;
- b=cDI3O26z9ZZKV7TXTEU5OwrvoKafvU1qpmOxS1qXpKqWkXJ8BH6sCmce9Guwhw+PqAx7yF
- mrKRKTRwva8ag0h994noS+tF5mjEDDxKRylq2gVZNROrN8U0qvnr7qsYSuekiFc5WDfKAv
- al1leoSl4x1Xkb2A3gZ+XVkV3Def2lY=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ bh=J64K2g83RA4YDQ62AG0nWIY9e045LmsXdtF7zkx+Jo0=;
+ b=Vzwn91qSQHLDqsW2LP5qQjoSvwA9ldySMAdqzlqePrCEUxVISrAE1KYWGaOc06bTS5/Z4b
+ q9LoJRkwFLSQff5UL/CkFWq73IADY8xRA8/YusxlL7gaZk4zinl04brEiW1OoX+VVbSCFO
+ RZwCcjPfxBbAAR3ziQMghM71HDKaB90=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-568-4tThkswrMD-sHlf8bxClzg-1; Wed,
- 30 Dec 2026 10:09:32 +0000
-X-MC-Unique: 4tThkswrMD-sHlf8bxClzg-1
-X-Mimecast-MFC-AGG-ID: 4tThkswrMD-sHlf8bxClzg_1798625371
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-556-AcNekM9OPbu_5OOzGLCGEg-1; Wed,
+ 30 Dec 2026 10:10:05 +0000
+X-MC-Unique: AcNekM9OPbu_5OOzGLCGEg-1
+X-Mimecast-MFC-AGG-ID: AcNekM9OPbu_5OOzGLCGEg_1798625404
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id CFF01180044F; Wed, 30 Dec 2026 10:09:31 +0000 (UTC)
+ by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 37388195609E; Wed, 30 Dec 2026 10:10:04 +0000 (UTC)
 Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
- by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 79735195608B; Wed, 30 Dec 2026 10:09:30 +0000 (UTC)
+ by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id A11891801A7D; Wed, 30 Dec 2026 10:10:02 +0000 (UTC)
 From: =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-Date: Wed, 30 Dec 2026 14:08:51 +0400
-Subject: [PATCH v9 08/25] contrib/vhost-user-gpu: recover the control queue
- after a stop
+Date: Wed, 30 Dec 2026 14:09:01 +0400
+Subject: [PATCH v9 18/25] hw/display/vhost-user-gpu: check the scanout size
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261230-issue-4848-v9-8-9f9056a52521@redhat.com>
+Message-Id: <20261230-issue-4848-v9-18-9f9056a52521@redhat.com>
 References: <20261230-issue-4848-v9-0-9f9056a52521@redhat.com>
 In-Reply-To: <20261230-issue-4848-v9-0-9f9056a52521@redhat.com>
 To: qemu-devel@nongnu.org
@@ -63,35 +62,38 @@ Cc: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>,
  Dmitry R <rdmitry@taktcycles.com>, 
  =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>, 
  "Michael S. Tsirkin" <mst@redhat.com>, 
- Stefano Garzarella <sgarzare@redhat.com>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9368;
+ Stefano Garzarella <sgarzare@redhat.com>, 
+ =?utf-8?q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>, 
+ Dmitry Osipenko <dmitry.osipenko@collabora.com>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4709;
  i=marcandre.lureau@redhat.com; h=from:subject:message-id;
- bh=n01ZxLoHKQE1Yw1TD/l2qXPWrH5zLGOa2rzvtyT9q4Q=;
- b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrNNg7It+qhsL1v7wlWWul//S7K5Nh4ZD8MnBZm
- ptcUrlou7KJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCazTYOwAKCRDa6OEJdZac
- 5flDD/0ZNFxzgbdXqTPI1DT6O0BBM9LaiSlw1a8MY9z600sQuFFafP0k0TrkJ8DrL8kt9V6+Xg+
- VwvDfHfU8+jK8NM4AXjxPiWwE7a3g0S8sy6+6QCx3i/q7AkPBezw36fiTpDoz+kNlErgSNF1UNz
- Ycyzqdeqidgz0DGduxrGyHP8sBZLPZO85P99YlVF6x/6ZD44u9Xc/O1qsyuPpwxrKS3uh8zdB9Q
- tol/8AmJa/EjQnmX3QDe0bbbym6Wnjqe7wlboDOnse7Op9sDapzfnXNJQJR3t+4s5sCc++/eoJz
- G49S/CRVXOesPzxCkQq4S++zt8wS49IHRpQ8G6ybn+7gd2oLccbTWIi7v52JimVBvCyS1KUveF2
- JAtuvyojqW3cK9dJMkM7efoIrusRwHctIinZb/Z7fxz0LHDyiVnomuPLXQMPDxh28e48IUsKzOz
- fhoXg6rX//n6L5zhfiBoxbps3tdiJkMvJP2pLhXkXbCT9Aitarv8fYiDoiOz9CbiWoq5biIC7U0
- FiwAZgoYmBxmT9ePvEFejdQT3R+qIT+evEKh5In0AwJ+RDZ9rsOFEbtYJio/ZEtIhQ3oByhRzpr
- /gLveYgicaRB5TrjcXdD7Hn67i8YrzlNcXdRc4wwOQVEUmq757F2Wk4/IWuyvoFLGchAinuD5nI
- 53Mh7gIovW+2yVQ==
+ bh=yPqnTLQLSW34TATWMLn1YOU06aaKHp/5d/B9CZMaVGo=;
+ b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrNNg7jGcvRLoJqiw6InufNGtTEZO3OZCK6dDbL
+ p8up/LrzviJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCazTYOwAKCRDa6OEJdZac
+ 5dAkEACyTIW9zXGwuOtM56YhYATuLc9h3Ezwlm59fT4UV0oayqa8dyWS6wosd/O+zYPgIEsFUof
+ KhEMywXi9yMHc64Q7FKsn8sBCsCLOY3R1VEvn7MGIY4QmpljPLwi2JwNh2Pes9aXGYOQsJDoQbQ
+ bus986bTvJOXCkeWh2MxYKXItKK9eO5HJkrVl7e9LpQfJZkyV61W3yogyArjkkHiwgbnYV9ILKE
+ Gpn9d8KX+QbkK3P1pbJA6KDlpeoUh4sV9grkqAbI5NL+XyOzC8ByIormhnBcn7ilNHWx70c89ls
+ qOfhGBJmfxHN/Bt1Xtk4yVSEIw0eVA/ee5FNjnLcAgm2yzP3Q5L6FDCO7HnzzqkXEpcCabmV9Y7
+ dC70LfgBq1INI3tNZzAHCgMgw5V1Azok6XSQMAKYkFyaMpFeaP0fMiNz0H9rLMQiksQn2rcCmd8
+ io4dy5zgECyt/AThoBpB2XOjjpO6IdEeD5rJ7q3CMRme8JNUxqgMh6OsU3yDxjHLCHyadYQ9mSK
+ 4ey3jp0qr91pEQoUMM3rDTSvWOEUWwOXKWM1bKFGxH6lmLWu+TPFd6ZcR7vrXrmyZCoZMrywgm2
+ jrNqnB3jz1u0c/Lx9tCQVBGA0P5XElf9YSCvqasnAMMdjX5DOiD5bF4O/6vOibpzD9RA2mr364U
+ MX6ZbNmIZRknyVA==
 X-Developer-Key: i=marcandre.lureau@redhat.com; a=openpgp;
  fpr=87A9BD933F87C606D276F62DDAE8E10975969CE5
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 Received-SPF: pass client-ip=170.10.133.124;
  envelope-from=marcandre.lureau@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -36
-X-Spam_score: -3.7
-X-Spam_bar: ---
-X-Spam_report: (-3.7 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.914,
+X-Spam_score_int: -3
+X-Spam_score: -0.4
+X-Spam_bar: /
+X-Spam_report: (-0.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.914,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -103,262 +105,132 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the device stops, a command waiting for a frontend reply is left
-popped from the ring and never completed. On the next start, the wait is
-still registered, so the control queue stays blocked and
-set_gpu_protocol_features() trips on assert(g->wait_in == 0). The backend
-also keeps the previous GPU socket and refuses the one the frontend sends
-on start, so the guest loses its display.
+Apply the same 16x16 minimum of virtio_gpu_check_scanout_bounds(), and
+bound the size to 16384, which keeps a surface within reasonable memory
+limits. For a dmabuf scanout, also check that the rectangle fits in the
+buffer, and that the stride fits in an int for the GL and dbus consumers.
 
-Complete the pending command when the control queue stops. libvhost-user
-calls queue_set_started() before the reply to GET_VRING_BASE, so the ring
-is still owned by the backend and the used ring is updated before the
-frontend reads it. The completion is explicit since the queue is already
-marked as stopped at this point.
+The buffer content stays opaque: with a compression modifier the stride
+may be smaller than width * bpp, and for an unknown fourcc it cannot be
+derived, so checking it would reject valid buffers or be skipped.
 
-The frontend may keep its end of the socket across a queue-only restart,
-and the reply can still arrive later. Keep watching the socket and
-discard the reply to the abandoned command, which would otherwise be
-taken for the reply to the next command. Remember the expected request
-and size, and register all waits through vg_wait_start(). Waits without
-a pending command, such as GET_PROTOCOL_FEATURES, are not tied to the
-control queue and keep their callback.
+Put the checks in a shared header, so the vhost-user backend can apply
+the same bounds.
 
-Accept the socket sent on start, and resume the control queue.
-
-Fixes: d52c454aadcd ("contrib: add vhost-user-gpu")
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4849
-Reported-by: Dmitry R <rdmitry@taktcycles.com>
-Reviewed-by: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
 Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 ---
- contrib/vhost-user-gpu/vhost-user-gpu.c | 108 ++++++++++++++++++++++++++------
- contrib/vhost-user-gpu/virgl.c          |   2 +-
- contrib/vhost-user-gpu/vugpu.h          |   5 +-
- 3 files changed, 94 insertions(+), 21 deletions(-)
+ MAINTAINERS                            |  1 +
+ hw/display/vhost-user-gpu.c            | 20 ++++++++++++++++++++
+ include/hw/virtio/virtio-gpu-scanout.h | 34 ++++++++++++++++++++++++++++++++++
+ 3 files changed, 55 insertions(+)
 
-diff --git a/contrib/vhost-user-gpu/vhost-user-gpu.c b/contrib/vhost-user-gpu/vhost-user-gpu.c
-index eae8b3c53566..dbc558cfeead 100644
---- a/contrib/vhost-user-gpu/vhost-user-gpu.c
-+++ b/contrib/vhost-user-gpu/vhost-user-gpu.c
-@@ -150,6 +150,71 @@ vg_wait_cancel(VuGpu *g, bool complete)
-     g_clear_pointer(&g->pending_cmd, free);
- }
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 0215b232c581..e71359fb331a 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -3026,6 +3026,7 @@ S: Odd Fixes
+ F: hw/display/virtio-gpu*
+ F: hw/display/virtio-vga.*
+ F: include/hw/virtio/virtio-gpu.h
++F: include/hw/virtio/virtio-gpu-scanout.h
+ F: docs/system/devices/virtio/virtio-gpu.rst
+ F: tests/functional/aarch64/test_virt_gpu.py
+ F: tests/functional/x86_64/test_virtio_gpu.py
+diff --git a/hw/display/vhost-user-gpu.c b/hw/display/vhost-user-gpu.c
+index b0936a54f05e..d45bcb41157d 100644
+--- a/hw/display/vhost-user-gpu.c
++++ b/hw/display/vhost-user-gpu.c
+@@ -12,9 +12,11 @@
  
-+/*
-+ * The control queue stopped while a reply is still expected. Complete
-+ * the pending command, but keep watching the socket to consume the
-+ * reply: on a queue-only restart the frontend keeps the same socket and
-+ * the stale reply would otherwise be taken for the next command reply.
-+ */
-+static gboolean
-+discard_reply_cb(gint fd, GIOCondition condition, gpointer user_data)
-+{
-+    VuGpu *g = user_data;
-+    g_autofree gpointer payload = g_malloc(MAX(g->wait_size, 1));
-+
-+    if (!vg_recv_msg(g, g->wait_req, g->wait_size, payload)) {
-+        vg_ctrl_resume(g);
-+        return G_SOURCE_REMOVE;
-+    }
-+
-+    vg_wait_cancel(g, false);
-+    vg_ctrl_resume(g);
-+
-+    return G_SOURCE_REMOVE;
-+}
-+
-+/*
-+ * Waits without a pending command (protocol features, dmabuf update)
-+ * don't depend on the control queue and are left to their callback.
-+ */
-+static void
-+vg_wait_abandon(VuGpu *g, bool complete)
-+{
-+    if (!g->pending_cmd) {
-+        return;
-+    }
-+
-+    if (complete) {
-+        vg_ctrl_response_nodata(g, g->pending_cmd, VIRTIO_GPU_RESP_ERR_UNSPEC);
-+    }
-+    g_clear_pointer(&g->pending_cmd, free);
-+
-+    if (!g->wait_in) {
-+        return;
-+    }
-+
-+    g_clear_handle_id(&g->wait_in, g_source_remove);
-+    g->wait_in = g_unix_fd_add(g->sock_fd, G_IO_IN | G_IO_HUP,
-+                               discard_reply_cb, g);
-+}
-+
-+static bool
-+vg_wait_start(VuGpu *g, uint32_t req, uint32_t size,
-+              GUnixFDSourceFunc callback)
-+{
-+    assert(g->wait_in == 0);
-+
-+    if (g->sock_fd < 0) {
-+        return false;
-+    }
-+
-+    g->wait_req = req;
-+    g->wait_size = size;
-+    g->wait_in = g_unix_fd_add(g->sock_fd, G_IO_IN | G_IO_HUP,
-+                               callback, g);
-+    return true;
-+}
-+
- /*
-  * Close the socket on failure. The ring may be unmapped or owned by the
-  * frontend while the control queue is stopped, only complete the pending
-@@ -185,17 +250,9 @@ source_wait_cb(gint fd, GIOCondition condition, gpointer user_data)
- }
+ #include "qemu/osdep.h"
+ #include "qemu/error-report.h"
++#include "qemu/log.h"
+ #include "qemu/sockets.h"
+ #include "hw/core/qdev-properties.h"
+ #include "hw/virtio/virtio-gpu.h"
++#include "hw/virtio/virtio-gpu-scanout.h"
+ #include "chardev/char-fe.h"
+ #include "qapi/error.h"
+ #include "migration/blocker.h"
+@@ -276,6 +278,10 @@ vhost_user_gpu_handle_display(VhostUserGPU *g, VhostUserGpuMsg *msg)
  
- bool
--vg_wait_ok(VuGpu *g)
-+vg_wait_update_ok(VuGpu *g)
- {
--    assert(g->wait_in == 0);
--
--    if (g->sock_fd < 0) {
--        return false;
--    }
--
--    g->wait_in = g_unix_fd_add(g->sock_fd, G_IO_IN | G_IO_HUP,
--                               source_wait_cb, g);
--    return true;
-+    return vg_wait_start(g, VHOST_USER_GPU_DMABUF_UPDATE, 0, source_wait_cb);
- }
- 
- static ssize_t
-@@ -388,8 +445,9 @@ vg_get_display_info(VuGpu *vg, struct virtio_gpu_ctrl_command *cmd)
-         return;
-     }
-     vg->pending_cmd = cmd;
--    vg->wait_in = g_unix_fd_add(vg->sock_fd, G_IO_IN | G_IO_HUP,
--                               get_display_info_cb, vg);
-+    vg_wait_start(vg, VHOST_USER_GPU_GET_DISPLAY_INFO,
-+                  sizeof(struct virtio_gpu_resp_display_info),
-+                  get_display_info_cb);
-     cmd->state = VG_CMD_STATE_PENDING;
- }
- 
-@@ -438,8 +496,8 @@ vg_get_edid(VuGpu *vg, struct virtio_gpu_ctrl_command *cmd)
-         return;
-     }
-     vg->pending_cmd = cmd;
--    vg->wait_in = g_unix_fd_add(vg->sock_fd, G_IO_IN | G_IO_HUP,
--                               get_edid_cb, vg);
-+    vg_wait_start(vg, VHOST_USER_GPU_GET_EDID,
-+                  sizeof(struct virtio_gpu_resp_edid), get_edid_cb);
-     cmd->state = VG_CMD_STATE_PENDING;
- }
- 
-@@ -914,7 +972,7 @@ vg_resource_flush(VuGpu *g,
-                     .height = height,
-                 }
-             };
--            if (!vg_send_msg(g, &vmsg, -1) || !vg_wait_ok(g)) {
-+            if (!vg_send_msg(g, &vmsg, -1) || !vg_wait_update_ok(g)) {
-                 pixman_region_fini(&region);
-                 pixman_region_fini(&finalregion);
-                 cmd->error = VIRTIO_GPU_RESP_ERR_UNSPEC;
-@@ -1177,6 +1235,7 @@ vg_panic(VuDev *dev, const char *msg)
- static void
- vg_queue_set_started(VuDev *dev, int qidx, bool started)
- {
-+    VuGpu *g = container_of(dev, VuGpu, dev.parent);
-     VuVirtq *vq = vu_get_queue(dev, qidx);
- 
-     g_debug("queue started %d:%d\n", qidx, started);
-@@ -1184,6 +1243,16 @@ vg_queue_set_started(VuDev *dev, int qidx, bool started)
-     switch (qidx) {
-     case 0:
-         vu_set_queue_handler(dev, vq, started ? vg_handle_ctrl : NULL);
-+        if (!started) {
-+            /*
-+             * Called before the GET_VRING_BASE reply: the ring is
-+             * still ours, and the frontend reads the used index once
-+             * it gets the reply. Complete the pending command now,
-+             * but keep watching for its reply if the frontend keeps
-+             * the socket across a queue-only restart.
-+             */
-+            vg_wait_abandon(g, true);
-+        }
-         break;
-     case 1:
-         vu_set_queue_handler(dev, vq, started ? vg_handle_cursor : NULL);
-@@ -1244,9 +1313,8 @@ set_gpu_protocol_features(VuGpu *g)
-     if (!vg_send_msg(g, &msg, -1)) {
-         return;
-     }
--    assert(g->wait_in == 0);
--    g->wait_in = g_unix_fd_add(g->sock_fd, G_IO_IN | G_IO_HUP,
--                               protocol_features_cb, g);
-+    vg_wait_start(g, VHOST_USER_GPU_GET_PROTOCOL_FEATURES,
-+                  sizeof(uint64_t), protocol_features_cb);
- }
- 
- static int
-@@ -1257,9 +1325,11 @@ vg_process_msg(VuDev *dev, VhostUserMsg *msg, int *do_reply)
-     switch (msg->request) {
-     case VHOST_USER_GPU_SET_SOCKET: {
-         g_return_val_if_fail(msg->fd_num == 1, 1);
--        g_return_val_if_fail(g->sock_fd == -1, 1);
-+        /* the frontend sends a new socket on each device start */
-+        vg_sock_fd_close(g);
-         g->sock_fd = msg->fds[0];
-         set_gpu_protocol_features(g);
-+        vg_ctrl_resume(g);
-         return 1;
-     }
-     default:
-diff --git a/contrib/vhost-user-gpu/virgl.c b/contrib/vhost-user-gpu/virgl.c
-index 919a43cb72f7..a9a07773a30c 100644
---- a/contrib/vhost-user-gpu/virgl.c
-+++ b/contrib/vhost-user-gpu/virgl.c
-@@ -486,7 +486,7 @@ virgl_cmd_resource_flush(VuGpu *g,
-             .payload.update.width = rf.r.width,
-             .payload.update.height = rf.r.height
-         };
--        if (!vg_send_msg(g, &msg, -1) || !vg_wait_ok(g)) {
-+        if (!vg_send_msg(g, &msg, -1) || !vg_wait_update_ok(g)) {
-             cmd->error = VIRTIO_GPU_RESP_ERR_UNSPEC;
-             return;
+         if (m->width == 0) {
+             qemu_console_set_surface(con, NULL);
++        } else if (!virtio_gpu_scanout_size_valid(m->width, m->height)) {
++            qemu_log_mask(LOG_GUEST_ERROR,
++                          "vhost-user-gpu: invalid scanout %u size: %ux%u\n",
++                          m->scanout_id, m->width, m->height);
+         } else {
+             s->ds = qemu_create_displaysurface(m->width, m->height);
+             /* replace surface on next update */
+@@ -300,6 +306,20 @@ vhost_user_gpu_handle_display(VhostUserGPU *g, VhostUserGpuMsg *msg)
+             break;
          }
-diff --git a/contrib/vhost-user-gpu/vugpu.h b/contrib/vhost-user-gpu/vugpu.h
-index bfca1e0484ca..e8aae1d12aff 100644
---- a/contrib/vhost-user-gpu/vugpu.h
-+++ b/contrib/vhost-user-gpu/vugpu.h
-@@ -137,6 +137,9 @@ typedef struct VuGpu {
-     int drm_rnode_fd;
-     GSource *renderer_source;
-     guint wait_in;
-+    /* reply expected on wait_in */
-+    uint32_t wait_req;
-+    uint32_t wait_size;
  
-     bool virgl;
-     bool virgl_inited;
-@@ -205,7 +208,7 @@ void    vg_cleanup_mapping_iov(VuGpu *g, struct iovec *iov, uint32_t count);
- void    vg_get_display_info(VuGpu *vg, struct virtio_gpu_ctrl_command *cmd);
- void    vg_get_edid(VuGpu *vg, struct virtio_gpu_ctrl_command *cmd);
- 
--bool    vg_wait_ok(VuGpu *g);
-+bool    vg_wait_update_ok(VuGpu *g);
- 
- bool    vg_send_msg(VuGpu *g, const VhostUserGpuMsg *msg, int fd);
- 
++        if (fd != -1 &&
++            (!virtio_gpu_scanout_bounds_valid(m->x, m->y,
++                                              m->width, m->height,
++                                              m->fd_width, m->fd_height) ||
++             m->fd_stride > INT_MAX)) {
++            qemu_log_mask(LOG_GUEST_ERROR,
++                          "vhost-user-gpu: invalid dmabuf scanout %u:"
++                          " %ux%u+%u+%u, stride %u for %ux%u buffer\n",
++                          m->scanout_id, m->width, m->height, m->x, m->y,
++                          m->fd_stride, m->fd_width, m->fd_height);
++            close(fd);
++            break;
++        }
++
+         g->parent_obj.enable = 1;
+         con = g->parent_obj.scanout[m->scanout_id].con;
+         dmabuf = g->dmabuf[m->scanout_id];
+diff --git a/include/hw/virtio/virtio-gpu-scanout.h b/include/hw/virtio/virtio-gpu-scanout.h
+new file mode 100644
+index 000000000000..62cdaaad2172
+--- /dev/null
++++ b/include/hw/virtio/virtio-gpu-scanout.h
+@@ -0,0 +1,34 @@
++/*
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ *
++ * Copyright Red Hat, Inc. 2026
++ */
++
++#ifndef HW_VIRTIO_GPU_SCANOUT_H
++#define HW_VIRTIO_GPU_SCANOUT_H
++
++/* bound the surface allocated for a scanout */
++#define VIRTIO_GPU_SCANOUT_MIN_DIM 16
++#define VIRTIO_GPU_SCANOUT_MAX_DIM 16384
++
++static inline bool
++virtio_gpu_scanout_size_valid(uint32_t width, uint32_t height)
++{
++    return width >= VIRTIO_GPU_SCANOUT_MIN_DIM &&
++           height >= VIRTIO_GPU_SCANOUT_MIN_DIM &&
++           width <= VIRTIO_GPU_SCANOUT_MAX_DIM &&
++           height <= VIRTIO_GPU_SCANOUT_MAX_DIM;
++}
++
++static inline bool
++virtio_gpu_scanout_bounds_valid(uint32_t x, uint32_t y,
++                                uint32_t width, uint32_t height,
++                                uint32_t buffer_width,
++                                uint32_t buffer_height)
++{
++    return virtio_gpu_scanout_size_valid(width, height) &&
++           (uint64_t)x + width <= buffer_width &&
++           (uint64_t)y + height <= buffer_height;
++}
++
++#endif
 
 -- 
 2.56.1.663.g77904e546de3
