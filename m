@@ -1,86 +1,86 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14BAD606A683
-	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 06:50:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DAEA606A31F
+	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 06:50:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BvSrZ1CU
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JfHP2CVH
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xinVg-0001FE-3D; Wed, 30 Dec 2026 01:50:08 -0500
+	id 1xinVo-0001Mb-NE; Wed, 30 Dec 2026 01:50:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <equinoxisadev@gmail.com>)
- id 1xinVd-0001Bn-NX
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 01:50:05 -0500
-Received: from mail-pl1-x634.google.com ([2607:f8b0:4864:20::634])
+ id 1xinVm-0001Lw-FG
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 01:50:14 -0500
+Received: from mail-pl1-x62c.google.com ([2607:f8b0:4864:20::62c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <equinoxisadev@gmail.com>)
- id 1xinVZ-0007st-R8
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 01:50:05 -0500
-Received: by mail-pl1-x634.google.com with SMTP id
- d9443c01a7336-2f738ca2c22so41427055ad.2
- for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 22:50:00 -0800 (PST)
+ id 1xinVk-0000lw-FV
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 01:50:14 -0500
+Received: by mail-pl1-x62c.google.com with SMTP id
+ d9443c01a7336-2f86bf51a28so3886405ad.3
+ for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 22:50:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798613400; x=1799218200; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1798613411; x=1799218211; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=VptlDr0WnaygwGM0AakCHbWGxQqxovjPJZUKUZ6/ROU=;
- b=BvSrZ1CUZkzkUfuYM/pBBvlPc3NlubIZK89mOTO4KGyCGrnqFE0BzHhBjD3/a7bf+c
- rs/+ebYJBvRjUCwtDZpHJLiMbTuvbZH/iHwzNn3ibP4fJ/24Oim90d00TemCQ7+9ZkpZ
- UrLwpl9LBhhqVb0KlvMotFSsbl0JII9oYuJaeFr2FSFqDFxN6wnWFuTQANflT6kUHKhv
- ZnvskSTfrMVhI3WokWkOUxuhs7Q5z51OiYyRUnesnp8S6NlmfcIijGwVMq53oDDC3BiC
- XAHzt1BF2IA9fYv1X1AY38JJm3bh0+fleE/++69QXwW3pDGeCiQEybnrDrbUv6oTvPxb
- JedA==
+ bh=5KTuz8Q5MlJENhLx2KpIjF/GJDtRJB+jIs1Ggx8KXB8=;
+ b=JfHP2CVH6DbQj6LBlEqkklHpfTWNixebK2kDrEqNH7PMUrdO4pIrkeeni2tXg3e0k7
+ Wndds45rzsHvWcXsFVdlPNmQgCRiw7ISqmnY61SAdxisQHLZXgu1xq7mRg/2ukEohqK6
+ XQ414mdNbo7pMucDGrTfhXV+IaGuMzKi+EBot6CXKozJ3Ah/TCYCU/UH0iQWonybaTkV
+ ULBWwBtPcKqN6xT6RbfJqLR7AB9TkwlSMj57nqk4ewtIF/8SZnGFaWa00VdkC2PQsCoO
+ AI5xDb+QLDRYStkH4b36+6isDykiWvjaILrI2rQwvC3WJwX9mu9WfN1b/EUeHpDLWMrb
+ HQTQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798613400; x=1799218200;
+ d=1e100.net; s=20260707; t=1798613411; x=1799218211;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=VptlDr0WnaygwGM0AakCHbWGxQqxovjPJZUKUZ6/ROU=;
- b=vmcuqSC4Oh82Z8raTcwwoFuAVTYt0fG2i4I6YeU2hTSVndwT0YRspAIdkVGuVqJIaq
- PHk6dCJpOuNfPbOsr9T+65cW/bwYnHDbA4QxPJTtHA2VvOzFhW3g0RItI+7XBrfF2yxi
- m7B6zvb74PZZGAVE7Nn/eZlTIGECL+okVeVv6fQIUYZwoBoG8D0vcMo2hjPZ2yL+dZCG
- FsoDgQlh1W5NmB3a3pVrUvNI0WDWM7a9kgeAb2YN7vRE2/3f66S7g5b1vv0OYDetB9hz
- awPcwiPrXetkcyEP7DdQsmUGSfTy9/wNOecdL1cBHXe4jiMBbzU3Afq9j5ftxf+HQrVf
- RX3A==
-X-Gm-Message-State: AB4q+uGMyKl1T7V0a8Ye9covmdCPaUkH/3duh+LEejPnj/FR3XO02wp6
- z3URajbiJt6LZF+Vcv1w9j+lDxlqIsWB+tr/C1eheQwzUjmi5qTjLnFawy5sGS43pgw=
-X-Gm-Gg: AZFdTZdJBrT0quImTqZyUBbrymKVQuFRW5Z540qxSROyHSDMBC3KRssZDZf9edMfrZR
- oHOxsgjfqpbvV5rUfmFBqpfOVa7A2UGFl41Nb7JqqCCtc4wKV1prXL17L3mGpnkOGPWYmNAifmp
- rO6exouHNpeotu3wUCOq9XtZRuUPR96eAiL1vtOez229tdDOIjrA6LvUPLyrcyZckeIM0mWxiCt
- 3jgO98CpW8EyDuMHdjQ4ynHZz7F3cdngDBtX8npXILdeauRr8K8gFqB/syH1TRB8U7jweYyaGL7
- hqQkWOd3kV3wa6kdHThf1Fjrqt3z2/aFZGWctPlZoUMXie6g5C/JelDG37BHyYQmv5i9pVnYfYt
- uAkXvwvBidj9/Et7FECAWJs/2cgVCSZLQWrebJkT/hgUYdNltZSxv5lSYmXDTbPqw9BvedP3rl8
- 4XTRo290J1KnKDGENSJj5UeSnfpmu7GRCbuN3bkvXSCSpYY47CvqPiiyLCDtAs5JHSTycqcEEGi
- yKSFshBgUHz8oEMPoG8GIuXNztJjxREMbKW+09cXr9fVgiHbyqhyJeuuxVMMMdmeEMw8DmeTIYF
- cb0Qp+WoEPgKuKfoDdGTmTn0iiHBHvDfFJvEp+VxSnMy0Je+812QJNt04jb2+rMzAxWyNI8Nv5F
- EqEra2Ewl
-X-Received: by 2002:a17:902:c94b:b0:2f5:a1ce:67fd with SMTP id
- d9443c01a7336-2f7722fd21bmr209654625ad.30.1798613399930; 
- Tue, 29 Dec 2026 22:49:59 -0800 (PST)
+ bh=5KTuz8Q5MlJENhLx2KpIjF/GJDtRJB+jIs1Ggx8KXB8=;
+ b=icwCacTFr5wuhkCb3JvoRQKJJU4AAKjlf1bbJzcISlA2wh8o36aK1vOpoYGuQ+vgDg
+ qYtRqe399WJcTj4hm4biB97Os+vEcsLZVSAz4Jd42b0WnRMCV2sUu7sHJiUDu6DdGd0Q
+ Irr83jU/6rl3f6XmCitM5WyBlIrZOBA8StKAiB7elDVBiUwypo3EJf4X92rRaKhxT+pw
+ eD4DwncdwfJFRhxPaU+ngfnCqy5T74xX/sqEoPBhopWFaEQPfTF6DXYwDBwcQt9jiT+m
+ oEjuWhrv53mX0xFL0534hpvlN9jed3kaEnJKRB5RUl7ZWGo0/+W298bOy5VLKVrQp4x4
+ e1Yw==
+X-Gm-Message-State: AB4q+uFFZBnCucCmB1F8BQOIbspQdon3VOUO7o0naKQ7DhPla1dZORnm
+ VniLpRMTIF/PRX0jPnkEHMy8FcSt3FXuVNAfSHUqSbBagiihDy9D8iprXFSAT2F2rOs=
+X-Gm-Gg: AZFdTZeNcCbjdBddAVHd+1wB6wBzcTKuFeFtTsMsnlCQeXuucqbUX5QCfcn0y/xGmcK
+ znWanqWjLunPqynXFbPMXmj8v97bgmnfGofUZPO/5X+o6fL7rd6ssLafjfRhpKIVP8GBZ6fkszU
+ Vd9B7mFAHwY4uFzCH/RG/+S4+m92IFuT7FJXUStGhmzbciIX0IoFMprCemU1IBuEdBO/QzhEHgi
+ /Q7AqQbBSLdKsl3sPlXSD06AgCFW6Z87SB/hrZe4Lc+HUILaWDa/eQZVZohLWmtEF+t/522LgvO
+ 5LceLjoOQf2BG1MtL2WoYryNpOtFUnzEFAEbjpZ1xVsc2nfMz/+WCgrDWvZzTac3NZnz2NuV9Kd
+ zsyPAmIywLjdI8WXaH5c8b9EURqu67vdpzaWkTHfcTOP1kzq43YYtR9VHY5XDXp5xbLBC9valHq
+ DwQLSxhF8B+ID8ZbwfbN2j7/gG+mYH8xCnCMh4m2BBDRIP2a3BiVqHt9Lc1LF0hjUW4981vXiCe
+ rrLNO8Na/KIUyDddQwgKICR08Z92SShzeQDS8I4V41IsPTRZma/q6IExt2bgj1di+1DlT2SufRB
+ NV4CMDoBcjLUWHEU406I3eR6oy74sTTXZ7gzKX1Z0M/+skHObPvYN8l54R9X3g9dDaXerIvAmqn
+ 7V8hqaY/nyW5RtA/kPnqBX5J9wzQA7Q==
+X-Received: by 2002:a17:903:2301:b0:2f7:41d6:23a6 with SMTP id
+ d9443c01a7336-2f772327f91mr213403105ad.41.1798613411084; 
+ Tue, 29 Dec 2026 22:50:11 -0800 (PST)
 Received: from omarchy ([183.82.109.90]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f7c58b880fsm103366795ad.15.2026.12.29.22.49.56
+ d9443c01a7336-2f7c58b880fsm103366795ad.15.2026.12.29.22.50.07
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 22:49:59 -0800 (PST)
+ Tue, 29 Dec 2026 22:50:10 -0800 (PST)
 From: Vemasani Karthikeya Naidu <equinoxisadev@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: deller@gmx.de, mr_lalley@yahoo.com, pbonzini@redhat.com, fam@euphon.net,
  farosas@suse.de, lvivier@redhat.com, pierrick.bouvier@oss.qualcomm.com,
  Vemasani Karthikeya Naidu <equinoxisadev@gmail.com>
-Subject: [PATCH 07/17] hw/scsi/scsi-tape: implement WRITE FILEMARKS
-Date: Wed, 30 Dec 2026 12:17:44 +0530
-Message-ID: <9829d242004b79c05cd05d41f114ce2e4bae1ce9.1798611984.git.equinoxisadev@gmail.com>
+Subject: [PATCH 10/17] hw/scsi/scsi-tape: implement MODE SELECT
+Date: Wed, 30 Dec 2026 12:17:47 +0530
+Message-ID: <694630863fd42e4582bb6e31c693008444cb7b84.1798611984.git.equinoxisadev@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1798611984.git.equinoxisadev@gmail.com>
 References: <cover.1798611984.git.equinoxisadev@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::634;
- envelope-from=equinoxisadev@gmail.com; helo=mail-pl1-x634.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62c;
+ envelope-from=equinoxisadev@gmail.com; helo=mail-pl1-x62c.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -109,117 +109,174 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Craig Lalley <mr_lalley@yahoo.com>
 
-Add scsi_tape_write_marker() and the WRITE FILEMARKS command,
-handling zero-count flushes on write-protected media, early-warning
-reporting inside the early-warning zone, capacity overflow with
-unwritten count residue, and host I/O error propagation for both
-marker and trailing EOM writes.
+Add MODE SELECT(6) and MODE SELECT(10) to update fixed block length,
+buffered mode, device configuration fields, and data compression state
+atomically once the parameter list is validated.
+
+Support PF=0 (SCSI-1 header and block descriptor form), validate the
+block descriptor length bound for all values, and add the
+scsi_tape_mode_select trace event.
 
 Signed-off-by: Craig Lalley <mr_lalley@yahoo.com>
 AI-used-for: code
-[Vemasani Karthikeya Naidu: propagate host I/O errno on marker and EOM writes]
 Signed-off-by: Vemasani Karthikeya Naidu <equinoxisadev@gmail.com>
 Reviewed-by: Helge Deller <deller@gmx.de>
 ---
- hw/scsi/scsi-tape.c | 71 +++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 71 insertions(+)
+ hw/scsi/scsi-tape.c  | 110 +++++++++++++++++++++++++++++++++++++++++++
+ hw/scsi/trace-events |   1 +
+ 2 files changed, 111 insertions(+)
 
 diff --git a/hw/scsi/scsi-tape.c b/hw/scsi/scsi-tape.c
-index 9f22f4a372..8a854229f8 100644
+index 3f9832e144..9e77e22fa9 100644
 --- a/hw/scsi/scsi-tape.c
 +++ b/hw/scsi/scsi-tape.c
-@@ -363,6 +363,30 @@ static int scsi_tape_write_record(SCSITapeState *s, const uint8_t *data,
-     return 0;
+@@ -1127,6 +1127,100 @@ static int scsi_tape_emulate_mode_sense(SCSITapeReq *r, uint8_t *outbuf,
+     return len;
  }
  
-+static int scsi_tape_write_marker(SCSITapeState *s, uint32_t marker)
-+{
-+    uint8_t word[4];
-+    int ret;
-+
-+    /* The marker, and the end-of-medium word behind it */
-+    ret = scsi_tape_grow(s, s->pos + 8);
-+    if (ret < 0) {
-+        return ret;
-+    }
-+    stl_le_p(word, marker);
-+    ret = blk_pwrite(s->qdev.conf.blk, s->pos, 4, word, 0);
-+    if (ret < 0) {
-+        return ret;
-+    }
-+    if (marker == TAP_TAPEMARK) {
-+        scsi_tape_skip_filemark(s);
-+    } else {
-+        scsi_tape_skip_gap(s);
-+    }
-+    scsi_tape_note_extent(s, s->pos);
-+    return 0;
-+}
-+
- /*
-  * Mark end of data after a write, without moving.  Like on a real tape,
-  * anything that was recorded beyond the write position is no longer
-@@ -883,6 +907,49 @@ static void scsi_tape_write6(SCSITapeReq *r)
-     }
- }
- 
-+static void scsi_tape_write_filemarks(SCSITapeReq *r, uint8_t *cdb)
++/*
++ * MODE SELECT(6) and (10) parameter list.  The block length, the BUF
++ * bit, the device configuration fields and DCE are applied; other pages
++ * are accepted and ignored.  Nothing is changed unless the whole list is
++ * well-formed.
++ */
++static void scsi_tape_emulate_mode_select(SCSITapeReq *r, uint8_t *inbuf,
++                                          int len, bool ten)
 +{
 +    SCSITapeState *s = SCSI_TAPE(r->req.dev);
-+    uint32_t count = ldl_be_p(&cdb[1]) & 0xffffff;
-+    uint32_t i;
-+    int ret = 0;
-+    int end_ret;
++    uint32_t block_size = s->block_size;
++    uint8_t cfg_flags = s->dev_cfg_flags;
++    uint8_t cfg_eod_flags = s->dev_cfg_eod_flags;
++    uint8_t cfg_sel_comp = s->dev_cfg_sel_comp;
++    bool compression = s->compression;
++    bool buffered;
++    int idx = ten ? 8 : 4;
++    int bd_len;
 +
-+    if (count == 0) {
-+        /*
-+         * Writing zero filemarks only flushes buffered data.  That is
-+         * not an error on a write-protected medium either.
-+         */
-+        scsi_tape_sync_to_record_boundary(s);
-+        return;
++    if (len < idx) {
++        goto invalid;
 +    }
-+    if (!blk_is_writable(s->qdev.conf.blk)) {
-+        scsi_tape_check_condition(r, SENSE_CODE(WRITE_PROTECTED));
-+        return;
++    buffered = inbuf[ten ? 3 : 2] & TAPE_MODE_HDR_BUF;
++    bd_len = ten ? lduw_be_p(&inbuf[6]) : inbuf[3];
++
++    if (idx + bd_len > len) {
++        goto invalid;
 +    }
-+    scsi_tape_sync_to_record_boundary(s);
-+    for (i = 0; i < count; i++) {
-+        ret = scsi_tape_write_marker(s, TAP_TAPEMARK);
-+        if (ret < 0) {
++    if (bd_len >= 8) {
++        block_size = (inbuf[idx + 5] << 16) | (inbuf[idx + 6] << 8) |
++                     inbuf[idx + 7];
++        if (block_size > 0xffff) {
++            goto invalid;
++        }
++    }
++    idx += bd_len;
++
++    /*
++     * PF=0 (SCSI-1 form): apply the header and block descriptor only; do
++     * not parse trailing bytes as SCSI-2 mode pages.
++     */
++    if (!(r->req.cmd.buf[1] & 0x10)) {
++        len = idx;
++    }
++
++    while (idx < len) {
++        uint8_t page = inbuf[idx] & 0x3f;
++        uint8_t page_len;
++
++        if (page == 0) {
 +            break;
 +        }
-+    }
-+    end_ret = scsi_tape_mark_end(s);
-+    if (ret < 0) {
-+        if (ret == -ENOSPC) {
-+            scsi_tape_check_condition_info(r, scsi_tape_sense_overflow,
-+                                           SENSE_EOM, count - i);
-+        } else {
-+            scsi_tape_check_condition(r, SENSE_CODE(IO_ERROR));
++        if (idx + 1 >= len) {
++            goto invalid;
 +        }
-+    } else if (end_ret < 0) {
-+        scsi_tape_check_condition(r, SENSE_CODE(IO_ERROR));
-+    } else if (scsi_tape_early_warning(s)) {
-+        scsi_tape_check_condition_info(r, scsi_tape_sense_early_warning,
-+                                       SENSE_EOM, 0);
++        page_len = inbuf[idx + 1];
++        if (idx + 2 + page_len > len) {
++            goto invalid;
++        }
++        switch (page) {
++        case TAPE_MODE_PAGE_DEVICE_CONFIG:
++            if (page_len >= 14) {
++                cfg_flags = inbuf[idx + 8];
++                cfg_eod_flags = inbuf[idx + 10];
++                cfg_sel_comp = inbuf[idx + 14];
++            }
++            break;
++        case TAPE_MODE_PAGE_DATA_COMPRESSION:
++        case TAPE_MODE_PAGE_DATA_COMPRESSION_ALT:
++            if (page_len >= 2) {
++                compression = inbuf[idx + 2] & 0x80;
++            }
++            break;
++        default:
++            break;
++        }
++        idx += 2 + page_len;
 +    }
++
++    s->block_size = block_size;
++    s->qdev.blocksize = block_size;
++    s->dev_cfg_flags = cfg_flags;
++    s->dev_cfg_eod_flags = cfg_eod_flags;
++    s->dev_cfg_sel_comp = cfg_sel_comp;
++    s->compression = compression;
++    s->buffered_mode = buffered;
++    trace_scsi_tape_mode_select(s->qdev.id, block_size, buffered,
++                                compression);
++    return;
++
++invalid:
++    scsi_tape_check_condition(r, SENSE_CODE(INVALID_PARAM));
 +}
 +
  static int scsi_tape_emulate_inquiry(SCSITapeReq *r, uint8_t *outbuf)
  {
      SCSITapeState *s = SCSI_TAPE(r->req.dev);
-@@ -1023,6 +1090,10 @@ static int32_t scsi_tape_send_command(SCSIRequest *req, uint8_t *buf)
-         r->awaiting_data_out = true;
-         return -(int32_t)req->cmd.xfer;
+@@ -1194,6 +1288,8 @@ static bool scsi_tape_cmd_needs_no_medium(uint8_t opcode)
+     case REQUEST_SENSE:
+     case MODE_SENSE:
+     case MODE_SENSE_10:
++    case MODE_SELECT:
++    case MODE_SELECT_10:
+         return true;
+     default:
+         return false;
+@@ -1283,6 +1379,15 @@ static int32_t scsi_tape_send_command(SCSIRequest *req, uint8_t *buf)
+                                               buf[0] == MODE_SENSE_10);
+         break;
  
-+    case WRITE_FILEMARKS:
-+        scsi_tape_write_filemarks(r, buf);
-+        break;
++    case MODE_SELECT:
++    case MODE_SELECT_10:
++        /* PF=0 is handled in scsi_tape_emulate_mode_select(); SP is ignored. */
++        if (req->cmd.xfer == 0) {
++            break;
++        }
++        r->awaiting_data_out = true;
++        return -(int32_t)req->cmd.xfer;
 +
      default:
          scsi_tape_check_condition(r, SENSE_CODE(INVALID_OPCODE));
          break;
+@@ -1329,6 +1434,11 @@ static void scsi_tape_write_data(SCSIRequest *req)
+     case WRITE_6:
+         scsi_tape_write6(r);
+         break;
++    case MODE_SELECT:
++    case MODE_SELECT_10:
++        scsi_tape_emulate_mode_select(r, r->buf, req->cmd.xfer,
++                                      req->cmd.buf[0] == MODE_SELECT_10);
++        break;
+     default:
+         scsi_tape_check_condition(r, SENSE_CODE(INVALID_OPCODE));
+         break;
+diff --git a/hw/scsi/trace-events b/hw/scsi/trace-events
+index ea2d55691c..b8f4c7da17 100644
+--- a/hw/scsi/trace-events
++++ b/hw/scsi/trace-events
+@@ -421,3 +421,4 @@ scsi_generic_pr_state_preempt(uint64_t key, uint8_t resv_type) "key=0x%" PRIx64
+ # scsi-tape.c
+ scsi_tape_read6(int target, int lun, uint32_t tag, int fixed, int sili, uint32_t xfer, uint32_t delivered, int ili, uint32_t info) "target %d lun %d tag 0x%x fixed %d sili %d xfer %u delivered %u ili %d info 0x%x"
+ scsi_tape_mode_sense(int target, int ten, int page, int dbd, int len) "target %d MODE SENSE ten %d page 0x%02x dbd %d len %d"
++scsi_tape_mode_select(int target, uint32_t block_size, int buffered, int compression) "target %d MODE SELECT block_size %u buffered %d compression %d"
 -- 
 2.56.1
 
