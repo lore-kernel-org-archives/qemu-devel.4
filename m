@@ -1,88 +1,89 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42368606A31F
-	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 17:43:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56927606A31F
+	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 17:43:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=otLEW23C
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZF6r1flh
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xixhW-0002tB-SU; Wed, 30 Dec 2026 12:43:04 -0500
+	id 1xixhV-0002su-2t; Wed, 30 Dec 2026 12:43:01 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <makovick@gmail.com>)
- id 1xixhH-0002qo-0h
+ id 1xixhF-0002qX-S6
  for qemu-devel@nongnu.org; Wed, 30 Dec 2026 12:42:53 -0500
-Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
+Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <makovick@gmail.com>)
- id 1xixhE-0006WT-4J
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 12:42:46 -0500
-Received: by mail-wm1-x330.google.com with SMTP id
- 5b1f17b1804b1-4bd8159a322so58163425e9.1
- for <qemu-devel@nongnu.org>; Wed, 30 Dec 2026 09:42:43 -0800 (PST)
+ id 1xixhE-0006Sl-2C
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 12:42:45 -0500
+Received: by mail-wm1-x32d.google.com with SMTP id
+ 5b1f17b1804b1-4bd8159a322so58163335e9.1
+ for <qemu-devel@nongnu.org>; Wed, 30 Dec 2026 09:42:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=gmail.com; s=20260707; t=1798652562; x=1799257362; darn=nongnu.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=jf0LluOkCB3w3+BnV6Nn2+oOScjl6IcK2gegzTx/BBc=;
- b=otLEW23C6SiyfDeEdig0vv56a+Pycp6ubOnBNO343hzzhsaKO1Xo8bATMT0nOTPZA3
- Bdg6wOZJZebRIgdqsxs0a101qaLIbnitawslfsBlfDB9251wB1llQSh9Y9myPzwpg6va
- 4tD1+LoA5b7Dr7tmnizF7jostEI9dhChZ4Z3jjZu8/UE4hVOBUke3UGoviR0JydhGEdu
- BvQoQWcXFiDs/y595aPp0/pLsdiJ7Qtvz4zi3CAyCHJuZ250tN968sbvJJtB21aesloO
- gq3Pk9OFbntfJbDOz7pAvlnEvE4QJe/wVtbE8qKIf50t9/+VFXCXOUwnOvfi1x8lHL2n
- JEuw==
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=G+zZ0gZDX8McVEBA3DIpCmvU/PgnQj9MdePFgy9375s=;
+ b=ZF6r1flhOitwtgDd0peQClqUnuCnrjm5gHPNpTTQiAP4wQZCa9npJM17jGlVTmzBup
+ kxTj/dla9UU2sT7bGzRc8Eo66RqGd8Pi0g//dESbljqgpbM0fHrVGd4WYkraJ/cRlkgA
+ ECaRXVqw/ac9j1R/zheWUYWpIvmCsQTChjZlanOSn1fZcO4iCbc9nTp2YGnrTU1CKRrm
+ djR8BFYJotsfPjb8gAjZXPuBRPiYiyJ8kunyu5XEgbTabFsWDv584e0dTAfKB7S7xIvz
+ oLsjqccRmSMCT7K77lUBJeMl9siJ8zrRB6Nc40Xg/eExTMhFxS+x0Vel9OzrspskSPeG
+ Whrg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20260707; t=1798652562; x=1799257362;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=jf0LluOkCB3w3+BnV6Nn2+oOScjl6IcK2gegzTx/BBc=;
- b=OSWkAJGC2XCgldtTBFY5/4qID+i3SZ0kk6XLh22YadmPUqV/iFIyNGzz324aWiLTHW
- 0rny3r+xTG1adTvTflkrBOtYCBnkcyRCxXNKL9NQhDW2VGaawXnrv88hI42OkK6QMWWv
- hmpquvesE4g03yWF8uHo4ocv80kwA04ng7T/Rx/5Ryfuc1aYMn2WALfyUsunb1N3tjfV
- KHXeQja3RTT6SZdhGsUWwN8V200Eco64Z3guR2b8HlGvMcNjxwDFyLR0gRlt+fOTrxzG
- Pw5RLjtNPjYSeKaakB99rtmwwMXaKz/NGr3MvjWKiXUbDc4ItZmG7p4IOZEpM5EEuiM0
- iYyA==
-X-Gm-Message-State: AB4q+uH8GaN3vRxSURjA70mIoP52EjGX1Ce5Pg2IoMf6p4nPGcUloZgK
- tsMcLjfWRrHPgYc05m3FAVR8k4/nUqCis1IdOBkn43ZZg1qlpJbu7s/p
-X-Gm-Gg: AZFdTZfFNoa7f2ohLzTuFe7aKhKIsiYSw8cStvB8Z7qySSR0UHJT7qoyROA5HdpeTht
- U/wCHHTJfY4u+PLl+fL02Hi+lFAkegGJIwE1sVR1qCtKs8daIIs3+IlK7esN4stYxsOqhjNzW/O
- UAla0ieXYi6LKQWdCm2Biy5umgMQ2iVAw7fTtmZOE4Cn3sIExMzvwTrlB7gMuzFb6R5fW3JQMiR
- JBoGtV4xs3i0Rf6FgFjUZaK6O8SbbpLiie6NXRDDLutZfK9an2u+BvDNRE0HHKfJwMr60KHS4hT
- Y77OvemNudiiZhUisnwYDwsoVaULyUhg2WmaiCSoXf01vE6VkaUkRM7bEjV0SnYSFe16vAHUUjG
- y4xKSrNiJMXYwexEatS243lxxjFFCJ1dVSFmy6DmDyNW3SH9DrfUq01xwL7jN3+vVIs/3BU/3D1
- HcawbD3+P+YUcFbpwD+0HVvd8RxbgyqKfmTCRdrmJ4E7oySm6yX2ZkC+Itmr2Or7zxePY47eQfv
- i0rdNPAHfscE0oolsaLVTm/hMym6DierSnWbFsoYYyIOq0ql7dpOCZCKq5jpARLMydzcBr+SSkL
- UIlouuKHw/ROr++ys05HLmp+P8b4e59Y/mkGVvDnkIzzGnU9nvHB4oA=
-X-Received: by 2002:a05:600c:34c6:b0:4bb:e992:1ddc with SMTP id
- 5b1f17b1804b1-4bdcf8e36d6mr394740895e9.31.1798652562456; 
- Wed, 30 Dec 2026 09:42:42 -0800 (PST)
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=G+zZ0gZDX8McVEBA3DIpCmvU/PgnQj9MdePFgy9375s=;
+ b=bmtXq235bj1O+LHKUvrrTn4l7pqjBHQf/rUudDqu8RX+OefwI9mkGMD8AJF7FSFXll
+ 9pUBaLsNGIAi8YKo6T49W1qD2RQDNaSR6YBS28F392mQ0cRBPwxnMtwfbxGGjtKnoznA
+ 7B9TQX7KF0CVDybG4xFoLrdqqhkUkRoxxYuD0uWzdDoOXaEIIoxRy8fKjnR0ChhJ3p2c
+ ghOfOMwwTB6WeGJ+CPNzilqgEhQuTHlwD1wtftc3i70fi2dthTdVQlIjY2zTqpVpBrkg
+ wQbej81jXFgRrxUzZZxqX20fITSOJyVUP1PVmhs2DKTWdhoabolnBYNp/hZwt/rTw2c+
+ YBiw==
+X-Gm-Message-State: AB4q+uHXkwcqQMTUff5pdHpq/eWWj6Cy2ku73v/CCquhZDtTSGu/aX1u
+ ncSxhniLOeeF6fACk9Xgf6kE5xq2Di29Y7G1JM0moMMYixx4ADX2KXr2
+X-Gm-Gg: AZFdTZdpuZ0tQj1F/TBGNNh5/lsneLik4aBu2hbu7vzz0RetR5yom0HZF+dAWpblvhX
+ npB+KKHLvZ30Vd4TKV237qtgEM44xIw3/0LULCz1snOIyUG5l6wqnNKEjqdbDmG7AgNdph3IXuG
+ KG0Gydf7X5avgtfMuqefon7OY5A8vPGQkr5uJgTPQn3FVbDG40Psfk1J2Fw0CD6KgQW1hveHPsM
+ rWiPIDka9mnlqOpz5iiodR2WF/J3SSe19AqfSeP0MtdGihijNSXQB9rK5KWqX1qaaQ46aAnTnti
+ m4GIinc/uV9SZIUAWgDgFtRGlDg12SVwuzMFlVeDMa+oCBWKkeu4AvWdJsdJEAIk536clVjrRUy
+ KSeutrb2vj9Vp7OCESEwuAHJHyp6LKhlIF+0S1jjrDPgdtMIJlQLdFihFxE01T/EAGqZ5P1JlIU
+ nm1Rx0VRPyS5E0A/fL1hNnLrQCsWU69KFnrfxmMhJ9MNvFIM1Ydtldhxrqf0TuCJr4Zzvi6KAtI
+ aGdO1mLw8g74Djzf29EetVsfxAsCEGTd6fep5UiKDNn8lYTBdrodXZ0KxuAhqNRbM2jTW8ZSCgm
+ obCFcKDMijRIgHU/MJTzag6Mi7To8IpuLMCGsFfXKmj+iYE0yOj3D8Q=
+X-Received: by 2002:a05:600c:a00f:b0:4bd:c852:6e34 with SMTP id
+ 5b1f17b1804b1-4bdcf8c1cf5mr439310895e9.17.1798652561637; 
+ Wed, 30 Dec 2026 09:42:41 -0800 (PST)
 Received: from [192.168.0.10] ([2a03:ab00:1000:1b60:331a:b316:78f6:effc])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bda46af74bsm584502055e9.2.2026.12.30.09.42.42
+ 5b1f17b1804b1-4bda46af74bsm584502055e9.2.2026.12.30.09.42.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Dec 2026 09:42:42 -0800 (PST)
+ Wed, 30 Dec 2026 09:42:41 -0800 (PST)
 From: Jindrich Makovicka <makovick@gmail.com>
-Date: Wed, 30 Dec 2026 18:42:38 +0100
-Subject: [PATCH v2 2/2] ui/gtk: Avoid clobbering guest mouse cursor in
- gd_update_cursor
+Subject: [PATCH v2 0/2] ui/gtk: Disappearing cursor fixes
+Date: Wed, 30 Dec 2026 18:42:36 +0100
+Message-Id: <20261230-gtk-wrap-drawing-area-v2-0-96ecc5defad4@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-gtk-wrap-drawing-area-v2-2-96ecc5defad4@gmail.com>
-References: <20261230-gtk-wrap-drawing-area-v2-0-96ecc5defad4@gmail.com>
-In-Reply-To: <20261230-gtk-wrap-drawing-area-v2-0-96ecc5defad4@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNSw6CQBAFr0J6bRtmVBRX3sOwaJlmaJVPehA0h
+ LsLeACXldSrN0JgFQ5wjkZQ7iVIU89gNxHkJdWeUdzMYGObGLuL0XcPHJRadEqD1B5JmZBiTui
+ 0pyJ1FuZtq1zIe+1esx+H1+3OebfEFqOU0DX6WY97s3j/PnqDBjl1xhlyR3MoLr4ieW7zpoJsm
+ qYvA/O3aswAAAA=
+X-Change-ID: 20261230-gtk-wrap-drawing-area-a0e6a84af9d2
 To: qemu-devel@nongnu.org
 Cc: =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>, 
  Jindrich Makovicka <makovick@gmail.com>
 X-Mailer: b4 0.16.0
-Received-SPF: pass client-ip=2a00:1450:4864:20::330;
- envelope-from=makovick@gmail.com; helo=mail-wm1-x330.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::32d;
+ envelope-from=makovick@gmail.com; helo=mail-wm1-x32d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -109,46 +110,36 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In gd_update_cursor, preserve the cursor when already defined
-instead of overwriting it unconditionally with null_cursor.
+These patches fix two bugs causing disappearing mouse cursor with
+the GTK UI.
 
-Fixes disappearing cursor with -device usb-tablet and virtio-gpu,
-when gd_mouse_mode_change calls gd_update_cursor.
+- Invisible cursor over UI elements with -display gtk,gl=on
 
-AI-used-for: code
+- Disappearing cursor on guest screen with -device usb-tablet
+  and virtio-gpu
+
 Signed-off-by: Jindrich Makovicka <makovick@gmail.com>
 ---
- ui/gtk.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Changes in v2:
+- Add "Avoid clobbering virtio mouse cursor in gd_update_cursor"
+- Link to v1: https://lore.kernel.org/qemu-devel/20261230-gtk-wrap-drawing-area-v1-1-e9d1d1ad715f@gmail.com
 
-diff --git a/ui/gtk.c b/ui/gtk.c
-index e51a1f46f2..2fa8d1aafc 100644
---- a/ui/gtk.c
-+++ b/ui/gtk.c
-@@ -143,6 +143,7 @@ static void gd_ungrab_pointer(GtkDisplayState *s);
- static void gd_grab_keyboard(VirtualConsole *vc, const char *reason);
- static void gd_ungrab_keyboard(GtkDisplayState *s);
- static void gd_rebuild_vc_menu(GtkDisplayState *s);
-+static void gd_cursor_define(DisplayChangeListener *dcl, QEMUCursor *c);
- 
- /** Utility Functions **/
- 
-@@ -218,7 +219,12 @@ static void gd_update_cursor(VirtualConsole *vc)
- 
-     window = gtk_widget_get_window(GTK_WIDGET(vc->gfx.drawing_area));
-     if (s->full_screen || qemu_input_is_absolute(vc->gfx.dcl.con) || s->ptr_owner == vc) {
--        gdk_window_set_cursor(window, s->null_cursor);
-+        QEMUCursor *c = qemu_console_get_cursor(vc->gfx.dcl.con);
-+        if (c) {
-+            gd_cursor_define(&vc->gfx.dcl, c);
-+        } else {
-+            gdk_window_set_cursor(window, s->null_cursor);
-+        }
-     } else {
-         gdk_window_set_cursor(window, NULL);
-     }
+To: qemu-devel@nongnu.org
+Cc: Marc-André Lureau <marcandre.lureau@redhat.com>
 
--- 
-2.55.0
+---
+Jindřich Makovička (2):
+      ui/gtk: Wrap drawing area in GdkWindow if needed
+      ui/gtk: Avoid clobbering guest mouse cursor in gd_update_cursor
+
+ ui/gtk.c | 21 +++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
+---
+base-commit: a8576ec53c3204c6335270e7b71270da272bf56a
+change-id: 20261230-gtk-wrap-drawing-area-a0e6a84af9d2
+
+Best regards,
+--  
+Jindrich Makovicka
 
 
