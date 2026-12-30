@@ -1,87 +1,83 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6986B606A69C
-	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 02:10:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FCE7606A31F
+	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 02:33:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ySiYoydq
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=npdYa4YX
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xij8c-0008Gp-Cg; Tue, 29 Dec 2026 21:10:02 -0500
+	id 1xijUN-0003LG-UY; Tue, 29 Dec 2026 21:32:31 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <koazy271@gmail.com>)
- id 1xij8a-0008G4-KE
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 21:10:00 -0500
-Received: from mail-pf1-x42a.google.com ([2607:f8b0:4864:20::42a])
+ id 1xijUI-0003KX-Ht
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 21:32:27 -0500
+Received: from mail-pf1-x431.google.com ([2607:f8b0:4864:20::431])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <koazy271@gmail.com>)
- id 1xij8Y-0003nl-U8
- for qemu-devel@nongnu.org; Tue, 29 Dec 2026 21:10:00 -0500
-Received: by mail-pf1-x42a.google.com with SMTP id
- d2e1a72fcca58-8e0aee413c2so2382868b3a.2
- for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 18:09:58 -0800 (PST)
+ id 1xijUG-0003ai-EI
+ for qemu-devel@nongnu.org; Tue, 29 Dec 2026 21:32:25 -0500
+Received: by mail-pf1-x431.google.com with SMTP id
+ d2e1a72fcca58-8f262056765so3331260b3a.0
+ for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 18:32:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798596597; x=1799201397; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1798597940; x=1799202740; darn=nongnu.org;
  h=mime-version:content-transfer-encoding:content-type:message-id:date
- :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=cUULrU8FvQq+NA+f9SJIcd/66K5719k5704g94vrRkU=;
- b=ySiYoydqDE165QbTzryS03Sekt3EAsFH1n0HlJrTTSH/F7dXZ8gLIf7JjhU2hUs8EG
- eEWPjEu9cm5wzU/2hC/L4oj1e4vIv5njd50I4wGzFz3OW7E+ocdbpT+o7XSpcUmTcpOG
- 8+5Ef5hS1qd9h1l7ajsG29FCuhIj5HMNcje8JLr62m8U0tWloDq0zOBkHR7uCGA09Xqg
- vRrOY/GkmXq03OzrH/DAKq4dkQ3M88KFeQD/dPxlAX002yuyfnAO0mVBm7qJuaN9zmEk
- BnsbEY5TTjBYpiWV9SeZU6R1LqwrzWPjD3zTiysxU80GuDLYfC1RJjJqa/NIG9Tk8p5Q
- hwsw==
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=e3wkGQtXKGz3MCmwqedgieNjsg3MvfFXiv2a3GhAl44=;
+ b=npdYa4YXrJneNHFSARb2ToZvsNRAb//9dDth8qctUBXe/+6s196HnTs6mkPGMqemWB
+ /Asqvks7pKAIamgNzKHofJxPtYysxBNyrYOCKuKZfbRQZaBvgYd5znkF+hXw4GPs44I2
+ HX/SDyZGoWkC4uYR2/zV+Val8aCpOjWcoDvBnuo/S5ty7wo6YObJYtGwU/HTkHezAicm
+ UboYcxQF11oEwxQPYqv2qMkhoPo/+Cf538h1m5zmQUHbKf8Z0WKaYVVWzwuro8J87Hy9
+ 8V2i+12rQVq9k6W/zLcNz/MXhiY3OGtPlpylem2yd6ya7f1G6peO269S3liB/okuT3Ya
+ voGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798596597; x=1799201397;
+ d=1e100.net; s=20260707; t=1798597940; x=1799202740;
  h=mime-version:content-transfer-encoding:content-type:message-id:date
- :references:in-reply-to:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=cUULrU8FvQq+NA+f9SJIcd/66K5719k5704g94vrRkU=;
- b=QkPr5HZ5sNkxXy8Mju5xUU8y0HcRtkJ3WmUZztU4TFTV+pO9s5lyjAxVNgnzf7k9fs
- 2/xPZkeEyOd34U/XB983Z2KgTQ7alsQHl3YU/m3wrew5j7OyyG7n213wZ0ES0WZfDj/R
- eGiCHLkTh1iiHocjEM8HUsiCQzQx5vAu3IHkIAZ3mKhTlP3A794Kn4LzFe330WC80iKR
- FaecqA0ZjQ+K1ix+kVVS7Xk7kuZrdeELKC/2gPe0/GAQTXOET4vFYvXd8B5qRmky5oAU
- 3VTX2dOXCUk8HTmmoY7azJpAwQVSDuqpZD4Pxgc80Xm/NpMesW6OlWE9g11vlARu9h74
- IPBA==
-X-Gm-Message-State: AB4q+uHqz9QvqkJPxOaLc8GO2SGqvOwgPA0CoyP6VGSYTKjrOiypTZea
- Xmi2ocauROuk0qUFp8z9NqNespRJIgBtgLEKdndRHc1dXLkbIzLTyO3E
-X-Gm-Gg: AZFdTZdj5MHAL9eOZvgWMEoUDqOo1Fj7GJPxn0SFwVn5WGoA2pvmvasvK1eLpmgr3rw
- Uqfzlh+Ksz9bzxObTlUnWwyz9umV5QKpupR/mx4bwbVV+hUW0xGpNBbMU6YE/H8Wea369Oh2pEt
- iQkOWA4g4/Qd/orzoxWL+R91h2yNySbX0Sjf28ihCWqRxqS1gzeYevtvpF6AEnFIfbH12dGpciR
- lequ+hNhpig87qbCPTLzE4kVG6g/5/KpgFc8m9I+szKgkeseAwliDDi5CFnGjHYx6IZRuQMYFFZ
- deDs63Q2xCNd6Io0nPDPk+jiaMItZtnuM1W0J5UCqxY9glUiK0GdwXg3DGdYnqoR7dT6EUC5Hjq
- FouXLQXycbVFj9graLOgYn9si/lJc1tEpy2BmtexV/5Xz3y1EjBoCWWzNuyCTr6XTIAoySJU/ys
- Y8ysuo2GhV6nrq3qf0YtD4cy8Ab9QVuGzMTV348cTQLC1cakHYrXDqGgU/mhtFx05eCAmjFk0BI
- k8tl9N1P8HPJOCJ1bmFyyi6CLgfsGroTJ0+M2vkOV/WNxU57MH4/Jbx2xWP/+KhQ09Y4mgl4DJm
- zYVLReQ1Xw2VkbSgeBnPf0Kk90GpGdHb580IUOYvXpy4JoGZOxJGjK1MfWkwx+8i00U=
-X-Received: by 2002:a05:6a00:288c:b0:8e3:5b2:6d6c with SMTP id
- d2e1a72fcca58-8f274db0694mr20518122b3a.19.1798596597258; 
- Tue, 29 Dec 2026 18:09:57 -0800 (PST)
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=e3wkGQtXKGz3MCmwqedgieNjsg3MvfFXiv2a3GhAl44=;
+ b=rKG4N3KmRT3CHRHm3yqlN1gk2dBD9pA/hYOPrW15pPsXwl2RrUQMO/ym4rYXdkE8Vy
+ 6oc4LKA5g0aD/EbfxlrRiAuHGhJp8oKkRkUif8Q8GNmGkSrf3L863bEnNKZ6I/NF+VO9
+ TIaJX08sSSetSgYelAKlVXeHGkG40myhePdno7eYZFdwzgTyy5Sr4X0CoMvvta3SsRaR
+ XbXCwe+vt4csrkt2PLEiPy2z/i8Jcf24j6DeRrpIDq+SvDeiTNdTEKCsBHRh1ceJFFPD
+ bpOywBldEt8JVo3cPPcUo45XitMsZCi5YXize76Lw8VOq40W91JN+KUI+w7PmQG37x6o
+ 4TzA==
+X-Gm-Message-State: AB4q+uETkI/f85pDsLU1dk6j/ONA3TcMZBywYEj6CLUsWNFW4yJG4aiE
+ p4lMmJAQeoGoVnkJxspBVqomyV4ls4I+o/RZq1vQFZetv8zCaGi4spaq7P/RkY2UE+KTnA==
+X-Gm-Gg: AZFdTZf5AFWH1JoR2Q1U3cQCC2ThdjtP/Enxk5zsF1H/ZTH8+Y6dgkG7AAXOnySwBmr
+ cSPbJEB31KDR4vXRZFE2GGO8oMnOj0ALwyWGkpM6dBthnRiIsyPRV/BAv8KwUl6KocVFEhZTmcU
+ RoNrqM+K695Hoy8n8rZuAaPIAa4eUap9N8vJ3ikuRSO5xk+JCw9qQIP6Mrt2VAcewnumVgLVwrz
+ l+PckzElpEjjrSrtlF782UghL9YNcSB6dxH+k+LpxBejOxA7+37YI3RHqB2W2DjP5g6dFHM2WTJ
+ sFYe8cpMhL3SPE3/AW3PiivMiYO6HFmOFUkcVEUczX0AeG4ss5AVj9REsWfuCrclMuRJfxkjHmQ
+ xPRJJHlViZUe8gt+J8F07s3WD1uxL7/1uExOZIDHL9BqeVDy41QMtTL8mf9trIYqahST9fN0gxC
+ zwUoly2wSFXOxaLXpcC26EPvqUAwH2GKN2ASKr8mOyE6sleypB7FONTp1mQkKqVGDePgJn6J52l
+ ZM2sr0nkuWChGSEJ/HrPv59/fZFpXCX5OE1wpIKIeVq0IkT+P67fmmMxjETXZ2GtNGsdss5FbCH
+ 5APfd7yWLdzvyYqcs5K3+HON9B7ryWftp0b1tlmaYVsRZs/deJ7wfnVNT8SjaxDYQEVQJ/A4HYV
+ njhVEYG70yCtm
+X-Received: by 2002:a17:90b:3c83:b0:3b9:730d:678c with SMTP id
+ 98e67ed59e1d1-3bbbb42112dmr15727786a91.20.1798597940288; 
+ Tue, 29 Dec 2026 18:32:20 -0800 (PST)
 Received: from [192.168.1.100] ([175.152.159.8])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f24623a8b5sm23642275b3a.9.2026.12.29.18.09.54
+ 98e67ed59e1d1-3bb815599a7sm49021562a91.5.2026.12.29.18.32.17
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 18:09:56 -0800 (PST)
+ Tue, 29 Dec 2026 18:32:20 -0800 (PST)
 From: koazy <koazy271@gmail.com>
-To: qemu-stable@nongnu.org
-Cc: qemu-devel@nongnu.org, mjt@tls.msk.ru, pbonzini@redhat.com,
+To: qemu-devel@nongnu.org
+Cc: qemu-stable@nongnu.org, mjt@tls.msk.ru, pbonzini@redhat.com,
  mtosatti@redhat.com, zhao1.liu@intel.com, kvm@vger.kernel.org
-Subject: Re: [PATCH v5 00/22] i386: Support CET for KVM
-In-Reply-To: <179828668774.6316.12692044473271203848@gmail.com>
-References: <20251211060801.3600039-1-zhao1.liu@intel.com>
- <179828668774.6316.12692044473271203848@gmail.com>
-Date: Wed, 30 Dec 2026 10:09:50 +0800
-Message-ID: <179859659084.3544.1380657134006572132@gmail.com>
-Content-Type: text/plain; charset="us-ascii"
+Subject: [RFC PATCH stable-10.0] hide unsupported CET features
+Date: Wed, 30 Dec 2026 10:27:32 +0800
+Message-ID: <179859765290.16416.14577085476427611956@gmail.com>
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42a;
- envelope-from=koazy271@gmail.com; helo=mail-pf1-x42a.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::431;
+ envelope-from=koazy271@gmail.com; helo=mail-pf1-x431.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -101,57 +97,85 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi all,
-
-Following up on my December 26 message, I have prepared a smaller
-alternative to the full CET backport. Would stable-10.0 consider
-masking SHSTK and IBT on x86 KVM, given that this branch lacks
-support for saving and restoring the corresponding CET state?
-
-In the field, PID 1 (systemd) in an Ubuntu guest took SIGSEGV in
-libc. The guest kernel logged page-fault error codes 0x44 and 0x46.
-In a separate reproducer using a custom init on stock v10.0.16,
-PID 1 faulted with error 0x44 in all five runs with SHSTK active.
-All five runs passed with the full CET backport.
-
 With -cpu host,migratable=off, stock v10.0.16 exposed SHSTK
-(CPUID.7.0:ECX[7]), IBT (CPUID.7.0:EDX[20]) and XSAVES, but did
-not enumerate CET_USER. CPUID.0xD.1:ECX[11] was clear and
-CPUID.0xD.11:EAX was zero.
+(CPUID.7.0:ECX[7]) and XSAVES, but did not enumerate CET_USER.
+CPUID.0xD.1:ECX[11] was clear and CPUID.0xD.11:EAX was zero.
 
-The proposed change against v10.0.17 masks both bits in
-kvm_arch_get_supported_cpuid() for CPUID leaf 7, subleaf 0. It adds
-10 lines across target/i386/cpu.h and target/i386/kvm/kvm.c, with
-no changes to VMState.
+The proposed fix does not add CET state support. In
+kvm_arch_get_supported_cpuid() it masks off the SHSTK and IBT bits
+for CPUID leaf 7 subleaf 0.
 
-The patched v10.0.17 builds with KVM enabled. All 42 existing cases
-in test-x86-cpuid-compat passed. An offline comparison using 5,276
-CPUID input vectors found no differences beyond the two intended
-bits. I have not yet run a guest or tested live migration with this
-variant. I used AI assistance for the code and testing.
+This deliberately disables guest CET protection (both SHSTK and
+IBT). It avoids new migration state, but still changes guest-visible
+CPU features, which may itself affect migration between hosts or
+versions.
 
-The trade-off is that guests previously offered these features
-would lose access to them. This changes the guest-visible CPU model
-even though the migration format is unchanged. The full backport
-preserves CET, but migration to unpatched v10.0.16 failed with CET
-state active.
+Verification so far is limited to build and synthetic checks.
+The patched QEMU 10.0.17 builds for x86_64 KVM, all 42 existing
+cases in test-x86-cpuid-compat passed, and a 5,276-vector CPUID
+check confirms that only the SHSTK and IBT bits change.
 
-1. Would you consider masking both features, or only SHSTK? The
-   reproducer exercises SHSTK, but IBT also uses CET control MSRs.
-2. What migration compatibility cases should I test before submitting
-   a patch? Would you prefer this change in kvm_arch_get_supported_cpuid()
-   or in CPU model feature filtering?
+AI-used-for: code
+Signed-off-by: koazy <koazy271@gmail.com>
+---
+ target/i386/cpu.h     | 4 ++++
+ target/i386/kvm/kvm.c | 6 ++++++
+ 2 files changed, 10 insertions(+)
 
-I am happy to run further tests. No patches are attached.
+diff --git a/target/i386/cpu.h b/target/i386/cpu.h
+index d5484f0..a884ee7 100644
+--- a/target/i386/cpu.h
++++ b/target/i386/cpu.h
+@@ -887,6 +887,8 @@ uint64_t x86_cpu_get_supported_feature_word(X86CPU *cpu, FeatureWord w);
+ #define CPUID_7_0_ECX_WAITPKG           (1U << 5)
+ /* Additional AVX-512 Vector Byte Manipulation Instruction */
+ #define CPUID_7_0_ECX_AVX512_VBMI2      (1U << 6)
++/* CET shadow stack */
++#define CPUID_7_0_ECX_CET_SHSTK         (1U << 7)
+ /* Galois Field New Instructions */
+ #define CPUID_7_0_ECX_GFNI              (1U << 8)
+ /* Vector AES Instructions */
+@@ -930,6 +932,8 @@ uint64_t x86_cpu_get_supported_feature_word(X86CPU *cpu, FeatureWord w);
+ #define CPUID_7_0_EDX_TSX_LDTRK         (1U << 16)
+ /* Architectural LBRs */
+ #define CPUID_7_0_EDX_ARCH_LBR          (1U << 19)
++/* CET indirect branch tracking */
++#define CPUID_7_0_EDX_CET_IBT           (1U << 20)
+ /* AMX_BF16 instruction */
+ #define CPUID_7_0_EDX_AMX_BF16          (1U << 22)
+ /* AVX512_FP16 instruction */
+diff --git a/target/i386/kvm/kvm.c b/target/i386/kvm/kvm.c
+index 3896b12..7ebd9d8 100644
+--- a/target/i386/kvm/kvm.c
++++ b/target/i386/kvm/kvm.c
+@@ -490,12 +490,18 @@ uint32_t kvm_arch_get_supported_cpuid(KVMState *s, uint32_t function,
+         if (host_tsx_broken()) {
+             ret &= ~(CPUID_7_0_EBX_RTM | CPUID_7_0_EBX_HLE);
+         }
++    } else if (function == 7 && index == 0 && reg == R_ECX) {
++        /* QEMU lacks the CET state needed for shadow stacks. */
++        ret &= ~CPUID_7_0_ECX_CET_SHSTK;
+     } else if (function == 7 && index == 0 && reg == R_EDX) {
+         /* Not new instructions, just an optimization.  */
+         uint32_t edx;
+         host_cpuid(7, 0, &unused, &unused, &unused, &edx);
+         ret |= edx & CPUID_7_0_EDX_FSRM;
+ 
++        /* IBT also requires the CET control registers. */
++        ret &= ~CPUID_7_0_EDX_CET_IBT;
++
+         /*
+          * Linux v4.17-v4.20 incorrectly return ARCH_CAPABILITIES on SVM hosts.
+          * We can detect the bug by checking if MSR_IA32_ARCH_CAPABILITIES is
+-- 
+2.52.0.windows.1
 
-Thanks and regards,
-koazy
-koazy271@gmail.com
 
