@@ -1,151 +1,93 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBDFB606A31F
-	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 17:35:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 373CE606A31F
+	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 17:43:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k39BREps;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aqCd0wuh
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gNRJ5qJG
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xixa7-0001Xw-Dn; Wed, 30 Dec 2026 12:35:23 -0500
+	id 1xixhS-0002sI-VC; Wed, 30 Dec 2026 12:42:58 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xixa5-0001TX-7U
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 12:35:21 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xixa2-0006uZ-LT
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 12:35:20 -0500
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BUGprp12331720
- for <qemu-devel@nongnu.org>; Wed, 30 Dec 2026 17:35:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- 017JMHy09GStcj6a+BASbCxT7oBXVqMsT8edELdOIds=; b=k39BREps11GsP/lU
- A9/fOx4804nexBt450nF3l5/gWavdNdPgiV7AyeVy7ZlRbj8egYykuGbiQByG87f
- +Zau0/6rMmmh51LjtZvvwaAgKKqY2y+ZXP/rYvjo/cB7IL9uAaAfGUd7Zxs8klA/
- hO8fvOftf60VFZy2pf5E4I6usWUsrtlf5cJQyGLsmi7VcrCYfyeFRmI0ArOx6mBP
- Ti3X3+jx15F6sX7rkOYREzW2GnVutvEigoIc8K+6v475roRiNretg/jnIc+Lf6zb
- lZVc5/DpCjCW2InCNDCI1W4FD03ZvetMJVhwPCTfY+9EhE1VVplKXlaO32y/pONU
- pCILAA==
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com
- [209.85.219.72])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvuayt3j8-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Wed, 30 Dec 2026 17:35:16 +0000 (GMT)
-Received: by mail-qv1-f72.google.com with SMTP id
- 6a1803df08f44-92499e7d218so124474066d6.2
- for <qemu-devel@nongnu.org>; Wed, 30 Dec 2026 09:35:16 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <makovick@gmail.com>)
+ id 1xixhG-0002qn-TU
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 12:42:51 -0500
+Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <makovick@gmail.com>)
+ id 1xixhE-0006UL-44
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 12:42:46 -0500
+Received: by mail-wm1-x335.google.com with SMTP id
+ 5b1f17b1804b1-4bdc09f8e68so65474655e9.1
+ for <qemu-devel@nongnu.org>; Wed, 30 Dec 2026 09:42:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1798652115; x=1799256915; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=017JMHy09GStcj6a+BASbCxT7oBXVqMsT8edELdOIds=;
- b=aqCd0wuhj6k6aR4g/DEylBmZ7eBGXj2rLzWwrrIaXtwJxEqYIFKfIeiFM1WVFcvTXm
- OXVqPj0JEGMIafAnW/Ze3tD0EjOMDfQDm5572Q0tyPH697SjL7RHHlqASKdMZymZs98P
- 1k6UxeJpqt3FXwOdzWCJjOocQ7IQFjnOA/FBeUN2sp7wNNWb+89YYnjxRTA2R9vwA4rN
- g1UK79edaLSP8GXJn5kWeDkfCtNKQ1s39NNH3ssMx1Sj34XeOZWtmBCgoLFoSGgFsq9v
- ShgJDKQtXzvtgAzFVGsCZ2QEBA3AYrJxOzE/VgP8BHHowPmBBJC9XEI0nMGudEDRo92r
- 1WFw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798652115; x=1799256915;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1798652562; x=1799257362; darn=nongnu.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=017JMHy09GStcj6a+BASbCxT7oBXVqMsT8edELdOIds=;
- b=RXodCvBeW9WjVihfBx9DlSAZYjU8D51iZbElSTz4+YskTGhwjYIZ+9hVXAZIgVUCv8
- LzWtM47ahfc35pmKQeeAMQK7WIrNrWPRSCstj9I2hhWKOdbqXc14TzS+ki36zcm8/tOH
- eQHAQwMbTtHoWUadcS300nYOM9P0Q+fstjxK9mgdxq4X5DCHG+3v/sAveis3/M1blVUL
- yWpunDCuIBtV/s1cq0Z5TFU5Zw4/EN65quDKsdILBXorI1wiat511Mxu7IFa5Rt8tVeh
- fz6C4HQw3oCn+y9meD2Kkf0ajk1eQCOC7eqbVS+T31ZXYZfbCetj+GG3VUjU5iYSKaen
- Kc+w==
-X-Forwarded-Encrypted: i=1;
- AL+hErFm0BJ9Bis0kaK9g3nqf/lyms5520rk6Ak0H4IWG79kpJwZ7jLFOJ8pV4N4FZ4ej8e9aLvAzEkJ4Enj@nongnu.org
-X-Gm-Message-State: AB4q+uEGEBl8EdJcYcQF1pTGILsWbZP+zd0Qw+ybttHRkvICkv8EtQ52
- 7izlM45b0XhaVopLttIjJPOFKZcnfXYRAQRaR6matt1j9uyO3XF5J3dtaqbVSVX32OGo0xc8w0A
- KECaAWBHaMu6ajhdJx4notA0mn7sc2iGwpAMfdQyt2HvMkn3gjS8jHiLC0w==
-X-Gm-Gg: AZFdTZcZsnMj4YrAFGJPBIMySU/h4jY6K8s30K2pms0r1By58b67G0ZSEwXoHZVH+ur
- pH/dI0xEd3xxC+MbAPS1VVyyR24NqDW5Uzqz3X3eMVCorxiMTRtG8lzXwTWVZ1HSUCTMVEbKOwx
- swdfQ8ui4ffVLGRoqKY3pYkCDiZidozpQeRxlsjzEZGrN9PBwQopihzj1uVRW/T2mAKzpW71u8d
- YQTozFeF6Rk6Vwz61Yos5JrRQ/RqKcFfQIWFVXpW5txFYjbswK/NirAH8Sb6WjcnU3gqI02p7l9
- +umhW6ThSttTZGIEDF7TkXNVOkIkThOWHZVcMxNMCKrze4N7N0K9l07o4mqg5X5/oSoozoQGHm+
- xjsCMzrfb5In6O29JuHQA0/gFbG8zo5vmQSJsobz9DzvFMcUKUL4Dk8ZjdD+K+0qeu8oQhr14hf
- shoqy02fa1X+tTOamwltv9
-X-Received: by 2002:ad4:5e88:0:b0:924:3fe6:f0ca with SMTP id
- 6a1803df08f44-9249fc88f38mr443792176d6.30.1798652115474; 
- Wed, 30 Dec 2026 09:35:15 -0800 (PST)
-X-Received: by 2002:ad4:5e88:0:b0:924:3fe6:f0ca with SMTP id
- 6a1803df08f44-9249fc88f38mr443791646d6.30.1798652114840; 
- Wed, 30 Dec 2026 09:35:14 -0800 (PST)
-Received: from [192.168.68.102] ([187.101.184.254])
+ bh=Tj965OcnFOtVw5WSOGcP1w7jRdT/dAMBu7zLdCcscXM=;
+ b=gNRJ5qJGK6qGVfOjYyjdt8VsPlRPfOx1vbgtQE92yEX6x8MoT2HtFL5m7+TyTXW9TG
+ mC7XdvFw/pZl0DG0p4d5lyvqJPkgtUeb6O+WTFlqsVNcBtlndnRatHbS52cDqE6E878Y
+ FZBlUKMVWqIgIXSy3VUB+hvh5yrIcXx++JFyCommBqlhQR0RyJt1aUi/SAsfWOKBlbNF
+ O2r+fP3jqFcCLSu/+1cdaOnoGhcWo/mHDbqh5XTP+dya0Fr6MHOET9Kgv5+TByzx5znr
+ zyrjXvTSQKEWDQeTK1ZedJC03uJG5eyfRrbILMPHDJCyGqJMDqIoyvvbcytOquTUU3bT
+ +JWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798652562; x=1799257362;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=Tj965OcnFOtVw5WSOGcP1w7jRdT/dAMBu7zLdCcscXM=;
+ b=ZUaGrVJgq14EWoW04x1MhSV/B8kuVdIuhlbRvD253kVmChYW9ma1Ux8mik0uXPUd5T
+ UyJ2kUltBdJsQz1m04N8gs2AM49w5TZ2U5Sk/r/7L86fWZxL+lScsT2gCeE+Cbsvt/XU
+ HJBFNnp2Zcdi3IODlOxYZSadL3lQTBSgA8VlLpDLAnUiQQXHAEE/VRXHj/F5I+MPzO8a
+ m5L5ZqVcWhdfNPl/ywi8QEtRf7EqdgBaK01DWLbtW6Q/7p9ZQDcleoFUpgcVFM+qJ2pc
+ KtAV2ks262/LjVmEHfrjwcDdoYGmng/UOi7F76EjBhHPjGpXtgoa9zCEp7ACdmKloFA8
+ 2jZA==
+X-Gm-Message-State: AB4q+uFS67Jc3ZlsQrvJL6xcmev3obXZ/JS1cm70Fg/uL6RFG9Aw7y20
+ hbgIuxaTP8s7zJyFQZ5YNv0pbDW3kRW5IVFBNl1sohDnpjc0db4f7n3y
+X-Gm-Gg: AZFdTZesAXzOd3TuEzVSQDTctvnStk97TAa8Moiwh7SH4NY134u2wrwOqOkHyfmgn7J
+ i/Yjj2Mmt3KmM+mS2yn9Vb//VaHfXWIaT/DgKsj+UYlAsc+vl/mB1y9YGs++qaaf/6sWbhxxS3f
+ xmerqqZyA2YqoOfOYybPsqSxkLEu9hggMKkdhHWgV6WI9/KnA3T17Pfc2wlv5bzykVcl1xbdPha
+ aS0CHtUBND0Jx1gbkonMShg/mIRERAB87XFPijEuK4gEAUK39811EacXcOJwQbmDIWjVS0Q0Jw7
+ 1HB7aaEba3LCr9zecgWcNynI/W5berb9h/f2bCP7Slyx7TY3vnlCZiiUbx2wY9ytooNb7hFsCxv
+ Jyazg8IMZGFNi5gW+XwoshAc6GV1F4sSnWKU/2qw46FxLRsGUb0MJ6mY1P9U/ivRjAHSgB18Aaq
+ bkFqF9ut1JvWxhQDoFr/OMVQVJeEdt00cshtlaOSaV9LxekQ35b4poqu+X8aEM7UX8yFlVhzGv9
+ mOfdGZiAU61vOsV05CMmy5aIwShrKuha7Hs1QWEhIrGTKrEbTHA7kCt63JW6D8Qy3RCAAaq2Mrv
+ LA8inYDSWGCIG1dbAHr6QEoVoERvNH2PUf01u7N9fsl6FhFhiQhU6Hj2
+X-Received: by 2002:a05:600c:8b74:b0:4bc:549a:d53 with SMTP id
+ 5b1f17b1804b1-4bdcf8958e3mr396045335e9.5.1798652562052; 
+ Wed, 30 Dec 2026 09:42:42 -0800 (PST)
+Received: from [192.168.0.10] ([2a03:ab00:1000:1b60:331a:b316:78f6:effc])
  by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-92499e66774sm237788966d6.44.2026.12.30.09.35.12
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 30 Dec 2026 09:35:14 -0800 (PST)
-Message-ID: <091fa94e-183d-4ef8-a715-47c1a0b32a42@oss.qualcomm.com>
-Date: Wed, 30 Dec 2026 14:35:11 -0300
+ 5b1f17b1804b1-4bda46af74bsm584502055e9.2.2026.12.30.09.42.41
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 30 Dec 2026 09:42:41 -0800 (PST)
+From: Jindrich Makovicka <makovick@gmail.com>
+Date: Wed, 30 Dec 2026 18:42:37 +0100
+Subject: [PATCH v2 1/2] ui/gtk: Wrap drawing area in GdkWindow if needed
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 00/18] hw/riscv, target/riscv: initial e-trace support
-To: Alistair Francis <Alistair.Francis@wdc.com>,
- "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>
-Cc: "antikostya2@gmail.com" <antikostya2@gmail.com>,
- "qemu-riscv@nongnu.org" <qemu-riscv@nongnu.org>,
- "chao.liu@processmission.com" <chao.liu@processmission.com>,
- "liwei1518@gmail.com" <liwei1518@gmail.com>,
- "zhiwei_liu@linux.alibaba.com" <zhiwei_liu@linux.alibaba.com>
-References: <20261021231346.2452179-1-daniel.barboza@oss.qualcomm.com>
- <e9fc8f95af8b496179b449b5551db0128d0b312a.camel@wdc.com>
-From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <e9fc8f95af8b496179b449b5551db0128d0b312a.camel@wdc.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA2NyBTYWx0ZWRfX1ar/gDWdi585
- yLTPgfn71C09jv4IsBv9kwmHyxQWQ7vlgYqj4WMkNVKWB3j03Ow7dAZkqJiN64lKxiOTYMKYM5p
- QfTCkTPwQa+sdzCFAINhaiJAn1HitRE=
-X-Authority-Analysis: v=2.4 cv=cMx1IVeN c=1 sm=1 tr=0 ts=6b3540d4 cx=c_pps
- a=7E5Bxpl4vBhpaufnMqZlrw==:117 a=qAKiuLvaSKVNwkkSVXEQxw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=V1jnuoLLAAAA:20 a=JfrnYn6hAAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
- a=d54SmWIYNtugzQG-BaoA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=pJ04lnu7RYOZP9TFuWaZ:22 a=1CNFftbPRP8L7MoqJWF3:22 a=bA3UWDv6hWIuX7UZL3qL:22
-X-Proofpoint-GUID: E5Udo4JBsx2DvNj6PE3fguflcsc583-B
-X-Proofpoint-ORIG-GUID: E5Udo4JBsx2DvNj6PE3fguflcsc583-B
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA2NyBTYWx0ZWRfX1uq1zhZK9d9N
- rb0Nokpxzt347nAiwXBqWUFXCSPS5fcpwfYkHkaOisXK3Nu40PzFCluciUM7f3Ivh2f7lhaSdW8
- Dugj89z6gxfoBDnMKLUjEQzu+XzeMc0D1sm6M/hgHNxfMOEF8cGeatVmK+p2GcaFo21IWaNqwBq
- zdy2XVffeIfbMOGmtAV3Yt08jYI/Njz6YnQg80HwZLFi9YhISjujTDdWtXmCYGG08aZEpUryLon
- ZGGq0wSMjIGVrKsMMBou/K50jaXcC4nhOlDSTxgxisyxmeszDyxDqS62xlR2r244lYddFfi62Vs
- /rOeBCW+JNDnvOvOHQ00uP0MrInDHfqEModbz6gelhqrjwZHhqNFgvKpELbuvYdI5F/vX05QMdr
- 5W/J+ByZC4Tpu9U9hJ3ad6BO10enXzajWVet3s365BwHfA4sVQXDGRcMlxGLEmm+Zvc8v39r5AI
- /6seLvtpJVCQ87G2M7g==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-30_04,2026-12-29_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 priorityscore=1501 clxscore=1015 adultscore=0
- malwarescore=0 phishscore=0 lowpriorityscore=0 suspectscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300067
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261230-gtk-wrap-drawing-area-v2-1-96ecc5defad4@gmail.com>
+References: <20261230-gtk-wrap-drawing-area-v2-0-96ecc5defad4@gmail.com>
+In-Reply-To: <20261230-gtk-wrap-drawing-area-v2-0-96ecc5defad4@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>, 
+ Jindrich Makovicka <makovick@gmail.com>
+X-Mailer: b4 0.16.0
+Received-SPF: pass client-ip=2a00:1450:4864:20::335;
+ envelope-from=makovick@gmail.com; helo=mail-wm1-x335.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -158,135 +100,53 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+When using -display gtk,gl=on, display uses GtkGLArea that has no
+GdkWindow on its own, so gd_update_cursor affects the whole
+QEMU window including the title bar and menu, not just guest screen.
 
+Ensure the drawing area always has its own GdkWindow to limit
+gdk_window_set_cursor reach.
 
-On 11/11/2026 12:53 AM, Alistair Francis wrote:
-> On Wed, 2026-10-21 at 20:13 -0300, Daniel Henrique Barboza wrote:
->> Hi,
->>
->> It's time for a refresher of the hwtrace/e-trace support for RISC-V.
->> It
->> has been awhile since v3 and we have Konstantin posting patches to
->> implement N-trace on top of it.
->>
->> For this new version a couple of design changes were made, most
->> notably
->> the FDT functions are now hosted in fdt-common.c and we're using an
->> EXT_TB_FLAG to enable/disable the trace session instead of using a
->> TCG
->> global.
->>
->> A new patch was also added to describe what we're implementing and
->> some
->> design decisions made w.r.t TCG instrumentation and encoder
->> parameters.
->>
->> This emulation is being used to support the development of the Linux
->> RISC-V
->> e-trace driver framework.  Newest version can be found here:
-> 
-> Can you link do the documentation?
-> 
-> Is this based on
-> https://github.com/riscv-non-isa/riscv-trace-spec/releases/tag/v2.1 ?
+AI-used-for: code
+Signed-off-by: Jindrich Makovicka <makovick@gmail.com>
+---
+ ui/gtk.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-Yes sir.  I'll add a link to that in the next version.
+diff --git a/ui/gtk.c b/ui/gtk.c
+index 8d312d6a4b..e51a1f46f2 100644
+--- a/ui/gtk.c
++++ b/ui/gtk.c
+@@ -2511,7 +2511,18 @@ add_gfx_console(GtkDisplayState *s, QemuConsole *con)
+     gtk_widget_set_can_focus(vc->gfx.drawing_area, TRUE);
+ 
+     vc->type = GD_VC_GFX;
+-    vc->tab_item = vc->gfx.drawing_area;
++    if (!gtk_widget_get_has_window(vc->gfx.drawing_area)) {
++        /*
++         * Widgets without their own GdkWindow (such as GtkGLArea) share the
++         * parent window, so setting the cursor on them would affect the whole
++         * toplevel window. Wrap them in a GtkEventBox to give them a dedicated
++         * GdkWindow.
++         */
++        vc->tab_item = gtk_event_box_new();
++        gtk_container_add(GTK_CONTAINER(vc->tab_item), vc->gfx.drawing_area);
++    } else {
++        vc->tab_item = vc->gfx.drawing_area;
++    }
+     vc->focus = vc->gfx.drawing_area;
+     gtk_notebook_append_page(GTK_NOTEBOOK(s->notebook),
+                              vc->tab_item, gtk_label_new(vc->label));
 
-
-Thanks,
-Daniel
-
-
-> 
-> Alistair
-> 
->>
->> ("[PATCH v6 00/14] Linux RISC-V trace framework and drivers")
->> https://lists.infradead.org/pipermail/linux-riscv/2026-September/100456.html
->>
->> Patches based on alistair/riscv-to-apply.next.
->>
->> Changes from v3:
->> - patch 5:
->>    - move FDT creation code to fdt-common.c
->> - patch 7:
->>    - move trace_helper.c to tcg subdir
->>    - use "CPU_TRACE_RUNNING" EXT_TB_FLAG and ctx->cpu_trace_running
->> for insn instrumentation
->>      instead of using a TCG global
->> - patch 14:
->>    - use ctx->cpu_trace_running in gen_trace_branch()
->> - patch 16:
->>    - use ctx->cpu_trace_running in gen_trace_branch()
->> - patch 18 (new):
->>    - add documentation
->> - v3 link:
->> https://lore.kernel.org/qemu-devel/20251229184656.2224369-1-daniel.barboza@oss.qualcomm.com/
->>
->> Daniel Henrique Barboza (18):
->>    hw/riscv: Trace Encoder initial impl
->>    hw/riscv: Trace RAM Sink initial impl
->>    hw/riscv/trace-encoder: add trace start/stop logic
->>    hw/riscv/virt.c: add trace encoders and trace ram sinks
->>    hw/riscv/virt.c add trace encoder and ramsink fdt nodes
->>    hw/riscv: add e-trace message helpers
->>    target/riscv: add initial trace instrumentation
->>    hw/riscv/trace-encoder: write e-trace packets to RAM sink
->>    test/qtest: add riscv-trace-test.c
->>    hw/riscv/rv-trace-messages.c: add encoded trap message
->>    hw/riscv, target/riscv: send trace trap messages
->>    target/riscv, hw/riscv: send trace ppccd packets
->>    hw/riscv/trace: add format2 msg helper
->>    hw/riscv, target/riscv: send resync updiscon trace packets
->>    hw/riscv/rv-trace-messages: add format 1 msgs with branch info
->>    hw/riscv/trace-encoder: send branches info
->>    hw/riscv/trace: update branch bit in sync messages
->>    docs/specs: document RISC-V hwtrace (e-trace) support
->>
->>   docs/specs/index.rst                          |   1 +
->>   docs/specs/riscv-hwtrace.rst                  |  96 +++
->>   hw/riscv/Kconfig                              |   5 +
->>   hw/riscv/fdt-common.c                         |  70 ++
->>   hw/riscv/meson.build                          |   3 +-
->>   hw/riscv/rv-trace-messages.c                  | 373 +++++++++++
->>   hw/riscv/rv-trace-messages.h                  |  40 ++
->>   hw/riscv/trace-encoder.c                      | 610
->> ++++++++++++++++++
->>   hw/riscv/trace-encoder.h                      |  62 ++
->>   hw/riscv/trace-events                         |   9 +
->>   hw/riscv/trace-ram-sink.c                     | 263 ++++++++
->>   hw/riscv/trace-ram-sink.h                     |  83 +++
->>   hw/riscv/virt.c                               | 128 ++++
->>   include/hw/riscv/fdt-common.h                 |   4 +
->>   include/hw/riscv/virt.h                       |   2 +
->>   target/riscv/cpu.h                            |  12 +
->>   target/riscv/helper.h                         |   6 +
->>   target/riscv/tcg/cpu_helper.c                 |  26 +-
->>   .../tcg/insn_trans/trans_privileged.c.inc     |  11 +
->>   target/riscv/tcg/insn_trans/trans_rvi.c.inc   |  13 +
->>   target/riscv/tcg/meson.build                  |   6 +
->>   target/riscv/tcg/tcg-cpu.c                    |   9 +
->>   target/riscv/tcg/trace_helper.c               |  62 ++
->>   target/riscv/tcg/translate.c                  |  16 +
->>   tests/qtest/meson.build                       |   2 +-
->>   tests/qtest/riscv-trace-test.c                | 120 ++++
->>   26 files changed, 2029 insertions(+), 3 deletions(-)
->>   create mode 100644 docs/specs/riscv-hwtrace.rst
->>   create mode 100644 hw/riscv/rv-trace-messages.c
->>   create mode 100644 hw/riscv/rv-trace-messages.h
->>   create mode 100644 hw/riscv/trace-encoder.c
->>   create mode 100644 hw/riscv/trace-encoder.h
->>   create mode 100644 hw/riscv/trace-ram-sink.c
->>   create mode 100644 hw/riscv/trace-ram-sink.h
->>   create mode 100644 target/riscv/tcg/trace_helper.c
->>   create mode 100644 tests/qtest/riscv-trace-test.c
+-- 
+2.55.0
 
 
