@@ -1,153 +1,152 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE3E0606A31F
-	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 11:25:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3368F606A31F
+	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 12:34:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aQB/gdw+;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Gd3OQZEy
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RHxs0i2e;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=W20CVVpL
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiroE-0003ix-Jq; Wed, 30 Dec 2026 06:25:36 -0500
+	id 1xissM-0004Ey-Q6; Wed, 30 Dec 2026 07:33:54 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xiro6-0003iD-B8
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 06:25:26 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ id 1xissK-0004Eb-RM
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 07:33:52 -0500
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xiro4-0007Wj-IQ
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 06:25:26 -0500
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+ id 1xissI-0004oU-BA
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 07:33:52 -0500
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BU9lpR73867981
- for <qemu-devel@nongnu.org>; Wed, 30 Dec 2026 11:25:19 GMT
+ 6BU9mCdJ249572
+ for <qemu-devel@nongnu.org>; Wed, 30 Dec 2026 12:33:48 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- pksg+Eq+O2KXEpjn9D5oNtYU1rPDQk7S4u1nC4kdNJc=; b=aQB/gdw+DYC+Jf7o
- r0+VgpMZuSj7+tgjgvL0566dMjaaSP5YYMNLCHXIDYDmTKntNuYmEiUiO+cKSs4U
- rPADOYTJ0mkImo73jOTK2edThr+JEJ8keVIkiYs53BR5bQR116aw9DqwqJjidR+K
- 2Xws/Jx2LQQHiz4WdUeOohtEyHEXBF1WO3BnoUoc/suI0/UdWcQg6GmVkLID8ELG
- TfGpiRTRIqj1KIUhoHF2D8kHXineOZAkFpJBYlg/Hf18MRxYOylo6U5MiBDGvsoN
- ioI2mlFHPZVhu65yNAL7n2skMV/lSngdtxgK+g30ge5YPDIU4pRlZFpklEfSPJ2y
- 0gFHgw==
-Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com
- [209.85.161.72])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjp32h71-1
+ wgE15b7BulHVClz1lNCZRabOow+YEWnF4ltzwnuBgOA=; b=RHxs0i2eQJMmRVhv
+ UBxJNB2BpSVeiCgKN/4/B9tM3hzEWmzFYzW5Kq2da7xJuD1gUBsMVujKY1IgH1q+
+ 8p53T6uVZUDXLlaDkDXElBVSK7KCRy4rWcdFFroELydHgs/3/zsSCP29OWxyDdxD
+ nJghhXb85tDAuprRvxadBNbs+gB6icHAM+fgAdPpphQyBSM35bK3vysh0UIQA+7t
+ TQFj+gWPEthTJAhqxzuRBngW8mkJ73fBy+e6N8XW7th2bEfCXjjozh8+tm/5Iwa2
+ RvQK/BG5Ro2wjRlJdbIz3jTcBNQqLqqrMDLxeV6P+XyA8nBWCddIoglZIrJFi7NW
+ hZ5LGg==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com
+ [209.85.160.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvmawjb01-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Wed, 30 Dec 2026 11:25:19 +0000 (GMT)
-Received: by mail-oo1-f72.google.com with SMTP id
- 006d021491bc7-7322a25c2e3so6639209eaf.3
- for <qemu-devel@nongnu.org>; Wed, 30 Dec 2026 03:25:19 -0800 (PST)
+ for <qemu-devel@nongnu.org>; Wed, 30 Dec 2026 12:33:48 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id
+ d75a77b69052e-560757cb91dso83993161cf.2
+ for <qemu-devel@nongnu.org>; Wed, 30 Dec 2026 04:33:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1798629918; x=1799234718; darn=nongnu.org;
+ d=oss.qualcomm.com; s=google; t=1798634027; x=1799238827; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=pksg+Eq+O2KXEpjn9D5oNtYU1rPDQk7S4u1nC4kdNJc=;
- b=Gd3OQZEyDupD1i/G+CT1GuPMdxRo7ozmb8UJ8CKBFH9LMjDXoJkXikEoibq2c8NOvb
- dvMi3LL+GHkgGiSolhf0ZvXOfLQf3D/FI4nOGg1QpmBYCRZux0fNOpcVu5mEapW7KSWh
- 6nT3hxeMDRdLzaWAvUfLAEwzlR6ipQXIeDZcSejXKd2Xgf3n8734uWlanHPZp/ki7YqD
- ptG0BKYi+S7x4nS76QXyxpWV0b8MU2ADa19gkjxALZaCsajc4q/PilDx56k1hU366dAm
- sznYBvjaq1uRviF17q2YtfeJiLg9ZFxqkTap9xQuqYraPmHsz/+fgr81zzMXjtKYS6yZ
- sP5g==
+ bh=wgE15b7BulHVClz1lNCZRabOow+YEWnF4ltzwnuBgOA=;
+ b=W20CVVpLbZ0iDG7Kcjhw3D9MSbbTfkjdY8NpznUMuMo1etBjUM+5eSWY5Ljyv/98+3
+ phJdkZvZlrnldY5wfAcK3s8xlxo4y9VlZidWUf3biS7nH2/aabUhyooR7rKigbM1yXB0
+ ChgjjazDWIkvk3d7mbzdQULsR6kGlnskfRRFoiGk9aayvsGeJvwV0G/QC/wM+1p9jpxC
+ O9iHL5Yyvk4saSDxonXtTzpgjDnADFVEggVmwcBb2NWcyhSSClJlg2S497ZpmSYsmrsw
+ QD9JLziHpgZXkSxxmoGXYHOEYvJ2zgJ8VhEwwESyyTVrSe0Md98GJ6SLyoLUXceKFXI0
+ 2Gpg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798629918; x=1799234718;
+ d=1e100.net; s=20260707; t=1798634027; x=1799238827;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=pksg+Eq+O2KXEpjn9D5oNtYU1rPDQk7S4u1nC4kdNJc=;
- b=PgpHl6DALIvfgqX/caCpYkvwWofDyEpcL1dsK+X/i+YhKQXA4r54oUFEEDk0Gntrrl
- hDj1sjT1Orxcj6KSx7+BPhwGXFornmkE/hkEcoa9MkyjZEHSN1IEfS/hT0VXAQg0TQLU
- RzhBLmg4DiKjGc0/27ZaMYLf8HvTE5E1/dsiRh3FVEjl9t42u7aT7I0jE4l+PMEnrKIg
- my7sm7omZ1qFLRTx12XUsPHeMOKWmbc8ggVmOuFaJL8jvQf+2b6WuVmWvO+r28uvNzuQ
- HUcWuHgyKzT6S4VAHviLAFngLbCMxxdvh9lkV0k4rCjIlqF/yiHYX/V+k3W9hqz00s22
- wydg==
+ bh=wgE15b7BulHVClz1lNCZRabOow+YEWnF4ltzwnuBgOA=;
+ b=RiEnLWFwKF3JCTJRLP53nECQgELbX9G1XsTaq+MnFy0awLrmled88IMyxSfJqXCoWH
+ GPz2Rsz90H4bzkglB/H3iGeXj9afgjXxJs7LpqxtrqFd4IEHUmzxVu3LTLfTQFF3p57/
+ VATXwUwJwFMcvwouQF523dkNeBKiLjGUu+0P49gNew+V2SQ11WAmKtNiUkweHu4HmpV2
+ PS5ZiuyfnC80huVmyAE5SaGX8oNbiTLO/mBZCLJJc6g3c0AWDHaabLADP/W36NxNitl6
+ NGFigQt3ONuUvPAO5B3RnwRjJtE56fb8Ri+GQ3ww2ZPtLCtdLxvaKxiLdNE+brt7xgw5
+ dWRQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFZWNaR4IZZoWhNnJcM2kqZBBlJymYpQB51iut3+CcHPN8fFfvYUcy1E0QPNmJrFBN2pLDFoanKWEkm@nongnu.org
-X-Gm-Message-State: AB4q+uGxuucPWgwd0pOFEcDTpB2T6MwP1OVYh/WCZn5xrjjH5Gk4tfPV
- 9bu23Rq53Tvr6ZMat7EW+tzIfbhgeO8CKpM9/3WfVM67PL0Qd7abOS8qGOtKD6B8+sJnce3gGYI
- UEzYwb5s5lnXpwZ+PnIS8ucbMF3F6RUl0cYkmW1N63/GTakKPfRYurjVien32oN6sRw==
-X-Gm-Gg: AZFdTZdu63/2b9p4qlWVe7GjtN3FILAk93DT3N0RBeo3oMvWmxQTVIF3LoBhRyqSxS1
- HVtOsz+h6ysCQT/V1h0xWyJuZkVnRpH/bzZ5+X0wPOnFmoat5D7lsD/wDtXbvFIG1kgNX9oGLQR
- pKbbMep7eWDBBMyp8FxuanFu1MO0nrTPnnvREI1WTDhHq5VPW+hC58h2ZgE0VmQtzfxGDD0hWYM
- 0Ec/qlfMA3DPrKekhKxTS7Qanj0Unu+g7UIusXZk/oZC3u73VhfEmIv7BEXSTYswsQsU8fhWIW1
- 3EdCM0zEHn5QBkdbnOuay2pa612kFvBJiy1kIQoM5QGtKpTVTTZQvMi9CsNarekimTalu4JDeNp
- f/6CrrudH6FeV64Ai11jXIG9yrAVGQI9MHQfiYI4MBvjNqpLkDhOhg5uRiJjk094Cco7gNC0XAf
- m65LXWlwNjjrE511ipp6jW
-X-Received: by 2002:a05:6820:55ca:10b0:6b1:a812:987b with SMTP id
- 006d021491bc7-73ac49a2ec3mr13562485eaf.14.1798629918255; 
- Wed, 30 Dec 2026 03:25:18 -0800 (PST)
-X-Received: by 2002:a05:622a:648:b0:560:2105:5006 with SMTP id
- d75a77b69052e-5622a081c09mr243273581cf.26.1798629480751; 
- Wed, 30 Dec 2026 03:18:00 -0800 (PST)
+ AL+hErGAjv2XgOE/J5ZVmi4opiMVaokyS/ZnxL8nUubmDyAeBYBVCdE2YlycqAYTumYD9ILgTL9hHGv47QFP@nongnu.org
+X-Gm-Message-State: AB4q+uG0B7jdp6ePHfsB0zjS2GVm8re5JYdb6kYWVrV+oEPm+ArVUkGt
+ k/6/RaViupWMk5wVOB0rIJcvHgU/5clbPgIF2nm2akFs3nwW3DH0jH1Ub2PhYaT66LdvzMHW3FO
+ Ikp/NbG+JJAJqaKOvh9jEBZekxslV4/b6UaKS5CAxrTwgY+ZgMGUng1Fsww==
+X-Gm-Gg: AZFdTZf/KoS/FpX3eivyDFeopTZ/xS/DlqNFcbzmyP2wwuv512gitqU9bnSeWAcfbtY
+ bTF9Fq4kHA+lFN4HDSl1qbgrrDTbcBvNC7UP8bWZMiCoxE19k6KSqNahy3TY2wZb1+INhRXuhuF
+ UBweV5MtIVWzFtIuioqNmbBsggbOB2/ZsX7CcEoC9T++CpguNx/EsOW/P8QPbzLU4DSP2w5v4yR
+ Z2w4pTpPLVUXLz6jgvexBwzaxbqJQdnQafYFwLCQ+53foshFzWxuKW8J7b0N0FkrzwHmChumOPf
+ S0tggOyydMjIAcl7S9fvPdskDw5u0APUiWRBej829GecSNNTBE/mgFLC79Gx+m6cnsAqyyc1Mzk
+ 1broUXKfOBuPDbzxQdwKNtd6+MGrb2kKGkFNgPG7EOkL5FR4hMmWDD0OQwpxGM8fFyEdUAvGJMN
+ 9u48HV8jq0X96ze931Ocs/
+X-Received: by 2002:ac8:5f91:0:b0:560:8249:7645 with SMTP id
+ d75a77b69052e-5608f4b379cmr434641101cf.24.1798634027524; 
+ Wed, 30 Dec 2026 04:33:47 -0800 (PST)
+X-Received: by 2002:ac8:5f91:0:b0:560:8249:7645 with SMTP id
+ d75a77b69052e-5608f4b379cmr434640831cf.24.1798634027004; 
+ Wed, 30 Dec 2026 04:33:47 -0800 (PST)
 Received: from [192.168.68.102] ([187.101.184.254])
  by smtp.gmail.com with ESMTPSA id
- d75a77b69052e-5606a68425csm263710951cf.25.2026.12.30.03.17.58
+ 6a1803df08f44-9246ef2f49fsm282227096d6.25.2026.12.30.04.33.44
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 30 Dec 2026 03:18:00 -0800 (PST)
-Message-ID: <73956ee8-f27a-4c1b-b142-6786bab201aa@oss.qualcomm.com>
-Date: Wed, 30 Dec 2026 08:17:57 -0300
+ Wed, 30 Dec 2026 04:33:46 -0800 (PST)
+Message-ID: <3a117b7b-d115-4fc4-a85a-f63cfb2e7ac4@oss.qualcomm.com>
+Date: Wed, 30 Dec 2026 09:33:42 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] target/riscv: Fix STCE enable check in
- write_henvcfgh()
-To: Xiuyuan Zheng <zhengxiuyuan3@gmail.com>, qemu-devel@nongnu.org
-Cc: Palmer Dabbelt <palmer@dabbelt.com>,
- Alistair Francis <alistair.francis@wdc.com>, Weiwei Li
- <liwei1518@gmail.com>, LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org,
- qemu-stable@nongnu.org
-References: <cover.1798585424.git.zhengxiuyuan3@gmail.com>
- <fd2064e8ae26faf1f6d575efef039b9b25c26cc5.1798585424.git.zhengxiuyuan3@gmail.com>
+Subject: Re: [PATCH v2 0/5] hw/riscv: Add support for the SpacemiT MusePi Pro
+ board
+To: Chunyao Li <2799485837@qq.com>, qemu-devel@nongnu.org
+Cc: qemu-riscv@nongnu.org, palmer@dabbelt.com, alistair.francis@wdc.com,
+ chao.liu@processmission.com, asrinivasan@oss.tenstorrent.com,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Weiwei Li <liwei1518@gmail.com>, LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Fabiano Rosas <farosas@suse.de>,
+ Laurent Vivier <lvivier@redhat.com>
+References: <tencent_0DA6A1EFC009E4A403B5752056573F492C06@qq.com>
 From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 Content-Language: en-US
-In-Reply-To: <fd2064e8ae26faf1f6d575efef039b9b25c26cc5.1798585424.git.zhengxiuyuan3@gmail.com>
+In-Reply-To: <tencent_0DA6A1EFC009E4A403B5752056573F492C06@qq.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA0MyBTYWx0ZWRfX6U3UDOu7hXHZ
- +/PqDi5CPBHUgJlvmylHNRXIS4WbTBeozu3RcUJJPs/2BINpxWA1M2PY+koQomiHdWgdgKJdeOD
- N0qULJfhHlJIkMpmlXR/UDSYY1DHAtGm5rDUjJImJspdXSPb/kP/BXLN4vOD+fQ0VE6hN4amQoT
- uM/3shQXNIcMNaZqKZD9t0wVdW9MgbsRhgbqkAJgFQ5olr6NgyUoxbLdBjjPiGwyeNNgNA/G5Hq
- 1jrQ8UqAn71Cmq3BKBWv2BNsYZd/YS337Eho/sSi45BmqVeOFSxvk432q6h2M120f38PAbEfYS0
- yH/n1jvTOgNLdp4A3gwT4f+uXAS+o+/AUB1ggntfpkPNu1TLRHFOrnXpNaRdpvg7mAkTA3+Xlji
- oK+l/SG3/XI15vxjAun32tw224NhKN3L3QRmB3khsOBfY48vKBiSR5SE38grEEGn7QfFrZ7L6AZ
- 1liR1HEoO9+R01/jVKA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA0MyBTYWx0ZWRfXxNHaBN5MoBMS
- /VRiWrAld3Wwy7LY308bjvqBpfNMJ+bWzyV4ZVf6+n0Rvt48JHvO3cRpDSXi2FxoAE5Yv+LBjdE
- pbAWoiEBq/0z5QeVnou9zGQn2+swnKs=
-X-Proofpoint-ORIG-GUID: eHhLiq3QZBBZzb_s1RJ9YY8UGmQ1w_D_
-X-Proofpoint-GUID: eHhLiq3QZBBZzb_s1RJ9YY8UGmQ1w_D_
-X-Authority-Analysis: v=2.4 cv=PuQG/AM3 c=1 sm=1 tr=0 ts=6b34ea1f cx=c_pps
- a=wURt19dY5n+H4uQbQt9s7g==:117 a=qAKiuLvaSKVNwkkSVXEQxw==:17
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: UmgVkKASG1h-CA2NqtKvtp9A9SurpFG0
+X-Proofpoint-ORIG-GUID: UmgVkKASG1h-CA2NqtKvtp9A9SurpFG0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA0NyBTYWx0ZWRfX7RfnasZMwjo5
+ c66Xk7dfeHdDjbAllTFm91rH7iCh6WOc054i5TOC7TiPQ2IoshT/2tKEQcrtXMy95hdczuA3VZP
+ /oWcnYHchiGY+Wy2URbRs1TYtsIxMzc=
+X-Authority-Analysis: v=2.4 cv=I+/w19gg c=1 sm=1 tr=0 ts=6b34fa2c cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=qAKiuLvaSKVNwkkSVXEQxw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=p0WdMEafAAAA:8 a=69wJf7TsAAAA:8 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8
- a=KkXazDl42-YoH4s1reMA:9 a=QEXdDO2ut3YA:10 a=-UhsvdU3ccFDOXFxFb4l:22
- a=Fg1AiH1G6rFz08G2ETeA:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=bUs-mwK_J5EyuKMoAIEA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA0NyBTYWx0ZWRfX51wKBdmA6sES
+ Ww86AFXYDHEmhFXPhh72GwBgpWJ4vCWHPeBB6GdPsgTC+1y+VJjGQXWAsSpgdi6BvXQLeI9tS6p
+ tDclN8m5iwPrX53zYSkXldtIthsxIsUxiS+XHLrjmuNUSdQ3Pl8yFYQfbloIteTaGzKcuJ1BgTf
+ 0A2gdXAS2NYPi5zYCIvEohNbf1TkkXylgQheqIZrFRguaGI0kdOUhILTjvICKUsGNv3jF7MQutY
+ 9DFCLmwR/f4FZPodi7N2rsAiTJ9h1c4MYvAsNTipxEQkyPTQfnrwXLdA6WTuiC2wNzMsylgrPu9
+ FMFFq0wh87wxsZu6YqYuStQ0QYYZ8USoIXubllwVr4Ur+8JdVvJWQwqU02WV+S3RhKto4vSi9Y3
+ /39hgqRXDE05BsdWAXGqmKF8KSCO2ejMHh6s5luNtAa8OrkURdA4B84Js1TfCqDpdUomwVjXZtA
+ +uC3s79pSBzBJNC0SlQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-30_02,2026-12-29_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 lowpriorityscore=0 impostorscore=0 adultscore=0
- priorityscore=1501 phishscore=0 bulkscore=0 clxscore=1015 suspectscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612300043
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
+ bulkscore=0 spamscore=0 malwarescore=0 suspectscore=0 phishscore=0
+ lowpriorityscore=0 impostorscore=0 adultscore=0 priorityscore=1501
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612300047
+Received-SPF: pass client-ip=205.220.180.131;
+ envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
 X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -159,52 +158,117 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi,
+
+This series does not build on top of current master:
 
 
-On 12/29/2026 8:37 PM, Xiuyuan Zheng wrote:
-> On RV32, henvcfg.STCE is accessed through bit 31 of henvcfgh,
-> while HENVCFG_STCE represents bit 63 of the full register.
-> 
-> write_henvcfgh() correctly uses the shifted value valh to detect
-> STCE changes, but uses the unshifted value val when notifying
-> riscv_timer_stce_changed(). Consequently, the enable argument is
-> always false, preventing the VS timer from being armed when STCE
-> is set.
-> 
-> Use valh for the enable check, consistent with write_menvcfgh().
-> 
-> Fixes: dff5f515409f ("target/riscv: Enable/Disable S/VS-mode Timer when STCE bit is changed")
-> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5146
-> Cc: qemu-stable@nongnu.org
-> AI-used-for: code
-> Signed-off-by: Xiuyuan Zheng <zhengxiuyuan3@gmail.com>
-> ---
+mu-riscv64-softmmu.a.p/hw_riscv_spacemit-k1-machine.c.o -c ../hw/riscv/spacemit-k1-machine.c
+../hw/riscv/spacemit-k1-machine.c: In function ‘spacemit_k1_create_fdt’:
+../hw/riscv/spacemit-k1-machine.c:81:5: error: too few arguments to function ‘riscv_create_fdt_uart’
+    81 |     riscv_create_fdt_uart(fdt, uart, SPACEMIT_K1_UART0_IRQ,
+       |     ^~~~~~~~~~~~~~~~~~~~~
+In file included from ../hw/riscv/spacemit-k1-machine.c:11:
+/local/mnt/workspace/qemu/include/hw/riscv/fdt-common.h:135:6: note: declared here
+   135 | void riscv_create_fdt_uart(void *fdt, const MemMapEntry *uart_mem,
+       |      ^~~~~~~~~~~~~~~~~~~~~
+[2081/3277] Generating docs/QEMU manual with a custom command
+ninja: build stopped: subcommand failed.
 
-Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 
->   target/riscv/tcg/csr.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
+We had a RISC-V pull request that landed in 'master' last week and we had API
+changes that this series is touching. Can you please rebase the patches and resend?
+
+
+Thanks,
+Daniel
+
+On 12/23/2026 7:27 AM, Chunyao Li wrote:
+> Hi all,
 > 
-> diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
-> index c6e63d6..fcb6e21 100644
-> --- a/target/riscv/tcg/csr.c
-> +++ b/target/riscv/tcg/csr.c
-> @@ -3789,7 +3789,7 @@ static RISCVException write_henvcfgh(CPURISCVState *env, int csrno,
->       }
->   
->       if (stce_changed) {
-> -        riscv_timer_stce_changed(env, false, !!(val & HENVCFG_STCE));
-> +        riscv_timer_stce_changed(env, false, !!(valh & HENVCFG_STCE));
->       }
->   
->       return RISCV_EXCP_NONE;
+> Thanks to Daniel, Anirudh and Chao Liu for reviewing v1 and
+> providing valuable feedback. This second version of the series
+> updates the MusePi Pro implementation based on your suggestions.
+> 
+> This series adds support for the MusePi Pro board based on the
+> SpacemiT K1 SoC. It models eight generic RV64 harts arranged in
+> two clusters of four, along with the memory layout, PLIC, ACLINT
+> and UART0.
+> 
+> The machine can now boot Linux using the OpenSBI firmware bundled
+> with QEMU, with all eight CPUs online.
+> 
+> The unmodified board DTB enables peripherals that are not yet
+> modelled, including the clock controller, causing Linux to fail
+> during boot. QEMU now generates a device tree for the emulated
+> hardware while retaining support for an external DTB.
+> 
+> Since the machine uses generic RV64 CPUs and does not yet model
+> X60-specific CSRs or power management registers, the generated
+> device tree omits the "spacemit,k1" compatible string to avoid
+> triggering OpenSBI's K1-specific initialization.
+> 
+> All harts enter firmware at reset, and generic OpenSBI uses IPIs
+> to start secondary harts.
+> 
+> Changes in v2:
+> - Split the implementation into the K1 SoC, a common K1 machine
+>    class and the MusePi Pro board.
+> - Fix qom-test and test-hmp failures.
+> - Generate the device tree in QEMU.
+> - Describe interrupts according to the actual PLIC configuration.
+> - Support the OpenSBI firmware bundled with QEMU.
+> - Use a TuxBoot kernel and a Yocto initramfs for the Linux boot
+>    test.
+> - Update the qtests.
+> - Simplify the documentation and move it to the end of the series.
+> 
+> Testing:
+> - Built riscv64-softmmu with --enable-werror after each patch.
+> - Ran make check: 330 passed, 0 failed, 16 skipped.
+> - All six MusePi Pro qtests passed.
+> - Booted Linux 6.11.9 and 7.3.7 with OpenSBI v1.8.1 and v1.9
+>    using both 8 GiB and 16 GiB of RAM. All eight CPUs came online
+>    in each configuration, and uname -a was successfully executed
+>    over the serial console.
+> 
+> I plan to continue adding support for K1 peripherals, starting
+> with SDHCI and eMMC.
+> 
+> Thanks,
+> Chunyao Li
+> 
+> Chunyao Li (5):
+>    hw/riscv: Add the SpacemiT K1 SoC
+>    hw/riscv: Add the SpacemiT MusePi Pro machine
+>    tests/qtest: Add tests for the SpacemiT K1 machine
+>    tests/functional: Test Linux boot on MusePi Pro
+>    docs/system/riscv: Document the SpacemiT MusePi Pro board
+> 
+>   MAINTAINERS                                  |  13 ++
+>   docs/system/riscv/spacemit-k1.rst            |  67 ++++++
+>   docs/system/target-riscv.rst                 |   1 +
+>   hw/riscv/Kconfig                             |  10 +
+>   hw/riscv/meson.build                         |   2 +
+>   hw/riscv/musepi.c                            |  49 ++++
+>   hw/riscv/spacemit-k1-machine.c               | 292 ++++++++++++++++++++++++
+>   hw/riscv/spacemit-k1.c                       | 121 ++++++++++
+>   include/hw/riscv/spacemit-k1-machine.h       |  24 ++
+>   include/hw/riscv/spacemit-k1.h               |  52 +++++
+>   tests/functional/riscv64/meson.build         |   2 +
+>   tests/functional/riscv64/test_spacemit_k1.py |  48 ++++
+>   tests/qtest/meson.build                      |   3 +
+>   tests/qtest/spacemit-k1-test.c               | 325 +++++++++++++++++++++++++++
+>   14 files changed, 1009 insertions(+)
+> 
+> base-commit: 6138b8cfc6ac981daf750add0df09f933259186b
+> 
 
 
