@@ -1,58 +1,73 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B49B2606A31F
-	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 23:07:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB6F8606A31F
+	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 23:50:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=q2r8c9ay;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=rev.ng header.i=@rev.ng header.a=rsa-sha256 header.s=dkim header.b=AgP6zHUi
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
-	 s=lists1p-gnu-org; h=From:MIME-Version:Date:Subject:To:in-reply-to:
-	references; bh=a9Fx8k7QItHzgcMkWXiTRowXOAp7BpxNBgftG/tuGqI=; b=q2r8c9ayZSI37N
-	gIiFD5V9GOVrbRdov0i3qK5IaW5CJrrP56byN9UVVJqLXzAE3RWZ9l4uL6pDsCU4POBR4brar7KSl
-	e+goYGKJQ3oFZqrv9sXy/tJHXIPmTz0WiC9usSnDv9HYfBE9OphbaJBeI3fepaupTy0vA4a4CZZzw
-	r0+XnVbIsF88PvAlS/ddNhzTf3E/yz2RxXH2IfGIsO3YSuhVgglgJmp5ykZEv6pS0+zDSxiVKZxGr
-	ASR2dtoSM8bJcUDwgYpOM3ij0xN3IdiGEMDgqCcnMI5lsdb8clZeFbAFkzt2FhzLLvuQyBZ+d70NW
-	zvfjMmTiBPCDwkAxz2WQ==;
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=WzXYWI+9
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xj2lD-0005na-Cc; Wed, 30 Dec 2026 18:07:11 -0500
+	id 1xj3QK-0003ZS-1B; Wed, 30 Dec 2026 18:49:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xj2lB-0005lw-8F
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 18:07:09 -0500
-Received: from rev.ng ([94.130.142.21])
+ (Exim 4.90_1) (envelope-from <quintin.kong@foxmail.com>)
+ id 1xj3QI-0003ZD-7H; Wed, 30 Dec 2026 18:49:38 -0500
+Received: from xmbghk7.mail.qq.com ([43.163.128.55])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anjo@rev.ng>) id 1xj2l9-000287-Hw
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 18:07:08 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rev.ng;
- s=dkim; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:
- To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
- Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
- In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
- List-Post:List-Owner:List-Archive:List-Unsubscribe:List-Unsubscribe-Post:
- List-Help; bh=a9Fx8k7QItHzgcMkWXiTRowXOAp7BpxNBgftG/tuGqI=; b=AgP6zHUiziqZe0m
- oMB99zvNCQs8xNXX1els3LwDgl7tWjYrPpwdkNS+cz0C+no0IReGTBJJaFuYU2csclwoHkDm//nLu
- BpzYXVDBhxe0iTSKNTqWakTEJkqhGSdQXY+P62ynk3NNwC4ehu8J6DitS6riSUS86uWbYLm1fkROI
- Ec=;
-To: qemu-devel@nongnu.org
-Cc: ale@rev.ng, dev@anjo.sh, philmd@oss.qualcomm.com,
- pierrick.bouvier@oss.qualcomm.com, Anton Johansson <anjo@rev.ng>
-Subject: [PATCH] MAINTAINERS: Update Anton's email address
-Date: Thu, 31 Dec 2026 00:13:16 +0100
-Message-ID: <20261230231316.13984-1-anjo@rev.ng>
+ (Exim 4.90_1) (envelope-from <quintin.kong@foxmail.com>)
+ id 1xj3QD-0008SV-Ll; Wed, 30 Dec 2026 18:49:37 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+ s=s201512; t=1798674565;
+ bh=Gb4hHFJUdi3F2EPuITrOFuV5za72jQzb0AIJScOQPUM=;
+ h=From:To:Cc:Subject:Date;
+ b=WzXYWI+9vCX7Cq2BcUTzXeg9Zc2DZ/edE6vOxqK6ADNSOMCIfUAejqGewJfHXsyO2
+ aIXECXjpXw25NDBiBTBIUKAgmYbnar85Vz8+4z52No1QdgfO/srbhsIgCeS7+5eJfC
+ gKWAQOglrbtDFP0MnizSA+r9yfaKxDW7fasgB0F8=
+Received: from Dell265.tail216f96.ts.net ([198.137.20.39])
+ by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+ id C0DB682F; Thu, 31 Dec 2026 07:48:13 +0800
+X-QQ-mid: xmsmtpt1798674493th3lc93fs
+Message-ID: <tencent_7BDE74E0385708AE9C67D0F8F6EAAC1E680A@qq.com>
+X-QQ-XMAILINFO: N/WmRbclY25GJsJaj6h1FDPBvJHyl0jQZTNP622WoYXQxTwtZD+HYSmsBXHFf7
+ PqMqIHPEN96G7xAu7I8enaaDik0Gix6HCX90yvYWL6H9zSA13m4HXKvBJS71X+dUS4GS1TQXKmCP
+ F7s2gqu2/V3tNRvorHPd1leWvMzUz85vRBYwBEpGGKWDrMeHt2MaJFL0fROnW1kCv72iQgsk+DR9
+ 6Gb1TPCMY9Mnrl7F1x307ZQ3SBFffcx3g2Q0HwnJK7ulBZw/K7YFUVPiX0uw348WnZc6a+Fgwe3W
+ fvBkHpF0poyXIIHnpee1kKhYfFddxW3iGPiPAMlkZbK/uP2ohXeRa2ADxtBmomDVsOAiCJbaVOti
+ KKaRCdorO3XsRpeAHQX5RaTSyPpzMs6lc/GGZ8dTPOTuh7+uRnbluqBJ6JTKVOCmCQZzUhIf+qFo
+ QYVOaTa4LMTu0VNz6AbnU4oDV1trsP2+c40nl5DGn2h4ALXN6Av2wEVtrxJ2BSsuryAg6iUewgYX
+ yj3Dm960lbjlUkrtALp1qztECUn+dzdwqcNKQ+B52Q7TEHS2GHzKyHcAJFV2mccnhChYybJ8jbYH
+ KmAGADstmqGUzzWJphwkoRfi1kYP6q7gz9lKZ+d+prnZLzQdtkh6FIRbYwLdzEHifPIuEjS18stb
+ t7V8cYYztO47s2krU/KLkilhW4kLD15LkBExC9RY2R9RnGkfXpqL0hvrQ4kB4J44HKFjIrlxfYj3
+ +rt86E/T+k13UVEENoPKBOrXKt4902iC5iaamGp5FgYfZCKQ5g+syl1dyggxA13KKFUXXg0cSdXx
+ IQlM/YatmESzU+2pt9BtiKsv1me+3Ve5Fj+1C7JUEqnPf0UmYa9ktM4bFoBfzcyXRLO51MY/mh0x
+ FB/YfWiEzaNnTzvVLiIJ1MOMuPvwH2DoRM1S3hNrpbCTFMhGKGvdtrwMaZLEfdV2FdgPx/XIDeeV
+ rnqTGmGSxVCi+DiVmgwbDA1ZLbbT6eliFm8jdiiPW5C3/PLabSnIeerjsuAzjdQF/JrTxhY9U8eq
+ pRhPyfI0WHXYIDimMQHqoY0acg5rOdB8QtCqpN0YgF3jGQGoiHOblIeTl/kCbG7wR0MaOoo5c4h6
+ 90n7rr+ylqLqWPnS3+lWimv4gAbg==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+X-QQ-USESPAMBG: true
+From: Quintin Kong <quintin.kong@foxmail.com>
+To: qemu-devel@nongnu.org,
+	qemu-s390x@nongnu.org
+Cc: richard.henderson@linaro.org
+Subject: [PATCH] target/s390x: Fix CSST with a one-byte store
+Date: Wed, 30 Dec 2026 18:48:13 -0500
+X-OQ-MSGID: <20261230234813.26801-1-quintin.kong@foxmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=94.130.142.21; envelope-from=anjo@rev.ng;
- helo=rev.ng
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=43.163.128.55;
+ envelope-from=quintin.kong@foxmail.com; helo=xmbghk7.mail.qq.com
+X-Spam_score_int: 49
+X-Spam_score: 4.9
+X-Spam_bar: ++++
+X-Spam_report: (4.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
+ DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_PBL=3.335, RCVD_IN_SBL_CSS=3.335, RCVD_IN_XBL=0.375,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -63,60 +78,107 @@ List-Post: <mailto:qemu-devel@nongnu.org>
 List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
-Reply-to:  Anton Johansson <anjo@rev.ng>
-From:  Anton Johansson via qemu development <qemu-devel@nongnu.org>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Leaving rev.ng January 2027, use personal email address instead.
+CSST with store characteristic 0 stores one byte. This is a valid form of
+the instruction, but QEMU crashes with an assertion failure, because its
+runtime alignment check does not handle this case.
 
-Signed-off-by: Anton Johansson <anjo@rev.ng>
+do_csst() uses extract32() to take the lowest sc bits of the address and
+tests whether they are 0. For one byte, sc is 0, and extract32() does not
+accept a length of 0. So the assertion fails, although the address is
+fine.
+
+Calculate the same thing with a mask. For one byte, the mask is 0, so the
+result is always 0. Extend the test to stores of 1, 2, 4 and 8 bytes.
+
+Fixes: dc95b31dac65 ("target/s390x: fix CSST decoding and runtime alignment check")
+AI-used-for: code(partial), tests
+Signed-off-by: Quintin Kong <quintin.kong@foxmail.com>
+
 ---
- MAINTAINERS                         | 2 +-
- .mailmap                            | 1 +
- scripts/gitdm/group-map-individuals | 1 +
- 3 files changed, 3 insertions(+), 1 deletion(-)
+ target/s390x/tcg/mem_helper.c |  2 +-
+ tests/tcg/s390x/csst.c        | 22 ++++++++++++++++++----
+ 2 files changed, 19 insertions(+), 5 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 48f8535bd8..7bc4c44a77 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -276,7 +276,7 @@ T: git https://github.com/qualcomm/qemu.git hex-next
+diff --git a/target/s390x/tcg/mem_helper.c b/target/s390x/tcg/mem_helper.c
+index baf0742..ab82335 100644
+--- a/target/s390x/tcg/mem_helper.c
++++ b/target/s390x/tcg/mem_helper.c
+@@ -1802,7 +1802,7 @@ static uint32_t do_csst(CPUS390XState *env, uint32_t r3, uint64_t a1,
+     }
  
- Hexagon idef-parser
- M: Alessandro Di Federico <ale@rev.ng>
--M: Anton Johansson <anjo@rev.ng>
-+M: Anton Johansson <dev@anjo.sh>
- S: Supported
- F: target/hexagon/idef-parser/
- F: target/hexagon/gen_idef_parser_funcs.py
-diff --git a/.mailmap b/.mailmap
-index c44990fd3d..79a3cb490b 100644
---- a/.mailmap
-+++ b/.mailmap
-@@ -85,6 +85,7 @@ Andrew Jones <andrew.jones@oss.qualcomm.com> <ajones@ventanamicro.com>
- Andrew Jones <andrew.jones@oss.qualcomm.com> <drjones@redhat.com>
- Ani Sinha <anisinha@redhat.com> <ani@anisinha.ca>
- Anthony Liguori <anthony@codemonkey.ws> Anthony Liguori <aliguori@us.ibm.com>
-+Anton Johansson <dev@anjo.sh> <anjo@rev.ng>
- Brian Cain <brian.cain@oss.qualcomm.com> <bcain@quicinc.com>
- Brian Cain <brian.cain@oss.qualcomm.com> <quic_bcain@quicinc.com>
- Christian Borntraeger <borntraeger@linux.ibm.com> <borntraeger@de.ibm.com>
-diff --git a/scripts/gitdm/group-map-individuals b/scripts/gitdm/group-map-individuals
-index 190941bf72..a7228fab90 100644
---- a/scripts/gitdm/group-map-individuals
-+++ b/scripts/gitdm/group-map-individuals
-@@ -48,3 +48,4 @@ kosasihwilliam4@gmail.com
- philmd@mailo.com
- tomitamoeko@gmail.com
- neither@nut.email
-+dev@anjo.sh
--- 
-2.98.0
+     /* Sanity check the alignments.  */
+-    if (extract32(a1, 0, fc + 2) || extract32(a2, 0, sc)) {
++    if (extract32(a1, 0, fc + 2) || (a2 & ((1 << sc) - 1))) {
+         goto spec_exception;
+     }
+ 
+diff --git a/tests/tcg/s390x/csst.c b/tests/tcg/s390x/csst.c
+index 084d80a..bc62b2d 100644
+--- a/tests/tcg/s390x/csst.c
++++ b/tests/tcg/s390x/csst.c
+@@ -1,7 +1,7 @@
+ #include <stdint.h>
+ #include <unistd.h>
+ 
+-int main(void)
++static int test_csst(unsigned int sc)
+ {
+     uint64_t parmlist[] __attribute__((aligned(16))) = {
+         0xfedcba9876543210ull,
+@@ -12,10 +12,11 @@ int main(void)
+     uint64_t op1 = 0x0123456789abcdefull;
+     uint64_t op2 = 0;
+     uint64_t op3 = op1;
++    uint64_t flags = (sc << 8) | 1;
+     uint64_t cc;
+ 
+     asm volatile(
+-        "    lghi %%r0,%[flags]\n"
++        "    lgr %%r0,%[flags]\n"
+         "    la %%r1,%[parmlist]\n"
+         "    csst %[op1],%[op2],%[op3]\n"
+         "    ipm %[cc]\n"
+@@ -23,7 +24,7 @@ int main(void)
+           [op2] "+m" (op2),
+           [op3] "+r" (op3),
+           [cc] "=r" (cc)
+-        : [flags] "K" (0x0301),
++        : [flags] "r" (flags),
+           [parmlist] "m" (parmlist)
+         : "r0", "r1", "cc", "memory");
+     cc = (cc >> 28) & 3;
+@@ -35,9 +36,22 @@ int main(void)
+         write(1, "bad op1\n", 8);
+         return 1;
+     }
+-    if (op2 != parmlist[2]) {
++    if (op2 != parmlist[2] << (64 - (8 << sc))) {
+         write(1, "bad op2\n", 8);
+         return 1;
+     }
+     return 0;
+ }
++
++int main(void)
++{
++    unsigned int sc;
++
++    /* Store 1, 2, 4 and 8 bytes. */
++    for (sc = 0; sc <= 3; sc++) {
++        if (test_csst(sc)) {
++            return 1;
++        }
++    }
++    return 0;
++}
 
 
