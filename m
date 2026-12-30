@@ -1,26 +1,26 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B050F606A682
-	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 08:12:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5132260A2610
+	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 08:13:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ovhcloud.com header.i=@ovhcloud.com header.a=rsa-sha256 header.s=mailout header.b=mphRSf5E
+	dkim=pass (1024-bit key) header.d=ovhcloud.com header.i=@ovhcloud.com header.a=rsa-sha256 header.s=mailout header.b=EyyTfc85
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xiomc-000232-Vb; Wed, 30 Dec 2026 03:11:42 -0500
+	id 1xiomb-00022I-Gr; Wed, 30 Dec 2026 03:11:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <guillaume.vincke@ovhcloud.com>)
- id 1xioma-00021g-IH
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 03:11:40 -0500
+ id 1xiomZ-000200-7K
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 03:11:39 -0500
 Received: from 2.mo15.mail-out.ovh.net ([5.135.90.179])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <guillaume.vincke@ovhcloud.com>)
- id 1xiomU-00040E-HR
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 03:11:40 -0500
+ id 1xiomT-00042O-W1
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 03:11:38 -0500
 Received: from DAGFR11EX3.OVH.local (unknown [10.110.54.119])
- by mo15.mail-out.ovh.net (Postfix) with ESMTPS id 4jzjT70qb1z3xdL;
+ by mo15.mail-out.ovh.net (Postfix) with ESMTPS id 4jzjT73jSGz45kn;
  Wed, 30 Dec 2026 08:11:23 +0000 (UTC)
 Received: from ovhcloud.com (109.190.254.61) by DAGFR11EX3.OVH.local
  (172.16.2.113) with Microsoft SMTP Server (version=TLS1_2,
@@ -33,9 +33,9 @@ CC: <qemu-block@nongnu.org>, Eric Blake <eblake@redhat.com>, Vladimir
  <kwolf@redhat.com>, Hanna Reitz <hreitz@redhat.com>,
  =?UTF-8?q?Daniel=20P=2E=20Berrang=C3=A9?= <berrange@redhat.com>, Guillaume
  Vincke <guillaume.vincke@ovhcloud.com>
-Subject: [PATCH v6 1/6] nbd/client-connection: Factor out channel hand-over
-Date: Wed, 30 Dec 2026 09:10:54 +0100
-Message-ID: <20261230081059.506764-2-guillaume.vincke@ovhcloud.com>
+Subject: [PATCH v6 2/6] nbd: Store the AioContext in the client connection
+Date: Wed, 30 Dec 2026 09:10:55 +0100
+Message-ID: <20261230081059.506764-3-guillaume.vincke@ovhcloud.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261230081059.506764-1-guillaume.vincke@ovhcloud.com>
 References: <20261230081059.506764-1-guillaume.vincke@ovhcloud.com>
@@ -46,16 +46,16 @@ Content-Type: text/plain
 X-ClientProxiedBy: CAS4.OVH.local (172.16.1.4) To DAGFR11EX3.OVH.local
  (172.16.2.113)
 X-OVH-CORPLIMIT-SKIP: true
-x-ovh-tracer-id: 13594959902924489148
+x-ovh-tracer-id: 13594959900411904444
 X-VR-SPAMSTATE: OK
 X-VR-SPAMSCORE: -100
 X-VR-SPAMCAUSE: dmFkZTFjry9qsTfGRdtwPx3SNyWkQbx9zKxaY72Iat1rsleGGJWH7PNOoVQFsHEdW6H5joUEPWfhDOJDjcjqfp2VL7S67b+oXJzqNCGEiRRx/Cfs/lCxayvq5Uq2FkmCF5lW6QLtRfVODSVxpctXkT8yryRGd1Ocl3pzqUFFYME+K/K5ecPZz9poT55dmrrqIPkVN3a2fcUojE7Cl3PUgI3463u94gS4b5jmr1fkHlENTNOmtB7InwjwTw7+BTVoAmrq0Flk6u9er9vPjVVtHVpsJ5wkB5343atohywuo6D40ddUsEKiXSBncJPzBL4eADojFI4oRam6dH87uB+CQx0OL1Smaej7DzuMrypOpVFpL8OnXYzivZpqOLMOWVxklrAr21KmdlLVCCIu4KK0sflTwpBhKa5h2yfDflwWuyLEqxyy7N1eqhbgFfkEMi7Bmk63TBur7aIklDriShZtqrYEaRSS8A1w8dvkl2GqUDNCrSw9cxL1Rb3VP8UMMq0XnTgtIFNz/I/YkbyNt6iLt/KpxqzVkriDFgqLiq9KKR2MYmWyC/nS8v/TI7nSsz8877I5Fx5bj1UGy34uGZq3F3ctrMAKS/lAI/C3SGEPGf62vlwQLrZZPU4X1CmzP2ClGS0ASPk8E/81slxtztUZajX6bRhOarFfjzvlSwGVI4PhyWqBBw
-DKIM-Signature: a=rsa-sha256; bh=I8PeXKm2RLKV0NwH7HdL1Tf2PTE4N8PzWjloSpmy2nY=; 
+DKIM-Signature: a=rsa-sha256; bh=H4420ZAsLgD44PjrF6MXZ64xE33d/jyiwxxDXjgosz8=; 
  c=relaxed/relaxed; d=ovhcloud.com; h=From; s=mailout;
  t=1798618283; v=1; 
- b=mphRSf5EuilNzDygCb+xZvjOKGibG4iTam1Nb84x4+hO6P/1cYdVZ2KEJ/PDc9pWVs3skaXY
- ICZHXoV7XdXlvxG6lpFkfd0MulW9G8CqfDvZ0jqpFN0lhiy7XtEbEBF4H9oWLErSyPLtjE/roDj
- QSJGmSkTKb0jUappQOltGLxs=
+ b=EyyTfc85/U8ZUJAW4/ZAkVnJE6xWQsqSK4MaKd6dy+Suj/HGi12JAul1QuMgwFPb6izhwN+N
+ AzUeFZOgKYzcMFpYMscFOHm8ufgcygxedDVNvqMfEo4rWfl+0sj1fM1si/etYUajqpdOTsh55EF
+ btoaQ0+Jna1dbysq+PfJ3QTU=
 Received-SPF: pass client-ip=5.135.90.179;
  envelope-from=guillaume.vincke@ovhcloud.com; helo=2.mo15.mail-out.ovh.net
 X-Spam_score_int: -20
@@ -84,94 +84,108 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Move the duplicated channel hand-over code of
-nbd_co_establish_connection() to nbd_client_connection_take_channel().
-This will ease readability in a later patch of the series.
+At the moment, the NBDClientConnection has no way to access the
+AioContext it runs in.
+
+Store the AioContext in the NBDClientConnection struct. It will be used
+to run the event handler that detects when the peer disconnects the
+parked channel.
 
 No functional change.
 
 Signed-off-by: Guillaume Vincke <guillaume.vincke@ovhcloud.com>
-Reviewed-by: Eric Blake <eblake@redhat.com>
 ---
- nbd/client-connection.c | 51 +++++++++++++++++++----------------------
- 1 file changed, 23 insertions(+), 28 deletions(-)
+ include/block/nbd.h     |  4 ++++
+ block/nbd.c             |  7 +++++++
+ nbd/client-connection.c | 21 +++++++++++++++++++++
+ 3 files changed, 32 insertions(+)
 
+diff --git a/include/block/nbd.h b/include/block/nbd.h
+index b7a1a8ebbe..69ae18f216 100644
+--- a/include/block/nbd.h
++++ b/include/block/nbd.h
+@@ -504,6 +504,10 @@ NBDClientConnection *nbd_client_connection_new(const SocketAddress *saddr,
+                                                const char *tlshostname);
+ void nbd_client_connection_release(NBDClientConnection *conn);
+ 
++void nbd_client_connection_attach_aio_context(NBDClientConnection *conn,
++                                              AioContext *ctx);
++void nbd_client_connection_detach_aio_context(NBDClientConnection *conn);
++
+ QIOChannel *coroutine_fn
+ nbd_co_establish_connection(NBDClientConnection *conn, NBDExportInfo *info,
+                             bool blocking, Error **errp);
+diff --git a/block/nbd.c b/block/nbd.c
+index 01f27db726..0208c1f290 100644
+--- a/block/nbd.c
++++ b/block/nbd.c
+@@ -2005,6 +2005,9 @@ static int nbd_open(BlockDriverState *bs, QDict *options, int flags,
+                                         s->x_dirty_bitmap, s->tlscreds,
+                                         s->tlshostname);
+ 
++    nbd_client_connection_attach_aio_context(s->conn,
++                                             bdrv_get_aio_context(bs));
++
+     if (s->open_timeout) {
+         nbd_client_connection_enable_retry(s->conn);
+         open_timer_init(s, qemu_clock_get_ns(QEMU_CLOCK_REALTIME) +
+@@ -2206,6 +2209,8 @@ static void nbd_attach_aio_context(BlockDriverState *bs,
+      * the reconnect_delay_timer cannot be active here.
+      */
+     assert(!s->reconnect_delay_timer);
++
++    nbd_client_connection_attach_aio_context(s->conn, new_context);
+ }
+ 
+ static void nbd_detach_aio_context(BlockDriverState *bs)
+@@ -2214,6 +2219,8 @@ static void nbd_detach_aio_context(BlockDriverState *bs)
+ 
+     assert(!s->open_timer);
+     assert(!s->reconnect_delay_timer);
++
++    nbd_client_connection_detach_aio_context(s->conn);
+ }
+ 
+ static BlockDriver bdrv_nbd = {
 diff --git a/nbd/client-connection.c b/nbd/client-connection.c
-index 231164766e..af92f607b8 100644
+index af92f607b8..3ab746045a 100644
 --- a/nbd/client-connection.c
 +++ b/nbd/client-connection.c
-@@ -296,6 +296,27 @@ void nbd_client_connection_release(NBDClientConnection *conn)
+@@ -71,6 +71,12 @@ struct NBDClientConnection {
+      * nbd_co_establish_connection() after yield()
+      */
+     Coroutine *wait_co;
++
++    /*
++     * @ctx is the context in which the connection runs its event handlers,
++     * NULL while detached.
++     */
++    AioContext *ctx;
+ };
+ 
+ /*
+@@ -296,6 +302,21 @@ void nbd_client_connection_release(NBDClientConnection *conn)
      }
  }
  
-+/* Called with conn->mutex held. */
-+static QIOChannel *
-+nbd_client_connection_take_channel(NBDClientConnection *conn,
-+                                   NBDExportInfo *info)
++void nbd_client_connection_attach_aio_context(NBDClientConnection *conn,
++                                              AioContext *ctx)
 +{
-+    if (conn->do_negotiation) {
-+        memcpy(info, &conn->updated_info, sizeof(*info));
-+        if (conn->ioc) {
-+            /* TLS channel now has own reference to parent */
-+            object_unref(OBJECT(conn->sioc));
-+            conn->sioc = NULL;
-+
-+            return g_steal_pointer(&conn->ioc);
-+        }
++    WITH_QEMU_LOCK_GUARD(&conn->mutex) {
++        conn->ctx = ctx;
 +    }
-+
-+    assert(!conn->ioc);
-+
-+    return QIO_CHANNEL(g_steal_pointer(&conn->sioc));
 +}
 +
- /*
-  * Get a new connection in context of @conn:
-  *   if the thread is running, wait for completion
-@@ -332,20 +353,7 @@ nbd_co_establish_connection(NBDClientConnection *conn, NBDExportInfo *info,
-         if (!conn->running) {
-             if (conn->sioc) {
-                 /* Previous attempt finally succeeded in background */
--                if (conn->do_negotiation) {
--                    memcpy(info, &conn->updated_info, sizeof(*info));
--                    if (conn->ioc) {
--                        /* TLS channel now has own reference to parent */
--                        object_unref(OBJECT(conn->sioc));
--                        conn->sioc = NULL;
--
--                        return g_steal_pointer(&conn->ioc);
--                    }
--                }
--
--                assert(!conn->ioc);
--
--                return QIO_CHANNEL(g_steal_pointer(&conn->sioc));
-+                return nbd_client_connection_take_channel(conn, info);
-             }
- 
-             conn->running = true;
-@@ -404,20 +412,7 @@ nbd_co_establish_connection(NBDClientConnection *conn, NBDExportInfo *info,
-                 return NULL;
-             }
- 
--            if (conn->do_negotiation) {
--                memcpy(info, &conn->updated_info, sizeof(*info));
--                if (conn->ioc) {
--                    /* TLS channel now has own reference to parent */
--                    object_unref(OBJECT(conn->sioc));
--                    conn->sioc = NULL;
--
--                    return g_steal_pointer(&conn->ioc);
--                }
--            }
--
--            assert(!conn->ioc);
--
--            return QIO_CHANNEL(g_steal_pointer(&conn->sioc));
-+            return nbd_client_connection_take_channel(conn, info);
-         }
-     }
- 
++void nbd_client_connection_detach_aio_context(NBDClientConnection *conn)
++{
++    WITH_QEMU_LOCK_GUARD(&conn->mutex) {
++        conn->ctx = NULL;
++    }
++}
++
+ /* Called with conn->mutex held. */
+ static QIOChannel *
+ nbd_client_connection_take_channel(NBDClientConnection *conn,
 -- 
 2.43.0
 
