@@ -1,78 +1,78 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EBB7606A31F
-	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 06:50:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D12B6606A31F
+	for <qemu-devel@archiver.kernel.org>; Wed, 30 Dec 2026 06:50:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mwctJYbf
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cyyzLOu0
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xinVW-00016M-Bq; Wed, 30 Dec 2026 01:49:58 -0500
+	id 1xinVr-0001Mu-HO; Wed, 30 Dec 2026 01:50:19 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <equinoxisadev@gmail.com>)
- id 1xinVG-00014L-BL
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 01:49:42 -0500
+ id 1xinVq-0001Mg-4T
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 01:50:18 -0500
 Received: from mail-pl1-x62d.google.com ([2607:f8b0:4864:20::62d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <equinoxisadev@gmail.com>)
- id 1xinVD-0005R1-Nt
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 01:49:42 -0500
+ id 1xinVo-0001Hw-8b
+ for qemu-devel@nongnu.org; Wed, 30 Dec 2026 01:50:17 -0500
 Received: by mail-pl1-x62d.google.com with SMTP id
- d9443c01a7336-2f5a104417eso55320915ad.0
- for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 22:49:38 -0800 (PST)
+ d9443c01a7336-2f717c96531so41667135ad.3
+ for <qemu-devel@nongnu.org>; Tue, 29 Dec 2026 22:50:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798613378; x=1799218178; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1798613415; x=1799218215; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=5xJnVC+UG3ERb4kqvYFC94KJxeYYoj1e+JWZyD+7GJ4=;
- b=mwctJYbfIElyknkaAReZMWfyA/8nWY4JNhsv5wxcgoY8iVH83rlbny9O3VRis08YjE
- PPd9jmCPz98wQguWkbuPsTnkL6X8JRp0eQqcnD4o1qwUkjOJUoz5tyVWk+h7KTZTNMfa
- NNARK46kIems1+nEVbx4MCK64jawmzmW7VnLAVViLCmOHW4hJ46IoRx8Z5mdxw2/CehT
- u3Ztt4ABtqUNdQbLwfZoEJuIzFYlnSqdUCE0CmZrKQzRTmMkvMS1RY0d2iob5ALnv5zN
- TZcfdf47HEFBHfw4CInQrYhtifMIICgO0Njs1WeuV1ErqbsV0LdjgmftrVRxLUMzzp2P
- u/iA==
+ bh=1t7iGd9tp8YL/N5OxYPIj0eGT5UEY5DQ2vXx+DKaWAo=;
+ b=cyyzLOu0k5wE/TfYPpGxPOpk9NiJa5nVdaHbHiK5HIIvPIJ/lH58nhPN9EPlCJB5bH
+ OsklHfvx0miASKKXgWHUV0AqtWRxfbB3hck9DVS9uZszd+0GY6oavmY7HWXzaNpBjF+6
+ 7noIUnB8q1O53Suso05q0RkBmNejA8PC7fsLS3D3GG11WtAHRQ29R5SdG3JnOB1BBa1P
+ U2hwEb4CbjDa/V2lOBhc3osiUaBZUgaes2V1lE04qjNBfVo+moXLVTnsfyJra58LyUhA
+ oiIb1au1+f2JFmp84Uj244AET1e+AXxDc+byPIgnpRuVHSWEzFMFXy/QxD3zPs0SWuHK
+ SJkg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798613378; x=1799218178;
+ d=1e100.net; s=20260707; t=1798613415; x=1799218215;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=5xJnVC+UG3ERb4kqvYFC94KJxeYYoj1e+JWZyD+7GJ4=;
- b=lYFhlaT9eOZad1r/3RgYOX4vn+rlxs467J0t/46UufcAQ2UI2q9x5HBregf+Wj57Pd
- WPgX9XelDoeggBg45BLKGmYEFurzBr9E6Y3gdRxU3cnEUOhpXhKVwhbkfRHIVUn2p5gh
- KoUlBS4d4R8ILaOWb6rD0i/ra8xOt2Jw0Uwib07KFMwEgZbvSWKDe2ZeKBNIWXsnDJaY
- KNV2BH+ZG5YwdRuCQTKnHq/ReNxJ0LM1hwq/F4VmGKUgGkF1Ft82Qkj/81Uc8TVPhLnT
- d8kokIX2IwdUfp7mL4vr/CXcn5fLnD8Y60V06S1e6RZD82irVC/9/rm4KiR7GT8nZJd+
- owaA==
-X-Gm-Message-State: AB4q+uEMrTCcvi7IzJv382LJCW3u9O4pntir9AhwHhYdx3uVNlGcdbKj
- 1AJIc9huTnZjuhDe1DoVmzZMXCnlGUBhE/QKJTseOqwLod9jqP7uEV96OGWJAQKDg2M=
-X-Gm-Gg: AZFdTZetP3o5BzP1IwDs5pJS5zaAHei3YsxDcSViWtAh8vqWP/9FnnGE7KqlZKXAY38
- bNHwVh4QLSImK7fHUdW28ExR17XDR1xHLUw1Z1JY1/i68oGUvyjRJKgCvB9vKEMyevOnpSFa24o
- JmykKR5QWcAYqwQqQMtq0rGDnHzISOEPF5FbKx7lDbv4nQnMwyQ+rX9i6O5ik8ksjOD3rnd2FSX
- 8F1WYOq0Ez5OWOAmNWtqPy2DJIESXCYeS4V3Sb7+RpwL3ke/eA6QGBd50kK5j96SU+dNyoI3zma
- fZw3nAyA7EWS0Ov1AYPgB9ZT6K6ibZoF1Cro2wPwfutUc6FoFGo0memElCUW6r2UeTrUsBctGxr
- ayQ12F9zReGxHNBYlBJG/8n9X07kZqXPSB93iNgdGmDxDSyQoe1POl4TKakM5kShLePvQ5c6G4z
- z7spq9jzQZQUNFOryvcAS21AyhEO+4P10RbCd6Hewea73I6lurv4ShMm1McJTep7lr5Mv6TQYs1
- svsUWo4+34nF9y7JlCExPgqA8T5VMzzyZg1Z/BUlR9H2YIx+w7mLkmV6fz7DiB9/VD0YbLG3slS
- l8c8rFTe0BVrfw4l8A8xWMgbMRUsgwAkpWG41k9LnGiXDJCVrGEZ0FNRytZllPPy7dPzfUsm6B1
- 0vYlmUM/rkp1sa8LyMNTHmtB3rfQDDw==
-X-Received: by 2002:a17:903:2b0b:b0:2ef:e8c6:ebaa with SMTP id
- d9443c01a7336-2f77213c5f8mr139721515ad.12.1798613377559; 
- Tue, 29 Dec 2026 22:49:37 -0800 (PST)
+ bh=1t7iGd9tp8YL/N5OxYPIj0eGT5UEY5DQ2vXx+DKaWAo=;
+ b=iT6eWOFgdoOeubPW6juAMUkwcrboZexZ5pKJ/WXAT0GmlSqhIBs54Ih4wrH8aVUUV6
+ ofsJA7cNUklqeoK9U4GfD5Oaden4ShAduWSF6jOaglwQs4ZMDc/V0AzELTuoJ2RPlS0B
+ L36pq54LrcMrpav+WY4LN1/saKwjvCg1FgxKZQ8bUzBbaTZVlbkkCSlE5co9tdseF2h0
+ 8lSfKWUS2/kbT6W+2pnX7+1GMU8Rb6TsuiVv+kp5GyTsDB2GPORxyyWDezv01RAIXQ0n
+ C/21htwANMzHY1+BQJI9KJ4ZzisjtJhT89jFtlk7RkFh0JI7bHek9RsA0UPix6fh3DiI
+ 5HAg==
+X-Gm-Message-State: AB4q+uEEg24WSu3M8WP3UmcBWDPhY9kDiintsamuZrFq7EgnJqAyhAni
+ 2DquZSv7aUjIvOOCDuzIxTsRXUNO0sfUpmNpFgkQcFxlXDw3wlqNN28IY/VnCLZAJXY=
+X-Gm-Gg: AZFdTZevgIGCJSi+e/quvGenYMrW5T0xM5eFU1DPVi2gtjBzmN5BW8z41xaEVs8tMrs
+ s8hw4OJbI5nUBLtyS7eIkQlmk4RLtFH21P8VQog+Ca6vUgvfxMstetSg1DSIN29vfV2VUUxEKBW
+ UEGI14V2oaby13v106Ys3nbfqHgUFTdD0OpvS7mUuzOSNdFi8fduzh8i4tjiV5BB812mcXUzpr1
+ kaiT/MAZ2soB4pca2thRXEPQY0dt68enLWJ/6OaVd8+HHvWSd09mNW5lXRQABREcmDmjKf48ETO
+ np0/84YGrIu0jYozUWtLJN9J6WQZnfqJfpNUTH2pPCyqzCHI3gsIdJfpzE9kxqFPLLj2A1aJIB2
+ zta5YD+KDoZbSbb53ukAYEkb2DZpSR14ZkzvPB2RgtN7xHBRQ/rJEb3zOKaoPbcc8dlTvlUbpPV
+ 8HnhmSlZue1k8iURG3eKK7n6BsGURoo8Qkxi5zy3blB83ltki9Cad+goyGu+ub1SKGqbxsaFcHB
+ ToxYreFi47yE0l9nMMsZgwzdQXc8TQ9clTPYVO1Vw9UXP61+W6hzpJRZ9NzGs8Wa9CQtx9A2V8+
+ urWPDewqtG2v4kZNPL2LUeEVZVWnTGpVvYSoADrwuhpDddPKqgl21J2Fg78bikMwD/6c+p79Lrg
+ 6UBnWYG39
+X-Received: by 2002:a17:902:ce8d:b0:2f5:335:9ccf with SMTP id
+ d9443c01a7336-2f77214863cmr197386285ad.44.1798613414804; 
+ Tue, 29 Dec 2026 22:50:14 -0800 (PST)
 Received: from omarchy ([183.82.109.90]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f7c58b880fsm103366795ad.15.2026.12.29.22.49.34
+ d9443c01a7336-2f7c58b880fsm103366795ad.15.2026.12.29.22.50.11
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 22:49:37 -0800 (PST)
+ Tue, 29 Dec 2026 22:50:14 -0800 (PST)
 From: Vemasani Karthikeya Naidu <equinoxisadev@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: deller@gmx.de, mr_lalley@yahoo.com, pbonzini@redhat.com, fam@euphon.net,
  farosas@suse.de, lvivier@redhat.com, pierrick.bouvier@oss.qualcomm.com,
  Vemasani Karthikeya Naidu <equinoxisadev@gmail.com>
-Subject: [PATCH 01/17] docs/system/devices/scsi: document the scsi-tape device
-Date: Wed, 30 Dec 2026 12:17:38 +0530
-Message-ID: <133ca7f14aa5f121ee8a60356fbd589ea21048e6.1798611984.git.equinoxisadev@gmail.com>
+Subject: [PATCH 11/17] hw/scsi/scsi-tape: implement LOG SENSE
+Date: Wed, 30 Dec 2026 12:17:48 +0530
+Message-ID: <478d6a6cee76ace82a2f1a085f2ad29b4cc142d7.1798611984.git.equinoxisadev@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1798611984.git.equinoxisadev@gmail.com>
 References: <cover.1798611984.git.equinoxisadev@gmail.com>
@@ -99,222 +99,149 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Craig Lalley <mr_lalley@yahoo.com>
 
-Document the emulated scsi-tape sequential-access device, its SIMH .tap
-backing image format, device properties, and usage examples with
-virtio-scsi and HP-PA lsi53c895a controllers.  Register the new page
-in the SCSI documentation index and MAINTAINERS.
+Add LOG SENSE for supported log pages (0x00), write error counters
+(0x02), and read error counters (0x03), tracking bytes read and bytes
+written during READ(6) and WRITE(6) and adding the scsi_tape_log_sense
+trace event.
 
 Signed-off-by: Craig Lalley <mr_lalley@yahoo.com>
-AI-used-for: docs
+AI-used-for: code
 Signed-off-by: Vemasani Karthikeya Naidu <equinoxisadev@gmail.com>
 Reviewed-by: Helge Deller <deller@gmx.de>
 ---
- MAINTAINERS                            |   1 +
- docs/system/devices/scsi/index.rst     |   1 +
- docs/system/devices/scsi/scsi-tape.rst | 163 +++++++++++++++++++++++++
- 3 files changed, 165 insertions(+)
- create mode 100644 docs/system/devices/scsi/scsi-tape.rst
+ hw/scsi/scsi-tape.c  | 64 ++++++++++++++++++++++++++++++++++++++++++++
+ hw/scsi/trace-events |  1 +
+ 2 files changed, 65 insertions(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 48f8535bd8..af4bf116d8 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -2458,6 +2458,7 @@ F: tests/qtest/fuzz-virtio-scsi-test.c
- F: tests/qtest/am53c974-test.c
- F: tests/qtest/fuzz-lsi53c895a-test.c
- F: tests/functional/x86_64/test_hotplug_scsi.py
-+F: docs/system/devices/scsi/scsi-tape.rst
- T: git https://github.com/bonzini/qemu.git scsi-next
+diff --git a/hw/scsi/scsi-tape.c b/hw/scsi/scsi-tape.c
+index 9e77e22fa9..180a3dfa55 100644
+--- a/hw/scsi/scsi-tape.c
++++ b/hw/scsi/scsi-tape.c
+@@ -107,6 +107,10 @@ struct SCSITapeState {
+     bool compression;           /* DCE, data compression pages */
+     bool buffered_mode;         /* BUF, mode parameter header */
  
- SSI
-diff --git a/docs/system/devices/scsi/index.rst b/docs/system/devices/scsi/index.rst
-index 4f0929b0ca..c31ae1e519 100644
---- a/docs/system/devices/scsi/index.rst
-+++ b/docs/system/devices/scsi/index.rst
-@@ -8,3 +8,4 @@ storage.
-    :maxdepth: 1
++    /* Counters for LOG SENSE. */
++    uint64_t bytes_read;
++    uint64_t bytes_written;
++
+     char *vendor;
+     char *product;
+     char *ver;
+@@ -367,6 +371,7 @@ static int scsi_tape_write_record(SCSITapeState *s, const uint8_t *data,
+     }
+     scsi_tape_skip_data(s, len);
+     scsi_tape_note_extent(s, s->pos);
++    s->bytes_written += len;
+     return 0;
+ }
  
-    migrate-pr.rst
-+   scsi-tape.rst
-diff --git a/docs/system/devices/scsi/scsi-tape.rst b/docs/system/devices/scsi/scsi-tape.rst
-new file mode 100644
-index 0000000000..e1ff1a2628
---- /dev/null
-+++ b/docs/system/devices/scsi/scsi-tape.rst
-@@ -0,0 +1,163 @@
-+.. SPDX-License-Identifier: GPL-2.0-or-later
-+.. Copyright (c) 2026 Craig Lalley
+@@ -707,6 +712,7 @@ static int scsi_tape_read6_fixed(SCSITapeReq *r, uint32_t want)
+     }
+ 
+     r->buflen = got;
++    s->bytes_read += got;
+     if (stopped) {
+         /*
+          * INFORMATION is the number of blocks not read.  An
+@@ -789,6 +795,7 @@ static int scsi_tape_read6_variable(SCSITapeReq *r, uint32_t xfer, bool sili)
+     }
+     scsi_tape_skip_data(s, len);
+     r->buflen = n;
++    s->bytes_read += n;
+ 
+     /*
+      * Incorrect length: with SILI clear, a record shorter or longer than
+@@ -1221,6 +1228,59 @@ invalid:
+     scsi_tape_check_condition(r, SENSE_CODE(INVALID_PARAM));
+ }
+ 
++/* Log pages */
 +
-+SCSI tape drive (scsi-tape)
-+===========================
++static uint8_t *scsi_tape_log_param(uint8_t *p, uint16_t code, int size,
++                                    uint64_t value)
++{
++    stw_be_p(&p[0], code);
++    p[2] = 0;
++    p[3] = size;
++    if (size == 8) {
++        stq_be_p(&p[4], value);
++    } else {
++        stl_be_p(&p[4], value);
++    }
++    return p + 4 + size;
++}
 +
-+The ``scsi-tape`` device emulates a SCSI sequential-access (tape) drive.
-+It attaches to any SCSI bus, such as ``virtio-scsi-pci``, ``lsi53c895a``
-+or the on-board controllers of some machines.  The tape is a host file
-+in the SIMH ``.tap`` format, which is also used by SIMH and other
-+emulators, so existing tape images can be used as they are.
++/*
++ * LOG SENSE: supported pages (0x00), write error counters (0x02) and
++ * read error counters (0x03).  The emulated medium has no errors, so only
++ * the bytes-processed counters move.
++ */
++static int scsi_tape_emulate_log_sense(SCSITapeReq *r, uint8_t *outbuf)
++{
++    SCSITapeState *s = SCSI_TAPE(r->req.dev);
++    uint8_t page = r->req.cmd.buf[2] & 0x3f;
++    uint8_t *p = outbuf + 4;
++    uint64_t bytes;
 +
-+By default the drive identifies itself as an HP C1537A (DDS-3) drive with
-+firmware revision L708.  Its default behaviour follows SCSI-2 in these
-+points: it starts in variable-block mode; in fixed-block mode each record
-+is one block, and a record of another length is reported as an incorrect
-+length (ILI); EOM is reported with end of data only at or after early
-+warning; and after an unload the tape is NOT READY for medium access
-+until it is loaded again.  The properties below change these points
-+where a guest expects otherwise.  Whatever the properties are set to, a
-+fixed-block READ or WRITE of one or more blocks while the block length
-+is 0 fails with ILLEGAL REQUEST, the sense key SCSI-2 (10.1.8) lists for
-+this condition; the additional sense code, INVALID FIELD IN CDB, is the
-+one SCSI-2 prescribes for the other invalid fixed-block request (SILI
-+with the fixed bit set).  One further behaviour, listed under "Choices
-+beyond SCSI-2" below, is the device's own.
++    switch (page) {
++    case 0x00:
++        *p++ = 0x00;
++        *p++ = 0x02;
++        *p++ = 0x03;
++        break;
++    case 0x02:
++    case 0x03:
++        bytes = page == 0x02 ? s->bytes_written : s->bytes_read;
++        p = scsi_tape_log_param(p, 0x0003, 4, 0);      /* errors corrected */
++        p = scsi_tape_log_param(p, 0x0005, 8, bytes);  /* bytes processed */
++        p = scsi_tape_log_param(p, 0x0006, 4, 0);      /* uncorrected */
++        break;
++    default:
++        scsi_tape_check_condition(r, SENSE_CODE(INVALID_FIELD));
++        return -1;
++    }
 +
-+Image format
-+------------
++    outbuf[0] = page;
++    outbuf[1] = 0;
++    stw_be_p(&outbuf[2], p - outbuf - 4);
++    trace_scsi_tape_log_sense(s->qdev.id, page, p - outbuf);
++    return p - outbuf;
++}
 +
-+Every data record is stored as a 32-bit little-endian length, the record
-+bytes, one pad byte if the length is odd, and the length again.  A
-+filemark is a single word of ``0x00000000``, an erase gap a single word
-+of ``0xfffffffe``, and a word of ``0xffffffff`` or the end of the file is
-+the end of the medium.  An empty file is a blank tape.
+ static int scsi_tape_emulate_inquiry(SCSITapeReq *r, uint8_t *outbuf)
+ {
+     SCSITapeState *s = SCSI_TAPE(r->req.dev);
+@@ -1388,6 +1448,10 @@ static int32_t scsi_tape_send_command(SCSIRequest *req, uint8_t *buf)
+         r->awaiting_data_out = true;
+         return -(int32_t)req->cmd.xfer;
+ 
++    case LOG_SENSE:
++        buflen = scsi_tape_emulate_log_sense(r, outbuf);
++        break;
 +
-+After every write the drive leaves an end-of-medium word
-+(``0xffffffff``) behind the data, so, as on a real tape, anything
-+recorded beyond the write position is no longer reachable.  Images
-+written by the drive therefore end with that word.  Programs that read
-+``.tap`` files stop there, so two such images joined with ``cat`` read
-+as the first image only; remove the last four bytes of the first image
-+before joining them.
-+
-+Properties
-+----------
-+
-+``drive``
-+  The block device holding the image.  It can be left out, or point to
-+  an empty drive (``-drive if=none,id=tape0``), for a drive with no tape
-+  loaded.
-+
-+``block-size`` (default 0)
-+  The block length reported in the MODE SENSE block descriptor and used
-+  for fixed-block transfers.  0 is variable-block mode, in which a
-+  fixed-block READ or WRITE is rejected.  The guest can change the value
-+  with MODE SELECT.
-+
-+``capacity-mb`` (default 0)
-+  The capacity of the tape in MiB of image file, including the ``.tap``
-+  framing and the end-of-medium word.  0 means unlimited: the image grows
-+  as it is written.  With a capacity set, writes report the early-warning
-+  condition when less than 4 MiB is left, and fail with VOLUME OVERFLOW
-+  when the tape is full.
-+
-+``join-records`` (default off)
-+  In fixed-block mode, cut the blocks from the data of consecutive
-+  records regardless of record boundaries, instead of reporting a record
-+  of another length as an incorrect-length block.
-+
-+``eom-at-eod`` (default off)
-+  Set the EOM bit at every end of data, not only at or after early
-+  warning.
-+
-+``autoload-after-unload`` (default off)
-+  After an unload while removal is prevented, report NOT READY only to
-+  TEST UNIT READY, let the next medium-access command load the tape again,
-+  and end the prevent state with the unload.
-+
-+``vendor``, ``product``, ``ver``
-+  Override the INQUIRY identity, as for ``scsi-hd``.
-+
-+Supported commands
-+------------------
-+
-+TEST UNIT READY, INQUIRY, REQUEST SENSE, READ BLOCK LIMITS, REWIND, SPACE
-+(blocks and filemarks, both directions), READ(6) and WRITE(6) (fixed and
-+variable blocks), WRITE FILEMARKS, ERASE, MODE SENSE(6)/(10), MODE
-+SELECT(6)/(10), LOG SENSE (pages 0x00, 0x02 and 0x03), LOAD UNLOAD,
-+PREVENT ALLOW MEDIUM REMOVAL, READ POSITION (short form) and LOCATE(10).
-+The drive has a single partition.
-+
-+Choices beyond SCSI-2
-+---------------------
-+
-+This holds whatever the properties are set to:
-+
-+* A reset of the drive, including a SCSI bus reset, also ends the NOT
-+  READY state that follows an unload with removal prevented.  SCSI-2
-+  names only a load or a new volume for that, so this departs from it.
-+
-+Changing tapes
-+--------------
-+
-+The monitor's ``change`` and ``eject`` commands work on the drive::
-+
-+  (qemu) change tape0 /path/to/other.tap raw
-+  (qemu) eject tape0
-+
-+The guest sees a UNIT ATTENTION after a change.  The drive can also be
-+unloaded by the guest (LOAD UNLOAD).  PREVENT ALLOW MEDIUM REMOVAL only
-+affects the guest's own unload requests; the monitor can always change
-+the tape.  An unload requested by the guest while removal is prevented
-+rewinds the tape and keeps it in the drive; medium-access commands then
-+report NOT READY until the guest loads it again (LOAD UNLOAD with the
-+Load bit set), the tape is changed, or the drive is reset.
-+
-+Examples
-+--------
-+
-+A drive on a ``virtio-scsi`` controller::
-+
-+  qemu-system-x86_64 ... \
-+      -device virtio-scsi-pci,id=scsi0 \
-+      -drive if=none,id=tape0,file=backup.tap,format=raw \
-+      -device scsi-tape,bus=scsi0.0,drive=tape0
-+
-+On the ``hppa`` machines with PCI (C3700, A400, B160L) the drive can be
-+put on an ``lsi53c895a`` controller.  The machines create that
-+controller themselves only when a disk is given with ``-drive if=scsi``;
-+otherwise add one explicitly::
-+
-+  qemu-system-hppa -machine C3700 ... \
-+      -device lsi53c895a,id=scsi1 \
-+      -drive if=none,id=tape0,file=install.tap,format=raw,readonly=on \
-+      -device scsi-tape,bus=scsi1.0,scsi-id=1,drive=tape0
-+
-+Firmware that boots from tape usually reads it in fixed-length blocks.
-+Firmware that first selects its block length with MODE SELECT works
-+with the default properties.  Firmware that reads fixed 512-byte blocks
-+without selecting a block length needs ``block-size=512``.  Either way
-+the boot tape must hold records of that block length, as a drive in
-+fixed-block mode writes them; an image made of longer records can be
-+read that way with ``join-records=on``.
-+
-+A read-only image (``readonly=on``, or a file the user cannot write) is
-+reported as write-protected.  Linux guests use the drive through the
-+``st`` driver (``/dev/st0``, ``/dev/nst0``) with ``mt`` and ``tar``.
-+
-+Limitations
-+-----------
-+
-+* Images are sized in 512-byte sectors by the block layer.  If an image
-+  that was not written by this device ends with an incomplete sector and
-+  has no end-of-medium word, the zeros up to the next sector boundary
-+  read as filemarks before the end of the medium is reached.
-+* Migration carries the tape position and the mode state, but not the
-+  data of a command whose transfer is still in progress on the
-+  controller.
-+* Setmarks, SPACE to end of data and multiple partitions are not
-+  supported.
-+* No data is compressed; the compression mode page only records the
-+  setting.
+     default:
+         scsi_tape_check_condition(r, SENSE_CODE(INVALID_OPCODE));
+         break;
+diff --git a/hw/scsi/trace-events b/hw/scsi/trace-events
+index b8f4c7da17..8307bcf606 100644
+--- a/hw/scsi/trace-events
++++ b/hw/scsi/trace-events
+@@ -422,3 +422,4 @@ scsi_generic_pr_state_preempt(uint64_t key, uint8_t resv_type) "key=0x%" PRIx64
+ scsi_tape_read6(int target, int lun, uint32_t tag, int fixed, int sili, uint32_t xfer, uint32_t delivered, int ili, uint32_t info) "target %d lun %d tag 0x%x fixed %d sili %d xfer %u delivered %u ili %d info 0x%x"
+ scsi_tape_mode_sense(int target, int ten, int page, int dbd, int len) "target %d MODE SENSE ten %d page 0x%02x dbd %d len %d"
+ scsi_tape_mode_select(int target, uint32_t block_size, int buffered, int compression) "target %d MODE SELECT block_size %u buffered %d compression %d"
++scsi_tape_log_sense(int target, int page, int len) "target %d LOG SENSE page 0x%02x len %d"
 -- 
 2.56.1
 
