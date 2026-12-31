@@ -1,45 +1,45 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6306E606A31F
-	for <qemu-devel@archiver.kernel.org>; Thu, 31 Dec 2026 02:05:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AF02606A31F
+	for <qemu-devel@archiver.kernel.org>; Thu, 31 Dec 2026 02:06:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=Aijsyln/
+	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=Xw7etvvR
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xj5Sd-0003CC-VV; Wed, 30 Dec 2026 21:00:12 -0500
+	id 1xj5SM-0002vP-FW; Wed, 30 Dec 2026 20:59:54 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jamin_lin@aspeedtech.com>)
- id 1xj5SE-0002ra-3r; Wed, 30 Dec 2026 20:59:46 -0500
-Received: from mail-koreacentralazlp170130006.outbound.protection.outlook.com
- ([2a01:111:f403:c40f::6] helo=SEYPR02CU001.outbound.protection.outlook.com)
+ id 1xj5SB-0002pq-Bj; Wed, 30 Dec 2026 20:59:43 -0500
+Received: from mail-japaneastazlp170120005.outbound.protection.outlook.com
+ ([2a01:111:f403:c405::5] helo=TYPPR03CU001.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jamin_lin@aspeedtech.com>)
- id 1xj5SA-0008Jk-Ak; Wed, 30 Dec 2026 20:59:45 -0500
+ id 1xj5S7-0007x8-Hj; Wed, 30 Dec 2026 20:59:42 -0500
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hV0JDpiNIG95t6nruEzsGYSnYr9vE9gjg4qIH5KFvdBRjjF950vWY3NeKyvH4xiPB+ELEfhgB97TkNJkqKsZUPwRjL1ue7raeBRKqFxACa7x5niUu4t1AdK2xj64TJdJI8A+H9ZLBnnKb69Y1v61TOU55tUUnipGi7yL5Y09CaJcwDCaH2B1QpANkFgT4TQ7rmxdSAjzIjyGB2ZpjzS0CCq1fSdngpgHyJMpxnP7ZxXUDBWAsidUjHRUuWCUlvOKwfytNryPttV6aSF107XEmlY41qZ9qjCscXkDREjI8EZpM276KmQsbzZI5tz52wdjIlF7KzgJiqnm63uUQOFsiQ==
+ b=wG0oBXOOhXvHIaeuRCgJ2MnMHcv8MvFsp9tAAz23y9atKYF28UrI3QduR6WxupNOykhb1u+bzsAJP2SOnHNYojlfDEhV5N/1gW74YytTMiTbbGLw6whZQ9iM09wh3wnLK+dGOKg38r6cavwGrlxhsBI1s2s1XOYH1jBVpiNP0bpR8JQISnVoumbROuVcz9DuN6fUyZV8aFslE/WNwrOwFC846Y/hvx6ezhmb28EPZicrK3RBPeb+H9IFqu1kE5vWSWJMUTCq4fF/KG+EyaI0AlP5jrSE+BwsJ/NMmwHNARdHqnDdSXmzF9KNRcmMLsZdBSGUL3p7GX5BzsK4nS7NUQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sF3e3KJxIrDSFzt/P4hlAFiDs55o3j56bc5MRPU70wU=;
- b=M9LVE1jqj/Jw+BX2gx/iwoNDl1OgreBleWWpmsTfHH3T4kLu04ITwlTDmDHGZYXSoLyzBqims7m08d3gqCjNyCctfKPrhu1rngfcqD0LrrykKX8Afaepu3+0SYV5aKR1+t1iJp0YlPdlGeQNnPg3yEANZMn2j35F3KS7NJ2xrEh5lZj16eZz4DvStjU7DPcU+1CT0aJbK0iCOo3k+2kUbEfxQ7ueKrfobtFAmilnTTJi3qA4h99TtIVpbiycCIMTPIxr5zvWtIcRpTkdhlmuPXbh3bmR0gf/bDa0JFOWzOvX33E969AN2VNFYBvpA11ieY6tTYMAMrihi0UOISaAgg==
+ bh=qBbMB8yRZ8Otn7KB6+Vg4ZCGYAzWK+aeroiFUURjAWw=;
+ b=XRNaSSxBhx5l/kn9PvhWE8IGMVVgWHI+meAQXIwGD5ROgTs+hzwfNwhkwSaFk++ODM0wrY/vJ9QMLc9TGFnY0z1DvbWhy+L3x6/9s4CrrE+Wy0f9c8fvQSVD9C9B8s+HtzJIWur09HcVlYksKcYMJ1xT90lBGLp9SwvQJghA1Vhtip7Oe1dtY4acpo3g1iSdFuEdDxWpn6n5jDlKTzOC7tprG2vcoIQGDb80EeeR+VdmIonBwtexl0c46hkmv+I4G0pTtWQhoGzknFnuJmFBHPW364uNCs/tUxcbSHU4lu1dJiJOM/JQVGR9KpLnxKEixhP5yN+jaBgh2V0tSPSoZQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=aspeedtech.com; dmarc=pass action=none
  header.from=aspeedtech.com; dkim=pass header.d=aspeedtech.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aspeedtech.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sF3e3KJxIrDSFzt/P4hlAFiDs55o3j56bc5MRPU70wU=;
- b=Aijsyln/DhZPMDoB62NwG8deHz8iNK3uxQ60Wr+i4kLNInN1RMaWOHsG4PRBm4kCp9su2cE6r3jeWOIGVweMi5zLrrO2HMx9q8pAQ9MXyzhTtR0DYd52o8JW9MrqCR+I/h/N3SlnijykmA+WEtUYICrwynEcsq9yM4c9e5VXSgRIZ1pTv68W7J+gG22COkSsv3x3XDNpQJXvSCEXs1j0H3e7/YBDKzKd69+dz34z4tSNQEbcwo5tEIrWQpjhOFW/lxatWVblpSp4nJR2G3er4ZGkjIjNSdVBHSY6PLOyNrET3SXCtvbXQfXYHitv21CJOArUEG7ZZX7c32IzJX+VFg==
+ bh=qBbMB8yRZ8Otn7KB6+Vg4ZCGYAzWK+aeroiFUURjAWw=;
+ b=Xw7etvvRqzC6wI2Wr8bLbtZq1Aj3kySLMW2PUCgFtA0PJHFrJtE3f/jvxamLTAONPiMfvgpCXbHkLo5wf6RvNYgs3gITOxS1pF74IGbz9ZTk+Hw/d4h1BGZdyyYrgh0BjPoAQqwALb6+SDrfxhnXxC7v6v25/X8GR7by5O6wtdjT4vLJLKwwinx+tkJ43fMOs8pcQzKFY+GYXUNK9/xSPbfwfVpPodJ25N4yEuk+Idr6fhoGkoBonxNbVxrEMCxm5JYl9nPvS18D8S3bglHmeEGa7i8SRUeVkP58o7IxVMxhJslVBkEIKqKCnRNoi9FaBMzLH/5XJUImnH0ca5fSFA==
 Received: from SEZPR06MB7362.apcprd06.prod.outlook.com (2603:1096:101:253::10)
- by KL1PR0601MB5654.apcprd06.prod.outlook.com with HTTP via P2P;
- Thu, 31 Dec 2026 01:59:36 +0000
+ by TYZPR06MB5483.apcprd06.prod.outlook.com with HTTP via P2P;
+ Thu, 31 Dec 2026 01:59:34 +0000
 Received: from SEZPR06MB7362.apcprd06.prod.outlook.com
  ([fe80::cd2d:35d2:a702:1de6]) by SEZPR06MB7362.apcprd06.prod.outlook.com
  ([fe80::cd2d:35d2:a702:1de6%7]) with mapi id 15.21.0779.007; Thu, 31 Dec 2026
- 01:59:35 +0000
+ 01:59:34 +0000
 From: Jamin Lin <jamin_lin@aspeedtech.com>
 To: "junjie.cao@linux.dev" <junjie.cao@linux.dev>, "kraxel@redhat.com"
  <kraxel@redhat.com>, "marcandre.lureau@redhat.com"
@@ -55,13 +55,13 @@ To: "junjie.cao@linux.dev" <junjie.cao@linux.dev>, "kraxel@redhat.com"
  <qemu-devel@nongnu.org>, "open list:ASPEED BMCs" <qemu-arm@nongnu.org>, "open
  list:X86 Xen CPUs" <xen-devel@lists.xenproject.org>
 CC: Jamin Lin <jamin_lin@aspeedtech.com>, Troy Lee <troy_lee@aspeedtech.com>
-Subject: [PATCH v10 16/19] hw/usb/redirect-server: Implement bulk and
- interrupt transfers
-Thread-Topic: [PATCH v10 16/19] hw/usb/redirect-server: Implement bulk and
- interrupt transfers
-Thread-Index: AQHdmMqVf5a6ZE/FpEeXkdlFsVNroQ==
-Date: Thu, 31 Dec 2026 01:59:35 +0000
-Message-ID: <20261231015913.1659458-17-jamin_lin@aspeedtech.com>
+Subject: [PATCH v10 15/19] hw/usb/redirect-server: Send device and interface
+ information
+Thread-Topic: [PATCH v10 15/19] hw/usb/redirect-server: Send device and
+ interface information
+Thread-Index: AQHdmMqV7066Dii0KEaaOd43tnyKZA==
+Date: Thu, 31 Dec 2026 01:59:34 +0000
+Message-ID: <20261231015913.1659458-16-jamin_lin@aspeedtech.com>
 References: <20261231015913.1659458-1-jamin_lin@aspeedtech.com>
 In-Reply-To: <20261231015913.1659458-1-jamin_lin@aspeedtech.com>
 Accept-Language: zh-TW, en-US
@@ -70,75 +70,76 @@ X-MS-Has-Attach:
 X-MS-TNEF-Correlator: 
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=aspeedtech.com;
-x-ms-traffictypediagnostic: SEZPR06MB7362:EE_|KL1PR0601MB5654:EE_
+x-ms-traffictypediagnostic: SEZPR06MB7362:EE_|TYZPR06MB5483:EE_
 x-ms-publictraffictype: Email
-client-request-id: a52b6fb3-b130-47e6-8c2b-cdeacf8a8f42
-request-id: 11afbc3d-fb96-4ac2-aadf-08df66e1b87f
-x-ms-office365-filtering-correlation-id: 11afbc3d-fb96-4ac2-aadf-08df66e1b87f
+client-request-id: a2e319c3-e0b6-4e17-b4c9-edd405f94e21
+request-id: a9cee188-ff24-4f18-22b2-08df66e1b7a5
+x-ms-office365-filtering-correlation-id: a9cee188-ff24-4f18-22b2-08df66e1b7a5
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|7416014|376014|261223233116899003|22082099003|18002099003|921020|38070700021|10067099003|261021135927099003|261021133027099003|261021130227099003|261021123027099003|261021121427099003|261022075727099003|261022105027099003|261009223027099003|261009221227099003|261022113327099003|261102123227099003|261026130827099003|261026140227099003|261026135527099003|261026121527099003|261022115727099003|261028144727099003|6133799003|5023799004|56012099006;
-x-microsoft-antispam-message-info: xCOkC4V2Kf4gszCTSIo+HnxY0PdP6kI7FmpgAL0X2fmoGheb7wsOJGN4pksapvuGuBHWI4goYsGBCabGRALgeAST8to27HHrLofAqXI3DhT5Y4250Gu9tTpvjxfEFzDpL70nNVEriUBm8o0yL2r+kbn+J/+6HWgYXnEcQhyryAD0FouVvKs/sit+1BsU/OM2O3RQFPaEa2sT2kAJiICzWX7OysrM0p33PHEOXwK2AZziMcV3PQMpFg25/BD+lua9+OD0dbIXRYKCJdVZvju6XokylmmVL8Q2jznmltn7h5r84gh8StEIBLhcH0b0Euw4EtmaBBfpLxtfPT10fNwgKUBJ/pV/idOwluIokAT2Aos0tqqVGij/7vAEtmMoq5NR4p6JEyBSC/w/hYSS4MP4qx+BG0RguJDtaPiTP6LqxVq0/yio85wfPKnbHuqDY5KOaI8ENXTmMTH8qlfBtt42Ope+nv4MFs5j2WKk5UwP61S34mn+k+iAXKcg4V8Y6IkJI2LSvV7U2z2tYJm5vQw92KEK3Dl8/XrJBbgUi/9MYdzxDp2JzVQeRP681IhNyYpJbOHMVsW9Rk5QuMru+Z9vb62G6pQgoNiH++LU9DRJGOPunneSMIcNqXh8ON6sLqz6vy4ShzXbk+8/6DZ9J2CTX5BGSIf//9uW8/YGnhHdJa5BH2mMStBxMhjKYO6CDEdlRczbaOaBnMG/P0VzaAfbwp+e+14LBLCS1TLFAemuBeOCHnGawnanyGjAPUY7RL1k
+ ARA:13230040|23010399003|366016|1800799024|7416014|376014|261223233116899003|22082099003|18002099003|921020|38070700021|10067099003|261022115727099003|261021135927099003|261021133027099003|261021130227099003|261021123027099003|261021121427099003|261022113327099003|261022075727099003|261009223027099003|261022105027099003|261026140227099003|261028144727099003|261026135527099003|261026121527099003|261102123227099003|261026130827099003|6133799003|5023799004|56012099006|3023799007;
+x-microsoft-antispam-message-info: R6GP8vsnJRJJM6KK4MZgLaCofDGYwplmq+CIgexkJgHVq2047W+scLYUN9ot1Vc47b7pvPzLU5k0YKZkBSq2HBsUWRh00Lqpg4nuDhMcw/xi7wS64sZlccz607SjxPgmocs9nOVAHBSTEHx/vQRjpMhvzlOuQVr9R3h4gw6q5dU1nbIsgNlKu+YwdCrxG2jF3oUTqGL4pUWSkGV9skfLY2RcxdBaF1RjnA68qqQYcWiHSmA9mdZHDer08jBM/5p4toWDxfa6YNuaxUy8VUoajpht5CpMQoyxupaIKInELO3ILZZVbN1aMkdkgSaroZvSDR/zCCPCN3aUHK6LNikz2rML4ogiZsprcl4mQXvvu2NkdxXkC3o4RP6YGx2vFMbCPhKVt6vSkpLtmpyvJspraPaGhMCw24p0hOWfUwBtTOnNn3zlhujHxyCSVbTEKxktpsOsJHth3vVtekJiOV0p7hI9taFHUtFu67fPPgkg8dBBXjSTVzrZ7AzDSNVdU0+TURPDK1RTdOceG9beo2RjAVPFymLTXRxv/sZyw7uigAZL60yv1TZzlrpAOq+QG+wOSitT0vZtO/nIZoXUdpm5C/g6kF6eLovZy7AKFOUbDd6TaHXAPiT6Iliz5Yk5WMtaBF3aUtZAKreoriR/ldMm0wuR1daRSlmFMtSnYnEEFBaWPsDpKcOiulnDxr48cLpLoPZ6WrrQotZmNqQzmAuyciVt9qmsdET2FiZB0hWgvy2o3+t+Rrt0jXEq64tT/LRO
 x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(261223233116899003)(22082099003)(18002099003)(921020)(38070700021)(10067099003)(261021135927099003)(261021133027099003)(261021130227099003)(261021123027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261009223027099003)(261009221227099003)(261022113327099003)(261102123227099003)(261026130827099003)(261026140227099003)(261026135527099003)(261026121527099003)(261022115727099003)(261028144727099003)(6133799003)(5023799004)(56012099006);
+ SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(261223233116899003)(22082099003)(18002099003)(921020)(38070700021)(10067099003)(261022115727099003)(261021135927099003)(261021133027099003)(261021130227099003)(261021123027099003)(261021121427099003)(261022113327099003)(261022075727099003)(261009223027099003)(261022105027099003)(261026140227099003)(261028144727099003)(261026135527099003)(261026121527099003)(261102123227099003)(261026130827099003)(6133799003)(5023799004)(56012099006)(3023799007);
  DIR:OUT; SFP:1102; 
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?OPk24NhZgihKjTGKi1ldfUCI1HqUodSrhf2ngH7Hqq6+eenlgCyBIpmZN6?=
- =?iso-8859-1?Q?nASVLyOZSIGKyMHXvvu1lWdtsubGfEFZ8CeU/HZe2nPol6LR/rktSEfNxk?=
- =?iso-8859-1?Q?CZSkL++Q82aFu8Rm2q1xDnGf+OsNRmLAN8ibx/JFDzrWQB/dKFYjl4ZRop?=
- =?iso-8859-1?Q?3kmYAKSnyReMxu0Q8ygu7RRbkR9BOBtGRvp3dpBtqQC6duxBoz+dC89HLh?=
- =?iso-8859-1?Q?iVU+a9GW6hIOpL5T8iaY21Abv/KZ1JGnVS536d+cpYYtY7xy8Aoue4C+PP?=
- =?iso-8859-1?Q?5nzBj9nSUScaOMeB1cLzVcolCAQO9dom6hPCphpUBuG/nzNiddZNO9fQyl?=
- =?iso-8859-1?Q?hD/RZyHbnRzfUp7RQ+y1wY3vsUtFBdrZMh11jSMWmzfeHLyqAIousudtt/?=
- =?iso-8859-1?Q?rztGOnMJDDSWwvO3wjElP4GcQsFh7o1ubDF93ereScAtPk3yda6tjNqcyL?=
- =?iso-8859-1?Q?G/ZLagZB8K79/2XUxqTi81hiAp8Y7d6yTLTfVedUSuXjXrlktMynS/QpO5?=
- =?iso-8859-1?Q?lepKj4Nosakosj76sOlfQHf5eb4OtVTxxNm4IsADlmCh7kV/oNXurjUEwK?=
- =?iso-8859-1?Q?5qMFnywgE+2XcmYjd6hts/lMR7wU9/wT2qEd/Lwbeppzj/BpBX78GNY2lk?=
- =?iso-8859-1?Q?rEGARIEAeD7F/I9WefaX4ykIkbu+75jfn9b9OHP0DpuVOWwkUt+oxwCJlu?=
- =?iso-8859-1?Q?KzRvSLjic3HPh55NjfHjrD2MCTI4FfXarrmq4uTs+Rh65Q6b2pHxeR8Yat?=
- =?iso-8859-1?Q?Zkjd+Z/nODMR0LT+G1T1Dvfw9SBA1WygtfLMXup3OuiQeJp5bdFrJt/BJ3?=
- =?iso-8859-1?Q?QYPweMEHSr5IoU+aHZAZktqlmCeDatBB8SGXVmoyeinG45HESXqIDxTIKM?=
- =?iso-8859-1?Q?2jKoMg0zsvE2oTUsnlfny24qrHaOip167GG6PGwUkC+38P1pqlgQCZhFkn?=
- =?iso-8859-1?Q?KkC8dfTnjJLP054JsRJTYIcl+tMQlpT7i8tlDReDdkW2gWPhICOQsSuitf?=
- =?iso-8859-1?Q?xxRZKWJGncPW3O7/imSL3TBESUKpfrC7/ajEgah3f+ezBeG64JsvadMVGR?=
- =?iso-8859-1?Q?Fb3Dm5Cko3sZ+HZqBBMTX/mxW8RQLnItne7R9KyVZG411BbrvNb0Pai6xM?=
- =?iso-8859-1?Q?hySZ+RtUT8bFMxCf6BJVGbqVQWS9eZaJoA6PGTA3dyKXhX6y1xkMm3t0WM?=
- =?iso-8859-1?Q?cyV/BbNGPd5xMkBWnUYHKj+2vk95yVH0whTllc06D9MOKAHnDWaovvGAgZ?=
- =?iso-8859-1?Q?wU51GFtqqV7nWZurmYhXGOfITEIKlJILJgWXujcr0o9QuzuHjwMhvnQAU4?=
- =?iso-8859-1?Q?+8atwrgYH4U+zgPW6VfV708GXweevlQ7B4ppgz5yu8Qza11zloH41O9VWA?=
- =?iso-8859-1?Q?anvpDFx9Q75u8jE0nbrjM+TrKpM7J+NzhYH3Ohvbx6CxcgdqXtcAYynE51?=
- =?iso-8859-1?Q?uQ0Xn7jTz6ZFmDJMmtKKviS5mQn2+IFQaUXy/CFYOz4OCSQbKXmMwt4FyK?=
- =?iso-8859-1?Q?UI4c9VBmn04whPVnq/n73+6JTTPpIsSYhsqHo6JoFkzCf5T2/cXAn+Awq2?=
- =?iso-8859-1?Q?iVK+EOAN0xdTLoZzFstl+ybEuDyiuzKFVZxfuSu/1axSh56b1KRkvXvfMa?=
- =?iso-8859-1?Q?DKJe9Lt/xhRr6T/6UmuAZ9NzPiBOugFXGPvQuMQLAiJCiS92vUTA4i2pJp?=
- =?iso-8859-1?Q?qGpfy89fpAvnTqTIGPhJv+VolsDVPR2JhoUd0Ua/P1yGenUiCk6Jl8o6NB?=
- =?iso-8859-1?Q?0/O814PxZ7Yq/i9WLtSJeX/NMDJhPCd1W8e6o4EqusZ/8OahNnOSCGKVRC?=
- =?iso-8859-1?Q?TadQeOix3w=3D=3D?=
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?ot3f5R2qyT+abfTmXIE+weCXZFRTHGjFXOfVJqYNMd/o0+PJVYu14u30eQ?=
+ =?iso-8859-1?Q?EVwWYYz+1y/8KmxR3zDCOTw8ncD4aQE8IxytwIHGTnYY4XmLsf1Nu/j2nJ?=
+ =?iso-8859-1?Q?ReHMJdqBAMaFMknHsuDEop9OVtu2phG110nCD+Ub/hQs3wkpA39+ytRSIG?=
+ =?iso-8859-1?Q?xszioPgLdv02745uSFis5xRTI6CtDGv0l/wBXWKS5+FWTDn+GenSgJFQMd?=
+ =?iso-8859-1?Q?/lia9NWA0xd0DNdmJW7JCULJg52elhlZg/ONGKJYJqK0daXh9vFzL2e5ru?=
+ =?iso-8859-1?Q?HEopsDna6wg8OUM0YQBGUUAnLHxg/+Todm0Ty5SbHbTBpDnrUlFWjejJhi?=
+ =?iso-8859-1?Q?g7VqDvTHaV/XKYXs09bqp5vOXmh6LFHrCoQ/hoXGSuI7bKqNURZ8pGbZgo?=
+ =?iso-8859-1?Q?xGiWgQ6QIXn86wUVQTShrpZGxVxLZLnG47I4wNTl/k0WSR8ElPDLdVgD2q?=
+ =?iso-8859-1?Q?PU+gU0Nksm1wOMrrbIFuFduRFlGw6MhCGwrNFt9eHRw7UHEAFXU+nl3znr?=
+ =?iso-8859-1?Q?V1gaWhKdg35IGKCZTPVO/jdTsRJUPGI2aS4bBErMJPqevc/1DUcZLCS7t3?=
+ =?iso-8859-1?Q?XTMEiSvFsZ+WqH0HLQgOEaeLE1LwP6+SYItjAd8vaihtSohr/vbodHc16f?=
+ =?iso-8859-1?Q?w8TpMHU69/s/w68iLrz9Wic89sMJhtm/KPrFu1W4M8eyZvoqdcSbF6kYX+?=
+ =?iso-8859-1?Q?UphT5HmxwmDffI/GRw6r0UPBE9zpAW1mpek26vgfXqru1SkUmM94mrsoLl?=
+ =?iso-8859-1?Q?TrwDjoe7DqQqNO4aXfz5feIBMTk+6Cs2nAyQqReA2/v2JiWtAXC2rRj4VB?=
+ =?iso-8859-1?Q?BXok6tJlnpSqJzWCeNBoj7dlg7BtKFikOOO5q3N0RBvDs80hRZwsfOP8YL?=
+ =?iso-8859-1?Q?D4RvoNKSipkHBhlx1Gq+zlQg9T2b8h2td7Is4/RTfm/nMfBCgrdJrdn51T?=
+ =?iso-8859-1?Q?l3bjOSUPNZoARWVnvmpC2JbCA7r8CNPIg7KH4g8mu2C1f5I7xiuRHZ2MGH?=
+ =?iso-8859-1?Q?JyBqyxGOHk2+2S4EOkHMjztX1DsuW3I3lWBeg5/RLTt6ULF4nYFc47jmfc?=
+ =?iso-8859-1?Q?SdMLDklQHRjMEyNCfQYIBHGE5S2zgya36Ct7DT17S8o761g0YFEbBu9gIj?=
+ =?iso-8859-1?Q?KTEKlS8KHjwpzbONo4GLlH9/fLFajELCd9NBsvcukUCKGmKF9ephrHKvkm?=
+ =?iso-8859-1?Q?YDHbjh3GOfGCJpqMtjystd2/dg8FYnPv5mdXV4x0UVbGMAzRBkKRCh3j17?=
+ =?iso-8859-1?Q?UqskrTIL47veO9GnKbjHqbMXUrVK0yrTAcikecsflZAPqpk4gXodQmiW3J?=
+ =?iso-8859-1?Q?mt81aP6vm23T7h2stdK2+zFtfM3N4M5pbNDQ1sk6I+i/Hn7lzjOjilpC0F?=
+ =?iso-8859-1?Q?u2gCKY4tiVvZs61Y/lH3hCiGyMhqO663cXoAEmN96xHSYq+C5brWKxZruG?=
+ =?iso-8859-1?Q?1pdGA+Rsj+YXiN/SxbOhWrdoGt8fQzH/K2YQbyQa8/nok2WYrAirIjaos6?=
+ =?iso-8859-1?Q?gLoVCmlmNxRIjr9I1TyDtKvxL7QsRwLuN9uIVzbeywnYjI+/MEztU8KZn8?=
+ =?iso-8859-1?Q?8JvnQ74UV3T1smX4Cghm/kWmveV9DxzaVIS01R+xlmtSKD8Nyqn7gjOxEF?=
+ =?iso-8859-1?Q?H42eCEYsLAynffFkI1ZqA8R7Zz1khwPkJEuLGRw7dBXYju3IrwAVLOhdS/?=
+ =?iso-8859-1?Q?Gl4+FCu9lIaOrht6XjiqZv+ltkSBb1Oqsdb7wKBkqcJRpcRX+uDtx44eiW?=
+ =?iso-8859-1?Q?Zn7kFMaOR3Z4fQFEZ1HegXK3bozlID/fdm2rBBBSraKcHB9Yxg98Ajjcp2?=
+ =?iso-8859-1?Q?dRLzaZ+7UQ=3D=3D?=
 Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: P623/kgj7Rv/dqiqASEXb9bRrNRDwELy1nonFqIl7OfAPEMf+l31ack2ODZAs88r6xXQRSxxJpnsSbtVUxED+3BPZiATyhQJBZJkY11EIt35UxzQiwkY1o6Cqt7S6Yd1QWvOom20gYDFrRe00aCDyidPZ9vGcb5nvuMo0mXtkiRtX4oIC1pAYsD13HXzfAhy/p/zVXw1/ndVE5AeBtr4PKqilu51PvnnwMAM+Z6wUL5i4eT1P/GMQIf0EFIqzs+SFrIgbzol0I4xJm6oY3AO3DneU3ITk4+BYBdxFlR+RWVynKC5cqDoMOlOfhIz7DBHqMXQApH4hXlyEsXwW+knYA==
+X-Exchange-RoutingPolicyChecked: faFlsSjU+QPjGWRzgBjdB8Tbewvh579vl1juVSCh/HOjn5WLaUIPjPSUmXUNoy0vg3AYvIqIsMUvum39AFzP5fcwkg/enj+ilHymvMB1HLPvVCWjAepWWitOQILiPl38BG5IpcdJXGv3PWCfHkeGwKQ8LyQlS+SAdSYXYPbnZTucMAMsQQ4sIRDNKjQWNLUdncKEe/ZNlB+1tpR9G0bM+aSaSxrG8ZPSf3U+CTm1W/lxIxVzviiFcF/92c9KnA3cc+zkpxIxrjOBMj+GGNX7cQjmkOuxxEwmPPwy++wym7hIK/zXikq9IRQv2Cc5o/3B9cdh3uUtoecGIMoEVW/tZw==
 X-OriginatorOrg: aspeedtech.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: SEZPR06MB7362.apcprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 11afbc3d-fb96-4ac2-aadf-08df66e1b87f
-X-MS-Exchange-CrossTenant-originalarrivaltime: 31 Dec 2026 01:59:35.8322 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: a9cee188-ff24-4f18-22b2-08df66e1b7a5
+X-MS-Exchange-CrossTenant-originalarrivaltime: 31 Dec 2026 01:59:34.4108 (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 43d4aa98-e35b-4575-8939-080e90d5a249
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: Y6Mpz/MLi9xQcY4KIbRa+QNqOfcajENqvlVFKc3he1qbHdQnKJXzO17EZG8fApVtavP+GPlXbV7Sf449XH2vKIu8eoRlugXmZQboNLSqOWs=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: KL1PR0601MB5654
-Received-SPF: pass client-ip=2a01:111:f403:c40f::6;
+X-MS-Exchange-CrossTenant-userprincipalname: hbj9Dpq6N9n4jll6w7jy4fYTm2UK8RHSnVdptgRFdYhZ0U+/wecqa1MMHIkFLdIOme65W/WiVrzpOTVEi8i5xVmGJHcuNaMu4UIZgzGgXv4=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYZPR06MB5483
+Received-SPF: pass client-ip=2a01:111:f403:c405::5;
  envelope-from=jamin_lin@aspeedtech.com;
- helo=SEYPR02CU001.outbound.protection.outlook.com
+ helo=TYPPR03CU001.outbound.protection.outlook.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -158,410 +159,710 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Send bulk and interrupt packets to the device and return the result to=0A=
-the host. Each one is a request and an answer, so they reuse the packet=0A=
-tracking and the NAK handling added for control transfers.=0A=
+The device_connect and interface_info messages currently contain zeroed=0A=
+fields, so clients cannot apply device filters or quirks correctly.=0A=
 =0A=
-A bulk request carries a 32 bit length, so the host can ask us to=0A=
-allocate up to 4 GB. Refuse a request that big. Do not answer it with=0A=
-fewer bytes instead: the host counts the bytes it gets back, and it=0A=
-resets the device when some are missing.=0A=
+Read the device and configuration descriptors before announcing the=0A=
+device, and use them to fill these messages. Update interface and=0A=
+endpoint information when the configuration or alternate setting changes.=
 =0A=
-Advertise usb_redir_cap_32bits_bulk_length. We already read and write=0A=
-the high half of the length, but without the capability redirect.c=0A=
-asserts when its own guest asks for a transfer larger than 64KiB.=0A=
+=0A=
+Keep internal descriptor requests separate from host transfers. Retry=0A=
+on NAK and stop on timeout or invalid descriptors. Do not announce the=0A=
+device if reading its descriptors fails.=0A=
+=0A=
+Wait like a USB host. Wait 100 ms between the attach and the reset,=0A=
+and 10 ms between the reset and the first request. Some firmware turns=0A=
+on the pull-up before it sets up endpoint 0.=0A=
 =0A=
 Signed-off-by: Jamin Lin <jamin_lin@aspeedtech.com>=0A=
-Reviewed-by: Marc-Andr=E9 Lureau <marcandre.lureau@redhat.com>=0A=
 Reviewed-by: Junjie Cao <junjie.cao@linux.dev>=0A=
 Tested-by: Junjie Cao <junjie.cao@linux.dev>=0A=
 ---=0A=
- hw/usb/redirect-server.c | 240 ++++++++++++++++++++++++++++++++++++++-=0A=
- hw/usb/trace-events      |   6 +=0A=
- 2 files changed, 245 insertions(+), 1 deletion(-)=0A=
+ hw/usb/redirect-server.c | 496 +++++++++++++++++++++++++++++++++++++++=0A=
+ hw/usb/trace-events      |   7 +=0A=
+ 2 files changed, 503 insertions(+)=0A=
 =0A=
 diff --git a/hw/usb/redirect-server.c b/hw/usb/redirect-server.c=0A=
-index 914697fdea..dce92eb263 100644=0A=
+index 89d88d6457..914697fdea 100644=0A=
 --- a/hw/usb/redirect-server.c=0A=
 +++ b/hw/usb/redirect-server.c=0A=
-@@ -117,6 +117,12 @@ OBJECT_DECLARE_SIMPLE_TYPE(USBRedirServer, USB_REDIR_S=
-ERVER)=0A=
+@@ -87,6 +87,28 @@ OBJECT_DECLARE_SIMPLE_TYPE(USBRedirServer, USB_REDIR_SER=
+VER)=0A=
+ #define USBREDIR_SERVER_DESC_CONFIG_SIZE 9=0A=
+ #define USBREDIR_SERVER_DESC_INTERFACE_SIZE 9=0A=
+ #define USBREDIR_SERVER_DESC_ENDPOINT_SIZE 7=0A=
++#define USBREDIR_SERVER_DESC_DEVICE_SIZE 18=0A=
++=0A=
++/*=0A=
++ * How long we keep asking the device what it is. This covers every=0A=
++ * retry and every wait, so a device that never answers stops here.=0A=
++ */=0A=
++#define USBREDIR_SERVER_DESC_TIMEOUT_MS 10000=0A=
++=0A=
++/* How long to wait before asking again after the device said NAK. */=0A=
++#define USBREDIR_SERVER_DESC_RETRY_MS 10=0A=
++=0A=
++/*=0A=
++ * The USB spec gives the device an attach debounce interval of at least=
+=0A=
++ * 100 ms. We wait this long after the attach. Then we reset the device.=
+=0A=
++ */=0A=
++#define USBREDIR_SERVER_ATTACH_DEBOUNCE_MS 100=0A=
++=0A=
++/*=0A=
++ * The USB spec gives the device a reset recovery time of 10 ms. We wait=
+=0A=
++ * this long after the reset. Then we ask the device for its descriptor.=
+=0A=
++ */=0A=
++#define USBREDIR_SERVER_RESET_RECOVERY_MS 10=0A=
+ =0A=
+ /*=0A=
+  * Ask again this often after an endpoint answered NAK. Most devices=0A=
+@@ -95,8 +117,34 @@ OBJECT_DECLARE_SIMPLE_TYPE(USBRedirServer, USB_REDIR_SE=
+RVER)=0A=
   */=0A=
  #define USBREDIR_SERVER_RETRY_MS 1000=0A=
  =0A=
 +/*=0A=
-+ * The bulk length field is 32 bits, so the host can ask for up to 4 GB.=
-=0A=
-+ * This is the largest transfer accepted.=0A=
++ * The steps to read the descriptors, in order:=0A=
++ *=0A=
++ * IDLE: not started yet.=0A=
++ * ATTACH_DEBOUNCE: the device is attached.=0A=
++ *                  Wait USBREDIR_SERVER_ATTACH_DEBOUNCE_MS, then reset it=
+.=0A=
++ * RESET_RECOVERY: the device is reset. Wait USBREDIR_SERVER_RESET_RECOVER=
+Y_MS.=0A=
++ * GET_DEVICE: ask for the device descriptor.=0A=
++ * GET_CFG_HEAD: ask for the first part of the config descriptor.=0A=
++ *               It gives the full length.=0A=
++ * GET_CFG_FULL: ask for the full config descriptor.=0A=
++ * DONE: all read. Now we can announce the device.=0A=
++ * FAILED: the read failed. Close the connection.=0A=
 + */=0A=
-+#define USBREDIR_SERVER_MAX_BULK (1 * MiB)=0A=
++typedef enum {=0A=
++    USBREDIR_SERVER_DESC_IDLE,=0A=
++    USBREDIR_SERVER_DESC_ATTACH_DEBOUNCE,=0A=
++    USBREDIR_SERVER_DESC_RESET_RECOVERY,=0A=
++    USBREDIR_SERVER_DESC_GET_DEVICE,=0A=
++    USBREDIR_SERVER_DESC_GET_CFG_HEAD,=0A=
++    USBREDIR_SERVER_DESC_GET_CFG_FULL,=0A=
++    USBREDIR_SERVER_DESC_DONE,=0A=
++    USBREDIR_SERVER_DESC_FAILED,=0A=
++} USBRedirServerDescStep;=0A=
 +=0A=
- /*=0A=
-  * The steps to read the descriptors, in order:=0A=
-  *=0A=
-@@ -145,6 +151,8 @@ typedef enum {=0A=
  typedef enum {=0A=
      USBREDIR_SERVER_CTRL,=0A=
-     USBREDIR_SERVER_DESCRIPTOR,=0A=
-+    USBREDIR_SERVER_BULK,=0A=
-+    USBREDIR_SERVER_INTERRUPT,=0A=
++    USBREDIR_SERVER_DESCRIPTOR,=0A=
  } USBRedirServerPktType;=0A=
  =0A=
  /* Which message answers the host when a control transfer ends. */=0A=
-@@ -168,7 +176,9 @@ typedef struct USBRedirServerPkt {=0A=
-     USBPacket pkt;=0A=
+@@ -181,6 +229,22 @@ struct USBRedirServer {=0A=
+     bool host_connected;=0A=
+     bool device_announced;=0A=
  =0A=
-     /* Kept for the usbredir response. */=0A=
-+    struct usb_redir_interrupt_packet_header intr_hdr;=0A=
-     struct usb_redir_control_packet_header ctrl_hdr;=0A=
-+    struct usb_redir_bulk_packet_header bulk_hdr;=0A=
- =0A=
-     /*=0A=
-      * The IOV points here. IN data lands in it, OUT data is copied in.=0A=
-@@ -1105,6 +1115,67 @@ static void usbredir_server_ctrl_complete(USBRedirSe=
-rver *s,=0A=
-     }=0A=
++    uint8_t device_desc[USBREDIR_SERVER_DESC_DEVICE_SIZE];=0A=
++    uint8_t config_desc[USBREDIR_SERVER_DESC_CONFIG_SIZE];=0A=
++    uint8_t internal_config;=0A=
++=0A=
++    /*=0A=
++     * Our own request on endpoint 0. It never goes on inflight or=0A=
++     * waiting, so a cancel from the host cannot reach it.=0A=
++     */=0A=
++    USBRedirServerDescStep desc_step;=0A=
++    USBRedirServerPkt *desc_pkt;=0A=
++    QEMUTimer *desc_timeout;=0A=
++    QEMUTimer *desc_wait;=0A=
++    bool desc_retrying;=0A=
++    bool desc_answered;=0A=
++    QEMUBH *desc_bh;=0A=
++=0A=
+     /* Every request the host is still waiting for an answer to. */=0A=
+     QTAILQ_HEAD(, USBRedirServerPkt) inflight;=0A=
+     uint64_t next_id;=0A=
+@@ -533,14 +597,333 @@ static void usbredir_server_send_ep_iface_info(USBRe=
+dirServer *s,=0A=
+     usbredirparser_do_write(s->parser);=0A=
  }=0A=
  =0A=
-+static void usbredir_server_bulk_reply(USBRedirServer *s, uint64_t id,=0A=
-+    const struct usb_redir_bulk_packet_header *hdr, uint8_t status,=0A=
-+    uint8_t *data, int actual)=0A=
++/*=0A=
++ * Reading the descriptor=0A=
++ *=0A=
++ * The host cannot tell us what the device is, so we ask the device=0A=
++ * ourselves before we announce it.=0A=
++ */=0A=
++=0A=
++static const char *usbredir_server_desc_step_name(USBRedirServerDescStep s=
+tep)=0A=
 +{=0A=
-+    struct usb_redir_bulk_packet_header resp =3D *hdr;=0A=
-+    bool is_in =3D !!(hdr->endpoint & USB_DIR_IN);=0A=
-+    int data_len =3D is_in ? actual : 0;=0A=
++    static const char *const name[] =3D {=0A=
++        [USBREDIR_SERVER_DESC_IDLE] =3D "idle",=0A=
++        [USBREDIR_SERVER_DESC_ATTACH_DEBOUNCE] =3D "attach-debounce",=0A=
++        [USBREDIR_SERVER_DESC_RESET_RECOVERY] =3D "reset-recovery",=0A=
++        [USBREDIR_SERVER_DESC_GET_DEVICE] =3D "get-device",=0A=
++        [USBREDIR_SERVER_DESC_GET_CFG_HEAD] =3D "get-cfg-head",=0A=
++        [USBREDIR_SERVER_DESC_GET_CFG_FULL] =3D "get-cfg-full",=0A=
++        [USBREDIR_SERVER_DESC_DONE] =3D "done",=0A=
++        [USBREDIR_SERVER_DESC_FAILED] =3D "failed",=0A=
++    };=0A=
 +=0A=
-+    resp.status =3D status;=0A=
-+    /* Both directions report how much the device moved. */=0A=
-+    resp.length =3D actual;=0A=
-+    resp.length_high =3D actual >> 16;=0A=
++    assert(step < ARRAY_SIZE(name) && name[step]);=0A=
++    return name[step];=0A=
++}=0A=
 +=0A=
-+    usbredirparser_send_bulk_packet(s->parser, id, &resp,=0A=
-+                                    data_len > 0 ? data : NULL, data_len);=
++static void usbredir_server_cancel_descriptor(USBRedirServer *s)=0A=
++{=0A=
++    USBRedirServerPkt *rp =3D s->desc_pkt;=0A=
++=0A=
++    qemu_bh_cancel(s->desc_bh);=0A=
++    timer_del(s->desc_wait);=0A=
++    timer_del(s->desc_timeout);=0A=
++    s->desc_pkt =3D NULL;=0A=
++    s->desc_retrying =3D false;=0A=
++    s->desc_answered =3D false;=0A=
++    if (rp) {=0A=
++        usbredir_server_pkt_free(s, rp);=0A=
++    }=0A=
++}=0A=
++=0A=
+ static void usbredir_server_clear_descriptor(USBRedirServer *s)=0A=
+ {=0A=
++    usbredir_server_cancel_descriptor(s);=0A=
++    s->desc_step =3D USBREDIR_SERVER_DESC_IDLE;=0A=
++    s->internal_config =3D 0;=0A=
+     s->host_config =3D 0;=0A=
++    memset(s->device_desc, 0, sizeof(s->device_desc));=0A=
++    memset(s->config_desc, 0, sizeof(s->config_desc));=0A=
+     memset(s->alt_setting, 0, sizeof(s->alt_setting));=0A=
+     usbredir_server_clear_ep_table(s);=0A=
+     g_hash_table_remove_all(s->config_table);=0A=
+ }=0A=
+ =0A=
++static void usbredir_server_descriptor_failed(USBRedirServer *s,=0A=
++                                              const char *reason)=0A=
++{=0A=
++    error_report(TYPE_USB_REDIR_SERVER ": could not read the descriptor "=
 =0A=
-+    usbredirparser_do_write(s->parser);=0A=
++                 "at step %s: %s",=0A=
++                 usbredir_server_desc_step_name(s->desc_step), reason);=0A=
++    usbredir_server_clear_descriptor(s);=0A=
++    s->desc_step =3D USBREDIR_SERVER_DESC_FAILED;=0A=
++    qemu_bh_schedule(s->announce_bh);=0A=
 +}=0A=
 +=0A=
-+static void usbredir_server_bulk_complete(USBRedirServer *s,=0A=
-+                                          USBRedirServerPkt *rp)=0A=
++static void usbredir_server_descriptor_timeout(void *opaque)=0A=
 +{=0A=
-+    uint8_t status =3D usbredir_server_status(rp->pkt.status);=0A=
-+    int actual =3D rp->pkt.actual_length;=0A=
++    USBRedirServer *s =3D opaque;=0A=
 +=0A=
-+    trace_usbredir_server_bulk_complete(rp->redir_id, rp->bulk_hdr.endpoin=
-t,=0A=
-+                                        status, actual);=0A=
-+    usbredir_server_bulk_reply(s, rp->redir_id, &rp->bulk_hdr, status,=0A=
-+                               rp->data, actual);=0A=
++    usbredir_server_descriptor_failed(s, "the device took too long");=0A=
 +}=0A=
 +=0A=
-+static void usbredir_server_interrupt_reply(USBRedirServer *s, uint64_t id=
-,=0A=
-+    const struct usb_redir_interrupt_packet_header *hdr, uint8_t status,=
++static void usbredir_server_descriptor_timer(void *opaque)=0A=
++{=0A=
++    USBRedirServer *s =3D opaque;=0A=
++=0A=
++    qemu_bh_schedule(s->desc_bh);=0A=
++}=0A=
++=0A=
++static void usbredir_server_submit_descriptor(USBRedirServer *s)=0A=
++{=0A=
++    const char *step =3D usbredir_server_desc_step_name(s->desc_step);=0A=
++    USBRedirServerPkt *rp =3D s->desc_pkt;=0A=
++=0A=
++    s->desc_retrying =3D false;=0A=
++    timer_del(s->desc_wait);=0A=
++=0A=
++    /* The same packet goes out again after a NAK, so empty it first. */=
 =0A=
-+    uint8_t *data, int actual)=0A=
-+{=0A=
-+    struct usb_redir_interrupt_packet_header resp =3D *hdr;=0A=
-+    bool is_in =3D !!(hdr->endpoint & USB_DIR_IN);=0A=
-+    int data_len =3D is_in ? actual : 0;=0A=
++    rp->pkt.actual_length =3D 0;=0A=
++    memset(rp->data, 0, rp->pkt.iov.size);=0A=
 +=0A=
-+    resp.status =3D status;=0A=
-+    /* Both directions report how much the device moved. */=0A=
-+    resp.length =3D actual;=0A=
++    trace_usbredir_server_submit_descriptor(step);=0A=
++    usb_handle_packet(usbredir_server_device(s), &rp->pkt);=0A=
 +=0A=
-+    usbredirparser_send_interrupt_packet(s->parser, id, &resp,=0A=
-+                                         data_len > 0 ? data : NULL,=0A=
-+                                         data_len);=0A=
-+    usbredirparser_do_write(s->parser);=0A=
++    switch (rp->pkt.status) {=0A=
++    case USB_RET_ASYNC:=0A=
++        /*=0A=
++         * The device keeps the packet and its buffer. It answers=0A=
++         * later, and the core calls usbredir_server_packet_complete().=0A=
++         */=0A=
++        break;=0A=
++    case USB_RET_NAK:=0A=
++        s->desc_retrying =3D true;=0A=
++        timer_mod(s->desc_wait, qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) +=0A=
++                  (int64_t)USBREDIR_SERVER_DESC_RETRY_MS * SCALE_MS);=0A=
++        break;=0A=
++    default:=0A=
++        /*=0A=
++         * The transfer ended. SUCCESS has the data, STALL and the=0A=
++         * other errors do not. The bottom half looks at the status=0A=
++         * and decides which.=0A=
++         */=0A=
++        s->desc_answered =3D true;=0A=
++        qemu_bh_schedule(s->desc_bh);=0A=
++        break;=0A=
++    }=0A=
 +}=0A=
 +=0A=
-+static void usbredir_server_interrupt_complete(USBRedirServer *s,=0A=
-+                                               USBRedirServerPkt *rp)=0A=
-+{=0A=
-+    uint8_t status =3D usbredir_server_status(rp->pkt.status);=0A=
-+    int actual =3D rp->pkt.actual_length;=0A=
-+=0A=
-+    trace_usbredir_server_interrupt_complete(rp->redir_id,=0A=
-+                                             rp->intr_hdr.endpoint,=0A=
-+                                             status, actual);=0A=
-+    usbredir_server_interrupt_reply(s, rp->redir_id, &rp->intr_hdr, status=
++static void usbredir_server_ask_descriptor(USBRedirServer *s, uint8_t type=
 ,=0A=
-+                                    rp->data, actual);=0A=
++                                           uint16_t length)=0A=
++{=0A=
++    struct usb_redir_control_packet_header hdr =3D {=0A=
++        .endpoint =3D 0,=0A=
++        .request =3D USB_REQ_GET_DESCRIPTOR,=0A=
++        /* Device to host. The zeros mean standard, to the device. */=0A=
++        .requesttype =3D USB_DIR_IN,=0A=
++        .status =3D 0,=0A=
++        .value =3D type << 8,=0A=
++        .index =3D 0,=0A=
++        .length =3D length,=0A=
++    };=0A=
++    USBRedirServerPkt *rp;=0A=
++=0A=
++    assert(!s->desc_pkt);=0A=
++    trace_usbredir_server_ask_descriptor(type, length);=0A=
++=0A=
++    rp =3D usbredir_server_pkt_alloc(length, 0);=0A=
++    rp->type =3D USBREDIR_SERVER_DESCRIPTOR;=0A=
++    usbredir_server_prepare_control(s, rp, &hdr);=0A=
++    s->desc_pkt =3D rp;=0A=
++    usbredir_server_submit_descriptor(s);=0A=
++}=0A=
++=0A=
++static bool usbredir_server_accept_descriptor(USBRedirServer *s,=0A=
++                                              const uint8_t *data,=0A=
++                                              int actual_length)=0A=
++{=0A=
++    const char *step =3D usbredir_server_desc_step_name(s->desc_step);=0A=
++    const USBDescriptor *desc =3D (const USBDescriptor *)data;=0A=
++    const USBDescriptor *head;=0A=
++    uint16_t total;=0A=
++=0A=
++    switch (s->desc_step) {=0A=
++    case USBREDIR_SERVER_DESC_GET_DEVICE:=0A=
++        if (actual_length !=3D USBREDIR_SERVER_DESC_DEVICE_SIZE ||=0A=
++            desc->bLength !=3D USBREDIR_SERVER_DESC_DEVICE_SIZE ||=0A=
++            desc->bDescriptorType !=3D USB_DT_DEVICE) {=0A=
++            trace_usbredir_server_accept_descriptor(step,=0A=
++                                                    "not a device descript=
+or");=0A=
++            return false;=0A=
++        }=0A=
++        if (desc->u.device.bNumConfigurations =3D=3D 0) {=0A=
++            trace_usbredir_server_accept_descriptor(step,=0A=
++                                                    "no configuration");=
+=0A=
++            return false;=0A=
++        }=0A=
++        memcpy(s->device_desc, data, actual_length);=0A=
++        s->desc_step =3D USBREDIR_SERVER_DESC_GET_CFG_HEAD;=0A=
++        break;=0A=
++    case USBREDIR_SERVER_DESC_GET_CFG_HEAD:=0A=
++        if (actual_length !=3D USBREDIR_SERVER_DESC_CONFIG_SIZE ||=0A=
++            desc->bLength !=3D USBREDIR_SERVER_DESC_CONFIG_SIZE ||=0A=
++            desc->bDescriptorType !=3D USB_DT_CONFIG) {=0A=
++            trace_usbredir_server_accept_descriptor(step,=0A=
++                "not a configuration descriptor");=0A=
++            return false;=0A=
++        }=0A=
++        if (desc->u.config.bConfigurationValue =3D=3D 0) {=0A=
++            trace_usbredir_server_accept_descriptor(step,=0A=
++                                                    "configuration value 0=
+");=0A=
++            return false;=0A=
++        }=0A=
++        total =3D desc->u.config.wTotalLength_hi << 8 |=0A=
++                desc->u.config.wTotalLength_lo;=0A=
++        if (total < USBREDIR_SERVER_DESC_CONFIG_SIZE ||=0A=
++            total > USB_DESC_MAX_LEN) {=0A=
++            trace_usbredir_server_desc_too_long(total);=0A=
++            return false;=0A=
++        }=0A=
++        memcpy(s->config_desc, data, sizeof(s->config_desc));=0A=
++        s->desc_step =3D USBREDIR_SERVER_DESC_GET_CFG_FULL;=0A=
++        break;=0A=
++    case USBREDIR_SERVER_DESC_GET_CFG_FULL:=0A=
++        head =3D (const USBDescriptor *)s->config_desc;=0A=
++        total =3D head->u.config.wTotalLength_hi << 8 |=0A=
++                head->u.config.wTotalLength_lo;=0A=
++        if (actual_length !=3D total) {=0A=
++            trace_usbredir_server_accept_descriptor(step,=0A=
++                                                    "wrong length");=0A=
++            return false;=0A=
++        }=0A=
++        if (memcmp(data, s->config_desc, sizeof(s->config_desc))) {=0A=
++            trace_usbredir_server_accept_descriptor(step,=0A=
++                                                    "the head changed");=
+=0A=
++            return false;=0A=
++        }=0A=
++        if (!usbredir_server_save_config(s, data, actual_length)) {=0A=
++            trace_usbredir_server_accept_descriptor(step,=0A=
++                "the configuration does not hold together");=0A=
++            return false;=0A=
++        }=0A=
++        s->internal_config =3D desc->u.config.bConfigurationValue;=0A=
++        s->desc_step =3D USBREDIR_SERVER_DESC_DONE;=0A=
++        break;=0A=
++    default:=0A=
++        g_assert_not_reached();=0A=
++    }=0A=
++=0A=
++    return true;=0A=
++}=0A=
++=0A=
++static void usbredir_server_descriptor_answer(USBRedirServer *s,=0A=
++                                              USBRedirServerPkt *rp)=0A=
++{=0A=
++    const char *step =3D usbredir_server_desc_step_name(s->desc_step);=0A=
++=0A=
++    trace_usbredir_server_descriptor_answer(step, rp->pkt.status,=0A=
++                                            rp->pkt.actual_length);=0A=
++=0A=
++    if (rp->pkt.status !=3D USB_RET_SUCCESS) {=0A=
++        usbredir_server_descriptor_failed(s, "the transfer failed");=0A=
++        return;=0A=
++    }=0A=
++=0A=
++    if (!usbredir_server_accept_descriptor(s, rp->data,=0A=
++                                           rp->pkt.actual_length)) {=0A=
++        usbredir_server_descriptor_failed(s,=0A=
++            "the answer is not what we asked for");=0A=
++        return;=0A=
++    }=0A=
++=0A=
++    /*=0A=
++     * usbredir_server_accept_descriptor() set the next step. DONE=0A=
++     * means the read is finished.=0A=
++     */=0A=
++    if (s->desc_step =3D=3D USBREDIR_SERVER_DESC_DONE) {=0A=
++        timer_del(s->desc_timeout);=0A=
++        qemu_bh_schedule(s->announce_bh);=0A=
++        return;=0A=
++    }=0A=
++=0A=
++    qemu_bh_schedule(s->desc_bh);=0A=
++}=0A=
++=0A=
++static void usbredir_server_descriptor_bh(void *opaque)=0A=
++{=0A=
++    USBRedirServer *s =3D opaque;=0A=
++    USBDevice *device =3D usbredir_server_device(s);=0A=
++    USBRedirServerPkt *rp =3D s->desc_pkt;=0A=
++=0A=
++    if (!s->host_connected || !s->parser || !device || !device->attached) =
+{=0A=
++        return;=0A=
++    }=0A=
++=0A=
++    switch (s->desc_step) {=0A=
++    case USBREDIR_SERVER_DESC_ATTACH_DEBOUNCE:=0A=
++        /*=0A=
++         * After attach the device is in ATTACHED state, and=0A=
++         * usb_handle_packet() only takes a packet in DEFAULT state.=0A=
++         * A reset moves it there.=0A=
++         */=0A=
++        usb_device_reset(device);=0A=
++        s->desc_step =3D USBREDIR_SERVER_DESC_RESET_RECOVERY;=0A=
++        timer_mod(s->desc_wait, qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) +=0A=
++                  (int64_t)USBREDIR_SERVER_RESET_RECOVERY_MS * SCALE_MS);=
+=0A=
++        return;=0A=
++    case USBREDIR_SERVER_DESC_RESET_RECOVERY:=0A=
++        s->desc_step =3D USBREDIR_SERVER_DESC_GET_DEVICE;=0A=
++        qemu_bh_schedule(s->desc_bh);=0A=
++        return;=0A=
++    case USBREDIR_SERVER_DESC_GET_DEVICE:=0A=
++        if (!rp) {=0A=
++            usbredir_server_ask_descriptor(s, USB_DT_DEVICE,=0A=
++                                           USBREDIR_SERVER_DESC_DEVICE_SIZ=
+E);=0A=
++            return;=0A=
++        }=0A=
++        break;=0A=
++    case USBREDIR_SERVER_DESC_GET_CFG_HEAD:=0A=
++        if (!rp) {=0A=
++            usbredir_server_ask_descriptor(s, USB_DT_CONFIG,=0A=
++                                           USBREDIR_SERVER_DESC_CONFIG_SIZ=
+E);=0A=
++            return;=0A=
++        }=0A=
++        break;=0A=
++    case USBREDIR_SERVER_DESC_GET_CFG_FULL:=0A=
++        if (!rp) {=0A=
++            usbredir_server_ask_descriptor(s, USB_DT_CONFIG,=0A=
++                                           lduw_le_p(s->config_desc + 2));=
+=0A=
++            return;=0A=
++        }=0A=
++        break;=0A=
++    default:=0A=
++        /* IDLE, DONE and FAILED have nothing to send. */=0A=
++        return;=0A=
++    }=0A=
++=0A=
++    /* rp is the request we gave the device. */=0A=
++    if (s->desc_answered) {=0A=
++        /*=0A=
++         * Set s->desc_pkt to NULL first. On failure,=0A=
++         * usbredir_server_descriptor_answer() ends up in=0A=
++         * usbredir_server_cancel_descriptor(), which frees s->desc_pkt.=
+=0A=
++         * With NULL there, only the line below frees the packet.=0A=
++         */=0A=
++        s->desc_pkt =3D NULL;=0A=
++        s->desc_answered =3D false;=0A=
++        usbredir_server_descriptor_answer(s, rp);=0A=
++        usbredir_server_pkt_free(s, rp);=0A=
++        return;=0A=
++    }=0A=
++=0A=
++    if (s->desc_retrying) {=0A=
++        usbredir_server_submit_descriptor(s);=0A=
++        return;=0A=
++    }=0A=
++=0A=
++    /* The device is still holding the request. */=0A=
 +}=0A=
 +=0A=
  /*=0A=
-  * USB port ops=0A=
+  * Announcing the device=0A=
   */=0A=
-@@ -1196,6 +1267,12 @@ static void usbredir_server_packet_complete(USBPort =
-*port, USBPacket *p)=0A=
-     case USBREDIR_SERVER_CTRL:=0A=
-         usbredir_server_ctrl_complete(s, rp);=0A=
-         break;=0A=
-+    case USBREDIR_SERVER_BULK:=0A=
-+        usbredir_server_bulk_complete(s, rp);=0A=
-+        break;=0A=
-+    case USBREDIR_SERVER_INTERRUPT:=0A=
-+        usbredir_server_interrupt_complete(s, rp);=0A=
-+        break;=0A=
-     default:=0A=
-         g_assert_not_reached();=0A=
+@@ -557,6 +940,22 @@ static uint8_t usbredir_server_speed(USBDevice *device=
+)=0A=
      }=0A=
-@@ -1601,6 +1678,121 @@ static void usbredir_server_get_alt_setting(void *p=
-riv, uint64_t id,=0A=
-                                USBREDIR_SERVER_REPLY_ALT);=0A=
  }=0A=
  =0A=
-+static void usbredir_server_bulk_packet(void *priv, uint64_t id,=0A=
-+    struct usb_redir_bulk_packet_header *hdr,=0A=
-+    uint8_t *data, int data_len)=0A=
++static void usbredir_server_describe_device(USBRedirServer *s,=0A=
++    struct usb_redir_device_connect_header *conn)=0A=
 +{=0A=
-+    USBRedirServer *s =3D priv;=0A=
-+    int idx =3D usbredir_server_ep_index(hdr->endpoint);=0A=
-+    USBDevice *device =3D usbredir_server_device(s);=0A=
-+    bool is_in =3D !!(hdr->endpoint & USB_DIR_IN);=0A=
-+    int pid =3D is_in ? USB_TOKEN_IN : USB_TOKEN_OUT;=0A=
-+    int ep_nr =3D hdr->endpoint & 0x0f;=0A=
-+    USBRedirServerPkt *rp;=0A=
-+    USBEndpoint *ep;=0A=
-+    uint8_t status;=0A=
-+    uint32_t len;=0A=
-+=0A=
-+    /* The host still waits for an answer, even to a request we refuse. */=
++    const USBDescriptor *desc =3D (const USBDescriptor *)s->device_desc;=
 =0A=
-+    status =3D usbredir_server_ep_status(s, hdr->endpoint,=0A=
-+                                       USB_ENDPOINT_XFER_BULK);=0A=
-+    if (status !=3D usb_redir_success) {=0A=
-+        trace_usbredir_server_refused(id, hdr->endpoint, status,=0A=
-+                                      USB_ENDPOINT_XFER_BULK,=0A=
-+                                      s->ep[idx].type);=0A=
-+        usbredir_server_bulk_reply(s, id, hdr, status, NULL, 0);=0A=
-+        usbredirparser_free_packet_data(s->parser, data);=0A=
-+        return;=0A=
-+    }=0A=
 +=0A=
-+    /* IN: what the host asked for. OUT: what the host sent. */=0A=
-+    len =3D is_in ? (((uint32_t)hdr->length_high << 16) | hdr->length)=0A=
-+                : (uint32_t)data_len;=0A=
-+=0A=
-+    /*=0A=
-+     * Too big. Tell the host the transfer failed.=0A=
-+     * Do not send back less data instead. The host would see the=0A=
-+     * missing bytes as an error and reset the device.=0A=
-+     */=0A=
-+    if (len > USBREDIR_SERVER_MAX_BULK) {=0A=
-+        trace_usbredir_server_bulk_too_big(id, hdr->endpoint, len);=0A=
-+        usbredir_server_bulk_reply(s, id, hdr, usb_redir_inval, NULL, 0);=
-=0A=
-+        usbredirparser_free_packet_data(s->parser, data);=0A=
-+        return;=0A=
-+    }=0A=
-+=0A=
-+    ep =3D usb_ep_get(device, pid, ep_nr);=0A=
-+    rp =3D usbredir_server_pkt_alloc(len, idx);=0A=
-+    rp->redir_id =3D id;=0A=
-+    rp->type =3D USBREDIR_SERVER_BULK;=0A=
-+    rp->bulk_hdr =3D *hdr;=0A=
-+=0A=
-+    usb_packet_setup(&rp->pkt, pid, ep, 0, s->next_id++, false, false);=0A=
-+=0A=
-+    /* OUT data comes from the host. IN data is written by the device. */=
-=0A=
-+    if (!is_in && len > 0) {=0A=
-+        memcpy(rp->data, data, len);=0A=
-+    }=0A=
-+    usb_packet_addbuf(&rp->pkt, rp->data, len);=0A=
-+=0A=
-+    trace_usbredir_server_bulk(id, hdr->endpoint, len);=0A=
-+    usbredirparser_free_packet_data(s->parser, data);=0A=
-+    usbredir_server_submit(s, rp);=0A=
++    conn->device_class =3D desc->u.device.bDeviceClass;=0A=
++    conn->device_subclass =3D desc->u.device.bDeviceSubClass;=0A=
++    conn->device_protocol =3D desc->u.device.bDeviceProtocol;=0A=
++    conn->vendor_id =3D desc->u.device.idVendor_hi << 8 |=0A=
++                      desc->u.device.idVendor_lo;=0A=
++    conn->product_id =3D desc->u.device.idProduct_hi << 8 |=0A=
++                       desc->u.device.idProduct_lo;=0A=
++    conn->device_version_bcd =3D desc->u.device.bcdDevice_hi << 8 |=0A=
++                               desc->u.device.bcdDevice_lo;=0A=
 +}=0A=
 +=0A=
-+/*=0A=
-+ * The host sends an interrupt_packet. It is a request: interrupt OUT=0A=
-+ * data to write, or a single IN request to answer.=0A=
-+ */=0A=
-+static void usbredir_server_interrupt_packet(void *priv, uint64_t id,=0A=
-+    struct usb_redir_interrupt_packet_header *hdr,=0A=
-+    uint8_t *data, int data_len)=0A=
-+{=0A=
-+    USBRedirServer *s =3D priv;=0A=
-+    int idx =3D usbredir_server_ep_index(hdr->endpoint);=0A=
-+    USBDevice *device =3D usbredir_server_device(s);=0A=
-+    bool is_in =3D !!(hdr->endpoint & USB_DIR_IN);=0A=
-+    int pid =3D is_in ? USB_TOKEN_IN : USB_TOKEN_OUT;=0A=
-+    int ep_nr =3D hdr->endpoint & 0x0f;=0A=
-+    USBRedirServerPkt *rp;=0A=
-+    USBEndpoint *ep;=0A=
-+    uint8_t status;=0A=
-+    int len;=0A=
-+=0A=
-+    /* The host still waits for an answer, even to a request we refuse. */=
-=0A=
-+    status =3D usbredir_server_ep_status(s, hdr->endpoint,=0A=
-+                                       USB_ENDPOINT_XFER_INT);=0A=
-+    if (status !=3D usb_redir_success) {=0A=
-+        trace_usbredir_server_refused(id, hdr->endpoint, status,=0A=
-+                                      USB_ENDPOINT_XFER_INT,=0A=
-+                                      s->ep[idx].type);=0A=
-+        usbredir_server_interrupt_reply(s, id, hdr, status, NULL, 0);=0A=
-+        usbredirparser_free_packet_data(s->parser, data);=0A=
-+        return;=0A=
-+    }=0A=
-+=0A=
-+    /* IN: what the host asked for. OUT: what the host sent. */=0A=
-+    len =3D is_in ? hdr->length : data_len;=0A=
-+=0A=
-+    ep =3D usb_ep_get(device, pid, ep_nr);=0A=
-+    rp =3D usbredir_server_pkt_alloc(len, idx);=0A=
-+    rp->redir_id =3D id;=0A=
-+    rp->type =3D USBREDIR_SERVER_INTERRUPT;=0A=
-+    rp->intr_hdr =3D *hdr;=0A=
-+=0A=
-+    usb_packet_setup(&rp->pkt, pid, ep, 0, s->next_id++, false, false);=0A=
-+=0A=
-+    /* OUT data comes from the host. IN data is written by the device. */=
-=0A=
-+    if (!is_in && len > 0) {=0A=
-+        memcpy(rp->data, data, len);=0A=
-+    }=0A=
-+    usb_packet_addbuf(&rp->pkt, rp->data, len);=0A=
-+=0A=
-+    trace_usbredir_server_interrupt(id, hdr->endpoint, len);=0A=
-+    usbredirparser_free_packet_data(s->parser, data);=0A=
-+    usbredir_server_submit(s, rp);=0A=
-+}=0A=
-+=0A=
- static void usbredir_server_filter_reject(void *priv)=0A=
+ static void usbredir_server_announce_bh(void *opaque)=0A=
  {=0A=
-     trace_usbredir_server_filter_reject();=0A=
-@@ -1624,6 +1816,24 @@ static void usbredir_server_interface_info(void *pri=
-v,=0A=
-     /* The host should not send this to a device. Nothing to do. */=0A=
- }=0A=
- =0A=
-+static void usbredir_server_alloc_bulk_streams(void *priv, uint64_t id,=0A=
-+    struct usb_redir_alloc_bulk_streams_header *hdr)=0A=
-+{=0A=
-+    /* We do not advertise bulk streams. Nothing to do. */=0A=
-+}=0A=
-+=0A=
-+static void usbredir_server_start_bulk_receiving(void *priv, uint64_t id,=
+     USBRedirServer *s =3D opaque;=0A=
+@@ -567,9 +966,42 @@ static void usbredir_server_announce_bh(void *opaque)=
 =0A=
-+    struct usb_redir_start_bulk_receiving_header *hdr)=0A=
-+{=0A=
-+    /* We do not advertise this. Nothing to do. */=0A=
-+}=0A=
-+=0A=
-+static void usbredir_server_stop_bulk_receiving(void *priv, uint64_t id,=
-=0A=
-+    struct usb_redir_stop_bulk_receiving_header *hdr)=0A=
-+{=0A=
-+    /* We do not advertise this. Nothing to do. */=0A=
-+}=0A=
-+=0A=
- static void usbredir_server_cancel_data_packet(void *priv, uint64_t id)=0A=
- {=0A=
-     USBRedirServer *s =3D priv;=0A=
-@@ -1664,7 +1874,9 @@ static void usbredir_server_cancel_data_packet(void *=
-priv, uint64_t id)=0A=
- static void usbredir_server_send_cancelled(USBRedirServer *s,=0A=
-                                            USBRedirServerPkt *rp)=0A=
- {=0A=
-+    struct usb_redir_interrupt_packet_header intr;=0A=
-     struct usb_redir_control_packet_header ctrl;=0A=
-+    struct usb_redir_bulk_packet_header bulk;=0A=
- =0A=
-     switch (rp->type) {=0A=
-     case USBREDIR_SERVER_CTRL:=0A=
-@@ -1674,6 +1886,21 @@ static void usbredir_server_send_cancelled(USBRedirS=
-erver *s,=0A=
-         usbredirparser_send_control_packet(s->parser, rp->redir_id,=0A=
-                                            &ctrl, NULL, 0);=0A=
-         break;=0A=
-+    case USBREDIR_SERVER_BULK:=0A=
-+        bulk =3D rp->bulk_hdr;=0A=
-+        bulk.status =3D usb_redir_cancelled;=0A=
-+        bulk.length_high =3D 0;=0A=
-+        bulk.length =3D 0;=0A=
-+        usbredirparser_send_bulk_packet(s->parser, rp->redir_id,=0A=
-+                                        &bulk, NULL, 0);=0A=
-+        break;=0A=
-+    case USBREDIR_SERVER_INTERRUPT:=0A=
-+        intr =3D rp->intr_hdr;=0A=
-+        intr.status =3D usb_redir_cancelled;=0A=
-+        intr.length =3D 0;=0A=
-+        usbredirparser_send_interrupt_packet(s->parser, rp->redir_id,=0A=
-+                                             &intr, NULL, 0);=0A=
-+        break;=0A=
-     default:=0A=
+         !device || !device->attached) {=0A=
          return;=0A=
      }=0A=
-@@ -1726,6 +1953,8 @@ static void usbredir_server_create_parser(USBRedirSer=
-ver *s)=0A=
-     s->parser->hello_func =3D usbredir_server_hello;=0A=
-     s->parser->reset_func =3D usbredir_server_reset;=0A=
-     s->parser->control_packet_func =3D usbredir_server_control_packet;=0A=
-+    s->parser->bulk_packet_func =3D usbredir_server_bulk_packet;=0A=
-+    s->parser->interrupt_packet_func =3D usbredir_server_interrupt_packet;=
++=0A=
++    if (s->desc_step =3D=3D USBREDIR_SERVER_DESC_IDLE) {=0A=
++        s->desc_step =3D USBREDIR_SERVER_DESC_ATTACH_DEBOUNCE;=0A=
++        timer_mod(s->desc_timeout, qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) +=
 =0A=
-     s->parser->set_configuration_func =3D usbredir_server_set_configuratio=
-n;=0A=
- =0A=
-     /* The parser calls these directly, so they must not be NULL. */=0A=
-@@ -1737,12 +1966,21 @@ static void usbredir_server_create_parser(USBRedirS=
-erver *s)=0A=
-     s->parser->device_disconnect_ack_func =3D=0A=
-         usbredir_server_device_disconnect_ack;=0A=
-     s->parser->interface_info_func =3D usbredir_server_interface_info;=0A=
-+    s->parser->alloc_bulk_streams_func =3D usbredir_server_alloc_bulk_stre=
-ams;=0A=
-     s->parser->cancel_data_packet_func =3D usbredir_server_cancel_data_pac=
-ket;=0A=
-+    s->parser->start_bulk_receiving_func =3D=0A=
-+        usbredir_server_start_bulk_receiving;=0A=
-+    s->parser->stop_bulk_receiving_func =3D=0A=
-+        usbredir_server_stop_bulk_receiving;=0A=
- =0A=
--    /* Capabilities: 64-bit IDs, connect_device_version, ep_info sizes */=
++                  (int64_t)USBREDIR_SERVER_DESC_TIMEOUT_MS * SCALE_MS);=0A=
++        timer_mod(s->desc_wait, qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) +=0A=
++                  (int64_t)USBREDIR_SERVER_ATTACH_DEBOUNCE_MS * SCALE_MS);=
 =0A=
++        return;=0A=
++    }=0A=
++=0A=
 +    /*=0A=
-+     * Capabilities: 64-bit IDs, connect_device_version, ep_info sizes=0A=
-+     * and 32-bit bulk lengths.=0A=
++     * We could not read the descriptor. The host waits for=0A=
++     * device_connect, so close the connection to tell it.=0A=
 +     */=0A=
-     usbredirparser_caps_set_cap(caps, usb_redir_cap_connect_device_version=
-);=0A=
-     usbredirparser_caps_set_cap(caps, usb_redir_cap_ep_info_max_packet_siz=
-e);=0A=
-     usbredirparser_caps_set_cap(caps, usb_redir_cap_64bits_ids);=0A=
-+    usbredirparser_caps_set_cap(caps, usb_redir_cap_32bits_bulk_length);=
++    if (s->desc_step =3D=3D USBREDIR_SERVER_DESC_FAILED) {=0A=
++        trace_usbredir_server_announce_failed();=0A=
++        qemu_chr_fe_disconnect(&s->cs);=0A=
++        return;=0A=
++    }=0A=
++=0A=
++    if (s->desc_step !=3D USBREDIR_SERVER_DESC_DONE) {=0A=
++        return;=0A=
++    }=0A=
++=0A=
+     s->device_announced =3D true;=0A=
+     conn.speed =3D usbredir_server_speed(device);=0A=
++    usbredir_server_describe_device(s, &conn);=0A=
+ =0A=
++    /*=0A=
++     * Send this first. The host looks the device over when=0A=
++     * device_connect arrives, and this is what it looks at.=0A=
++     */=0A=
++    usbredir_server_send_ep_iface_info(s, s->internal_config);=0A=
++=0A=
++    trace_usbredir_server_announce(conn.speed, conn.vendor_id,=0A=
++                                   conn.product_id, conn.device_class);=0A=
+     usbredirparser_send_device_connect(s->parser, &conn);=0A=
+     usbredirparser_do_write(s->parser);=0A=
+ }=0A=
+@@ -730,6 +1162,28 @@ static void usbredir_server_packet_complete(USBPort *=
+port, USBPacket *p)=0A=
+     USBRedirServerPkt *rp =3D container_of(p, USBRedirServerPkt, pkt);=0A=
+     USBDevice *device =3D usbredir_server_device(s);=0A=
+ =0A=
++    /*=0A=
++     * Our own request. We read the descriptor before we announce=0A=
++     * the device, so the host knows what it is getting.=0A=
++     */=0A=
++    if (rp->type =3D=3D USBREDIR_SERVER_DESCRIPTOR) {=0A=
++        assert(s->desc_pkt =3D=3D rp);=0A=
++=0A=
++        /*=0A=
++         * If the endpoint halts with this packet still queued, the core=
+=0A=
++         * leaves it there and loops in usb_packet_complete() until the=0A=
++         * queue is empty. A bottom half would never run, so take it off=
+=0A=
++         * now.=0A=
++         */=0A=
++        if (p->status =3D=3D USB_RET_REMOVE_FROM_QUEUE &&=0A=
++            usb_packet_is_inflight(p)) {=0A=
++            usb_cancel_packet(p);=0A=
++        }=0A=
++        s->desc_answered =3D true;=0A=
++        qemu_bh_schedule(s->desc_bh);=0A=
++        return;=0A=
++    }=0A=
++=0A=
+     /* A cancel can arrive while we answer, so it must not find this one. =
+*/=0A=
+     QTAILQ_REMOVE(&s->inflight, rp, inflight_link);=0A=
+ =0A=
+@@ -830,6 +1284,16 @@ static void usbredir_server_wakeup_ep(USBBus *bus, US=
+BEndpoint *ep,=0A=
+     USBRedirServer *s =3D container_of(bus, USBRedirServer, bus);=0A=
+     uint8_t addr =3D ep->nr | (ep->pid =3D=3D USB_TOKEN_IN ? USB_DIR_IN : =
+0);=0A=
+ =0A=
++    /*=0A=
++     * Our descriptor request is not on inflight or waiting, so=0A=
++     * usbredir_server_kick_ep() below cannot see it. The device is=0A=
++     * still running when it calls us, so sending now would call back=0A=
++     * into it.=0A=
++     */=0A=
++    if (ep->nr =3D=3D 0 && s->desc_retrying) {=0A=
++        qemu_bh_schedule(s->desc_bh);=0A=
++    }=0A=
++=0A=
+     usbredir_server_kick_ep(s, usbredir_server_ep_index(addr));=0A=
+ }=0A=
+ =0A=
+@@ -972,6 +1436,16 @@ static void usbredir_server_reset(void *priv)=0A=
+ =0A=
+     usbredir_server_stop_transfers(s);=0A=
+     usb_device_reset(device);=0A=
++=0A=
++    /*=0A=
++     * Before the announcement, usbredir_server_stop_transfers() above=0A=
++     * also stopped our descriptor read. Start it again from the=0A=
++     * beginning.=0A=
++     */=0A=
++    if (!s->device_announced) {=0A=
++        usbredir_server_clear_descriptor(s);=0A=
++        qemu_bh_schedule(s->announce_bh);=0A=
++    }=0A=
+ }=0A=
+ =0A=
+ static void usbredir_server_prepare_control(USBRedirServer *s,=0A=
+@@ -1211,6 +1685,8 @@ static void usbredir_server_stop_transfers(USBRedirSe=
+rver *s)=0A=
+     USBRedirServerPkt *rp;=0A=
+     int i;=0A=
+ =0A=
++    usbredir_server_cancel_descriptor(s);=0A=
++=0A=
+     for (i =3D 0; i < USBREDIR_SERVER_MAX_EP; i++) {=0A=
+         timer_del(s->ep[i].retry);=0A=
+     }=0A=
+@@ -1291,6 +1767,7 @@ static void usbredir_server_destroy_parser(USBRedirSe=
+rver *s)=0A=
+     s->host_connected =3D false;=0A=
+     s->device_announced =3D false;=0A=
+ =0A=
++    usbredir_server_clear_descriptor(s);=0A=
+     qemu_bh_cancel(s->announce_bh);=0A=
+     g_clear_handle_id(&s->watch, g_source_remove);=0A=
+ =0A=
+@@ -1364,6 +1841,9 @@ static void usbredir_server_chardev_event(void *opaqu=
+e,=0A=
+         break;=0A=
+     case CHR_EVENT_CLOSED:=0A=
+         trace_usbredir_server_chardev_close();=0A=
++        s->host_connected =3D false;=0A=
++        qemu_bh_cancel(s->announce_bh);=0A=
++        usbredir_server_cancel_descriptor(s);=0A=
+         qemu_bh_schedule(s->chardev_close_bh);=0A=
+         break;=0A=
+     case CHR_EVENT_BREAK:=0A=
+@@ -1412,6 +1892,12 @@ static void usbredir_server_realize(DeviceState *dev=
+, Error **errp)=0A=
+                                               s, &dev->mem_reentrancy_guar=
+d);=0A=
+     s->announce_bh =3D qemu_bh_new_guarded(usbredir_server_announce_bh, s,=
+=0A=
+                                          &dev->mem_reentrancy_guard);=0A=
++    s->desc_bh =3D qemu_bh_new_guarded(usbredir_server_descriptor_bh, s,=
+=0A=
++                                     &dev->mem_reentrancy_guard);=0A=
++    s->desc_wait =3D timer_new_ns(QEMU_CLOCK_VIRTUAL,=0A=
++                                usbredir_server_descriptor_timer, s);=0A=
++    s->desc_timeout =3D timer_new_ns(QEMU_CLOCK_VIRTUAL,=0A=
++                                   usbredir_server_descriptor_timeout, s);=
 =0A=
  =0A=
-     /*=0A=
-      * In USB the host is the side that starts every transfer; a device=0A=
+     qemu_chr_fe_set_handlers(&s->cs,=0A=
+                              usbredir_server_chardev_can_read,=0A=
+@@ -1440,6 +1926,16 @@ static void usbredir_server_unrealize(DeviceState *d=
+ev)=0A=
+         s->announce_bh =3D NULL;=0A=
+     }=0A=
+ =0A=
++    if (s->desc_bh) {=0A=
++        qemu_bh_delete(s->desc_bh);=0A=
++        s->desc_bh =3D NULL;=0A=
++    }=0A=
++=0A=
++    timer_free(s->desc_wait);=0A=
++    s->desc_wait =3D NULL;=0A=
++    timer_free(s->desc_timeout);=0A=
++    s->desc_timeout =3D NULL;=0A=
++=0A=
+     for (i =3D 0; i < USBREDIR_SERVER_MAX_EP; i++) {=0A=
+         timer_free(s->ep[i].retry);=0A=
+         s->ep[i].retry =3D NULL;=0A=
 diff --git a/hw/usb/trace-events b/hw/usb/trace-events=0A=
-index 9592ffb11c..162b9c2fcf 100644=0A=
+index 9f0b7db495..9592ffb11c 100644=0A=
 --- a/hw/usb/trace-events=0A=
 +++ b/hw/usb/trace-events=0A=
-@@ -426,3 +426,9 @@ usbredir_server_nak_park(uint64_t id, int ep) "id %" PR=
-Iu64 " ep %d"=0A=
- usbredir_server_nak_retry(uint64_t id, int ep) "id %" PRIu64 " ep %d"=0A=
- usbredir_server_ctrl_complete(uint64_t id, int status, int actual) "id %" =
-PRIu64 " status %d actual %d"=0A=
- usbredir_server_ctrl_refused(uint64_t id, int status) "id %" PRIu64 " stat=
-us %d"=0A=
-+usbredir_server_bulk(uint64_t id, uint8_t ep, size_t len) "id %" PRIu64 " =
-ep 0x%02x len %zu"=0A=
-+usbredir_server_bulk_complete(uint64_t id, uint8_t ep, int status, int act=
-ual) "id %" PRIu64 " ep 0x%02x status %d actual %d"=0A=
-+usbredir_server_bulk_too_big(uint64_t id, uint8_t ep, uint32_t len) "id %"=
- PRIu64 " ep 0x%02x len %u"=0A=
-+usbredir_server_refused(uint64_t id, uint8_t ep, int status, uint8_t want,=
- uint8_t got) "id %" PRIu64 " ep 0x%02x status %d, wanted type %u, it is %u=
-"=0A=
-+usbredir_server_interrupt(uint64_t id, uint8_t ep, size_t len) "id %" PRIu=
-64 " ep 0x%02x len %zu"=0A=
-+usbredir_server_interrupt_complete(uint64_t id, uint8_t ep, int status, in=
-t actual) "id %" PRIu64 " ep 0x%02x status %d actual %d"=0A=
+@@ -404,7 +404,14 @@ usbredir_server_log(const char *msg) "%s"=0A=
+ usbredir_server_hello(const char *version) "peer is %s"=0A=
+ usbredir_server_attach(void) "device attached"=0A=
+ usbredir_server_detach(bool announced) "device detached, was announced %d"=
+=0A=
++usbredir_server_announce(uint8_t speed, uint16_t vendor, uint16_t product,=
+ uint8_t class) "device_connect speed %u, %04x:%04x, class %u"=0A=
++usbredir_server_announce_failed(void) "closing the connection"=0A=
++usbredir_server_ask_descriptor(uint8_t type, uint16_t length) "asking the =
+device for descriptor type %u, %u bytes"=0A=
++usbredir_server_submit_descriptor(const char *step) "step %s"=0A=
++usbredir_server_descriptor_answer(const char *step, int status, int length=
+) "step %s status %d length %d"=0A=
++usbredir_server_accept_descriptor(const char *step, const char *reason) "s=
+tep %s rejected: %s"=0A=
+ usbredir_server_interface_info(uint32_t count) "interface_info for %u inte=
+rface(s)"=0A=
++usbredir_server_desc_too_long(uint16_t total) "configuration descriptor of=
+ %u bytes is more than we take"=0A=
+ usbredir_server_disconnect(void) "device_disconnect sent"=0A=
+ usbredir_server_bus_reset(bool attached) "bus reset, attached %d"=0A=
+ usbredir_server_filter_reject(void) "host rejected our device"=0A=
 -- =0A=
 2.43.0=0A=
 
