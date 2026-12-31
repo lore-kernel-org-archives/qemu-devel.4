@@ -1,114 +1,72 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8232606A31F
-	for <qemu-devel@archiver.kernel.org>; Thu, 31 Dec 2026 20:55:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD758606A31F
+	for <qemu-devel@archiver.kernel.org>; Thu, 31 Dec 2026 21:03:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=H1XLcJlt;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=favFR9iA
+	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=mdGPwSYL
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjNAa-0008BZ-Vb; Thu, 31 Dec 2026 15:54:45 -0500
+	id 1xjNIO-0001Rv-66; Thu, 31 Dec 2026 16:02:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xjNAZ-0008BL-Dc
- for qemu-devel@nongnu.org; Thu, 31 Dec 2026 15:54:43 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ (Exim 4.90_1) (envelope-from <quintin.kong@foxmail.com>)
+ id 1xjNIH-0001QY-4T; Thu, 31 Dec 2026 16:02:41 -0500
+Received: from xmbghk7.mail.qq.com ([43.163.128.52])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xjNAX-0001Uu-Tb
- for qemu-devel@nongnu.org; Thu, 31 Dec 2026 15:54:43 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1798750480;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=i4CGomHYciSkskfDHcKJ86tEVZhxR6B9Fud36D/GMIM=;
- b=H1XLcJltZBiNo4vhiJrlDyjEKOZdllEZIQO6GXTtgX8k+ZLuUraoIy/batxPGo1IOWilyD
- J8ZwZeNrpYGOKMqXY0FcyIVkzRbf8taYITzZryvwUUPfpaF0Qblf7WSDnGWPiFV0NK2487
- 3jPcXmSI6NnoBHd5uP3TT+dtMoRrDzg=
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
- [209.85.222.198]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-634-NFKK1YXiMi-XmKl3n87Fhw-1; Thu, 31 Dec 2026 20:54:38 +0000
-X-MC-Unique: NFKK1YXiMi-XmKl3n87Fhw-1
-X-Mimecast-MFC-AGG-ID: NFKK1YXiMi-XmKl3n87Fhw_1798750478
-Received: by mail-qk1-f198.google.com with SMTP id
- af79cd13be357-94d50bd21f9so1560463985a.1
- for <qemu-devel@nongnu.org>; Thu, 31 Dec 2026 12:54:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1798750478; x=1799355278; darn=nongnu.org;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=i4CGomHYciSkskfDHcKJ86tEVZhxR6B9Fud36D/GMIM=;
- b=favFR9iARan/VT7Z8mQ64lOJuUGtBVFfpzqkdybY9iYefGVOFUJBGQEQhfCC4+YWdU
- Lz70YYAbRiKqsEBXlJ1bAcbz+qVC7bIQLXHGLayo7z/ywU5A4vJ5vvH7BOIOzaquAovO
- NNOk/YVMvSPxy+KbVGfLfz3LyNwnDklIwFctK79f2o7lkRdnBnY/8uCzq7OVdWouxOd1
- CppbEM3ewbso19eUzA5BLqA9pydYY/M9eOzBdAv9P+W5gJlJeDqo6zzukoQxjZ08mGGE
- 4wfzpI4OV+05N+/Wz0PbIzhdBKtbfYEoNnlhGSA9Y3MUfd1X9sfr5HXBZhxp76A+o9dx
- swaQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798750478; x=1799355278;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=i4CGomHYciSkskfDHcKJ86tEVZhxR6B9Fud36D/GMIM=;
- b=R6KY7EIoHWqwUBDBgzMZUD9THJgjvrH0fCcVnhmK5MWmnEmulk2zmdFc8jbGB/J8m2
- FxHmi1SrKJWydcSZFhfv3+4Jw7QoY8hrLKSfgPglaZ/hjSME7R3LEHBOt8vvtOI8no9e
- R2hvtVhYx194O9WIx7cXXRcdLJQ2kv8PYZedIIpAMyq+IIKuavSG2iCvUqyi51Hmzh4z
- zsEacpYPf/HXtmQvL64V5pY9g6NwzZPVX940lhYeFMFSXF00y/1chO+7BfVOGo4v/E6s
- Gl7M/Ha4ErUNYq7DayN9aK3fbx6dZc7q+CdQQjVTYL2UNc39nqMQdRXEbozKrXCIrUCE
- Qayw==
-X-Forwarded-Encrypted: i=1;
- AL+hErHqsnKFDqmhzlXNgvDotbxvzp/mFrU+Oenb9/7+f8wTouKpfS8uww/TUIVQ8Fft9HDt+33axo/DRMxw@nongnu.org
-X-Gm-Message-State: AB4q+uHvPDQ+gHbxZlwrPy50zthVlioic+dV6uphvJXwT55fTR1Ten5P
- 4fOksndwmW/JjnENyC+GlEU7YRIAcD/5/Nsg4AgXaBLSlxjo5Q+Xr3O5YQVmIdy5QTKe8JaMkdm
- DSm0hfuDbYMCw/qa+PXSottIjFbHmrqHYmBezunDWcOp4YbUR3BDBK4KO
-X-Gm-Gg: AZFdTZdBLdcTi8iKRUvLVtOCOl9MKVs4WpsJdbtRWFGLTLOCzeeywSsxgut7/WBCFXN
- sZVo6phIP4q8oUj0U9ZkzQUwzzqa2dV7QiLMXZ36W/RM+/c5zUkZUY8uHC3JwkESrhvHX7amkfe
- 3yg3YvRFHeAmnVm8QVndS9iJTgoyP9GqqNgIMQ2OgrQbIKSgRN+VDR99XZCz+J5gLPcRBnPHYhr
- tesaFQzlKwPC+ej8wX8COiw75zj5b11Fm+T8KI9+Z5TSQKaKVbTxsPcGRfzc9JR7xKBsQMQgCBQ
- WDsHyJcmD84i9cFHk08gQKg/A6EuzV4AnjEulrx7MOgkCvdXXgTqLGGXz0v8PbJEsDIhFE3FJ/T
- 4NKIKPDggyeo+GOyTaKMMwqQ5yw1v8Wwe1D+dD8ZPuA/nxwCmk6JUR80=
-X-Received: by 2002:a05:620a:31a1:b0:939:6de9:4cff with SMTP id
- af79cd13be357-9562c7c84e6mr5714264285a.45.1798750477803; 
- Thu, 31 Dec 2026 12:54:37 -0800 (PST)
-X-Received: by 2002:a05:620a:31a1:b0:939:6de9:4cff with SMTP id
- af79cd13be357-9562c7c84e6mr5714261085a.45.1798750477263; 
- Thu, 31 Dec 2026 12:54:37 -0800 (PST)
-Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-9249900e86esm274404736d6.12.2026.12.31.12.54.36
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Dec 2026 12:54:36 -0800 (PST)
-Date: Thu, 31 Dec 2026 15:54:35 -0500
-From: Peter Xu <peterx@redhat.com>
-To: Peter Maydell <peter.maydell@linaro.org>
-Cc: Fabiano Rosas <farosas@suse.de>, qemu-devel@nongnu.org,
- Juraj Marcin <jmarcin@redhat.com>, Gavin Shan <gshan@redhat.com>,
- qemu-arm@nongnu.org
-Subject: Re: [PATCH for-12.0 v2 8/9] arm/machine: Move all VMSTATE_VALIDATE()
- usages into post_load
-Message-ID: <azbBC1hvrKvrJ8Nk@zhexu-thinkpadt14gen5.rmtcaon.csb>
-References: <20261126231631.3392756-1-peterx@redhat.com>
- <20261126231631.3392756-9-peterx@redhat.com>
- <87pkvqqtlm.fsf@suse.de>
- <CAFEAcA_By1BDLuZKaSVyKKwefe2KBaTf_4+tHMu_AORxOpWp7A@mail.gmail.com>
+ (Exim 4.90_1) (envelope-from <quintin.kong@foxmail.com>)
+ id 1xjNI6-00032l-2x; Thu, 31 Dec 2026 16:02:40 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+ s=s201512; t=1798750942;
+ bh=LqO1V1GHNkEXyqaOnyGxOCXIklAFOCI02oLBpyeWe6c=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=mdGPwSYLgY4xb4nXMIWJP/TRGYG+yxiY1TFU68VQ95joQUwN1vB2MFPVLNEmUVQuh
+ epShugODq+8lYzJfCQL1i5T02WAaRZ3VmzWUo8V6iwQd/4H6foxWEfS/u/Usk+WUJu
+ qCmaMn92z+uVrmfLg/pTgqH2oRirAwNsHW15t38o=
+Received: from Dell265.tail216f96.ts.net ([198.137.20.39])
+ by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+ id 90B2843; Fri, 01 Jan 2027 05:02:16 +0800
+X-QQ-mid: xmsmtpt1798750939twkefykgf
+Message-ID: <tencent_92CEE568F67B9356A134933B309C2D054909@qq.com>
+X-QQ-XMAILINFO: MllZffuBkEb50Qbrqr+WRAsJjw1u1aGfODQiaSFd4RMtRtdTaJ1wlDnyz1DkG9
+ aaIGoSx+twzZUy0tFRQLS6SeV+/qxjggB5edUbRH+qT0K4zHVnXilLww0A2YUuwBfbeD6Vx1bb2f
+ TEirdjRF/PsBtNFdt86SQBP2YQ2B3Cv4Q6CNZFBTafYpggmpAz1381kKsQM0yjNgWF0qo/xR9NgD
+ 7CDmMmWk/K91D3PUjbOT1dz6QoBgSKOAJUfI8sbHIf5W/KAXIExn0kjGo0bV89aT5Qc8CWlqUPrp
+ QsjwrnNgtKSV+duq3Wua6jVJ+9dOkeMUgeTh0Ky7i4B79qf5/zuDDpPOvSyTcztE9BkFvB4CW95i
+ r7cAbZr59Mn9r2y0eLLkrWoM/aHm+/4uSYLeuXGCKZtk61bsHOcWoeMPTUIIOrt8ZMy7TYlIWjxj
+ uhu58LXyZkP2wOoxDT/T1Sp4BjubEBSv6KGPDNGaiFt3plw7IA8Bwwu0k6RzJwMLdIp1dHUB8W3U
+ p/jPAlzOpq3e9zIcNfdKa32GadvePoVb0C8qvUieGIaUnmqmMoaAzDvApXDhbNYUglXu8ITSVq5F
+ JRcNqdaeZNdIwMW/NjfLgQMN7rZ37/1ExCqxSM8xCr/33gMzeQM1+iRByGUuUYiYpQym7YTqjSYu
+ G/G5TvbR9ERp7Zx2lhcBsKEyfmrUAw/vx+gYNgngbSPq03Ey1eC6tMvAVP55KYqOqV26uVgvnONQ
+ RBc9neUttCuu/cx7FXT5fKwIdBhVnWkutdNuwLnUttIGMfaVn7Gsb6AO3IeM5rKHzQ/yHC6/7Hul
+ pOr/iL6/HKf3jX2oKEhum97OHWpCLyXEYX5378Nv9deV+MpJKr6QzT1WwptQqEnZ4dSeO/0w8P0x
+ xXTnEEr766W0Rawj4aHx5FMlSAtGP2+HhZh/wO7BOWrTYTweXaTvZq4vSxpma7Wh+tUakd8eyx9K
+ 2+OGQ0AjqzQwCbYg/FTqYmxj0AwzuuRNwTJsmWynUW+2isttJXqOEpvQP7JVOU8AiXWiXqr5TOtq
+ Ey/t07ztMnKFrAHX/8IzOmtjejmBgN8wQ/zWS79ToFLEZLtdHJSph2TCXY6zmUhP2qk2Z60A==
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Quintin Kong <quintin.kong@foxmail.com>
+To: qemu-devel@nongnu.org,
+	qemu-arm@nongnu.org
+Cc: peter.maydell@linaro.org
+Subject: [PATCH 2/4] target/arm: Check the MTE tag of every SVE element
+Date: Thu, 31 Dec 2026 16:02:14 -0500
+X-OQ-MSGID: <20261231210216.4046631-2-quintin.kong@foxmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <tencent_0D0E07E72E41E873311A875EACD55E4D9507@qq.com>
+References: <tencent_0D0E07E72E41E873311A875EACD55E4D9507@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CAFEAcA_By1BDLuZKaSVyKKwefe2KBaTf_4+tHMu_AORxOpWp7A@mail.gmail.com>
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=peterx@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -35
-X-Spam_score: -3.6
-X-Spam_bar: ---
-X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.751,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=43.163.128.52;
+ envelope-from=quintin.kong@foxmail.com; helo=xmbghk7.mail.qq.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -120,30 +78,55 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-6.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 01:50:49PM +0000, Peter Maydell wrote:
-> > > +    /*
-> > > +     * Check MPU_RNR in-bounds. If no MPU, we still migrate these fields
-> > > +     * but number of regions == 0 and MPU_RNR is RAZ/WI so also 0
-> > > +     */
-> > > +    valid = env->pmsav7.rnr[M_REG_NS] < cpu->pmsav7_dregion ||
-> > > +        (cpu->pmsav7_dregion == 0 && env->pmsav7.rnr[M_REG_NS] == 0);
-> > > +    if (!valid) {
-> 
-> I'm not really a fan of this use of an intermediate bool, especially
-> with a generic name like "valid" and that we reuse later. Either
-> the condition is simple enough to do inline in the if(), or else
-> it's complicated enough to factor out into a function. I would
-> just put the condition in the if().
+QEMU should check the MTE tag of every active SVE element. However,
+sve_cont_ldst_mte_check() checks each element with the address of the
+first one. If a load covers two 16-byte blocks and only the second one
+has a different tag, it does not fault.
 
-Will do.
+A correct program can also crash by mistake, if the first elements are
+inactive and only their block has a different tag.
 
+The memory offset is counted for each element, but it is not used for
+the check. Add it to the address.
+
+Fixes: 206adacfb8d3 ("target/arm: Add mte helpers for sve scalar + int loads")
+AI-used-for: code(partial)
+Signed-off-by: Quintin Kong <quintin.kong@foxmail.com>
+---
+ target/arm/tcg/sve_helper.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/target/arm/tcg/sve_helper.c b/target/arm/tcg/sve_helper.c
+index 8650063..112a7a5 100644
+--- a/target/arm/tcg/sve_helper.c
++++ b/target/arm/tcg/sve_helper.c
+@@ -6308,7 +6308,7 @@ void sve_cont_ldst_mte_check(SVEContLdSt *info, CPUARMState *env,
+             uint64_t pg = vg[reg_off >> 6];
+             do {
+                 if ((pg >> (reg_off & 63)) & 1) {
+-                    mte_check(env, mtedesc, addr, ra);
++                    mte_check(env, mtedesc, addr + mem_off, ra);
+                 }
+                 reg_off += esize;
+                 mem_off += msize;
+@@ -6325,7 +6325,7 @@ void sve_cont_ldst_mte_check(SVEContLdSt *info, CPUARMState *env,
+             uint64_t pg = vg[reg_off >> 6];
+             do {
+                 if ((pg >> (reg_off & 63)) & 1) {
+-                    mte_check(env, mtedesc, addr, ra);
++                    mte_check(env, mtedesc, addr + mem_off, ra);
+                 }
+                 reg_off += esize;
+                 mem_off += msize;
 -- 
-Peter Xu
+2.43.0
+
 
