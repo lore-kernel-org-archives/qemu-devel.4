@@ -1,134 +1,124 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F7A7606A683
-	for <qemu-devel@archiver.kernel.org>; Thu, 31 Dec 2026 07:22:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78DB9606A31F
+	for <qemu-devel@archiver.kernel.org>; Thu, 31 Dec 2026 07:24:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eJBw4InA;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=gzF5Ijz2
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qqWtaIfo
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjAUT-0005s3-St; Thu, 31 Dec 2026 02:22:25 -0500
+	id 1xjAWY-0006fK-Gc; Thu, 31 Dec 2026 02:24:34 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mlureau@redhat.com>)
- id 1xjAUL-0005rU-5d
- for qemu-devel@nongnu.org; Thu, 31 Dec 2026 02:22:20 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ (Exim 4.90_1) (envelope-from <uverma@linux.ibm.com>)
+ id 1xjAWW-0006es-18; Thu, 31 Dec 2026 02:24:32 -0500
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mlureau@redhat.com>)
- id 1xjAUI-0008Fm-RB
- for qemu-devel@nongnu.org; Thu, 31 Dec 2026 02:22:16 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1798701729;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=+hOzw1FYjFgBM/TFtnQvuc4/ueW3afg4HmDc7lIOZSY=;
- b=eJBw4InA+FckGdD/tebhWSnSvI5UYz7kq3q11ML6lQaQMxhgRRJUpXDGGrLp5rhhVsFE0n
- xVoQxXEjERBnVPasVS/27Y2RwGOomwV5x+KzG5jlXDetYl3J8sn23cfVpj3clkqYE2HE6M
- fJ9QmR7AYoyX9LvngbbYg14wv6+2GuU=
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com
- [209.85.214.198]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-541-Z69D7kVGPw6yKINPAMXfQA-1; Thu, 31 Dec 2026 07:22:04 +0000
-X-MC-Unique: Z69D7kVGPw6yKINPAMXfQA-1
-X-Mimecast-MFC-AGG-ID: Z69D7kVGPw6yKINPAMXfQA_1798701723
-Received: by mail-pl1-f198.google.com with SMTP id
- d9443c01a7336-2f71d93650aso81334745ad.0
- for <qemu-devel@nongnu.org>; Wed, 30 Dec 2026 23:22:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798701723; cv=none;
- d=google.com; s=arc-20260327;
- b=PbLp6cg6fLG8aqxJd5BK9Y4qrHHTUNZ6rAjck4nRxG+mi9Pcz0nqdZmVXai3dwzoTw
- IlbA2qTPngXH5/VqsLGPUDSDFL0kQUEZr2+CsaUW3YK9dBVN/SyMlippAjpQm269Yzr+
- heL3a2Vl1r6zrzaeanN8nF3doXOdKROmZ/6WSC0qFttWTUKZ2f4zAWYSAv1THSfUf7GJ
- wPfw6tJTaLdDW+obsS4MHxtgtxtJDWVUGz/1JYulPcbkGD7FeP/9rxV8LgZ2+CXbHOXt
- BsiO2fevCIMvT9a9DP9jx0iVjKlsJLCU2g+OLEFpiniXmp76y0N08hETQ/5bIqDSaBbg
- YrgQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=+hOzw1FYjFgBM/TFtnQvuc4/ueW3afg4HmDc7lIOZSY=;
- fh=sz6+HnpliULd0XGbRFWYmq16hBRE16cSUmoG668WD4U=;
- b=LGXqMUcoGdFlnG5i29QMJCEfEV4uVKFrFXVV69cGGPC6rh+HTqYwwbdjtl7he/raur
- 7Jd86MAL/eb6N0fWO7GvFAHmDJAadi+VH4R56AcoYEZGabCxeu3n5kXnld6k9rAVTzQJ
- SBxY8pg+QDHmmzR25v3m6V9Qrk9GLEJg9QEiKtCQUvUZptajf/5+aqGPJ67gfnDC7Hmx
- rcU+VAhs5XUKYY+uvAfsmBY4iJodJawC/Wydmh+F3jPuTBoDAJcoy1ONSqRkq3aYHxxr
- C50hKwzslDcStY4ghAv7+jMZGUWX6kMPjiti9LB8nYe31SRSSa0lZcPHzVBR7xMeXY3l
- 6QCQ==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1798701723; x=1799306523; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=+hOzw1FYjFgBM/TFtnQvuc4/ueW3afg4HmDc7lIOZSY=;
- b=gzF5Ijz2gmgNM+o5Rx1zBXNbgQ7Vtf1+/HAABFWX2QWF7k1CBE1PVa8IT3wU0L7UP9
- E/NzroEzYzghWYSdyC3izwtzRhSIBwKwlZHfJib18hzhvwbAWFtGKjkZvM6ro74UJbPw
- 0U9oWmO40TuVSJe/4uZ90ItDSxbPj7iRgwDzUspH7rOwGe6gBoTmBZElq66W97d7nel7
- xFGaMd/Crta9DckGZJWOblkN6vpMTbkStc3iVYbl94N6Fj4P5OQFRh6M3GxwQyyPJVdm
- mMIWW9zAzmS94sFb829HG8Irt3zJ26Sgwr+ji1neZJxZbh49f5RPHFvXkqLq/ZBjpkaS
- SMvQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798701723; x=1799306523;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=+hOzw1FYjFgBM/TFtnQvuc4/ueW3afg4HmDc7lIOZSY=;
- b=zWCY3kjrC2j5yEr1hhs71Mun/f3elYHBW/GyroYmhnQjWVVrt53N7PfiJeuTAqpFyc
- h3R0ORrWhb4CioOa+XBMOLZYigUBG8FC6CKeJWTNl7KpUknKhsNzev/4fpaBJSgWNfRq
- ChQBqg0HKVxVksgax7fRlhHJJr0EwNqjcOwk2BbkHJKYMSi7NKJ9KEYxvNFf2dDiEf3f
- ltrux81CTAsFDt+fpNDa23NdepcVoqjgpKO0qXNx1empzha4vArXiWJi+Wg3xh07OHRH
- FGuyq3xppcH1eV3UOWWO9F22NqrANEQYOVu3fsPs9Ji8tNo0oOkmdTuDN8NIRcit0H8p
- uI0g==
-X-Gm-Message-State: AB4q+uH3/1pMSSALsyVX+HaXskahcxAa61Zi7Z0on0WZ0HfSvYVN+OqX
- FnXWnJ/Fqk47ERSEnbKmPxCb0F9+5G1H8LHSLuvc5tlllzWo+/4nU+HsP1M4UC0mFXwPgCbze/w
- tM6n4KwOA7DQw/Il+dzgdD9ySsXkuf8dPa5Dh9MGUatvscecPFCy41qE5d8invMlkkkEaHfyn3f
- Tv9wD8AXHX7dEMfkkK/+A0+p9fCWhqfvk=
-X-Gm-Gg: AZFdTZe+fQT4PL5cqObT3kR/K6EPuPAnowSpZgxEgBUz1rBBDwnzHK14cC131Ge4lFD
- OvAa2juZNHSb93d2B9w+JmW2ELItBojT029sxZCoAXb7klisfNPWWqpHz+S3U4QqE8DdAiz6ECe
- j424eeB3byTnjsqPTOCD0mHatluBgTf7o6f3j2PyHhapUGS+BxXpeoIAzioab9A4xXm7JpEm7JO
- SjLhXSI9lPD7tb9L98VpOEnzpGInIXexDuPo6DcSfoXpdp4x5jGYaWxFwZFCRENQmBm/vQ9zE32
- dL330cUEyPn7
-X-Received: by 2002:a17:903:189:b0:2f5:7ba1:2b1b with SMTP id
- d9443c01a7336-2f7723a4bafmr227328575ad.41.1798701722729; 
- Wed, 30 Dec 2026 23:22:02 -0800 (PST)
-X-Received: by 2002:a17:903:189:b0:2f5:7ba1:2b1b with SMTP id
- d9443c01a7336-2f7723a4bafmr227328485ad.41.1798701722215; Wed, 30 Dec 2026
- 23:22:02 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <uverma@linux.ibm.com>)
+ id 1xjAWT-00028z-Rr; Thu, 31 Dec 2026 02:24:31 -0500
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BV60HgT334259; Thu, 31 Dec 2026 07:24:18 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+ :content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=pp1; bh=jhW3pO
+ JKYQjQtlOGAYe6YdggxksoZYmVE9gd/Gw/Cfk=; b=qqWtaIfoFQLz47vUnrWpjs
+ vxxrIs2POFpsCSsrWHef4/IlAhS2yovEo4bmCnNV8vH8FVZb2V6Aw8iU1i2q4CX9
+ TGPCU2gaA1VPOpkEP0F+RWPNZlqlY2ns7vF/mKykx6Iaw0FtAbyJD5taDFHldHBV
+ dZbGH7YGTjSRHsvF+IhdZJrptOJYCvql5oR6e4Rzel8LTG4yHnxHnegUKQbmBPBY
+ HSs0wPeeQJgtwb0D5HYCslbFHAjW71JhSJpGuIvKcBCptPRNDYE/1GwRJkvg/ncL
+ 9ekitPVjXY9uNAtYFDYGNzco1xTVvTs3tt3pKOmcfqPGoAzMEPJrwXKHmOu2lBxw
+ ==
+Received: from ppma21.wdc07v.mail.ibm.com
+ (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt57v0t7e-1
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+ Thu, 31 Dec 2026 07:24:17 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+ by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BV64MZx2921833; Thu, 31 Dec 2026 07:24:17 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+ by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jvg5cp236-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Thu, 31 Dec 2026 07:24:17 +0000 (GMT)
+Received: from smtpav05.wdc07v.mail.ibm.com (smtpav05.wdc07v.mail.ibm.com
+ [10.39.53.232])
+ by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 6BV7OF7128050004
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Thu, 31 Dec 2026 07:24:15 GMT
+Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 645E058053;
+ Thu, 31 Dec 2026 07:24:15 +0000 (GMT)
+Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 9E49E58043;
+ Thu, 31 Dec 2026 07:24:10 +0000 (GMT)
+Received: from [9.123.12.1] (unknown [9.123.12.1])
+ by smtpav05.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+ Thu, 31 Dec 2026 07:24:10 +0000 (GMT)
+Message-ID: <2db1c27e-e7c7-47e7-95ca-792f087cd82b@linux.ibm.com>
+Date: Thu, 31 Dec 2026 12:54:08 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <PSAP153MB0600D204B835C6EB27685519E32FA@PSAP153MB0600.APCP153.PROD.OUTLOOK.COM>
-In-Reply-To: <PSAP153MB0600D204B835C6EB27685519E32FA@PSAP153MB0600.APCP153.PROD.OUTLOOK.COM>
-From: =?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@redhat.com>
-Date: Thu, 31 Dec 2026 11:21:50 +0400
-X-Gm-Features: Aa3M54rG0KQqSPhnwTbGnXJiqrimuVts9oltM5RcdOe1rVDoO8HKDJliUSnAhEY
-Message-ID: <CAMxuvayqJ0qMxdk=P-j0UPeHi035ngesX+Rt53qrYrKz9YC3-w@mail.gmail.com>
-Subject: Re: [PATCH 0/3] tpm: Add Microsoft TPM simulator (mssim) backend
-To: "Derek Lee (UST Global Inc)" <v-yidalee@microsoft.com>
-Cc: "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>,
- "stefanb@linux.ibm.com" <stefanb@linux.ibm.com>, 
- "armbru@redhat.com" <armbru@redhat.com>,
- "eblake@redhat.com" <eblake@redhat.com>, 
- Paolo Bonzini <pbonzini@redhat.com>,
- "berrange@redhat.com" <berrange@redhat.com>, 
- "James.Bottomley@HansenPartnership.com"
- <James.Bottomley@hansenpartnership.com>, Marc Chen <Marc.Chen@microsoft.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=mlureau@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -35
-X-Spam_score: -3.6
-X-Spam_bar: ---
-X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.751,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 3/5] target/ppc: Add Power12 DD1.0 model
+To: Amit Machhiwal <amachhiw@linux.ibm.com>,
+ Chinmay Rath <rathc@linux.ibm.com>,
+ Harsh Prateek Bora <harshpb@linux.ibm.com>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Cc: Frederic Barrat <fbarrat@linux.ibm.com>,
+ Aditya Gupta <adityag@linux.ibm.com>, Glenn Miles <milesg@linux.ibm.com>,
+ Gautam Menghani <gautam@linux.ibm.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Nikhil Kumar Singh <nikhilks@linux.ibm.com>,
+ Nicholas Piggin <npiggin@gmail.com>,
+ BALATON Zoltan <balaton@eik.bme.hu>, qemu-ppc@nongnu.org,
+ qemu-devel@nongnu.org
+References: <20261228072803.5171-1-amachhiw@linux.ibm.com>
+ <20261228072803.5171-4-amachhiw@linux.ibm.com>
+Content-Language: en-US, en-ZM
+From: Utkarsh Verma <uverma@linux.ibm.com>
+In-Reply-To: <20261228072803.5171-4-amachhiw@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: ubPd0oFTz4sgIqbtOH6Y6zNwuLK-TRzs
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAyNyBTYWx0ZWRfX9LXLPOyp/dQh
+ QOebP/8RsbMpoyXiV0iM8OBMeEeQ5F1tEBPYzXYBl55ghF2oEYcC3WlRRMhIVYl3yPvHtV1TcEP
+ Nk70MDTjsyLiYjaW4U44sBRkjgipKN8=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAyNyBTYWx0ZWRfX6zzZd6ukQXOx
+ ZzSRRCJ34PJeOFC0LWMZkpW/uD7nFC6o9+QbyQ5hP9um/IZVixi+3cgjpfjBfaj4XTshdLoBH0v
+ 1Ag85LMPI4yN9gTWPSa/Y1LZR2C9NDMYAZhaB2+UWJqeiUn4ZqPywCuk+NkyW04fQte+maENn5E
+ 8EPsSw0r2ur7uO5nClvZiNXZDm78aClp1rkk8APF8cTHVewK3u7fxPmu8Beu2x7KJ+8EdtnV9vF
+ 7JKZsAehCAUxhUA0OWILwUtWhMK5OiSlyx7N95My9MGJPMj17P/Y10KvIB04xQiD3zsGEukos1Y
+ XhshjmRdcQiTMESEMctuHc/YCYpC7r/RzDUa6DWuxTLilHuPEd9zWpmzq+2wMjbaBUTaKfvfOWY
+ s7uen9lDLJwXl8vlQ/zgK9JWWvelKg9KDtk9VM5wL3auhRH788LTexqBeHTFV1x7lk8kBLLqkHO
+ 84t2dMuF8LkUn7tXZqw==
+X-Authority-Analysis: v=2.4 cv=bvTZl0ai c=1 sm=1 tr=0 ts=6b360321 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8
+ a=6hwaOAk7zZdGZkJThtYA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: ixX0p03xjOIxrQjqg-A0Vl9bR5ilnAt-
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-31_02,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 priorityscore=1501 suspectscore=0 adultscore=0 impostorscore=0
+ spamscore=0 clxscore=1015 malwarescore=0 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612310027
+Received-SPF: pass client-ip=148.163.158.5; envelope-from=uverma@linux.ibm.com;
+ helo=mx0b-001b2d01.pphosted.com
+X-Spam_score_int: -26
+X-Spam_score: -2.7
+X-Spam_bar: --
+X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -140,84 +130,230 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi
+Hi Amit,
 
-On Thu, Dec 31, 2026 at 10:42=E2=80=AFAM Derek Lee (UST Global Inc)
-<v-yidalee@microsoft.com> wrote:
->
-> This series adds a "mssim" TPM backend that connects QEMU's TPM
-> frontends to a TPM 2.0 simulator speaking the TCG "mssim" TCP protocol,
-> such as the TCG TPM 2.0 reference implementation
-> (https://github.com/TrustedComputingGroup/TPM).
->
-> The existing swtpm "emulator" backend needs UNIX-domain sockets and
-> file-descriptor passing, so TPM support is disabled on Windows hosts.
+On 12/28/26 12:58 PM, Amit Machhiwal wrote:
+> From: Frederic Barrat <fbarrat@linux.ibm.com>
+> 
+> Same inits as Power10 model for now, except for the PVR and ISA 3.2 defines.
+> 
+> Signed-off-by: Frederic Barrat <fbarrat@linux.ibm.com>
+> Signed-off-by: Aditya Gupta <adityag@linux.ibm.com>
+> Signed-off-by: Amit Machhiwal <amachhiw@linux.ibm.com>
+> ---
+>   target/ppc/cpu-models.c |  3 +++
+>   target/ppc/cpu-models.h |  2 ++
+>   target/ppc/cpu.h        |  4 ++-
+>   target/ppc/cpu_init.c   | 60 +++++++++++++++++++++++++++++++++++++++++
+>   target/ppc/cpu_init.h   | 10 +++++++
+>   5 files changed, 78 insertions(+), 1 deletion(-)
+> 
+> diff --git a/target/ppc/cpu-models.c b/target/ppc/cpu-models.c
+> index aa13654e83e8..33c388e08eb9 100644
+> --- a/target/ppc/cpu-models.c
+> +++ b/target/ppc/cpu-models.c
+> @@ -744,6 +744,8 @@
+>                   "POWER10 v2.0")
+>       POWERPC_DEF("power11_v2.0",  CPU_POWERPC_POWER11_DD20,           POWER11,
+>                   "POWER11_v2.0")
+> +    POWERPC_DEF("power12_v1.0",  CPU_POWERPC_POWER12_DD1,            POWER12,
+> +                "POWER12 v1.0")
+>   #endif /* defined (TARGET_PPC64) */
+>   
+>   /***************************************************************************/
+> @@ -918,6 +920,7 @@ PowerPCCPUAlias ppc_cpu_aliases[] = {
+>       { "power9", "power9_v2.2" },
+>       { "power10", "power10_v2.0" },
+>       { "power11", "power11_v2.0" },
+> +    { "power12", "power12_v1.0" },
+>   #endif
+>   
+>       /* Generic PowerPCs */
+> diff --git a/target/ppc/cpu-models.h b/target/ppc/cpu-models.h
+> index fcd34649dbe7..91d199d7c5c9 100644
+> --- a/target/ppc/cpu-models.h
+> +++ b/target/ppc/cpu-models.h
+> @@ -352,6 +352,8 @@ enum {
+>       CPU_POWERPC_POWER10_DD20       = 0x00801200,
+>       CPU_POWERPC_POWER11_BASE       = 0x00820000,
+>       CPU_POWERPC_POWER11_DD20       = 0x00821200,
+> +    CPU_POWERPC_POWER12_BASE       = 0x00830000,
+> +    CPU_POWERPC_POWER12_DD1        = 0x00830100,
 
-Windows has AF_UNIX since December 2017. However, it lacks SCM_RIGHTS,
-but that can usually be worked around with WSADuplicateSocketW().
+Maybe you can make the CPU_POWERPC_POWER12_DD1 as 0x00831100 (12th bit 
+changed to 1 for SMT4 small core) just like the other CPU families. The 
+commit 7f65ebb0 (target/ppc: Use SMT4 small core chip type in POWER9/10 
+PVRs) made the 12th bit 1 for POWER9/10 PVR and POWER11 also followed 
+the same convention, so I guess it makes sense to do the same for 
+POWER12 as well. Though the difference doesn't really matter as QEMU 
+does not use this anywhere and there is no functional impact with either 
+of the values but it's good to have consistency among all CPU models.
 
-As anyone tried this approach?
+Thanks,
+Utkarsh
 
-> The mssim protocol is a plain TCP stream, so this backend also works on
-> native Windows hosts. We use it to validate UEFI firmware TPM support
-> with qemu-system-x86_64 on Windows.
->
-> Patch 1 adds the backend, its QAPI options, trace events and "info tpm"
-> output. Patch 2 enables TPM support on Windows hosts while keeping the
-> passthrough and emulator backends POSIX-only, and skips the swtpm-based
-> qtests on Windows. Patch 3 documents the new backend.
->
-> This continues James Bottomley's "tpm: add backend for mssim" series,
-> last posted as v11:
-> https://lists.gnu.org/archive/html/qemu-devel/2025-01/msg00541.html
-> It is an independent implementation of the same protocol, and it
-> addresses the review comments on v11: the copyright holder is stated,
-> no reference-implementation header is copied, byte swapping uses
-> cpu_to_be32()/be32_to_cpu(), types are registered with DEFINE_TYPES()
-> and the QAPI version is 12.0. In addition, it supports Windows hosts
-> and power-cycles the simulator on guest reset so that firmware can
-> re-run TPM2_Startup after a system_reset.
->
-> Patches 1 and 2 were written by Kun Qin while at Microsoft. He asked
-> me to submit them upstream but has since left Microsoft, so his
-> Signed-off-by could not be obtained. They are submitted with
-> Microsoft's authorization as copyright holder; please let me know if
-> anything more is needed for this.
->
-> Usage:
->
->   -tpmdev mssim,id=3Dtpm0[,host=3D127.0.0.1][,port=3D2321] \
->   -device tpm-crb,tpmdev=3Dtpm0
->
-> Kun Qin (2):
->   backends/tpm: Add Microsoft TPM simulator (mssim) backend
->   meson: Allow TPM backends on Windows hosts
->
-> Yi Ta Lee (1):
->   docs: Document the mssim TPM backend
->
->  backends/tpm/Kconfig      |   5 +
->  backends/tpm/meson.build  |   9 +-
->  backends/tpm/tpm_mssim.c  | 454 ++++++++++++++++++++++++++++++++++++++
->  backends/tpm/trace-events |   4 +
->  docs/specs/tpm.rst        |  34 +++
->  meson.build               |   5 +-
->  qapi/tpm.json             |  37 ++-
->  qemu-options.hx           |  20 +-
->  system/tpm-hmp-cmds.c     |   9 +
->  tests/qtest/meson.build   |  13 +-
->  10 files changed, 576 insertions(+), 14 deletions(-)
->  create mode 100644 backends/tpm/tpm_mssim.c
->
-> --
-> 2.56.1.windows.1
->
->
+>       CPU_POWERPC_970_v22            = 0x00390202,
+>       CPU_POWERPC_970FX_v10          = 0x00391100,
+>       CPU_POWERPC_970FX_v20          = 0x003C0200,
+> diff --git a/target/ppc/cpu.h b/target/ppc/cpu.h
+> index 1d5b7d234940..890013c40c10 100644
+> --- a/target/ppc/cpu.h
+> +++ b/target/ppc/cpu.h
+> @@ -2597,6 +2597,8 @@ enum {
+>       PPC2_PPE42X        = 0x0000000000100000ULL,
+>       /* PPE42XM instructions                                                  */
+>       PPC2_PPE42XM       = 0x0000000000200000ULL,
+> +    /* POWER ISA 3.2                                                         */
+> +    PPC2_ISA320        = 0x0000000000400000ULL,
+>   
+>   #define PPC_TCG_INSNS2 (PPC2_BOOKE206 | PPC2_VSX | PPC2_PRCNTL | PPC2_DBRX | \
+>                           PPC2_ISA205 | PPC2_ISA207 | PPC2_PERM_ISA206 | \
+> @@ -2605,7 +2607,7 @@ enum {
+>                           PPC2_FP_CVT_S64 | PPC2_TM | PPC2_PM_ISA206 | \
+>                           PPC2_ISA300 | PPC2_ISA310 | PPC2_MEM_LWSYNC | \
+>                           PPC2_BCDA_ISA206 | PPC2_PPE42 | PPC2_PPE42X | \
+> -                        PPC2_PPE42XM)
+> +                        PPC2_PPE42XM | PPC2_ISA320)
+>   };
+>   
+>   /*****************************************************************************/
+> diff --git a/target/ppc/cpu_init.c b/target/ppc/cpu_init.c
+> index b43b669bfbf7..031ac39255f2 100644
+> --- a/target/ppc/cpu_init.c
+> +++ b/target/ppc/cpu_init.c
+> @@ -6719,6 +6719,66 @@ POWERPC_FAMILY(POWER11)(ObjectClass *oc, const void *data)
+>       pcc->l1_icache_size = 0x8000;
+>   }
+>   
+> +static void init_proc_POWER12(CPUPPCState *env)
+> +{
+> +    init_proc_POWER10(env);
+> +}
+> +
+> +static bool ppc_pvr_match_power12(PowerPCCPUClass *pcc, uint32_t pvr, bool best)
+> +{
+> +    uint32_t base = pvr & CPU_POWERPC_POWER_SERVER_MASK;
+> +    uint32_t pcc_base = pcc->pvr & CPU_POWERPC_POWER_SERVER_MASK;
+> +
+> +    if (!best && (base == CPU_POWERPC_POWER12_BASE)) {
+> +        return true;
+> +    }
+> +
+> +    if (base != pcc_base) {
+> +        return false;
+> +    }
+> +
+> +    if ((pvr & 0x0f00) == (pcc->pvr & 0x0f00)) {
+> +        return true;
+> +    }
+> +
+> +    return false;
+> +}
+> +
+> +POWERPC_FAMILY(POWER12)(ObjectClass *oc, const void *data)
+> +{
+> +    DeviceClass *dc = DEVICE_CLASS(oc);
+> +    PowerPCCPUClass *pcc = POWERPC_CPU_CLASS(oc);
+> +
+> +    dc->fw_name = "PowerPC,POWER12";
+> +    dc->desc = "POWER12";
+> +    pcc->spapr_logical_pvr = CPU_POWERPC_LOGICAL_3_20;
+> +    pcc->pvr_match = ppc_pvr_match_power12;
+> +    pcc->pcr_mask = PPC_PCR_MASK_POWER12;
+> +    pcc->pcr_supported = PPC_PCR_SUPPORTED_POWER12;
+> +    pcc->init_proc = init_proc_POWER12;
+> +    pcc->check_pow = check_pow_nocheck;
+> +    pcc->check_attn = check_attn_hid0_power9;
+> +    pcc->insns_flags = PPC_INSNS_FLAGS_POWER12;
+> +    pcc->insns_flags2 = PPC_INSNS_FLAGS2_POWER12;
+> +    pcc->msr_mask = PPC_MSR_MASK_POWER12;
+> +    pcc->lpcr_mask = PPC_LPCR_MASK_POWER12;
+> +
+> +    pcc->lpcr_pm = LPCR_PDEE | LPCR_HDEE | LPCR_EEE | LPCR_DEE | LPCR_OEE;
+> +    pcc->mmu_model = POWERPC_MMU_3_00;
+> +#if !defined(CONFIG_USER_ONLY)
+> +    /* segment page size remain the same */
+> +    pcc->hash64_opts = &ppc_hash64_opts_POWER7;
+> +    pcc->radix_page_info = &POWER10_radix_page_info;
+> +    pcc->lrg_decr_bits = 56;
+> +#endif
+> +    pcc->excp_model = POWERPC_EXCP_POWER1x;
+> +    pcc->bus_model = PPC_FLAGS_INPUT_POWER9;
+> +    pcc->bfd_mach = bfd_mach_ppc64;
+> +    pcc->flags = POWERPC_FLAGS_POWER12;
+> +    pcc->l1_dcache_size = 0x8000;
+> +    pcc->l1_icache_size = 0x8000;
+> +}
+> +
+>   #if !defined(CONFIG_USER_ONLY)
+>   void cpu_ppc_set_vhyp(PowerPCCPU *cpu, PPCVirtualHypervisor *vhyp)
+>   {
+> diff --git a/target/ppc/cpu_init.h b/target/ppc/cpu_init.h
+> index 4ba559d8af25..4bc4832c58f6 100644
+> --- a/target/ppc/cpu_init.h
+> +++ b/target/ppc/cpu_init.h
+> @@ -13,6 +13,7 @@
+>   
+>   #define PPC_INSNS_FLAGS_POWER10 PPC_INSNS_FLAGS_POWER9
+>   #define PPC_INSNS_FLAGS_POWER11 PPC_INSNS_FLAGS_POWER10
+> +#define PPC_INSNS_FLAGS_POWER12 PPC_INSNS_FLAGS_POWER11
+>   
+>   #define PPC_INSNS_FLAGS2_POWER_COMMON                                \
+>       (PPC2_VSX | PPC2_ISA207 | PPC2_DFP | PPC2_DBRX |                 \
+> @@ -26,6 +27,8 @@
+>   #define PPC_INSNS_FLAGS2_POWER10                                     \
+>       (PPC_INSNS_FLAGS2_POWER_COMMON | PPC2_ISA310)
+>   #define PPC_INSNS_FLAGS2_POWER11 PPC_INSNS_FLAGS2_POWER10
+> +#define PPC_INSNS_FLAGS2_POWER12                                     \
+> +    (PPC_INSNS_FLAGS2_POWER11 | PPC2_ISA320)
+>   
+>   #define PPC_MSR_MASK_POWER_COMMON           \
+>       ((1ull << MSR_SF) |                     \
+> @@ -51,18 +54,23 @@
+>   #define PPC_MSR_MASK_POWER10        \
+>       PPC_MSR_MASK_POWER_COMMON
+>   #define PPC_MSR_MASK_POWER11 PPC_MSR_MASK_POWER10
+> +#define PPC_MSR_MASK_POWER12 PPC_MSR_MASK_POWER11
+>   
+>   #define PPC_PCR_MASK_POWER9         \
+>       (PCR_COMPAT_2_05 | PCR_COMPAT_2_06 | PCR_COMPAT_2_07)
+>   #define PPC_PCR_MASK_POWER10        \
+>       (PPC_PCR_MASK_POWER9 | PCR_COMPAT_3_00)
+>   #define PPC_PCR_MASK_POWER11 PPC_PCR_MASK_POWER10
+> +#define PPC_PCR_MASK_POWER12        \
+> +    (PPC_PCR_MASK_POWER11 | PCR_COMPAT_3_10)
+>   
+>   #define PPC_PCR_SUPPORTED_POWER9    \
+>       (PCR_COMPAT_3_00 | PCR_COMPAT_2_07 | PCR_COMPAT_2_06 | PCR_COMPAT_2_05)
+>   #define PPC_PCR_SUPPORTED_POWER10   \
+>       (PPC_PCR_SUPPORTED_POWER9 | PCR_COMPAT_3_10)
+>   #define PPC_PCR_SUPPORTED_POWER11 PPC_PCR_SUPPORTED_POWER10
+> +#define PPC_PCR_SUPPORTED_POWER12   \
+> +    (PPC_PCR_SUPPORTED_POWER11 | PCR_COMPAT_3_20)
+>   
+>   #define PPC_LPCR_MASK_POWER9                                                 \
+>       (LPCR_VPM1 | LPCR_ISL | LPCR_KBV | LPCR_DPFD |                           \
+> @@ -75,6 +83,7 @@
+>   #define PPC_LPCR_MASK_POWER10   \
+>       (PPC_LPCR_MASK_POWER9 | LPCR_HAIL)
+>   #define PPC_LPCR_MASK_POWER11 PPC_LPCR_MASK_POWER10
+> +#define PPC_LPCR_MASK_POWER12 PPC_LPCR_MASK_POWER11
+>   
+>   #define POWERPC_FLAGS_POWER_COMMON                                       \
+>       (POWERPC_FLAG_VRE | POWERPC_FLAG_SE | POWERPC_FLAG_BE |              \
+> @@ -86,5 +95,6 @@
+>   #define POWERPC_FLAGS_POWER10 \
+>       (POWERPC_FLAGS_POWER_COMMON | POWERPC_FLAG_BHRB)
+>   #define POWERPC_FLAGS_POWER11 POWERPC_FLAGS_POWER10
+> +#define POWERPC_FLAGS_POWER12 POWERPC_FLAGS_POWER11
+>   
+>   #endif /* TARGET_PPC_CPU_INIT_H */
+
 
