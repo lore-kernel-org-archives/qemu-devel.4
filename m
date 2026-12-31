@@ -1,89 +1,154 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6953A606A31F
-	for <qemu-devel@archiver.kernel.org>; Thu, 31 Dec 2026 03:20:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C90C4606A31F
+	for <qemu-devel@archiver.kernel.org>; Thu, 31 Dec 2026 03:41:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=10xengineers.ai header.i=@10xengineers.ai header.a=rsa-sha256 header.s=google header.b=SsIOaZpQ
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=HwzYZgF+
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xj6h9-0004DW-Lb; Wed, 30 Dec 2026 22:19:15 -0500
+	id 1xj71o-0007e9-To; Wed, 30 Dec 2026 22:40:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <bilal.ali@10xengineers.ai>)
- id 1xj6h8-0004D6-1W
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 22:19:14 -0500
-Received: from mail-wm1-x329.google.com ([2a00:1450:4864:20::329])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <bilal.ali@10xengineers.ai>)
- id 1xj6h3-0003YY-SV
- for qemu-devel@nongnu.org; Wed, 30 Dec 2026 22:19:12 -0500
-Received: by mail-wm1-x329.google.com with SMTP id
- 5b1f17b1804b1-4bdb779be7fso50647275e9.1
- for <qemu-devel@nongnu.org>; Wed, 30 Dec 2026 19:19:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=10xengineers.ai; s=google; t=1798687148; x=1799291948; darn=nongnu.org;
- h=message-id:date:cc:to:subject:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=Ifl9C5qWNkoymJruxwa2sSFSkyXRUP5yv8WtCdgv4VQ=;
- b=SsIOaZpQPKe83IxfMHIkS5vfRKRNoV3kqg28ImUPlqqO+sgNoQOUrwGcD0EIzQ7pMy
- lX4EnNcVZEPax8K+puF4zf5vy7wnI2dTaVNy/b5qy9WIAPcpHmpowYxOMdBiz3jyW9KR
- kdHXtfbfsrFY/pRZOA2gi7PQ+YT9AOJN4jZQRzribjVnxcC9ErN2T1lEzbIGvZZ19oYm
- pUg06YLCU4ataGJLGVOmLhgSdRi9kqgkME4/0P6dwjuJwV2nPaSYsdKwtInWVjgcuMBt
- L5/1Br3o+4GW4XasIXo6itpRMnogjqUCcMz0L/abt5AAdz4IhkBoAO6xFvZVc7PeTi0b
- UqAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798687148; x=1799291948;
- h=message-id:date:cc:to:subject:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Ifl9C5qWNkoymJruxwa2sSFSkyXRUP5yv8WtCdgv4VQ=;
- b=NxGqcC2KIJlY5I4euqO+Do1m8uGSjyBAncNGpGdwz1Lxv+ZWjOTDk7YCaqWPNogodo
- Rk0+IjtI8iG0Zfof73oW0U8HfvOK3Tf67FtfgT+pfpcKEceD5sZN/vtxhKDeN5NuFjgK
- MsnwxaJSfe0VZmk0VNmRO6neDTZN6iCgMD4dmVZC/HDDnCpnbTm7j0qNWU1/0QidEzOa
- plSsxh1sgTauM9jcbg2R3HNhZ6T0K5KK34AbEOvDm/EQBHftK2oZUMw68dViqiW6qBUg
- gQavXqKeQe/iT9cXELfZeVP3KjVGejGNC9s1pVvtin/Mea7W38STV+LNwT1V76Ut8E+N
- c3lg==
-X-Gm-Message-State: AB4q+uErMEDGGCj/VZjEOAZ8oL14H0/9tuXAS/41jTbU0vGUD06O8oUQ
- qTgwCg470K04cdg9xyb7YE2mykp68Ulc+C4ZdQqBuANd7UoN3Ovy5T7lEsxCg7SiAP0sRIxMvBo
- Abo/6
-X-Gm-Gg: AZFdTZd6w2hpTIHkVS66im4Qxfzmv2VH4rEEObX3uIsOP0VCyxXJo84yLGyMP1wJ5N2
- ZI1mIvEkarzVyxto+3KtLpARfVd/kTcE0+lW9PkJosIQcsXxNZRbzYFilkq81FgdpXV10mOS1wU
- +KkDSgIVcEvD0DXvzBhXxFTmjVDDDe8Jvme12oXZ9A4ablg47CZksX9tL+1jEn9Mwc16XRtS1Qg
- fcyYA5ZJq8n+BTSI9MYB2hNfEP06Lbhu4Rs8xon/dLOtiSW/k+FOZ8USPTnwQSYjHIDjYuaKu2p
- qnOGKR8ci3LYM7FM+JqeqC0pWGN/SIc3nKLoK6iUiR15suXH2p1gtXX7KgFRSKJlm/siXDgyJy2
- 5mmQjDku/K3nDUkwYfsVEXJonLidJsGUOvxXp1tFkUL/efcBynp6UlnURTtYz5QitAGiVnlJgrE
- Ya/IANLNMq/9599/3PbLWIhAp6RSXyDgDnLHK4HZGBdvS6fgjdXc41qD8ZWcl0uiO4nqeWncj9r
- ynQdFXMbV9LiXjFjHBTQTsVp7Xm8KeHH6W2OM5M/IQAnVnFoyMDJebeXqO9B2BhUra/YO3io9Dc
- ufWPM4+RLXCtQkfJ3uXGVSh4loq62A8nxsLcGpc6lbVEfMxSJ0Msme5IT7NPsVc=
-X-Received: by 2002:a05:600c:4f47:b0:4bd:bed9:22b5 with SMTP id
- 5b1f17b1804b1-4bdcf8d0815mr485738865e9.23.1798687147773; 
- Wed, 30 Dec 2026 19:19:07 -0800 (PST)
-Received: from [192.168.100.150] ([182.180.105.19])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bf47c57cbdsm29382915e9.4.2026.12.30.19.19.05
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Dec 2026 19:19:07 -0800 (PST)
-From: BilalAli10x <bilal.ali@10xengineers.ai>
-Subject: [PATCH] target/riscv: reset mstatus.MPP to M when U-mode is not
- implemented
-To: qemu-devel@nongnu.org
-Cc: qemu-riscv@nongnu.org, Alistair Francis <alistair.francis@wdc.com>,
- Palmer Dabbelt <palmer@dabbelt.com>, Weiwei Li <liwei1518@gmail.com>,
+ (Exim 4.90_1) (envelope-from <nutty.liu@hotmail.com>)
+ id 1xj71b-0007V9-5d; Wed, 30 Dec 2026 22:40:25 -0500
+Received: from mail-japanwestazolkn190120001.outbound.protection.outlook.com
+ ([2a01:111:f403:d406::1] helo=OS8PR02CU002.outbound.protection.outlook.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <nutty.liu@hotmail.com>)
+ id 1xj71Z-000769-0U; Wed, 30 Dec 2026 22:40:22 -0500
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=RYlzC+ne+DqvOKIC7txE/VrIUnCXT1Rh9Bg6g1YStPVTFiNMMAcxV+N5ohUeBprOFfoQY2R4jXylfOfR5PPRNjiob5jACw0o/5lZCkFHRRuZV/9Ycl0YfRumscw0E/guW0pKiblviGB+KEC9qASFawnjbOCSZSe8Cyn/CeQS/Arh4QWo3o0GpU5X2MSLpKaTlDkWza8lLQkcI1JbKpMONKlXLx7vnrJ3MGWrvl5zA4jTS8jYqdsHtHVfiJrebnl74DBN7F60Z8EoFW3ngw04YE+zS2tYsEfS+qtVEofI0ZB170AVZu3zb434QfxhZIOT4lvm15fKC9D+EC0lx6+qlw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ejQ9T2OCwqD3gHUcLlBGmD+zmzfPzdqwhxr5K12MaWw=;
+ b=OEyhc5x6bOZvzJKut5NRnJYPI8HQ/AM4xM+qIatozwndQ/je8ICCzoQ6/Rx3PzCsEHQodHi8JJIytljzPAGfFqf1ECR5STI4SzGIDAh8aYBDRSX+fo0+3m0TtoD1Bw9TF/W+QF917VDGxsEPaDbP2jkkuwrcfu9mK6OXSh2aGBK3kdlUy9TYqReqSacXrC2X3zN2mC0RfvpNxrrNLWdBqZZBSeVUzCEt28MsXDwzF7eXFsTSew7tO4gDfaRQ1+bVq2ejXQc4PZW1Uc6ji9WnYkd9ioB6GUdBWmaiJafy0qacs7alvzVR7wW4VaIAubTmI0znZTj+OzaVYCCBZkPFzQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ejQ9T2OCwqD3gHUcLlBGmD+zmzfPzdqwhxr5K12MaWw=;
+ b=HwzYZgF+NVI4Ey9x+H0GSBzW5Jz0L7Rr1tqL8alkqDfFTq5Xxft/GpcAJsXpxWtc/7eyZNcMA237HoZECOF5jtq7pLJr8UUEEFIME90gDMRmheahrhlE/rDN7mJpsk14Ri9OKvmVCLxj0o5zSULZnfMrJIyQq3NT4mshE7EdewzWEutBGw0ssQyi27pZJ/WEPmoBNrzDfPkFuKqC/MgYvkBTguNL9kdEhQ3MsyWJfIPPABS/Mw9tnZtlSGPvX0W8QiHO8xD6PVPWAhXTkEeHBx0zg+6DtsN9zHa2Jfd813zCO7Y8tKyqf8D1FqdaQhuazysg2evWtLcGACh7a+b1YA==
+Received: from TYZPR04MB7491.apcprd04.prod.outlook.com (2603:1096:405:40::7)
+ by OSQPR04MB8873.apcprd04.prod.outlook.com with HTTP via P2P; Thu, 31 Dec
+ 2026 03:40:12 +0000
+Received: from TYZPR04MB7491.apcprd04.prod.outlook.com
+ ([fe80::a450:2576:3b21:6230]) by TYZPR04MB7491.apcprd04.prod.outlook.com
+ ([fe80::a450:2576:3b21:6230%6]) with mapi id 15.21.0779.007; Thu, 31 Dec 2026
+ 03:40:12 +0000
+Message-ID: <TYZPR04MB7491FDBB87BDF468A08AA00CF32FA@TYZPR04MB7491.apcprd04.prod.outlook.com>
+Date: Thu, 31 Dec 2026 11:40:07 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] tests/tcg/riscv32: Test VS timer interrupts when
+ toggling STCE
+To: Xiuyuan Zheng <zhengxiuyuan3@gmail.com>, qemu-devel@nongnu.org
+Cc: Palmer Dabbelt <palmer@dabbelt.com>,
+ Alistair Francis <alistair.francis@wdc.com>, Weiwei Li
+ <liwei1518@gmail.com>,
  Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
  LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu@processmission.com>
-Date: Thu, 31 Dec 2026 08:19:04 +0500
-Message-ID: <179868714440.938399.14074233631887664381@10xengineers.ai>
-Received-SPF: pass client-ip=2a00:1450:4864:20::329;
- envelope-from=bilal.ali@10xengineers.ai; helo=mail-wm1-x329.google.com
+ Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org,
+ qemu-stable@nongnu.org
+References: <cover.1798585424.git.zhengxiuyuan3@gmail.com>
+ <1be9c2a65908c8f626ac9eeb45fdfd707ced901a.1798585424.git.zhengxiuyuan3@gmail.com>
+Content-Language: en-US
+From: "Nutty.Liu" <nutty.liu@hotmail.com>
+In-Reply-To: <1be9c2a65908c8f626ac9eeb45fdfd707ced901a.1798585424.git.zhengxiuyuan3@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SG2PR01CA0191.apcprd01.prod.exchangelabs.com
+ (2603:1096:4:189::6) To TYZPR04MB7491.apcprd04.prod.outlook.com
+ (2603:1096:405:40::7)
+X-Microsoft-Original-Message-ID: <4c082fec-3d70-41bc-a4a7-a52d6b97349b@hotmail.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: TYZPR04MB7491:EE_|OSQPR04MB8873:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: c9b60e6b-f516-4934-8705-7ae47000c67e
+request-id: a03f7d00-3683-45d4-ff89-08df66efc62e
+X-MS-Office365-Filtering-Correlation-Id: a03f7d00-3683-45d4-ff89-08df66efc62e
+X-Microsoft-Antispam: BCL:0;
+ ARA:14566002|12121999013|22091999003|24121999003|23021999003|19101099003|15080799012|4140399003|25010399006|8060799015|5072599009|19110799012|6090799003|51005399006|261223233016899003|40105399003|3412199025|440099028;
+X-Microsoft-Antispam-Message-Info: =?utf-8?B?SzhDcy9BeGdOSTRuajBUMnFpT0J4Zy9BQlFnUW02RC9ZeGZkNElrbHRZOE1P?=
+ =?utf-8?B?djNmM20yd3Y1bGgxNHB2MFM1TTZzMGpLWUhEV3ZWOU43VHlGOWxpeklGYTFw?=
+ =?utf-8?B?THNKemZ1cFpKRENJOW9sazZKcWZjZlp3YnV3YVNkOUNEYXhmcDRnREVqTllB?=
+ =?utf-8?B?YUVDOVdGeTZqMHdpMEIrVmREbjJhKzE4VTlvcGZmVGFMc204czh2NzloWC9F?=
+ =?utf-8?B?ODV4TU9kRGJGMDBVWDlDSkdLbWFTS1RyRndWSVRTZDNjcjZTTlIyY3YxMU1w?=
+ =?utf-8?B?NVg2dFNBeG1tNXBRNkRNWnFKYlIwZVU0QmdkSjhLNTFzQW0vcVpQUlkzZXJQ?=
+ =?utf-8?B?ZFhWN1lNQmhFdC9RYUZpV2s0TGRYN0IwYytuS08yV0tCM24rbU4xQ3QvRVJD?=
+ =?utf-8?B?ak5WdFNYbnF1UWttQk41emppckQ0eWlIYWFmeUZXK20zUUtZcFdjNmNXcjNa?=
+ =?utf-8?B?cjNncDF2U251aGdzYjNSYUFPUnFYaVJUVzVhYjJSTGhZNTZsdFRtSW42K2JR?=
+ =?utf-8?B?L2hiOHlQTUtidHVTNzdIUU9QdlNwY1F6YXpVeE9mdEtwQzQ4WmJQV1R5SFMr?=
+ =?utf-8?B?VDFoZ2hzNlVISWFWWmpuRGh5VjlpeUNPUzdkNTJyU2VhWnBLV01KMkNEcVU0?=
+ =?utf-8?B?b0E0U2RRcmxDcE10U1BYSkp1VTBHeTF1NGZSRUtvR0tUcjdVSHR3NE9qZUhy?=
+ =?utf-8?B?a3NadEpVQWlOakxmVGozN2NPRVRwUnExRjZEQ05iV3JxdkYvYzNvUVZVRG1m?=
+ =?utf-8?B?MWp6OHVhcTVhUVphRFdsOWUrcDJmUm1DWXpDQnFqenI0KythZ25JNjZENW05?=
+ =?utf-8?B?WFRkZ21mSFV1SHNnek1MZ1dvNnk1ZUd2d1kxNFdadDNscTlzaHRvUHFwWXlO?=
+ =?utf-8?B?cHZDeVo1bk1LdU8yVzE4VDhSTVpoSDZadG1rT0hiRTNzTGI4dDJKVlFiSy9y?=
+ =?utf-8?B?WHAyYlcyVDFLd3d6QVhZNHlCWWpiMjNmYXo2SzhWZ2ZDZ0dsZ0xzWEVmRTll?=
+ =?utf-8?B?UUFDczJTNjlhZmZpTTc5MHNrdW5vendaZzRlcmNTZU16YkUxZFNvRnREeThE?=
+ =?utf-8?B?ZlpnVGhOTFRkVVo1MjE3L3dpMHJ2REJaUjlTVExaWnFBbVFBcjJUZ1gxMm9a?=
+ =?utf-8?B?bjVBQjhhVkVkeVZ3WWsvV08zU1BXdnBzS3RDQ2xFbXlZOVJjYUFCZ3AyMUpj?=
+ =?utf-8?B?d0NLL3diaWF4Wll2VVE0WG9iL3NWWXp0ajdwTWdVMXRTSkNXVGtWVFFXU2Ev?=
+ =?utf-8?B?WGZtaVdCSUZLMVZyS0dMTDYzbkU4Y3krOEpnUWgxTXFiMWUycVFZTkk0WXlR?=
+ =?utf-8?B?b25ocHdhMUx6N20reXZheE9GRGo4ODNBbTB0TFpJc3RxU1NOSmQyNklWaWxG?=
+ =?utf-8?Q?HqsnHcWUx8UqwsKBScs2jVtnh8WO5aYE=3D?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?MEVtWDExS0dmdTcrZG9keVg5Ymkxem5xRmxSSmRHNzFLaWJZWGJVMnQzMmpR?=
+ =?utf-8?B?SUtMb1dmZFFYb21EcWJjUmczZUtxbXU3VkIrNGZadzZNVTEvckI0NWQ0SnZj?=
+ =?utf-8?B?bTlWMWdOTjZmUWlIaHVuN0JnU28vWmhycWNhY1Q0ZE02R1NoWHBiWXl4OWkz?=
+ =?utf-8?B?cEFxZ2MwWFNhQnVaOUtBRkdwRi9Ia0xBT0R2RzlvdGgzcTVaU1ozSkUwTVRm?=
+ =?utf-8?B?ZTZwek42M3BJV2lOUnNiQThoZFd0aEc1cUhmRDJQY3pJN01USWdtOWFWN3lx?=
+ =?utf-8?B?dlJVeUdESENwWGh2MDJ6S1BrOExsNVUrT3UvUDMzZnl6YlJBVEtjMDI1cVpT?=
+ =?utf-8?B?ZVpHalVXNHh3T1VGejY5emVmMUtlOXhXZndKeXFWUmUzNitvQ09vTkpmU0Uz?=
+ =?utf-8?B?OXJpcmpaLzVTZVo2ODAxRXNVTUNRRUdzdS9HYm4raHp0YVQvcFRLeWpqTzZ5?=
+ =?utf-8?B?cTEwM2FWZ2FkTjEzWUhFRDNDbzl2M044R3g1T0hONzNRSFpjemRza002cFJj?=
+ =?utf-8?B?RmJvVGJIQmQ2RzE4STVYRWZsVEF1MmUxdU04aGcxN2R3ajYvQjF1dlVsblVu?=
+ =?utf-8?B?ZnNiT1NsZVU4MW92bWJTWWZUTVgrVW5EUWJpdXdQZituMTllUENFaXdFV1JL?=
+ =?utf-8?B?WFJwS0NONFk4SnhjaHArb3U1bm16Y0FSUUViNWpxc3JMV0g5eGdVOUV2Q21y?=
+ =?utf-8?B?ZlpsS0VERnFHOHRZOGFaQ0dQMzZ6Nng0V0NvNDczdXhXcEdRcVdMeWJFdURD?=
+ =?utf-8?B?UWZpUnU3NEh0VDdJUjdiU01nM1BPKzVzSkFyQlYxUFpDWE9GYkZsaTdOejNt?=
+ =?utf-8?B?L0xZSEZ6MjUxNUxQRHlBdWJ0ZEx4QVUwSWZFaE85QnpkMVVkTHJQaW1BdjVO?=
+ =?utf-8?B?QXVVRUtGcmpnOWxmSzIzdExDTmtjbWMzMlkzaTFRZXJqUStJQjVWbDhHeGJa?=
+ =?utf-8?B?QUxReHhoeEp1TFhIOCsrT3VUN1BqT2RyMTdGZ2tGcDdpQVp2ZCtmdUxXWWhG?=
+ =?utf-8?B?RTBvaDliNlN3WjFPZFBCUithSlltYW9udEtpaTRKQTBhNVQrakRmY1EzVmhz?=
+ =?utf-8?B?RUxqMTQ0VGtXSm5kMUh1WjczRkxtd1VPWmtmRlRYdVpvM2sxaG5EVWwrN25H?=
+ =?utf-8?B?VVF4MUhIdXNIVm9ucFp3emI2OW9OMUJzZVNRak83RE9SUHl6UGRoSTBXSTFx?=
+ =?utf-8?B?RFMrUi9uWEFOUWc4cDJ0cnZ4aUhvc0RmeVQzcGJTeG1kSGZ2VnpMSUFLbUJT?=
+ =?utf-8?B?REpkTGpKMEpYYjY0MnplR0dUTVIwWFU0VG5WbVFoeWpjd3J1QXRxbWlneXFm?=
+ =?utf-8?B?cXRkSzVtMHBwdGZkUFE4eXJxT0ExcVdjcDd3bkxWcVppVmdGL2oyTENtVmo5?=
+ =?utf-8?B?dkhYWmFRVzdTUzE3ekZ5YTZjdkd0ZzVHL1RIVFl6SU5aZWxhQlFncFM3akNK?=
+ =?utf-8?B?V2U5WVM1eUoweVNqTHI0L1BFNjRXSStUaGRTVG0zSGRhK242b0tUSHpHZC81?=
+ =?utf-8?B?LzNDbVdZTnUyK3JsSUJxTUg5T2FyRDIyNjIrcEdRRlcxM2FFMWMyVGZXbzR6?=
+ =?utf-8?B?MlBIZ3BmM1lqTzR3TTFFQlRVNkJiaUZuSVdrdm1IRHZQK0tqQUJVSE00UTRN?=
+ =?utf-8?B?emwyQXREV3dSMmI5d2M4b29uQW1hWTBkWVZsYVQyWTkrNWhORFlGOFR1aE5W?=
+ =?utf-8?B?N0tnRGtXclVRNHlWR2xYRXdCcFJ6ZFpDT0luejIxc2lBRkhKOUJZVy9YZDR6?=
+ =?utf-8?B?dFpKSDVvc2NzME01UG5GRjFiS1poTzBIUWw0eDZuZXQvaU90R3dUb2FjeUxn?=
+ =?utf-8?B?SWhzVk9xMVRPNFlDTTcrY1o0Y2ZPeU1NTmZnSy9DSmt4SFFlSFhUWXE1ZXZI?=
+ =?utf-8?Q?QR2S2gewh+rWc?=
+X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-c3e7a.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: a03f7d00-3683-45d4-ff89-08df66efc62e
+X-MS-Exchange-CrossTenant-AuthSource: TYZPR04MB7491.apcprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 03:40:12.2047 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSQPR04MB8873
+Received-SPF: pass client-ip=2a01:111:f403:d406::1;
+ envelope-from=nutty.liu@hotmail.com;
+ helo=OS8PR02CU002.outbound.protection.outlook.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -95,151 +160,103 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-The priv spec says xPP "can hold only privilege mode x and any
-implemented privilege mode lower than x". On a hart with only M-mode,
-MPP must always be M.
 
-Reset leaves MPP at 0, and legalize_mpp() keeps the old value when a
-write is not valid, so MPP stays 0. An MRET then switches to PRV_U.
-Since 6ff57ae57e8e made UXL read-only zero without U-mode, the next GPR
-write in that mode hits g_assert_not_reached() in gen_set_gpri():
+On 12/30/2026 7:37 AM, Xiuyuan Zheng wrote:
+> Add an RV32 regression test for GitLab issue 5146.
+>
+> Set vstimecmp to zero while henvcfgh.STCE is clear, then verify
+> that mip.VSTIP is initially clear, becomes set when STCE is
+> enabled, and clears again when STCE is disabled.
+>
+> Avoid rewriting vstimecmp between checks, since doing so would
+> trigger a timer update and mask the original bug.
+>
+> AI-used-for: tests
+> Signed-off-by: Xiuyuan Zheng <zhengxiuyuan3@gmail.com>
+Reviewed-by: Nutty Liu <nutty.liu@hotmail.com>
 
-  ERROR:../target/riscv/tcg/translate.c:444:gen_set_gpri: code should not be reached
-
-Set MPP to M at reset when U-mode is not implemented. helper_mret()
-already writes MPP back as M in that case.
-
-Add a test that checks MPP after reset, after a write of 00b, and
-after an MRET on an M-mode-only CPU.
-
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5322
-Fixes: 6ff57ae57e8e ("target/riscv: change mstatus bits for read-only if S or U unsupported")
-Signed-off-by: BilalAli10x <bilal.ali@10xengineers.ai>
----
- target/riscv/cpu.c                         |  4 ++
- tests/tcg/riscv64/system/meson.build       |  5 ++
- tests/tcg/riscv64/test-mstatus-mpp-monly.S | 71 ++++++++++++++++++++++
- 3 files changed, 80 insertions(+)
- create mode 100644 tests/tcg/riscv64/test-mstatus-mpp-monly.S
-
-diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
-index 39d836ca..ce0dc752 100644
---- a/target/riscv/cpu.c
-+++ b/target/riscv/cpu.c
-@@ -1006,6 +1006,10 @@ static void riscv_cpu_reset_hold(Object *obj, ResetType type)
-     env->misa_mxl = mcc->def->misa_mxl_max;
-     env->priv = PRV_M;
-     env->mstatus &= ~(MSTATUS_MIE | MSTATUS_MPRV);
-+    /* MPP can only hold M when U-mode is not implemented */
-+    if (!riscv_has_ext(env, RVU)) {
-+        env->mstatus = set_field(env->mstatus, MSTATUS_MPP, PRV_M);
-+    }
-     if (env->misa_mxl > MXL_RV32) {
-         /*
-          * The reset status of SXL/UXL is undefined, but mstatus is WARL
-diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
-index f3e3a90e..bc7d45c1 100644
---- a/tests/tcg/riscv64/system/meson.build
-+++ b/tests/tcg/riscv64/system/meson.build
-@@ -162,6 +162,11 @@ tests += {
-     'qemu_args': ['-cpu', 'max,smpmpmt=false,smdbltrp=true,ssdbltrp=true,smrnmi=true', qemu_args],
-   },
- 
-+  'test-mstatus-mpp-monly.S': {
-+    'cflags': cflags,
-+    'qemu_args': ['-cpu', 'rv64i,zicsr=true,pmp=true', qemu_args],
-+  },
-+
-   'test-misa-G.S': {
-     'cflags': cflags,
-     'qemu_args': ['-cpu', 'max', qemu_args],
-diff --git a/tests/tcg/riscv64/test-mstatus-mpp-monly.S b/tests/tcg/riscv64/test-mstatus-mpp-monly.S
-new file mode 100644
-index 00000000..93c7461f
---- /dev/null
-+++ b/tests/tcg/riscv64/test-mstatus-mpp-monly.S
-@@ -0,0 +1,71 @@
-+/*
-+ * On a hart with only M-mode, mstatus.MPP can only hold M (11b),
-+ * and MRET must stay in M-mode. See Gitlab 5322.
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+.option norvc
-+	.text
-+	.global _start
-+
-+_start:
-+	lla	t0, trap
-+	csrw	mtvec, t0
-+	li	t2, 3
-+
-+	/* mstatus.MPP must be 11b after reset */
-+	csrr	s0, mstatus
-+	srli	s0, s0, 11
-+	and	s0, s0, t2
-+	bne	s0, t2, _fail
-+
-+	/* Writing 00b (U-mode, not implemented) must leave MPP at 11b */
-+	li	t0, 3
-+	slli	t0, t0, 11
-+	csrc	mstatus, t0
-+	csrr	s0, mstatus
-+	srli	s0, s0, 11
-+	and	s0, s0, t2
-+	bne	s0, t2, _fail
-+
-+	/* MRET must return to M-mode: the csrr below would trap otherwise */
-+	lla	t0, 1f
-+	csrw	mepc, t0
-+	mret
-+1:
-+	csrr	s0, mstatus
-+	srli	s0, s0, 11
-+	and	s0, s0, t2
-+	bne	s0, t2, _fail
-+
-+	li	a0, 0
-+	j	_exit
-+
-+_fail:
-+	li	a0, 1
-+	j	_exit
-+
-+trap:
-+	# Any trap is a fail code 1
-+	li	a0, 1
-+
-+# Exit code in a0
-+_exit:
-+	lla	a1, semiargs
-+	li	t0, 0x20026	# ADP_Stopped_ApplicationExit
-+	sd	t0, 0(a1)
-+	sd	a0, 8(a1)
-+	li	a0, 0x20	# TARGET_SYS_EXIT_EXTENDED
-+
-+	# Semihosting call sequence
-+.balign	16
-+	slli	zero, zero, 0x1f
-+	ebreak
-+	srai	zero, zero, 0x7
-+	j	.
-+
-+	.data
-+	.balign	16
-+semiargs:
-+	.space	16
--- 
-2.43.7
-
+Thanks,
+Nutty
+> ---
+>   tests/tcg/riscv32/system/meson.build   |  5 +++
+>   tests/tcg/riscv32/test-henvcfgh-stce.S | 45 ++++++++++++++++++++++++++
+>   2 files changed, 50 insertions(+)
+>   create mode 100644 tests/tcg/riscv32/test-henvcfgh-stce.S
+>
+> diff --git a/tests/tcg/riscv32/system/meson.build b/tests/tcg/riscv32/system/meson.build
+> index 44388af..400a93b 100644
+> --- a/tests/tcg/riscv32/system/meson.build
+> +++ b/tests/tcg/riscv32/system/meson.build
+> @@ -23,6 +23,11 @@ tests += {
+>   }
+>   
+>   tests += {
+> +  'test-henvcfgh-stce.S': {
+> +    'cflags': cflags,
+> +    'qemu_args': ['-cpu', 'max', qemu_args],
+> +  },
+> +
+>     'test-mstatush-mpelp.S': {
+>       'cflags': cflags,
+>       'qemu_args': ['-cpu', 'max', qemu_args],
+> diff --git a/tests/tcg/riscv32/test-henvcfgh-stce.S b/tests/tcg/riscv32/test-henvcfgh-stce.S
+> new file mode 100644
+> index 0000000..5eacfe8
+> --- /dev/null
+> +++ b/tests/tcg/riscv32/test-henvcfgh-stce.S
+> @@ -0,0 +1,45 @@
+> +/*
+> + * Check that toggling henvcfgh.STCE updates mip.VSTIP without another
+> + * write to vstimecmp (GitLab #5146).
+> + *
+> + * SPDX-License-Identifier: GPL-2.0-or-later
+> + */
+> +
+> +#define ENVCFGH_STCE (1 << 31)
+> +#define MIP_VSTIP    (1 << 6)
+> +
+> +	.option	norvc
+> +	.text
+> +	.global	_start
+> +_start:
+> +	lla	t0, fail
+> +	csrw	mtvec, t0
+> +
+> +	/* Set an expired compare value while the VS timer is disabled. */
+> +	li	t0, ENVCFGH_STCE
+> +	csrs	menvcfgh, t0
+> +	csrc	henvcfgh, t0
+> +	csrw	vstimecmph, zero
+> +	csrw	vstimecmp, zero
+> +	csrr	t1, mip
+> +	andi	t1, t1, MIP_VSTIP
+> +	bnez	t1, fail
+> +
+> +	csrs	henvcfgh, t0
+> +	csrr	t1, mip
+> +	andi	t1, t1, MIP_VSTIP
+> +	beqz	t1, fail
+> +
+> +	csrc	henvcfgh, t0
+> +	csrr	t1, mip
+> +	andi	t1, t1, MIP_VSTIP
+> +	bnez	t1, fail
+> +
+> +	li	t1, 0x5555	/* FINISHER_PASS */
+> +	j	finish
+> +fail:
+> +	li	t1, 0x13333	/* FINISHER_FAIL, code 1 */
+> +finish:
+> +	li	t0, 0x100000
+> +	sw	t1, 0(t0)
+> +	j	.
+>
 
