@@ -1,73 +1,75 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AB71606A31F
-	for <qemu-devel@archiver.kernel.org>; Thu, 31 Dec 2026 21:03:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCE15606A31F
+	for <qemu-devel@archiver.kernel.org>; Thu, 31 Dec 2026 21:03:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=WL9SvQVT
+	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=XzKrevtE
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjNIR-0001SY-TN; Thu, 31 Dec 2026 16:02:51 -0500
+	id 1xjNIH-0001Qi-Uc; Thu, 31 Dec 2026 16:02:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <quintin.kong@foxmail.com>)
- id 1xjNIH-0001QZ-7t; Thu, 31 Dec 2026 16:02:41 -0500
-Received: from xmbghk7.mail.qq.com ([43.163.128.52])
+ id 1xjNIF-0001Q5-P2; Thu, 31 Dec 2026 16:02:39 -0500
+Received: from xmbghk7.mail.qq.com ([43.163.128.55])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <quintin.kong@foxmail.com>)
- id 1xjNIC-0003ee-Gc; Thu, 31 Dec 2026 16:02:40 -0500
+ id 1xjNI6-0002pR-2L; Thu, 31 Dec 2026 16:02:39 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
- s=s201512; t=1798750946;
- bh=+K6o0tTtzxLRe5XU92IqshUotBoh09MLIPD+RB1fgcY=;
+ s=s201512; t=1798750940;
+ bh=Mc3iCollX9KtGXdyY6bbLKQv1c+YS/TgqYy6iEww3VY=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=WL9SvQVTrQMifX0idEBI4QhS5HfUNCuE59jt3tbmQXhAK6WMMkYYRhl4+ODVLibOf
- nKQiZ7xymQJs48XiZxVTZmxO15wwgmTnjVrg1UH3on+JcKWeyf/UIfLWCqwOXsPIlb
- xRXnxQcQxNSchcxY6K7KAUNaODTelJyqxNATSCvE=
+ b=XzKrevtEPPGRXakVlp6mZ0yAKotxHD9mRDfy8k706MekCkzSy9bl3MSigxn/EKPzD
+ D2/+CRgozqRKbyxBqkxcSEF2kQ6+7eQ79cyU++rp0vKhZ2x6HS5TQiV2C2PNBwaTZg
+ NYl9TwNPO2zHq4+XnfbTcSNSgv5vubP6/s2UNudU=
 Received: from Dell265.tail216f96.ts.net ([198.137.20.39])
  by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
  id 90B2843; Fri, 01 Jan 2027 05:02:16 +0800
-X-QQ-mid: xmsmtpt1798750943t7yle3ik5
-Message-ID: <tencent_CF6724C1DF73119A87DE8BD522CDB10E5E07@qq.com>
-X-QQ-XMAILINFO: NnYhxYSyuBnL9fGEdd9lK7QpjZ3dBhgzdxyI1gqaF0N5a/Ug4vvB+jBnMI1Nuq
- EmfKhUGcKTjJo1sOmlpX4N3PUHPOjZ0oIg4Ky1m2NETzCrEUK8DkFDwYMf8osLxyPiXEwvWI89kc
- xGPk8kmYAZcwB4cF4JCp/I+yoK+KNWqouaQj++SH+l2IwomJo4doY7pJrk+NjqhSAHYBWOiD/1at
- r0z9BW8tj+0wymZnjQzG/I4GElp8FCuNOdB/hRKZOLirsLVoqcRIl3GMXMdYg99MvxnTs1PyoH1s
- zYBdnoO494hi7k0XtUfWsbJfXyosgmem4saO+8VADLzUr2XyrKGvEfyJbDVwlOfIvuNFfmlzQWmc
- 99achB6n8cu4y8WE9tV814MYDK1MILY7xDzJ4lHU1MwPmw0eXXzszlpBJ5diijo1vErdIKWsfia/
- tfYVKzIjUzap7qswMwe8EStZePcZMEiTb9URUjNWiejIVxwyWxfBHg88GufSohQkE59sB6xB+mE4
- 9/43c/fXbvwuVlUIr1QiHRaPbQxq2xpodc6bPJWSE/Ci2FIGGxGrEMvkBSRyqUUfVsjew4YlGEcB
- mp/OzNg0aBWPrMNrgO6u5gorQd4LlBmWQaZmibWIz5hYnDYS+WjFr4vZPuXmBcYCx1mcVW15YJvt
- PMb38yLYhaR2ZnFfLq1TQ+fTpSuP8STmPSGOeKrtPtv5D5bDmUwvxesCFmLnUh98ZIDzcb1DOKjS
- o+fPn13qgIUnQ7hKGpH+M9vwFHf6mEG4qy41cq0ccVu0SsLvdt+5VPqg7gpz9KcK72DdcXTb+gGN
- PW93PNW0eO5nM2l0cWdrvOqL3xpjd4QhoyxoafUiRLxpP8jw3v8e1SN6xDFABq0t/txx10BHbllL
- B3EStTLVEf+HuptxkVjIHbP2VeyanaW0VzdEJdVqG/acsbjG8AqXS1b6sV2CGbIcBDs2rJ4695K9
- pUx5qjefVAYgbm1K6J6oRZdwCxnWnoL58TKUytzEw2BbJJqKsRKzdvNRzisqNXIu9AQKMPtoLcsH
- QGTcad2IMj3bZnnhc5HnIo3GSIP9liZhJAenkzN/BjfxPrdKzy+PI2p+D/hjcz6jitH3wGfiG83t
- ajetD/NoLJHHb0CnPa+nTKkDks5WvDIm9nx1mjfFjeitqyyyetBDq1IBi/c/o9JjXTpMyq
+X-QQ-mid: xmsmtpt1798750936t5iaclh28
+Message-ID: <tencent_3C0E6E670041A373009A915EA855044DB507@qq.com>
+X-QQ-XMAILINFO: M1rD3f8svNznkO9M2CZlXeIgVi7mwrGGn/0+gn5lDACpxQ4/L948hlRoGjHVun
+ S6QLbXmt2+CCWYJuAQn2+SbQgNUd9dD38Zr8FZOqZBf9QHXAT28wkwXkd2vsKnSgmzeE62IgdIfN
+ UELr2f+WSIPog2J+RAvvYq+Uxc9E/gKcLYJ/7FiV2vfx5uZtgtthuCzHNbiB1kFvZArNFyVM+xcn
+ Nyo3Pny19yFzkWkVuu0BQdanYlBIkNspw67yblqDhgS/BERuSjvUMx2/vby+lZbiIwaWVVyotESg
+ jWbmOH+ksBqYerGXtGZj/NO8J53BlMP9wCKlOD7sBA+A5pbeBEUKjdQ840quibdlsAyi5AGHGc8e
+ Q9H3WzdS39vgw5Be7Ptl+LEf6ygEFGCu08dR4c4jF6Qn+/kB3vczsNz8VcHxkKWwS1wci1rr2V2V
+ JneE5yvgpncDQY5TNy5MxpZ9eSmUkXRl2Y3E9JLELMHWKFLjf3lldUKs888WnRWfmXjxXbaviarr
+ 6M7UXszjKXWoWVBSA70IPF7SqMREWftFnaXmRwEIqapZJARR+h00gZuJzNDApnwTKuelg+98fGYf
+ /jOtCqGr9tsJ6u88HH6ZOPqr0flnj1VyITPJrWX/om92+uAOpbdha/l3Li83l3VAcjxy3K51sDoP
+ JJo9VRB7xdQbQQ3hCXUo8/PL1ROsqms8tXA1XA/Uq3o8/Zovxeq/04gLLhD8s2o2mV5oyPqeZLC5
+ MaVYXjm4GQFx4xQwi77rgLz9Dn/VJcfvl+rNfdNV455rHO6e3WGABP4DNKTQAZtNxvRoDedjDDSQ
+ hrvqqZASQQAulmIpezjDzfYQ86HgvvFbBncFs3i1zKq4t9EiprcNVOHg/uILVzDfvrz/o7ewzwzU
+ hDDmRCyZF4p//5XQj8zDm9tAdogXQ1SW7zNCT7sZIJc5BiA6R9xshhJ5ARv1ibFpAvErreAxvgqo
+ s1cwp3mcZagY1GbN+sjzMd5SHES1scGIYnIboFBbxlmVMEFQGT2aSVo7f1u2LRt+h6Jr9sLU9Bch
+ YKvHRbNNSqo3Ab+AbQvcBHV7qxm7mQTdjTBBDOsQBGSKtLpvm2y456qiyWkXyUIRfxv8QAXfdRo3
+ hBvpFXMwm0QyY9cp0NjdM1If9tr1hCxywSLYK4
 X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-USESPAMBG: true
 From: Quintin Kong <quintin.kong@foxmail.com>
 To: qemu-devel@nongnu.org,
 	qemu-arm@nongnu.org
 Cc: peter.maydell@linaro.org
-Subject: [PATCH 4/4] tests/tcg/aarch64: Test MTE with SVE, LDAPUR and STLUR
-Date: Thu, 31 Dec 2026 16:02:16 -0500
-X-OQ-MSGID: <20261231210216.4046631-4-quintin.kong@foxmail.com>
+Subject: [PATCH 1/4] target/arm: Check MTE tags for SVE accesses in user mode
+Date: Thu, 31 Dec 2026 16:02:13 -0500
+X-OQ-MSGID: <20261231210216.4046631-1-quintin.kong@foxmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <tencent_0D0E07E72E41E873311A875EACD55E4D9507@qq.com>
 References: <tencent_0D0E07E72E41E873311A875EACD55E4D9507@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=43.163.128.52;
+Received-SPF: pass client-ip=43.163.128.55;
  envelope-from=quintin.kong@foxmail.com; helo=xmbghk7.mail.qq.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_score_int: 49
+X-Spam_score: 4.9
+X-Spam_bar: ++++
+X-Spam_report: (4.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
+ DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_PBL=3.335, RCVD_IN_SBL_CSS=3.335, RCVD_IN_XBL=0.375,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -87,107 +89,41 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Check that SVE, LDAPUR and STLUR accesses fault if the MTE tag is wrong,
-and do not fault if it is right.
+In user mode, predicated SVE and SME loads and stores never check the MTE
+tags, so an access with a wrong tag does not fault.
 
-For SVE, also check an access to two 16-byte blocks where only the first
-one has the right tag, and an access where the elements of the block with
-the wrong tag are inactive.
+The reason is that sve_probe_page() looks for the page flags PAGE_ANON
+and PAGE_MTE in the result of probe_access_flags(), which holds only TLB
+flags. Get the page flags with page_get_flags() instead, but only if the
+program uses MTE, because the lookup takes time.
 
-AI-used-for: tests
+Fixes: 95047cdeb3d6 ("target/arm: Record tagged bit for user-only in sve_probe_page")
+AI-used-for: code(partial)
 Signed-off-by: Quintin Kong <quintin.kong@foxmail.com>
 ---
- tests/tcg/aarch64/meson.build |  1 +
- tests/tcg/aarch64/mte-11.c    | 68 +++++++++++++++++++++++++++++++++++
- 2 files changed, 69 insertions(+)
- create mode 100644 tests/tcg/aarch64/mte-11.c
+ target/arm/tcg/sve_helper.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/tests/tcg/aarch64/meson.build b/tests/tcg/aarch64/meson.build
-index 2033356..fee476c 100644
---- a/tests/tcg/aarch64/meson.build
-+++ b/tests/tcg/aarch64/meson.build
-@@ -51,6 +51,7 @@ tests += {
-   'mte-8.c': {'cc_feat': 'mte'},
-   'mte-9.c': {'cc_feat': 'mte'},
-   'mte-10.c': {'cc_feat': 'mte'},
-+  'mte-11.c': {'cc_feat': 'mte'},
- }
- tests += {
-   'mte-8.c': {
-diff --git a/tests/tcg/aarch64/mte-11.c b/tests/tcg/aarch64/mte-11.c
-new file mode 100644
-index 0000000..2228b2f
---- /dev/null
-+++ b/tests/tcg/aarch64/mte-11.c
-@@ -0,0 +1,68 @@
-+/*
-+ * Memory tagging, SVE and LDAPUR/STLUR accesses.
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+#include <setjmp.h>
-+#include <stdbool.h>
-+#include "mte.h"
-+
-+static sigjmp_buf env;
-+
-+static void handler(int sig, siginfo_t *info, void *uc)
-+{
-+    assert(info->si_code == SEGV_MTESERR);
-+    siglongjmp(env, 1);
-+}
-+
-+/* Run INSN with the address P in x9, and check if there is a tag fault. */
-+#define TEST(p, fault, insn)                                            \
-+    do {                                                                \
-+        if (sigsetjmp(env, 1) == 0) {                                   \
-+            asm volatile(".arch_extension sve\n\t"                      \
-+                         "mov x9, %0\n\t" insn                          \
-+                         : : "r"(p) : "x0", "x9", "v0", "p0", "p1",     \
-+                         "memory");                                     \
-+            assert(!fault);                                             \
-+        } else {                                                        \
-+            assert(fault);                                              \
-+        }                                                               \
-+    } while (0)
-+
-+int main(void)
-+{
-+    struct sigaction sa = { .sa_sigaction = handler, .sa_flags = SA_SIGINFO };
-+    char *mem, *p1, *p2;
-+
-+    enable_mte(PR_MTE_TCF_SYNC);
-+    mem = alloc_mte_mem(32);
-+
-+    /* Bytes 0 to 15 have tag 1, and bytes 16 to 31 have tag 2. */
-+    p1 = mem + (1ul << 56);
-+    p2 = mem + (2ul << 56);
-+    asm("stg %0, [%0]" : : "r"(p1));
-+    asm("stg %0, [%0]" : : "r"(p2 + 16));
-+
-+    sigaction(SIGSEGV, &sa, NULL);
-+
-+    /* Bytes 0 to 15. Every CPU with SVE can load 16 bytes at once. */
-+    TEST(p1, false, "ptrue p0.b, vl16\n\t" "ld1b {z0.b}, p0/z, [x9]");
-+    TEST(p2, true, "ptrue p0.b, vl16\n\t" "ld1b {z0.b}, p0/z, [x9]");
-+    TEST(p2, true, "ptrue p0.b, vl16\n\t" "st1b {z0.b}, p0, [x9]");
-+
-+    /* Bytes 8 to 23: tag 1 is right only for the first half. */
-+    TEST(p1 + 8, true, "ptrue p0.b, vl16\n\t" "ld1b {z0.b}, p0/z, [x9]");
-+    TEST(p1 + 8, true, "ptrue p0.b, vl16\n\t" "st1b {z0.b}, p0, [x9]");
-+
-+    /* Bytes 16 to 23, with the address of byte 8. Its tag does not matter. */
-+    TEST(p2 + 8, false, "ptrue p0.b, vl16\n\t" "ptrue p1.b, vl8\n\t"
-+         "bic p0.b, p0/z, p0.b, p1.b\n\t" "ld1b {z0.b}, p0/z, [x9]");
-+
-+    TEST(p1, false, "ldapur x0, [x9, #8]");
-+    TEST(p2, true, "ldapur x0, [x9, #8]");
-+    TEST(p1, false, "stlur x0, [x9, #8]");
-+    TEST(p2, true, "stlur x0, [x9, #8]");
-+
-+    return 0;
-+}
+diff --git a/target/arm/tcg/sve_helper.c b/target/arm/tcg/sve_helper.c
+index c296fc8..8650063 100644
+--- a/target/arm/tcg/sve_helper.c
++++ b/target/arm/tcg/sve_helper.c
+@@ -6054,8 +6054,13 @@ bool sve_probe_page(SVEHostPage *info, bool nofault, CPUARMState *env,
+ 
+ #ifdef CONFIG_USER_ONLY
+     memset(&info->attrs, 0, sizeof(info->attrs));
+-    /* Require both ANON and MTE; see allocation_tag_mem(). */
+-    info->tagged = (flags & PAGE_ANON) && (flags & PAGE_MTE);
++    info->tagged = false;
++    /* Tags are only checked if TCF0 is not 0. */
++    if (env->cp15.sctlr_el[1] & SCTLR_TCF0) {
++        /* Require both ANON and MTE; see allocation_tag_mem(). */
++        flags = page_get_flags(addr);
++        info->tagged = (flags & PAGE_ANON) && (flags & PAGE_MTE);
++    }
+ #else
+     info->attrs = full->attrs;
+     info->tagged = full->extra.arm.pte_attrs == 0xf0;
 -- 
 2.43.0
 
