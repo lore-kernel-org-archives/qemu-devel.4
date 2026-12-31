@@ -1,95 +1,95 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD2B5606A683
-	for <qemu-devel@archiver.kernel.org>; Thu, 31 Dec 2026 21:57:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C1A5606A31F
+	for <qemu-devel@archiver.kernel.org>; Thu, 31 Dec 2026 21:57:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GPYjImKG;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Gxu/Jz19
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iFosyy1V;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=MYXUDqnx
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjO8O-0002YE-HO; Thu, 31 Dec 2026 16:56:32 -0500
+	id 1xjO8Y-0002bm-KN; Thu, 31 Dec 2026 16:56:42 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xjO8M-0002XX-Kt
- for qemu-devel@nongnu.org; Thu, 31 Dec 2026 16:56:30 -0500
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xjO8W-0002ap-Ds
+ for qemu-devel@nongnu.org; Thu, 31 Dec 2026 16:56:40 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xjO8K-0003Rf-CK
- for qemu-devel@nongnu.org; Thu, 31 Dec 2026 16:56:30 -0500
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xjO8U-0005Bp-Kb
+ for qemu-devel@nongnu.org; Thu, 31 Dec 2026 16:56:40 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1798754187;
+ s=mimecast20190719; t=1798754198;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=XXJ9ypDY2AOxVAmalw6mBL3xjy7VFUMWeYLCvMdaV+U=;
- b=GPYjImKGgyhV4WNK5aaTCJKEH8ivIFQmnlmxadumz+PI5yFyN6qS0uuN+YoXuer1sGoAak
- y5XmtjrlmvdHEONSxYyvdJJVdTBXdRX0U96UKKp//8CP/6KGwNvkQOUfQnxPxcyLyQjMsV
- bVLZk//v4GRVzs3R/swrnuSm6Vtp9SI=
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
- [209.85.222.197]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=SWXrbqJoIWI67nNPfPVrmoK5FoKi8MMDx293CLAjU/U=;
+ b=iFosyy1VR0uW0/AyQhu6vNURrU6bF1OsL1QHWpFUHwUnl6jKqe+f3aKSZbQHpumt9Rshbi
+ 1zQPIkpiOuyUDY935pXWHxGVRit0YNAvRkgEKPWz4nun855mLIeGS5cSWLCAeO3j4Xpeln
+ fVWvVI3roXzAUi8DeiqXaPcyuf4w3HA=
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com
+ [209.85.160.198]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-612-hfjwSLmQNZmR6ui-u3ewhA-1; Thu, 31 Dec 2026 21:56:24 +0000
-X-MC-Unique: hfjwSLmQNZmR6ui-u3ewhA-1
-X-Mimecast-MFC-AGG-ID: hfjwSLmQNZmR6ui-u3ewhA_1798754184
-Received: by mail-qk1-f197.google.com with SMTP id
- af79cd13be357-9545d18b186so118109685a.2
- for <qemu-devel@nongnu.org>; Thu, 31 Dec 2026 13:56:24 -0800 (PST)
+ us-mta-592-4Nmk4LxAMBK0ERRAI1OKVA-1; Thu, 31 Dec 2026 21:56:34 +0000
+X-MC-Unique: 4Nmk4LxAMBK0ERRAI1OKVA-1
+X-Mimecast-MFC-AGG-ID: 4Nmk4LxAMBK0ERRAI1OKVA_1798754193
+Received: by mail-qt1-f198.google.com with SMTP id
+ d75a77b69052e-56081472473so89221851cf.0
+ for <qemu-devel@nongnu.org>; Thu, 31 Dec 2026 13:56:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1798754184; x=1799358984; darn=nongnu.org;
+ d=redhat.com; s=google; t=1798754193; x=1799358993; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=XXJ9ypDY2AOxVAmalw6mBL3xjy7VFUMWeYLCvMdaV+U=;
- b=Gxu/Jz19MNUHpTz2+MAsA92KmhGIPlPakzLNGcY6OZJXkXE6dfL6dqVCk7N84XaETh
- sE33lG7aOXWd2gxE7KILAiil+6bcsLWGRyYMun9Jy1UY60D7giBhlurzS7B8MGeMxCmc
- MNTq17nsfmja3n2gVAU8xtjwQhourRKNryJtHnd0xWykf65Bi4ODMqZkKiy8QRsXnwD7
- 1tlJdR3aQBZTGSpN3n0livPLWFDSF2sPhy4fc81k2ahFCECcXB9WuBbWEsk1sESWe0Wz
- VKWndWwe3x1gW+7CyEh/2ZklTPxmi1m9zLfNNYZMjrsxD//veP9sPi0z0lPfygq2G5K0
- mlvA==
+ bh=SWXrbqJoIWI67nNPfPVrmoK5FoKi8MMDx293CLAjU/U=;
+ b=MYXUDqnxrYZEd9c2Dkrp7Gk4lbHlQh21/WE4AMYl0qWsEacXrnKz2J6xLQP60fsyde
+ 8B1OB7vmX7B/x26TxkRJT2m2i8R2JR+Il1gwUES8WngicUeEN109Dr65H3AsBRqYwXgO
+ eLHpZqJYY5v1RS9HxN2FxkZNTeh6LPGYegzqw/h8/bo9KI5pLNvi9a1s231cXoYhfoVC
+ QrC3eZq6ZuX+XJ/xImNS5OgoK0puacCfBne9yDFiLMYqeNvEI/foAzFjHh4VcEy1AtEF
+ TWGudlxSO8dpou4neClHK93T6yMu45aBNdzdjMMzhxcL+/0Xs1oklTRldkgeu2LP7xLR
+ Uoxw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798754184; x=1799358984;
+ d=1e100.net; s=20260707; t=1798754193; x=1799358993;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=XXJ9ypDY2AOxVAmalw6mBL3xjy7VFUMWeYLCvMdaV+U=;
- b=1tIZxPymVF48r6h0ImSJur8Kc2ptp/OLt10cAKxIpDvt2boCgQDOWgio+Z9ICaEg/w
- sEG6syxQyY2zDNqndfvQB6ox7Pp46Ba/KlrSKnx/7AM4KFJ6kniuha+ovGtYVYA3+JSg
- U+yMflGHZnb5nhTtV5XoqoHjUii1xKvtZfspZUqNHRlt9bEPSrjae8bsyWYVWm+oNT6h
- O7FyfAc0P838axhZVtnynJo36jpQc2MJTEilqpK8IFyWvTBqEqn/du4kMtelr4rxcWra
- KiyYAeE1x7a/OxvEgtXb3Nozxu++7amWf0VHZBhUxE6DQcpn0L8hQY9kLdGYqnDHzAi7
- GQRg==
-X-Gm-Message-State: AB4q+uE5VqpHY1jyFP/q99y5hWgAINe4WiqMjWPfgFX/I5z9WtAFI+hJ
- Q1Kj/+XeOrljpgfXs/ZzHQR3yrGwLsS+qgltsD8rABdX4C9WwYvM2wiqmvlRSDikr9eKvOdOY/d
- IVU1yp/V0/8CqtyO+YYNu3Clw8VRHOXiQnGc4Vr6MSbzQCXOiG8Xzp9JpMzkeM5npUkqYRU7Kk2
- O0ukXLl/w4+Ztqyq+RQcdbgv2Lx1h3LK+VV6Px8Q==
-X-Gm-Gg: AZFdTZdTnI5+njWMYIGSiUDHvbyTYU1Ke3EeQqOvgeiDTilf5i7c0bZ49daihxD4Oby
- SFijOsBZujeTWXc/XgQ6/x0TW8vdGD0z424ykn6vj0S5Y3RjZm3huVSvWXxXlCOTImLggKZ1vg2
- C21EZVgyhVRaHm87K2KX563b0PzAxos2k+0W8p8lC5a3W9Pydh/ArWTKsqwGAMuL3BIIut3CtAv
- llTnVK6vHf7E+5e36SgbhP+R7qVHfyXB25IxgqAqmG4aJDxOIz4FCuC5FE7iM5VERzlgRdHwVRl
- YycE+Wkr6p3nynxj2iQw7xu0EWxeKh361rH9aRa8kINccc4eu/FCoTlbKWLDwl3ulXhoVZ+uDIf
- Azh/r8IUcVRD+Eg/mX9EeNB3Pvpm8yZxW5NisjhZjN8jAhqEKJYVqW2w=
-X-Received: by 2002:a05:620a:4104:b0:96e:2c59:7d42 with SMTP id
- af79cd13be357-96e2c597ea1mr449294785a.56.1798754184114; 
- Thu, 31 Dec 2026 13:56:24 -0800 (PST)
-X-Received: by 2002:a05:620a:4104:b0:96e:2c59:7d42 with SMTP id
- af79cd13be357-96e2c597ea1mr449292285a.56.1798754183564; 
- Thu, 31 Dec 2026 13:56:23 -0800 (PST)
+ bh=SWXrbqJoIWI67nNPfPVrmoK5FoKi8MMDx293CLAjU/U=;
+ b=vClRbBXaPHeECDtdDK31ZrWY6aIYv2oRrmekw3A8IKBXRTKStmH1nmB8VYpvLhGrQp
+ 2h0LrVMuAo27jkaylt7+VQP+HLjiA6A1U0oFnWP0NQRxq9Pq+ejN8qt9k1ZK677aFT2P
+ Bu/kffCo3G2d8o9FnBt7MZEVsCC3G5YZOs5wTbggAD4OhX0i2tqZ30+sfoOxxd4dldjr
+ kVt/EInzoIG2o8fuB+PJaURp2M31EtFiPHvgWslCtg2v6isUOgCaD1p5lJ0s+P/5/+5H
+ 53NEdO2FePu0uRqKz3+E3pKtSvqrBWj5IzmaXHewOg2DDBWduLkvYxyQ69MguqZYCORi
+ cMdw==
+X-Gm-Message-State: AB4q+uGEona8vZGxoBL+og5++sLIYHLLz+KCwaKTIRknOnGlEIZ5W3+r
+ ur5ksKnDuEm6OoQ9UF52sj0VkM5PcDahT5fDLF2v5WD9HBZqChtKlCmq5MbCxxsqHGjxYwqcN9e
+ pAsBmaeW0XXTJm6bIiu9qpnbOUBWR6t0Vl8Tj/QrAhaBzosi1jQK35duLbJE58GFA4jzcTVqKeJ
+ boAS5M5F//ykMrXFzIK2uvTnYiJjccV86fjMDCtg==
+X-Gm-Gg: AZFdTZehWl5Z2xnV2xg1Zph5UegrGi0Sfbpf9FX7M3+d+TkLqwn+Oi0AUZsbArbUV1s
+ Aln0UYuiuyCJLz+TQ6DBa+0o3Huc0OkkV3LNrlQ5bk3j3T8eMwB5ZY/hF4ClNOyapNtOKtsz1lD
+ iwdaaOkvSogyI3Gw5vgLL24GUSYd7XTuj71QXsWhK5UHh5qJn0V81C6zfJ1HbYfektS6i31GEmX
+ bbEbtAdUCE3mb5bXFl/wlMM9nKJD53C02ZFI9H4xyyLDS8Fh00b8Iam1Fr1DgpSKF+TCwn4Wpmp
+ iztbRTx9M7JQLtAYqTQXGY4KT3HxQcIlfqz4Q3GY2Qyzvi6PNg0O/xdIn+N1au0z/9JTPnwpj34
+ HDIscBSHG4Kj6N8zwhSBw20ScBUpLk7R1Qq75y9NgSHGbPor7j2GI4LE=
+X-Received: by 2002:a05:622a:30c:b0:560:82f8:2a84 with SMTP id
+ d75a77b69052e-5608f43f5aemr486821511cf.26.1798754193536; 
+ Thu, 31 Dec 2026 13:56:33 -0800 (PST)
+X-Received: by 2002:a05:622a:30c:b0:560:82f8:2a84 with SMTP id
+ d75a77b69052e-5608f43f5aemr486821281cf.26.1798754192982; 
+ Thu, 31 Dec 2026 13:56:32 -0800 (PST)
 Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
- af79cd13be357-951def4ca31sm2861231585a.15.2026.12.31.13.56.23
+ 6a1803df08f44-9246ef15f87sm319759536d6.8.2026.12.31.13.56.32
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Dec 2026 13:56:23 -0800 (PST)
+ Thu, 31 Dec 2026 13:56:32 -0800 (PST)
 From: Peter Xu <peterx@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: Fabiano Rosas <farosas@suse.de>, Eric Auger <eric.auger@redhat.com>,
  Juraj Marcin <jmarcin@redhat.com>, peterx@redhat.com,
  Gavin Shan <gshan@redhat.com>, Peter Maydell <peter.maydell@linaro.org>,
- Zhao Liu <zhao1.liu@intel.com>
-Subject: [PATCH v3 1/9] rust/migration: Allow usize as the length of a varray
-Date: Thu, 31 Dec 2026 16:56:12 -0500
-Message-ID: <20261231215620.2067480-2-peterx@redhat.com>
+ "Michael S. Tsirkin" <mst@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>
+Subject: [PATCH v3 6/9] hpet: Move VMSTATE_VALIDATE() check into post_load
+Date: Thu, 31 Dec 2026 16:56:17 -0500
+Message-ID: <20261231215620.2067480-7-peterx@redhat.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261231215620.2067480-1-peterx@redhat.com>
 References: <20261231215620.2067480-1-peterx@redhat.com>
@@ -116,130 +116,79 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-24.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Zhao Liu <zhao1.liu@intel.com>
+To pave way for removing VMSTATE_VALIDATE(), move the usage of hpet into
+post_load.  To make it safer, loading the timers with the num_timers, then
+only check against the wire number at last.
 
-Since commit f9f70b50e3eb ("migration: Introduce VMStateStructMember")
-and commit 1f0b40dccfe5 ("Rmigration: Remove redundant flags"), the
-length of a varray is no longer tied to a specific integer type.
-
-This makes it possible to use `usize` type for varray length. It's safe
-since it is used only to resolve varray lengths in the local vmstate
-code and is not used for migration.
-
-Thus, implement a "dummy" VMState for `usize` so that it can provide
-VARRAY_FLAG, and panic when anyone tries to define VMStateField with
-`usize` type (including integers, pointers, [usize; N], Box<usize>,
-BqlCell<usize>, etc).
-
-In addition, add a test case for such case.
-
-Signed-off-by: Zhao Liu <zhao1.liu@intel.com>
-Link: https://lore.kernel.org/r/20261124095814.437738-2-zhao1.liu@intel.com
+Cc: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Peter Xu <peterx@redhat.com>
 ---
- rust/migration/src/vmstate.rs     | 16 ++++++++--
- rust/tests/tests/vmstate_tests.rs | 49 +++++++++++++++++++++++++++++++
- 2 files changed, 63 insertions(+), 2 deletions(-)
+ hw/timer/hpet.c | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/rust/migration/src/vmstate.rs b/rust/migration/src/vmstate.rs
-index 5ed061f2ab..0b05db4e70 100644
---- a/rust/migration/src/vmstate.rs
-+++ b/rust/migration/src/vmstate.rs
-@@ -97,8 +97,8 @@ pub unsafe trait VMState {
- 
-     /// A flag that is added to another field's `VMStateField` to specify the
-     /// length's type in a variable-sized array.  If this is not a supported
--    /// type for the length (i.e. if it is not `u8`, `u16`, `u32`), using it
--    /// in a call to [`vmstate_of!`](crate::vmstate_of) will cause a
-+    /// type for the length (i.e. if it is not `u8`, `u16`, `u32`, `usize`),
-+    /// using it in a call to [`vmstate_of!`](crate::vmstate_of) will cause a
-     /// compile-time error.
-     #[doc(hidden)] // https://github.com/rust-lang/rust/issues/149635
-     const VARRAY_FLAG: VMStateFlags = {
-@@ -256,6 +256,18 @@ unsafe impl $crate::vmstate::VMState for $type {
- impl_vmstate_scalar!(vmstate_info_uint64, u64);
- impl_vmstate_scalar!(vmstate_info_timer, util::timer::Timer);
- 
-+// SAFETY: BASE is never produced (any use of a usize as migrated data will
-+// always result in a compile-time error). VARRAY_FLAG only tells the C code to
-+// read `size_of::<usize>()` bytes (see `size_of_field_type!`) at the length's
-+// offset.
-+unsafe impl VMState for usize {
-+    #[doc(hidden)] // https://github.com/rust-lang/rust/issues/149635
-+    const BASE: VMStateField = {
-+        panic!("usize cannot be migrated, use a fixed-size integer type");
-+    };
-+    const VARRAY_FLAG: VMStateFlags = VMStateFlags::VMS_VARRAY;
-+}
-+
- #[macro_export]
- macro_rules! impl_vmstate_c_struct {
-     ($type:ty, $vmsd:expr) => {
-diff --git a/rust/tests/tests/vmstate_tests.rs b/rust/tests/tests/vmstate_tests.rs
-index 6578d54b37..b680cfd3c7 100644
---- a/rust/tests/tests/vmstate_tests.rs
-+++ b/rust/tests/tests/vmstate_tests.rs
-@@ -483,3 +483,52 @@ fn test_vmstate_validate() {
-     // The last VMStateField in VMSTATE_FOOD.
-     assert_eq!(foo_fields[3].flags, VMStateFlags::VMS_END);
+diff --git a/hw/timer/hpet.c b/hw/timer/hpet.c
+index 42285cff76..85cd26a454 100644
+--- a/hw/timer/hpet.c
++++ b/hw/timer/hpet.c
+@@ -254,25 +254,28 @@ static int hpet_pre_save(void *opaque)
+     return 0;
  }
+ 
+-static bool hpet_validate_num_timers(void *opaque, int version_id)
++static bool hpet_validate_num_timers(HPETState *s)
+ {
+-    HPETState *s = opaque;
+-
+     return s->num_timers == s->num_timers_save;
+ }
+ 
+-static int hpet_post_load(void *opaque, int version_id)
++static bool hpet_post_load(void *opaque, int version_id, Error **errp)
+ {
+     HPETState *s = opaque;
+     int i;
+ 
++    if (!hpet_validate_num_timers(s)) {
++        error_setg(errp, "num_timers must match");
++        return false;
++    }
 +
-+// =========================== Test VMSTATE_FOOE ===========================
-+// Test the use cases of the vmstate macro, corresponding to the following C
-+// macro variants:
-+//   * VMSTATE_FOOE:
-+//     - VMSTATE_VARRAY with a `usize` length
-+#[repr(C)]
-+#[derive(Default)]
-+struct FooE {
-+    arr: [u8; FOO_ARRAY_MAX],
-+    num: usize,
-+}
-+
-+static VMSTATE_FOOE: VMStateDescription<FooE> = VMStateDescriptionBuilder::<FooE>::new()
-+    .name(c"foo_e")
-+    .version_id(1)
-+    .minimum_version_id(1)
-+    .fields(vmstate_fields! {
-+        vmstate_of!(FooE, arr[0 .. num]),
-+    })
-+    .build();
-+
-+#[test]
-+fn test_vmstate_varray_usize() {
-+    let foo_fields: &[VMStateField] =
-+        unsafe { slice::from_raw_parts(VMSTATE_FOOE.as_ref().fields, 2) };
-+
-+    // 1st VMStateField ("arr") in VMSTATE_FOOE
-+    assert_eq!(
-+        unsafe { CStr::from_ptr(foo_fields[0].name) }.to_bytes_with_nul(),
-+        b"arr\0"
-+    );
-+    assert_eq!(foo_fields[0].offset, 0);
-+    assert_eq!(
-+        foo_fields[0].num_indirect.offset,
-+        std::mem::offset_of!(FooE, num) as u32
-+    );
-+    assert_eq!(foo_fields[0].num_indirect.size, size_of::<usize>() as u8);
-+    assert_eq!(foo_fields[0].info, unsafe { &vmstate_info_uint8 });
-+    assert_eq!(foo_fields[0].version_id, 0);
-+    assert_eq!(foo_fields[0].size, 1);
-+    assert_eq!(foo_fields[0].num, 0);
-+    assert_eq!(foo_fields[0].flags, VMStateFlags::VMS_VARRAY);
-+    assert!(foo_fields[0].vmsd.is_null());
-+    assert!(foo_fields[0].field_exists.is_none());
-+
-+    // The last VMStateField in VMSTATE_FOOE.
-+    assert_eq!(foo_fields[1].flags, VMStateFlags::VMS_END);
-+}
+     for (i = 0; i < s->num_timers; i++) {
+         HPETTimer *t = &s->timer[i];
+         t->cmp64 = hpet_calculate_cmp64(t, s->hpet_counter, t->cmp);
+         t->last = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) - NANOSECONDS_PER_SECOND;
+     }
+ 
+-    return 0;
++    return true;
+ }
+ 
+ static bool hpet_offset_needed(void *opaque)
+@@ -332,14 +335,13 @@ static const VMStateDescription vmstate_hpet = {
+     .version_id = 2,
+     .minimum_version_id = 2,
+     .pre_save = hpet_pre_save,
+-    .post_load = hpet_post_load,
++    .post_load_errp = hpet_post_load,
+     .fields = (const VMStateField[]) {
+         VMSTATE_UINT64(config, HPETState),
+         VMSTATE_UINT64(isr, HPETState),
+         VMSTATE_UINT64(hpet_counter, HPETState),
+         VMSTATE_UINT8(num_timers_save, HPETState),
+-        VMSTATE_VALIDATE("num_timers must match", hpet_validate_num_timers),
+-        VMSTATE_STRUCT_VARRAY_UINT8(timer, HPETState, num_timers_save, 0,
++        VMSTATE_STRUCT_VARRAY_UINT8(timer, HPETState, num_timers, 0,
+                                     vmstate_hpet_timer, HPETTimer),
+         VMSTATE_END_OF_LIST()
+     },
 -- 
 2.56.0
 
