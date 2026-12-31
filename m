@@ -1,45 +1,45 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 606AD606A31F
-	for <qemu-devel@archiver.kernel.org>; Thu, 31 Dec 2026 07:06:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4C62606A31F
+	for <qemu-devel@archiver.kernel.org>; Thu, 31 Dec 2026 07:07:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=kyX7oqWZ
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=3E9QTXA/
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjAEo-00073z-LB; Thu, 31 Dec 2026 02:06:14 -0500
+	id 1xjAEo-00073V-1G; Thu, 31 Dec 2026 02:06:14 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <wang.yechao255@zte.com.cn>)
- id 1xjAET-0006yA-SR; Thu, 31 Dec 2026 02:05:54 -0500
+ id 1xjAET-0006yB-V3; Thu, 31 Dec 2026 02:05:54 -0500
 Received: from mxhk.zte.com.cn ([160.30.148.35])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <wang.yechao255@zte.com.cn>)
- id 1xjAEP-0001eb-TQ; Thu, 31 Dec 2026 02:05:53 -0500
-Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+ id 1xjAEP-0001NA-Nt; Thu, 31 Dec 2026 02:05:53 -0500
+Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mxhk.zte.com.cn (FangMail) with ESMTPS id 4k0Hyt74BQz8Xrs1;
- Thu, 31 Dec 2026 15:05:42 +0800 (CST)
+ by mxhk.zte.com.cn (FangMail) with ESMTPS id 4k0Hyl6Yk8z8Xrs5;
+ Thu, 31 Dec 2026 15:05:35 +0800 (CST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
- s=z202610; t=1798700743;
- bh=VcvZmlx+gbpEpR9mE6za35dfEVToHEiblK7ZLMMNtmo=;
+ s=z202610; t=1798700735;
+ bh=/8blWiQ2Q1n/JKeXlyfW3i2ZTp0v3HVyKq8ycD3uzVs=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=kyX7oqWZN8BWKCvHbYA3p1fy4RFb58csh9DExmCwpz/5BEb7PO0tjq4dCWOfsCIBb
- pcIorx635qhLqdk9LXPwww+7O/6RhJ8OqLcP8ChOpJDcy2DbyUCJ9BJ0xkeuZiK1SB
- tgJ8vbXcFaDibjlJfRFnUdvKdH09O/n9R4CTgcR9QGW6wNCcPcrcKHz3hQZK15eBqt
- TyvxVGCbusI5cnVFzNyaZx2+M6w5XhCzUlZBpnSGVJPk22sC5dy23kB2ZvGuFRTXVn
- CjagpAWelf8Ri/mBlNmWXy4w76fguimqh85eTiyD4PBqxp8qtRBUSlTJJiin6KTPGB
- 5crS/txvuMbuQ==
-Received: from szxlzmapp04.zte.com.cn ([10.5.231.166])
- by mse-fl2.zte.com.cn with SMTP id 6BV75Ts7081472;
- Thu, 31 Dec 2026 15:05:29 +0800 (+08)
+ b=3E9QTXA/wwaT8vdR5ohA20blFnwm2fvFSK+AEH+3G0a51dMjwr9TuAoRfvbMwENxZ
+ cEt1zHyPyu92rXWWKQXmZ6c+kOWOac/RxO7uLZ7uqHT16moiF/AHc8jsJw8wVt0ejB
+ p1cbfCrJmUvNENstB4aQgLqcUFrLRIPwtPVk7MiUGPNSdHxozWP66yOXEC0SsNB5LO
+ Zo5hjAI/g9UiHLP9vmtUbl2BRd/oroLeXnpxf9lGJngB0YxkRPV3IvTBm1PEAW0suK
+ qP5Tar2FTl4vo1zzw8WCVWqLacRVE+ra+x6Ap8hWMUUEx/oUp4qAbh2JhA5VhyKXPV
+ OtdSXIWfabzow==
+Received: from szxl2zmapp05.zte.com.cn ([10.1.32.37])
+ by mse-fl1.zte.com.cn with SMTP id 6BV75RrR001228;
+ Thu, 31 Dec 2026 15:05:27 +0800 (+08)
  (envelope-from wang.yechao255@zte.com.cn)
 Received: from localhost.localdomain (unknown [10.234.74.162])
- by smtp (Zmail) with SMTP; Thu, 31 Dec 2026 15:05:31 +0800
-X-Zmail-TransId: 3e816b35feba03e-22e1c
+ by smtp (Zmail) with SMTP; Thu, 31 Dec 2026 15:05:29 +0800
+X-Zmail-TransId: 3e816b35feb903e-22e09
 X-Zmail-LocalSMTP: 1
 X-ZMAIL-USEORIGINALEMLTOOUTBOUND: 1
 X-Zmail-RealSender: wang.yechao255@zte.com.cn
@@ -52,9 +52,9 @@ Cc: Palmer Dabbelt <palmer@dabbelt.com>,
  Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
  Chao Liu <chao.liu@processmission.com>,
  Wang Yechao <wang.yechao255@zte.com.cn>
-Subject: [PATCH 3/4] target/riscv/kvm: Sync SBI FWFT state registers with KVM
-Date: Thu, 31 Dec 2026 14:57:13 +0800
-Message-ID: <20261231065727.374618-4-wang.yechao255@zte.com.cn>
+Subject: [PATCH 2/4] target/riscv/kvm: Detect SBI FWFT extension support
+Date: Thu, 31 Dec 2026 14:57:12 +0800
+Message-ID: <20261231065727.374618-3-wang.yechao255@zte.com.cn>
 X-Mailer: git-send-email 2.41.0
 In-Reply-To: <20261231065727.374618-1-wang.yechao255@zte.com.cn>
 References: <20261231065727.374618-1-wang.yechao255@zte.com.cn>
@@ -62,13 +62,13 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
-X-MAIL: mse-fl2.zte.com.cn 6BV75Ts7081472
+X-MAIL: mse-fl1.zte.com.cn 6BV75RrR001228
 X-TLS: YES
 X-ENVELOPE-SENDER: wang.yechao255@zte.com.cn
-X-SOURCE-IP: 10.5.228.133 unknown Thu, 31 Dec 2026 15:05:43 +0800
+X-SOURCE-IP: 10.5.228.132 unknown Thu, 31 Dec 2026 15:05:36 +0800
 X-CLEAN: YES
 X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B35FEC6.000/4k0Hyt74BQz8Xrs1
+X-Fangmail-MID-QID: 6B35FEBF.001/4k0Hyl6Yk8z8Xrs5
 Received-SPF: pass client-ip=160.30.148.35;
  envelope-from=wang.yechao255@zte.com.cn; helo=mxhk.zte.com.cn
 X-Spam_score_int: -20
@@ -91,205 +91,135 @@ Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Now that SBI FWFT support is detected, synchronize the per-feature
-enable, flags and value registers between KVM and QEMU using the
-KVM_REG_RISCV_SBI_FWFT one-reg interface.
+Probe for the SBI FWFT extension and its per-feature state registers in
+the register list returned by KVM, following the existing SBI DBCN/STA
+pattern. The extension is detected via the one-reg id built from
+KVM_REG_RISCV_SBI_EXT and KVM_RISCV_SBI_EXT_FWFT, and each feature via
+the enable register id built from KVM_REG_RISCV_SBI_FWFT.
 
-The FWFT state is configured by the guest, so QEMU does not need to
-perform put reg operations during reset. The state is read during vCPU
-initialization so that the initial KVM_PUT_FULL_STATE writes back the
-default state instead of disabling the features.
+This patch only adds capability detection; nothing consumes
+kvm_sbi_fwft.supported or the per-feature support flags yet. The
+register synchronization that uses them is added by a subsequent patch.
 
 Signed-off-by: Wang Yechao <wang.yechao255@zte.com.cn>
 ---
- target/riscv/cpu.h         |   1 +
- target/riscv/kvm/kvm-cpu.c | 122 +++++++++++++++++++++++++++++++++++--
- 2 files changed, 119 insertions(+), 4 deletions(-)
+ target/riscv/kvm/kvm-cpu.c | 77 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 77 insertions(+)
 
-diff --git a/target/riscv/cpu.h b/target/riscv/cpu.h
-index 5bd375a0c3..dd2aef5b97 100644
---- a/target/riscv/cpu.h
-+++ b/target/riscv/cpu.h
-@@ -556,6 +556,7 @@ struct CPUArchState {
- 
-     /* kvm sbi state */
-     struct kvm_riscv_sbi_sta kvm_sbi_sta;
-+    struct kvm_riscv_sbi_fwft kvm_sbi_fwft;
- #endif /* CONFIG_KVM */
- };
- 
 diff --git a/target/riscv/kvm/kvm-cpu.c b/target/riscv/kvm/kvm-cpu.c
-index 6c6da819a2..c29285596a 100644
+index 86c411facc..6c6da819a2 100644
 --- a/target/riscv/kvm/kvm-cpu.c
 +++ b/target/riscv/kvm/kvm-cpu.c
-@@ -1100,15 +1100,73 @@ static int kvm_riscv_get_regs_sbi_sta(CPUState *cs)
-     return ret;
+@@ -131,6 +131,11 @@ static uint64_t kvm_riscv_vector_reg_id(RISCVCPU *cpu,
+                            KVM_REG_RISCV_SBI_STA | \
+                            KVM_REG_RISCV_SBI_STA_REG(name))
+ 
++#define RISCV_SBI_FWFT_REG(name) \
++    KVM_RISCV_REG_ID_ULONG(KVM_REG_RISCV_SBI_STATE, \
++                           KVM_REG_RISCV_SBI_FWFT | \
++                           KVM_REG_RISCV_SBI_FWFT_REG(name))
++
+ #define KVM_RISCV_GET_TIMER(cs, name, reg) \
+     do { \
+         int ret = kvm_get_one_reg(cs, RISCV_TIMER_REG(name), &reg); \
+@@ -487,6 +492,52 @@ static KVMCPUConfig kvm_sbi_sta = {
+                   KVM_REG_RISCV_SBI_EXT | KVM_RISCV_SBI_EXT_STA
+ };
+ 
++static KVMCPUConfig kvm_sbi_fwft = {
++    .name = "sbi_fwft",
++    .kvm_reg_id = KVM_REG_RISCV | KVM_REG_SIZE_U64 |
++                  KVM_REG_RISCV_SBI_EXT | KVM_RISCV_SBI_EXT_FWFT
++};
++
++typedef enum KVMCPUSbiFwftFeature {
++    KVM_SBI_FWFT_MISALIGNED_DELEG,
++    KVM_SBI_FWFT_POINTER_MASKING,
++    KVM_SBI_FWFT_PTE_AD_HW_UPDATING,
++    KVM_SBI_FWFT_LANDING_PAD,
++    KVM_SBI_FWFT_SHADOW_STACK,
++    KVM_SBI_FWFT_MAX
++} KVMCPUSbiFwftFeature;
++
++typedef struct KVMCPUSbiFwftFeatureInfo {
++    uint64_t enable_reg_id;
++    size_t offset;
++} KVMCPUSbiFwftFeatureInfo;
++
++static const KVMCPUSbiFwftFeatureInfo
++kvm_sbi_fwft_features[KVM_SBI_FWFT_MAX] = {
++    [KVM_SBI_FWFT_MISALIGNED_DELEG] = {
++        .enable_reg_id = RISCV_SBI_FWFT_REG(misaligned_deleg.enable),
++        .offset = offsetof(struct kvm_riscv_sbi_fwft, misaligned_deleg),
++    },
++    [KVM_SBI_FWFT_POINTER_MASKING] = {
++        .enable_reg_id = RISCV_SBI_FWFT_REG(pointer_masking.enable),
++        .offset = offsetof(struct kvm_riscv_sbi_fwft, pointer_masking),
++    },
++    [KVM_SBI_FWFT_PTE_AD_HW_UPDATING] = {
++        .enable_reg_id = RISCV_SBI_FWFT_REG(pte_ad_hw_updating.enable),
++        .offset = offsetof(struct kvm_riscv_sbi_fwft, pte_ad_hw_updating),
++    },
++    [KVM_SBI_FWFT_LANDING_PAD] = {
++        .enable_reg_id = RISCV_SBI_FWFT_REG(landing_pad.enable),
++        .offset = offsetof(struct kvm_riscv_sbi_fwft, landing_pad),
++    },
++    [KVM_SBI_FWFT_SHADOW_STACK] = {
++        .enable_reg_id = RISCV_SBI_FWFT_REG(shadow_stack.enable),
++        .offset = offsetof(struct kvm_riscv_sbi_fwft, shadow_stack),
++    },
++};
++
++static bool kvm_sbi_fwft_features_supported[KVM_SBI_FWFT_MAX];
++
+ static void kvm_riscv_update_cpu_cfg_isa_ext(RISCVCPU *cpu, CPUState *cs)
+ {
+     uint64_t id, reg;
+@@ -1347,6 +1398,31 @@ static void kvm_riscv_check_sbi_sta_support(RISCVCPU *cpu,
+     }
  }
  
-+static struct kvm_riscv_sbi_fwft_feature *
-+kvm_riscv_sbi_fwft_state(CPURISCVState *env,
-+                         const KVMCPUSbiFwftFeatureInfo *info)
++static void kvm_riscv_check_sbi_fwft_support(RISCVCPU *cpu,
++                                             struct kvm_reg_list *reglist)
 +{
-+    return (struct kvm_riscv_sbi_fwft_feature *)
-+           ((char *)&env->kvm_sbi_fwft + info->offset);
-+}
++    struct kvm_reg_list *reg_search;
++    int i;
 +
-+static int kvm_riscv_get_regs_sbi_fwft(CPUState *cs)
-+{
-+    RISCVCPU *cpu = RISCV_CPU(cs);
-+    CPURISCVState *env = &cpu->env;
-+    int i, ret;
-+
-+    if (!kvm_sbi_fwft.supported) {
-+        return 0;
++    reg_search = bsearch(&kvm_sbi_fwft.kvm_reg_id, reglist->reg, reglist->n,
++                         sizeof(uint64_t), uint64_cmp);
++    if (!reg_search) {
++        return;
 +    }
++
++    kvm_sbi_fwft.supported = true;
 +
 +    for (i = 0; i < KVM_SBI_FWFT_MAX; i++) {
-+        const KVMCPUSbiFwftFeatureInfo *info = &kvm_sbi_fwft_features[i];
-+        struct kvm_riscv_sbi_fwft_feature *state;
-+        target_ulong reg;
++        uint64_t reg_id = kvm_sbi_fwft_features[i].enable_reg_id;
 +
-+        if (!kvm_sbi_fwft_features_supported[i]) {
-+            continue;
++        reg_search = bsearch(&reg_id, reglist->reg, reglist->n,
++                             sizeof(uint64_t), uint64_cmp);
++        if (reg_search) {
++            kvm_sbi_fwft_features_supported[i] = true;
 +        }
-+
-+        state = kvm_riscv_sbi_fwft_state(env, info);
-+
-+        ret = kvm_get_one_reg(cs, info->enable_reg_id, &reg);
-+        if (ret == -ENOENT) {
-+            continue;
-+        } else if (ret) {
-+            return ret;
-+        }
-+        state->enable = reg;
-+
-+        ret = kvm_get_one_reg(cs, info->enable_reg_id + 1, &reg);
-+        if (ret) {
-+            return ret;
-+        }
-+        state->flags = reg;
-+
-+        ret = kvm_get_one_reg(cs, info->enable_reg_id + 2, &reg);
-+        if (ret) {
-+            return ret;
-+        }
-+        state->value = reg;
 +    }
-+
-+    return 0;
 +}
 +
- static int kvm_riscv_get_regs_sbi_state(CPUState *cs)
+ static void kvm_riscv_read_vlenb(RISCVCPU *cpu, KVMScratchCPU *kvmcpu,
+                                  struct kvm_reg_list *reglist)
  {
--    int ret = 0;
-+    int ret;
+@@ -1480,6 +1556,7 @@ static void kvm_riscv_init_cfg(RISCVCPU *cpu, KVMScratchCPU *kvmcpu)
  
-     ret = kvm_riscv_get_regs_sbi_sta(cs);
-     if (ret) {
-         return ret;
-     }
- 
-+    ret = kvm_riscv_get_regs_sbi_fwft(cs);
-+    if (ret) {
-+        return ret;
-+    }
-+
-     return 0;
+     kvm_riscv_check_sbi_dbcn_support(cpu, reglist);
+     kvm_riscv_check_sbi_sta_support(cpu, reglist);
++    kvm_riscv_check_sbi_fwft_support(cpu, reglist);
+     kvm_riscv_read_csr_cfg(reglist);
  }
  
-@@ -1138,12 +1196,57 @@ static int kvm_riscv_put_regs_sbi_sta(CPUState *cs)
-     return ret;
- }
- 
-+static int kvm_riscv_put_regs_sbi_fwft(CPUState *cs)
-+{
-+    RISCVCPU *cpu = RISCV_CPU(cs);
-+    CPURISCVState *env = &cpu->env;
-+    int i, ret;
-+
-+    if (!kvm_sbi_fwft.supported) {
-+        return 0;
-+    }
-+
-+    for (i = 0; i < KVM_SBI_FWFT_MAX; i++) {
-+        const KVMCPUSbiFwftFeatureInfo *info = &kvm_sbi_fwft_features[i];
-+        struct kvm_riscv_sbi_fwft_feature *state;
-+        target_ulong reg;
-+
-+        if (!kvm_sbi_fwft_features_supported[i]) {
-+            continue;
-+        }
-+
-+        state = kvm_riscv_sbi_fwft_state(env, info);
-+
-+        reg = state->enable;
-+        ret = kvm_set_one_reg(cs, info->enable_reg_id, &reg);
-+        if (ret == -ENOENT) {
-+            continue;
-+        } else if (ret) {
-+            return ret;
-+        }
-+
-+        reg = state->flags;
-+        ret = kvm_set_one_reg(cs, info->enable_reg_id + 1, &reg);
-+        if (ret) {
-+            return ret;
-+        }
-+
-+        reg = state->value;
-+        ret = kvm_set_one_reg(cs, info->enable_reg_id + 2, &reg);
-+        if (ret) {
-+            return ret;
-+        }
-+    }
-+
-+    return 0;
-+}
-+
- static int kvm_riscv_put_regs_sbi_state(CPUState *cs, KvmPutState level)
- {
--    int ret = 0;
-+    int ret;
- 
-     /*
--     * The shmem address of SBI STA is configured by the guest. During reset,
-+     * The state of SBI STA and FWFT is configured by the guest. During reset,
-      * QEMU does not need to perform put reg operations.
-      */
-     if (level != KVM_PUT_RESET_STATE) {
-@@ -1151,9 +1254,14 @@ static int kvm_riscv_put_regs_sbi_state(CPUState *cs, KvmPutState level)
-         if (ret) {
-             return ret;
-         }
-+
-+        ret = kvm_riscv_put_regs_sbi_fwft(cs);
-+        if (ret) {
-+            return ret;
-+        }
-     }
- 
--    return ret;
-+    return 0;
- }
- 
- typedef struct KVMScratchCPU {
-@@ -1878,6 +1986,12 @@ int kvm_arch_init_vcpu(CPUState *cs, Error **errp)
-     kvm_riscv_update_cpu_misa_ext(cpu, cs);
-     kvm_riscv_update_cpu_cfg_isa_ext(cpu, cs);
- 
-+    ret = kvm_riscv_get_regs_sbi_fwft(cs);
-+    if (ret) {
-+        error_setg_errno(errp, -ret, "failed to get SBI FWFT state");
-+        return ret;
-+    }
-+
-     ret = kvm_vcpu_enable_sbi_dbcn(cpu, cs);
-     if (ret < 0) {
-         error_setg_errno(errp, -ret, "failed kvm_vcpu_enable_sbi_dbcn");
 -- 
 2.27.0
 
