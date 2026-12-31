@@ -1,45 +1,45 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA421606A31F
-	for <qemu-devel@archiver.kernel.org>; Thu, 31 Dec 2026 02:03:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5913606A31F
+	for <qemu-devel@archiver.kernel.org>; Thu, 31 Dec 2026 02:03:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=pHVWStJb
+	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=AQA9Xmzy
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xj5Sd-0003Ar-6t; Wed, 30 Dec 2026 21:00:11 -0500
+	id 1xj5SZ-00034E-Tb; Wed, 30 Dec 2026 21:00:07 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jamin_lin@aspeedtech.com>)
- id 1xj5S8-0002nz-1v; Wed, 30 Dec 2026 20:59:40 -0500
+ id 1xj5SE-0002rb-9D; Wed, 30 Dec 2026 20:59:46 -0500
 Received: from mail-japaneastazlp170120005.outbound.protection.outlook.com
  ([2a01:111:f403:c405::5] helo=TYPPR03CU001.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jamin_lin@aspeedtech.com>)
- id 1xj5S4-0007QC-G1; Wed, 30 Dec 2026 20:59:39 -0500
+ id 1xj5SB-00005C-Mt; Wed, 30 Dec 2026 20:59:46 -0500
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vZYvhdELILbosUrq+LZUST2IZNTGFi+lpyObbsZkdvRl2gvDy3wHMXMRYJjiCNaP+wqw0RdGzcCl1GHx1T1uBlVVnBctlYYX1iY5s90Irf4ahyAvXWOhssytsk2EZUbYXYGvkUZZuKNgghWodMMayw2R09DA7YcWiC760FTMF6280MCHBC8vAZZYV00206PV7au++IyIsyOvjHqkXcNBhGKDZipAa6pHgtKmZy2wHRbz+gCtPxwNYjfkq1KlPYeDC8sLBpy1ZwrwQNS6id5LHVQ0OREA4dTMvdTmVUaiA/u0SCThnSr1M9GzWIagZ6Q/wtGpLX23cTtHrpd/iAVN6g==
+ b=axS909SWpNiK7fBSfjkRW+pq1ba8LqVDnOEQ1vSoHmuHKSWM6g6z4elLcA7ObHysktCIZ37HmNx10hDXdra8HND6XahHcg9EdDgxbtMK4Xrer8Po4qvTkHZ+TlYnesqJKb/+DpEi+INRCXzVjFYIPdO2SnWtsCHYU39dqlwIxX5DwArn4g3DWfHPyB9+WOLhoIbjt6Luo4xea/UdeFd1pRWPTBkoDvZ9mZ+eRk+colPB3K/GqqDbnUJ5cUz9Z9YKAQ59XD5fJ/Ir7K6B6Bmv7vGtnShf0FLc1a+dxzLEKw4+zkjiyfGOSj5+4pu36BcZDrps21KDGYMriqDE39An6A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tszGa3B7R56eP45GuyH9+qTR7/SwX9ttjm4gs6s+ho8=;
- b=BdjLr3FiFVIAzUHuGyxmVgtQaIvYS2lMPeE23ibMT9aTp1eM5rSaoFQHjHzqS4s0LR1M0zYT7LQMh39sIFtAGkuu9gbp33GTJbDAhzk2eakcRCQeJ0F/oiDQDjEUwMaQYpn6w3iZY9VzSNaqhbmHksjlo+jCXEnjCqChmmyzr0Ks4ptvAYShlVHoLbgycYjWjuhvpAyY6zixZW2K4YSmMm0hr/wYGSekUHo8+mf9d/xXY7Ahf3Z8uV2E1Nms/pMTDYB7JovoX0kt5irn6ImRCCTO30PX94R2dPnzbuDhL2EeyOxDzC8dd9dM46LBtoOCj/c/jZ//vHTYbA8PiCeMXQ==
+ bh=seH5Kkox5p9zrTgzng2Q4gU0LiWB9e82/nxGtD0to0w=;
+ b=ss52KG/o0iQbUUQOkeLBc2Px/aDKd2H0KAwgxSV507InpA4k7ZrB9gIlrJRZQZXOwJJOtsS+BZeX/v1to6Y9QhrqvVgHSqJY+LAAZYAeIBu0hDnmg06KK99eeWtcd4QPKnnC35FPsQpIO/EHI/SfCfxSgMX92YoxcieFI4g0yC6bdgdM65P0DQWlvmaaX/yRm1qrlhRMrIVpeidplw+dHyTE26P9mTZqcCphT9DaExT3tAszHZJX4cCfrtp9AamxFOoO4dI3lCt96JDxzWjMcwLRCRpauew+5FflJTQZJfP5ib6l+KiIjaKZ2W28oZbQiTMtFk6GhD2BmyDQAlEJCA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=aspeedtech.com; dmarc=pass action=none
  header.from=aspeedtech.com; dkim=pass header.d=aspeedtech.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aspeedtech.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=tszGa3B7R56eP45GuyH9+qTR7/SwX9ttjm4gs6s+ho8=;
- b=pHVWStJbtIoHAb867FSj8quxn8mKaO+DFwek003aYpUuWFmljmqUUiky7IPlOOEudILPARjbF9y+S2MvPBHYothB3qnCpjn0GvLzutGjr+g/wcjQEpZABUadW/PfL4u+8BCV6VNpXClnqb2M9u+4Ky47gXWmHIGhLYxF9IMx27dUKzI81WkpE/KzhAHYRx26d4hK+kvy07UFhdP2LNgunIgWNIOfrAkhQ5ZjHgCulmn35pQfo+2pQfY4uY0G3p1JblqzBdN9LSMQJbc/NSP3bBy9aDkDM9kZ051KDQd75+GexHhiGlFLO2bYd1nNSMubfwCYIYolkv4gg8+BWZie6w==
+ bh=seH5Kkox5p9zrTgzng2Q4gU0LiWB9e82/nxGtD0to0w=;
+ b=AQA9XmzyWHt7nnjksnBARPC/vd4hbO7UDw/4BiZqUliExD1sHKsEBd9hWkaaf7DzAD/nNEyJnEG6JKdkkE2oiVCHG+KjLXSAlxpG9sVqx5SQNEt+2IXBA7wnyZkwy2YcsgJlJ1rvfVvnNl3OrWQunISNZ4yO5UFB5yOpQ5orhVuppEhHloWbIDsn1hDEGxTkP/icPM2aTlGve+w1BRR81ys/8km+6P/1CsYLrTXR9k0YEnRd83Ojbcpuu7fzKAtIFLIexoJstFKgQXRnrZIOjUhntuC/0D8h41jKCA3rW2YxYPVPPOnFtsPUFf9gipLEKvgQ8sge0Gu739c+HKAyCw==
 Received: from SEZPR06MB7362.apcprd06.prod.outlook.com (2603:1096:101:253::10)
- by TYQPR06MB8118.apcprd06.prod.outlook.com with HTTP via P2P;
- Thu, 31 Dec 2026 01:59:30 +0000
+ by TYSPR06MB6971.apcprd06.prod.outlook.com with HTTP via P2P;
+ Thu, 31 Dec 2026 01:59:38 +0000
 Received: from SEZPR06MB7362.apcprd06.prod.outlook.com
  ([fe80::cd2d:35d2:a702:1de6]) by SEZPR06MB7362.apcprd06.prod.outlook.com
  ([fe80::cd2d:35d2:a702:1de6%7]) with mapi id 15.21.0779.007; Thu, 31 Dec 2026
- 01:59:30 +0000
+ 01:59:38 +0000
 From: Jamin Lin <jamin_lin@aspeedtech.com>
 To: "junjie.cao@linux.dev" <junjie.cao@linux.dev>, "kraxel@redhat.com"
  <kraxel@redhat.com>, "marcandre.lureau@redhat.com"
@@ -55,13 +55,13 @@ To: "junjie.cao@linux.dev" <junjie.cao@linux.dev>, "kraxel@redhat.com"
  <qemu-devel@nongnu.org>, "open list:ASPEED BMCs" <qemu-arm@nongnu.org>, "open
  list:X86 Xen CPUs" <xen-devel@lists.xenproject.org>
 CC: Jamin Lin <jamin_lin@aspeedtech.com>, Troy Lee <troy_lee@aspeedtech.com>
-Subject: [PATCH v10 12/19] hw/usb/redirect-server: Connect usbredirparser to a
- chardev
-Thread-Topic: [PATCH v10 12/19] hw/usb/redirect-server: Connect usbredirparser
- to a chardev
-Thread-Index: AQHdmMqSGbdNOp3GEUmXtv4zzOrTDA==
-Date: Thu, 31 Dec 2026 01:59:30 +0000
-Message-ID: <20261231015913.1659458-13-jamin_lin@aspeedtech.com>
+Subject: [PATCH v10 18/19] hw/usb/redirect-server: Implement isochronous OUT
+ transfers
+Thread-Topic: [PATCH v10 18/19] hw/usb/redirect-server: Implement isochronous
+ OUT transfers
+Thread-Index: AQHdmMqX1fIgSpikM0Sz/+XMx7AifQ==
+Date: Thu, 31 Dec 2026 01:59:38 +0000
+Message-ID: <20261231015913.1659458-19-jamin_lin@aspeedtech.com>
 References: <20261231015913.1659458-1-jamin_lin@aspeedtech.com>
 In-Reply-To: <20261231015913.1659458-1-jamin_lin@aspeedtech.com>
 Accept-Language: zh-TW, en-US
@@ -70,67 +70,67 @@ X-MS-Has-Attach:
 X-MS-TNEF-Correlator: 
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=aspeedtech.com;
-x-ms-traffictypediagnostic: SEZPR06MB7362:EE_|TYQPR06MB8118:EE_
+x-ms-traffictypediagnostic: SEZPR06MB7362:EE_|TYSPR06MB6971:EE_
 x-ms-publictraffictype: Email
-client-request-id: 9f7f15d2-a819-4145-8fe1-2f2bc5c59818
-request-id: 4f9edd9a-d057-484b-46c0-08df66e1b522
-x-ms-office365-filtering-correlation-id: 4f9edd9a-d057-484b-46c0-08df66e1b522
+client-request-id: b7aa22fd-ee5a-4cd0-a9ba-32d7e2fbc682
+request-id: 4853e0ce-6eec-4e19-936a-08df66e1ba30
+x-ms-office365-filtering-correlation-id: 4853e0ce-6eec-4e19-936a-08df66e1ba30
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam: BCL:0;
- ARA:13230040|261223233116899003|23010399003|366016|1800799024|376014|7416014|18002099003|22082099003|38070700021|921020|10067099003|261021121427099003|261102123227099003|261009223027099003|261021123027099003|261102130727099003|261022115727099003|261021135927099003|261022113327099003|261021133027099003|261026121527099003|261026140227099003|261028144727099003|261026130827099003|261022075727099003|261022105027099003|261026135527099003|261021130227099003|6133799003|5023799004|56012099006|3023799007;
-x-microsoft-antispam-message-info: 0M+FYqByieKOTY3rnWDiqTiiJ3AAHmx4wx+8iaVN4zIGa78ALh8N3XvMqEibmIxZUXPqjJYzR0hxapa04ygR56mjatSjvsxu0eNs8iYdLu2AXEqUjJkpGcYaDvqt8K0qOPagfABPWnMmVSY5jPt/SYz1+9LdyjMZadj0RV6Rwa3tO6XC3GmS+CZG37czSui34WVRMRGUVFIbQRKnFh7huKiNQjqhcCnMjJBNu54RRJ211tBjPKrsl5X1JxKtrjsc0h0Psa6vXt+ckf4EYPz7Nhv4hYuWQdD1baBJSp4pkPEHEABM2cGX2VJlJIX7Lm2V735DtqQ01aWAG0cu2LYreP27++sd50Dn4f+hWR2QibL6unpyMlZtwvSz5ZvwK7zAOMK+wgBQKYWiZbHfcC6OhXf4ChicTkNLonjkSR7ofP0iSae6uglvL2Shu4/sWU9TwrRcUYYHTpM6RfkWb6L+qXYfm5ChSqQXaJ+6EZNLhBrKF6OyCFr4tsQej5A4+RQFjK1aZFmbVAqe5siuU2Ps3UN6ZqDQixqUR8V+3kXawm9P5LbmvU49RmLStK2z1mo/MbvJGWlgPosV8/kMGdEvFvejHSN/ujxvDXrJxilMdRM0vtIodIbRQ8nysaQA81qsYNqxadqxf8rTw6+DSMK9/JgIOmYkypZMAAmlQYqrHaNeXrgYrdc682AtG6EUdNbWZfVNrrrc4WewvtDY5BVUQ+CYbcU2PkF/YZPRQoGHY3sZ3oMdsjPJMbmc8OtpqOjc
+ ARA:13230040|7416014|376014|261223233116899003|23010399003|1800799024|366016|5023799004|56012099006|3023799007|921020|22082099003|18002099003|261021123027099003|38070700021|261028144727099003|261026140227099003|261026121527099003|261022075727099003|261026135527099003|261021133027099003|261021121427099003|261021135927099003|261021130227099003|261102123227099003|261022105027099003|261009221227099003|261026130827099003|261022113327099003|261009223027099003|261022115727099003|10067099003;
+x-microsoft-antispam-message-info: 71Pey5Y7hITvCTSsx4v+gGj3mdXE7uiAhAtsYGSf6hmYsyQ7af/00eLzLH1WJntR0kLYU8RMboYFHr/EFx4ymf5iLo7cksSlWl2C/hc/r2kAgxcNE+1EjSpUrbXiUQ8mGSCJVGtt5Z9u/9PN2xdRpaW8dKQc/Iv5okChhXybx583hBx/qwWQBldhAy/E+vVLIkIWF+UCWZ0xeOClkYm7wqOSGZO5b4htpxPIBqQgZrScdUynnL4fWYA4bpMwJcudOrA76flewZzBXzVsD8b8Ualn/WgDJ8L2pTq2loiNTpscVlS22TpAeDfOPLf9CxSSL3NL/i9C3/S6G5/79uOda2+rc9Joyb2cT8+jWYBtVMj49kmMURO42It1RcOcxTVW+bdpcWb+xInqzV2DUWY1pQ5ORk722HtZWyZSUEh/IZ8Y3ZHDpStdY0/NcEQy1VRbZ34N090ppjENkNFI7C9CECiS3fBkPPqBvWerBZsokHqquiS9naaeAnmqnG65ryN2r0A6Eg9Te9NTQGkyDkP3vT70R6iuCuoKq+kArVzScPXHu47KiIdIOSObm36NL5jCNAj9/2JfYFRfrTvO289tZvwNOpxCnY2cMz2ETgNvHiFOgCrpM8m06a2dP2oWy5KOx42qoNQsRJVa8QN0gRdFrMOKITpiY+n+giWT0qgfZ9O9k0pj1Srgp9MwNoAeuGNwcIiqBjgNp7Pz8e8fumuEIEQf41TwcRw+bUhkZO2wTZ0=
 x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(261223233116899003)(23010399003)(366016)(1800799024)(376014)(7416014)(18002099003)(22082099003)(38070700021)(921020)(10067099003)(261021121427099003)(261102123227099003)(261009223027099003)(261021123027099003)(261102130727099003)(261022115727099003)(261021135927099003)(261022113327099003)(261021133027099003)(261026121527099003)(261026140227099003)(261028144727099003)(261026130827099003)(261022075727099003)(261022105027099003)(261026135527099003)(261021130227099003)(6133799003)(5023799004)(56012099006)(3023799007);
+ SFS:(13230040)(7416014)(376014)(261223233116899003)(23010399003)(1800799024)(366016)(5023799004)(56012099006)(3023799007)(921020)(22082099003)(18002099003)(261021123027099003)(38070700021)(261028144727099003)(261026140227099003)(261026121527099003)(261022075727099003)(261026135527099003)(261021133027099003)(261021121427099003)(261021135927099003)(261021130227099003)(261102123227099003)(261022105027099003)(261009221227099003)(261026130827099003)(261022113327099003)(261009223027099003)(261022115727099003)(10067099003);
  DIR:OUT; SFP:1102; 
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?TfCxXKoOb+P9b1Sc0tnMuXKtClVK8/FlUtDVyWMAfyFG5SHWlLgnXledBf?=
- =?iso-8859-1?Q?48sxT4lSoNweDRVH9oWdyXheWpcWo+lRSWHveLkzpRlC11j5cUWwiB+j+S?=
- =?iso-8859-1?Q?MPa84mpmmTovnt7PVBbHU7UTvlNeGfYOysGbZBs89BwP7iH9ZEy+39RoGu?=
- =?iso-8859-1?Q?PBM7YTJ7+nc29wTnE/kDIiVtYu+9kvC4cU+eyYdp0QkDUuPgCSgkrQJGrp?=
- =?iso-8859-1?Q?jMLwknBdImxiyz+SqRpe9OiwZes0cb6Jj8pAtwLI8GiPjY+dTirOiQm0Wy?=
- =?iso-8859-1?Q?nfXTDr7ih6b3uZb2lnWXeIlAiP5LGcXbtNgG7Sm8Aq/3XZt4eYxOvFal9E?=
- =?iso-8859-1?Q?ARZpj8DGEJ6MEVbmQsAK2kGZd48y1Dh14/F9+W+ea/PgkBnejQ2YVrYwYz?=
- =?iso-8859-1?Q?yAek0u0E4j8HDYFBd+1Gx0X1nGKMlDeXhxXf/CdnsAjgvT2WBoLZB0uCz2?=
- =?iso-8859-1?Q?5BKRX5qFEunjK3KDk5nbR6fdvncGzUSepLJllBYU9KvalWRDrj+dK42tqN?=
- =?iso-8859-1?Q?EVwBZikTlGIot5LFkb5m6wp9upg3NYJ11yvxwIz2h/jzX22NlfGJnT3+Ga?=
- =?iso-8859-1?Q?uWD59CIl6y6TG5sFKy4F1eDI98eihDJiHpNWo7LIN0x0WfJvTyh/qfS46w?=
- =?iso-8859-1?Q?iLNYBTHdzTbnmnCPvIVs+O3BEwIf2Yy1yOmNy1pcgqei+jsz4QoTpQcIc9?=
- =?iso-8859-1?Q?ljHSTZJornpqhrejeUa1KnuVM7BkIWDb6axefJ7bWHeX9gKC47F1kgKtsm?=
- =?iso-8859-1?Q?b/xH7AIlQh2yPF2da9WeXRfymPoBEu+Cau2azBbThlzpNoofJ0jMss3/iK?=
- =?iso-8859-1?Q?+Lk2aGDxV7d+k06NPhczQBNREDFSvwUNWhXFsunAwnGnX8zZHEehsBDSqe?=
- =?iso-8859-1?Q?S1HHhW8rkJgEiPetSVEpEfKHW9xsLSXMil8BgwxNlkSBGl44InE433Yucg?=
- =?iso-8859-1?Q?hjeutpZXbAxAfenF4lBpRlhr9Rg/CqHBJIwC0e1zD3QKrGd89EdmpzSbun?=
- =?iso-8859-1?Q?AbUTUjin3FUO2tv1tpL7C7g23qoB/9Z/kjV89tZdQBgGO18EIUSVxHGs3n?=
- =?iso-8859-1?Q?VJA7tiXXns+GAvE2HCZU/xK+2S3AEbbZ4z5XckYDDc9+8gvBL6wV08QunZ?=
- =?iso-8859-1?Q?3uVmGR/Es0p91S2/sEQaNDh5W2kE7DNFA2WmZSsc/coeVWP4L6QxjOuv9Z?=
- =?iso-8859-1?Q?2D4IsJAXmAvAUGIeSVq2HWRXoqFfSunOM+W/gfZR4hCXH+Sz7BQ5Dk//++?=
- =?iso-8859-1?Q?t4x/nPxGZgugnqwohh2F4s8BLBj4wZ9hvZQdI0NhMdWnNc8yBXSg5xkpCh?=
- =?iso-8859-1?Q?mQO3oDoC1VGzjE82ot4BsftGDTI70bFHjrUTsDQ8f6U/T66VOM2EVM7MIv?=
- =?iso-8859-1?Q?hpvhhX7Jmilu6Ru/nTWtUnczhcnavPOrDhNZinnXUKIVkpdB19ksGO3eph?=
- =?iso-8859-1?Q?69DJUWv3sdU2/I9r/QQCbfCUm42AePev5u53ufADvoQpZMF8NN2N7Uhs/r?=
- =?iso-8859-1?Q?JXg+PtcFY8YPxCm3qpsV9QkJVAJpCqBipuL6+MJXxhWeRiQCNzOMnWo5Pv?=
- =?iso-8859-1?Q?5U/b7PT/PQ8Exqu7RsyfB2pUiCIqj6/F4AtpQbu3srsW+kEb0JEmZbyzKd?=
- =?iso-8859-1?Q?Ig9/MbnI31DwIf/wz0vyRx7SNwe4CQskPZkMUq4q8MKozoWPencHN3CFQ/?=
- =?iso-8859-1?Q?VyBNYCegx2SkJKp2xyvKGaEGkm42CbWwmolAYIA4RDgqMMa3ZqRCkSSrDs?=
- =?iso-8859-1?Q?mRkkxhtCMM9MTjEz8SS5iGecaNYYp71fmL3YOBKrcYMa4u/c7qJ0AEEJJn?=
- =?iso-8859-1?Q?NNqi4/DYIQ=3D=3D?=
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?aabxi79DoDy1Wl1RDTVoZDDbAVA3UbkREVSNf8Kv5mhHXOlC5op+fmO+W9?=
+ =?iso-8859-1?Q?rtfYRe++li2hFLiruvAITOoV7OR+a7AFiW4pC/jtZjVUrYIOlRuuvmYQ8y?=
+ =?iso-8859-1?Q?C650tgKMSYyL7A5S3aMrXUvDu6RdjHyR+wwtrg4uPu4fzH6NsmwNLEnt2B?=
+ =?iso-8859-1?Q?zkR9e21qECiDIWU7TePSHVewY1e3yXh/4PIfDbt9DF69CPd7o4d2B63FHy?=
+ =?iso-8859-1?Q?Y5zSPWjX8wLtt6so4jOoKfBe/kkAep/c7sPB9F1rMbPH1T8T6/vXAVbknR?=
+ =?iso-8859-1?Q?8v8W4EmIBWxMpCYPp1aiEezm9rNwaSwMok67m1PSMWeV4FlJcDqaTssJM/?=
+ =?iso-8859-1?Q?i7lIvNJNO4ciPzNcm+1rgfAlMhz39Jg4/unGQ66JHXrc8GVZsKJH6tFYo0?=
+ =?iso-8859-1?Q?CEcdv/jRZDHiUUpvZY6Kwn+hoLZdbDLyTzMErXNvYsHxVmGO0Ci6sPFife?=
+ =?iso-8859-1?Q?BOOhELqYUSfVDXXFfK6cwOOxyBLzzbvxPAOZvDfbhYtvtNyyFTCj68vmIg?=
+ =?iso-8859-1?Q?QwI4mARCnICz59gbn7etWj5tH9cSoWUZFHfS8nXCDPFEBEBFvdTIJWr4s/?=
+ =?iso-8859-1?Q?mNltrDekxGuu1CjqawVacS6ExQAD0elL0MZnASRVCDB9mnsRlbI4IpwYZl?=
+ =?iso-8859-1?Q?B2xubsllvTyOpCrUpjruslEbK/D5FzTs5byx5I7uOsbd+04+ED4O+jkJaw?=
+ =?iso-8859-1?Q?dPp+k9tL3hECgH2Eva0NFgZD5h3+er4/a4H7m7Z6Cfv33ZDU7gsYqWi9Rt?=
+ =?iso-8859-1?Q?mFNJFO5+gI0KGBL5lutp708ms8hawrAlM0yYbEvFDS1df1/vNmmODYU3LU?=
+ =?iso-8859-1?Q?Kcx85iOwk3FTdjTEGAhSF9Sk6+r2xl1bMwXjreUJTiFaywnkg+HgAti+SR?=
+ =?iso-8859-1?Q?UjqHRUaH2KCc7e8fPrpv366o86dxvVvPbW54N9wdsAgtTPeWUazvn3o7Qg?=
+ =?iso-8859-1?Q?bgrnHcs1oQ3la03XoIfOxi53rFGxhhNOY+dJx/xTS3rKPURspBiULcdGE/?=
+ =?iso-8859-1?Q?9bEOam9vbbpxWLSGF/pPk2mS/h3oHacZUKP66hTY4X/Z2wEvFPM7pWsZ7h?=
+ =?iso-8859-1?Q?SLKBnlcMfQsg5mdC36Dt4hOb3/AQBCrIZFm/t9m+0pm5k6Bqn9VkECsE0d?=
+ =?iso-8859-1?Q?GIUaQIHmOBBz5p0RGA9XpY7o2Q2VmBdYgOFZoLkQGIyU7WyejcsVyCWbpR?=
+ =?iso-8859-1?Q?ea0NMp8WWVUomQWh4W8VuwXqvc/dmbY5+fWQIZT9YvoXauRVnFlf1j+6Fx?=
+ =?iso-8859-1?Q?mXzAPo5ZpALNbfN4MkFKCvly1I+VxsiP3fnbUcYe9m7W/9WQvPUDjkBYy3?=
+ =?iso-8859-1?Q?1oXoUrAxgIhW1G7lYHgb1jUTvRAz1nSuihVAc35aE5SwTUmkWsNmnjeqwK?=
+ =?iso-8859-1?Q?l1MU9H0zDbxx4d0jgUO1+fJTQYBdtrb43qssJuSeJi2Kfxsy8daqHsA/2+?=
+ =?iso-8859-1?Q?3Va1Pb4w46wL3I3htL0p/aYLt2ZABDSVoZCw4wDg4nTx44va5pNoXJ4bAv?=
+ =?iso-8859-1?Q?dGtanQRSloV7qLvtwr1gnylHTiBJ3qOIzIomxPExxWTxgJOGjfKK57HrHr?=
+ =?iso-8859-1?Q?aRZy1/147DUYR3hgiThbiyk82h62DgHT0+2VVqlFZ5lt58pzBPYYxDfqje?=
+ =?iso-8859-1?Q?c5IgaNSyQZ9Og/32lscU8gPQ3DyzQjNEZ0lzFjC3xkdmeZ8Be3hPtKTzGk?=
+ =?iso-8859-1?Q?dOZZUPdMgJkZp1pk5f6G6K5QvE+HyplFopo6sy7O9+F5f3sV4c9hpDko9I?=
+ =?iso-8859-1?Q?f0zoTToUPwliaBSQp99QDbm5RDGQMxsy7GV2Ii4HiEKYqUnC7bMA7EHcHO?=
+ =?iso-8859-1?Q?6qlR+eMZPA=3D=3D?=
 Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: oHMQ+7kLCRd3vyvv8W9ysD/j0aonOMFEGWO7D8OGa9cF3UjxW3pCswvOFgiRDSWkP4E8IBIq18N/iXGzgqoHEZGBq+vboC7+9AbrTLt4RckkqTjy7QZj85mrJABbPzyptJtpw4qq/eBY7jmyMapX8oCBu/lVHBUgzM4YAEQb9TbhPqoIOMXAmNwPCZoVYQc7ZJaY8K5xU+4vBAghV+mZPTc3j3d/LSFDhd9BeaAPAEKihQe33jb+99BwzzRshalLC3cbFpBsHdF1JnXxTv/3qhVqb2JqGrCP5CiXdA/DAMO7fXxrsdXOfEyXOlXc/4XHdOZz7T3ybQdCE7kOvXVlpw==
+X-Exchange-RoutingPolicyChecked: Kp82FipAUpIb0bUhkhkfkpo2dZ4nj1PVNXgA5NHkLyBYtaF0UYYmVjL6fY4GCFCKV96Nt8y39dX8ee6xD5o6g2NycMbXUqYNyWN67zBJAQaMIGb055aVACVMmgl6PTSttYPIOt0CE2GmQD0oRu0azpEt7j1N0tonRzY70HOXIBqRjDv9TWh1uKJzm3q8YVCmMIXAtzvWLsqzLgMWZZc/gOFMSbUx9AdJ2QTmtdY3Ybh/9yY7Icewhf3+Gu3gOAcIFwfn8Ll5uoihd3GpaWQ12YAM2XYLbcCNvAwTdqLuPsek0jF4cE0ZAkQsde5QPWHO0saqzQFdiGPMyQS86XMvkw==
 X-OriginatorOrg: aspeedtech.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: SEZPR06MB7362.apcprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4f9edd9a-d057-484b-46c0-08df66e1b522
-X-MS-Exchange-CrossTenant-originalarrivaltime: 31 Dec 2026 01:59:30.1912 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4853e0ce-6eec-4e19-936a-08df66e1ba30
+X-MS-Exchange-CrossTenant-originalarrivaltime: 31 Dec 2026 01:59:38.7103 (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 43d4aa98-e35b-4575-8939-080e90d5a249
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: WlatgqpazL8OwqIz9ctUub4fnqp2D9vdZkMIbIL7/cDNKZQUHKgPM+dfCc2qFoaFWTxuliF4R8FDYfZ3mSXj+EDvmsjmtJismZ6xm9nUxyM=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYQPR06MB8118
+X-MS-Exchange-CrossTenant-userprincipalname: WeqIDMq/SVQHN2R6uOqPSuhMHsMvLrU+CsVYksW9hh0HVs0iXInVqLophRnd/92pHWc3m3G5ZukdgTdnA9/Bm0XiA0T21f2emhHqWfL3NN8=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYSPR06MB6971
 Received-SPF: pass client-ip=2a01:111:f403:c405::5;
  envelope-from=jamin_lin@aspeedtech.com;
  helo=TYPPR03CU001.outbound.protection.outlook.com
@@ -159,411 +159,318 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Create a usbredirparser when the chardev opens. Feed it from the chardev=0A=
-read handler. Destroy it when the chardev closes.=0A=
+The protocol has three callbacks for isochronous transfers:=0A=
+start_iso_stream_func, stop_iso_stream_func and iso_packet_func.=0A=
+Isochronous has no capability bit, and the parser calls them without=0A=
+checking, so a server cannot leave them out.=0A=
 =0A=
-The side that exports a device sets usbredirparser_fl_usb_host. This=0A=
-side drives the device, so it is the USB host for it. redirect.c is the=0A=
-other side and does not set the flag. The library uses it to decide=0A=
-which direction a packet may travel.=0A=
+Implement the three for an OUT endpoint. Endpoint 0 is control, so=0A=
+refuse it. The host sends a packet for every OUT transfer. It sends=0A=
+nothing for an IN transfer, so refuse an IN endpoint with a stall.=0A=
+Only a stall makes the host close the stream. Any other status leaves=0A=
+it open on the host side.=0A=
 =0A=
-The chardev handling follows hw/usb/redirect.c: take no data before the=0A=
-parser exists, do not write to a closed backend, do not re-enter the=0A=
-writer, and let a close that is still queued finish before a new=0A=
-connection opens.=0A=
+An isochronous packet has no id, and the host wants no answer. Report=0A=
+a failure with an iso_stream_status. A broken endpoint fails every=0A=
+frame, so send at most one report a second. A stall does not wait. A=0A=
+stall ends the stream, and the host has to hear it.=0A=
 =0A=
+With no id, a cancel never matches an isochronous packet. A NAK does=0A=
+not park it for a retry either.=0A=
+=0A=
+Reported-by: Junjie Cao <junjie.cao@linux.dev>=0A=
 Signed-off-by: Jamin Lin <jamin_lin@aspeedtech.com>=0A=
 Reviewed-by: Marc-Andr=E9 Lureau <marcandre.lureau@redhat.com>=0A=
 Reviewed-by: Junjie Cao <junjie.cao@linux.dev>=0A=
 Tested-by: Junjie Cao <junjie.cao@linux.dev>=0A=
 ---=0A=
- hw/usb/redirect-server.c | 289 +++++++++++++++++++++++++++++++++++++++=0A=
- hw/usb/trace-events      |   6 +=0A=
- 2 files changed, 295 insertions(+)=0A=
+ hw/usb/redirect-server.c | 161 ++++++++++++++++++++++++++++++++++++++-=0A=
+ hw/usb/trace-events      |   5 ++=0A=
+ 2 files changed, 162 insertions(+), 4 deletions(-)=0A=
 =0A=
 diff --git a/hw/usb/redirect-server.c b/hw/usb/redirect-server.c=0A=
-index 1423564d22..5abaf7e01e 100644=0A=
+index 2abbec74c6..65fc9788cd 100644=0A=
 --- a/hw/usb/redirect-server.c=0A=
 +++ b/hw/usb/redirect-server.c=0A=
-@@ -50,22 +50,46 @@=0A=
-  */=0A=
+@@ -126,6 +126,9 @@ OBJECT_DECLARE_SIMPLE_TYPE(USBRedirServer, USB_REDIR_SE=
+RVER)=0A=
+ /* Buffer size for an interrupt IN endpoint before its descriptor is seen.=
+ */=0A=
+ #define USBREDIR_SERVER_INTR_STREAM_DEFAULT_LEN 64=0A=
  =0A=
- #include "qemu/osdep.h"=0A=
-+#include "qemu/units.h"=0A=
- #include "qapi/error.h"=0A=
-+#include "qemu/error-report.h"=0A=
-+#include "qemu/main-loop.h"=0A=
- #include "qemu/module.h"=0A=
- #include "migration/vmstate.h"=0A=
- #include "hw/core/sysbus.h"=0A=
- #include "hw/usb/usb.h"=0A=
-+#include "chardev/char-fe.h"=0A=
- #include "qom/object.h"=0A=
- =0A=
-+#include <usbredirparser.h>=0A=
++/* The shortest time between two failure reports. */=0A=
++#define USBREDIR_SERVER_ISO_STREAM_STATUS_MS 1000=0A=
 +=0A=
-+#include "hw/core/qdev-properties.h"=0A=
-+#include "hw/core/qdev-properties-system.h"=0A=
-+#include "trace.h"=0A=
-+=0A=
- #define TYPE_USB_REDIR_SERVER "x-usb-redir-server"=0A=
- OBJECT_DECLARE_SIMPLE_TYPE(USBRedirServer, USB_REDIR_SERVER)=0A=
- =0A=
-+#define USBREDIR_SERVER_VERSION "qemu " TYPE_USB_REDIR_SERVER " " QEMU_VER=
-SION=0A=
-+=0A=
- struct USBRedirServer {=0A=
-     SysBusDevice parent_obj;=0A=
- =0A=
-     /* USB bus */=0A=
-     USBBus bus;=0A=
-     USBPort port;=0A=
-+=0A=
-+    /* Properties */=0A=
-+    CharFrontend cs;=0A=
-+=0A=
-+    /* usbredir over the chardev */=0A=
-+    struct usbredirparser *parser;=0A=
-+    QEMUBH *chardev_close_bh;=0A=
-+    const uint8_t *read_buf;=0A=
-+    int read_buf_size;=0A=
-+    bool in_write;=0A=
-+    guint watch;=0A=
-+    bool host_connected;=0A=
- };=0A=
- =0A=
  /*=0A=
-@@ -94,6 +118,237 @@ static USBPortOps usbredir_server_port_ops =3D {=0A=
- static USBBusOps usbredir_server_bus_ops =3D {=0A=
- };=0A=
+  * The steps to read the descriptors, in order:=0A=
+  *=0A=
+@@ -157,6 +160,7 @@ typedef enum {=0A=
+     USBREDIR_SERVER_BULK,=0A=
+     USBREDIR_SERVER_INTERRUPT,=0A=
+     USBREDIR_SERVER_INTR_STREAM,=0A=
++    USBREDIR_SERVER_ISO_STREAM,=0A=
+ } USBRedirServerPktType;=0A=
+ =0A=
+ /* Which message answers the host when a control transfer ends. */=0A=
+@@ -183,6 +187,7 @@ typedef struct USBRedirServerPkt {=0A=
+     struct usb_redir_interrupt_packet_header intr_hdr;=0A=
+     struct usb_redir_control_packet_header ctrl_hdr;=0A=
+     struct usb_redir_bulk_packet_header bulk_hdr;=0A=
++    struct usb_redir_iso_packet_header iso_hdr;=0A=
+ =0A=
+     /*=0A=
+      * The IOV points here. IN data lands in it, OUT data is copied in.=0A=
+@@ -224,6 +229,13 @@ typedef struct USBRedirServerEp {=0A=
+     QEMUBH *intr_stream_bh;=0A=
+     bool intr_streaming;=0A=
+ =0A=
++    /*=0A=
++     * Isochronous OUT streaming. The next failure report goes out at=0A=
++     * this time.=0A=
++     */=0A=
++    int64_t iso_status_next_ns;=0A=
++    bool iso_streaming;=0A=
++=0A=
+     uint16_t max_packet;=0A=
+     uint8_t interval;=0A=
+     uint8_t iface;=0A=
+@@ -1280,6 +1292,47 @@ static void usbredir_server_intr_stream_complete(USB=
+RedirServer *s,=0A=
+     }=0A=
+ }=0A=
  =0A=
 +/*=0A=
-+ * usbredirparser I/O and logging callbacks=0A=
++ * Isochronous transfers have no answer and no retry, so a good packet=0A=
++ * needs nothing back.=0A=
++ *=0A=
++ * A broken endpoint fails every frame, so we do not report every=0A=
++ * failure.=0A=
 + */=0A=
-+=0A=
-+static void usbredir_server_log(void *priv, int level, const char *msg)=0A=
++static void usbredir_server_iso_stream_complete(USBRedirServer *s,=0A=
++                                                USBRedirServerPkt *rp)=0A=
 +{=0A=
-+    switch (level) {=0A=
-+    case usbredirparser_error:=0A=
-+        error_report(TYPE_USB_REDIR_SERVER ": %s", msg);=0A=
-+        break;=0A=
-+    case usbredirparser_warning:=0A=
-+        warn_report(TYPE_USB_REDIR_SERVER ": %s", msg);=0A=
++    struct usb_redir_iso_stream_status_header st;=0A=
++    USBRedirServerEp *ep =3D &s->ep[rp->ep_idx];=0A=
++    USBPacket *p =3D &rp->pkt;=0A=
++    int64_t now_ns;=0A=
++=0A=
++    trace_usbredir_server_iso_stream_complete(rp->iso_hdr.endpoint, p->sta=
+tus,=0A=
++                                              p->actual_length);=0A=
++=0A=
++    switch (p->status) {=0A=
++    case USB_RET_SUCCESS:=0A=
++        return;=0A=
++    case USB_RET_STALL:=0A=
++        /* The stream ends here, so the host has to hear this one. */=0A=
++        ep->iso_streaming =3D false;=0A=
 +        break;=0A=
 +    default:=0A=
-+        trace_usbredir_server_log(msg);=0A=
-+        break;=0A=
-+    }=0A=
-+}=0A=
-+=0A=
-+static int usbredir_server_read(void *priv, uint8_t *data, int count)=0A=
-+{=0A=
-+    USBRedirServer *s =3D priv;=0A=
-+=0A=
-+    if (s->read_buf_size < count) {=0A=
-+        count =3D s->read_buf_size;=0A=
-+    }=0A=
-+=0A=
-+    memcpy(data, s->read_buf, count);=0A=
-+=0A=
-+    s->read_buf_size -=3D count;=0A=
-+    if (s->read_buf_size) {=0A=
-+        s->read_buf +=3D count;=0A=
-+    } else {=0A=
-+        s->read_buf =3D NULL;=0A=
-+    }=0A=
-+=0A=
-+    return count;=0A=
-+}=0A=
-+=0A=
-+static gboolean usbredir_server_write_unblocked(void *do_not_use,=0A=
-+                                                GIOCondition cond,=0A=
-+                                                void *opaque)=0A=
-+{=0A=
-+    USBRedirServer *s =3D opaque;=0A=
-+=0A=
-+    s->watch =3D 0;=0A=
-+    usbredirparser_do_write(s->parser);=0A=
-+=0A=
-+    return G_SOURCE_REMOVE;=0A=
-+}=0A=
-+=0A=
-+static int usbredir_server_write(void *priv, uint8_t *data, int count)=0A=
-+{=0A=
-+    USBRedirServer *s =3D priv;=0A=
-+    int ret;=0A=
-+=0A=
-+    if (!qemu_chr_fe_backend_open(&s->cs)) {=0A=
-+        return 0;=0A=
-+    }=0A=
-+=0A=
-+    /*=0A=
-+     * Re-entry guard. The chain is:=0A=
-+     *   usbredirparser_do_write() -> this -> qemu_chr_fe_write()=0A=
-+     *   -> chardev feeds us -> usbredirparser_do_read()=0A=
-+     *   -> a callback -> usbredirparser_do_write() again=0A=
-+     *=0A=
-+     * The second usbredirparser_do_write() would walk the same buffer=0A=
-+     * queue as the first. Returning 0 means "sent nothing", so the=0A=
-+     * buffer stays for the outer one to send.=0A=
-+     */=0A=
-+    if (s->in_write) {=0A=
-+        trace_usbredir_server_write_recursion();=0A=
-+        return 0;=0A=
-+    }=0A=
-+    s->in_write =3D true;=0A=
-+=0A=
-+    ret =3D qemu_chr_fe_write(&s->cs, data, count);=0A=
-+    if (ret < count) {=0A=
-+        if (!s->watch) {=0A=
-+            s->watch =3D qemu_chr_fe_add_watch(&s->cs, G_IO_OUT | G_IO_HUP=
-,=0A=
-+                                             usbredir_server_write_unblock=
-ed,=0A=
-+                                             s);=0A=
++        now_ns =3D qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);=0A=
++        if (now_ns < ep->iso_status_next_ns) {=0A=
++            return;=0A=
 +        }=0A=
-+        if (ret < 0) {=0A=
-+            ret =3D 0;=0A=
-+        }=0A=
++        ep->iso_status_next_ns =3D now_ns +=0A=
++            (int64_t)USBREDIR_SERVER_ISO_STREAM_STATUS_MS * SCALE_MS;=0A=
++        break;=0A=
 +    }=0A=
 +=0A=
-+    s->in_write =3D false;=0A=
-+=0A=
-+    return ret;=0A=
-+}=0A=
-+=0A=
-+/* The remote host greets us once the socket is up. */=0A=
-+static void usbredir_server_hello(void *priv,=0A=
-+                                  struct usb_redir_hello_header *hello)=0A=
-+{=0A=
-+    USBRedirServer *s =3D priv;=0A=
-+=0A=
-+    s->host_connected =3D true;=0A=
-+}=0A=
-+=0A=
-+/*=0A=
-+ * Parser setup and teardown=0A=
-+ */=0A=
-+=0A=
-+static void usbredir_server_create_parser(USBRedirServer *s)=0A=
-+{=0A=
-+    uint32_t caps[USB_REDIR_CAPS_SIZE] =3D {};=0A=
-+=0A=
-+    s->parser =3D usbredirparser_create();=0A=
-+    if (!s->parser) {=0A=
-+        error_report(TYPE_USB_REDIR_SERVER ": failed to create usbredirpar=
-ser");=0A=
-+        return;=0A=
-+    }=0A=
-+=0A=
-+    s->parser->priv =3D s;=0A=
-+    s->parser->log_func =3D usbredir_server_log;=0A=
-+    s->parser->read_func =3D usbredir_server_read;=0A=
-+    s->parser->write_func =3D usbredir_server_write;=0A=
-+=0A=
-+    /* Callbacks for messages the remote host sends to us */=0A=
-+    s->parser->hello_func =3D usbredir_server_hello;=0A=
-+=0A=
-+    /* Capabilities: 64-bit IDs, connect_device_version, ep_info sizes */=
-=0A=
-+    usbredirparser_caps_set_cap(caps, usb_redir_cap_connect_device_version=
-);=0A=
-+    usbredirparser_caps_set_cap(caps, usb_redir_cap_ep_info_max_packet_siz=
-e);=0A=
-+    usbredirparser_caps_set_cap(caps, usb_redir_cap_64bits_ids);=0A=
-+=0A=
-+    /*=0A=
-+     * In USB the host is the side that starts every transfer; a device=0A=
-+     * only answers. The exported device sits on our bus and we issue=0A=
-+     * its transfers, so for that device we are the host. That is what=0A=
-+     * fl_usb_host means, and why the side that exports a device sets it.=
-=0A=
-+     *=0A=
-+     * The other QEMU does not drive the device, it receives it. In this=
-=0A=
-+     * protocol that makes it the client, and redirect.c leaves the flag=
-=0A=
-+     * clear.=0A=
-+     *=0A=
-+     * Without it the library refuses to send device_connect.=0A=
-+     */=0A=
-+    usbredirparser_init(s->parser, USBREDIR_SERVER_VERSION,=0A=
-+                        caps, USB_REDIR_CAPS_SIZE,=0A=
-+                        usbredirparser_fl_usb_host);=0A=
++    st.endpoint =3D rp->iso_hdr.endpoint;=0A=
++    st.status =3D usbredir_server_status(p->status);=0A=
++    usbredirparser_send_iso_stream_status(s->parser, 0, &st);=0A=
 +    usbredirparser_do_write(s->parser);=0A=
-+}=0A=
-+=0A=
-+static void usbredir_server_destroy_parser(USBRedirServer *s)=0A=
-+{=0A=
-+    s->host_connected =3D false;=0A=
-+=0A=
-+    g_clear_handle_id(&s->watch, g_source_remove);=0A=
-+=0A=
-+    if (s->parser) {=0A=
-+        usbredirparser_destroy(s->parser);=0A=
-+        s->parser =3D NULL;=0A=
-+    }=0A=
-+}=0A=
-+=0A=
-+static void usbredir_server_chardev_close_bh(void *opaque)=0A=
-+{=0A=
-+    usbredir_server_destroy_parser(opaque);=0A=
-+}=0A=
-+=0A=
-+/*=0A=
-+ * chardev callbacks=0A=
-+ */=0A=
-+=0A=
-+static int usbredir_server_chardev_can_read(void *opaque)=0A=
-+{=0A=
-+    USBRedirServer *s =3D opaque;=0A=
-+=0A=
-+    if (!s->parser) {=0A=
-+        return 0;=0A=
-+    }=0A=
-+    /* usbredirparser_do_read() consumes everything we hand it */=0A=
-+    return 1 * MiB;=0A=
-+}=0A=
-+=0A=
-+static void usbredir_server_chardev_read(void *opaque, const uint8_t *buf,=
-=0A=
-+                                         int size)=0A=
-+{=0A=
-+    USBRedirServer *s =3D opaque;=0A=
-+=0A=
-+    if (!s->parser) {=0A=
-+        return;=0A=
-+    }=0A=
-+=0A=
-+    /* No recursion allowed */=0A=
-+    assert(s->read_buf =3D=3D NULL);=0A=
-+=0A=
-+    s->read_buf =3D buf;=0A=
-+    s->read_buf_size =3D size;=0A=
-+=0A=
-+    usbredirparser_do_read(s->parser);=0A=
-+    /*=0A=
-+     * usbredirparser_do_read() ran our callbacks. Flush whatever=0A=
-+     * replies they queued.=0A=
-+     */=0A=
-+    usbredirparser_do_write(s->parser);=0A=
-+}=0A=
-+=0A=
-+static void usbredir_server_chardev_event(void *opaque,=0A=
-+                                          QEMUChrEvent event)=0A=
-+{=0A=
-+    USBRedirServer *s =3D opaque;=0A=
-+=0A=
-+    switch (event) {=0A=
-+    case CHR_EVENT_OPENED:=0A=
-+        trace_usbredir_server_chardev_open();=0A=
-+        /*=0A=
-+         * A close event only schedules chardev_close_bh. If it has not=0A=
-+         * run yet, it would destroy the parser we are about to create,=0A=
-+         * so run it now and cancel it.=0A=
-+         */=0A=
-+        usbredir_server_chardev_close_bh(s);=0A=
-+        qemu_bh_cancel(s->chardev_close_bh);=0A=
-+        usbredir_server_create_parser(s);=0A=
-+        break;=0A=
-+    case CHR_EVENT_CLOSED:=0A=
-+        trace_usbredir_server_chardev_close();=0A=
-+        qemu_bh_schedule(s->chardev_close_bh);=0A=
-+        break;=0A=
-+    case CHR_EVENT_BREAK:=0A=
-+    case CHR_EVENT_MUX_IN:=0A=
-+    case CHR_EVENT_MUX_OUT:=0A=
-+    case CHR_EVENT_RESIZE:=0A=
-+        break;=0A=
-+    }=0A=
 +}=0A=
 +=0A=
  /*=0A=
-  * Device registration=0A=
+  * USB port ops=0A=
   */=0A=
-@@ -102,14 +357,46 @@ static void usbredir_server_realize(DeviceState *dev,=
- Error **errp)=0A=
- {=0A=
-     USBRedirServer *s =3D USB_REDIR_SERVER(dev);=0A=
+@@ -1380,6 +1433,9 @@ static void usbredir_server_packet_complete(USBPort *=
+port, USBPacket *p)=0A=
+     case USBREDIR_SERVER_INTR_STREAM:=0A=
+         usbredir_server_intr_stream_complete(s, rp);=0A=
+         break;=0A=
++    case USBREDIR_SERVER_ISO_STREAM:=0A=
++        usbredir_server_iso_stream_complete(s, rp);=0A=
++        break;=0A=
+     default:=0A=
+         g_assert_not_reached();=0A=
+     }=0A=
+@@ -1419,11 +1475,12 @@ static USBRedirServerAsk usbredir_server_ask_device=
+(USBRedirServer *s,=0A=
  =0A=
-+    if (!qemu_chr_fe_backend_connected(&s->cs)) {=0A=
-+        error_setg(errp,=0A=
-+                   TYPE_USB_REDIR_SERVER ": 'chardev' property must be set=
-");=0A=
+     /*=0A=
+      * Keep the request and send it again when the device wakes the=0A=
+-     * endpoint. A streamed request asks again by itself, with its own=0A=
+-     * timer.=0A=
++     * endpoint. A streamed request does not wait here. The interrupt=0A=
++     * stream has a timer of its own, and isochronous never retries.=0A=
+      */=0A=
+     if (rp->pkt.status =3D=3D USB_RET_NAK &&=0A=
+-        rp->type !=3D USBREDIR_SERVER_INTR_STREAM) {=0A=
++        rp->type !=3D USBREDIR_SERVER_INTR_STREAM &&=0A=
++        rp->type !=3D USBREDIR_SERVER_ISO_STREAM) {=0A=
+         trace_usbredir_server_nak_park(rp->redir_id, rp->ep_idx);=0A=
+         QTAILQ_INSERT_HEAD(&ep->waiting, rp, waiting_link);=0A=
+         timer_mod(ep->retry, qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) +=0A=
+@@ -2081,6 +2138,93 @@ static void usbredir_server_stop_interrupt_receiving=
+(void *priv, uint64_t id,=0A=
+     usbredir_server_intr_stream_cancel(s, ep_nr);=0A=
+ }=0A=
+ =0A=
++static void usbredir_server_start_iso_stream(void *priv, uint64_t id,=0A=
++    struct usb_redir_start_iso_stream_header *hdr)=0A=
++{=0A=
++    int idx =3D usbredir_server_ep_index(hdr->endpoint);=0A=
++    struct usb_redir_iso_stream_status_header st =3D {=0A=
++        .endpoint =3D hdr->endpoint,=0A=
++    };=0A=
++    USBRedirServer *s =3D priv;=0A=
++=0A=
++    st.status =3D usbredir_server_ep_status(s, hdr->endpoint,=0A=
++                                          USB_ENDPOINT_XFER_ISOC);=0A=
++=0A=
++    /*=0A=
++     * Only an OUT stream works here. Only a stall makes the host=0A=
++     * close the stream.=0A=
++     */=0A=
++    if (hdr->endpoint & USB_DIR_IN) {=0A=
++        st.status =3D usb_redir_stall;=0A=
++    }=0A=
++=0A=
++    if (st.status =3D=3D usb_redir_success) {=0A=
++        s->ep[idx].iso_streaming =3D true;=0A=
++        s->ep[idx].iso_status_next_ns =3D 0;=0A=
++    }=0A=
++=0A=
++    trace_usbredir_server_iso_stream_start(hdr->endpoint, hdr->pkts_per_ur=
+b,=0A=
++                                           hdr->no_urbs, st.status);=0A=
++    usbredirparser_send_iso_stream_status(s->parser, id, &st);=0A=
++    usbredirparser_do_write(s->parser);=0A=
++}=0A=
++=0A=
++static void usbredir_server_stop_iso_stream(void *priv, uint64_t id,=0A=
++    struct usb_redir_stop_iso_stream_header *hdr)=0A=
++{=0A=
++    int idx =3D usbredir_server_ep_index(hdr->endpoint);=0A=
++    int ep_nr =3D hdr->endpoint & 0x0f;=0A=
++    USBRedirServer *s =3D priv;=0A=
++=0A=
++    trace_usbredir_server_iso_stream_stop(hdr->endpoint);=0A=
++=0A=
++    /* Endpoint 0 is control, and an IN endpoint never streams. */=0A=
++    if (ep_nr =3D=3D 0 || (hdr->endpoint & USB_DIR_IN)) {=0A=
 +        return;=0A=
 +    }=0A=
 +=0A=
-     /* One port: usbredir carries a single device. */=0A=
-     usb_bus_new(&s->bus, sizeof(s->bus), &usbredir_server_bus_ops, dev);=
-=0A=
-     s->bus.auto_hub =3D false;=0A=
-     usb_register_port(&s->bus, &s->port, s, 0, &usbredir_server_port_ops,=
-=0A=
-                       USB_SPEED_MASK_LOW | USB_SPEED_MASK_FULL |=0A=
-                       USB_SPEED_MASK_HIGH);=0A=
-+=0A=
-+    s->chardev_close_bh =3D qemu_bh_new_guarded(usbredir_server_chardev_cl=
-ose_bh,=0A=
-+                                              s, &dev->mem_reentrancy_guar=
-d);=0A=
-+=0A=
-+    qemu_chr_fe_set_handlers(&s->cs,=0A=
-+                             usbredir_server_chardev_can_read,=0A=
-+                             usbredir_server_chardev_read,=0A=
-+                             usbredir_server_chardev_event,=0A=
-+                             NULL, s, NULL, true);=0A=
++    s->ep[idx].iso_streaming =3D false;=0A=
 +}=0A=
 +=0A=
-+static void usbredir_server_unrealize(DeviceState *dev)=0A=
++/* An isochronous packet has no id, and the host wants no answer. */=0A=
++static void usbredir_server_iso_packet(void *priv, uint64_t id,=0A=
++    struct usb_redir_iso_packet_header *hdr, uint8_t *data, int data_len)=
+=0A=
 +{=0A=
-+    USBRedirServer *s =3D USB_REDIR_SERVER(dev);=0A=
++    int idx =3D usbredir_server_ep_index(hdr->endpoint);=0A=
++    USBDevice *device =3D usbredir_server_device(priv);=0A=
++    int ep_nr =3D hdr->endpoint & 0x0f;=0A=
++    USBRedirServer *s =3D priv;=0A=
++    USBRedirServerPkt *rp;=0A=
++    USBEndpoint *ep;=0A=
++    uint8_t status;=0A=
 +=0A=
-+    qemu_chr_fe_deinit(&s->cs, true);=0A=
-+    usbredir_server_destroy_parser(s);=0A=
++    status =3D usbredir_server_ep_status(s, hdr->endpoint,=0A=
++                                       USB_ENDPOINT_XFER_ISOC);=0A=
 +=0A=
-+    if (s->chardev_close_bh) {=0A=
-+        qemu_bh_delete(s->chardev_close_bh);=0A=
-+        s->chardev_close_bh =3D NULL;=0A=
++    if (status !=3D usb_redir_success || !s->ep[idx].iso_streaming) {=0A=
++        trace_usbredir_server_iso_stream_dropped(hdr->endpoint, data_len);=
+=0A=
++        usbredirparser_free_packet_data(s->parser, data);=0A=
++        return;=0A=
 +    }=0A=
- }=0A=
- =0A=
-+static const Property usbredir_server_props[] =3D {=0A=
-+    DEFINE_PROP_CHR("chardev", USBRedirServer, cs),=0A=
-+};=0A=
 +=0A=
- /*=0A=
-  * The link to the remote host is a chardev, and we cannot migrate=0A=
-  * that. So this device cannot be migrated either.=0A=
-@@ -125,8 +412,10 @@ static void usbredir_server_class_init(ObjectClass *kl=
-ass, const void *data)=0A=
++    ep =3D usb_ep_get(device, USB_TOKEN_OUT, ep_nr);=0A=
++    rp =3D usbredir_server_pkt_alloc(data_len, idx);=0A=
++    rp->type =3D USBREDIR_SERVER_ISO_STREAM;=0A=
++    rp->iso_hdr =3D *hdr;=0A=
++    rp->redir_id =3D 0;=0A=
++=0A=
++    usb_packet_setup(&rp->pkt, USB_TOKEN_OUT, ep, 0, s->next_id++,=0A=
++                     false, false);=0A=
++    if (data_len > 0) {=0A=
++        memcpy(rp->data, data, data_len);=0A=
++    }=0A=
++    usb_packet_addbuf(&rp->pkt, rp->data, data_len);=0A=
++=0A=
++    trace_usbredir_server_iso_stream_packet(hdr->endpoint, data_len);=0A=
++    usbredirparser_free_packet_data(s->parser, data);=0A=
++    usbredir_server_submit(s, rp);=0A=
++}=0A=
++=0A=
+ static void usbredir_server_alloc_bulk_streams(void *priv, uint64_t id,=0A=
+     struct usb_redir_alloc_bulk_streams_header *hdr)=0A=
+ {=0A=
+@@ -2110,7 +2254,8 @@ static void usbredir_server_cancel_data_packet(void *=
+priv, uint64_t id)=0A=
+          * A streamed request comes from us, not from the host.=0A=
+          * The host has no id for it, so a cancel never matches it.=0A=
+          */=0A=
+-        if (rp->type =3D=3D USBREDIR_SERVER_INTR_STREAM) {=0A=
++        if (rp->type =3D=3D USBREDIR_SERVER_INTR_STREAM ||=0A=
++            rp->type =3D=3D USBREDIR_SERVER_ISO_STREAM) {=0A=
+             continue;=0A=
+         }=0A=
  =0A=
-     dc->desc =3D "USB Redirection Server";=0A=
-     dc->realize =3D usbredir_server_realize;=0A=
-+    dc->unrealize =3D usbredir_server_unrealize;=0A=
-     dc->vmsd =3D &vmstate_usbredir_server;=0A=
-     set_bit(DEVICE_CATEGORY_USB, dc->categories);=0A=
-+    device_class_set_props(dc, usbredir_server_props);=0A=
- }=0A=
+@@ -2197,6 +2342,11 @@ static void usbredir_server_stop_transfers(USBRedirS=
+erver *s)=0A=
+         timer_del(s->ep[i].intr_stream_timer);=0A=
+     }=0A=
  =0A=
- static const TypeInfo usbredir_server_types[] =3D {=0A=
++    for (i =3D 1; i < USBREDIR_SERVER_EP_IN_BASE; i++) {=0A=
++        s->ep[i].iso_streaming =3D false;=0A=
++        s->ep[i].iso_status_next_ns =3D 0;=0A=
++    }=0A=
++=0A=
+     /*=0A=
+      * The host waits for an answer to each of these. Send cancelled=0A=
+      * before we free them.=0A=
+@@ -2249,6 +2399,9 @@ static void usbredir_server_create_parser(USBRedirSer=
+ver *s)=0A=
+         usbredir_server_start_interrupt_receiving;=0A=
+     s->parser->stop_interrupt_receiving_func =3D=0A=
+         usbredir_server_stop_interrupt_receiving;=0A=
++    s->parser->start_iso_stream_func =3D usbredir_server_start_iso_stream;=
+=0A=
++    s->parser->stop_iso_stream_func =3D usbredir_server_stop_iso_stream;=
+=0A=
++    s->parser->iso_packet_func =3D usbredir_server_iso_packet;=0A=
+     s->parser->alloc_bulk_streams_func =3D usbredir_server_alloc_bulk_stre=
+ams;=0A=
+     s->parser->cancel_data_packet_func =3D usbredir_server_cancel_data_pac=
+ket;=0A=
+     s->parser->start_bulk_receiving_func =3D=0A=
 diff --git a/hw/usb/trace-events b/hw/usb/trace-events=0A=
-index 15f2d27dbf..8ba079be7f 100644=0A=
+index 5f2661748f..fd20416bcb 100644=0A=
 --- a/hw/usb/trace-events=0A=
 +++ b/hw/usb/trace-events=0A=
-@@ -395,3 +395,9 @@ aspeed_udc_handle_data(int ep_nr, const char *dir, uint=
-32_t iov, int ep_idx) "ep=0A=
- aspeed_udc_ep_data_in(unsigned ep, uint32_t rptr, uint32_t wptr, uint32_t =
-iov) "ep %u, rptr %u, wptr %u, iov %u"=0A=
- aspeed_udc_ep_data_out(unsigned ep, uint32_t wptr, uint32_t avail, uint32_=
-t iov) "ep %u, wptr %u, avail %u, iov %u"=0A=
- aspeed_udc_ep_ack(unsigned ep) "ep %u"=0A=
-+=0A=
-+# redirect-server.c=0A=
-+usbredir_server_chardev_open(void) "chardev opened"=0A=
-+usbredir_server_chardev_close(void) "chardev closed"=0A=
-+usbredir_server_write_recursion(void) "recursive write, leaving it queued"=
-=0A=
-+usbredir_server_log(const char *msg) "%s"=0A=
+@@ -436,3 +436,8 @@ usbredir_server_intr_stream_start(uint8_t ep, int statu=
+s) "start_interrupt_recei=0A=
+ usbredir_server_intr_stream_stop(uint8_t ep) "stop_interrupt_receiving ep =
+0x%02x"=0A=
+ usbredir_server_intr_stream_park(unsigned ep_nr, int len) "parked IN packe=
+t ep %u len %d"=0A=
+ usbredir_server_intr_stream_complete(unsigned ep_nr, int status, int actua=
+l) "ep %u status %d actual %d"=0A=
++usbredir_server_iso_stream_start(uint8_t ep, uint8_t pkts, uint8_t urbs, i=
+nt status) "start_iso_stream ep 0x%02x pkts_per_urb %u no_urbs %u -> status=
+ %d"=0A=
++usbredir_server_iso_stream_stop(uint8_t ep) "stop_iso_stream ep 0x%02x"=0A=
++usbredir_server_iso_stream_packet(uint8_t ep, int len) "iso_packet ep 0x%0=
+2x len %d"=0A=
++usbredir_server_iso_stream_dropped(uint8_t ep, int len) "iso_packet droppe=
+d ep 0x%02x len %d"=0A=
++usbredir_server_iso_stream_complete(uint8_t ep, int status, int actual) "i=
+so ep 0x%02x status %d actual %d"=0A=
 -- =0A=
 2.43.0=0A=
 
