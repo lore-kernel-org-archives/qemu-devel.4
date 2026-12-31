@@ -1,51 +1,54 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D04E8606A31F
-	for <qemu-devel@archiver.kernel.org>; Thu, 31 Dec 2026 08:12:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63DE5606A683
+	for <qemu-devel@archiver.kernel.org>; Thu, 31 Dec 2026 08:18:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (4096-bit key, unprotected) header.d=ilande.co.uk header.i=@ilande.co.uk header.a=rsa-sha256 header.s=20220518 header.b=KAobSt25
+	dkim=fail reason="signature verification failed" (4096-bit key, unprotected) header.d=ilande.co.uk header.i=@ilande.co.uk header.a=rsa-sha256 header.s=20220518 header.b=f953186k
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjBGy-0005tl-KX; Thu, 31 Dec 2026 03:12:32 -0500
+	id 1xjBMY-0007ud-J3; Thu, 31 Dec 2026 03:18:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mark.cave-ayland@ilande.co.uk>)
- id 1xjBGm-0005t1-Ay; Thu, 31 Dec 2026 03:12:22 -0500
+ id 1xjBM9-0007sx-0n; Thu, 31 Dec 2026 03:17:59 -0500
 Received: from mail.ilande.co.uk ([2001:41c9:1:41f::167])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mark.cave-ayland@ilande.co.uk>)
- id 1xjBGk-000890-5R; Thu, 31 Dec 2026 03:12:19 -0500
+ id 1xjBM4-0004ta-At; Thu, 31 Dec 2026 03:17:52 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=ilande.co.uk; s=20220518; h=Subject:Content-Transfer-Encoding:Content-Type:
  In-Reply-To:From:References:Cc:To:MIME-Version:Date:Message-ID:Sender:
  Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
  :Resent-To:Resent-Cc:Resent-Message-ID;
- bh=dKxDbEgvR1XBn5bPhaslW0YgBPQ17yirvM+Pzf2CTos=; b=KAobSt254Wwz2Kl8nJLRKRQRgX
- O9F/X/gKDPxzsKZM8TXi1SmtwU8TQpM/36CF4gMiIrm0X0hMzhD/Qg+EwI16YLaJcQ8lvs5weZ2Pd
- vLdYzQqEGeXLEPsmrVWfeQxDfQVp+Jwzq07lPE1K3+7VYP45Zu5eZeTul33DUmILPBNIWGu0Dgywo
- sMtM6izKw9ifl7FfB8Z/uTOsemgiPUPN6HQH12+sv43EDHo057xkcwC+g+LIUDqudfR52oC5y3ccG
- XY7zt1+Zn8n1HUY7VjbHSNNURMAdx5BWbm8fljxZBIqh2XJ8bPStK8cRYt6sDHf0wPh4vlhx2xZOB
- MHJa9emJqJAm0ofCvJglMORXmMiJIP/T/0pm5cVFK2B1HkNKsIIkHUXlu2YV5GSUMm4AvTjGsrDJW
- +x3PUv9Dkm7UuScCWWf7YLHyoSc6W+IzYkTzLxapOY9EefAhNAJxa3dzhlgF9YzsCeGSdP7TZJUWN
- pA3Y3awcx9KFMu7nHRJXmT3jM6O8+aIqPCnPlDfjko4sNPtqMmYlVqhQOFvkaiAchT8D/3l229DT4
- GLi7FMqvVIphQixH6e43955JY3LYg//GUwC0lRlc80xrUGxgDeXjSzK3KQN0kgNneEBOyqU6xS1jj
- /7++Hcca+apd47TEJ405rvPR3nNbDf27s/FXWTYX4=;
+ bh=JyBVy+8IJgJtI/P0gZmR32pwmWP+BASSzoFYPH8QNjQ=; b=f953186kZYioOcFFUBPPKZdMTO
+ cjm+qsLERAhyT46nJ7AEt/3SA6Gzo4zyR1l0A2PiDd5ZEaaYmePY6BFpPRuWqEa5bGiRyq4MOI38w
+ FyknfhPWUqwJsAKfhTydabB2RO3pCyw+Rlr8TviZVS5YDAjdPFW4MyBq3GRWbe3U4iQ/K4K3RfYTq
+ U3rR5IZNm0RPGadfdtLrvc+gQQdzijLvMm31rCB+TrnLYCiAAF++yjWFvicHGFiv9qboiKWnZs+qk
+ t7gTGtM/Cekxefh8ramDTCMo7bDkDvmGgWLaFDBD1wSK0vBSmpyC3KIVJ7iYgMQRTDnnpw9j3L9wS
+ bjmfXCHZ5Gu7lrGZtnyXHHaVP1P83MDdMX+S7q/nIkN9uBm/OSjhYIYqeaJVHtEEPR7R9dVzx8xUk
+ ft5hf3cRWnBdhy8lrBP09eK2wQ9jGd6WQZYbr5uO6StlUxglrfBOiK/yxcAmnqaS2x/rflXL7rmds
+ 8Fp9CK/eazowgtr2TRtM/+vGzP+e0PyDsZhd4BXXAT81RvhCdXYdHc9cGeZ4e5sRzTflHzwP4b93R
+ 5PRLRYZ4FJMsMTPQTnET+7LTL6fndRkLP7FDPt1rhnnKOwfl89aRxr3dHSaFWlNFP16ye+fvvL7AU
+ fOYf714HGK65HQg4QdI0QMxp4dpRAJjn/TzzRzSnM=;
 Received: from [217.155.175.48] (helo=[192.168.50.160])
  by mail.ilande.co.uk with esmtpsa (TLS1.3) tls
  TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 (Exim 4.94.2)
  (envelope-from <mark.cave-ayland@ilande.co.uk>)
- id 1xjBFX-00FTHa-Cy; Thu, 31 Dec 2026 08:11:03 +0000
-Message-ID: <85f13404-7af7-41f1-b88b-4cc6efa792ca@ilande.co.uk>
-Date: Thu, 31 Dec 2026 08:12:05 +0000
+ id 1xjBKq-00FTIz-LO; Thu, 31 Dec 2026 08:16:33 +0000
+Message-ID: <dbb64241-37b8-4ea8-8151-383d0939e109@ilande.co.uk>
+Date: Thu, 31 Dec 2026 08:17:34 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-To: Brad Smith <brad@comstyle.com>, qemu-devel@nongnu.org
-Cc: Philippe =?unknown-8bit?Q?Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>, 
+To: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@mailo.com>,
+ qemu-devel@nongnu.org
+Cc: Artyom Tarasenko <atar4qemu@gmail.com>,
+ Aivars Kalvans <aivars.kalvans@gmail.com>,
+ =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  qemu-stable@nongnu.org
-References: <azL8YbuECkTYGAy6@humpty.home.comstyle.com>
+References: <20261229224623.28772-1-philmd@mailo.com>
 Content-Language: en-US
 From: Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>
 Autocrypt: addr=mark.cave-ayland@ilande.co.uk; keydata=
@@ -72,13 +75,13 @@ Autocrypt: addr=mark.cave-ayland@ilande.co.uk; keydata=
  Ir6VauZs5Gp25XLrL6bh/SL8aK0BX6y79m5nhfKI1/6qtzHAjtMAjqy8ChPvOqVVVqmGUzFg
  KPsrrIoklWcYHXPyMLj9afispPVR8e0tMKvxzFBWzrWX1mzljbBlnV2n8BIwVXWNbgwpHSsj
  imgcU9TTGC5qd9g=
-In-Reply-To: <azL8YbuECkTYGAy6@humpty.home.comstyle.com>
+In-Reply-To: <20261229224623.28772-1-philmd@mailo.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-SA-Exim-Connect-IP: 217.155.175.48
 X-SA-Exim-Mail-From: mark.cave-ayland@ilande.co.uk
-Subject: Re: [PATCH v2] hw/pci-host/sabre: do not overwrite an active
- interrupt request
+Subject: Re: [PATCH] target/sparc: Drop the IVEC trap request once the slot is
+ free
 X-SA-Exim-Version: 4.2.1 (built Sat, 13 Feb 2021 17:57:42 +0000)
 X-SA-Exim-Scanned: Yes (on mail.ilande.co.uk)
 Received-SPF: pass client-ip=2001:41c9:1:41f::167;
@@ -107,50 +110,44 @@ X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 29/12/2026 00:18, Brad Smith wrote:
+On 29/12/2026 22:46, Philippe Mathieu-Daudé wrote:
 
-> pci_sabre_set_irq() can overwrite irq_request for a PCI slot while an
-> earlier interrupt is still active. If the CPU has not taken the earlier
-> interrupt, the new request is lost, and clearing the earlier request is
-> ignored.
+> From: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 > 
-> Hold the new request while irq_request is active, as the OBIO branch
-> does. Once the active request is cleared, sabre_check_irqs() delivers
-> the held interrupt, since pci_irq_in keeps the line level.
+> cpu_check_irqs() leaves interrupt_index at TT_IVEC after the
+> IVEC slot is freed if the highest pending interrupt level is
+> lower than that of the interrupt trap being handled.
+> CPU_INTERRUPT_HARD then stays set and the CPU would take an
+> interrupt vector trap with no vector. Clear the stale request
+> first.
 > 
-> Commit 9625036d14bd ("sparc64: fix loosing interrupts") added this check
-> for OBIO only.
-> 
-> Fixes: 9625036d14bd ("sparc64: fix loosing interrupts")
-> Signed-off-by: Brad Smith <brad@comstyle.com>
 > Cc: qemu-stable@nongnu.org
-> Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+> Fixes: 23cf96e1971f ("Fix vector interrupt handling")
+> Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 > ---
-> v2: reworded second paragraph (Philippe)
+>   target/sparc/int64_helper.c | 4 ++++
+>   1 file changed, 4 insertions(+)
 > 
->   hw/pci-host/sabre.c | 3 ++-
->   1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/hw/pci-host/sabre.c b/hw/pci-host/sabre.c
-> index cd2328ad53fb6..b8c73a8876cdc 100644
-> --- a/hw/pci-host/sabre.c
-> +++ b/hw/pci-host/sabre.c
-> @@ -308,7 +308,8 @@ static void pci_sabre_set_irq(void *opaque, int irq_num, int level)
->       if (irq_num < 32) {
->           if (level) {
->               s->pci_irq_in |= 1ULL << irq_num;
-> -            if (s->pci_irq_map[irq_num >> 2] & PBM_PCI_IMR_ENABLED) {
-> +            if ((s->irq_request == NO_IRQ_REQUEST)
-> +                && (s->pci_irq_map[irq_num >> 2] & PBM_PCI_IMR_ENABLED)) {
->                   sabre_set_request(s, irq_num);
->               }
->           } else {
+> diff --git a/target/sparc/int64_helper.c b/target/sparc/int64_helper.c
+> index dc2395c270ef..84a6e8c2aaee 100644
+> --- a/target/sparc/int64_helper.c
+> +++ b/target/sparc/int64_helper.c
+> @@ -92,6 +92,10 @@ void cpu_check_irqs(CPUSPARCState *env)
+>           return;
+>       }
+>       cs = env_cpu(env);
+> +    if (env->interrupt_index == TT_IVEC) {
+> +        env->interrupt_index = 0;
+> +        cpu_reset_interrupt(cs, CPU_INTERRUPT_HARD);
+> +    }
+>       /*
+>        * check if TM or SM in SOFTINT are set
+>        * setting these also causes interrupt 14
 
-Looks right to me. I wonder if this could be behind the cause of virtio interrupts 
-being dropped under high load which has been reported to me, but I have been unable 
-to reproduce locally. Anyhow:
-
-Reviewed-by: Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>
+Interesting. This looks right as TT_IVEC generally requires its own handling due to 
+its priority and the fact that it is actually an externally delivered interrupt. 
+Could you add a brief comment in the code itself as well as the commit message, so 
+that it's clear why the TT_IVEC case is different?
 
 
 ATB,
