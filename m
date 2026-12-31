@@ -1,110 +1,105 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B64B606A31F
-	for <qemu-devel@archiver.kernel.org>; Thu, 31 Dec 2026 21:57:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 293C5606A31F
+	for <qemu-devel@archiver.kernel.org>; Thu, 31 Dec 2026 21:57:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DZIAmnGX;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=lMC6f1D4
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=e5WwD9Zg;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ityVuoxY
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjO8Z-0002bp-3N; Thu, 31 Dec 2026 16:56:43 -0500
+	id 1xjO8N-0002Y2-VW; Thu, 31 Dec 2026 16:56:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xjO8X-0002b0-Kg
- for qemu-devel@nongnu.org; Thu, 31 Dec 2026 16:56:41 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xjO8M-0002XU-G6
+ for qemu-devel@nongnu.org; Thu, 31 Dec 2026 16:56:30 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xjO8V-0005HX-7R
- for qemu-devel@nongnu.org; Thu, 31 Dec 2026 16:56:41 -0500
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xjO8J-0003Bw-Mu
+ for qemu-devel@nongnu.org; Thu, 31 Dec 2026 16:56:30 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1798754198;
+ s=mimecast20190719; t=1798754185;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=yQZH5zZqooQKs6ize01Wm6IFShiCALckngEpruVVzMY=;
- b=DZIAmnGXauUXAs+F+fOajFrIfB7mpwFiOQoPfHAcxCgDP7n6APJUdfQiJ5mSRxHd+Ny3D/
- uDyVqZ/58WE2CA6XoX9hPfXnjQ4KQxnSy1PTvqIO1ZcDNCfrXFLXBrGDty6srvKRrC3N+W
- rkIXoO+AQhH22ABhyFOIyroLgK6UK9Y=
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
- [209.85.222.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=g04GLU+iWAZ57h5vZGoOLGv+/NRCQm+D2GAkBM44Nx8=;
+ b=e5WwD9ZgUK7usWY+btKaugFTPehhGjF1UQZE3yNFAokoVRWHyIFXptrr4xSmowKSVc33Z/
+ WC0R9qoqUuZAXFUYrrODS65pVpL8b0FFtfOg/Dx3GJzdDPjzzwG+sG3YgLkAYDpz0WhvVp
+ ztHI4yOMZ0E5hjoJes/HMt9mcDGLLw8=
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com
+ [209.85.219.72]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-454-eIqpme4_MuWsMK8RjKK0UA-1; Thu, 31 Dec 2026 21:56:37 +0000
-X-MC-Unique: eIqpme4_MuWsMK8RjKK0UA-1
-X-Mimecast-MFC-AGG-ID: eIqpme4_MuWsMK8RjKK0UA_1798754196
-Received: by mail-qk1-f198.google.com with SMTP id
- af79cd13be357-9525571f5ccso129839385a.3
- for <qemu-devel@nongnu.org>; Thu, 31 Dec 2026 13:56:37 -0800 (PST)
+ us-mta-307-xK2FDTMDMMmvj5-aaxno6w-1; Thu, 31 Dec 2026 21:56:23 +0000
+X-MC-Unique: xK2FDTMDMMmvj5-aaxno6w-1
+X-Mimecast-MFC-AGG-ID: xK2FDTMDMMmvj5-aaxno6w_1798754183
+Received: by mail-qv1-f72.google.com with SMTP id
+ 6a1803df08f44-92594a5759cso102051456d6.3
+ for <qemu-devel@nongnu.org>; Thu, 31 Dec 2026 13:56:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1798754196; x=1799358996; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=yQZH5zZqooQKs6ize01Wm6IFShiCALckngEpruVVzMY=;
- b=lMC6f1D4Tx6w26NNKBD57tmA5SoB4KtBjdrHfqAyiQKikr3XzUiZTEiNDYo2Dp3461
- XiMgyjaOjteA3dgqUmsWZYYlK0gT5hb8g62My9ENBKhzoPtzE6fr8EhFgInFuWqfRvwS
- ONjkR3LIAkwwADcl1Bjknu1JikwVn/pW0PdI7oAg0YA4c7kz0siNgOqbqTHGWixijRsu
- 9SUshDEqDCAx8feP5lxXaSflgrNEfqsHY2KZ+xdDz6ZtnuxF7U45o/me2JLQNkDBml1X
- hYv60JmBK/OIR7IAIsph1O63QY7SbQ1W4e5yTGZXY9KHxDLDk13/zYhSG/VdDDR7ITq2
- uGkQ==
+ d=redhat.com; s=google; t=1798754183; x=1799358983; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:content-type:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=g04GLU+iWAZ57h5vZGoOLGv+/NRCQm+D2GAkBM44Nx8=;
+ b=ityVuoxYql5zfRt+gP5g38GGYusDlMePrLqomcAyJWbzDkgN5K/Hb0rheXboIYVHjx
+ rSUxrPt2ly0gnYgxzDsUna3MaFcHvDn0LyYfxGBqYwNtkZ1wy2hcvwc4wNXg0rn9MxAY
+ 26sqlWJBXyI8tnNUl5cnmkkf5OoGtQm9NCyVhDY+UvbrG8+bhZjWgKOBwLAUpE/QLpT9
+ cj5B6bSuZFtYU7tKVK/qa2KY4AR50J63b0O7/DOuSUXg5aneYkw5sjAj/zmW/GkzoXmH
+ 5FXArPyqlL/2QbmSbDWC488mQMJV3WETFk7kKSYPp9ZswOPfVFZhssYzRaBY+xSNjq/r
+ JBDw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798754196; x=1799358996;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=yQZH5zZqooQKs6ize01Wm6IFShiCALckngEpruVVzMY=;
- b=yFZ/pX4D10mLXG9tKVmNaqasWhShdMKFLPoe2KpETlFyFvXDf7GQAJIi/exXoWBxa4
- ayNkiqdxOCfKvNeMiIZ5cFECKo0Q11SHQvZ7cYfAqkTa6aRjVAEv9lBVlgZ7bUJ8dMZS
- NyzwrKvFTTyg269by0iVvUPiFV60qJ0zbyXDohE/5JqZ9VU3dVEYEkeYSsC/54vU2s5J
- E5KzckFWnweujR/cLoNRkSQmqYGtIx0TvaVfCVnixUTf06THC2sfCLXShZggt+nOg+oi
- Cw8FarapWwHbgynF+X8Uo/ljMk7/wQ03RYUzWTbBztMShzNrcwln0lLsGVzB6iYtgcAv
- B5Uw==
-X-Gm-Message-State: AB4q+uHlONCN8Epv3Tk+/r9Qve2lq232CvXTqIiIsuQRSofs3lbjLNT8
- yj6RsjapTVeCZkTHWixmJwrKysg30JtFd65Hgz5fs67dOkhKjjuQNuxsaBXnw34xRRmqcC2SJl0
- j05N8RRdelGRFdo33al88UpTRi3QmJbni3JJrpSd3wR0cnzUOcAzLeuY6i8OJtm9q6Ww2Frx+Nx
- Ob5U8Nk/kp8bS8MrW0sler4+wyNJf1DqzIRipo0Q==
-X-Gm-Gg: AZFdTZdlelebjVMrL4se4INRj+Ox21hkAD/6hHsgcHeSm4Dzc/iYIPnpFXnjGw1Q4be
- hG2gLlWT66UMvjsUBMfi69U9hz210Mz9cRtqbMCCmoKzdNQdk/edPyzNH3Upzaae7kKvw3skNVY
- o4GShrmsQ9vKHzytLrPtyMbjvncrct6mOavMNK+0immb8uhIoVnzAGQs8cycsS4ZHvyjr3EiS/X
- OxLdMfU2emSj2natD3FbyTZ+P4j6M9N/i+5Wb+GH+FJY4RAU66/oZCdkJz70LZdSe+h8wpDkAHY
- SSk2153/5xtVAl9E0m7QR7nxnftEdL9c0wNVIh0kjHRpCkLNu84YZ/gCQsOy6A5d4xVRrDancxL
- OO6lUObVXOPyZc40m1KfuMUBXctKhamlyNibJzZOS+0BWO0fINQUnXDA=
-X-Received: by 2002:a05:620a:1714:b0:951:e423:ec29 with SMTP id
- af79cd13be357-9562a6c94bdmr5603681485a.28.1798754196333; 
- Thu, 31 Dec 2026 13:56:36 -0800 (PST)
-X-Received: by 2002:a05:620a:1714:b0:951:e423:ec29 with SMTP id
- af79cd13be357-9562a6c94bdmr5603678085a.28.1798754195788; 
- Thu, 31 Dec 2026 13:56:35 -0800 (PST)
+ d=1e100.net; s=20260707; t=1798754183; x=1799358983;
+ h=content-transfer-encoding:mime-version:content-type:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=g04GLU+iWAZ57h5vZGoOLGv+/NRCQm+D2GAkBM44Nx8=;
+ b=2bz7jw5anEKLI9DoviY8DwRC4rOidERqlOF8wWgqp3wmd7EXkrtts1rx9qpRJgj+bN
+ GMqtSUtq6O0NMqQyW6fi1k1XQBeEKCuRtXDpy8ErdLhRrSYyGQlsy9J1UJkMkoJ9sVKL
+ i+wr+PO7iVWmM9m8NEetBo1UMORGzw4zT+zg9lyoYSBRFQpZaEwN6caTs+2AezBPivPG
+ muXyOQcEEAsPsKAaNTsx9RCcCEPyRKeoPOB21Q39bJ7TwsRVQlMQLmcI7QpP2a7hvGI+
+ IaNZ9hmuJWa6O/8GdH+1trG51JAxLZcJxx/ok5QTQrsH1b+sr147UOKrWKg+4o/44gOo
+ BYBw==
+X-Gm-Message-State: AB4q+uGQf8aihhBxg3RJ7MxejxHv3S0fVE1jspmerIyKA87gpHzonpiK
+ K5/9j/Z0E5dQ78aA7PGlt1/ggGaUoO0CVa1KYSRpUNcfZNK0KZqtx9ash6CHD0kpfEfpUECZ+3+
+ beJi2nQ8iOGkkqU6fRYmSw7f+ba38dFWjTiIQMkb2YqZzxK3gJ75PborcZ6xxT7Wb0MxkWb/es6
+ ArrPdMn5RpQGUu5k2jJjYmuhBZ4zPaHo9uMDOI8Q==
+X-Gm-Gg: AZFdTZdt9S7/OHg3glBjbtOKiPWiru96sx8jwNwfSLw3V41lXBLktPZii79qDldzqhq
+ 2g6z14eOHinWNkVrsfE2Kq4u3yXlmkhT6YJHYFjAleoS3dtR8qUZBOgwVlmRl6aElJJEjTcfyRR
+ N7NaX4cd/Ktpme2qWR1uHVJCiTSolcAMeFrEVJts5j3+QDlOqzggDzbLYmJdgoXU/kFU9+Si6PU
+ ET2WymZ471y7Jt62Y6lCRw4YYPBgep0kY74Kot93h7FK9Kjdjcyr/F9G30TZWPd9ppttaCkI62D
+ 5/veNrNnbNwOlqZ7wAjLlWf5XZPoTFrPwmnvcGdBRsCE0E6L1EIuwt3mRPljjf/gRSjnUMPnsfn
+ eDg8/At3uLyr4MXm4MQmbhqFRVQSlmQNqHKe8L6mi+I6923WpyIQKeHs=
+X-Received: by 2002:a05:622a:3c7:b0:560:6fd1:f75d with SMTP id
+ d75a77b69052e-5608f3d460fmr541932241cf.8.1798754182917; 
+ Thu, 31 Dec 2026 13:56:22 -0800 (PST)
+X-Received: by 2002:a05:622a:3c7:b0:560:6fd1:f75d with SMTP id
+ d75a77b69052e-5608f3d460fmr541931921cf.8.1798754182201; 
+ Thu, 31 Dec 2026 13:56:22 -0800 (PST)
 Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
- af79cd13be357-95409e1bb06sm2563853185a.36.2026.12.31.13.56.35
+ 6a1803df08f44-92660890250sm179982936d6.7.2026.12.31.13.56.21
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Dec 2026 13:56:35 -0800 (PST)
+ Thu, 31 Dec 2026 13:56:21 -0800 (PST)
 From: Peter Xu <peterx@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: Fabiano Rosas <farosas@suse.de>, Eric Auger <eric.auger@redhat.com>,
  Juraj Marcin <jmarcin@redhat.com>, peterx@redhat.com,
- Gavin Shan <gshan@redhat.com>, Peter Maydell <peter.maydell@linaro.org>,
- qemu-arm@nongnu.org
-Subject: [PATCH v3 8/9] arm/machine: Move all VMSTATE_VALIDATE() usages into
- post_load
-Date: Thu, 31 Dec 2026 16:56:19 -0500
-Message-ID: <20261231215620.2067480-9-peterx@redhat.com>
+ Gavin Shan <gshan@redhat.com>, Peter Maydell <peter.maydell@linaro.org>
+Subject: [PATCH v3 0/9] migration: Remove VMSTATE_VALIDATE() and VMS_MUST_EXIST
+Date: Thu, 31 Dec 2026 16:56:11 -0500
+Message-ID: <20261231215620.2067480-1-peterx@redhat.com>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261231215620.2067480-1-peterx@redhat.com>
-References: <20261231215620.2067480-1-peterx@redhat.com>
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=peterx@redhat.com;
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=peterx@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -35
 X-Spam_score: -3.6
 X-Spam_bar: ---
 X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.751,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
  SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -119,180 +114,81 @@ List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-To pave way removing VMSTATE_VALIDATE(), move all four such uses into a
-post_load hook instead.
+CI: https://gitlab.com/peterx/qemu/-/pipelines/3269544966
 
-Cc: Peter Maydell <peter.maydell@linaro.org>
-Cc: qemu-arm@nongnu.org
-Signed-off-by: Peter Xu <peterx@redhat.com>
----
- target/arm/machine.c | 92 +++++++++++++++++++-------------------------
- 1 file changed, 39 insertions(+), 53 deletions(-)
+v3:
+- Added tags, rebase
+- Patch "arm/machine: Convert cpu_post_load() to take Error**"
+  - Record all error registers like before [Eric]
+- Patch "arm/machine: Move all VMSTATE_VALIDATE() usages into post_load"
+  - Remove "valid", add a comment [PeterM]
 
-diff --git a/target/arm/machine.c b/target/arm/machine.c
-index 98c5b991a5..09d4959bb6 100644
---- a/target/arm/machine.c
-+++ b/target/arm/machine.c
-@@ -407,14 +407,6 @@ static const VMStateDescription vmstate_m_faultmask_primask = {
-  * just non-secure, we transfer both banks here rather than putting
-  * the secure banked version in the m-security subsection.
-  */
--static bool csselr_vmstate_validate(void *opaque, int version_id)
--{
--    ARMCPU *cpu = opaque;
--
--    return cpu->env.v7m.csselr[M_REG_NS] <= R_V7M_CSSELR_INDEX_MASK
--        && cpu->env.v7m.csselr[M_REG_S] <= R_V7M_CSSELR_INDEX_MASK;
--}
--
- static bool m_csselr_needed(void *opaque)
- {
-     ARMCPU *cpu = opaque;
-@@ -429,7 +421,6 @@ static const VMStateDescription vmstate_m_csselr = {
-     .needed = m_csselr_needed,
-     .fields = (const VMStateField[]) {
-         VMSTATE_UINT32_ARRAY(env.v7m.csselr, ARMCPU, M_REG_NUM_BANKS),
--        VMSTATE_VALIDATE("CSSELR is valid", csselr_vmstate_validate),
-         VMSTATE_END_OF_LIST()
-     }
- };
-@@ -590,18 +581,6 @@ static bool pmsav7_needed(void *opaque)
-            !arm_feature(env, ARM_FEATURE_V8);
- }
- 
--static bool pmsav7_rgnr_vmstate_validate(void *opaque, int version_id)
--{
--    ARMCPU *cpu = opaque;
--
--    /*
--     * Check MPU_RNR in-bounds. If no MPU, we still migrate this field
--     * but number of regions == 0 and MPU_RNR is RAZ/WI so also 0
--     */
--    return cpu->env.pmsav7.rnr[M_REG_NS] < cpu->pmsav7_dregion ||
--        (cpu->pmsav7_dregion == 0 && cpu->env.pmsav7.rnr[M_REG_NS] == 0);
--}
--
- static const VMStateDescription vmstate_pmsav7 = {
-     .name = "cpu/pmsav7",
-     .version_id = 1,
-@@ -614,7 +593,6 @@ static const VMStateDescription vmstate_pmsav7 = {
-                               vmstate_info_uint32, uint32_t),
-         VMSTATE_VARRAY_UINT32(env.pmsav7.dracr, ARMCPU, pmsav7_dregion, 0,
-                               vmstate_info_uint32, uint32_t),
--        VMSTATE_VALIDATE("rgnr is valid", pmsav7_rgnr_vmstate_validate),
-         VMSTATE_END_OF_LIST()
-     }
- };
-@@ -695,31 +673,6 @@ static const VMStateDescription vmstate_pmsav8 = {
-     }
- };
- 
--static bool s_rnr_vmstate_validate(void *opaque, int version_id)
--{
--    ARMCPU *cpu = opaque;
--
--    /*
--     * Check MPU_RNR in-bounds. If no MPU, we still migrate this field
--     * but number of regions == 0 and MPU_RNR is RAZ/WI so also 0
--     */
--    return cpu->env.pmsav7.rnr[M_REG_S] < cpu->pmsav7_dregion ||
--        (cpu->pmsav7_dregion == 0 && cpu->env.pmsav7.rnr[M_REG_S] == 0);
--}
--
--static bool sau_rnr_vmstate_validate(void *opaque, int version_id)
--{
--    ARMCPU *cpu = opaque;
--
--    /*
--     * Check SAU_RNR in-bounds. If no SAU regions are implemented,
--     * we still migrate this field, but number of regions == 0 and
--     * SAU_RNR is RAZ/WI so also 0
--     */
--    return cpu->env.sau.rnr < cpu->sau_sregion ||
--        (cpu->sau_sregion == 0 && cpu->env.sau.rnr == 0);
--}
--
- static bool m_security_needed(void *opaque)
- {
-     ARMCPU *cpu = opaque;
-@@ -749,7 +702,6 @@ static const VMStateDescription vmstate_m_security = {
-         VMSTATE_VARRAY_UINT32(env.pmsav8.rlar[M_REG_S], ARMCPU, pmsav7_dregion,
-                               0, vmstate_info_uint32, uint32_t),
-         VMSTATE_UINT32(env.pmsav7.rnr[M_REG_S], ARMCPU),
--        VMSTATE_VALIDATE("secure MPU_RNR is valid", s_rnr_vmstate_validate),
-         VMSTATE_UINT32(env.v7m.mpu_ctrl[M_REG_S], ARMCPU),
-         VMSTATE_UINT32(env.v7m.ccr[M_REG_S], ARMCPU),
-         VMSTATE_UINT32(env.v7m.mmfar[M_REG_S], ARMCPU),
-@@ -761,7 +713,6 @@ static const VMStateDescription vmstate_m_security = {
-         VMSTATE_VARRAY_UINT32(env.sau.rlar, ARMCPU, sau_sregion, 0,
-                               vmstate_info_uint32, uint32_t),
-         VMSTATE_UINT32(env.sau.rnr, ARMCPU),
--        VMSTATE_VALIDATE("SAU_RNR is valid", sau_rnr_vmstate_validate),
-         VMSTATE_UINT32(env.sau.ctrl, ARMCPU),
-         VMSTATE_UINT32(env.v7m.scr[M_REG_S], ARMCPU),
-         /* AIRCR is not secure-only, but our implementation is R/O if the
-@@ -1184,6 +1135,45 @@ static bool cpu_post_load(void *opaque, int version_id, Error **errp)
-     trace_cpu_post_load(cpu->cpreg_vmstate_array_len,
-                         cpu->cpreg_array_len);
- 
-+    /*
-+     * The checks below are done unconditionally, even though the fields
-+     * they look at live in subsections that the source may not have sent.
-+     * That is safe because an unsent field keeps its reset value of zero,
-+     * and zero passes all of these checks.
-+     */
-+    if (env->v7m.csselr[M_REG_NS] > R_V7M_CSSELR_INDEX_MASK ||
-+        env->v7m.csselr[M_REG_S] > R_V7M_CSSELR_INDEX_MASK) {
-+        error_setg(errp, "CSSELR is invalid");
-+        return false;
-+    }
-+
-+    /*
-+     * Check MPU_RNR in-bounds. If no MPU, we still migrate these fields
-+     * but number of regions == 0 and MPU_RNR is RAZ/WI so also 0
-+     */
-+    if (!(env->pmsav7.rnr[M_REG_NS] < cpu->pmsav7_dregion ||
-+          (cpu->pmsav7_dregion == 0 && env->pmsav7.rnr[M_REG_NS] == 0))) {
-+        error_setg(errp, "rgnr is invalid");
-+        return false;
-+    }
-+
-+    if (!(env->pmsav7.rnr[M_REG_S] < cpu->pmsav7_dregion ||
-+          (cpu->pmsav7_dregion == 0 && env->pmsav7.rnr[M_REG_S] == 0))) {
-+        error_setg(errp, "secure MPU_RNR is invalid");
-+        return false;
-+    }
-+
-+    /*
-+     * Check SAU_RNR in-bounds. If no SAU regions are implemented,
-+     * we still migrate this field, but number of regions == 0 and
-+     * SAU_RNR is RAZ/WI so also 0
-+     */
-+    if (!(env->sau.rnr < cpu->sau_sregion ||
-+          (cpu->sau_sregion == 0 && env->sau.rnr == 0))) {
-+        error_setg(errp, "SAU_RNR is invalid");
-+        return false;
-+    }
-+
-     /*
-      * Handle migration compatibility from old QEMU which didn't
-      * send the irq-line-state subsection. A QEMU without it did not
-@@ -1431,10 +1421,6 @@ const VMStateDescription vmstate_arm_cpu = {
-         &vmstate_vfp,
-         &vmstate_m,
-         &vmstate_thumb2ee,
--        /* pmsav7_rnr must come before pmsav7 so that we have the
--         * region number before we test it in the VMSTATE_VALIDATE
--         * in vmstate_pmsav7.
--         */
-         &vmstate_pmsav7_rnr,
-         &vmstate_pmsav7,
-         &vmstate_pmsav8,
+v2:
+- Patch "hw/gpio/zaurus: Move VMSTATE_VALIDATE() check into
+  post_load_errp()":
+  - Unwrap vmstate_scoop_validate() [PeterM]
+- Patch "rust: Replace vmstate_validate with post_load"
+  - Replaced by three patches from Zhao's v1 at the beginning as dependency
+    https://lore.kernel.org/r/20261124095814.437738-1-zhao1.liu@intel.com
+- Patch "arm/machine: Move all VMSTATE_VALIDATE() usages into post_load"
+  - Move all checks into the cpu_post_load() [PeterM]
+  - Added one more dependency patch to make cpu_post_load() take errp
+- Patch "hpet: Move VMSTATE_VALIDATE() check into post_load"
+  - NOTE: I didn't touch this patch, assuming what we check doesn't really
+    matter.. I kept it to make it still aligned with Rust change.
+
+Peter Maydell reported an unwanted assertion on source QEMU due to a failed
+check in VMSTATE_VALIDATE():
+
+https://lore.kernel.org/r/20261119165546.3050013-1-peter.maydell@linaro.org
+
+I decided to look at this in a slightly broader range, because I always
+thought hijacking field_exists() is very error prone and hard to follow,
+and VMSTATE_VALIDATE() is the only user of it (VMS_MUST_EXIST).  Meanwhile
+it is the only VMSTATE_*() macro that does not carry a real entity of data
+stream, so it's not really a FIELD, but some checker we added adhoc inline
+into the VMSD fields.  It might be confusing to anyone new reading VMSD
+code, including myself when reading it first time.
+
+Instead of updating the source behavior, let's directly wipe that code out.
+I think it's not making a lot of sense doing device state check in save(),
+because those sanity check should be done in emulation code, not after
+seding all RAM, which is extremely awkward.  post_load() OTOH still makes
+some sense to sanity check fields, so I moved all VALIDATE there.
+
+Any comment welcomed, thanks.
+
+Peter Xu (6):
+  pcie/aer: Remove the usage of VMSTATE_VALIDATE()
+  hw/gpio/zaurus: Move VMSTATE_VALIDATE() check into post_load_errp()
+  hpet: Move VMSTATE_VALIDATE() check into post_load
+  arm/machine: Convert cpu_post_load() to take Error**
+  arm/machine: Move all VMSTATE_VALIDATE() usages into post_load
+  migration: Drop VMSTATE_VALIDATE() and VMS_MUST_EXIST
+
+Zhao Liu (3):
+  rust/migration: Allow usize as the length of a varray
+  rust/hpet: Move vmstate_validate!() check into post_load
+  rust/migration: Remove vmstate_validate!() macro and test
+
+ include/migration/vmstate.h       |  11 ---
+ hw/gpio/zaurus.c                  |  24 +++--
+ hw/pci/pcie_aer.c                 |  40 +++++++-
+ hw/timer/hpet.c                   |  18 ++--
+ migration/savevm.c                |   5 -
+ migration/vmstate.c               |  12 ---
+ target/arm/machine.c              | 151 +++++++++++++++---------------
+ rust/hw/timer/hpet/src/device.rs  |  45 ++++-----
+ rust/migration/src/prelude.rs     |   1 -
+ rust/migration/src/vmstate.rs     |  33 +++----
+ rust/tests/tests/vmstate_tests.rs |  72 +++++---------
+ 11 files changed, 189 insertions(+), 223 deletions(-)
+
 -- 
 2.56.0
 
