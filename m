@@ -1,57 +1,56 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1192E606A31F
-	for <qemu-devel@archiver.kernel.org>; Fri,  1 Jan 2027 14:05:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73821606A687
+	for <qemu-devel@archiver.kernel.org>; Fri,  1 Jan 2027 14:06:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rsg.ci.i.u-tokyo.ac.jp header.i=@rsg.ci.i.u-tokyo.ac.jp header.a=rsa-sha256 header.s=rs20250326 header.b=decyuH53
+	dkim=pass (2048-bit key) header.d=rsg.ci.i.u-tokyo.ac.jp header.i=@rsg.ci.i.u-tokyo.ac.jp header.a=rsa-sha256 header.s=rs20250326 header.b=tDgRZTQJ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjdG9-0005Dk-Ed; Fri, 01 Jan 2027 09:05:33 -0500
+	id 1xjdH2-00069a-9o; Fri, 01 Jan 2027 09:06:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <odaki@rsg.ci.i.u-tokyo.ac.jp>)
- id 1xjdG2-00059a-RR
- for qemu-devel@nongnu.org; Fri, 01 Jan 2027 09:05:27 -0500
+ id 1xjdGe-0005rN-DB
+ for qemu-devel@nongnu.org; Fri, 01 Jan 2027 09:06:05 -0500
 Received: from www3579.sakura.ne.jp ([49.212.243.89])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <odaki@rsg.ci.i.u-tokyo.ac.jp>)
- id 1xjdG1-0008Lt-1N
- for qemu-devel@nongnu.org; Fri, 01 Jan 2027 09:05:26 -0500
+ id 1xjdGb-0008SG-Ed
+ for qemu-devel@nongnu.org; Fri, 01 Jan 2027 09:06:03 -0500
 Received: from [192.168.10.153] (p865013-ipoe.ipoe.ocn.ne.jp [153.242.222.12])
  (authenticated bits=0)
- by www3579.sakura.ne.jp (8.16.1/8.16.1) with ESMTPSA id 701E5HQA051050
+ by www3579.sakura.ne.jp (8.16.1/8.16.1) with ESMTPSA id 701E5rHU051302
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO);
- Fri, 1 Jan 2027 23:05:17 +0900 (JST)
+ Fri, 1 Jan 2027 23:05:53 +0900 (JST)
  (envelope-from odaki@rsg.ci.i.u-tokyo.ac.jp)
-DKIM-Signature: a=rsa-sha256; bh=w8FdLup3MuXKUroZ5v82nlQ+z1s5U/ZPP37x4B1q66I=; 
+DKIM-Signature: a=rsa-sha256; bh=1xEVxOOItRMVzntWSGeBukWeB+rgPX5lqxype4I23T0=; 
  c=relaxed/relaxed; d=rsg.ci.i.u-tokyo.ac.jp;
  h=From:Message-ID:To:Subject:Date;
- s=rs20250326; t=1798812317; v=1;
- b=decyuH5377L+XgTq2W7bVYVHRXS3tyy4bXT6AUEtPDpNnpuiewWx7i0qXp2ApH2W
- UFDjNL8r4k6uRQd3cF7LipS2zB8hXWetoT698hk0N0/gYILIdxSK/hT0FVw2UuwC
- 0wD5z01A53cATD+/SepIgvVlKAr2gUgIcc1FHdn2m7QaONyX0qfass5nTYk5x+Md
- W5jsw1/2X5c4I+UHbvozJlJ6/Aa+m5QJfqHKMI1bxR5bp40oDVjAkKlaJn7dC7/n
- F9K7tWzKqCZMgXWKpJf0HvBvPO9k9kFfFThCJB1kzCMahUhLNA9JFwBLbzVWWvbb
- y2feYn2JrW0Kn6oa6uBSDg==
-Message-ID: <f151e8fc-ffe6-4d36-8d30-16f8c9e2ef14@rsg.ci.i.u-tokyo.ac.jp>
-Date: Fri, 1 Jan 2027 23:05:17 +0900
+ s=rs20250326; t=1798812353; v=1;
+ b=tDgRZTQJqxiJj8SqusKuVQObag63t6ohkkPFyNaacl8xf625EKqGhvHvhcSDVmyP
+ F29ZWMXbk1xKMjuN8H5TFCwADeVGV+31mHzutmHgxGsjgroolBfW6pqOQGPqxCPg
+ 1OWdc/QZN7pj2pi82FpKODH1ceq+ZqUpaUUNag7a54qmyes9eXXgfpZJBtOGLXKV
+ 4yz3WFOrdYrv52BbVP8NJ9c2n0AhMP0bOVErxK2VM+PDs1WbmUgzhfB8k6rvxbHz
+ /rpbOPQsrcmJixr9Akz806wXtF4eKSGeoWmTzqUhigI8cY0M87lzpltbb5Kfco8X
+ B2RjrhoRjQW5PZcI/aWDSQ==
+Message-ID: <568a762f-2293-4c2e-ba39-5d42e1693f17@rsg.ci.i.u-tokyo.ac.jp>
+Date: Fri, 1 Jan 2027 23:05:53 +0900
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 13/25] docs/interop/vhost-user-gpu: document replies
+Subject: Re: [PATCH v9 25/25] contrib/vhost-user-gpu: use the stride of the
+ exported dmabuf
 To: =?UTF-8?Q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>,
  qemu-devel@nongnu.org
 Cc: Dmitry R <rdmitry@taktcycles.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
- Stefano Garzarella <sgarzare@redhat.com>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- vhost-user@lists.linux.dev
+ Stefano Garzarella <sgarzare@redhat.com>
 References: <20261230-issue-4848-v9-0-9f9056a52521@redhat.com>
- <20261230-issue-4848-v9-13-9f9056a52521@redhat.com>
+ <20261230-issue-4848-v9-25-9f9056a52521@redhat.com>
 Content-Language: en-US
 From: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
-In-Reply-To: <20261230-issue-4848-v9-13-9f9056a52521@redhat.com>
+In-Reply-To: <20261230-issue-4848-v9-25-9f9056a52521@redhat.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=49.212.243.89;
@@ -81,58 +80,179 @@ X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026/12/30 19:08, Marc-André Lureau wrote:
-> The protocol does not say that a request with a reply payload must
-> always get a reply. QEMU did not reply to GET_EDID with an invalid
-> scanout id, and the back-end, waiting for it, stalled its control
-> queue.
+On 2026/12/30 19:09, Marc-André Lureau wrote:
+> virgl_renderer_get_fd_for_texture2() returns the stride and offset that
+> eglExportDMABUFImageMESA() gave the exported dmabuf. Use that stride.
+> Reject a scanout with a non-zero offset, as the scanout message has no
+> field to carry it.
 > 
-> Require a reply to every such request, in request order, and report
-> errors in the reply payload, using the virtio-gpu response header type
-> where there is one.
+> This fixes dmabuf import/shared with Intel driver when the resolution
+> stride is not 256-byte aligned.
+> 
+> Reject multi-planar textures for now. Left for later (after 11.2
+> release): add new message / field for offset and multi-planes.
 > 
 > Reviewed-by: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
 > Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 > ---
->   docs/interop/vhost-user-gpu.rst | 13 +++++++++++++
->   1 file changed, 13 insertions(+)
+>   contrib/vhost-user-gpu/virgl.c | 78 +++++++++++++++++++++++++++++++++++-------
+>   1 file changed, 66 insertions(+), 12 deletions(-)
 > 
-> diff --git a/docs/interop/vhost-user-gpu.rst b/docs/interop/vhost-user-gpu.rst
-> index 19836499044a..db9d75149b7d 100644
-> --- a/docs/interop/vhost-user-gpu.rst
-> +++ b/docs/interop/vhost-user-gpu.rst
-> @@ -204,6 +204,19 @@ requests sent before the stop may still arrive after it. The back-end
->   must consume and discard them, so they are not taken for the replies to
->   later requests.
+> diff --git a/contrib/vhost-user-gpu/virgl.c b/contrib/vhost-user-gpu/virgl.c
+> index b08f715bf1cb..52cd3f287799 100644
+> --- a/contrib/vhost-user-gpu/virgl.c
+> +++ b/contrib/vhost-user-gpu/virgl.c
+> @@ -19,6 +19,23 @@
 >   
-> +Replies
-> +-------
+>   #include <epoxy/gl.h>
+>   
+> +/*
+> + * VIRGL_CHECK_VERSION available since libvirglrenderer 1.0.1 and was fixed
+> + * in 1.1.0. Undefine bugged version of the macro and provide our own.
+> + */
+> +#if defined(VIRGL_CHECK_VERSION) && \
+> +    VIRGL_VERSION_MAJOR == 1 && VIRGL_VERSION_MINOR < 1
+> +#undef VIRGL_CHECK_VERSION
+> +#endif
 > +
-> +The front-end must reply to every request that has a reply payload,
-> +even when the request is invalid, since the back-end may wait for it.
-> +The reply has the same request type, the reply flag set, and the reply
-> +payload documented for the request. Replies are sent in the order of
-> +the requests.
+> +#ifndef VIRGL_CHECK_VERSION
+> +#define VIRGL_CHECK_VERSION(major, minor, micro) \
+> +    (VIRGL_VERSION_MAJOR > (major) || \
+> +     (VIRGL_VERSION_MAJOR == (major) && VIRGL_VERSION_MINOR > (minor)) || \
+> +     (VIRGL_VERSION_MAJOR == (major) && VIRGL_VERSION_MINOR == (minor) && \
+> +      VIRGL_VERSION_MICRO >= (micro)))
+> +#endif
 > +
-> +Errors are reported in the reply payload when it allows it. For a
-> +virtio-gpu response structure, the ``type`` field of its header is set
-> +to one of the ``VIRTIO_GPU_RESP_ERR_*`` values.
-> +
+>   void
+>   vg_virgl_update_cursor_data(VuGpu *g, uint32_t resource_id,
+>                               gpointer data)
+> @@ -350,18 +367,25 @@ virgl_resource_detach_backing(VuGpu *g,
+>   static int
+>   virgl_get_resource_info_modifiers(uint32_t resource_id,
+>                                     struct virgl_renderer_resource_info *info,
+> -                                  uint64_t *modifiers)
+> +                                  uint64_t *modifiers,
+> +                                  int *planes)
+>   {
+>       int ret;
+>   #ifdef VIRGL_RENDERER_RESOURCE_INFO_EXT_VERSION
+> -    struct virgl_renderer_resource_info_ext info_ext;
+> +    struct virgl_renderer_resource_info_ext info_ext = { 0 };
+>       ret = virgl_renderer_resource_get_info_ext(resource_id, &info_ext);
+>       if (ret) {
+>           return ret;
+>       }
+>   
+>       *info = info_ext.base;
+> -    *modifiers = info_ext.modifiers;
+> +    if (info_ext.has_dmabuf_export) {
+> +        *modifiers = info_ext.modifiers;
+> +        *planes = info_ext.planes;
+> +    } else {
+> +        *modifiers = 0;
 
-This new reply contract exposes an existing frontend limitation. 
-vhost_user_gpu_send_msg() ignores the result of a nonblocking write. 
-Under backpressure, a pipelining peer can receive a truncated reply or 
-no reply, even for a valid request. This also gives patch 4 a concrete 
-case where the tail never arrives.
-
-That is a front-end implementation bug, not a flaw in the specification.
+This equals to DRM_FORMAT_MOD_LINEAR. DRM_FORMAT_MOD_INVALID would be 
+more appropriate.
 
 Regards,
 Akihiko Odaki
 
->   Message types
->   -------------
+> +        *planes = 1;
+> +    }
+>   #else
+>       ret = virgl_renderer_resource_get_info(resource_id, info);
+>       if (ret) {
+> @@ -373,6 +397,7 @@ virgl_get_resource_info_modifiers(uint32_t resource_id,
+>        * getting the modifiers was not possible.
+>        */
+>       *modifiers = 0;
+> +    *planes = 1;
+>   #endif
 >   
+>       return 0;
+> @@ -399,8 +424,9 @@ virgl_cmd_set_scanout(VuGpu *g,
+>   
+>       if (ss.resource_id) {
+>           uint64_t modifiers = 0;
+> +        int planes = 1;
+>           ret = virgl_get_resource_info_modifiers(ss.resource_id, &info,
+> -                                                &modifiers);
+> +                                                &modifiers, &planes);
+>           if (ret) {
+>               g_critical("%s: illegal resource specified %d\n",
+>                          __func__, ss.resource_id);
+> @@ -408,6 +434,12 @@ virgl_cmd_set_scanout(VuGpu *g,
+>               return;
+>           }
+>   
+> +        if (planes > 1) {
+> +            g_critical("%s: multi-planar resource %d is not supported\n",
+> +                       __func__, ss.resource_id);
+> +            cmd->error = VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER;
+> +            return;
+> +        }
+>           if (!virtio_gpu_scanout_bounds_valid(ss.r.x, ss.r.y,
+>                                                ss.r.width, ss.r.height,
+>                                                info.width, info.height)) {
+> @@ -419,20 +451,42 @@ virgl_cmd_set_scanout(VuGpu *g,
+>               cmd->error = VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER;
+>               return;
+>           }
+> -        if (info.stride <= 0) {
+> +
+> +        int fd = -1;
+> +        int stride = info.stride;
+> +        int offset = 0;
+> +        bool exported = false;
+> +
+> +#if VIRGL_CHECK_VERSION(0, 7, 0)
+> +        exported = virgl_renderer_get_fd_for_texture2(info.tex_id, &fd,
+> +                                                      &stride, &offset) == 0;
+> +#endif
+> +        if (!exported) {
+> +            stride = info.stride;
+> +            offset = 0;
+> +            if (virgl_renderer_get_fd_for_texture(info.tex_id, &fd) < 0) {
+> +                g_critical("%s: failed to get fd for texture\n", __func__);
+> +                cmd->error = VIRTIO_GPU_RESP_ERR_INVALID_RESOURCE_ID;
+> +                return;
+> +            }
+> +        }
+> +        assert(fd >= 0);
+> +
+> +        if (stride <= 0) {
+>               g_critical("%s: illegal stride %d for resource %d\n",
+> -                       __func__, info.stride, ss.resource_id);
+> +                       __func__, stride, ss.resource_id);
+> +            close(fd);
+>               cmd->error = VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER;
+>               return;
+>           }
+>   
+> -        int fd = -1;
+> -        if (virgl_renderer_get_fd_for_texture(info.tex_id, &fd) < 0) {
+> -            g_critical("%s: failed to get fd for texture\n", __func__);
+> -            cmd->error = VIRTIO_GPU_RESP_ERR_INVALID_RESOURCE_ID;
+> +        if (offset) {
+> +            /* the scanout message has no field to carry the buffer offset */
+> +            g_critical("%s: unsupported dmabuf offset %d\n", __func__, offset);
+> +            close(fd);
+> +            cmd->error = VIRTIO_GPU_RESP_ERR_UNSPEC;
+>               return;
+>           }
+> -        assert(fd >= 0);
+>           VhostUserGpuMsg msg = {
+>               .payload.dmabuf_scanout.scanout_id = ss.scanout_id,
+>               .payload.dmabuf_scanout.x =  ss.r.x,
+> @@ -441,7 +495,7 @@ virgl_cmd_set_scanout(VuGpu *g,
+>               .payload.dmabuf_scanout.height = ss.r.height,
+>               .payload.dmabuf_scanout.fd_width = info.width,
+>               .payload.dmabuf_scanout.fd_height = info.height,
+> -            .payload.dmabuf_scanout.fd_stride = info.stride,
+> +            .payload.dmabuf_scanout.fd_stride = stride,
+>               .payload.dmabuf_scanout.fd_flags = info.flags,
+>               .payload.dmabuf_scanout.fd_drm_fourcc = info.drm_fourcc
+>           };
 > 
 
 
