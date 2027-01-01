@@ -1,117 +1,113 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 797B0606A31F
-	for <qemu-devel@archiver.kernel.org>; Fri,  1 Jan 2027 19:04:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 078FD606A31F
+	for <qemu-devel@archiver.kernel.org>; Fri,  1 Jan 2027 19:05:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Fw/CFO2X
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=fmxU3QgV
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjhvd-0001Gy-90; Fri, 01 Jan 2027 14:04:41 -0500
+	id 1xjhvL-0000nT-MS; Fri, 01 Jan 2027 14:04:23 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <harshpb@linux.ibm.com>)
- id 1xjhvP-0000xJ-Dt
- for qemu-devel@nongnu.org; Fri, 01 Jan 2027 14:04:29 -0500
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+ id 1xjhuv-0000dp-IV
+ for qemu-devel@nongnu.org; Fri, 01 Jan 2027 14:03:58 -0500
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <harshpb@linux.ibm.com>)
- id 1xjhvN-0000lv-2C
- for qemu-devel@nongnu.org; Fri, 01 Jan 2027 14:04:27 -0500
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+ id 1xjhut-0004rD-S3
+ for qemu-devel@nongnu.org; Fri, 01 Jan 2027 14:03:57 -0500
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
  by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 701J0D463002216
- for <qemu-devel@nongnu.org>; Fri, 1 Jan 2027 19:04:23 GMT
+ 701J1CI33299522; Fri, 1 Jan 2027 19:03:54 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pp1; bh=sFd8gq
- hbY8DmyD/AYpf/WI1uR/8es2cKXZJlw7+zOQo=; b=Fw/CFO2Xg9Xi8f8tGjBRDo
- 4g6V2PrLq/thSz5ZkfU+V+diyPgWZRUpmibj/G8KVd8M3mu2yaIJ0mutSZ8Nrn3v
- 4J0oaYwx2ZYAFLCxe3Qbo6G5Jcy4Z5EyIATmwbDB71q1gYhsJ5X0WRCYgld479nZ
- Ihqbd59D2sCpWHYEeShgLNQuMXpVajrjnphhwNAMkLumdd4LUJLeENIABdDF8NRl
- lLLfkZQRywDh+0Zr/f0yTLvZJP95nfLXcWYrFhovZmVpCBu8nTe5wqXWgeyMbBzO
- eXoojR5aJ/OC5vWHdISVeOlJWdiU1NP8+NExnyCbYq/coO1gCGG0UQObmRByjNyg
- ==
-Received: from ppma22.wdc07v.mail.ibm.com
- (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt58rdwhd-1
+ :content-transfer-encoding:date:from:in-reply-to:message-id
+ :mime-version:references:subject:to; s=pp1; bh=YXAi/3lF1RLTySpu9
+ a2sKHuqf/olPkqjwf4pNNL8V6E=; b=fmxU3QgVtXO+wAF8T7uX30LAxIB25XrnJ
+ kXtOnnUiY1lSpx/E/aPL2Lsi3/7EM3Kne7OJ/L6jG7PLE3dT9cJ471WNTxeApSXT
+ V+8sB2sKY3aAUjkzQ/Y6wG3D9pOqolBlQumxS+06W9sRih394Go367snEiENv3yo
+ 0Gym6scgtQ5lEkpEqA5+0uSF36eW2TJ8EWIneHEgLgXlQ8C0+3xSev2WM6qrZcX2
+ Frq1ZDMA63aYyOOeKAjKyt6r2yw7eG4TQN43P7ZZrheo1CwS0WzG0Iax44hGaZaT
+ 2c6DYqQTFV0C9rPT24UqR4CsjNjzu8HqGg9W5+R/zKcCmDMTMxLQA==
+Received: from ppma11.dal12v.mail.ibm.com
+ (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt40edpnr-1
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Fri, 01 Jan 2027 19:04:23 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
- by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 701InTNS2986320; Fri, 1 Jan 2027 19:04:22 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
- by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jw595fp6j-1
+ Fri, 01 Jan 2027 19:03:54 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+ by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 701InMUH3680050; Fri, 1 Jan 2027 19:03:53 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+ by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jx7g9sn3g-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Fri, 01 Jan 2027 19:04:22 +0000 (GMT)
+ Fri, 01 Jan 2027 19:03:53 +0000 (GMT)
 Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com
  [10.241.53.102])
- by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 701J4Lo425756170
+ by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 701J3qSv23921194
  (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Fri, 1 Jan 2027 19:04:21 GMT
+ Fri, 1 Jan 2027 19:03:52 GMT
 Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 0D89B5803F;
- Fri,  1 Jan 2027 19:04:21 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id BFB8F58063;
+ Fri,  1 Jan 2027 19:03:51 +0000 (GMT)
 Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id B78CF58061;
- Fri,  1 Jan 2027 19:04:18 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 570695803F;
+ Fri,  1 Jan 2027 19:03:49 +0000 (GMT)
 Received: from Mac.com (unknown [9.43.59.224])
  by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
- Fri,  1 Jan 2027 19:04:18 +0000 (GMT)
+ Fri,  1 Jan 2027 19:03:48 +0000 (GMT)
 From: Harsh Prateek Bora <harshpb@linux.ibm.com>
 To: qemu-devel@nongnu.org
-Cc: =?UTF-8?q?Oscar=20Alejandro=20S=C3=A1nchez=20Lucero?=
- <aleszlucero@gmail.com>, Aditya Gupta <adityag@linux.ibm.com>
-Subject: [PULL 10/18] hw/pci-host/pnv_phb5: avoid re-initializing mr_regs in
- realize
-Date: Sat,  2 Jan 2027 00:33:32 +0530
-Message-ID: <20270101190322.26493-30-harshpb@linux.ibm.com>
+Cc: Showta Ishizaki <zakinko@snowrabbit.org>,
+ Amit Machhiwal <amachhiw@linux.ibm.com>
+Subject: [PULL 02/18] hw/ppc/spapr: Match the CAS PVR list terminator as PAPR
+ requires
+Date: Sat,  2 Jan 2027 00:33:24 +0530
+Message-ID: <20270101190322.26493-22-harshpb@linux.ibm.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20270101190322.26493-20-harshpb@linux.ibm.com>
 References: <20270101190322.26493-20-harshpb@linux.ibm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDA3NSBTYWx0ZWRfX8ZUYHeBe9/HV
- a/L+PLTDg4gK1+KTP3sq0eUH/WxzWixdP6R/bFZHTSXlK+MtMzq6MOpzZi25irUhcLmwdINHzva
- srcIuZ3qEM7HCAvj6ZdSinUpO4SorJYyI9YYEiHkBVKjguxVSsid03A7K+omz9yNoFNIw/hW7La
- SoFzsybJZ2j+JWKGeO19DeGXSekn4lVtjnZaSY0lDUZzC+0OJKAsThI6YPapzUrcUaHrr9VRX3h
- +doWoU/wp+KaTiGBipQJmugrK7MuQC85GNzezlcxg676HQX4rDph1cb+jUvbafvEbiyv/7/HBgV
- 8YYlOVcvaz8KvLdd2oEHbDuuRQoKkgPC0gUUo0Sv763sabpWEgXHFy6zNwUCpcE6/6r5UMVf/qb
- u88IfIdwEJvkYalXv4C6iO+oq0ZssYnyUhHk0q03YW26z6TlhlYLROqjl3SY1yrknVgH9gEH5uw
- R1X1fxoJdxbPFBgeEEQ==
-X-Authority-Analysis: v=2.4 cv=IuSL47/g c=1 sm=1 tr=0 ts=6b37f8b7 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=YY_-XKmoFe4A:10 a=f7IdgyKtn90A:10 a=6gVrcd9FczAA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22
- a=pGLkceISAAAA:8 a=VnNF1IyMAAAA:8 a=CJoq5gGuDj2bXfPeECAA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=NWVoK91CQySWRX1oVYDe:22
-X-Proofpoint-GUID: 8nuB61JL94qUXgP7xCxKd9ZxnXjykHVk
-X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDA3NSBTYWx0ZWRfX5/qlUqqIHJke
- nDx8XCb8wWbaNCz7H0MJAqyz0l7K1ZNMjAmwa9TmwTuUrf9WzLuIefdIh78jzHvHRwiAZN3MCRw
- yyj/Ro8jjWEHX8rlAg+eQcXv6HhEWhE=
-X-Proofpoint-ORIG-GUID: ZglPNbS3ch6xXCMkdUpBTe2mgmahNedO
+X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDA3NSBTYWx0ZWRfX+t8pTNwEXKEp
+ lG+dT6FHoNCRrnfHXvDOnkloxIqDbZkaE6Z0k5DFbR3VN4lNKumW1B2g4peXUBpxg8PZJzyqRyD
+ 2FdXv5cuWOJjo8TV1qHs74empBfvwBE=
+X-Proofpoint-ORIG-GUID: 0FkwCpjUscReSzMMzIvm9e3h-wp-K30a
+X-Proofpoint-GUID: 0FkwCpjUscReSzMMzIvm9e3h-wp-K30a
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDA3NSBTYWx0ZWRfXw1eisIdmuNvq
+ IZtIJuaoJgEjVTWw8mRNpLKGhJkGXu4x495i3kQUgin177pcIo2UQwikWca7dapcITc5zZTw6dU
+ tlXvrTn1GlqV4vN/JUt3gCZpv6ZfPHmwKxJAICfzf7fV+bZJStL6MjenX4vVxAaQmqZRljzyxhU
+ nqsJqR4C0Uht6UgHpzyaaP/dnkw6V9YN94ScD6U2d/ow5+1a+w6dnKcLs+Aj/oMyITiKW+inqtT
+ 1GkXYqLoG917HdHo5F7HIC+3MnolQLmM97vpgyyKn7GDsWBVqbzA2hg9Jv0kdSToNUgyKQg98mQ
+ d7w/CS+HxYMQmfG4U3TC3hBth2DgCsWAAlvazsn9/M1/3dPtmgwakgu4bNr2Ehek0NrDssQZuLJ
+ p++n5c5mBV7EbH9k8Jznz/7yb5i7BCeARk4qhoX33ziAiW30BbEzbvLp7g27XfSQxF13mmYe9sO
+ CnB2xjK0HcGvxCv2EYg==
+X-Authority-Analysis: v=2.4 cv=bufZl0ai c=1 sm=1 tr=0 ts=6b37f89a cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=YY_-XKmoFe4A:10 a=f7IdgyKtn90A:10 a=6gVrcd9FczAA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22
+ a=L9C5IM_eAAAA:8 a=VnNF1IyMAAAA:8 a=PhlsSjMKLhHeoXF9Hm8A:9
+ a=d8_PwHeUR2dB5DzxAQPm:22 a=NWVoK91CQySWRX1oVYDe:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2027-01-01_05,2026-12-30_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 adultscore=0 lowpriorityscore=0 suspectscore=0 phishscore=0
- spamscore=0 impostorscore=0 bulkscore=0 malwarescore=0 priorityscore=1501
+ spamscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0 adultscore=0
+ bulkscore=0 malwarescore=0 impostorscore=0 phishscore=0 priorityscore=1501
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701010075
-Received-SPF: pass client-ip=148.163.156.1; envelope-from=harshpb@linux.ibm.com;
- helo=mx0a-001b2d01.pphosted.com
+Received-SPF: pass client-ip=148.163.158.5; envelope-from=harshpb@linux.ibm.com;
+ helo=mx0b-001b2d01.pphosted.com
 X-Spam_score_int: -26
 X-Spam_score: -2.7
 X-Spam_bar: --
 X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -131,115 +127,80 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+From: Showta Ishizaki <zakinko@snowrabbit.org>
 
-pnv_phb5_realize() calls pnv_phb4_realize(), which already initializes
-phb->mr_regs via memory_region_init_io() with pnv_phb4_reg_ops and
-registers it as a QOM child of the PHB. Re-initializing &phb->mr_regs
-immediately afterward with pnv_phb5_reg_ops overwrites the MemoryRegion
-struct without finalizing the first instance, leaking its QOM property
-hash table and name string (852 bytes across 6 PHB instances on
-powernv10) and leaving a dangling QOM child property.
+cas_check_pvr() stops at the first entry whose value has bits outside
+its mask, before comparing that entry with the processor's PVR.  PAPR
+has the PVR list processed "until either a List-entry allows the
+process to continue, or the Terminator-list-entry has been processed",
+and both of its "List-entry values of special interest", 0x00000000
+0xFFFFFFFF ("matches any PVR value") and 0xFF000000 0x0FFFFFFF, are
+terminators (B.6.2.3 in PAPR v10.60; the same text is in B.5.2.3 of
+LoPAR 2.9 and B.6.2.3 of LoPAPR 1.1).  The terminator takes part in
+the match like any other entry.
 
-Store the register MemoryRegionOps and PHB version in PnvPHB4Class so
-pnv_phb4_realize() initializes phb->mr_regs once with the proper ops
-and name for both PHB4 and PHB5, and drop the redundant
-pnv_phb5_realize().
+The check came after the comparison until commit 152ef803ceb1
+("pseries: Rewrite CAS PVR compatibility logic") moved it in front.
+That commit describes a change in how the compatibility mode is
+chosen, not this one.
 
-Fixes: ea87cc5e3cec ("hw/pci-host: Split PowerNV PHB5 code from PHB4 files")
-AI-used-for: code
-Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
-Reviewed-by: Aditya Gupta <adityag@linux.ibm.com>
-Message-ID: <20261225-pnv-phb5-mr-leak-v1-1-0d0c49a4c56d@gmail.com>
+A client whose only entry for the processor is the terminator gets
+"Couldn't negotiate a suitable PVR during CAS" today, and CAS returns
+H_HARDWARE before the option vectors are parsed.  The ofwboot of an
+out-of-tree NetBSD pseries port ends its list with 0xffff0000
+0x0080ffff to cover Power10.  On -cpu power10 its request for XIVE in
+vector 5 is ignored this way, and the guest stays on XICS.
+
+Compare the entry first, and only then stop at a terminator.
+
+Linux ends its list with a logical PVR that doubles as the terminator:
+0xfffffffe 0x0f000001 (2.04 and earlier) in v6.1, and 0xfffffffd
+0x0f000002 (2.05) now.  That entry now counts towards best_compat too.
+Linux lists higher levels before it, so unless max-cpu-compat rules
+those out the result does not change: with a Debian 6.1 kernel,
+explicit_match and best_compat came out the same before and after
+on POWER8, POWER9 and Power10.
+
+Fixes: 152ef803ceb1 ("pseries: Rewrite CAS PVR compatibility logic")
+Reviewed-by: Amit Machhiwal <amachhiw@linux.ibm.com>
+Tested-by: Amit Machhiwal <amachhiw@linux.ibm.com>
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+Message-ID: <1796835446.2.cas-v2@snowrabbit.org>
 Signed-off-by: Harsh Prateek Bora <harshpb@linux.ibm.com>
 ---
- include/hw/pci-host/pnv_phb4.h |  3 +++
- hw/pci-host/pnv_phb4.c         |  9 ++++++---
- hw/pci-host/pnv_phb5.c         | 18 +++---------------
- 3 files changed, 12 insertions(+), 18 deletions(-)
+ hw/ppc/spapr_hcall.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/include/hw/pci-host/pnv_phb4.h b/include/hw/pci-host/pnv_phb4.h
-index 8d5822f339..26f6ec6a9c 100644
---- a/include/hw/pci-host/pnv_phb4.h
-+++ b/include/hw/pci-host/pnv_phb4.h
-@@ -167,6 +167,9 @@ typedef struct PnvPHB4Class {
-      *            0 => RW bit
-      */
-     uint64_t ro_mask[PNV_PHB4_NUM_REGS];
+diff --git a/hw/ppc/spapr_hcall.c b/hw/ppc/spapr_hcall.c
+index 708902934c..22a8ec9f58 100644
+--- a/hw/ppc/spapr_hcall.c
++++ b/hw/ppc/spapr_hcall.c
+@@ -1151,10 +1151,6 @@ static uint32_t cas_check_pvr(PowerPCCPU *cpu, uint32_t max_compat,
+         pvr = ldl_be_phys(&address_space_memory, *addr + 4);
+         *addr += 8;
+ 
+-        if (~pvr_mask & pvr) {
+-            break; /* Terminator record */
+-        }
+-
+         if ((cpu->env.spr[SPR_PVR] & pvr_mask) == (pvr & pvr_mask)) {
+             explicit_match = true;
+         } else {
+@@ -1162,6 +1158,14 @@ static uint32_t cas_check_pvr(PowerPCCPU *cpu, uint32_t max_compat,
+                 best_compat = pvr;
+             }
+         }
 +
-+    uint32_t version;
-+    const MemoryRegionOps *reg_ops;
- } PnvPHB4Class;
++        if (~pvr_mask & pvr) {
++            /*
++             * Terminator record: matched above like any other entry and
++             * acts as the end of the PVR list marker.
++             */
++            break;
++        }
+     }
  
- void pnv_phb4_pic_print_info(PnvPHB4 *phb, GString *buf);
-diff --git a/hw/pci-host/pnv_phb4.c b/hw/pci-host/pnv_phb4.c
-index a8d64c0e5a..ecf4d78e68 100644
---- a/hw/pci-host/pnv_phb4.c
-+++ b/hw/pci-host/pnv_phb4.c
-@@ -2026,6 +2026,7 @@ void pnv_phb4_realize(DeviceState *dev, Error **errp)
- {
-     PnvPHB4 *phb = PNV_PHB4(dev);
-     XiveSource *xsrc = &phb->xsrc;
-+    PnvPHB4Class *phb4c = PNV_PHB4_GET_CLASS(phb);
-     int nr_irqs;
-     char name[32];
- 
-@@ -2033,9 +2034,9 @@ void pnv_phb4_realize(DeviceState *dev, Error **errp)
-     phb->big_phb = phb->phb_id == 0 || phb->phb_id == 3;
- 
-     /* Controller Registers */
--    snprintf(name, sizeof(name), "phb4-%d.%d-regs", phb->chip_id,
--             phb->phb_id);
--    memory_region_init_io(&phb->mr_regs, OBJECT(phb), &pnv_phb4_reg_ops, phb,
-+    snprintf(name, sizeof(name), "phb%d-%d.%d-regs", phb4c->version,
-+             phb->chip_id, phb->phb_id);
-+    memory_region_init_io(&phb->mr_regs, OBJECT(phb), phb4c->reg_ops, phb,
-                           name, 0x2000);
- 
-     /* Setup XIVE Source */
-@@ -2160,6 +2161,8 @@ static void pnv_phb4_class_init(ObjectClass *klass, const void *data)
-     rc->phases.enter = pnv_phb4_reset;
- 
-     /* Initialize RO-mask of registers */
-+    phb4c->version = 4;
-+    phb4c->reg_ops = &pnv_phb4_reg_ops;
-     pnv_phb4_ro_mask_init(phb4c);
- }
- 
-diff --git a/hw/pci-host/pnv_phb5.c b/hw/pci-host/pnv_phb5.c
-index ec6dfbe2b2..12eda31c43 100644
---- a/hw/pci-host/pnv_phb5.c
-+++ b/hw/pci-host/pnv_phb5.c
-@@ -175,26 +175,14 @@ static const MemoryRegionOps pnv_phb5_reg_ops = {
-     .endianness = DEVICE_BIG_ENDIAN,
- };
- 
--static void pnv_phb5_realize(DeviceState *dev, Error **errp)
--{
--    PnvPHB4 *phb = PNV_PHB4(dev);
--    char name[32];
--
--    pnv_phb4_realize(dev, errp);
--
--    /* Controller Registers */
--    snprintf(name, sizeof(name), "phb5-%d.%d-regs", phb->chip_id,
--             phb->phb_id);
--    memory_region_init_io(&phb->mr_regs, OBJECT(phb), &pnv_phb5_reg_ops, phb,
--                          name, 0x2000);
--}
--
- static void pnv_phb5_class_init(ObjectClass *klass, const void *data)
- {
-     DeviceClass *dc = DEVICE_CLASS(klass);
-     ResettableClass *rc = RESETTABLE_CLASS(klass);
-+    PnvPHB4Class *phb4c = PNV_PHB4_CLASS(klass);
- 
--    dc->realize         = pnv_phb5_realize;
-+    phb4c->version      = 5;
-+    phb4c->reg_ops      = &pnv_phb5_reg_ops;
-     dc->user_creatable  = false;
- 
-     rc->phases.enter = pnv_phb5_reset;
+     if (explicit_match && kvm_enabled()) {
 -- 
 2.52.0
 
