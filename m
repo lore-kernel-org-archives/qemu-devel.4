@@ -1,59 +1,59 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8892606A683
-	for <qemu-devel@archiver.kernel.org>; Fri,  1 Jan 2027 20:57:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67123606A31F
+	for <qemu-devel@archiver.kernel.org>; Fri,  1 Jan 2027 20:57:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ArHCxw1O
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UEIHxMKR
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjjfG-0007tT-6A; Fri, 01 Jan 2027 15:55:54 -0500
+	id 1xjjfJ-0007wW-8m; Fri, 01 Jan 2027 15:55:57 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <pbonzini@redhat.com>)
- id 1xjjfF-0007t1-7U
- for qemu-devel@nongnu.org; Fri, 01 Jan 2027 15:55:53 -0500
+ id 1xjjfH-0007u3-DM
+ for qemu-devel@nongnu.org; Fri, 01 Jan 2027 15:55:55 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <pbonzini@redhat.com>)
- id 1xjjfD-0005lA-7Q
- for qemu-devel@nongnu.org; Fri, 01 Jan 2027 15:55:52 -0500
+ id 1xjjfF-00064o-N5
+ for qemu-devel@nongnu.org; Fri, 01 Jan 2027 15:55:55 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1798836950;
+ s=mimecast20190719; t=1798836953;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=T59k6GvEPLHhDTsXWbtEImbFQjWkT5pTtb747jL6ItU=;
- b=ArHCxw1OfLrKUDbSPZgtFkDNTJnR12s/FzK0GetH3RaEbRU9/4G0u9jPfC2hKPKHO8q1qJ
- G2rL70peuas4/T4zSTQXX964XQBXqomFa8Vh8C2pEfCsdQBP8va6gOTAZJMz0Pi9k1Uc4y
- JnxoNa0B0nd40HlcNZZoN65cKYDJgRo=
+ bh=g4EDivGxw693GYCDUmw4COcaek00WZYqwJAux6mOZG4=;
+ b=UEIHxMKRSl1N/hdSr664+MKhIW+lSC6CpI/IAo/OjHcBYmNlWpHcdX0cDllWc1nHspxABP
+ JWX7xraPeqSJjPqgEk7+h0BsslmK9pDbep2YAju2T+T3TxMVOK1h3+nacEUYwVjISnqzv0
+ 379jjJORBMHypIu7y1RVVIN/AuRs91c=
 Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-191-ulzq_vyfNZexeom3xvN0_g-1; Fri,
- 1 Jan 2027 20:55:48 +0000
-X-MC-Unique: ulzq_vyfNZexeom3xvN0_g-1
-X-Mimecast-MFC-AGG-ID: ulzq_vyfNZexeom3xvN0_g_1798836947
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-103-GlsxdHU3PDurnKAA2hEqyg-1; Fri,
+ 1 Jan 2027 20:55:51 +0000
+X-MC-Unique: GlsxdHU3PDurnKAA2hEqyg-1
+X-Mimecast-MFC-AGG-ID: GlsxdHU3PDurnKAA2hEqyg_1798836950
 Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
  by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 6393018004DA
- for <qemu-devel@nongnu.org>; Fri,  1 Jan 2027 20:55:47 +0000 (UTC)
+ id 2603B18005B4
+ for <qemu-devel@nongnu.org>; Fri,  1 Jan 2027 20:55:50 +0000 (UTC)
 Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb
  (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
  by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 822501956088; Fri,  1 Jan 2027 20:55:46 +0000 (UTC)
+ id 1F4B41956088; Fri,  1 Jan 2027 20:55:48 +0000 (UTC)
 From: Paolo Bonzini <pbonzini@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: Elizabeth Ashurov <eashurov@redhat.com>
-Subject: [PULL 17/29] scripts: Convert hxtool to Python
-Date: Fri,  1 Jan 2027 21:55:01 +0100
-Message-ID: <20270101205514.2322866-18-pbonzini@redhat.com>
+Subject: [PULL 19/29] meson: Make the sh lookup conditional on user-mode builds
+Date: Fri,  1 Jan 2027 21:55:03 +0100
+Message-ID: <20270101205514.2322866-20-pbonzini@redhat.com>
 In-Reply-To: <20270101205514.2322866-1-pbonzini@redhat.com>
 References: <20270101205514.2322866-1-pbonzini@redhat.com>
 X-Archived-By: <archiver.kernel.org>
@@ -89,184 +89,32 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Elizabeth Ashurov <eashurov@redhat.com>
 
-Replace the shell-based header generator with Python to support
-native Windows builds. Keep the -h option and normalize CRLF
-line endings.
+The sh program lookup in meson.build is only needed by Linux-user
+and FreeBSD-user syscall header generators.
 
-Name the new script hx-to-header.py to avoid a naming conflict
-with the Sphinx hxtool extension.
-
-Update the Meson build rules and developer documentation.
+Make it optional for other builds, including native Windows QGA
+builds.
 
 Signed-off-by: Elizabeth Ashurov <eashurov@redhat.com>
-Link: https://lore.kernel.org/r/20261222172920.293147-3-eashurov@redhat.com
+Link: https://lore.kernel.org/r/20261222172920.293147-5-eashurov@redhat.com
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 ---
- docs/devel/docs.rst     |  4 +--
- meson.build             |  4 +--
- scripts/hx-to-header.py | 51 ++++++++++++++++++++++++++++++++++++
- scripts/hxtool          | 57 -----------------------------------------
- 4 files changed, 55 insertions(+), 61 deletions(-)
- create mode 100644 scripts/hx-to-header.py
- delete mode 100755 scripts/hxtool
+ meson.build | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/docs/devel/docs.rst b/docs/devel/docs.rst
-index 7fe7e44429f..4242241b14c 100644
---- a/docs/devel/docs.rst
-+++ b/docs/devel/docs.rst
-@@ -14,8 +14,8 @@ The documentation for QEMU command line options and Human Monitor Protocol
- (HMP) commands is written in files with the ``.hx`` suffix. These
- are processed in two ways:
- 
-- * ``scripts/hxtool`` creates C header files from them, which are included
--   in QEMU to do things like handle the ``--help`` option output
-+ * ``scripts/hx-to-header.py`` creates C header files from them, which are
-+   included in QEMU to do things like handle the ``--help`` option output
-  * a Sphinx extension in ``docs/sphinx/hxtool.py`` generates rST output
-    to be included in the HTML or manpage documentation
- 
 diff --git a/meson.build b/meson.build
-index 2c851868497..e2ca4ce6b7d 100644
+index 969fa233253..9e627ef29ff 100644
 --- a/meson.build
 +++ b/meson.build
-@@ -3503,7 +3503,6 @@ run = configure_file(input: 'run.in',
-                      configuration: run_config)
- run_command('chmod', 'a+x', run, check: true)
+@@ -77,7 +77,7 @@ have_user = have_linux_user or have_bsd_user
+ # Programs #
+ ############
  
--hxtool = find_program('scripts/hxtool')
- shaderinclude = find_program('scripts/shaderinclude.py')
- qapi_gen = find_program('scripts/qapi-gen.py')
- qapi_gen_depends = [ meson.current_source_dir() / 'scripts/qapi/__init__.py',
-@@ -3577,7 +3576,8 @@ foreach d : hx_headers
-                 input: files(d[0]),
-                 output: d[1],
-                 capture: true,
--                command: [hxtool, '-h', '@INPUT0@'])
-+                command: [find_program('scripts/hx-to-header.py'),
-+                          '-h', '@INPUT0@'])
- endforeach
- genh += hxdep
+-sh = find_program('sh')
++sh = find_program('sh', required: have_user)
+ python = import('python').find_installation()
  
-diff --git a/scripts/hx-to-header.py b/scripts/hx-to-header.py
-new file mode 100644
-index 00000000000..5186c49ee6b
---- /dev/null
-+++ b/scripts/hx-to-header.py
-@@ -0,0 +1,51 @@
-+#!/usr/bin/env python3
-+# SPDX-License-Identifier: GPL-2.0-or-later
-+
-+import sys
-+
-+
-+def hxtoh(source):
-+    in_rst = False
-+    seen_name = False
-+
-+    for line in source:
-+        if line.startswith('HXCOMM'):
-+            continue
-+        if line.startswith('SRST'):
-+            if in_rst:
-+                raise SystemExit('Error: SRST inside another RST')
-+            seen_name = False
-+            in_rst = True
-+            continue
-+        if line.startswith('ERST'):
-+            if not in_rst:
-+                raise SystemExit('Error: ERST already outside RST')
-+            in_rst = False
-+            continue
-+
-+        # HMP entries need an intervening documentation block.
-+        if line.lstrip().startswith('.name'):
-+            if seen_name:
-+                raise SystemExit(
-+                    'Error: Seen another .name, maybe missing docs?'
-+                )
-+            seen_name = True
-+        if not in_rst:
-+            print(line, end='')
-+
-+
-+def main():
-+    if len(sys.argv) < 3:
-+        print(f'Usage: {sys.argv[0]} -h FILE', file=sys.stderr)
-+        return 2
-+
-+    if sys.argv[1] != '-h':
-+        return 1
-+
-+    with open(sys.argv[2], 'r', encoding='utf-8') as source:
-+        hxtoh(source)
-+    return 0
-+
-+
-+if __name__ == '__main__':
-+    sys.exit(main())
-diff --git a/scripts/hxtool b/scripts/hxtool
-deleted file mode 100755
-index 617a694eafe..00000000000
---- a/scripts/hxtool
-+++ /dev/null
-@@ -1,57 +0,0 @@
--#!/bin/sh
--
--print_if_not_rst()
--{
--    test $in_rst -eq 0 && printf "%s\n" "$str"
--}
--
--hxtoh()
--{
--    in_rst=0
--    # .name for HMP
--    seen_name=0
--    while read -r str; do
--        case $str in
--            HXCOMM*)
--            ;;
--            SRST*)
--              if [ $in_rst -eq 1 ]
--              then
--                echo "Error: SRST inside another RST" >&2
--                exit 1
--              fi
--              # consume the name
--              seen_name=0
--              in_rst=1
--            ;;
--            ERST*)
--              if [ $in_rst -eq 0 ]
--              then
--                echo "Error: ERST already outside RST" >&2
--                exit 1
--              fi
--              in_rst=0
--            ;;
--            # Note the space at the start - we need to exclude something.name
--            ( .name*)
--              if [ $seen_name -eq 1 ]
--              then
--                echo "Error: Seen another .name, maybe missing docs?" >&2
--                exit 1
--              fi
--              seen_name=1
--              print_if_not_rst
--            ;;
--            *)
--            print_if_not_rst
--            ;;
--        esac
--    done
--}
--
--case "$1" in
--"-h") hxtoh ;;
--*) exit 1 ;;
--esac < "$2"
--
--exit 0
+ cc = meson.get_compiler('c')
 -- 
 2.98.0
 
