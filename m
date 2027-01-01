@@ -1,105 +1,121 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D59CE606A31F
-	for <qemu-devel@archiver.kernel.org>; Fri,  1 Jan 2027 13:12:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DBBD606A31F
+	for <qemu-devel@archiver.kernel.org>; Fri,  1 Jan 2027 13:53:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GHZRgpV8
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gab/eCMA
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjcQs-0008HR-Nb; Fri, 01 Jan 2027 08:12:36 -0500
+	id 1xjd3S-00022Q-85; Fri, 01 Jan 2027 08:52:26 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <wuyan19981@gmail.com>)
- id 1xjcQm-00089f-4T
- for qemu-devel@nongnu.org; Fri, 01 Jan 2027 08:12:28 -0500
-Received: from mail-lf1-x12a.google.com ([2a00:1450:4864:20::12a])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <wuyan19981@gmail.com>)
- id 1xjcQj-0007NB-PU
- for qemu-devel@nongnu.org; Fri, 01 Jan 2027 08:12:27 -0500
-Received: by mail-lf1-x12a.google.com with SMTP id
- 2adb3069b0e04-5c5aefeaecbso6280200e87.1
- for <qemu-devel@nongnu.org>; Fri, 01 Jan 2027 05:12:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798809144; cv=none;
- d=google.com; s=arc-20260327;
- b=j6xW7WSqNGog/YxMdPepo15WMyOthcrZdAxVOtuF0orlsX+nE/fsjBmo8O540P5rib
- OX+aWpB0iYHdOXYGdCJcCw3CBeJPaw6dRqB74qwzc1Uywz6q+vENtKCftELa3hqTyZq9
- mkwG8qbHzN8ZB6WGsGxaQ4lD00tWbTqyraXQ5+cnGmqtETlcC+FRmG/DMAp2f2eVM+Np
- 9RoxtWXw6CQNGigh1TgzPVby0pAYDWvVgPulYqzwd32WbkvS2IReT65THPgqaY7L3pXZ
- rh4nKRo0GXKfrHhr0m/o85xDZ/IsTUhOpJ/e7Z0wiTXGEFyrHMgEz4eIZko3u2sOo6fu
- fl4A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
- bh=9ymKaHFLnTqz6JoEEqqahCjtTuO+/d+uQ+XfMeTCCy8=;
- fh=mVBMOyse1NA3e9MnaR7Qjxmhn8kReaiwvU6a9qand1s=;
- b=jE0lENx2iiIQht8Zb/DWrQL6wfK+/qWcGcdFxZlpJkLVLSbKvaoQ9kUg0G4Zg+tPyF
- bykOPSTWvcbZFZ0z/QwEaVdw7yvUjv5q8RhQTPhnkRrqFz3gAiXlSP+S6QEov2pVT5RI
- 8w4J7Y914KcC/rtmNMPy751asF7f/NC9ROGsr3HcjLJjM9eNlnLdPm7XlRyngXqOPkpt
- G4fpuzrdz8hSBs4bh3Qq9TRvLugOF/kKMtBDE30YbWlAVxPTJvIdBNgVRaQnDMkk99h/
- VDBOVmmjQ9Yh2fk9vCmw0ywBupU+kfS1k5ABsqWT4MGv0csXJ5kk+6SCpQubZKRG68Sg
- YhKA==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798809144; x=1799413944; darn=nongnu.org;
- h=content-type:cc:to:subject:message-id:date:mime-version:from:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=9ymKaHFLnTqz6JoEEqqahCjtTuO+/d+uQ+XfMeTCCy8=;
- b=GHZRgpV8XwBRAK46CaiwbTcF07bsd2zJbAb+s05srzyQDqYlV6HBLSijXj7fbhfcRW
- qDeUwzKTB9v86qrAi/9dRldyeaXlP6lh2ZxvVdcoSWEOlyYwqfrSm3I2U84WjonbX2g+
- eAd43ZMYSFBXGzz/WnFLbeuzPIQrm2sKd0aSKnjveiQQap59Ma8iisemrK55agCl+ydJ
- nUIXoK0E2x1coBaE3rvpo9Bemw2l1/Yp1XiC9PYmcQFZB/rXmMfeeo5dlaVZ0YnO3m8B
- cU1lDg/+WX3Vb5NGsZVDeyLJggnI5ZbvUscMmJuWqXT1paIVLev7bY/egpfSyjDUFK2f
- d+bg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798809144; x=1799413944;
- h=content-type:cc:to:subject:message-id:date:mime-version:from
- :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=9ymKaHFLnTqz6JoEEqqahCjtTuO+/d+uQ+XfMeTCCy8=;
- b=oh7msz+KWev/pjdX7GhezwpbRos8ciYCobNPbevinTWAHc3VOJSKHbt0K64oljyZlO
- Y6QdyzKAVBlp3hZSkbWrNP5a6YHuMNwkTgpaP2VNieFTYqT7dH0dE/YvRn2PJ6XhSGxD
- 3G4FEvlvssqG4LRkv2/2L44v8YA+2l5qSuaTy4BQy4E+zulKBddeYVxkU475e6cR8bz6
- HBgGcZC+qcR805d0lxJrne5jn+XJXGieIJF2oNj25SlSBCpzwlRKjCboH+qAC2wmhHwb
- 0NhYFqDyb8NgZtwGsyL1cmJSB/6ZjDRIpRo31ijfBdKtB/xZpWtvvjFVEkYy87BWZLkx
- k87g==
-X-Gm-Message-State: AB4q+uFtdPwwNIdxpuMZVBNJQvD5W+5T5lNRuZYpYrH33egcn3KnkNVt
- +I/ZpSC81caftyBnnKQfZHmU0F63CmiEk1Rsv5dPzoK6hYBmMmqn38VyRTkB9Yp2xKWsxq7/2qb
- p5tFrsBNTlPKKYvtHeRded7DA3g/r+x/xixwv73E6FBiO
-X-Gm-Gg: AZFdTZev2ZYDQMXACkRrVmiKsU3Kjkw5pnIYJIQYbq3raxghxVKxeg9xqwb8SC4O3cA
- KeczprpwQThFYnOGjDaBVctaBx/sy9vFc6rEDdfbv2kZPSAMXjT5wek/z5YMSmIT+Qb5lhlgzCA
- WX7wi2PC4DAHJGOCBpP6O7dFqVPrZn+k8qlU8XbadcLm3g4NJUk0J65+6ObEYYiPJHHq1rpWVJU
- rdY+GomNMLpVQD5CJNha8cn+RZjxR8268JpEQ7Vm8jtfLYJkn2bmeziJgWig96fFZldb4IuPln7
- 4Jxkpo8fDCdH8eIycvHc5rIkydqMlfGXAhZH6zZkkYSSS//7dUXTBiopfkSO2fMp6RXUb8tKza0
- PG4spl9ejcF0+KH3aMznZuQ4xe84XHkRK+qtVZaJueOoI++ZBB9mr9w1syZDai7uizCyis+hb2y
- KE9i/+I2QoLk+D0JjFWm9aVpIsMmnZCw/il2ba9w==
-X-Received: by 2002:a05:6512:3d07:b0:5c1:5d1b:9142 with SMTP id
- 2adb3069b0e04-5c5a3cfecf2mr7324018e87.13.1798809143083; Fri, 01 Jan 2027
- 05:12:23 -0800 (PST)
-Received: from 450283536596 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 1 Jan 2027 08:12:21 -0500
-From: Tenghu Zhang <wuyan19981@gmail.com>
+ (Exim 4.90_1) (envelope-from <amachhiw@linux.ibm.com>)
+ id 1xjd3I-00020e-Gd; Fri, 01 Jan 2027 08:52:17 -0500
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <amachhiw@linux.ibm.com>)
+ id 1xjd3G-0002sX-RM; Fri, 01 Jan 2027 08:52:16 -0500
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 701B0K9x2080714; Fri, 1 Jan 2027 13:52:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+ :content-type:date:from:in-reply-to:message-id:mime-version
+ :references:subject:to; s=pp1; bh=z4y8aHlDjPj6Nr0qopzoJinxHauVEf
+ Rr+QByImMG5TY=; b=gab/eCMAalEFH3sv+AMpw2S/NoDTSd83KLdcIdPSeiWNDf
+ jlXZjGStWOEKdjO6ypwCec5mQnkr5o9Wd+u/Sww6RObvmk+JaDuqeAHaldQM2/kM
+ lTkI9oieM1GjtzWU+pLF27hhJsAAKBXMFbhkSMlLcbbHzoWPh8QAXhkxu77l4eo4
+ EeEBmbnTKI9CwHgl3G4QypkzE/FNXq78NQRkMMDCPd84QuRPOCSnY3rpG1o0nT16
+ XlpYDWGlq+zeRSv9MpWLgZJkVOgc9VklkMsim13N85zGD/vNUoeCh8fR8jL3xfBu
+ UcMMQmeiZ4ZTwgrcup23voH1rKhws2m6JNXT5GZg==
+Received: from ppma23.wdc07v.mail.ibm.com
+ (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt58rd8fu-1
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+ Fri, 01 Jan 2027 13:52:11 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+ by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 701AnPHr143103; Fri, 1 Jan 2027 13:52:10 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+ by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jwqabkk24-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Fri, 01 Jan 2027 13:52:10 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com
+ [10.241.53.103])
+ by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 701DpC8U30540500
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Fri, 1 Jan 2027 13:51:13 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 8467E58093;
+ Fri,  1 Jan 2027 13:52:08 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id F3BEF5808F;
+ Fri,  1 Jan 2027 13:52:07 +0000 (GMT)
+Received: from fedora (unknown [9.5.7.39])
+ by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTPS;
+ Fri,  1 Jan 2027 13:52:07 +0000 (GMT)
+Date: Fri, 1 Jan 2027 19:31:38 +0530
+From: Amit Machhiwal <amachhiw@linux.ibm.com>
+To: Utkarsh Verma <uverma@linux.ibm.com>
+Cc: qemu-devel@nongnu.org, qemu-ppc@nongnu.org,
+ Amit Machhiwal <amachhiw@linux.ibm.com>,
+ Chinmay Rath <rathc@linux.ibm.com>, Gautam Menghani <gautam@linux.ibm.com>,
+ Harsh Prateek Bora <harshpb@linux.ibm.com>,
+ Nicholas Piggin <npiggin@gmail.com>, qemu-stable@nongnu.org
+Subject: Re: [PATCH v3 2/3] spapr: nested: Fix the return codes for
+ H_GUEST_{GET, SET}_STATE and H_GUEST_RUN_VCPU
+Message-ID: <20270101192900.70788e01-4e-amachhiw@linux.ibm.com>
+Mail-Followup-To: Utkarsh Verma <uverma@linux.ibm.com>, 
+ qemu-devel@nongnu.org, qemu-ppc@nongnu.org, Chinmay Rath <rathc@linux.ibm.com>,
+ Gautam Menghani <gautam@linux.ibm.com>,
+ Harsh Prateek Bora <harshpb@linux.ibm.com>, 
+ Nicholas Piggin <npiggin@gmail.com>, qemu-stable@nongnu.org
+References: <20261228084548.191523-1-uverma@linux.ibm.com>
+ <20261228084548.191523-3-uverma@linux.ibm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 1 Jan 2027 08:12:21 -0500
-X-Gm-Features: Aa3M54prOi6PQ56ted97_1jyy290l_uWW-9lb9hTS6x7Py1I6trUBCBZqV5RG0o
-Message-ID: <CANYdAaLFu5xA7-97shpTkd3TroqrQqEqakpEDSFEYf1q3oNa+w@mail.gmail.com>
-Subject: [BUG] icount record/replay broken on master for -smp 1 (regression
- from 16ad9788b5)
-To: qemu-devel@nongnu.org
-Cc: pavel.dovgaluk@ispras.ru, pbonzini@redhat.com
-Content-Type: multipart/alternative; boundary="000000000000fe0840066401e3cd"
-Received-SPF: pass client-ip=2a00:1450:4864:20::12a;
- envelope-from=wuyan19981@gmail.com; helo=mail-lf1-x12a.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HTML_MESSAGE=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228084548.191523-3-uverma@linux.ibm.com>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDA1MyBTYWx0ZWRfX9XuAtImOsEtE
+ IdUJ3h9Pl31O7Hs5EaHycmPvQ8iFn34vb9oDEGHansFqcnHTjcJSstj9ERFg0UMH/4/9KxFpCXy
+ 74hM4KvwFHWkaBjOuxGzO3/wMTKqaPxMtUtdsOtXAFpEoKjz4nWgzYbneFC7ksvb5hA2vH5q0pu
+ 4k7UbNP9F4fVZX815K5hSae2ZyKaeWoHQWjuv9CB4e07bH+joWL+JVu2gSJLfF16mKZyW5a035u
+ ojQ4z1miAyRyFANL4JYaFJ9MlMgNyL+EIf7OOXRNwXjwzvXxGncjVisFTHl731a5pidQXcYnMW6
+ Kt76BIcHkOEMyqCC18q8wjdsW0VZjyN3EysWmJ4ZBoanM4Qt17Y9btBwTKiWPViiOu5W3UTh/e8
+ T6L9edKBxn1DRN20Xav75YVyKfLI+PlAbEmwkjR+Jj5Q7AAoPD6meBLWInPYJYoPYhrVC/VF8u/
+ r0xiviN8KnLc6vFxM3Q==
+X-Authority-Analysis: v=2.4 cv=IuSL47/g c=1 sm=1 tr=0 ts=6b37af8b cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=kj9zAlcOel0A:10 a=YY_-XKmoFe4A:10 a=6gVrcd9FczAA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22
+ a=69wJf7TsAAAA:8 a=VnNF1IyMAAAA:8 a=-8uuxt2DvGqisMKFPYEA:9 a=CjuIK1q_8ugA:10
+ a=Fg1AiH1G6rFz08G2ETeA:22 a=NWVoK91CQySWRX1oVYDe:22
+X-Proofpoint-GUID: qSVh31AFGPS1cf2TxEP7SZPMX5ZC_2MS
+X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDA1MyBTYWx0ZWRfXxXZw2EMaDS3x
+ 4xqk3MDMMyJq/uowLKJIl+60VMH6wqenfgn+UtK8UjxfaO0cOVzwS+w1STSEv74vPnX3W13X+8n
+ O1S29jsWHjR9qgvyTPfd7QdzJc03LFI=
+X-Proofpoint-ORIG-GUID: Edk8S-XRWK6jfQz08xvXQhEru6pnRt84
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2027-01-01_03,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 adultscore=0 lowpriorityscore=0 suspectscore=0 phishscore=0
+ spamscore=0 impostorscore=0 bulkscore=0 malwarescore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701010053
+Received-SPF: pass client-ip=148.163.156.1;
+ envelope-from=amachhiw@linux.ibm.com; helo=mx0a-001b2d01.pphosted.com
+X-Spam_score_int: -26
+X-Spam_score: -2.7
+X-Spam_bar: --
+X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -112,165 +128,37 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=0.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---000000000000fe0840066401e3cd
-Content-Type: text/plain; charset="UTF-8"
+Hi Utkarsh,
 
-Record/replay with -icount on a single vCPU is broken on current master: a
-record log made by the same binary cannot be replayed.
+Thanks for addressing comments in v2.
 
-Reproducer. Guest: Alpine vmlinuz-virt 6.6.134-0-virt (no initramfs, no
-disk; the kernel panics on root=/dev/null).
+On 2026/12/28 02:15 PM, Utkarsh Verma wrote:
+> Instead of returning H_P3 for any kind of error in
+> H_GUEST_{GET,SET}_STATE and H_GUEST_RUN_VCPU hcalls, return proper error
+> code.
 
-KERNEL=vmlinuz-virt
-QEMU=./build/qemu-system-x86_64
-APPEND="console=ttyS0 panic=-1 nokaslr random.trust_cpu=off clocksource=tsc
-nowatchdog root=/dev/null"
-BASE="-machine pc -accel tcg,thread=single -smp 1 -m 512 -display none
--no-reboot -nodefaults -monitor none -rtc base=2000-01-01T00:00:00 -kernel
-$KERNEL -cpu qemu64,-rdrand,-rdseed -net none -append $APPEND"
+Nit: we should have a newline here.  @Harsh, could you fix it while applying as
+we don't really need a new version for just this?
 
-$QEMU $BASE -icount shift=8,sleep=off,align=off,rr=record,rrfile=r.rr
--serial file:rec.log
-$QEMU $BASE -icount shift=8,sleep=off,align=off,rr=replay,rrfile=r.rr
--serial file:rep.log
+> Additionally add the missing return code values: H_INVALID_ELEMENT_ID,
+> H_INVALID_ELEMENT_SIZE, H_INPUT_BUFFER_NOT_DEFINED, and
+> H_INPUT_BUFFER_TOO_SMALL (values taken from Table 180 in PAPR v10.60)
+> 
+> Fixes: 64c43909b297 ("spapr: nested: Introduce H_GUEST_[GET|SET]_STATE hcalls.")
+> Cc: qemu-stable@nongnu.org
+> Signed-off-by: Utkarsh Verma <uverma@linux.ibm.com>
 
-Record exits 0. Replay aborts:
+Rest LTGM.
 
-qemu-system-x86_64: Missing character write event in the replay log (insn
-total 628827836/4 left, event 22554 is EVENT_INSTRUCTION)
+Reviewed-by: Amit Machhiwal <amachhiw@linux.ibm.com>
 
-This is master a8576ec53c3204c6335270e7b71270da272bf56a (30 Dec 2026),
-built for x86_64-softmmu on Linux x86_64, gcc 13.3.0. v8.2.2 replays the
-same pair bit-for-bit.
-
-The failure point is deterministic and independent of the guest user space:
-
-   - no initrd, kernel panic (root=/dev/null): insn total 628827836/4 left
-   - a 3-line static /init (write(1,"A",1) loop + reboot): 628791267/4 left
-   - the original record->replay test probe (static Go init): 628794198/4
-   left
-
-identical across repeated runs. It also reproduces with -serial null and
-without sleep=off,align=off.
-
-Bisect. The regression comes from:
-
-16ad9788b5368fb4aded10d1f050316ea6df9989 system/replay: Restrict icount to
-system emulation
-
-(v8.2.2 predates it; v9.1.0, v9.2.0 and master all fail; 16ad9788b5^
-replays fine, 16ad9788b5 fails.)
-
-Root cause. That commit added an !icount_enabled() shortcut to REPLAY_CLOCK
-and REPLAY_CLOCK_LOCKED in include/sysemu/replay.h:
-
-#define REPLAY_CLOCK(clock, value)
-!icount_enabled() ? (value) :
-(replay_mode == REPLAY_MODE_PLAY
-? replay_read_clock((clock), icount_get_raw())
-: replay_mode == REPLAY_MODE_RECORD
-? replay_save_clock((clock), (value), icount_get_raw())
-: (value))
-
-replay_configure() is called early in qemu_init() (system/vl.c:3677) and
-sets replay_mode (replay_enable()), while icount_configure() only runs
-later (via do_configure_icount, system/vl.c:2342). Any clock query in
-between sees replay_mode == REPLAY_MODE_RECORD/PLAY but icount_enabled() ==
-false, takes the (value) branch and returns the host clock instead of the
-logged value - the record and replay runs then observe different time and
-the guest diverges (the serial event mismatch above).
-
-Verification of the cause. Checking out 16ad9788b5 and deleting just the
-two !icount_enabled() ? (value) : lines from include/sysemu/replay.h
-(restoring the macro's pre-commit form) makes the record->replay pair above
-exit 0 again.
-
-Suggested fix. Do not gate REPLAY_CLOCK / REPLAY_CLOCK_LOCKED on
-icount_enabled() when replay_mode != REPLAY_MODE_NONE (either revert that
-part of 16ad9788b5 or configure icount before replay_configure()).
-
-Regards,
-Tenghu Zhang
-
-*Best,*
-*Tenghu*
-
---000000000000fe0840066401e3cd
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-
-<html><head><meta charset=3D"utf-8"></head><body>
-<p>Record/replay with -icount on a single vCPU is broken on current master:=
- a record log made by the same binary cannot be replayed.</p>
-<p>Reproducer. Guest: Alpine vmlinuz-virt 6.6.134-0-virt (no initramfs, no =
-disk; the kernel panics on root=3D/dev/null).</p>
-<p>KERNEL=3Dvmlinuz-virt<br>QEMU=3D./build/qemu-system-x86_64<br>APPEND=3D&=
-quot;console=3DttyS0 panic=3D-1 nokaslr random.trust_cpu=3Doff clocksource=
-=3Dtsc nowatchdog root=3D/dev/null&quot;<br>BASE=3D&quot;-machine pc -accel=
- tcg,thread=3Dsingle -smp 1 -m 512 -display none -no-reboot -nodefaults -mo=
-nitor none -rtc base=3D2000-01-01T00:00:00 -kernel $KERNEL -cpu qemu64,-rdr=
-and,-rdseed -net none -append $APPEND&quot;</p>
-<p>$QEMU $BASE -icount shift=3D8,sleep=3Doff,align=3Doff,rr=3Drecord,rrfile=
-=3Dr.rr -serial file:rec.log<br>$QEMU $BASE -icount shift=3D8,sleep=3Doff,a=
-lign=3Doff,rr=3Dreplay,rrfile=3Dr.rr -serial file:rep.log</p>
-<p>Record exits 0. Replay aborts:</p>
-<p>qemu-system-x86_64: Missing character write event in the replay log (ins=
-n total 628827836/4 left, event 22554 is EVENT_INSTRUCTION)</p>
-<p>This is master a8576ec53c3204c6335270e7b71270da272bf56a (30 Dec 2026), b=
-uilt for x86_64-softmmu on Linux x86_64, gcc 13.3.0. v8.2.2 replays the sam=
-e pair bit-for-bit.</p>
-<p>The failure point is deterministic and independent of the guest user spa=
-ce:</p>
-<ul>
-<li>no initrd, kernel panic (root=3D/dev/null): insn total 628827836/4 left=
-</li>
-<li>a 3-line static /init (write(1,&quot;A&quot;,1) loop + reboot): 6287912=
-67/4 left</li>
-<li>the original record-&gt;replay test probe (static Go init): 628794198/4=
- left</li>
-</ul>
-<p>identical across repeated runs. It also reproduces with -serial null and=
- without sleep=3Doff,align=3Doff.</p>
-<p>Bisect. The regression comes from:</p>
-<p>16ad9788b5368fb4aded10d1f050316ea6df9989  system/replay: Restrict icount=
- to system emulation</p>
-<p>(v8.2.2 predates it; v9.1.0, v9.2.0 and master all fail; 16ad9788b5^ rep=
-lays fine, 16ad9788b5 fails.)</p>
-<p>Root cause. That commit added an !icount_enabled() shortcut to REPLAY_CL=
-OCK and REPLAY_CLOCK_LOCKED in include/sysemu/replay.h:</p>
-<p>#define REPLAY_CLOCK(clock, value)                                      =
-<br>!icount_enabled() ? (value) :                                       <br=
->(replay_mode =3D=3D REPLAY_MODE_PLAY                                    <b=
-r>? replay_read_clock((clock), icount_get_raw())                  <br>: rep=
-lay_mode =3D=3D REPLAY_MODE_RECORD                             <br>? replay=
-_save_clock((clock), (value), icount_get_raw())     <br>: (value))</p>
-<p>replay_configure() is called early in qemu_init() (system/vl.c:3677) and=
- sets replay_mode (replay_enable()), while icount_configure() only runs lat=
-er (via do_configure_icount, system/vl.c:2342). Any clock query in between =
-sees replay_mode =3D=3D REPLAY_MODE_RECORD/PLAY but icount_enabled() =3D=3D=
- false, takes the (value) branch and returns the host clock instead of the =
-logged value - the record and replay runs then observe different time and t=
-he guest diverges (the serial event mismatch above).</p>
-<p>Verification of the cause. Checking out 16ad9788b5 and deleting just the=
- two !icount_enabled() ? (value) : lines from include/sysemu/replay.h (rest=
-oring the macro&#39;s pre-commit form) makes the record-&gt;replay pair abo=
-ve exit 0 again.</p>
-<p>Suggested fix. Do not gate REPLAY_CLOCK / REPLAY_CLOCK_LOCKED on icount_=
-enabled() when replay_mode !=3D REPLAY_MODE_NONE (either revert that part o=
-f 16ad9788b5 or configure icount before replay_configure()).</p>
-<p>Regards,<br>Tenghu Zhang</p>
-<br>
-<div dir=3D"ltr" class=3D"gmail_signature" data-smartmail=3D"gmail_signatur=
-e"><div dir=3D"ltr"><b>Best,</b><div><b>Tenghu</b></div></div></div>
-</body></html>
-
---000000000000fe0840066401e3cd--
+Thanks,
+Amit
 
