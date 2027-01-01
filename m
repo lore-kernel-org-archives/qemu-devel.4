@@ -1,78 +1,95 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C5F1606A31F
-	for <qemu-devel@archiver.kernel.org>; Fri,  1 Jan 2027 20:59:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5A7F606A683
+	for <qemu-devel@archiver.kernel.org>; Fri,  1 Jan 2027 21:49:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FiZllvr+
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gh5YIFga
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjjfN-000844-LO; Fri, 01 Jan 2027 15:56:02 -0500
+	id 1xjkTz-0002ir-7P; Fri, 01 Jan 2027 16:48:19 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pbonzini@redhat.com>)
- id 1xjjfK-0007xZ-H0
- for qemu-devel@nongnu.org; Fri, 01 Jan 2027 15:55:58 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pbonzini@redhat.com>)
- id 1xjjfI-0006UT-KF
- for qemu-devel@nongnu.org; Fri, 01 Jan 2027 15:55:58 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1798836955;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=oFeU2HVnBTXW2HR5yvBsHgqmd7WeexGJW8dLTum8Ug0=;
- b=FiZllvr+llHq4Nu+jOqk6cE8M9t4DhjpCQxWTsaU/WX2bQOSrhX/VVEgmOPoZIcPHW6986
- O+cxtdDKkGgWzqom8uYmcvWadLTO0oOJgkar+I6sprXX9q4pszoEDAnDjo4VvImj/+aeVV
- avpwfUNhxRY4z8DO90yi74tiv2Ir1Ik=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-421-KRcnEJOpMUiCJ4IdwUwPdw-1; Fri,
- 1 Jan 2027 20:55:53 +0000
-X-MC-Unique: KRcnEJOpMUiCJ4IdwUwPdw-1
-X-Mimecast-MFC-AGG-ID: KRcnEJOpMUiCJ4IdwUwPdw_1798836952
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 1663519560BC; Fri,  1 Jan 2027 20:55:52 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb
- (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
- by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 74F08195608E; Fri,  1 Jan 2027 20:55:50 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
+ (Exim 4.90_1) (envelope-from <sun4qemu@gmail.com>)
+ id 1xjkTy-0002iU-HA
+ for qemu-devel@nongnu.org; Fri, 01 Jan 2027 16:48:18 -0500
+Received: from mail-ed1-x536.google.com ([2a00:1450:4864:20::536])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <sun4qemu@gmail.com>)
+ id 1xjkTv-0000rN-J4
+ for qemu-devel@nongnu.org; Fri, 01 Jan 2027 16:48:18 -0500
+Received: by mail-ed1-x536.google.com with SMTP id
+ 4fb4d7f45d1cf-6c2a323e1cbso14174090a12.1
+ for <qemu-devel@nongnu.org>; Fri, 01 Jan 2027 13:48:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798840094; x=1799444894; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=0+iXlE5NzCSa9QfUgieM2JDUKERftggkEYpbwiNFkJY=;
+ b=gh5YIFgaEuv9yr6tGwdyGixYoAYNm3TKpfUfdj1hPcuZP/qlmMw4dQb6wkXvmF/sTz
+ JZTma0flpQ3GBcYKxostW2QZsdtkgMlEK4CUc8HRPSZbCUKwlDj5ykcv8aZWKfLgmEdg
+ z1NwtURHp9mRTnP24NmGsLU4L3A8jQ+Bxzd3hpe02xw+3A1SIfza+Gje5Vii1pyga4j8
+ 7Ff8R7CEHziCB4QqrpTW0kx1uojWHU2mwKThsWM2Eo6/F0qamzmA3T17GV1zEZdqKj+8
+ 7t5JX5xW6f8JPY2GXZjHMnMwdt99rEeWsSYgIMpsbNUeNxFo2MMfsqioocZESnHgV36k
+ suvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798840094; x=1799444894;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=0+iXlE5NzCSa9QfUgieM2JDUKERftggkEYpbwiNFkJY=;
+ b=koMdZFbGAF4MYSxt3fvcl4zDdbsVC577Toi6FV5BiXpwAO9N7SHpU4ICHTjnHw7jpR
+ rb1yR7wqmM4mSSQlKp90x+jnqN7//AJd9do16/z/+IuEqAK2w3oz5mcGw2ABHDEvrCRH
+ ClcTFIr6/RdXTD362M4nCtc/GuJirIHU3HXqbYGwyMWg7rAECr/Tw2Fzd5W7UXPEkgy5
+ 6n8y8HRkHDcdscdSskBmrVfuOAVRqjc150zy+tBAiheOsBHUicw+8p155jm66q0eZwyY
+ 5ekSNko9lpn5Cg595/7hI7d/QFNW9btJ7XpGq6A367JCDpazfFFIISZBMn9xs2RmQoLH
+ 8RbA==
+X-Gm-Message-State: AB4q+uFwS1+KzqdA1Ua8G6OC2fKXn56JKEsHN5azV6tXtSiGda7OAKgX
+ rGEYjUozH4fZ2LqWshmP1yP+ZqxmZV8U/Jp724N0ET6FYH/e9PgHFCKStawDYz9B
+X-Gm-Gg: AZFdTZd9MiECO30l9OU8PdBkgUnHFmP0BA9PEjtouAm2ms2UtjyjvM+brcWEAPRSUZe
+ Dj5DlCI+1sNUakeH+yxn+HuRwK4+AvpfAlftgAp8aHWxxRv0bImcLwzMmnVlvJ+YZM/xqAIpSSJ
+ 2J0wv4WdQjzHtGL0+oejNaKLUwot0ylKh8cakOg9gkRejWrd6RD+SLPDM0R8fGzHmBu771hddhg
+ 2S8wc87FnjCygvl1qKQePkGM7R/EjlDX8RohdT5E2c54YyL/foIZkHMuWCY7KrBTUb6oLKYu8dd
+ Id4WA96PbfVx/sOuVLGTR1MqDLLxoEgXqBBVzd3Jy9I4prNcnjz4WXI5jfwTp3uLrBkjbU1draZ
+ mtuDT5Z42tyYBtWrxzsVaG+pJWZdaVVxbxWiC+D+2chsDKj1r5XVZdTd4uorHFKX40Y/gYDxX+2
+ SjLHpRzpxHhs/oOEPm0Rkpz5l7xG+iix1yCcyBAGCpZnuCNgdiGEzO+KYUM91PVMitEoFADDKlv
+ X+iTQjzVZAaLvNOqYEjKm9QTVQvPr+v+dz4ENu7rBXo5myvRNK8aGOXPTApKcMyR7vk1mNyZxii
+ ur0oHVCZb8s7yeqE87s2GXaALAp1XKeZsHzO5GHJDJS20XHsHj4Kh2pP+3ZGcsGh+eRWITGasdd
+ WsQnXcL4Fd1G8eK34XYIs3lLAjFV5ZGPIsMvTsw==
+X-Received: by 2002:a17:906:dc92:b0:c5a:95b1:8380 with SMTP id
+ a640c23a62f3a-c5a95b18a39mr538788966b.25.1798840093797; 
+ Fri, 01 Jan 2027 13:48:13 -0800 (PST)
+Received: from vmbox.lan (088156177242.warszawa.vectranet.pl. [88.156.177.242])
+ by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c599a440385sm1228930166b.11.2027.01.01.13.48.11
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 01 Jan 2027 13:48:12 -0800 (PST)
+From: Dmitry Pimenov <sun4qemu@gmail.com>
 To: qemu-devel@nongnu.org
-Cc: Andrey Polivoda <apolivodaa433@gmail.com>,
- QEMU Stable <qemu-stable@nongnu.org>,
- Richard Henderson <richard.henderson@linaro.org>,
- Thorsten Blum <blum@kernel.org>
-Subject: [PULL 20/29] target/i386: Allow execution of INVD and WBINVD only
- when CPL==0
-Date: Fri,  1 Jan 2027 21:55:04 +0100
-Message-ID: <20270101205514.2322866-21-pbonzini@redhat.com>
-In-Reply-To: <20270101205514.2322866-1-pbonzini@redhat.com>
-References: <20270101205514.2322866-1-pbonzini@redhat.com>
+Cc: qemu-block@nongnu.org, jsnow@redhat.com, den@openvz.org,
+ mark.cave-ayland@ilande.co.uk, richard.henderson@linaro.org,
+ balaton@eik.bme.hu, Dmitry Pimenov <sun4qemu@gmail.com>
+Subject: [PATCH 1/2] hw/ide/cmd646: make MRDMODE behave the same at both
+ addresses
+Date: Fri,  1 Jan 2027 22:47:20 +0100
+Message-ID: <20270101214721.1143224-2-sun4qemu@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20270101214721.1143224-1-sun4qemu@gmail.com>
+References: <20270101214721.1143224-1-sun4qemu@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=pbonzini@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -5
-X-Spam_score: -0.6
-X-Spam_bar: /
-X-Spam_report: (-0.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.134,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+Received-SPF: pass client-ip=2a00:1450:4864:20::536;
+ envelope-from=sun4qemu@gmail.com; helo=mail-ed1-x536.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -84,56 +101,62 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Andrey Polivoda <apolivodaa433@gmail.com>
+bmdma_write() handles only bits MRDMODE[4-5] (interrupt enable, 1 =
+block) and ignores writes to bits [2-3] (interrupt status). A write to
+the same register at 71h in PCI config space (the masks are set in
+pci_cmd646_ide_realize()) does the opposite: it clears bits [2-3] but
+ignores bits [4-5].
 
-According to both Volumes 2A and 2D of Intel 64 and IA-32 Architectures
-Software Developer's Manual and Volume 3 of AMD64 Architecture Programmer's
-Manual, INVD and WBINVD are privileged instructions, and therefore an attempt
-to execute them at CPL!=0 should result in a #GP(0) exception being raised.
+This is against the PCI646U2 PCI-IDE Chip Specification [1], p. 22:
+MRDMODE is one register, accessible from both sides (71h and BAR4+1), so
+writes at both should follow the same rules.
 
-Currently, QEMU does not perform a CPL check when decoding these instructions,
-which allows the userspace to freely execute them without a #GP(0).
-This behavior does not match that of the real Intel and AMD hardware.
+Clear bits [2-3] in bmdma_write() when the guest writes 1 to them, and
+make bits [4-5] of MRDMODE writable in wmask.
 
-This commit fixes this bug by adding the missing CPL check to the decoder
-table entries for these instructions.
+This patch is needed for the next one (2/2), which keeps the status bits
+MRDMODE[2-3] while the channel is blocked. Solaris 10 depends on that.
 
-Cc: QEMU Stable <qemu-stable@nongnu.org>
-Cc: Paolo Bonzini <pbonzini@redhat.com>
-Cc: Richard Henderson <richard.henderson@linaro.org>
-Fixes: ae541c0eb47f ("target/i386: convert non-grouped, helper-based 2-byte opcodes")
-Signed-off-by: Andrey Polivoda <apolivodaa433@gmail.com>
-Reviewed-by: Thorsten Blum <blum@kernel.org>
-Link: https://lore.kernel.org/r/20261108105957.62338-1-apolivodaa433@gmail.com
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+[1] PCI646U2, 1999:
+https://theretroweb.com/chip/documentation/pci0646u2specr030399-64207746b2f43606886654.pdf
+
+AI-used-for: code
+Signed-off-by: Dmitry Pimenov <sun4qemu@gmail.com>
 ---
- target/i386/tcg/decode-new.c.inc | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ hw/ide/cmd646.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/target/i386/tcg/decode-new.c.inc b/target/i386/tcg/decode-new.c.inc
-index 5de49fc321f..ad0fd848fcd 100644
---- a/target/i386/tcg/decode-new.c.inc
-+++ b/target/i386/tcg/decode-new.c.inc
-@@ -1437,8 +1437,8 @@ static const X86OpEntry opcodes_0F[256] = {
-     [0xf6] = X86_OP_ENTRY3(PSADBW,   V,x, H,x, W,x,         vex4 mmx avx2_256 p_00_66),
-     [0xf7] = X86_OP_ENTRY3(MASKMOV,  None,None, V,dq, U,dq, vex4_unal avx2_256 mmx p_00_66),
+diff --git a/hw/ide/cmd646.c b/hw/ide/cmd646.c
+index fdac78b7e0..3c93c0d06e 100644
+--- a/hw/ide/cmd646.c
++++ b/hw/ide/cmd646.c
+@@ -141,6 +141,8 @@ static void bmdma_write(void *opaque, hwaddr addr,
+     case 1:
+         pci_dev->config[MRDMODE] =
+             (pci_dev->config[MRDMODE] & ~0x30) | (val & 0x30);
++        pci_dev->config[MRDMODE] &=
++            ~(val & (MRDMODE_INTR_CH0 | MRDMODE_INTR_CH1));
+         cmd646_update_dma_interrupts(pci_dev);
+         cmd646_update_irq(pci_dev);
+         break;
+@@ -267,7 +269,7 @@ static void pci_cmd646_ide_realize(PCIDevice *dev, Error **errp)
+     dev->w1cmask[CFR] = CFR_INTR_CH0;
+     dev->wmask[ARTTIM23] = 0x0;
+     dev->w1cmask[ARTTIM23] = ARTTIM23_INTR_CH1;
+-    dev->wmask[MRDMODE] = 0x0;
++    dev->wmask[MRDMODE] = MRDMODE_BLK_CH0 | MRDMODE_BLK_CH1;
+     dev->w1cmask[MRDMODE] = MRDMODE_INTR_CH0 | MRDMODE_INTR_CH1;
  
--    [0x08] = X86_OP_ENTRY0(NOP,           svm(INVD)),
--    [0x09] = X86_OP_ENTRY0(NOP,           svm(WBINVD)),
-+    [0x08] = X86_OP_ENTRY0(NOP,           chk(cpl0) svm(INVD)),
-+    [0x09] = X86_OP_ENTRY0(NOP,           chk(cpl0) svm(WBINVD)),
-     [0x0b] = X86_OP_ENTRY0(UD),           /* UD2 */
-     [0x0d] = X86_OP_ENTRY1(NOP,  M,v),    /* 3DNow! prefetch */
-     [0x0e] = X86_OP_ENTRY0(EMMS,                              cpuid(3DNOW)), /* femms */
+     memory_region_init_io(&d->data_bar[0], OBJECT(d), &pci_ide_data_le_ops,
 -- 
-2.98.0
-
+2.43.0
 
 
