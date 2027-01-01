@@ -1,121 +1,67 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DBBD606A31F
-	for <qemu-devel@archiver.kernel.org>; Fri,  1 Jan 2027 13:53:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64EB2606A31F
+	for <qemu-devel@archiver.kernel.org>; Fri,  1 Jan 2027 14:05:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gab/eCMA
+	dkim=pass (2048-bit key) header.d=rsg.ci.i.u-tokyo.ac.jp header.i=@rsg.ci.i.u-tokyo.ac.jp header.a=rsa-sha256 header.s=rs20250326 header.b=Dt2Kv07S
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjd3S-00022Q-85; Fri, 01 Jan 2027 08:52:26 -0500
+	id 1xjdFg-00057t-TG; Fri, 01 Jan 2027 09:05:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <amachhiw@linux.ibm.com>)
- id 1xjd3I-00020e-Gd; Fri, 01 Jan 2027 08:52:17 -0500
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+ (Exim 4.90_1) (envelope-from <odaki@rsg.ci.i.u-tokyo.ac.jp>)
+ id 1xjdFe-00057l-FC
+ for qemu-devel@nongnu.org; Fri, 01 Jan 2027 09:05:03 -0500
+Received: from www3579.sakura.ne.jp ([49.212.243.89])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <amachhiw@linux.ibm.com>)
- id 1xjd3G-0002sX-RM; Fri, 01 Jan 2027 08:52:16 -0500
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 701B0K9x2080714; Fri, 1 Jan 2027 13:52:11 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-type:date:from:in-reply-to:message-id:mime-version
- :references:subject:to; s=pp1; bh=z4y8aHlDjPj6Nr0qopzoJinxHauVEf
- Rr+QByImMG5TY=; b=gab/eCMAalEFH3sv+AMpw2S/NoDTSd83KLdcIdPSeiWNDf
- jlXZjGStWOEKdjO6ypwCec5mQnkr5o9Wd+u/Sww6RObvmk+JaDuqeAHaldQM2/kM
- lTkI9oieM1GjtzWU+pLF27hhJsAAKBXMFbhkSMlLcbbHzoWPh8QAXhkxu77l4eo4
- EeEBmbnTKI9CwHgl3G4QypkzE/FNXq78NQRkMMDCPd84QuRPOCSnY3rpG1o0nT16
- XlpYDWGlq+zeRSv9MpWLgZJkVOgc9VklkMsim13N85zGD/vNUoeCh8fR8jL3xfBu
- UcMMQmeiZ4ZTwgrcup23voH1rKhws2m6JNXT5GZg==
-Received: from ppma23.wdc07v.mail.ibm.com
- (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt58rd8fu-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Fri, 01 Jan 2027 13:52:11 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
- by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 701AnPHr143103; Fri, 1 Jan 2027 13:52:10 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
- by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jwqabkk24-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Fri, 01 Jan 2027 13:52:10 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com
- [10.241.53.103])
- by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 701DpC8U30540500
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Fri, 1 Jan 2027 13:51:13 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 8467E58093;
- Fri,  1 Jan 2027 13:52:08 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id F3BEF5808F;
- Fri,  1 Jan 2027 13:52:07 +0000 (GMT)
-Received: from fedora (unknown [9.5.7.39])
- by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTPS;
- Fri,  1 Jan 2027 13:52:07 +0000 (GMT)
-Date: Fri, 1 Jan 2027 19:31:38 +0530
-From: Amit Machhiwal <amachhiw@linux.ibm.com>
-To: Utkarsh Verma <uverma@linux.ibm.com>
-Cc: qemu-devel@nongnu.org, qemu-ppc@nongnu.org,
- Amit Machhiwal <amachhiw@linux.ibm.com>,
- Chinmay Rath <rathc@linux.ibm.com>, Gautam Menghani <gautam@linux.ibm.com>,
- Harsh Prateek Bora <harshpb@linux.ibm.com>,
- Nicholas Piggin <npiggin@gmail.com>, qemu-stable@nongnu.org
-Subject: Re: [PATCH v3 2/3] spapr: nested: Fix the return codes for
- H_GUEST_{GET, SET}_STATE and H_GUEST_RUN_VCPU
-Message-ID: <20270101192900.70788e01-4e-amachhiw@linux.ibm.com>
-Mail-Followup-To: Utkarsh Verma <uverma@linux.ibm.com>, 
- qemu-devel@nongnu.org, qemu-ppc@nongnu.org, Chinmay Rath <rathc@linux.ibm.com>,
- Gautam Menghani <gautam@linux.ibm.com>,
- Harsh Prateek Bora <harshpb@linux.ibm.com>, 
- Nicholas Piggin <npiggin@gmail.com>, qemu-stable@nongnu.org
-References: <20261228084548.191523-1-uverma@linux.ibm.com>
- <20261228084548.191523-3-uverma@linux.ibm.com>
+ (Exim 4.90_1) (envelope-from <odaki@rsg.ci.i.u-tokyo.ac.jp>)
+ id 1xjdFb-00089O-BS
+ for qemu-devel@nongnu.org; Fri, 01 Jan 2027 09:05:02 -0500
+Received: from [192.168.10.153] (p865013-ipoe.ipoe.ocn.ne.jp [153.242.222.12])
+ (authenticated bits=0)
+ by www3579.sakura.ne.jp (8.16.1/8.16.1) with ESMTPSA id 701E4h8Z050936
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO);
+ Fri, 1 Jan 2027 23:04:43 +0900 (JST)
+ (envelope-from odaki@rsg.ci.i.u-tokyo.ac.jp)
+DKIM-Signature: a=rsa-sha256; bh=Ty/vndia94b4E9PS3r1hu1jG82n/qzWCDK1XFU4Yc+w=; 
+ c=relaxed/relaxed; d=rsg.ci.i.u-tokyo.ac.jp;
+ h=From:Message-ID:To:Subject:Date;
+ s=rs20250326; t=1798812283; v=1;
+ b=Dt2Kv07Swvb5P3cqOlZrQ0h81yAsN550MvnQTCKdMvulRAuO96N6a0rc9/hMnv64
+ ZpL7LDr9cRkxdmuJRgKfkI9WQwMy1JX6SGUkQzJ5Sn9j6n++SlEy5cq0kGWiN7Pu
+ yziqV+oC50I5XgOiSw76rSKiol/5qxyz9fKIGPMLZqOijP4BwzCWb4HqWs8Eislk
+ nvYDBknvDnJZajCiit3QM5Bw+ET5XhB8wGGi31KJvsOaS1MH/HMZ+HA7A7FxC3QP
+ a+ssEE8dMlvc6CIqBLQvILG0uE4nDHvFgMTAhjzqdECzWvi5lga8gck/3n3PBwer
+ CW+E5gSd+URpb0wFqBqYJw==
+Message-ID: <77af1bf0-38f2-421a-a277-a0d2c975b08b@rsg.ci.i.u-tokyo.ac.jp>
+Date: Fri, 1 Jan 2027 23:04:43 +0900
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228084548.191523-3-uverma@linux.ibm.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDA1MyBTYWx0ZWRfX9XuAtImOsEtE
- IdUJ3h9Pl31O7Hs5EaHycmPvQ8iFn34vb9oDEGHansFqcnHTjcJSstj9ERFg0UMH/4/9KxFpCXy
- 74hM4KvwFHWkaBjOuxGzO3/wMTKqaPxMtUtdsOtXAFpEoKjz4nWgzYbneFC7ksvb5hA2vH5q0pu
- 4k7UbNP9F4fVZX815K5hSae2ZyKaeWoHQWjuv9CB4e07bH+joWL+JVu2gSJLfF16mKZyW5a035u
- ojQ4z1miAyRyFANL4JYaFJ9MlMgNyL+EIf7OOXRNwXjwzvXxGncjVisFTHl731a5pidQXcYnMW6
- Kt76BIcHkOEMyqCC18q8wjdsW0VZjyN3EysWmJ4ZBoanM4Qt17Y9btBwTKiWPViiOu5W3UTh/e8
- T6L9edKBxn1DRN20Xav75YVyKfLI+PlAbEmwkjR+Jj5Q7AAoPD6meBLWInPYJYoPYhrVC/VF8u/
- r0xiviN8KnLc6vFxM3Q==
-X-Authority-Analysis: v=2.4 cv=IuSL47/g c=1 sm=1 tr=0 ts=6b37af8b cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=kj9zAlcOel0A:10 a=YY_-XKmoFe4A:10 a=6gVrcd9FczAA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22
- a=69wJf7TsAAAA:8 a=VnNF1IyMAAAA:8 a=-8uuxt2DvGqisMKFPYEA:9 a=CjuIK1q_8ugA:10
- a=Fg1AiH1G6rFz08G2ETeA:22 a=NWVoK91CQySWRX1oVYDe:22
-X-Proofpoint-GUID: qSVh31AFGPS1cf2TxEP7SZPMX5ZC_2MS
-X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDA1MyBTYWx0ZWRfXxXZw2EMaDS3x
- 4xqk3MDMMyJq/uowLKJIl+60VMH6wqenfgn+UtK8UjxfaO0cOVzwS+w1STSEv74vPnX3W13X+8n
- O1S29jsWHjR9qgvyTPfd7QdzJc03LFI=
-X-Proofpoint-ORIG-GUID: Edk8S-XRWK6jfQz08xvXQhEru6pnRt84
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2027-01-01_03,2026-12-30_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 adultscore=0 lowpriorityscore=0 suspectscore=0 phishscore=0
- spamscore=0 impostorscore=0 bulkscore=0 malwarescore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701010053
-Received-SPF: pass client-ip=148.163.156.1;
- envelope-from=amachhiw@linux.ibm.com; helo=mx0a-001b2d01.pphosted.com
-X-Spam_score_int: -26
-X-Spam_score: -2.7
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 12/25] docs/interop/vhost-user-gpu: document socket
+ lifetime
+To: =?UTF-8?Q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>,
+ qemu-devel@nongnu.org
+Cc: Dmitry R <rdmitry@taktcycles.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
+ Stefano Garzarella <sgarzare@redhat.com>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ vhost-user@lists.linux.dev
+References: <20261230-issue-4848-v9-0-9f9056a52521@redhat.com>
+ <20261230-issue-4848-v9-12-9f9056a52521@redhat.com>
+Content-Language: en-US
+From: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
+In-Reply-To: <20261230-issue-4848-v9-12-9f9056a52521@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=49.212.243.89;
+ envelope-from=odaki@rsg.ci.i.u-tokyo.ac.jp; helo=www3579.sakura.ne.jp
+X-Spam_score_int: -19
+X-Spam_score: -2.0
 X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -128,37 +74,65 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Utkarsh,
-
-Thanks for addressing comments in v2.
-
-On 2026/12/28 02:15 PM, Utkarsh Verma wrote:
-> Instead of returning H_P3 for any kind of error in
-> H_GUEST_{GET,SET}_STATE and H_GUEST_RUN_VCPU hcalls, return proper error
-> code.
-
-Nit: we should have a newline here.  @Harsh, could you fix it while applying as
-we don't really need a new version for just this?
-
-> Additionally add the missing return code values: H_INVALID_ELEMENT_ID,
-> H_INVALID_ELEMENT_SIZE, H_INPUT_BUFFER_NOT_DEFINED, and
-> H_INPUT_BUFFER_TOO_SMALL (values taken from Table 180 in PAPR v10.60)
+On 2026/12/30 19:08, Marc-André Lureau wrote:
+> The protocol does not say whether VHOST_USER_GPU_SET_SOCKET may be sent
+> more than once, nor what happens to outstanding replies when the device
+> stops. QEMU sends a new socket on each device start, and a front-end
+> may also keep the socket across a restart, so the back-end has to
+> replace the socket and discard stale replies.
 > 
-> Fixes: 64c43909b297 ("spapr: nested: Introduce H_GUEST_[GET|SET]_STATE hcalls.")
-> Cc: qemu-stable@nongnu.org
-> Signed-off-by: Utkarsh Verma <uverma@linux.ibm.com>
+> Document both cases.
+> 
+> Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
+> ---
+>   docs/interop/vhost-user-gpu.rst | 17 +++++++++++++++++
+>   1 file changed, 17 insertions(+)
+> 
+> diff --git a/docs/interop/vhost-user-gpu.rst b/docs/interop/vhost-user-gpu.rst
+> index 6e65a1b78741..19836499044a 100644
+> --- a/docs/interop/vhost-user-gpu.rst
+> +++ b/docs/interop/vhost-user-gpu.rst
+> @@ -187,6 +187,23 @@ New messages and communication changes are negotiated thanks to the
+>   Communication
+>   =============
+>   
+> +Socket lifetime
+> +---------------
+> +
+> +The front-end may send ``VHOST_USER_GPU_SET_SOCKET`` more than once,
+> +for example on each device start. The back-end must then stop using the
+> +previous socket, including any reply it was waiting for.
+> +
+> +A new socket resets the protocol state: no protocol feature is
+> +enabled. The back-end must negotiate the protocol features again on
+> +the new socket.
+> +
+> +When the device is stopped, the front-end may close its end of the
+> +socket or keep it for the next start. If it keeps it, replies to
+> +requests sent before the stop may still arrive after it. The back-end
+> +must consume and discard them, so they are not taken for the replies to
+> +later requests.
 
-Rest LTGM.
+The discard rule is too broad. On a retained socket, patch 8 
+deliberately keeps an outstanding GET_PROTOCOL_FEATURES callback across 
+queue stop. Its reply completes negotiation on that same socket. Please 
+limit the requirement to replies for abandoned requests.
 
-Reviewed-by: Amit Machhiwal <amachhiw@linux.ibm.com>
+Regards,
+Akihiko Odaki
 
-Thanks,
-Amit
+> +
+>   Message types
+>   -------------
+>   
+> 
+
 
