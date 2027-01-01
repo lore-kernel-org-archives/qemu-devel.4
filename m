@@ -1,56 +1,56 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73821606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 961BA606A688
 	for <qemu-devel@archiver.kernel.org>; Fri,  1 Jan 2027 14:06:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rsg.ci.i.u-tokyo.ac.jp header.i=@rsg.ci.i.u-tokyo.ac.jp header.a=rsa-sha256 header.s=rs20250326 header.b=tDgRZTQJ
+	dkim=pass (2048-bit key) header.d=rsg.ci.i.u-tokyo.ac.jp header.i=@rsg.ci.i.u-tokyo.ac.jp header.a=rsa-sha256 header.s=rs20250326 header.b=ioc9UhYH
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjdH2-00069a-9o; Fri, 01 Jan 2027 09:06:30 -0500
+	id 1xjdGg-0005rS-7N; Fri, 01 Jan 2027 09:06:07 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <odaki@rsg.ci.i.u-tokyo.ac.jp>)
- id 1xjdGe-0005rN-DB
- for qemu-devel@nongnu.org; Fri, 01 Jan 2027 09:06:05 -0500
+ id 1xjdGI-0005Sa-P0
+ for qemu-devel@nongnu.org; Fri, 01 Jan 2027 09:05:47 -0500
 Received: from www3579.sakura.ne.jp ([49.212.243.89])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <odaki@rsg.ci.i.u-tokyo.ac.jp>)
- id 1xjdGb-0008SG-Ed
- for qemu-devel@nongnu.org; Fri, 01 Jan 2027 09:06:03 -0500
+ id 1xjdGG-0008Nt-In
+ for qemu-devel@nongnu.org; Fri, 01 Jan 2027 09:05:42 -0500
 Received: from [192.168.10.153] (p865013-ipoe.ipoe.ocn.ne.jp [153.242.222.12])
  (authenticated bits=0)
- by www3579.sakura.ne.jp (8.16.1/8.16.1) with ESMTPSA id 701E5rHU051302
+ by www3579.sakura.ne.jp (8.16.1/8.16.1) with ESMTPSA id 701E5bsZ051282
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO);
- Fri, 1 Jan 2027 23:05:53 +0900 (JST)
+ Fri, 1 Jan 2027 23:05:37 +0900 (JST)
  (envelope-from odaki@rsg.ci.i.u-tokyo.ac.jp)
-DKIM-Signature: a=rsa-sha256; bh=1xEVxOOItRMVzntWSGeBukWeB+rgPX5lqxype4I23T0=; 
+DKIM-Signature: a=rsa-sha256; bh=StvFx1qgwHPFKgCm6UUZbngJbnwq6QNw1WzsO5RuQyk=; 
  c=relaxed/relaxed; d=rsg.ci.i.u-tokyo.ac.jp;
  h=From:Message-ID:To:Subject:Date;
- s=rs20250326; t=1798812353; v=1;
- b=tDgRZTQJqxiJj8SqusKuVQObag63t6ohkkPFyNaacl8xf625EKqGhvHvhcSDVmyP
- F29ZWMXbk1xKMjuN8H5TFCwADeVGV+31mHzutmHgxGsjgroolBfW6pqOQGPqxCPg
- 1OWdc/QZN7pj2pi82FpKODH1ceq+ZqUpaUUNag7a54qmyes9eXXgfpZJBtOGLXKV
- 4yz3WFOrdYrv52BbVP8NJ9c2n0AhMP0bOVErxK2VM+PDs1WbmUgzhfB8k6rvxbHz
- /rpbOPQsrcmJixr9Akz806wXtF4eKSGeoWmTzqUhigI8cY0M87lzpltbb5Kfco8X
- B2RjrhoRjQW5PZcI/aWDSQ==
-Message-ID: <568a762f-2293-4c2e-ba39-5d42e1693f17@rsg.ci.i.u-tokyo.ac.jp>
-Date: Fri, 1 Jan 2027 23:05:53 +0900
+ s=rs20250326; t=1798812337; v=1;
+ b=ioc9UhYHNTehdm+C5e0aaQkzO+/jm6O/Rl1zq4gafs0tV9GCt+Pk3wKFawTtczp6
+ 2N2/1RdWwovZmR4LECubFO0kgg9SK/zaM8mw2vUvHs42rSwEM1cJwTST0iNTJHBD
+ mCUujwOV0cKcqBf8l7Zcq/sZgQHUups8+8JvLdYBD9OnIM5zbXSlmBDWkgCesaU2
+ gI6eNsssMwe0m5AT20h5nSxzq4f11K7spht6xY2Z95F6dSMRM3jD9q5AIke0o7Aj
+ XOZ+K9ejZO19MlYViovyrSQcrohVfS1EiLhNo1/qchVA2ODEhHdO7WOKQqSf4Sh1
+ zCMvHzdO1a2ijWhgzb5RvA==
+Message-ID: <7f65e0d6-2201-4b5e-b86b-805c98b113f6@rsg.ci.i.u-tokyo.ac.jp>
+Date: Fri, 1 Jan 2027 23:05:37 +0900
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 25/25] contrib/vhost-user-gpu: use the stride of the
- exported dmabuf
+Subject: Re: [PATCH v9 17/25] hw/display/vhost-user-gpu: handle display socket
+ EOF
 To: =?UTF-8?Q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>,
  qemu-devel@nongnu.org
 Cc: Dmitry R <rdmitry@taktcycles.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
  Stefano Garzarella <sgarzare@redhat.com>
 References: <20261230-issue-4848-v9-0-9f9056a52521@redhat.com>
- <20261230-issue-4848-v9-25-9f9056a52521@redhat.com>
+ <20261230-issue-4848-v9-17-9f9056a52521@redhat.com>
 Content-Language: en-US
 From: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
-In-Reply-To: <20261230-issue-4848-v9-25-9f9056a52521@redhat.com>
+In-Reply-To: <20261230-issue-4848-v9-17-9f9056a52521@redhat.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=49.212.243.89;
@@ -81,178 +81,85 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 2026/12/30 19:09, Marc-André Lureau wrote:
-> virgl_renderer_get_fd_for_texture2() returns the stride and offset that
-> eglExportDMABUFImageMESA() gave the exported dmabuf. Use that stride.
-> Reject a scanout with a non-zero offset, as the scanout message has no
-> field to carry it.
+> The socket chardev closes its fd on EOF, but vhost_gpu_fd is left
+> pointing to it. The next DRIVER_OK then sees a display socket and skips
+> creating a replacement.
 > 
-> This fixes dmabuf import/shared with Intel driver when the resolution
-> stride is not 256-byte aligned.
+> Watch the chardev close event to drop the fd handler and reset
+> vhost_gpu_fd, and release the closed chardev before setting up a new
+> socket.
 > 
-> Reject multi-planar textures for now. Left for later (after 11.2
-> release): add new message / field for offset and multi-planes.
-> 
-> Reviewed-by: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
+> Reported-by: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
 > Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 > ---
->   contrib/vhost-user-gpu/virgl.c | 78 +++++++++++++++++++++++++++++++++++-------
->   1 file changed, 66 insertions(+), 12 deletions(-)
+>   hw/display/vhost-user-gpu.c | 21 ++++++++++++++++++++-
+>   1 file changed, 20 insertions(+), 1 deletion(-)
 > 
-> diff --git a/contrib/vhost-user-gpu/virgl.c b/contrib/vhost-user-gpu/virgl.c
-> index b08f715bf1cb..52cd3f287799 100644
-> --- a/contrib/vhost-user-gpu/virgl.c
-> +++ b/contrib/vhost-user-gpu/virgl.c
-> @@ -19,6 +19,23 @@
+> diff --git a/hw/display/vhost-user-gpu.c b/hw/display/vhost-user-gpu.c
+> index 80a5ec61a630..b0936a54f05e 100644
+> --- a/hw/display/vhost-user-gpu.c
+> +++ b/hw/display/vhost-user-gpu.c
+> @@ -483,6 +483,19 @@ vhost_user_gpu_update_blocked(VhostUserGPU *g, bool blocked)
+>                           blocked ? NULL : vhost_user_gpu_chr_read, NULL, g);
+>   }
 >   
->   #include <epoxy/gl.h>
->   
-> +/*
-> + * VIRGL_CHECK_VERSION available since libvirglrenderer 1.0.1 and was fixed
-> + * in 1.1.0. Undefine bugged version of the macro and provide our own.
-> + */
-> +#if defined(VIRGL_CHECK_VERSION) && \
-> +    VIRGL_VERSION_MAJOR == 1 && VIRGL_VERSION_MINOR < 1
-> +#undef VIRGL_CHECK_VERSION
-> +#endif
+> +static void
+> +vhost_user_gpu_chr_event(void *opaque, QEMUChrEvent event)
+> +{
+> +    VhostUserGPU *g = opaque;
 > +
-> +#ifndef VIRGL_CHECK_VERSION
-> +#define VIRGL_CHECK_VERSION(major, minor, micro) \
-> +    (VIRGL_VERSION_MAJOR > (major) || \
-> +     (VIRGL_VERSION_MAJOR == (major) && VIRGL_VERSION_MINOR > (minor)) || \
-> +     (VIRGL_VERSION_MAJOR == (major) && VIRGL_VERSION_MINOR == (minor) && \
-> +      VIRGL_VERSION_MICRO >= (micro)))
-> +#endif
+> +    if (event != CHR_EVENT_CLOSED) {
+> +        return;
+> +    }
 > +
->   void
->   vg_virgl_update_cursor_data(VuGpu *g, uint32_t resource_id,
->                               gpointer data)
-> @@ -350,18 +367,25 @@ virgl_resource_detach_backing(VuGpu *g,
->   static int
->   virgl_get_resource_info_modifiers(uint32_t resource_id,
->                                     struct virgl_renderer_resource_info *info,
-> -                                  uint64_t *modifiers)
-> +                                  uint64_t *modifiers,
-> +                                  int *planes)
->   {
->       int ret;
->   #ifdef VIRGL_RENDERER_RESOURCE_INFO_EXT_VERSION
-> -    struct virgl_renderer_resource_info_ext info_ext;
-> +    struct virgl_renderer_resource_info_ext info_ext = { 0 };
->       ret = virgl_renderer_resource_get_info_ext(resource_id, &info_ext);
->       if (ret) {
->           return ret;
->       }
->   
->       *info = info_ext.base;
-> -    *modifiers = info_ext.modifiers;
-> +    if (info_ext.has_dmabuf_export) {
-> +        *modifiers = info_ext.modifiers;
-> +        *planes = info_ext.planes;
-> +    } else {
-> +        *modifiers = 0;
+> +    vhost_user_gpu_update_blocked(g, true);
+> +    g->vhost_gpu_fd = -1;
 
-This equals to DRM_FORMAT_MOD_LINEAR. DRM_FORMAT_MOD_INVALID would be 
-more appropriate.
+EOF can send an old DMABUF_UPDATE acknowledgement on the replacement 
+socket. CHR_EVENT_CLOSED clears vhost_gpu_fd but leaves backend_blocked 
+set. If another DRIVER_OK installs a socket before the old GL flush 
+completes, vhost_user_gpu_gl_flushed() writes the acknowledgement to the 
+new peer. It can arrive ahead of the expected GET_PROTOCOL_FEATURES 
+reply and cause the backend to close the replacement. Please clear 
+backend_blocked on EOF, as patch 15 already does on stop.
 
 Regards,
 Akihiko Odaki
 
-> +        *planes = 1;
-> +    }
->   #else
->       ret = virgl_renderer_resource_get_info(resource_id, info);
->       if (ret) {
-> @@ -373,6 +397,7 @@ virgl_get_resource_info_modifiers(uint32_t resource_id,
->        * getting the modifiers was not possible.
->        */
->       *modifiers = 0;
-> +    *planes = 1;
->   #endif
->   
->       return 0;
-> @@ -399,8 +424,9 @@ virgl_cmd_set_scanout(VuGpu *g,
->   
->       if (ss.resource_id) {
->           uint64_t modifiers = 0;
-> +        int planes = 1;
->           ret = virgl_get_resource_info_modifiers(ss.resource_id, &info,
-> -                                                &modifiers);
-> +                                                &modifiers, &planes);
->           if (ret) {
->               g_critical("%s: illegal resource specified %d\n",
->                          __func__, ss.resource_id);
-> @@ -408,6 +434,12 @@ virgl_cmd_set_scanout(VuGpu *g,
->               return;
->           }
->   
-> +        if (planes > 1) {
-> +            g_critical("%s: multi-planar resource %d is not supported\n",
-> +                       __func__, ss.resource_id);
-> +            cmd->error = VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER;
-> +            return;
-> +        }
->           if (!virtio_gpu_scanout_bounds_valid(ss.r.x, ss.r.y,
->                                                ss.r.width, ss.r.height,
->                                                info.width, info.height)) {
-> @@ -419,20 +451,42 @@ virgl_cmd_set_scanout(VuGpu *g,
->               cmd->error = VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER;
->               return;
->           }
-> -        if (info.stride <= 0) {
+> +}
 > +
-> +        int fd = -1;
-> +        int stride = info.stride;
-> +        int offset = 0;
-> +        bool exported = false;
-> +
-> +#if VIRGL_CHECK_VERSION(0, 7, 0)
-> +        exported = virgl_renderer_get_fd_for_texture2(info.tex_id, &fd,
-> +                                                      &stride, &offset) == 0;
-> +#endif
-> +        if (!exported) {
-> +            stride = info.stride;
-> +            offset = 0;
-> +            if (virgl_renderer_get_fd_for_texture(info.tex_id, &fd) < 0) {
-> +                g_critical("%s: failed to get fd for texture\n", __func__);
-> +                cmd->error = VIRTIO_GPU_RESP_ERR_INVALID_RESOURCE_ID;
-> +                return;
-> +            }
-> +        }
-> +        assert(fd >= 0);
-> +
-> +        if (stride <= 0) {
->               g_critical("%s: illegal stride %d for resource %d\n",
-> -                       __func__, info.stride, ss.resource_id);
-> +                       __func__, stride, ss.resource_id);
-> +            close(fd);
->               cmd->error = VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER;
->               return;
->           }
+>   static void
+>   vhost_user_gpu_gl_flushed(VirtIOGPUBase *b)
+>   {
+> @@ -502,6 +515,9 @@ vhost_user_gpu_do_set_socket(VhostUserGPU *g, Error **errp)
+>       Chardev *chr;
+>       int sv[2];
 >   
-> -        int fd = -1;
-> -        if (virgl_renderer_get_fd_for_texture(info.tex_id, &fd) < 0) {
-> -            g_critical("%s: failed to get fd for texture\n", __func__);
-> -            cmd->error = VIRTIO_GPU_RESP_ERR_INVALID_RESOURCE_ID;
-> +        if (offset) {
-> +            /* the scanout message has no field to carry the buffer offset */
-> +            g_critical("%s: unsupported dmabuf offset %d\n", __func__, offset);
-> +            close(fd);
-> +            cmd->error = VIRTIO_GPU_RESP_ERR_UNSPEC;
->               return;
->           }
-> -        assert(fd >= 0);
->           VhostUserGpuMsg msg = {
->               .payload.dmabuf_scanout.scanout_id = ss.scanout_id,
->               .payload.dmabuf_scanout.x =  ss.r.x,
-> @@ -441,7 +495,7 @@ virgl_cmd_set_scanout(VuGpu *g,
->               .payload.dmabuf_scanout.height = ss.r.height,
->               .payload.dmabuf_scanout.fd_width = info.width,
->               .payload.dmabuf_scanout.fd_height = info.height,
-> -            .payload.dmabuf_scanout.fd_stride = info.stride,
-> +            .payload.dmabuf_scanout.fd_stride = stride,
->               .payload.dmabuf_scanout.fd_flags = info.flags,
->               .payload.dmabuf_scanout.fd_drm_fourcc = info.drm_fourcc
->           };
+> +    /* the frontend may have closed the previous socket */
+> +    qemu_chr_fe_deinit(&g->vhost_chr, true);
+> +
+>       if (qemu_socketpair(PF_UNIX, SOCK_STREAM, 0, sv) == -1) {
+>           error_setg_errno(errp, errno, "socketpair() failed");
+>           return false;
+> @@ -515,6 +531,8 @@ vhost_user_gpu_do_set_socket(VhostUserGPU *g, Error **errp)
+>       if (!qemu_chr_fe_init(&g->vhost_chr, chr, errp)) {
+>           goto err;
+>       }
+> +    qemu_chr_fe_set_handlers(&g->vhost_chr, NULL, NULL,
+> +                             vhost_user_gpu_chr_event, NULL, g, NULL, true);
+>       if (vhost_user_gpu_set_socket(&g->vhost->dev, sv[1]) < 0) {
+>           error_setg(errp, "Failed to set vhost-user-gpu socket");
+>           qemu_chr_fe_deinit(&g->vhost_chr, false);
+> @@ -600,7 +618,8 @@ vhost_user_gpu_set_status(VirtIODevice *vdev, uint8_t val)
+>           int ret;
+>   
+>           /* unblock any wait and stop processing */
+> -        if (g->vhost_gpu_fd != -1) {
+> +        if (g->vhost_gpu_fd != -1 ||
+> +            qemu_chr_fe_backend_connected(&g->vhost_chr)) {
+>               vhost_user_gpu_update_blocked(g, true);
+>               qemu_chr_fe_deinit(&g->vhost_chr, true);
+>               g->vhost_gpu_fd = -1;
 > 
 
 
