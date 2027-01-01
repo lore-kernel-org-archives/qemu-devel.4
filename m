@@ -1,69 +1,70 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4F30606A31F
-	for <qemu-devel@archiver.kernel.org>; Fri,  1 Jan 2027 19:05:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17586606A31F
+	for <qemu-devel@archiver.kernel.org>; Fri,  1 Jan 2027 19:05:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=SOqz+Emr
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=jAChnjjJ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjhve-0001Ma-5x; Fri, 01 Jan 2027 14:04:42 -0500
+	id 1xjhwC-0001mq-4F; Fri, 01 Jan 2027 14:05:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <harshpb@linux.ibm.com>)
- id 1xjhvT-00012H-23; Fri, 01 Jan 2027 14:04:35 -0500
+ id 1xjhvc-0001Ga-JR; Fri, 01 Jan 2027 14:04:40 -0500
 Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <harshpb@linux.ibm.com>)
- id 1xjhvQ-0001A3-Fa; Fri, 01 Jan 2027 14:04:30 -0500
+ id 1xjhva-0002eW-P6; Fri, 01 Jan 2027 14:04:40 -0500
 Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
  by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 701J0VC7537140; Fri, 1 Jan 2027 19:04:26 GMT
+ 701J0Mu8537061; Fri, 1 Jan 2027 19:04:37 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
  :content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=pp1; bh=z4xK8P4Ssui6+CcI6
- RpkZkAv7I3a/WGnE/lYouux4LE=; b=SOqz+EmrJtkhFmkHLRgzb4aXWJK8bs6WG
- IQdIP0NQt9SpqNy6QSDISGtfCB7p9tBYJ9p+eBBbv9CaE0TfgevnRiSBv4jNewWw
- GiWpzOtgFoGrFGkqi+I4cZPqG+DqensVxvJoq/NMlPJpv+dX/O8RBTFA9xsrk/aF
- gsAqfcZyk0EflmGgzgAIu53nj0ZRNhtjlY2C4Was0qlyVYNtSYvaNGDVn52x76jV
- Z5yEtbfM4E0F7VQj20FTqeEMGzrUYV50bus3JeCo0FB2KUfBVCxh90liF8gHeXjx
- ragFLuzw6LO3eKtzOvlFZLijwsf8eXR2CkwB/tqqjXvkYdDTODMPg==
-Received: from ppma13.dal12v.mail.ibm.com
- (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt53461j1-1
+ :mime-version:references:subject:to; s=pp1; bh=vp2ErwUbjdK+8qmZZ
+ X2EcFsms5YidOIN9MezNOmAZT4=; b=jAChnjjJzZBR54tK7drUFzpCOiT+C/uz9
+ R9tTr9gxnzKpikiurpG/YHF9cLCLp8TWGaQEXJXlfl+9erU2mRmc34pccIYtATUg
+ JgB5jSiFejMkYvKqblbpXzV+B10fHXIr4xN4+yJfcFbAsrWmGlrCY1L0zgTF6tiM
+ Y5KZtUjczFgwc2rtfj1nSPuFn4jyQtgdOz3AMPuM7CKBHc4bAau/u/0cB4l7iE4L
+ Q9OhWTGjNqn8t6Jf/PXhRpMbFZtzBm64Z89gJt/elWxQ6WuOYww9H417C654+gqL
+ Z1VT3rQM47B9ZKWajCwPrWPZAN4OLmj1Dbwue8TUjERtAZxcytFzw==
+Received: from ppma12.dal12v.mail.ibm.com
+ (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt53461j8-1
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Fri, 01 Jan 2027 19:04:26 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
- by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 701InRtL2625833; Fri, 1 Jan 2027 19:04:25 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
- by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jvpqut234-1
+ Fri, 01 Jan 2027 19:04:36 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+ by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 701Incxb3569097; Fri, 1 Jan 2027 19:04:36 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+ by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jx7cjspjb-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Fri, 01 Jan 2027 19:04:25 +0000 (GMT)
+ Fri, 01 Jan 2027 19:04:36 +0000 (GMT)
 Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com
  [10.241.53.102])
- by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 701J4OKj22217382
+ by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 701J4Y2t38732174
  (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Fri, 1 Jan 2027 19:04:25 GMT
+ Fri, 1 Jan 2027 19:04:35 GMT
 Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id E0B8B5805A;
- Fri,  1 Jan 2027 19:04:24 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id CD1CD5803F;
+ Fri,  1 Jan 2027 19:04:34 +0000 (GMT)
 Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 12CBD5803F;
- Fri,  1 Jan 2027 19:04:22 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 37CBE5805A;
+ Fri,  1 Jan 2027 19:04:31 +0000 (GMT)
 Received: from Mac.com (unknown [9.43.59.224])
  by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
- Fri,  1 Jan 2027 19:04:21 +0000 (GMT)
+ Fri,  1 Jan 2027 19:04:30 +0000 (GMT)
 From: Harsh Prateek Bora <harshpb@linux.ibm.com>
 To: qemu-devel@nongnu.org
-Cc: Utkarsh Verma <uverma@linux.ibm.com>, qemu-stable@nongnu.org,
- Amit Machhiwal <amachhiw@linux.ibm.com>
-Subject: [PULL 11/18] spapr: nested: Check guest state buffer len in
- H_GUEST_{GET, SET}_STATE
-Date: Sat,  2 Jan 2027 00:33:33 +0530
-Message-ID: <20270101190322.26493-31-harshpb@linux.ibm.com>
+Cc: Amit Machhiwal <amachhiw@linux.ibm.com>, qemu-stable@nongnu.org,
+ Gautam Menghani <gautam@linux.ibm.com>,
+ Utkarsh Verma <uverma@linux.ibm.com>
+Subject: [PULL 13/18] spapr: nested: Reject zero length buffer in H_GUEST_{GET,
+ SET}_STATE
+Date: Sat,  2 Jan 2027 00:33:35 +0530
+Message-ID: <20270101190322.26493-33-harshpb@linux.ibm.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20270101190322.26493-20-harshpb@linux.ibm.com>
 References: <20270101190322.26493-20-harshpb@linux.ibm.com>
@@ -71,25 +72,25 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDA3NSBTYWx0ZWRfXyFZCaMwZD8Xk
- cPCulPmKLIgfkmrwsmund97FA6BlqR8wtOD/flwgEsemJT8j3MS70Djzax7blbo/33cXkNAdHIZ
- puyH83+RzGQ86jW76tUdMXXjMe6eyP9xXPeIZNQ2FpInjv5xgGPmD9kxuhm5n/ypE4KZQkVPtIa
- qZCuVCixGxAEJe77rEnEf0OfBwSqKdZmWceviPNvhn/ZG7mZa7wvKyH/Mb34pKcMoJxM0a4F4zh
- uRUXrhr+aWBKzmdvjqyQlOTUcK6tuHhAFalvezLazNFEUw6fArKWOC4W3+hprFH9Re9kUgue+UQ
- PCmPl807e6dBBFkP9ZNvxr3Tdub+6gsnfVed3LJ0hQDxv/D6cvs0S5Mn+zQIloAh8lKHjYEQ3Tj
- HtJlUzPZ6Fj+L3+TiP1HRm/TQRDE92yG6TQk24CT+BCHL9UkOIVadveDitDBzzxTb+ATWS1/30C
- QF6BGPGhXDvCKubGV3A==
-X-Authority-Analysis: v=2.4 cv=cLF1IVeN c=1 sm=1 tr=0 ts=6b37f8ba cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDA3NSBTYWx0ZWRfX2ISDOhDeUq24
+ BX3emtg/SYwQKEaBb+N7bxN5aWUmJ6BFwGpgymox4+28v7fyGypFBwpguOrJwOWvqNx6xZsBCT2
+ ERTEkx8vCkfdXxabWae5Oo056lw4c0WzoazB4vpexSwNDkCDefbsDce8xtiGCWtU7FfnN/fTwEM
+ PG8Ije0O8UoLMat+8RYmpKY9e0VonwCOyV9AWpSE3UNNTSngqceJglx904VWblc8Eet5mKU0gtP
+ IzXWLmwrj0CvIHuhqqBvUEK6RQMIN//TC58hA/6SDb16Uq5CLMG7SabtC4jriBssWv66y+wBli/
+ psraxq/SC3yzTUf7l+yqznmYLIUNX/ZiD3M8dQmNdSLiQMpD9v4XcKPZtcq6QE60kN2JVBj1Lm8
+ WAKM1sVY7jhvZQyOqPeauDTjWSmoDx2yslYyMjwyWhtIVM70HH4bh382UYZJzk71zVTduFlF/2n
+ cQZz477nUQeiUNwBleg==
+X-Authority-Analysis: v=2.4 cv=cLF1IVeN c=1 sm=1 tr=0 ts=6b37f8c4 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
  a=YY_-XKmoFe4A:10 a=f7IdgyKtn90A:10 a=6gVrcd9FczAA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22
- a=p0WdMEafAAAA:8 a=VnNF1IyMAAAA:8 a=69wJf7TsAAAA:8 a=lUXx86yJ8zXestf8w9oA:9
+ a=VnNF1IyMAAAA:8 a=69wJf7TsAAAA:8 a=WzvyLhdi9GayP7v4DUUA:9
  a=Fg1AiH1G6rFz08G2ETeA:22 a=NWVoK91CQySWRX1oVYDe:22
-X-Proofpoint-GUID: InyO2ZS1D5CNvpRiOn7tQfNd4z6y7rJ4
-X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDA3NSBTYWx0ZWRfX8TjPqaUaa3n1
- k+3VF+YCM2ovvfH9D/WxqmO+v6AZvKxOpV/4AE1vTe5f1o/KDSMxS6An7fqRGKPClr/in0WS5bo
- OOqs4SCkKYxj614EONsP0iRjCbFQM98=
-X-Proofpoint-ORIG-GUID: InyO2ZS1D5CNvpRiOn7tQfNd4z6y7rJ4
+X-Proofpoint-GUID: 3n1aK1O5CClz7QBc_8MwjtPrw7pMffia
+X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDA3NSBTYWx0ZWRfX6vfv4FVCS0qw
+ Bvfo4yzo5LkThyNn/oVEjhcqx05zpSry0Ftu3ZT428qAQT7Z4zVHl3dgAYjg4gIu5mX00+leNOs
+ UGOb8CKesinGEsRqjynD5zsQU7dRZhI=
+X-Proofpoint-ORIG-GUID: 3n1aK1O5CClz7QBc_8MwjtPrw7pMffia
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2027-01-01_05,2026-12-30_02,2025-10-01_01
@@ -118,97 +119,64 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Utkarsh Verma <uverma@linux.ibm.com>
+From: Amit Machhiwal <amachhiw@linux.ibm.com>
 
-Add validations to check for guest state buffer length before accessing
-the element header (id, size) and value fields to avoid out of bound
-memory reads.
+PAPR requires H_GUEST_GET_STATE and H_GUEST_SET_STATE to return H_P5
+when dataBufferSizeInBytes is 0.  QEMU does not check for it, and
+address_space_map() returns NULL for a zero length.
+map_and_getset_state() then jumps to out1 and calls
+address_space_unmap() on the NULL pointer, so an L1 guest that passes
+buflen = 0 crashes QEMU:
 
-Replace the below assertions to avoid the abrupt qemu exit when the
-guest passes buflen < 4 or buflen > 1 MiB (guest triggerable).
-- assert(len >= 4) with a condition returning false
-- assert(buflen <= GSB_MAX_BUF_SIZE) with a condition returning H_P5
-  (parameter 5 buflen is invalid)
+  Program received signal SIGSEGV, Segmentation fault.
+  #0 address_space_unmap (buffer=0x0, len=0, ...) at system/physmem.c:3847
+  #1 map_and_getset_state (...) at hw/ppc/spapr_nested.c:1536
+  #2 h_guest_getset_state (...) at hw/ppc/spapr_nested.c:1592
 
-Add a similar validation in the log_element() function.
+Return H_P5 for a zero length together with the existing upper bound
+check.  Also return directly when address_space_map() fails for any
+other reason, as there is nothing to unmap.
 
 Fixes: 64c43909b297 ("spapr: nested: Introduce H_GUEST_[GET|SET]_STATE hcalls.")
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4741
 Cc: qemu-stable@nongnu.org
-Reviewed-by: Amit Machhiwal <amachhiw@linux.ibm.com>
+Reviewed-by: Gautam Menghani <gautam@linux.ibm.com>
+Signed-off-by: Amit Machhiwal <amachhiw@linux.ibm.com>
 Signed-off-by: Utkarsh Verma <uverma@linux.ibm.com>
-Message-ID: <20261228084548.191523-2-uverma@linux.ibm.com>
+Message-ID: <20261228084548.191523-4-uverma@linux.ibm.com>
 Signed-off-by: Harsh Prateek Bora <harshpb@linux.ibm.com>
 ---
- hw/ppc/spapr_nested.c | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+ hw/ppc/spapr_nested.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/hw/ppc/spapr_nested.c b/hw/ppc/spapr_nested.c
-index 60688d703d..feecb7d477 100644
+index 3f25021ee1..9feb18ab5b 100644
 --- a/hw/ppc/spapr_nested.c
 +++ b/hw/ppc/spapr_nested.c
-@@ -1104,7 +1104,11 @@ static void log_element(struct guest_state_element *element,
-     qemu_log_mask(LOG_GUEST_ERROR, "h_guest_%s_state id:0x%04x size:0x%04x",
-                   gsr->flags & GUEST_STATE_REQUEST_SET ? "set" : "get",
-                   be16_to_cpu(element->id), be16_to_cpu(element->size));
--    qemu_log_mask(LOG_GUEST_ERROR, "buf:0x%016"PRIx64" ...\n",
-+    if (be16_to_cpu(element->size) < 8) {
-+        qemu_log_mask(LOG_GUEST_ERROR, "\n");
-+        return;
-+    }
-+    qemu_log_mask(LOG_GUEST_ERROR, " buf:0x%016"PRIx64" ...\n",
-                   be64_to_cpu(*(uint64_t *)element->value));
- }
- 
-@@ -1117,7 +1121,9 @@ static bool guest_state_request_check(struct guest_state_request *gsr)
-     uint16_t id, size;
- 
-     /* gsb->num_elements = 0 == 32 bits long */
--    assert(len >= 4);
-+    if (len < (int64_t)sizeof(gsb->num_elements)) {
-+        return false;
-+    }
- 
-     num_elements = be32_to_cpu(gsb->num_elements);
-     element = gsb->elements;
-@@ -1126,6 +1132,9 @@ static bool guest_state_request_check(struct guest_state_request *gsr)
-     /* Walk the buffer to validate the length */
-     while (num_elements) {
- 
-+        if (len < (int64_t)offsetof(struct guest_state_element, value)) {
-+            return false;
-+        }
-         id = be16_to_cpu(element->id);
-         size = be16_to_cpu(element->size);
- 
-@@ -1133,7 +1142,8 @@ static bool guest_state_request_check(struct guest_state_request *gsr)
-             log_element(element, gsr);
+@@ -1538,7 +1538,7 @@ static target_ulong map_and_getset_state(PowerPCCPU *cpu,
+         } else {
+             rc = H_P4;
          }
-         /* buffer size too small */
--        if (len < 0) {
-+        if (len < (int64_t)(offsetof(struct guest_state_element, value) +
-+                            size)) {
-             return false;
-         }
+-        goto out1;
++        return rc;
+     }
  
-@@ -1546,7 +1556,9 @@ static target_ulong h_guest_getset_state(PowerPCCPU *cpu,
+     if (len != gsr->len) {
+@@ -1567,7 +1567,7 @@ static target_ulong h_guest_getset_state(PowerPCCPU *cpu,
      SpaprMachineStateNestedGuest *guest = NULL;
  
      gsr.buf = buf;
--    assert(buflen <= GSB_MAX_BUF_SIZE);
-+    if (buflen > GSB_MAX_BUF_SIZE) {
-+        return H_P5;
-+    }
+-    if (buflen > GSB_MAX_BUF_SIZE) {
++    if (buflen == 0 || buflen > GSB_MAX_BUF_SIZE) {
+         return H_P5;
+     }
      gsr.len = buflen;
-     gsr.flags = 0;
- 
 -- 
 2.52.0
 
