@@ -1,52 +1,52 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F219B606A31F
-	for <qemu-devel@archiver.kernel.org>; Fri,  1 Jan 2027 22:22:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A97CE606A31F
+	for <qemu-devel@archiver.kernel.org>; Fri,  1 Jan 2027 22:28:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (4096-bit key, unprotected) header.d=ilande.co.uk header.i=@ilande.co.uk header.a=rsa-sha256 header.s=20220518 header.b=Dt7iJgGm
+	dkim=fail reason="signature verification failed" (4096-bit key, unprotected) header.d=ilande.co.uk header.i=@ilande.co.uk header.a=rsa-sha256 header.s=20220518 header.b=qax/ZRtx
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjl0p-0004yZ-3r; Fri, 01 Jan 2027 17:22:15 -0500
+	id 1xjl6U-0006qm-Dn; Fri, 01 Jan 2027 17:28:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mark.cave-ayland@ilande.co.uk>)
- id 1xjl0o-0004yL-9s
- for qemu-devel@nongnu.org; Fri, 01 Jan 2027 17:22:14 -0500
+ id 1xjl6P-0006nm-HL
+ for qemu-devel@nongnu.org; Fri, 01 Jan 2027 17:28:01 -0500
 Received: from mail.ilande.co.uk ([2001:41c9:1:41f::167])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <mark.cave-ayland@ilande.co.uk>)
- id 1xjl0m-0003zM-Fq
- for qemu-devel@nongnu.org; Fri, 01 Jan 2027 17:22:14 -0500
+ id 1xjl6L-0003ly-NV
+ for qemu-devel@nongnu.org; Fri, 01 Jan 2027 17:28:00 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=ilande.co.uk; s=20220518; h=Subject:Content-Transfer-Encoding:Content-Type:
  In-Reply-To:From:References:Cc:To:MIME-Version:Date:Message-ID:Sender:
  Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
  :Resent-To:Resent-Cc:Resent-Message-ID;
- bh=PLr0KoexJcPYwt6pN2FA9NTY5eTD0KQ6r6Yu0wlmNPE=; b=Dt7iJgGmitohGAygGU61BlJ0zq
- 8XDgeljOsk3k4vp+y3+sfhu6b9C3tB9LSkcwplR98/a3Sg7WTmAuoW8sMqSvxrIMxFWtSCE1J7Xy3
- M9I066wsK6WlpeRW/+nJc+nSabY+Xawk3G9seY5YMrsdLz8zu0cVTT0otQ5dd+HD+H/UkZ+vdp9Nj
- 4FmVNRPbi5bYWsILYMqBZqq8PxJVZzx009YBGey0qeDL4D6mrBiHTJAEwW4toNis6SusTrdHfixT3
- 3LG8e7gxobNLNp73/u9VxEqQOqb80ZQ4oePUPjhDyymQoCOZLoWq3wm0h+Oqg13j0iAK9sl1RWlQP
- uWbiZIHlP0ReDjUbsj0PIh7wHn3oQgEKD13OWpOYAum/7mNCZJQDqEB1yE30yZ3as1j8t0xPK2cwg
- Lg5w/NmD68P9DFUE3q8DApauyzVx1l6nCdRwmJWdwLFeQJmlm9a9JIZtscBhTUy8dmyr2clvexxcU
- 7ZwA/ssifsITi+IU985svEXlaycb3oQ+hru6u2IZhpSxEWqPqUvGsKam+nPIqUs1520ipN911mx2x
- 2F5hvTjoBpr8/HHK9os9VbgShUQXnXPv01tC2xzQaMSfM9Y9zkbhIaqTjxhPcJz2FxNAZMI6A887E
- HTUcG2bxZCTGYcs1a3xAeE7U5k2HythDvXwciY+7g=;
+ bh=CcygPRFAMw/ExxFalxKNjrLRXQoL7D9eqdeJSiXgezQ=; b=qax/ZRtxsde4mcIV/YVh1u1qZL
+ IPm/3N2I51OpBJx4jHP1qYm2KsLGt9Td1HdllZIWiHwNrwCPWiHmNrl5YcMf9HqAspdUmnA2vypNe
+ xU5vJnhXsRIRKhbMAq1JAXKnX1xevPQAsGDJVXt5ntXPA8NkevAX9LKXElzUDOu+71gk3oN+1Ta9R
+ 42YTnabCqlZorI/yHwRUE5bIXLBlbIf+6NLckxywsKlhzqJdEgvxxADLleq/b8qxjYF5qr2wtdEvU
+ 0ibusTI6+dADB0HbQYzOSaPPUEuGI8ZRaW54jr7W4Vf4h01yz5gI8lcCXbwsFneraczNinbGVqXEQ
+ WUKsi/U5zEY1lbl0W2wqO7zPCw/eymsXyFGRkxlTGN1olflu6QPaimW9hnu7ez9hbv6lo5AjTPUTE
+ 1c6ZK6L319FwV4UFQvOxfMPVEhLtbnKthao3W2zvI1jEv05dPaiVwuLGDphiRFa35AJXFSXGQwWF3
+ E997Zz4UqCPZ2xi28YV2X8N8AWRgo2I4c3D20beDeehKQTexWP+l2Veh/KtA/7/pkid6QHEwpCxtV
+ gR0h+iR7pUVMCXR2SDh+bQ0NVGSpvWQca1t36GbYQdz3iB72krk0294MWNcBLg9BD2MMwE7KJZMVw
+ m4ctrcrWL5o0E523c9RB+UFU8mWBG8qvjUS4gJBJI=;
 Received: from [217.155.175.48] (helo=[192.168.50.160])
  by mail.ilande.co.uk with esmtpsa (TLS1.3) tls
  TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 (Exim 4.94.2)
  (envelope-from <mark.cave-ayland@ilande.co.uk>)
- id 1xjkzg-00Fgsc-Ok; Fri, 01 Jan 2027 22:21:05 +0000
-Message-ID: <dee9378f-6dcc-415f-a3b7-1f3a1af8f75b@ilande.co.uk>
-Date: Fri, 1 Jan 2027 22:22:09 +0000
+ id 1xjl5E-00FgvE-5n; Fri, 01 Jan 2027 22:26:48 +0000
+Message-ID: <52f78c64-399b-41a3-a2b6-0c50c5209432@ilande.co.uk>
+Date: Fri, 1 Jan 2027 22:27:52 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 To: Dmitry Pimenov <sun4qemu@gmail.com>, qemu-devel@nongnu.org
-Cc: pierrick.bouvier@oss.qualcomm.com, atar4qemu@gmail.com
-References: <20261114162002.1995864-3-sun4qemu@gmail.com>
+Cc: atar4qemu@gmail.com
+References: <20261218151234.515633-1-sun4qemu@gmail.com>
 Content-Language: en-US
 From: Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>
 Autocrypt: addr=mark.cave-ayland@ilande.co.uk; keydata=
@@ -73,12 +73,13 @@ Autocrypt: addr=mark.cave-ayland@ilande.co.uk; keydata=
  Ir6VauZs5Gp25XLrL6bh/SL8aK0BX6y79m5nhfKI1/6qtzHAjtMAjqy8ChPvOqVVVqmGUzFg
  KPsrrIoklWcYHXPyMLj9afispPVR8e0tMKvxzFBWzrWX1mzljbBlnV2n8BIwVXWNbgwpHSsj
  imgcU9TTGC5qd9g=
-In-Reply-To: <20261114162002.1995864-3-sun4qemu@gmail.com>
+In-Reply-To: <20261218151234.515633-1-sun4qemu@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-SA-Exim-Connect-IP: 217.155.175.48
 X-SA-Exim-Mail-From: mark.cave-ayland@ilande.co.uk
-Subject: Re: [PATCH] docs/system/target-sparc64: mention sun4v-qemu-kit
+Subject: Re: [PATCH v3] target/sparc: implement TTE page-size for 32M/256M
+ pages
 X-SA-Exim-Version: 4.2.1 (built Sat, 13 Feb 2021 17:57:42 +0000)
 X-SA-Exim-Scanned: Yes (on mail.ilande.co.uk)
 Received-SPF: pass client-ip=2001:41c9:1:41f::167;
@@ -100,45 +101,114 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 14/11/2026 16:20, Dmitry Pimenov wrote:
+On 18/12/2026 15:12, Dmitry Pimenov wrote:
 
-> This patch adds the reference to sun4v-qemu-kit; it builds the set
-> of firmware (hypervisor, OpenBoot and binary set of machine descriptions)
-> for the Niagara machine based on the OpenSPARC source code archive
-> with some changes and build tests. The kit can be used instead of
-> S10image/ firmware.
+> USIV+ and T1 CPUs add 3-bit page size field, Size<2> (bit 48), in addition
+> to Size<1:0> (bits 62:61) in the TTE per USIV+ and UltraSPARC T1 supplement
+> manuals. This enables 32MB and 256MB page sizes on sun4v/Niagara QEMU
+> guests.
 > 
+> On USIII and earlier UltraSPARC CPUs, bit 48 in the TTE is reserved per
+> supplement and user manuals, so they are not affected.
+> 
+> This patch adds Size<2> support. It helps Solaris 10 and Illumos/OpenSolaris
+> derivatives reach 256M TTE_PGSIZE on sun4v/Niagara with more than 1024M of
+> RAM. Linux uses 256M TTE_PGSIZE on any guest with >=256M RAM.
+> 
+> AI-used-for: code
 > Signed-off-by: Dmitry Pimenov <sun4qemu@gmail.com>
+> Reviewed-by: Artyom Tarasenko <atar4qemu@gmail.com>
 > ---
+> Retested on fed0d8d56.
+> This is the v3 version of the patch, code was reviewed by Artyom and remains
+> unchanged from v2 per Mark's request:
+> https://lore.kernel.org/qemu-devel/e4ffe1fa-a3f2-4182-af22-15f4421f48da@ilande.co.uk/
+> "AI-used-for" trailer updated and synced to the current policies.
 > 
-> Artyom, Mark, please look at this project.
+>   target/sparc/cpu.h         |  4 +++-
+>   target/sparc/ldst_helper.c |  9 +++++++--
+>   target/sparc/mmu_helper.c  | 12 ++++++++++++
+>   3 files changed, 22 insertions(+), 3 deletions(-)
 > 
->   docs/system/target-sparc64.rst | 4 ++++
->   1 file changed, 4 insertions(+)
-> 
-> diff --git a/docs/system/target-sparc64.rst b/docs/system/target-sparc64.rst
-> index 97e334b930..24d5883cf5 100644
-> --- a/docs/system/target-sparc64.rst
-> +++ b/docs/system/target-sparc64.rst
-> @@ -20,6 +20,10 @@ and is able to boot the disk.s10hw2 Solaris image.
->                          -nographic -m 256 \
->                          -drive if=pflash,readonly=on,file=/S10image/disk.s10hw2
+> diff --git a/target/sparc/cpu.h b/target/sparc/cpu.h
+> index 3c1ba223eb..25381f0829 100644
+> --- a/target/sparc/cpu.h
+> +++ b/target/sparc/cpu.h
+> @@ -307,7 +307,9 @@ enum {
+>   #define TTE_SET_USED(tte)   ((tte) |= TTE_USED_BIT)
+>   #define TTE_SET_UNUSED(tte) ((tte) &= ~TTE_USED_BIT)
 >   
-> +Alternatively, sun4v-qemu-kit https://github.com/unix0cc/sun4v-qemu-kit contains
-> +a set of components (hypervisor, OpenBoot and machine descriptions) for building
-> +the Niagara firmware based on the OpenSPARC code.
-> +
->   QEMU emulates the following peripherals:
+> -#define TTE_PGSIZE(tte)     (((tte) >> 61) & 3ULL)
+> +#define TTE_PGSIZE_HI_BIT   (1ULL << 48)
+> +#define TTE_PGSIZE(tte)     ((((tte) >> 61) & 3ULL) | \
+> +                             (((tte) & TTE_PGSIZE_HI_BIT) >> 46))
+>   #define TTE_PGSIZE_UA2005(tte)     ((tte) & 7ULL)
+>   #define TTE_PA(tte)         ((tte) & 0x1ffffffe000ULL)
 >   
->   -  UltraSparc IIi APB PCI Bridge
+> diff --git a/target/sparc/ldst_helper.c b/target/sparc/ldst_helper.c
+> index 74d9cc1c96..7af11b2ae4 100644
+> --- a/target/sparc/ldst_helper.c
+> +++ b/target/sparc/ldst_helper.c
+> @@ -186,7 +186,7 @@ static void demap_tlb(SparcTLBEntry *tlb, target_ulong demap_addr,
+>                   /* demap page
+>                      will remove any entry matching VA */
+>                   mask = 0xffffffffffffe000ULL;
+> -                mask <<= 3 * ((tlb[i].tte >> 61) & 3);
+> +                mask <<= 3 * TTE_PGSIZE(tlb[i].tte);
+>   
+>                   if (!compare_masked(demap_addr, tlb[i].tag, mask)) {
+>                       continue;
+> @@ -217,7 +217,12 @@ static uint64_t sun4v_tte_to_sun4u(CPUSPARCState *env, uint64_t tag,
+>           return sun4v_tte;
+>       }
+>       sun4u_tte = TTE_PA(sun4v_tte) | (sun4v_tte & TTE_VALID_BIT);
+> -    sun4u_tte |= (sun4v_tte & 3ULL) << 61; /* TTE_PGSIZE */
+> +    {
+> +        uint64_t pgsz = TTE_PGSIZE_UA2005(sun4v_tte);
+> +        sun4u_tte |= (pgsz & 3ULL) << 61; /* TTE_PGSIZE bits 61-62 */
+> +        sun4u_tte |= (pgsz & 4ULL) ?
+> +            TTE_PGSIZE_HI_BIT : 0; /* TTE_PGSIZE bit 48 */
+> +    }
+>       sun4u_tte |= CONVERT_BIT(sun4v_tte, TTE_NFO_BIT_UA2005, TTE_NFO_BIT);
+>       sun4u_tte |= CONVERT_BIT(sun4v_tte, TTE_USED_BIT_UA2005, TTE_USED_BIT);
+>       sun4u_tte |= CONVERT_BIT(sun4v_tte, TTE_W_OK_BIT_UA2005, TTE_W_OK_BIT);
+> diff --git a/target/sparc/mmu_helper.c b/target/sparc/mmu_helper.c
+> index 07ba25dfce..8544de097d 100644
+> --- a/target/sparc/mmu_helper.c
+> +++ b/target/sparc/mmu_helper.c
+> @@ -830,6 +830,12 @@ void dump_mmu(CPUSPARCState *env)
+>               case 0x3:
+>                   mask = "  4M";
+>                   break;
+> +            case 0x4:
+> +                mask = " 32M";
+> +                break;
+> +            case 0x5:
+> +                mask = "256M";
+> +                break;
+>               }
+>               if (TTE_IS_VALID(env->dtlb[i].tte)) {
+>                   qemu_printf("[%02u] VA: %" PRIx64 ", PA: %llx"
+> @@ -869,6 +875,12 @@ void dump_mmu(CPUSPARCState *env)
+>               case 0x3:
+>                   mask = "  4M";
+>                   break;
+> +            case 0x4:
+> +                mask = " 32M";
+> +                break;
+> +            case 0x5:
+> +                mask = "256M";
+> +                break;
+>               }
+>               if (TTE_IS_VALID(env->itlb[i].tte)) {
+>                   qemu_printf("[%02u] VA: %" PRIx64 ", PA: %llx"
 
 Reviewed-by: Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>
 
