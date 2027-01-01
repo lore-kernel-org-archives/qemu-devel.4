@@ -1,91 +1,94 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B78A4606A684
-	for <qemu-devel@archiver.kernel.org>; Fri,  1 Jan 2027 21:49:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1956C606A31F
+	for <qemu-devel@archiver.kernel.org>; Fri,  1 Jan 2027 22:02:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wtz6SJpH
+	dkim=fail reason="signature verification failed" (4096-bit key, unprotected) header.d=ilande.co.uk header.i=@ilande.co.uk header.a=rsa-sha256 header.s=20220518 header.b=qEENaekf
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjkTy-0002iI-22; Fri, 01 Jan 2027 16:48:18 -0500
+	id 1xjkh6-0005Ks-9E; Fri, 01 Jan 2027 17:01:52 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <sun4qemu@gmail.com>)
- id 1xjkTv-0002hg-7q
- for qemu-devel@nongnu.org; Fri, 01 Jan 2027 16:48:15 -0500
-Received: from mail-ej1-x635.google.com ([2a00:1450:4864:20::635])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <sun4qemu@gmail.com>)
- id 1xjkTs-0008Vp-W1
- for qemu-devel@nongnu.org; Fri, 01 Jan 2027 16:48:14 -0500
-Received: by mail-ej1-x635.google.com with SMTP id
- a640c23a62f3a-c5552e47aa3so1176797566b.3
- for <qemu-devel@nongnu.org>; Fri, 01 Jan 2027 13:48:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798840089; x=1799444889; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=Qbb95Yu8GVeNVVorUhcT/KbA74VtBRs4MZHNGbpPhk8=;
- b=wtz6SJpHlEabLxVtTAlCGY/vLp+kFiidP2PjoO60lct5XdUkA8vV8abRz3LHPnXgMd
- S9Lkv/Z+vZXO1lUK6KDdUT8y96w+eFrxDdkTRgmk3TwnERAtp2eOBBKOXHI4gpSV7rz3
- Zyd8R1aH2M6uGzjIPdfSQT3ngLpAR8wDLQmUgSzqJrd8b5aJ4lCZP6lCnJPcL633wFMc
- vOunjLrDYs04mDDVkg34sE3+shtuX5pmy7JtTMneDMhYjyR0RgKP8FJ7z1oq2nUsvD26
- Cw+I/Ffsnlv+1IR6bRFVr2zcZwP1EBg735mST4PguX2A/MOM2jfDKldXBGYBkZBG2DCi
- EqkA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798840089; x=1799444889;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=Qbb95Yu8GVeNVVorUhcT/KbA74VtBRs4MZHNGbpPhk8=;
- b=M/ysb8Yp25sQ5lJ8nLYdo6OLztdBUSog0pOT5KBPJTAr8mTR5THhmhtImQvX3/+vfq
- YLw9oWma+cLPxHTSIcyiZR3hQqyaf89XOCMScUji9S4JjjbSFyvTWE42Pn3mJw7PJXJJ
- GKjje2xruNEJXAOo9dv7NkLlL8CLbcpt8LTudKSJhlIooRwLk6Y0+5aHxUJg01cIcjcK
- J/spQw1nnANMcJFVK4Q+G5G4qOG2a7M9FFOupJbID7pz2TQr05to/FdvuaBzORJrBLFM
- +yZsSdDB4S2OGzFdalKl4ZJ2EKJJxcquB6sWEtVjeqWjOaOO8AFJ2E9gVJqf9vBAmHhq
- gVbg==
-X-Gm-Message-State: AB4q+uE6ScoFBKfsDzJWjRp6vqjSeW3UR/lCXhXQtg7I2mDDLYncA/Uu
- D+PZbALbOwuQaaFZs3ZlZT3H7R8hH5XwSr68fij9XxUGRWz9Bb0U5grN1zeWJpFP
-X-Gm-Gg: AZFdTZe0hYARppBBkxY0PwTJ+Zj6MDTcIZ6ERJZwbw2SzS8pDp6eLJ2XbKbO6Gu8ohG
- BRpUaQgfOAct+V1BlVK2SXS0mEHqIpKr8To+RZAIHqS70tLnbcMEQq1DsuvLED+LhYHtrnYlmqs
- ZZjdUK+1TBEuHYm02UC7uBmuSyyZRORx0bLS1DpN5XXoo0rRRCdrNZNDEdMwfD1Y9YYGfHlBg7c
- F7RmX3lbLwPzmHI8YM30gKTh3WlqCZF7p9i00tQHVmDD6GhRuWbVUdYpPfBVF/nDTnE9p/lfkQW
- oT8X3NPtjMQEBr6gc+FlkKHQSRuk0dhn9qNc0vu90CG5k2L8LOGcu5oUFFR/kOc38PYUeT2BSYT
- SsCdAWHfKyCJew3/K24anMwwyj5FDQ5ADzv9dh+4sNJL3hHE/5xrjVH5Akt15m+1SP6tcaNCp/p
- oC8PyNtqjRajwKzmWTTg2YCaxcJgqYQ5CPEDz7uAYL8DYPkSLRH5kzW+M0+VtnU9Wl4AyTk8V3g
- gj8tHbumQO7Xb0+Hkuj5FCSf9Nda1q1JlD7YsBSAqm8fv3HqfpZ8cLsWO7mbq+R/R5PR4i0RHos
- n2oreS6hAi8pOH10v5ZdAfD2HOVkyB+vW2G2mkVRHGKVTRVFdtFlXGgkKMN7jHosdZt1HR4iRCe
- oTHuPJBoMbP647pVp2x92NkORmt0UvDJuoSi5MA==
-X-Received: by 2002:a17:907:7b91:b0:c52:5165:9f15 with SMTP id
- a640c23a62f3a-c59ea829f14mr1930067466b.33.1798840089307; 
- Fri, 01 Jan 2027 13:48:09 -0800 (PST)
-Received: from vmbox.lan (088156177242.warszawa.vectranet.pl. [88.156.177.242])
- by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c599a440385sm1228930166b.11.2027.01.01.13.48.07
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 01 Jan 2027 13:48:08 -0800 (PST)
-From: Dmitry Pimenov <sun4qemu@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: qemu-block@nongnu.org, jsnow@redhat.com, den@openvz.org,
- mark.cave-ayland@ilande.co.uk, richard.henderson@linaro.org,
- balaton@eik.bme.hu, Dmitry Pimenov <sun4qemu@gmail.com>
-Subject: [PATCH 0/2] hw/ide/cmd646: fix interrupt status handling for Solaris
- 10 guests
-Date: Fri,  1 Jan 2027 22:47:19 +0100
-Message-ID: <20270101214721.1143224-1-sun4qemu@gmail.com>
-X-Mailer: git-send-email 2.43.0
+ (Exim 4.90_1) (envelope-from <mark.cave-ayland@ilande.co.uk>)
+ id 1xjkh4-0005KN-3k
+ for qemu-devel@nongnu.org; Fri, 01 Jan 2027 17:01:50 -0500
+Received: from mail.ilande.co.uk ([2001:41c9:1:41f::167])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <mark.cave-ayland@ilande.co.uk>)
+ id 1xjkh2-0001XG-Cb
+ for qemu-devel@nongnu.org; Fri, 01 Jan 2027 17:01:49 -0500
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ d=ilande.co.uk; s=20220518; h=Subject:Content-Transfer-Encoding:Content-Type:
+ In-Reply-To:From:References:To:MIME-Version:Date:Message-ID:Sender:Reply-To:
+ Cc:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+ Resent-To:Resent-Cc:Resent-Message-ID;
+ bh=iGf8k9FiwPl6wUqfKj+srAA7uctqyvm07xEK34eZITo=; b=qEENaekfBjDv3QuQn7vYXe0pdN
+ 4f0+iDg2vk+QxJrEoSQg/WUrKwiCYyAEjvDEv1JVC1xAAdkFv5CI9eI34h2+Y/79QyfPH+QqmabNs
+ +4b/j6gr7QAGkIMengu1YA3vFRTY2UH0L6UfbQ4rrX3ZyFlGxRL+F1m1WjqIuIvLxSHb9b4rhdavz
+ 7NmR1lYxdc3+9uOXC18Lr5uMuqzV46vHCXRw3kWTmltC5x8+8xPxZpH7LE7vxmy2NSuNCbEMf2eXj
+ N6NyEHKgv05gmGGGLoNyYIw6fGGpHY2HNS/8SwgyRZvrjPf3zOww8oZaVm+c0ooOMj18p8f+mE/vg
+ aZvkgm9NrMgilOqg233USnwGDL92MKpK4Bldzv7dZrFN3YZd+on/VRuZLkxQMVtI9mxnOH3poexKG
+ WGKRxFCsNqr35UzE7t57M4uEobVqx5gDvETT7RlsNg+K7GU1L+C6o2mASMfOEr2GdSg1VFw7cBxAu
+ QcZbp5gDrIjY+YTOmkW41wSAJo2fujn2e6HPuPoV0o7KYANGXpev6YOQ1g8g6g7HseTMtG059Sts9
+ qO8Ys6bgcWD+5BxdUsH1aTFecNNurqNGm/RzKFs60CU8xuDAKHX6RU2TgROySIqJJlOynIkwCe5i7
+ Gummy7v3WVLYYALKIyfiTJa1UGq+1vRS8ETv4kL/M=;
+Received: from [217.155.175.48] (helo=[192.168.50.160])
+ by mail.ilande.co.uk with esmtpsa (TLS1.3) tls
+ TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 (Exim 4.94.2)
+ (envelope-from <mark.cave-ayland@ilande.co.uk>)
+ id 1xjkfv-00Fgh2-NQ; Fri, 01 Jan 2027 22:00:40 +0000
+Message-ID: <608e9bcb-bbf9-423f-ba83-995385724a0b@ilande.co.uk>
+Date: Fri, 1 Jan 2027 22:01:44 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+To: =?UTF-8?Q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>,
+ qemu-devel@nongnu.org
+References: <20261130-sun4u-qemu-set-irq-v1-1-1897caace653@gmail.com>
+Content-Language: en-US
+From: Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>
+Autocrypt: addr=mark.cave-ayland@ilande.co.uk; keydata=
+ xsBNBFQJuzwBCADAYvxrwUh1p/PvUlNFwKosVtVHHplgWi5p29t58QlOUkceZG0DBYSNqk93
+ 3JzBTbtd4JfFcSupo6MNNOrCzdCbCjZ64ik8ycaUOSzK2tKbeQLEXzXoaDL1Y7vuVO7nL9bG
+ E5Ru3wkhCFc7SkoypIoAUqz8EtiB6T89/D9TDEyjdXUacc53R5gu8wEWiMg5MQQuGwzbQy9n
+ PFI+mXC7AaEUqBVc2lBQVpAYXkN0EyqNNT12UfDLdxaxaFpUAE2pCa2LTyo5vn5hEW+i3VdN
+ PkmjyPvL6DdY03fvC01PyY8zaw+UI94QqjlrDisHpUH40IUPpC/NB0LwzL2aQOMkzT2NABEB
+ AAHNME1hcmsgQ2F2ZS1BeWxhbmQgPG1hcmsuY2F2ZS1heWxhbmRAaWxhbmRlLmNvLnVrPsLA
+ eAQTAQIAIgUCVAm7PAIbAwYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQW8LFb64PMh9f
+ NAgAuc3ObOEY8NbZko72AGrg2tWKdybcMVITxmcor4hb9155o/OWcA4IDbeATR6cfiDL/oxU
+ mcmtXVgPqOwtW3NYAKr5g/FrZZ3uluQ2mtNYAyTFeALy8YF7N3yhs7LOcpbFP7tEbkSzoXNG
+ z8iYMiYtKwttt40WaheWuRs0ZOLbs6yoczZBDhna3Nj0LA3GpeJKlaV03O4umjKJgACP1c/q
+ T2Pkg+FCBHHFP454+waqojHp4OCBo6HyK+8I4wJRa9Z0EFqXIu8lTDYoggeX0Xd6bWeCFHK3
+ DhD0/Xi/kegSW33unsp8oVcM4kcFxTkpBgj39dB4KwAUznhTJR0zUHf63M7ATQRUCbs8AQgA
+ y7kyevA4bpetM/EjtuqQX4U05MBhEz/2SFkX6IaGtTG2NNw5wbcAfhOIuNNBYbw6ExuaJ3um
+ 2uLseHnudmvN4VSJ5Hfbd8rhqoMmmO71szgT/ZD9MEe2KHzBdmhmhxJdp+zQNivy215j6H27
+ 14mbC2dia7ktwP1rxPIX1OOfQwPuqlkmYPuVwZP19S4EYnCELOrnJ0m56tZLn5Zj+1jZX9Co
+ YbNLMa28qsktYJ4oU4jtn6V79H+/zpERZAHmH40IRXdR3hA+Ye7iC/ZpWzT2VSDlPbGY9Yja
+ Sp7w2347L5G+LLbAfaVoejHlfy/msPeehUcuKjAdBLoEhSPYzzdvEQARAQABwsBfBBgBAgAJ
+ BQJUCbs8AhsMAAoJEFvCxW+uDzIfabYIAJXmBepHJpvCPiMNEQJNJ2ZSzSjhic84LTMWMbJ+
+ opQgr5cb8SPQyyb508fc8b4uD8ejlF/cdbbBNktp3BXsHlO5BrmcABgxSP8HYYNsX0n9kERv
+ NMToU0oiBuAaX7O/0K9+BW+3+PGMwiu5ml0cwDqljxfVN0dUBZnQ8kZpLsY+WDrIHmQWjtH+
+ Ir6VauZs5Gp25XLrL6bh/SL8aK0BX6y79m5nhfKI1/6qtzHAjtMAjqy8ChPvOqVVVqmGUzFg
+ KPsrrIoklWcYHXPyMLj9afispPVR8e0tMKvxzFBWzrWX1mzljbBlnV2n8BIwVXWNbgwpHSsj
+ imgcU9TTGC5qd9g=
+In-Reply-To: <20261130-sun4u-qemu-set-irq-v1-1-1897caace653@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::635;
- envelope-from=sun4qemu@gmail.com; helo=mail-ej1-x635.google.com
+X-SA-Exim-Connect-IP: 217.155.175.48
+X-SA-Exim-Mail-From: mark.cave-ayland@ilande.co.uk
+Subject: Re: [PATCH] hw/sparc64/sun4u: Drop redundant NULL check before
+ qemu_set_irq()
+X-SA-Exim-Version: 4.2.1 (built Sat, 13 Feb 2021 17:57:42 +0000)
+X-SA-Exim-Scanned: Yes (on mail.ilande.co.uk)
+Received-SPF: pass client-ip=2001:41c9:1:41f::167;
+ envelope-from=mark.cave-ayland@ilande.co.uk; helo=mail.ilande.co.uk
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -98,81 +101,54 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series is based on the investigation in the 2020 thread:
+On 30/11/2026 07:21, Oscar Alejandro Sánchez Lucero wrote:
 
-Link: https://lists.gnu.org/archive/html/qemu-devel/2020-02/msg06202.html
-
-These two patches fix the handling of the CMD646 interrupt status bits.
-Currently, the closed-source uata(7D) driver in Solaris 10 (sun4u)
-fails to initialize the disk with
-"Interrupt not seen after set_features".
-
-During initialization the guest blocks the interrupt of the channel
-through bits [4-5] of MRDMODE and requests SET FEATURES (0xef). Then it
-reads the Status register of the drive and polls CFR (0x50) in a loop,
-waiting for the interrupt status bit to be raised, but QEMU has already
-cleared this bit (0x4 -> 0x0). Here are excerpts from the QEMU traces
-before and after the patches:
-
-https://unix0cc.github.io/md-artefacts/sun4u-3072__sol-10-u11-dvd__qemu-a8576ec53c__cmd646-before-patch__ide-trace.txt
-https://unix0cc.github.io/md-artefacts/sun4u-3072__sol-10-u11-dvd__qemu-a8576ec53c__cmd646-after-patch__ide-trace.txt
-
-Currently QEMU clears the status bits MRDMODE[2-3] ([2] is mirrored in
-CFR[2], [3] in ARTTIM23[4]) even when the channel is blocked by
-MRDMODE[4-5]. Three manuals, CMD646U (1997), CMD648 and CMD649 (2000),
-clearly say that bits [4-5] do not affect bits [2-3]. Surprisingly, this
-description is missing in the manual of the CMD646U2 (1999), the chip
-that is modelled by QEMU.
-
-CMD646U (used on the original Sun Ultra 5/10 "Darwin" board), 1997, p. 15:
-https://theretroweb.com/chip/documentation/pci0646u-rev0-9-645664df4daa4179729169.pdf
-CMD646U2 (QEMU), 1999, p. 22:
-https://theretroweb.com/chip/documentation/pci0646u2specr030399-64207746b2f43606886654.pdf
-CMD648, 2000, p. 7-16:
-https://gkernel.sourceforge.net/specs/sii/SiI648-DS-0065.pdf.bz2
-CMD649, 2000, p. 6-16:
-https://theretroweb.com/chip/documentation/sii649-ds-0066-642077647f49e529155734.pdf
-
-Patch 1 aligns the handling of bits [2-3] and [4-5] of MRDMODE in the
-two places where it can be written: 71h in PCI config space and BAR4+1.
-With patch 2 QEMU doesn't clear bits [2-3] while the channel is blocked.
-
-Tested with QEMU a8576ec53c (v11.2.0-562) on sun4u: Solaris 10u11
-(1/13), Debian 13 and OpenBSD 7.8, also on alpha (clipper): NetBSD 11.0
-and Debian 5 with the obsolete cmd64x driver.
-
-Console logs of Solaris 10 1/13 on sun4u (-m 3G), QEMU a8576ec53c,
-before and after the patches:
-
-https://unix0cc.github.io/md-artefacts/sun4u-3072__sol-10-u11-dvd__stock-a8576ec53c__uata-FAIL.txt
-https://unix0cc.github.io/md-artefacts/sun4u-3072__sol-10-u11-dvd__stock-a8576ec53c-cmd646-series__uata-OK.txt
-
-Console logs of NetBSD 11.0 and Debian 5 on alpha (clipper), same QEMU,
-before and after the patches:
-
-https://unix0cc.github.io/md-artefacts/alpha-clipper__netbsd-11.0__qemu-a8576ec53c__cmd646-before-patch.txt
-https://unix0cc.github.io/md-artefacts/alpha-clipper__netbsd-11.0__qemu-a8576ec53c__cmd646-after-patch.txt
-https://unix0cc.github.io/md-artefacts/alpha-clipper__debian-5__qemu-a8576ec53c__cmd646-before-patch.txt
-https://unix0cc.github.io/md-artefacts/alpha-clipper__debian-5__qemu-a8576ec53c__cmd646-after-patch.txt
-
-Dmitry Pimenov (2):
-  hw/ide/cmd646: make MRDMODE behave the same at both addresses
-  hw/ide/cmd646: keep interrupt status while the channel is blocked
-
- hw/ide/cmd646.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+> qemu_set_irq() already handles NULL irq pointers safely.
+> 
+> Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+> ---
+>   hw/sparc64/sun4u.c | 5 +----
+>   1 file changed, 1 insertion(+), 4 deletions(-)
+> 
+> diff --git a/hw/sparc64/sun4u.c b/hw/sparc64/sun4u.c
+> index 1057c59..9ea806a 100644
+> --- a/hw/sparc64/sun4u.c
+> +++ b/hw/sparc64/sun4u.c
+> @@ -330,13 +330,10 @@ static const TypeInfo power_info = {
+>   static void ebus_isa_irq_handler(void *opaque, int n, int level)
+>   {
+>       EbusState *s = EBUS(opaque);
+> -    qemu_irq irq = s->isa_irqs_out[n];
+>   
+>       /* Pass ISA bus IRQs onto their gpio equivalent */
+>       trace_ebus_isa_irq_handler(n, level);
+> -    if (irq) {
+> -        qemu_set_irq(irq, level);
+> -    }
+> +    qemu_set_irq(s->isa_irqs_out[n], level);
+>   }
+>   
+>   /* EBUS (Eight bit bus) bridge */
+> 
+> ---
+> base-commit: 9751c62358073580cbf330a4df22077a7c6a407c
+> change-id: 20261130-sun4u-qemu-set-irq-ea784ae187a5
+> 
+> Best regards,
+> --
+> Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+Reviewed-by: Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>
 
 
-base-commit: a8576ec53c3204c6335270e7b71270da272bf56a
--- 
-2.43.0
+ATB,
+
+Mark.
 
 
