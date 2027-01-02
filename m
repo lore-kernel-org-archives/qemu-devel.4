@@ -1,86 +1,85 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ACC2606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8876E606A683
 	for <qemu-devel@archiver.kernel.org>; Sat,  2 Jan 2027 09:45:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro-com.20260707.gappssmtp.com header.i=@linaro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=I7bJEj5j
+	dkim=pass (2048-bit key) header.d=linaro-com.20260707.gappssmtp.com header.i=@linaro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=EdaKA/lG
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjvd6-0008RM-RY; Sat, 02 Jan 2027 04:42:29 -0500
+	id 1xjvao-0003au-Vf; Sat, 02 Jan 2027 04:40:07 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.com>)
- id 1xjvcs-00086s-5N
- for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:42:16 -0500
-Received: from mail-dy1-x1336.google.com ([2607:f8b0:4864:20::1336])
+ id 1xjvZE-0008M9-3F
+ for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:38:33 -0500
+Received: from mail-dy1-x1329.google.com ([2607:f8b0:4864:20::1329])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.com>)
- id 1xjvcq-0008A8-94
- for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:42:13 -0500
-Received: by mail-dy1-x1336.google.com with SMTP id
- 5a478bee46e88-3282db206d3so458789eec.0
- for <qemu-devel@nongnu.org>; Sat, 02 Jan 2027 01:42:11 -0800 (PST)
+ id 1xjvZ9-0002d4-KJ
+ for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:38:25 -0500
+Received: by mail-dy1-x1329.google.com with SMTP id
+ 5a478bee46e88-38abd922fc3so14881685eec.0
+ for <qemu-devel@nongnu.org>; Sat, 02 Jan 2027 01:38:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro-com.20260707.gappssmtp.com; s=20260707; t=1798882931; x=1799487731;
+ d=linaro-com.20260707.gappssmtp.com; s=20260707; t=1798882702; x=1799487502;
  darn=nongnu.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=7roXd0sSLwjd1mT1/5RHmZ494VcAm0nSOw/2s69F4ZA=;
- b=I7bJEj5j1vO4atXjBs6rIOiybfHlCezanN9NfjDYl4k7z41oQsWvuXHlWRu3ojo6c4
- MMHkr4QX1jwGgGf4ZE6D0z8u6fuF4ifStMxkPLHuLBEXY+qG8Tu6CUHrqpAoPF8A90WD
- Png9Fqsbg7O/ePEvaeFSqnrIWQAhAs1XOU0W540cfWA356Xsep+F5ncbkOc46c1NHToa
- udp2RE3wMRxWSc6/rIyN33RUsC+r7C+ErZ72Z2KDlk8x4s+THOZZ5VMX02vD5FOsDCgP
- MnYCK/1pWHCWK72mIbLjeFSydW3WzQAT7elr7AjJTMMKfzfqMcJr1OYDZEMXIw2fEFJL
- aPBQ==
+ bh=TPwCYEV/Ue4lnRSXXxf+b1Ob2pWiQiiCZtqZV5Mkn/I=;
+ b=EdaKA/lGVR4A1TPIqUNMllNplXsSL+kjW0HxNPXhcbMo54BUgppYPU1/Jbp/R/S01F
+ dMUx/E/iYujqgUwZx2wAhDJOJgABNvXeZByq952U9UJp4o8IgPTSqXKBhGvfBEOPSbxx
+ 7C9EmSfpYzBisdgyowp2ToLLrJj60HrzbJPVpxrfA4h9OEGIlheQNlNoC7x2RUFNr3Nh
+ JW9MSPOurhXeA924ZUHklyc+uRvWocl1JgAewHV8UQ8R+oXbWDQ0lRY3V89NKyOW066e
+ m7wRt3461d5mPnkZILRoR1FYddSuBIZ/5WBtd0oxSQbQ9PtOWgec0ritxrnwUnLwj75F
+ KKRg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798882931; x=1799487731;
+ d=1e100.net; s=20260707; t=1798882702; x=1799487502;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=7roXd0sSLwjd1mT1/5RHmZ494VcAm0nSOw/2s69F4ZA=;
- b=oPsvlUj2lpm2O27pMozdS9wgZpJGDMeFhsqA+Pyn1/W2rB7onlvuKGyVzZcD7V1+8D
- mt5c2ZiBIuf61uRb05eoSsksf2jgU6IP1VsJJOiYSn1pqZIGbxxwhJsq4yI2OymtVH+o
- GKBRft/x4tnWD/TPot0kOMZ+BCLUzubArCr+V8L8RQFc7FMf51APVvv2HPy7tOfbmraB
- 7T4wgwd1T59E9rlyLTaylk33ycnCzUkulsTExTg5+LK1dKd40eKWaZMalR52KFU5hZ5s
- FFNlhMRhz1mBR026EEprIl/zNrLScJigTfkArMyIR9TzJVnuAm8TnzplzopbKe1QcEfK
- fJ+A==
-X-Gm-Message-State: AB4q+uEaDWeJG6IZf3w8MKd8IsYpJfVIj6WxZJ14ceOuDoVRoMVvv/6H
- IwFisPnXdgtJtJDy9RLvBTckWQtngnTqydHVpAfkaI5hnJC7O+MkDvvgjKxBT8YbJ6JG5geRpSp
- XytyY32c=
-X-Gm-Gg: AZFdTZcESxMFUpj59IclBrMKQCiCkM5SXW8INy1wp34gexvP/5g8g5lYGHPQXJnCfxN
- NVNLY29LYaz3dsY9/rSGt/hPe2yoxC2ls4wM8J4/uIJhTifh6FE4ssFU5XQofcVzhBMze7g6X3u
- vTT2dig25zlsv8Og82tJVmjPi0xsmylYHe3+Lv7dnfROFJ9vqOKF+vX9YXtUjbP1QGiR1R/pq2o
- OI+Y7GQe4dA4YCdFu0ClCvq033mJUhPDpJIvixwHZ6T4hBDTvFIQKZq/BNJqBt956g3Q5brTRY3
- Q9YGekMPRI+QbZhRT4SWyahqxLpCxlzAEzP1QIbielPLiTp5h3qitg/LbinunWJ1Q1sXJ5b93uP
- +AdNjl08XdvEPSjbUcKgjp28kGY8f2JK9IHryqL48hYCFdNItV0rPQ1q0/q7VPFiM2175FEBV0e
- 2ud1SdtipUfxT/gPlDkcn1R+2IZCEB5z0p0SnYSo07OBorGnD40ftlR9yh1ktQl740zMdfBrTs1
- IdGL9MCIPUcKJ00y259mc1notw+NRiC/v1aeHcNu1m8cmeyXTZ1Le1ZWwEq+rDbd/LhTG+qkiEh
- VNUgg+N+C0DrWLKthz9fW81c81allkS60ycdOKYKafIGXuOHkwo/t9M=
-X-Received: by 2002:a05:7301:9c87:b0:38a:bd7d:df06 with SMTP id
- 5a478bee46e88-38b2791031emr56047999eec.17.1798882930662; 
- Sat, 02 Jan 2027 01:42:10 -0800 (PST)
+ bh=TPwCYEV/Ue4lnRSXXxf+b1Ob2pWiQiiCZtqZV5Mkn/I=;
+ b=tmHV7S+ynvTAAODTNbe9jP/wFK24g8Q705AMQtnk6OQQk9ybdyqWoQnABM6Q3M/3+j
+ vYV1qFvKUoMIpeG1XNKa1WkCVXcOaXBQX6WMVFcEs4vZB9lFxkVDdIfoL2p/lQq91kIj
+ 1RzLd22xfOw2w0KGFvJVqO69nMXbuRZPYcyHEU9h3gYFejZIfMlwGJjYBTmA4DNTfn3/
+ gNFeNSIsShOiQDObhFJK7Fl7HgaEoJjBmCV/Ukj7kuiZO3ixZLXNZQLRl/56B0t7MD9z
+ aAY22AV2fETt7hhKRmEC5lYulvm1yZ82nCl3WZkx1diuSnxgFeUsGfTQq+zzQ9iGI1E4
+ XV9Q==
+X-Gm-Message-State: AB4q+uGvWCNSjtX29ZykvxOHYwNHwsBKuzAxDUuy2GL8ZjjDyTGqK2O8
+ x3TI1ekBXRkU+9xoinOv8lpPbk6/wguDH/WHdBnFF0i6ZEX1ki/duvdRks5VWNUCbgHytf6Y+WX
+ hMiy3LUw=
+X-Gm-Gg: AZFdTZctBeZH1ftRKdW4O5Z1adSMF5hyYozMA1ntmCKqdCMGWc6plKGvCy+rKTkM5eb
+ T/QbbNhqsQyHFUZp+rGhXJWqZel0FReump7+zvgLEYs3THUM1HrVbFqSmDfl+oByw89C/LCFXAf
+ 2C/XxhvREKtwAyJuv/cy1I374nFSq3ZpjwwwnPbPscvzT/nnRHmrkSxfPA3UepCGJHgR5ehf3mv
+ V7M/2N8cDEQxk2lUdT+LKOFCLIyOdmHutzJznCjiSuNXICtma4vAwB0954UXLwYQy7H649YLT1V
+ 6xiparrZvC/Upk8LKD/e0j1xGOrRcxIYgv0eGu4W5tqtt2XLPH7TCpASdFICwkL71GHXtI6Ik4U
+ FSYNzXThsE8yOvE+3GBZ55HqKu34kWl4nIp25X1fARNABGirWBvU/sM4k/DjBNSk7kG200kKntw
+ WEjqo2QyekXPaMER8wVrqh3JKUSbNEwSpu7WSRL6ZwONj4IE98qxN2q5q9aRqPF/ogNRNRX2Q05
+ gcGAcOxofCMH+Z5GJ43+oKQ3aVoN7ikiWWSObVt08twqP5sSsCbeT4pK3Yp3TI1y9ZXANzka3Lv
+ ZOWsregzZa4ZxA1HzXaws1/OTRBR6Qjpse8vaWmVKGW6JBnTw6l3NlU=
+X-Received: by 2002:a05:7300:3b0c:b0:38d:24ee:5965 with SMTP id
+ 5a478bee46e88-38d24ee70a8mr37294487eec.19.1798882701911; 
+ Sat, 02 Jan 2027 01:38:21 -0800 (PST)
 Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38d0f373596sm112030427eec.16.2027.01.02.01.42.08
+ 5a478bee46e88-38d1d542840sm86998274eec.20.2027.01.02.01.38.20
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 02 Jan 2027 01:42:10 -0800 (PST)
+ Sat, 02 Jan 2027 01:38:21 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.com>
 To: qemu-devel@nongnu.org
 Cc: Richard Henderson <richard.henderson@linaro.org>
-Subject: [PATCH v4 83/88] target/arm: Provide exact page bounds from
- get_phys_addr_v6
-Date: Sat,  2 Jan 2027 20:32:54 +1100
-Message-ID: <20270102093259.2313570-84-richard.henderson@linaro.com>
+Subject: [PATCH v4 62/88] target/s390x: Convert to TCGCPUOps.tlb_fill_align
+Date: Sat,  2 Jan 2027 20:32:33 +1100
+Message-ID: <20270102093259.2313570-63-richard.henderson@linaro.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20270102093259.2313570-1-richard.henderson@linaro.com>
 References: <20270102093259.2313570-1-richard.henderson@linaro.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1336;
- envelope-from=richard.henderson@linaro.com; helo=mail-dy1-x1336.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1329;
+ envelope-from=richard.henderson@linaro.com; helo=mail-dy1-x1329.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -109,79 +108,103 @@ From: Richard Henderson <richard.henderson@linaro.org>
 
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- target/arm/ptw.c | 26 +++++++++++++++++---------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+ target/s390x/s390x-internal.h  |  7 ++++---
+ target/s390x/cpu.c             |  4 ++--
+ target/s390x/tcg/excp_helper.c | 27 ++++++++++++++++++++++-----
+ 3 files changed, 28 insertions(+), 10 deletions(-)
 
-diff --git a/target/arm/ptw.c b/target/arm/ptw.c
-index b394a66419..ec0fad3df3 100644
---- a/target/arm/ptw.c
-+++ b/target/arm/ptw.c
-@@ -1280,7 +1280,9 @@ static bool get_phys_addr_v6(CPUARMState *env, S1Translate *ptw,
-     int ap;
-     int domain = 0;
-     int domain_prot;
-+    int lg_page_size;
-     hwaddr phys_addr;
-+    hwaddr page_mask;
-     uint32_t dacr;
-     bool ns;
-     ARMSecuritySpace out_space;
-@@ -1328,14 +1330,14 @@ static bool get_phys_addr_v6(CPUARMState *env, S1Translate *ptw,
-     if (type != 1) {
-         if (desc & (1 << 18)) {
-             /* Supersection.  */
--            phys_addr = (desc & 0xff000000) | (address & 0x00ffffff);
-+            phys_addr = desc;
-             phys_addr |= (uint64_t)extract32(desc, 20, 4) << 32;
-             phys_addr |= (uint64_t)extract32(desc, 5, 4) << 36;
--            result->f.lg_page_size = 24;  /* 16MB */
-+            lg_page_size = 24;  /* 16MB */
-         } else {
-             /* Section.  */
--            phys_addr = (desc & 0xfff00000) | (address & 0x000fffff);
--            result->f.lg_page_size = 20;  /* 1MB */
-+            phys_addr = desc;
-+            lg_page_size = 20;  /* 1MB */
-         }
-         ap = ((desc >> 10) & 3) | ((desc >> 13) & 4);
-         xn = desc & (1 << 4);
-@@ -1361,14 +1363,14 @@ static bool get_phys_addr_v6(CPUARMState *env, S1Translate *ptw,
-             fi->type = ARMFault_Translation;
-             goto do_fault;
-         case 1: /* 64k page.  */
--            phys_addr = (desc & 0xffff0000) | (address & 0xffff);
-+            phys_addr = desc;
-             xn = desc & (1 << 15);
--            result->f.lg_page_size = 16;
-+            lg_page_size = 16;
-             break;
-         case 2: case 3: /* 4k page.  */
--            phys_addr = (desc & 0xfffff000) | (address & 0xfff);
-+            phys_addr = desc;
-             xn = desc & 1;
--            result->f.lg_page_size = 12;
-+            lg_page_size = 12;
-             break;
-         default:
-             /* Never happens, but compiler isn't smart enough to tell.  */
-@@ -1412,10 +1414,16 @@ static bool get_phys_addr_v6(CPUARMState *env, S1Translate *ptw,
-             goto do_fault;
-         }
+diff --git a/target/s390x/s390x-internal.h b/target/s390x/s390x-internal.h
+index 1dfd4317d2..63344074ec 100644
+--- a/target/s390x/s390x-internal.h
++++ b/target/s390x/s390x-internal.h
+@@ -275,9 +275,10 @@ void s390_cpu_record_sigsegv(CPUState *cs, vaddr address,
+ void s390_cpu_record_sigbus(CPUState *cs, vaddr address,
+                             MMUAccessType access_type, uintptr_t retaddr);
+ #else
+-bool s390_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+-                       MMUAccessType access_type, int mmu_idx,
+-                       bool probe, uintptr_t retaddr);
++bool s390x_cpu_tlb_fill_align(CPUState *cs, CPUTLBEntryFull *out,
++                              vaddr addr, MMUAccessType access_type,
++                              int mmu_idx, MemOp memop, int size,
++                              bool probe, uintptr_t retaddr);
+ G_NORETURN void s390x_cpu_do_unaligned_access(CPUState *cs, vaddr addr,
+                                               MMUAccessType access_type, int mmu_idx,
+                                               uintptr_t retaddr);
+diff --git a/target/s390x/cpu.c b/target/s390x/cpu.c
+index f339baa775..ffa8b0d945 100644
+--- a/target/s390x/cpu.c
++++ b/target/s390x/cpu.c
+@@ -326,7 +326,7 @@ static TCGTBCPUState s390x_get_tb_cpu_state(CPUState *cs)
+          * Instructions must be at even addresses.
+          * This needs to be checked before address translation.
+          */
+-        env->int_pgm_ilen = 2; /* see s390_cpu_tlb_fill() */
++        env->int_pgm_ilen = 2; /* see s390x_cpu_tlb_fill_align() */
+         tcg_s390_program_interrupt(env, PGM_SPECIFICATION, 0);
      }
+ 
+@@ -381,7 +381,7 @@ static const TCGCPUOps s390_tcg_ops = {
+     .record_sigsegv = s390_cpu_record_sigsegv,
+     .record_sigbus = s390_cpu_record_sigbus,
+ #else
+-    .tlb_fill = s390_cpu_tlb_fill,
++    .tlb_fill_align = s390x_cpu_tlb_fill_align,
+     .pointer_wrap = s390_pointer_wrap,
+     .cpu_exec_interrupt = s390_cpu_exec_interrupt,
+     .cpu_exec_reset = cpu_reset,
+diff --git a/target/s390x/tcg/excp_helper.c b/target/s390x/tcg/excp_helper.c
+index 83fe65e1f8..8295ecfa39 100644
+--- a/target/s390x/tcg/excp_helper.c
++++ b/target/s390x/tcg/excp_helper.c
+@@ -145,9 +145,10 @@ static inline uint64_t cpu_mmu_idx_to_asc(int mmu_idx)
+     }
+ }
+ 
+-bool s390_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+-                       MMUAccessType access_type, int mmu_idx,
+-                       bool probe, uintptr_t retaddr)
++bool s390x_cpu_tlb_fill_align(CPUState *cs, CPUTLBEntryFull *out,
++                              vaddr address, MMUAccessType access_type,
++                              int mmu_idx, MemOp memop, int size,
++                              bool probe, uintptr_t retaddr)
+ {
+     CPUS390XState *env = cpu_env(cs);
+     vaddr vaddr;
+@@ -158,6 +159,14 @@ bool s390_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+     qemu_log_mask(CPU_LOG_MMU, "%s: addr 0x%" VADDR_PRIx " rw %d mmu_idx %d\n",
+                   __func__, address, access_type, mmu_idx);
+ 
++    if (address & ((1 << memop_alignment_bits(memop)) - 1)) {
++        if (probe) {
++            return false;
++        }
++        s390x_cpu_do_unaligned_access(cs, address, access_type,
++                                      mmu_idx, retaddr);
++    }
 +
-+    page_mask = -1ull << lg_page_size;
-+    result->f.ftree.start = result->f.itree.start = address & page_mask;
-+    result->f.ftree.last = result->f.itree.last = address | ~page_mask;
-+    result->f.phys_addr = phys_addr & page_mask;
-+    result->f.lg_page_size = lg_page_size;
-     result->f.attrs.space = out_space;
-     result->f.attrs.secure = arm_space_is_secure(out_space);
--    result->f.phys_addr = phys_addr;
-     return true;
+     vaddr = address;
+ 
+     if (mmu_idx < MMU_REAL_IDX) {
+@@ -184,8 +193,16 @@ bool s390_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+         qemu_log_mask(CPU_LOG_MMU,
+                       "%s: set tlb %" PRIx64 " -> %" PRIx64 " (%x)\n",
+                       __func__, (uint64_t)vaddr, (uint64_t)raddr, prot);
+-        tlb_set_page(cs, address & TARGET_PAGE_MASK, raddr, prot,
+-                     mmu_idx, TARGET_PAGE_SIZE);
 +
- do_fault:
-     fi->domain = domain;
-     fi->level = level;
++        /* TODO: fill in the result properly for large pages. */
++        *out = (CPUTLBEntryFull){
++            .itree.start = address,
++            .itree.last = address,
++            .phys_addr = raddr,
++            .prot = prot,
++            .lg_page_size = TARGET_PAGE_BITS,
++            .attrs = MEMTXATTRS_UNSPECIFIED,
++        };
+         return true;
+     }
+     if (probe) {
 -- 
 2.53.0
 
