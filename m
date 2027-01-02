@@ -1,86 +1,90 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FFAE606A683
-	for <qemu-devel@archiver.kernel.org>; Sat,  2 Jan 2027 09:45:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD5EF606A683
+	for <qemu-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:04:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro-com.20260707.gappssmtp.com header.i=@linaro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=G57JcOP5
+	dkim=pass (2048-bit key) header.d=linaro-com.20260707.gappssmtp.com header.i=@linaro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=E34OogEt
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjvag-0002wO-Lj; Sat, 02 Jan 2027 04:39:58 -0500
+	id 1xjvy4-0002LA-LH; Sat, 02 Jan 2027 05:04:08 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.com>)
- id 1xjvZe-0000Ml-6c
- for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:38:56 -0500
-Received: from mail-dy1-x1336.google.com ([2607:f8b0:4864:20::1336])
+ id 1xjvy3-0002Kr-Hy
+ for qemu-devel@nongnu.org; Sat, 02 Jan 2027 05:04:07 -0500
+Received: from mail-dl1-x1232.google.com ([2607:f8b0:4864:20::1232])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.com>)
- id 1xjvZb-0006Hl-F4
- for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:38:52 -0500
-Received: by mail-dy1-x1336.google.com with SMTP id
- 5a478bee46e88-38ab58f2d41so21710839eec.0
- for <qemu-devel@nongnu.org>; Sat, 02 Jan 2027 01:38:51 -0800 (PST)
+ id 1xjvy1-0003UO-Ff
+ for qemu-devel@nongnu.org; Sat, 02 Jan 2027 05:04:07 -0500
+Received: by mail-dl1-x1232.google.com with SMTP id
+ a92af1059eb24-1cd844d8719so2255078c88.1
+ for <qemu-devel@nongnu.org>; Sat, 02 Jan 2027 02:04:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro-com.20260707.gappssmtp.com; s=20260707; t=1798882730; x=1799487530;
+ d=linaro-com.20260707.gappssmtp.com; s=20260707; t=1798884243; x=1799489043;
  darn=nongnu.org; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=i97rutyo60Vpp9+3J/ZL/9x+xRfFmy63jWKYdQtM9nE=;
- b=G57JcOP5aC7XgBKbmEJXj2B1VLHZDi1WJjxXWqEa8p98I0NpdQhxRhDeW5sXDAVyli
- YESHWuDVChxmeVPmTuO/XY6Y7/pREaaCvDMZwuTvk7a6fAmCQsTV3C7/0WrIqZo0NPdx
- DX1/r1Q44ues3thsI9pxT0GOQ8S4ZhBkSrBeEfhpKmHS5oYXSWud5W33DN3Nr19obSRq
- 7EwNUYNqbnhJ60a1rdZKFRDOJWpvFNEdrI5OuyZAEypBbvUq7WOLOSXd+6f+yQhmuYos
- Dpy2l18Y3zNS883ZYnqRMJ0k9mPELvA3QNiEdDXreSAoxvgfWSpwv3x2Z9KuPc887bbX
- eRrA==
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:to:subject:user-agent:mime-version:date:message-id
+ :from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=HPW0DzkQAt2zSX59kAK78HK/tNoAbgHE4DhSdGm2Uhw=;
+ b=E34OogEte0oVsclJyiUoY7QbGnNbLo+IExzKd+UWLMaS4jPUT5Umt4JWEuM8Frk6LW
+ wgLL4R/OoLQNZkv/lhJmIe2dK8cCj8KDOZyHZaxenB9RIMvrxJsARYBbQJNeqlhhVbBI
+ q+TxKPL0cwXTLwMqldf4QdhHGexTsOZbsDv8np6AvVMg2WWjhqUXbbRmcnDY8+r5bqdo
+ cOM7FVr3AC6lGpFsX3n6KsAAKMFRtwFXZKMkGqQSRWMP510POGk/lKeYECooFjciC0aJ
+ q5GhBSjU8sx8ZB1lQu/+HrD54LrRa+H2dOVkHI0hwuQQbY5iZ57SQn9VzoFzPdjVTVYY
+ IV3Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798882730; x=1799487530;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=i97rutyo60Vpp9+3J/ZL/9x+xRfFmy63jWKYdQtM9nE=;
- b=W8FFXUnJdzE+i9zZObAEkN/yTnPBjtYmSXwcIMHw6VsA2XwInYKrBiiIvLL6eSx/up
- JuI7qyPxNVQj3gCTOkcYFl0C3YhH4fzSZfX5fEFlAvV3PzmluTbN7VvT53UGL8h6pW0C
- B8DECQfaAHe7bIxw/63Dsn02/7GzbQ+IxprLhNLoH+M2PVCb5wpwJ4vzXzVPZ/g3J6l4
- UBv1vGqsbl1UNK64hIJep6+y9g/fDRiZfqVSXh2ITaarBfJC2c1FM7kEBqVOMEMqzzA5
- r/kgOkinzQ7o8swhwJkj+7xX9x4KutXCG2kt0CHQKMR0HyLHjIlhqlpXd2sespKMrt4J
- 8zKQ==
-X-Gm-Message-State: AB4q+uFOZe/S+epyazLOpyb7XgLBQETpBk2wDWihc9Jz90rsfEzOLfeQ
- uub8SI00FHzjL2q6EbJmZxRTlUjmJ7RUNqV9tJwGueDYijpJdoJVNlo2jHr7AyZ2ZscbyuC4wAp
- d7n5/h4o=
-X-Gm-Gg: AZFdTZfPKj1RHjhFaVHHlpzKFkVyzKpmCQNsRdgV1h5ALKHCYLDsN4EFIfyuEr880Yh
- kH/PXei7rHDJrBpG/EIuBg/fpJliOaGgwSVpS1yymwypLnNCurfsw+ewZ0anFAp1v+s7vo7XpU7
- LTPfCRw//pFuoiXJMubSKdCXrpPRmzTCYwleo45uq5GjXrgQzgD7k6gLEc0nphYKCeYKTnxOAs/
- Ow4b0QzrFYQ2El6nl8LfnUDlu60fqxFxjXxFXyYBf6zERxwOmEmfvDP3LIMxwQBF9jXrU4Z77sf
- COkqbNM3E1uJQW306IfplnXCWiwxoEwRDdTGsLp0owR3YbpcRKiVSQ05d7GG68b/uECZkQXhdSl
- 3C/YjY7pozNGi7lvHo1i2e1On7rj9MU3+LFyWBKiE7g2tpC3bCVckO9dBKBrQ9bn6srhO7Yb8zt
- Uxvzd2OrA8/RRzlJy/G+U4dH7jvojCPaVeRavKRIIPg5Lw+Aes9fL+31z0jorHBX2eFGTngFRIF
- 87rCMJo3OAwgFIhV2e6yzPI5cpXj+UrJKukYKtZKcgYLGjvXlBVh8/f4qNEebqVYS92QA3UzG67
- X+4OCqRq4A7VbqoCme+NsF8SFfMhNEwQzcmbGXAlSTyc1LWm9r/nxQw=
-X-Received: by 2002:a05:7301:2f98:b0:36a:15cb:30bf with SMTP id
- 5a478bee46e88-38b278cfbf5mr49819959eec.13.1798882729846; 
- Sat, 02 Jan 2027 01:38:49 -0800 (PST)
-Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38d1d542840sm86998274eec.20.2027.01.02.01.38.47
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 02 Jan 2027 01:38:49 -0800 (PST)
-From: Richard Henderson <richard.henderson@linaro.com>
-To: qemu-devel@nongnu.org
-Cc: Richard Henderson <richard.henderson@linaro.org>,
-	qemu-stable@nongnu.org
-Subject: [PATCH v4 75/88] target/arm: Fix GPT_NonSecureOnly test
-Date: Sat,  2 Jan 2027 20:32:46 +1100
-Message-ID: <20270102093259.2313570-76-richard.henderson@linaro.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20270102093259.2313570-1-richard.henderson@linaro.com>
-References: <20270102093259.2313570-1-richard.henderson@linaro.com>
+ d=1e100.net; s=20260707; t=1798884243; x=1799489043;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:to:subject:user-agent:mime-version:date:message-id
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=HPW0DzkQAt2zSX59kAK78HK/tNoAbgHE4DhSdGm2Uhw=;
+ b=xK+eNpkSJIHKkptUQKKU6qnj7dTnOXfhwAbtBXfd4K8epJqHcLE7YLTgq8TbP2ENrv
+ lspVEdQ3NOH2kQxIKaLwAHLEQq2Vdb8Q7QVCc9Ke2JSXXvUMNIJEZExLhkjolpA9R9t5
+ SFhyIGlR3wJK04bORZyonj/xA7fN17wJ/pRfqTjd2/1S5A2lrbW5gwN/02sFNzRQUSji
+ +dKFQM5/g+D9qESwip32+G97siXxiXuZSCqbyuoY4//Rq4wHLEzWyDvknlz8ld1MsMD6
+ M5ivT+zw34yQM/UHzlfkdyMsgP83Vq10vlyWuujoGeHX/Jd1E6UIxy+FUHNsCneASBSC
+ hm8w==
+X-Gm-Message-State: AB4q+uGHmAO3atAXfd3MtiOrmrmQR9ROWdwbLqdM3m8TrfyiPvuG1Utd
+ vQsVQyaJG0gxcY8jmeC8kPGKbQ9+pzqJJAnNyi1iowLVGgwnwllKJdBDQT3TKzDkXUj8Lmxek4u
+ i4cK0wWo=
+X-Gm-Gg: AZFdTZccXYgtFetPjDpvAV9YnGVHDyTrBL8BEJGtNfnpNBN7rAdyxhBSDgQBKYBBUBO
+ RwjHmrIG98ZsnfiRlun2LuNNMWUkWf/HuG43o5VZ6KxPuiA4sEIKI2VD2ur2eL9/74L8GRy8BtO
+ aEtgKWZA58ZKBIUgjN7Byjga8jmIZvwYnyOBh4S98+d9+rDPcn046vUZDIxHkHhosR0odB3Fmiq
+ V+YunohwKaB9KvcYdR5jfvjR46uOTn9HEyYw+0e1zrlppr7KB7YtE1B/1CXO7uJa6hagSDlQRia
+ JZTsgu8EevVDHg0i0uqw8ug0GxbyIlw5fbXkuS/ehylggAEvlbjffv9caQWwea0MZAT8Z2a5o2D
+ nctLQ+Zc4MPsRITsdBQEKFXNXv7wHKjOAB4P3F8MD8KlisfbaIjBpf9UNeAxfdAEF3RlolrUIM0
+ hHU5DrcAIuTrzJw8hFJ6q/TIhI5nxvlhLdD3nvohhOjVSbTsYduF96E1VqDM7ClosUn4tc/UJDL
+ zBAdG6sU9VaEidhCrkP5ls290uQxZCRBKcG1JIZ1j0Q5wE2ifiZrNW1pIApOYt0NEvZuE/nzmMw
+ +rDBc8EBBiYBj0UAEJAxe8qkmktbw8FDzCp623ytAN2n/rK4WfbrpfwkdQ3wzI1HUJSU
+X-Received: by 2002:a05:7022:785:b0:1ba:a4:a0a8 with SMTP id
+ a92af1059eb24-1c9b7bc7f14mr59127426c88.27.1798884243244; 
+ Sat, 02 Jan 2027 02:04:03 -0800 (PST)
+Received: from [192.168.10.140] ([180.233.125.199])
+ by smtp.gmail.com with ESMTPSA id
+ a92af1059eb24-1c15f8c886csm132591479c88.10.2027.01.02.02.04.01
+ for <qemu-devel@nongnu.org>
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Sat, 02 Jan 2027 02:04:02 -0800 (PST)
+Message-ID: <2a624016-908f-478e-97ef-8805135a372e@linaro.com>
+Date: Sat, 2 Jan 2027 20:45:26 +1100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1336;
- envelope-from=richard.henderson@linaro.com; helo=mail-dy1-x1336.google.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] linux-user: resend a signal that reaches a thread without
+ a CPU
+To: qemu-devel@nongnu.org
+References: <20261220053439.101407-1-takano32@gmail.com>
+From: Richard Henderson <richard.henderson@linaro.com>
+Content-Language: en-US
+In-Reply-To: <20261220053439.101407-1-takano32@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1232;
+ envelope-from=richard.henderson@linaro.com; helo=mail-dl1-x1232.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -98,49 +102,32 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Richard Henderson <richard.henderson@linaro.org>
+On 12/20/26 16:34, TAKANO Mitsuhiro wrote:
+> QEMU's helper threads, such as the RCU thread, leave SIGILL and SIGFPE
+> unblocked.  When a guest blocks one of them and sends it to itself
+> with kill(), the host may deliver it to such a helper thread.
+> host_signal_handler() then calls get_task_state() on a NULL thread_cpu
+> and QEMU crashes.
+> 
+> When a signal that was sent by a process reaches a thread with no CPU,
+> block it in that thread and send it to the process again, so that the
+> host delivers it to a guest thread or keeps it pending.  The original
+> siginfo (si_code, sender pid and uid, si_value) is lost, because QEMU
+> sends the signal again itself.
+> 
+> AI-used-for: code, tests
+> Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 
-The complex return value is incorrect, as it fails to fill in
-the ARMMMUFaultInfo when returning false.
+Better to block the signals up front in the helper threads.
+Then there's no need to re-send anything.
 
-Cc: qemu-stable@nongnu.org
-Fixes: ee45f4b4e9e ("target/arm: Implement GPT_NonSecureOnly")
-Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
----
- target/arm/ptw.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/target/arm/ptw.c b/target/arm/ptw.c
-index 2ce85655a3..00d1e85d91 100644
---- a/target/arm/ptw.c
-+++ b/target/arm/ptw.c
-@@ -622,11 +622,14 @@ bool arm_granule_protection_check(ARMGranuleProtectionConfig config,
-         break;
-     case 0b1101: /* non-secure only */
-         /* aa64_rme_gpc2 was checked in gpccr_write */
--        if (FIELD_EX64(gpccr, GPCCR, NSO)) {
--            return (pspace == ARMSS_NonSecure &&
--                    (ss == ARMSS_NonSecure || ss == ARMSS_Root));
-+        if (!FIELD_EX64(gpccr, GPCCR, NSO)) {
-+            goto fault_walk; /* reserved */
-         }
--        goto fault_walk;
-+        if (pspace == ARMSS_NonSecure &&
-+            (ss == ARMSS_NonSecure || ss == ARMSS_Root)) {
-+            return true;
-+        }
-+        break;
-     default:
-         goto fault_walk; /* reserved */
-     }
--- 
-2.53.0
-
+r~
 
