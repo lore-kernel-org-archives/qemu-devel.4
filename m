@@ -1,85 +1,86 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D820606A683
-	for <qemu-devel@archiver.kernel.org>; Sat,  2 Jan 2027 09:35:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58328606A683
+	for <qemu-devel@archiver.kernel.org>; Sat,  2 Jan 2027 09:36:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro-com.20260707.gappssmtp.com header.i=@linaro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Gv6XtnEI
+	dkim=pass (2048-bit key) header.d=linaro-com.20260707.gappssmtp.com header.i=@linaro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=QXX3dQse
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjvUi-0002gG-Ar; Sat, 02 Jan 2027 04:33:48 -0500
+	id 1xjvVF-0004K6-6Y; Sat, 02 Jan 2027 04:34:21 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.com>)
- id 1xjvUg-0002fI-Hf
- for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:33:46 -0500
-Received: from mail-dl1-x1233.google.com ([2607:f8b0:4864:20::1233])
+ id 1xjvVC-0004CI-RE
+ for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:34:18 -0500
+Received: from mail-dl1-x1229.google.com ([2607:f8b0:4864:20::1229])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.com>)
- id 1xjvUe-0004J5-Ms
- for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:33:46 -0500
-Received: by mail-dl1-x1233.google.com with SMTP id
- a92af1059eb24-1bbf8d5afe9so5634589c88.0
- for <qemu-devel@nongnu.org>; Sat, 02 Jan 2027 01:33:44 -0800 (PST)
+ id 1xjvVA-0000Io-J6
+ for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:34:18 -0500
+Received: by mail-dl1-x1229.google.com with SMTP id
+ a92af1059eb24-1dc305320baso3103270c88.1
+ for <qemu-devel@nongnu.org>; Sat, 02 Jan 2027 01:34:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro-com.20260707.gappssmtp.com; s=20260707; t=1798882423; x=1799487223;
+ d=linaro-com.20260707.gappssmtp.com; s=20260707; t=1798882455; x=1799487255;
  darn=nongnu.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=8c/jTWOcPwWI3VVSgmZOhMdstBWqERY1tSc0B5qfWQ4=;
- b=Gv6XtnEI9k6w2fM+Ze1Xmq+Hmrp1uqU9weF6unrt+Mv7NUmXAJMhhfXpsUcfYnTVon
- LZwQRFq4PMXkdov4/ZhnaMhge7QYUeRgATrPkTWo6Pk4NOrDNtqrVnRr+m2TN1ShUaLr
- CCT64VoiD12tWVFA8/2TpZfZs3hSgNL6OlNohaKHEI4txmzTGpgSklbTCn2RLytnHioV
- +ZnAcs3TIR0OONCbsFVR/evyGqoGaGMuf9lxrfqwt6dHoGeCfA2j7gQlZzy7X53Cmx66
- A2jwldMvTRd/AG2lS7jR++c2NekCiCn9abhTscXfCXtTb+tBY2GxMy7tKFajdjb9fC1E
- RQiQ==
+ bh=cNLSUr0LTq4nNNCDTI0BIxrrLbbV7eLIe+SuLLjZkAc=;
+ b=QXX3dQseJKMb7X6b3G4t3k61gOnU4YwgLMwxfAa4OGKt1jPWMA3v2EweX+TKXQ/v9F
+ cWBEOipd2cdLWiQMHX8rNwJ++UxRv1QhkWojeg1q+biNzBqIimIQBF7HzgTTyd7KKkx7
+ x6bVso1xhPeHnXp4Qy//gfZfK3Pdm4copIkMaCcRkWZ+1ryjahAmfuburL/WE6ilI7Ek
+ omhcTrUgEWnJD68ShsOnEVH2R+Em8SI/nfozMG4ETwuzRXScOr34lVc/914H0l/csGCf
+ Rj94TPfrhWcftoHhUzN0OxJ4bn34i0w/xrbMiLrhYl0r1HOUiTkLpiPoJVS32DrBrKsn
+ oyCA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798882423; x=1799487223;
+ d=1e100.net; s=20260707; t=1798882455; x=1799487255;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=8c/jTWOcPwWI3VVSgmZOhMdstBWqERY1tSc0B5qfWQ4=;
- b=0pAZt3WfdDuNViC9OR8xIl+jgETd0q47K7+5X752HR27wRwXwWUFxSDOiPfVPaSq/i
- 3g48jPwRNUCti8ektDPvstfTf1dxynd28WC09WUIiQIofwtqbTHLZFkq+bj60ZLB4qNp
- ZCMuNyZNPhoG174Ph040f/HqeWKhaxEI6rvAciwWKBgukSYZhX2++niienj3zVMrV6r3
- km5tG8uyRlFhG8PptMJfiUBIT3dGup8wsbU1lUE1UjwCyov2zF6ILMuxjgl5NNdpdLYa
- eTuuuukYu+pynZVBC0U97kGDEuyT0AsQe4TlDFH7VZcpxx4I9PXUkcCOBcU/FbIkPyrZ
- i1JQ==
-X-Gm-Message-State: AB4q+uE+L9JeRembEhAPy5S1TJDBFp9P6s3xKIXbK8VUiBFaYPnDG5LM
- 4EnDpN7MyE06wkHz1UdPFFF5c8q8SygjFSi7cIdFJtRnnQ2fDgoU5FtSa/7oHAd41SGWRA7sOmu
- Ig+08lHA=
-X-Gm-Gg: AZFdTZfDeQrX6nY8kCj205261gxWXA63vWQrmyGZtKWLY87uiUeo5jo19BScnBPfx8f
- zKIqQvsVgpjuzhf4XxFCrgd5ZGQ3O/IVui/9AjV6SnKgzMgqiAIcCO0GzhCU2yX5SOO5zVhjdv6
- XeJYlVGT0e49aZePvGBtHHvsFLslCgauSIkR35mzRF/lawfoU/BBWApOtz47RABvFWDrDfn53td
- tK8H2UertNZBlnWDDYI5dKJJGvxpUx1fA89rySDizGwTVJT1ec7cc4AUKyJ/PLhcXDh/VvtrNln
- qSAiDgaKIBv2etkb+a8VF9CPbJ5OHQyowpPlpkTCn0sEIxQZBakTkZXHcAy8imgCiQL92XY8U/x
- kVA5d6T9IHdobnMDEWcuJmfxpb3/sFhbIbmaIyUxevThSnpin/BFC0hzA5w+GM4Vf+6uh1NeJdj
- jSkeG/1YEAIZYDOfaVIgX2khyiJe18Uhz88xoJ4CbjJvAQkUANPEV/8Rd18pk7KnrAXsF5z0lJk
- IohEBpiCdvhXda6xn6j3Qu5xb4aThy7IiPml8KYbW4GVcSheQZq7S71TLcInRrjV1UQo6EgxpMG
- l2i9wTmWtcuURr0vmRY6Q+T2KUhFTW8+dwu8kbFAotKXz753PgwupdI=
-X-Received: by 2002:a05:7022:281:20b0:1b5:5915:bb34 with SMTP id
- a92af1059eb24-1c9b40ec12fmr32287270c88.4.1798882422537; 
- Sat, 02 Jan 2027 01:33:42 -0800 (PST)
+ bh=cNLSUr0LTq4nNNCDTI0BIxrrLbbV7eLIe+SuLLjZkAc=;
+ b=TkGB0ZClEX60VJc00RbsKP/xwMsOv7zbtqmOu3Q8kQRM2X4CNdtVGiwvQ0MO35y9mU
+ gHo5mZCFseXN38paXMPIhOHbFn/4zEyaUSUz5+16aBi9p2LHPOYcyI5yT+lmh9Cuy/pM
+ Jz0g5KZaulw3GuCYsC1WiFYiiTTJ7A9+RNz6PbkK8zld5y5KVng1w5UbX1uTPOvUZas1
+ /ZhUlEZn/K2cd7JxtOXQsa+V9Ym0zQ8/jmY0k3deRAMCwfi3A3CGGN3mZfKUHDhkn1dc
+ sCuuohDT8Eh+SAedNeE2T7aSMBpk5xCZ1xDnEIwX60nBbjrzzP5aT0M7PYqgt1ZIOmDo
+ kFZQ==
+X-Gm-Message-State: AB4q+uE55XpnJrEogb2KbWck8B4lIG09rAVRdffuJ3Uq2lUe+WH+K3vT
+ gQ1cXRewyFuJ/6N+HkZjJQzNTrLS4HzD+juoNLBb8SWfzIJ8n8SHB0OdLGELbLkjN0M2EnsJ5Kf
+ rpenZml4=
+X-Gm-Gg: AZFdTZfcvaHKt6i0az0HhHM3payMtseJTSxm6tV5eimxYt5pU5FSpMK8WKtwzRklFFE
+ BQdbBmV9W5KLd/QAyPM1hnAdzZTpB4CyFWO4PGQc50u/b8tz7MTxws7rIEU+kBB7KdoEqOlarN+
+ vyONEnaPBYtR9elTet3K9K6GJyLkx8PPCAf2iPHBH7BAY9eqk29gc7Tp/E7uujhigFMc8gknLlH
+ KuDmmdOZHQAQ7jru024yu7Ss4nZIUBCB9JH1BU8Ofcja7p0+qi2E74u+9J31yKv4O3Ukjk6fQ3i
+ 7F8d/j8iL+CP6pnp2owHWIDF5PjqmewrMpQ2CbslZKBkCOhpkW0OF7SxvkgB2W7/M9ULrEro3pY
+ Zt2DezCqNa3AsqPDMt81VyDOsP62HPgtVsQbwTnCEaY63URHPZQyL79f1Z4swCCM63pnD+9kymQ
+ DvCJzTSWL6DFN47fLBf0DEtg4OiNpuJqOL77LEWCUdy/rmUmvArLrS2OU693RwyAGzjyE1nSuZb
+ fLua402tTxAv4kqPnKEEy/Ib9Sm3LK/I79BCgTyyLoebedeg8yfeBMd0awoiAtbb/8XHs4Tirz3
+ 3b5V+EsnTDZtbZ4I4N5N2D8C0ii6oimwSs0TFRvqUGyF3x42avcLOYx8MLo/n3UL+JrZcHLZq0u
+ t
+X-Received: by 2002:a05:7022:b149:20b0:1b6:1da2:c7b2 with SMTP id
+ a92af1059eb24-1c9b8372267mr31027757c88.30.1798882454941; 
+ Sat, 02 Jan 2027 01:34:14 -0800 (PST)
 Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1c15f8c886csm132350355c88.10.2027.01.02.01.33.40
+ a92af1059eb24-1c15f8c886csm132350355c88.10.2027.01.02.01.34.13
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 02 Jan 2027 01:33:42 -0800 (PST)
+ Sat, 02 Jan 2027 01:34:14 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.com>
 To: qemu-devel@nongnu.org
 Cc: Richard Henderson <richard.henderson@linaro.org>
-Subject: [PATCH v4 17/88] accel/tcg: Add IntervalTreeRoot to CPUTLBDesc
-Date: Sat,  2 Jan 2027 20:31:48 +1100
-Message-ID: <20270102093259.2313570-18-richard.henderson@linaro.com>
+Subject: [PATCH v4 32/88] accel/tcg: Remove the victim tlb
+Date: Sat,  2 Jan 2027 20:32:03 +1100
+Message-ID: <20270102093259.2313570-33-richard.henderson@linaro.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20270102093259.2313570-1-richard.henderson@linaro.com>
 References: <20270102093259.2313570-1-richard.henderson@linaro.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1233;
- envelope-from=richard.henderson@linaro.com; helo=mail-dl1-x1233.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1229;
+ envelope-from=richard.henderson@linaro.com; helo=mail-dl1-x1229.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -106,90 +107,241 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Richard Henderson <richard.henderson@linaro.org>
 
-Add the data structures for tracking softmmu pages via balanced interval
-trees.  So far, only initialize and destroy the data structures.
+This has been functionally replaced by the IntervalTree.
 
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- include/hw/core/cpu.h | 19 +++++++++++++++++++
- accel/tcg/cputlb.c    |  6 ++++++
- 2 files changed, 25 insertions(+)
+ include/hw/core/cpu.h |   7 ---
+ accel/tcg/cputlb.c    | 113 +-----------------------------------------
+ 2 files changed, 2 insertions(+), 118 deletions(-)
 
 diff --git a/include/hw/core/cpu.h b/include/hw/core/cpu.h
-index 7f890e87e7..de39c2d03f 100644
+index fe64488740..675c937ca2 100644
 --- a/include/hw/core/cpu.h
 +++ b/include/hw/core/cpu.h
-@@ -35,6 +35,7 @@
- #include "qemu/queue.h"
- #include "qemu/lockcnt.h"
- #include "qemu/thread.h"
-+#include "qemu/interval-tree.h"
- #include "qom/object.h"
+@@ -214,9 +214,6 @@ struct CPUClass {
+ #define NB_MMU_MODES 22
+ typedef uint32_t MMUIdxMap;
  
- typedef int (*WriteCoreDumpFunction)(const void *buf, size_t size,
-@@ -272,6 +273,21 @@ struct CPUTLBEntryFull {
-             bool guarded;
-         } arm;
-     } extra;
-+
-+    /*
-+     * @itree: The start/last members describe the virtual address range
-+     * translated by this entry.
-+     */
-+    IntervalTreeNode itree;
-+
-+    /*
-+     * @ftree: The start/last members describe the virtual address range
-+     * flushed by this entry.  Some targets have two-stage page tables,
-+     * and may have different page sizes for the two stages.  In this case
-+     * @itree will report the minimum of the two pages and @ftree will
-+     * report the maximum of the two pages.
-+     */
-+    IntervalTreeNode ftree;
- };
- 
+-/* Use a fully associative victim tlb of 8 entries. */
+-#define CPU_VTLB_SIZE 8
+-
  /*
-@@ -298,6 +314,9 @@ typedef struct CPUTLBDesc {
-     CPUTLBEntry vtable[CPU_VTLB_SIZE];
-     CPUTLBEntryFull vfulltlb[CPU_VTLB_SIZE];
-     CPUTLBEntryFull *fulltlb;
-+    /* All active tlb entries for this address space. */
-+    IntervalTreeRoot iroot;
-+    IntervalTreeRoot froot;
- } CPUTLBDesc;
- 
- /*
+  * The full TLB entry, which is not accessed by generated TCG code,
+  * so the layout is not as critical as that of CPUTLBEntry. This is
+@@ -309,10 +306,6 @@ typedef struct CPUTLBDesc {
+     /* maximum number of entries observed in the window */
+     size_t window_max_entries;
+     size_t n_used_entries;
+-    /* The next index to use in the tlb victim table.  */
+-    size_t vindex;
+-    /* The tlb victim table, in two parts.  */
+-    CPUTLBEntry vtable[CPU_VTLB_SIZE];
+     /* All active tlb entries for this address space. */
+     IntervalTreeRoot iroot;
+     IntervalTreeRoot froot;
 diff --git a/accel/tcg/cputlb.c b/accel/tcg/cputlb.c
-index 6f0e00b80b..c34a06eda0 100644
+index ef27fd8d96..5e8c3aa5b1 100644
 --- a/accel/tcg/cputlb.c
 +++ b/accel/tcg/cputlb.c
-@@ -276,6 +276,8 @@ static void tlb_mmu_flush_locked(CPUTLBDesc *desc, CPUTLBDescFast *fast)
-     for (size_t i = 0, n = CPU_VTLB_SIZE; i < n; ++i) {
-         desc->vtable[i] = EMPTY_FASTTLB;
+@@ -263,13 +263,9 @@ static CPUTLBEntryFull *ftree_lookup_next(CPUTLBEntryFull *node,
+ static void tlbfast_mmu_flush_locked(CPUTLBDesc *desc, CPUTLBDescFast *fast)
+ {
+     desc->n_used_entries = 0;
+-    desc->vindex = 0;
+     for (size_t i = 0, n = tlb_n_entries(fast); i < n; ++i) {
+         fast->table[i] = EMPTY_FASTTLB;
      }
-+    interval_tree_free_nodes(&desc->iroot, offsetof(CPUTLBEntryFull, itree));
-+    memset(&desc->froot, 0, sizeof(desc->froot));
+-    for (size_t i = 0, n = CPU_VTLB_SIZE; i < n; ++i) {
+-        desc->vtable[i] = EMPTY_FASTTLB;
+-    }
  }
  
  static void tlb_flush_one_mmuidx_locked(CPUState *cpu, int mmu_idx,
-@@ -297,6 +299,8 @@ static void tlb_mmu_init(CPUTLBDesc *desc, CPUTLBDescFast *fast, int64_t now)
-     fast->mask = (n_entries - 1) << CPU_TLB_ENTRY_BITS;
-     fast->table = g_new(CPUTLBEntry, n_entries);
-     desc->fulltlb = g_new(CPUTLBEntryFull, n_entries);
-+    memset(&desc->iroot, 0, sizeof(desc->iroot));
-+    memset(&desc->froot, 0, sizeof(desc->froot));
-     tlb_mmu_flush_locked(desc, fast);
+@@ -303,11 +299,6 @@ static inline void tlb_n_used_entries_inc(CPUState *cpu, uintptr_t mmu_idx)
+     cpu->neg.tlb.d[mmu_idx].n_used_entries++;
  }
  
-@@ -336,6 +340,8 @@ void tlb_destroy(CPUState *cpu)
+-static inline void tlb_n_used_entries_dec(CPUState *cpu, uintptr_t mmu_idx)
+-{
+-    cpu->neg.tlb.d[mmu_idx].n_used_entries--;
+-}
+-
+ void tlb_init(CPUState *cpu)
+ {
+     int64_t now = get_clock_realtime();
+@@ -431,46 +422,6 @@ static bool tlb_hit_page_mask_anyprot(CPUTLBEntry *tlb_entry,
+             page == (tlb_entry->addr_code & mask));
+ }
  
-         g_free(fast->table);
-         g_free(desc->fulltlb);
-+        interval_tree_free_nodes(&desc->iroot,
-+                                 offsetof(CPUTLBEntryFull, itree));
+-static inline bool tlb_hit_page_anyprot(CPUTLBEntry *tlb_entry, vaddr page)
+-{
+-    return tlb_hit_page_mask_anyprot(tlb_entry, page, -1);
+-}
+-
+-/**
+- * tlb_entry_is_empty - return true if the entry is not in use
+- * @te: pointer to CPUTLBEntry
+- */
+-static inline bool tlb_entry_is_empty(const CPUTLBEntry *te)
+-{
+-    return te->addr_read == -1 && te->addr_write == -1 && te->addr_code == -1;
+-}
+-
+-/* Called with tlb_c.lock held */
+-static bool tlb_flush_entry_mask_locked(CPUTLBEntry *tlb_entry,
+-                                        vaddr page,
+-                                        vaddr mask)
+-{
+-    if (tlb_hit_page_mask_anyprot(tlb_entry, page, mask)) {
+-        *tlb_entry = EMPTY_FASTTLB;
+-        return true;
+-    }
+-    return false;
+-}
+-
+-static inline bool tlb_flush_entry_locked(CPUTLBEntry *tlb_entry, vaddr page)
+-{
+-    return tlb_flush_entry_mask_locked(tlb_entry, page, -1);
+-}
+-
+-/* Called with tlb_c.lock held */
+-static void tlbdesc_flush_vtlb_page_mask_locked(CPUTLBDesc *d, vaddr page,
+-                                                vaddr mask)
+-{
+-    for (int k = 0; k < CPU_VTLB_SIZE; k++) {
+-        tlb_flush_entry_mask_locked(&d->vtable[k], page, mask);
+-    }
+-}
+-
+ typedef struct {
+     vaddr start;
+     vaddr last;
+@@ -563,7 +514,6 @@ static void tlb_flush_range_by_mmuidx_async_0(CPUState *cpu,
+                     *entry = EMPTY_FASTTLB;
+                     desc->n_used_entries--;
+                 }
+-                tlbdesc_flush_vtlb_page_mask_locked(desc, page, d.mask);
+             }
+         }
+ 
+@@ -748,15 +698,6 @@ static void tlb_reset_dirty_range_locked(CPUTLBEntry *ent,
      }
  }
  
+-/*
+- * Called with tlb_c.lock held.
+- * Called only from the vCPU context, i.e. the TLB's owner thread.
+- */
+-static inline void copy_tlb_helper_locked(CPUTLBEntry *d, const CPUTLBEntry *s)
+-{
+-    *d = *s;
+-}
+-
+ /* This is a cross vCPU call (i.e. another vCPU resetting the flags of
+  * the target vCPU).
+  * We must take tlb_c.lock to avoid racing with another vCPU update. The only
+@@ -771,18 +712,11 @@ void tlb_reset_dirty(CPUState *cpu, uintptr_t start, uintptr_t length)
+      */
+     for (MMUIdxMap work = cpu->neg.tlb.c.dirty; work != 0; work &= work - 1) {
+         int mmu_idx = ctz32(work);
+-        CPUTLBDesc *desc = &cpu->neg.tlb.d[mmu_idx];
+         CPUTLBDescFast *fast = cpu_tlb_fast(cpu, mmu_idx);
+-        unsigned int n = tlb_n_entries(fast);
+-        unsigned int i;
+ 
+-        for (i = 0; i < n; i++) {
++        for (size_t i = 0, n = tlb_n_entries(fast); i < n; i++) {
+             tlb_reset_dirty_range_locked(&fast->table[i], start, length);
+         }
+-
+-        for (i = 0; i < CPU_VTLB_SIZE; i++) {
+-            tlb_reset_dirty_range_locked(&desc->vtable[i], start, length);
+-        }
+     }
+     qemu_spin_unlock(&cpu->neg.tlb.c.lock);
+ }
+@@ -812,9 +746,6 @@ static void tlb_set_dirty(CPUState *cpu, vaddr addr)
+         int mmu_idx = ctz32(work);
+ 
+         tlb_set_dirty1_locked(tlb_entry(cpu, mmu_idx, addr), addr);
+-        for (int k = 0; k < CPU_VTLB_SIZE; k++) {
+-            tlb_set_dirty1_locked(&cpu->neg.tlb.d[mmu_idx].vtable[k], addr);
+-        }
+     }
+     qemu_spin_unlock(&cpu->neg.tlb.c.lock);
+ }
+@@ -852,7 +783,6 @@ void tlb_set_page_full(CPUState *cpu, int mmu_idx,
+     MemoryRegionSection *section;
+     MemoryRegion *mr;
+     uintptr_t addend;
+-    CPUTLBEntry *te;
+     hwaddr iotlb, xlat, paddr_page;
+     CPUTLBEntryFull *node;
+     vaddr addr_page, page_size;
+@@ -891,8 +821,6 @@ void tlb_set_page_full(CPUState *cpu, int mmu_idx,
+         iotlb = xlat;
+     }
+ 
+-    te = tlb_entry(cpu, mmu_idx, addr_page);
+-
+     /*
+      * Hold the TLB lock for the rest of the function. We could acquire/release
+      * the lock several times in the function, but it is faster to amortize the
+@@ -905,22 +833,6 @@ void tlb_set_page_full(CPUState *cpu, int mmu_idx,
+     /* Note that the tlb is no longer clean.  */
+     tlb->c.dirty |= 1 << mmu_idx;
+ 
+-    /* Make sure there's no cached translation for the new page.  */
+-    tlbdesc_flush_vtlb_page_mask_locked(desc, addr_page, -1);
+-
+-    /*
+-     * Only evict the old entry to the victim tlb if it's for a
+-     * different page; otherwise just overwrite the stale data.
+-     */
+-    if (!tlb_hit_page_anyprot(te, addr_page) && !tlb_entry_is_empty(te)) {
+-        unsigned vidx = desc->vindex++ % CPU_VTLB_SIZE;
+-        CPUTLBEntry *tv = &desc->vtable[vidx];
+-
+-        /* Evict the old entry into the victim tlb.  */
+-        copy_tlb_helper_locked(tv, te);
+-        tlb_n_used_entries_dec(cpu, mmu_idx);
+-    }
+-
+     /* Replace an old IntervalTree entry, or create a new one. */
+     node = itree_lookup_addr(desc, addr_page);
+     if (!node) {
+@@ -1096,29 +1008,8 @@ static bool tlb_lookup(CPUState *cpu, TLBLookupOutput *o,
+         goto found;
+     }
+ 
+-    /* Secondary lookup in the victim tlb. */
+-    for (size_t vidx = 0; vidx < CPU_VTLB_SIZE; ++vidx) {
+-        CPUTLBEntry *ventry = &desc->vtable[vidx];
+-
+-        cmp = tlb_read_idx(ventry, access_type);
+-        if (tlb_hit(cmp, addr)) {
+-            /* Found entry in victim tlb, swap tlb and iotlb.  */
+-            CPUTLBEntry tmpe;
+-
+-            qemu_spin_lock(&cpu->neg.tlb.c.lock);
+-            copy_tlb_helper_locked(&tmpe, entry);
+-            copy_tlb_helper_locked(entry, ventry);
+-            copy_tlb_helper_locked(ventry, &tmpe);
+-            qemu_spin_unlock(&cpu->neg.tlb.c.lock);
+-
+-            full = entry->full;
+-            tcg_debug_assert(full);
+-            goto found;
+-        }
+-    }
+-
+     /*
+-     * Next, lookup in the interval tree.
++     * Secondary lookup in the interval tree.
+      * If permissions check fails, or if it's a subpage translation,
+      * fall through to tlb_fill_align anyway to allow the target to
+      * raise required permission faults.
 -- 
 2.53.0
 
