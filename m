@@ -1,90 +1,90 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A51606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02183606A683
 	for <qemu-devel@archiver.kernel.org>; Sat,  2 Jan 2027 00:05:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro-com.20260707.gappssmtp.com header.i=@linaro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=A0Y5CaZ2
+	dkim=pass (2048-bit key) header.d=linaro-com.20260707.gappssmtp.com header.i=@linaro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Z/OBDwjT
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjmbq-00063P-Up; Fri, 01 Jan 2027 19:04:34 -0500
+	id 1xjmbi-00062K-Ol; Fri, 01 Jan 2027 19:04:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.com>)
- id 1xjmbm-00062u-3w
- for qemu-devel@nongnu.org; Fri, 01 Jan 2027 19:04:31 -0500
-Received: from mail-dy1-x1332.google.com ([2607:f8b0:4864:20::1332])
+ id 1xjmba-00061y-U7
+ for qemu-devel@nongnu.org; Fri, 01 Jan 2027 19:04:21 -0500
+Received: from mail-dy1-x132a.google.com ([2607:f8b0:4864:20::132a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.com>)
- id 1xjmbj-0006bJ-Vk
- for qemu-devel@nongnu.org; Fri, 01 Jan 2027 19:04:29 -0500
-Received: by mail-dy1-x1332.google.com with SMTP id
- 5a478bee46e88-33fb4680717so925700eec.1
- for <qemu-devel@nongnu.org>; Fri, 01 Jan 2027 16:04:27 -0800 (PST)
+ id 1xjmbX-0003ra-K9
+ for qemu-devel@nongnu.org; Fri, 01 Jan 2027 19:04:17 -0500
+Received: by mail-dy1-x132a.google.com with SMTP id
+ 5a478bee46e88-38ab58f2d41so21211457eec.0
+ for <qemu-devel@nongnu.org>; Fri, 01 Jan 2027 16:04:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro-com.20260707.gappssmtp.com; s=20260707; t=1798848266; x=1799453066;
+ d=linaro-com.20260707.gappssmtp.com; s=20260707; t=1798848254; x=1799453054;
  darn=nongnu.org; 
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :references:to:subject:user-agent:mime-version:date:message-id:from
  :from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=aUyHo5HtgGcsHqFwgttnd1csRNYec6bNUjoG+CXkPlI=;
- b=A0Y5CaZ2Fn8c59v5HKDA6AQiabDn2U0myfYTs3GQ21LO3AGRyNtaZuJlrDk/PKcH0A
- F8INCL0M9wB0f4nBAx8K8w81hF3sFDBLBF2TcPq0kLi2J6uRLIyWEU7FQ4Ex9WR73JDr
- vlVSthiVV+JKCUZgU4ghAuPt2/wdQUwsOZpuwkMGU+nQTWkJiyEEjbauyHVmOUIErMrX
- ofg1PeeqCBAEL59M7T/LTu0jtS4FngtVActJ8H5qvBtuVTZD1aBsFtRzIMOp9+e1HNb2
- 5L9kJdAyGaQZYRCMQcahqe5q8+8RbemMGaea1qGjaxorNqF2YDOk8idsrgNhExkKJ9aG
- i4Zw==
+ bh=+g7CJfGQC86wjACRaDiS51tw2nfZQyJYO0RAvt5jO/c=;
+ b=Z/OBDwjTW4nrXzeI3oHm055yThzPVmiY0QAS+uKDiUFXNp/hGVThQIz0vAzVygm1UI
+ WJUh1o+NW2w+2cQB3SOkx+L8E8drcKduD5KUrkaNGeGu6OAFcYyDbtu1c6e79Z3C7pTB
+ wxChOR9USwBYYvoh3P+kkbuMou1ZHj9L1uzLpm+5oEwnyIVdEFzn7hA31giNN8gOUm0O
+ SrysW6QeGzkG1GR1YuoDe65pJRs0s7K+V7K4JPLd0zeja/GdH1MH/jqKDGVqBu1D5Goi
+ IiRVWtsB6WStHxFOoZaNNDzZE0CuCkjasFyiE33ce4iG6eUHvXbcQqLSC7juvb4iAukS
+ QO8A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798848266; x=1799453066;
+ d=1e100.net; s=20260707; t=1798848254; x=1799453054;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :references:to:subject:user-agent:mime-version:date:message-id:from
  :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=aUyHo5HtgGcsHqFwgttnd1csRNYec6bNUjoG+CXkPlI=;
- b=FA/3WWdJJefa270SLxOmyuN1XYsx47Nb0u5b+4bIu66xWIGh50yUy/edx/5ZTy7urz
- jcwOAnrSIaHj3am9AtRguWGBpfdIS96+EJp4wO/sacY9Ll29QcmSzDv2JzrrT7fd6TTD
- +R8vqkV87SFeScYN+wEzJGhh07slmq4LUPU9DVZaUkfqiKWAwrIbqyQHXQFO7JxKk9hw
- T4We1jJ61RaTOHNkP7HqKL1bUqclg9Mn+kW1226aokFdtoQ6KwgqRqmK18ZT87z0s9NB
- sAQcsfMZlz4LsVf0+g+KhTKYGZJuy/kSA0TMSATyTy9AT1Ja6gkq6g6R7qu1JGBqEz81
- vzpQ==
+ bh=+g7CJfGQC86wjACRaDiS51tw2nfZQyJYO0RAvt5jO/c=;
+ b=EusI+m6Mrv/yd90Ah1orv65aSEKe00vCN+gRhUW3edg/ENDzdZdtKPQJYxulccHvj6
+ MtUxMTC4zhhTzeFgNT4mCM9NeishNyDGvCOpqHlmqMt2VzYxE9HaEGUGXN5wS8D1gHRn
+ rU4MRJ58A+OHWo0yZGw4tEJr2j2BqnGRq0bCuKO9/Ok0WHX5t9XqdOzFwOAtcS+/dqtT
+ HnT568oxP2KgUCJYZQo0AolMp/TY/T9FnCLDcGddSuM7eYbY1Fob1bT8KPy3/kL0hIyj
+ BggAOgiLOTCYlbYZPV0ONigRPtjy8Ffg4m7O+PHZqQHe+UPvWwO9889eNsZCCM/WPoL8
+ PMjQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErG7Q6MU9/rrlEJBliq5+oD2LkFb7H9sAQKXiEor/qnKX6PKwm16isYglh/pFfcUEJBEadxzttPQ/2n/@nongnu.org
-X-Gm-Message-State: AB4q+uFBwqCRA89hAZJncHjJjurnSb9QE3H8eEJbuXFFY46Uuz0atiXM
- 6ul+KYFzovIW809iDyvvtPOg85XNiNc6XmWTL+BGIUjoattQg1cogYC1Em7rwz6r+PQ=
-X-Gm-Gg: AZFdTZdV5YXfl+nstfoCjSMROC7t0AY6Mbe1bBOrXL7sbNC9xa2TSUyvMB1CumvU92u
- dawCRq7n/TfQpN0BlwIwpHWjaQscZIIeKPcwb9uU0BUNjgU4I4S+JKPAFaxkgkVGvmlRqOGP4jQ
- y8n1fGuBRcswBwTpm25YgIqrVj3vX/kq7hsTFmnenbHiakBMut8+IRRoViZ69QoCpwIPW6/ElbJ
- mRIwktrS+MOnO9Jbb85a1Bg81LiaMo7ByJiSEMwcpE+C7g1ha+fCLM4KlZ4QObWJxX2yeHPioiJ
- BzDKfN1/kpTGmNNL0fzA/S94YyaLwnVJXvSuz1wzUiOcnjN3EhcSeJVjcebXYa3+0jgA1u2vvt8
- 4dnt5eEXEdgeUWtPxeWXnSNGwmvR+3R9YY6GnS4lQ5U0yXna6wQOgBWajyFBxz3ZYu5MGYqJfll
- xEF85lru01im28jG1w10dE2se6X93jR+6O99W2gtJs+0u7XOlgyiEhv+FChDQdEz4yIDOp84yCa
- CuMOetdYJW002Owu8NTWKokEvIUoqsZh8nbZuitg8Ff1CbAOBR9x39638RR6CihpqujfwQKQSQb
- UniMyPDuScDtJIGMiE+zpN5G3js7WBBsdax2mW3vg0za9H7+4+KGE/rLdu3bAAAEXx4p
-X-Received: by 2002:a05:7300:434b:b0:386:ad3b:a48a with SMTP id
- 5a478bee46e88-38b278cf54fmr54264904eec.5.1798848266235; 
- Fri, 01 Jan 2027 16:04:26 -0800 (PST)
+ AL+hErF7+2jtuEmBBulBHfadP4Yk7qg9JVtJk1pFKFaDMGeksRolGCw26LWIb5T0qaesknvhyuXxiskFngtE@nongnu.org
+X-Gm-Message-State: AB4q+uHVgXmdMShZFsZCCHdcDU69Os46xJAObQgFXfRkCmOiE75QQNFI
+ ydODzZT5YAexRGto5HlRChlh9UoR8XgfVcpphXqXMehqTUjqysyrjoC3cEnjDNT2XR4=
+X-Gm-Gg: AZFdTZf3PfEEZBEbxU47KYuScWYtriCn9xFhzmZcMuJ0t3/wzqF64iwx/5t6Mu3tfwu
+ QvNbMFUXJ0QGuwKz0VD875VU7+oSAWZrqwnvVbQcovNk1PZ+eacJ8yHs5rtZLfwEw7kVZfPVApr
+ cyf8HKcBF2f7Bef980j/wyBt3EaYWIk94inUObC3mUyEHPXfec2d/PRfS2XDhOyeF9DjSv9JWtu
+ ataSssHHC+KujzHi8irzfj03VGOEwmjLiF5x98xBKCeDyc7Xe6UR4Xx0ys5nTokWfuudP2fg52X
+ ZkzVjtFgYtLORxxzzq+sRSo6VcmyLoDUJpUcEj5CTGQoPzwkg3nxPaOTr881ttMlkNxyJK3vU6J
+ 1EY0ZFtXEYn4Q5nTMnY5RvvgGhc5Yi4qYQlQhsULoU5MI+lAMMnIOfv+AgHNMPOZiICI3/9kVvQ
+ ZmkOyzyuFEkqcIWr1obGKfMx98X7RjgypBMbSeaoBbF2HoFR9ifnQFhdOnIyw8CUo0ygn0ngEGi
+ +bxJdTJhquxiTLk37W5yOMETZKY5Zw4WqWEKsJzNG0CHt6imHEh1TA2NtmkN1hM3sg9TMg2tGom
+ fAu7RGKDxTAb0fgGgRBP3O7qqAT/9WJxwueQKsqTKwUhN2Fh2xfvl4u/abBVvJg8ZeOr
+X-Received: by 2002:a05:7300:f692:b0:38a:cbdb:3695 with SMTP id
+ 5a478bee46e88-38b27896b1dmr52526627eec.8.1798848253674; 
+ Fri, 01 Jan 2027 16:04:13 -0800 (PST)
 Received: from [192.168.10.140] ([180.233.125.199])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38bfd67a38asm107651459eec.3.2027.01.01.16.04.24
+ 5a478bee46e88-38d2c04302asm74780548eec.13.2027.01.01.16.04.11
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 01 Jan 2027 16:04:25 -0800 (PST)
+ Fri, 01 Jan 2027 16:04:13 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.com>
 X-Google-Original-From: Richard Henderson <richard.henderson@linaro.org>
-Message-ID: <955e6185-87e3-4d1e-9e38-ab05ad7f1145@linaro.org>
-Date: Sat, 2 Jan 2027 11:04:21 +1100
+Message-ID: <a838c192-126c-4b29-9947-143dacf9b254@linaro.org>
+Date: Sat, 2 Jan 2027 11:04:08 +1100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PULL 00/29] Mostly i386 patches for 2027-01-01
-To: Paolo Bonzini <pbonzini@redhat.com>, qemu-devel@nongnu.org
-References: <20270101205514.2322866-1-pbonzini@redhat.com>
+Subject: Re: [PULL 00/18] PPC PR for 2027-01-02
+To: Harsh Prateek Bora <harshpb@linux.ibm.com>, qemu-devel@nongnu.org
+References: <20270101190322.26493-20-harshpb@linux.ibm.com>
 Content-Language: en-US
-In-Reply-To: <20270101205514.2322866-1-pbonzini@redhat.com>
+In-Reply-To: <20270101190322.26493-20-harshpb@linux.ibm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1332;
- envelope-from=richard.henderson@linaro.com; helo=mail-dy1-x1332.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::132a;
+ envelope-from=richard.henderson@linaro.com; helo=mail-dy1-x132a.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -109,42 +109,24 @@ X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 1/2/27 07:54, Paolo Bonzini wrote:
+On 1/2/27 06:03, Harsh Prateek Bora wrote:
 > The following changes since commit a8576ec53c3204c6335270e7b71270da272bf56a:
 > 
 >    Merge tag 'hw-misc-20261229' ofhttps://github.com/philmd/qemu into staging (2026-12-30 06:48:10 +1100)
 > 
 > are available in the Git repository at:
 > 
->    https://gitlab.com/bonzini/qemu.git tags/for-upstream
+>    https://gitlab.com/harshpb/qemu.git tags/pull-ppc-for-12.0-20270102
 > 
-> for you to fetch changes up to 44082b10051836fba68a3c2cb6f14ce258ccfce7:
+> for you to fetch changes up to c3e8e4bc3e1dbec22221a2da85908c3c0add77a9:
 > 
->    i386/sev: Implement usable_phys_bits() for SEV guests (2027-01-01 21:39:47 +0100)
+>    docs/system/ppc: Add Power12 to the pseries supported processors (2027-01-01 22:43:00 +0530)
 > 
 > ----------------------------------------------------------------
-> * docs/devel: fix the escaping in the llm-usage docs
-> * .skills: fix broken links from .claude/.gemini dirs
-> * tcg: add implementation of XXEVAL/VPTERNLOG in common code
-> * target/i386: Add vmx-ept-sss feature for supervisor shadow-stack control
-> * target/i386/cpu: Add back x-hv-synic-kvm-only property
-> * target/i386: Do not switch to MMX mode for CVTPI2PS/CVTPI2PD with memory operand
-> * target/i386: do not zero-extend BSR/BSF dest when source is zero
-> * target/i386: Set aliased x87 exponent bits to all 1s for MMX register writes
-> * target/i386/tcg: allow VEX to use b or w operand sizes for TARGET_I386
-> * target/i386/tcg: avoid gen_compute_eflags for CLC/CMC/STC
-> * target/i386/tcg: ensure cc_op_dirty is clear after assume_cc_op()
-> * target/i386/tcg: move operand extensions to decoding
-> * tests/tcg: i386: replace x86.csv with insn.json from x86-64.net
-> * win32: use __USE_MINGW_SETJMP_NON_SEH instead of overriding setjmp/longjmp
-> * hw/audio/sb16: validate restored mixer register index
-> * linux-user/i386: Clear the direction flag for signal handlers
-> * scripts: Convert make-config-poison, hxtool, qemu-version to Python
-> * target/i386: Allow execution of INVD and WBINVD only when CPL==0
-> * target/i386/tcg: flush the TLB on SMM entry and exit
-> * target/i386/tcg: fix EIP truncation for wrapping near branches
-> * drop ui/icons/Makefile
-> * hw/i386/microvm: Keep PCIe MMIO64 below TDX/SEV attribute bits
+> PPC PR for 12.0
+> - Add base enablement for Power12 CPU
+> - Removal of deprecated pseries 5.x
+> - Misc fixes across multiple ppc subsystems
 
 Applied, thanks.
 
