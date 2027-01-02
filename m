@@ -1,60 +1,61 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C300606A31F
-	for <qemu-devel@archiver.kernel.org>; Sat,  2 Jan 2027 07:07:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5305F606A31F
+	for <qemu-devel@archiver.kernel.org>; Sat,  2 Jan 2027 07:07:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DsXqvmV4
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PnrkOyuP
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjtD4-0004ZH-43; Sat, 02 Jan 2027 02:07:26 -0500
+	id 1xjtBl-0003Sc-IW; Sat, 02 Jan 2027 02:06:07 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xjtCS-0003n5-Lp
- for qemu-devel@nongnu.org; Sat, 02 Jan 2027 02:06:52 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ id 1xjtBg-0003S5-6x
+ for qemu-devel@nongnu.org; Sat, 02 Jan 2027 02:06:01 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xjtCN-0000KE-FL
- for qemu-devel@nongnu.org; Sat, 02 Jan 2027 02:06:46 -0500
+ id 1xjtBe-0005wQ-BI
+ for qemu-devel@nongnu.org; Sat, 02 Jan 2027 02:05:59 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1798873600;
+ s=mimecast20190719; t=1798873557;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=zvyAY1ETtYWRSc7ouh745NuPZRUioG8qwxPWDnV9jbk=;
- b=DsXqvmV4SQARwvrRS7wEAZUhx4nFHCcySb8s9smHkjirO0h5caRJtgokLvJt2L0lBFNw1Z
- +hDGMmm7aaTrWc/BxyydZ2DA0wpbwW5UugobqMkLzbdmaaDUjDbuld/WXki9hnWqYEiITV
- jioDq15lXpCb2TV1Jpe5dYaSOTzun0U=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ bh=Ok6zFhQaJxUTW8J9R7ud+iAg6Ti/OJYpL3BVC56xy7I=;
+ b=PnrkOyuPcbT1Snsw/MA9ZKIhRJOvu91VDXh6SN/wIRHwzCzXA2HAxPkVQdenSVPpN7fdN6
+ 5J8/cd66OmoOSyqTRIQTfmgwqLbx9qm565sNmEHMXoIXChhgL1SaoxtfXm4c38L4CjqHoK
+ R34sp4GEq5mkZaxq+6iD91nXVshpqIM=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-645-ODiblgpnMU6PHUxB14cxyg-1; Sat,
- 2 Jan 2027 07:06:34 +0000
-X-MC-Unique: ODiblgpnMU6PHUxB14cxyg-1
-X-Mimecast-MFC-AGG-ID: ODiblgpnMU6PHUxB14cxyg_1798873593
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-104-s1DAr7fAPve-ca0Zm_2iEw-1; Sat,
+ 2 Jan 2027 07:05:55 +0000
+X-MC-Unique: s1DAr7fAPve-ca0Zm_2iEw-1
+X-Mimecast-MFC-AGG-ID: s1DAr7fAPve-ca0Zm_2iEw_1798873554
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 87F671800618; Sat,  2 Jan 2027 07:06:33 +0000 (UTC)
+ by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id B4528180049F; Sat,  2 Jan 2027 07:05:54 +0000 (UTC)
 Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
- by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 2096B180064F; Sat,  2 Jan 2027 07:06:31 +0000 (UTC)
+ by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id A917B180470B; Sat,  2 Jan 2027 07:05:53 +0000 (UTC)
 From: =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-Date: Sat, 02 Jan 2027 11:05:35 +0400
-Subject: [PATCH v10 17/26] hw/display/vhost-user-gpu: handle display socket EOF
+Date: Sat, 02 Jan 2027 11:05:23 +0400
+Subject: [PATCH v10 05/26] contrib/vhost-user-gpu: report frontend send
+ failures to the guest
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270102-issue-4848-v10-17-17d52b982b55@redhat.com>
+Message-Id: <20270102-issue-4848-v10-5-17d52b982b55@redhat.com>
 References: <20270102-issue-4848-v10-0-17d52b982b55@redhat.com>
 In-Reply-To: <20270102-issue-4848-v10-0-17d52b982b55@redhat.com>
 To: qemu-devel@nongnu.org
@@ -63,25 +64,25 @@ Cc: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>,
  =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>, 
  "Michael S. Tsirkin" <mst@redhat.com>, 
  Stefano Garzarella <sgarzare@redhat.com>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2779;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8702;
  i=marcandre.lureau@redhat.com; h=from:subject:message-id;
- bh=4O9WqiKB++E0rYjgNlf0QAFzaInL8AElLysOkDpg4Yw=;
- b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrOKG94BQLPWK38owvAxS1CqmTaJ2tgzVnl//1K
- Ij6npjpwvuJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCazihvQAKCRDa6OEJdZac
- 5bVFD/93NHTjHMyzq4fENxASq3GUu1cpmpCR9Qs4UYZwOiey2/3tNArSsl/nVbuS+rjlwjrj5UV
- BOjBUbrAtxauXNXzaQBEpYQkXTnYnGzf217vX4tIoVupLiVD9wJZy20xu/N9pbZqGobfJSrzrah
- l0sv/zu5ZSTNM0+jL9A/QOnqcyuVHQpiD8QdnLG2PBsyhpDtCZH3FTTmFpr7HsMEEmLO7fRCdig
- mYaCcPBCUJCcztTH+Uh4hjQsMyib+go66cmVtR/HuD144h8pVUM2CTQz3rkKLam5cjrj52LoGJ7
- I2wsqiP7UxKB7l0f9obnbE2MRIFSipFEqmAKTkQ6BueGzrkDb+H0Xn2Azq8yR2T5nNK6UNuBJfP
- Sebkam28rSceJ3jetM4Dw9fTU+aNpfs2AhSGybqw3eqfX6t1FvClhrjEup/19uxqyXCU1epkigx
- sCLgbXhm1a1COFSyLQzWQcWXF67g1VMcGxQiCTJ09azai364qQyL3wuIXDGtCXlsco11Qt3/cz4
- i2ao3gMpBeDNYs5TtYWoLEF/eY8+Q8G2Ub5q0p5mUl2kXKqN9N6FWoODsMPKbkGrfT3HJ9xY9mO
- zLtI+a+4hpVO0iseJIUbyYwiA7OosO0wTzyY132uqixiKX7oBuvH/8r9mZdT6kcIH5aNJRmm+o4
- TpgbRvKZdEm26hw==
+ bh=/OCZ2AtwEIuPvn0uFF9TZ0mLl4snhrx6XnVfVt9wvss=;
+ b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrOKG8Z7pUQAJbGLFlNcZCHBq6UFuTHIC16U2s+
+ PAaRiPG4FqJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCazihvAAKCRDa6OEJdZac
+ 5f7SEACtfSCmbOYx3Bvh8ovkcb8BPSdAlAMD3PwX19KVk4n9+ij7zQUVHxU5uMhZOn5UUtasjze
+ zJmYA0l1cLP1BHRRTmpEhajU5h3AsOMe2xLTuK0s5UpqmMitt1K8qm0SMH2g44vT00OcA+0L+a3
+ G1TTBk5u8IlF5N9zjJRozGIxYDpTP+YKTWjC2+6Uq4S8T6jEts1cexv2aaGaKDinRbH5TStQch8
+ ey5WJXWlOi9NwoAa0RmsXAPEr0qGaoUY6dnyfVR4bWbgt+BoZctSb89CKEQSu1oZQfWGaWukAzn
+ jDIbZLGvPL/rtEB3HJyw53ht3Roc44Rs2EBSZp632sdZUc8RBG4im4am1A5yaN0haDeAAMvoM//
+ obNijfLN814kXKeQpZwijGwSSwqYC/XmtOTLH7uNi0ZtyYHrCgSTdH3bQ5xfdM+YyjRBsltxUcd
+ g8aRBncpJHlDCmvTURESPSOUP8MpkSqRAyxX/Dfl/a9M6CK3Opv4uw5tFatZUNRY8ZQa5v7kFep
+ hu8J8WjUdzMK93Zb514iMtUBJhL0uuR51yxes1dc1MzKkc5lsOXLNLbQZW/1u2nczxaGwDT3Ath
+ j6OSxiysMBlFkcdWSRYPI6jZsV6qOMjSlY2vgcAT57vS6QDPY+KKL1OKf8F57mOgqE5U+r8GcuA
+ bjtX9zVU4zN7CPg==
 X-Developer-Key: i=marcandre.lureau@redhat.com; a=openpgp;
  fpr=87A9BD933F87C606D276F62DDAE8E10975969CE5
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
-Received-SPF: pass client-ip=170.10.129.124;
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+Received-SPF: pass client-ip=170.10.133.124;
  envelope-from=marcandre.lureau@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -38
@@ -89,7 +90,7 @@ X-Spam_score: -3.9
 X-Spam_bar: ---
 X-Spam_report: (-3.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.134,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
  SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -109,76 +110,258 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The socket chardev closes its fd on EOF, but vhost_gpu_fd is left
-pointing to it. The next DRIVER_OK then sees a display socket and skips
-creating a replacement.
+vg_send_msg() closes the GPU socket when a write fails, but returns
+nothing, so commands that depend on the frontend complete with
+VIRTIO_GPU_RESP_OK_NODATA even though nothing reached it.
 
-Watch the chardev close event to drop the fd handler, reset
-vhost_gpu_fd, and clear backend_blocked so a pending DMABUF_UPDATE
-acknowledgement cannot be sent on a replacement socket. Release the
-closed chardev before setting up a new socket.
+Worse, GET_DISPLAY_INFO, GET_EDID, RESOURCE_FLUSH and the protocol
+feature negotiation then register a reply source on the closed socket.
+The reply never comes, so wait_in stays set and the control queue is
+blocked for good.
 
-Reported-by: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
+Return whether the message was sent, complete the command with
+VIRTIO_GPU_RESP_ERR_UNSPEC when it was not, and do not wait for a reply
+in that case. Resource unref and scanout disable are done on the backend
+side regardless, so they still complete successfully.
+
+Reviewed-by: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
 Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 ---
- hw/display/vhost-user-gpu.c | 23 ++++++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+ contrib/vhost-user-gpu/vhost-user-gpu.c | 76 ++++++++++++++++++++++++---------
+ contrib/vhost-user-gpu/virgl.c          | 14 ++++--
+ contrib/vhost-user-gpu/vugpu.h          |  4 +-
+ 3 files changed, 69 insertions(+), 25 deletions(-)
 
-diff --git a/hw/display/vhost-user-gpu.c b/hw/display/vhost-user-gpu.c
-index 80a5ec61a630..f37ff170e862 100644
---- a/hw/display/vhost-user-gpu.c
-+++ b/hw/display/vhost-user-gpu.c
-@@ -483,6 +483,21 @@ vhost_user_gpu_update_blocked(VhostUserGPU *g, bool blocked)
-                         blocked ? NULL : vhost_user_gpu_chr_read, NULL, g);
+diff --git a/contrib/vhost-user-gpu/vhost-user-gpu.c b/contrib/vhost-user-gpu/vhost-user-gpu.c
+index bdaa21721b42..c2465dcd999a 100644
+--- a/contrib/vhost-user-gpu/vhost-user-gpu.c
++++ b/contrib/vhost-user-gpu/vhost-user-gpu.c
+@@ -142,12 +142,18 @@ source_wait_cb(gint fd, GIOCondition condition, gpointer user_data)
+     return G_SOURCE_REMOVE;
  }
  
-+static void
-+vhost_user_gpu_chr_event(void *opaque, QEMUChrEvent event)
-+{
-+    VhostUserGPU *g = opaque;
+-void
++bool
+ vg_wait_ok(VuGpu *g)
+ {
+     assert(g->wait_in == 0);
 +
-+    if (event != CHR_EVENT_CLOSED) {
-+        return;
++    if (g->sock_fd < 0) {
++        return false;
 +    }
 +
-+    vhost_user_gpu_update_blocked(g, true);
-+    g->vhost_gpu_fd = -1;
-+    /* a pending DMABUF_UPDATE must not go to the next socket */
-+    g->backend_blocked = false;
-+}
-+
- static void
- vhost_user_gpu_gl_flushed(VirtIOGPUBase *b)
+     g->wait_in = g_unix_fd_add(g->sock_fd, G_IO_IN | G_IO_HUP,
+                                source_wait_cb, g);
++    return true;
+ }
+ 
+ static ssize_t
+@@ -210,13 +216,16 @@ vg_sock_fd_write(int sock, const void *buf, ssize_t buflen, int fd)
+     return total;
+ }
+ 
+-void
++bool
+ vg_send_msg(VuGpu *vg, const VhostUserGpuMsg *msg, int fd)
  {
-@@ -502,6 +517,9 @@ vhost_user_gpu_do_set_socket(VhostUserGPU *g, Error **errp)
-     Chardev *chr;
-     int sv[2];
- 
-+    /* the frontend may have closed the previous socket */
-+    qemu_chr_fe_deinit(&g->vhost_chr, true);
-+
-     if (qemu_socketpair(PF_UNIX, SOCK_STREAM, 0, sv) == -1) {
-         error_setg_errno(errp, errno, "socketpair() failed");
-         return false;
-@@ -515,6 +533,8 @@ vhost_user_gpu_do_set_socket(VhostUserGPU *g, Error **errp)
-     if (!qemu_chr_fe_init(&g->vhost_chr, chr, errp)) {
-         goto err;
+     if (vg_sock_fd_write(vg->sock_fd, msg,
+                          VHOST_USER_GPU_HDR_SIZE + msg->size, fd) < 0) {
+         vg_sock_fd_close(vg);
++        return false;
      }
-+    qemu_chr_fe_set_handlers(&g->vhost_chr, NULL, NULL,
-+                             vhost_user_gpu_chr_event, NULL, g, NULL, true);
-     if (vhost_user_gpu_set_socket(&g->vhost->dev, sv[1]) < 0) {
-         error_setg(errp, "Failed to set vhost-user-gpu socket");
-         qemu_chr_fe_deinit(&g->vhost_chr, false);
-@@ -600,7 +620,8 @@ vhost_user_gpu_set_status(VirtIODevice *vdev, uint8_t val)
-         int ret;
++
++    return true;
+ }
  
-         /* unblock any wait and stop processing */
--        if (g->vhost_gpu_fd != -1) {
-+        if (g->vhost_gpu_fd != -1 ||
-+            qemu_chr_fe_backend_connected(&g->vhost_chr)) {
-             vhost_user_gpu_update_blocked(g, true);
-             qemu_chr_fe_deinit(&g->vhost_chr, true);
-             g->vhost_gpu_fd = -1;
+ bool
+@@ -330,7 +339,10 @@ vg_get_display_info(VuGpu *vg, struct virtio_gpu_ctrl_command *cmd)
+ 
+     assert(vg->wait_in == 0);
+ 
+-    vg_send_msg(vg, &msg, -1);
++    if (!vg_send_msg(vg, &msg, -1)) {
++        cmd->error = VIRTIO_GPU_RESP_ERR_UNSPEC;
++        return;
++    }
+     vg->pending_cmd = cmd;
+     vg->wait_in = g_unix_fd_add(vg->sock_fd, G_IO_IN | G_IO_HUP,
+                                get_display_info_cb, vg);
+@@ -379,7 +391,10 @@ vg_get_edid(VuGpu *vg, struct virtio_gpu_ctrl_command *cmd)
+ 
+     assert(vg->wait_in == 0);
+ 
+-    vg_send_msg(vg, &msg, -1);
++    if (!vg_send_msg(vg, &msg, -1)) {
++        cmd->error = VIRTIO_GPU_RESP_ERR_UNSPEC;
++        return;
++    }
+     vg->pending_cmd = cmd;
+     vg->wait_in = g_unix_fd_add(vg->sock_fd, G_IO_IN | G_IO_HUP,
+                                get_edid_cb, vg);
+@@ -736,12 +751,6 @@ vg_set_scanout(VuGpu *g,
+ 
+     scanout = &g->scanout[ss.scanout_id];
+ 
+-    scanout->resource_id = ss.resource_id;
+-    scanout->x = ss.r.x;
+-    scanout->y = ss.r.y;
+-    scanout->width = ss.r.width;
+-    scanout->height = ss.r.height;
+-
+     struct vugbm_buffer *buffer = &res->buffer;
+ 
+     if (vugbm_buffer_can_get_dmabuf_fd(buffer)) {
+@@ -761,22 +770,38 @@ vg_set_scanout(VuGpu *g,
+             }
+         };
+ 
+-        if (vugbm_buffer_get_dmabuf_fd(buffer, &fd)) {
+-            vg_send_msg(g, &msg, fd);
+-            close(fd);
++        if (!vugbm_buffer_get_dmabuf_fd(buffer, &fd)) {
++            cmd->error = VIRTIO_GPU_RESP_ERR_UNSPEC;
++            return;
+         }
++
++        if (!vg_send_msg(g, &msg, fd)) {
++            close(fd);
++            cmd->error = VIRTIO_GPU_RESP_ERR_UNSPEC;
++            return;
++        }
++        close(fd);
+     } else {
+         VhostUserGpuMsg msg = {
+             .request = VHOST_USER_GPU_SCANOUT,
+             .size = sizeof(VhostUserGpuScanout),
+             .payload.scanout = (VhostUserGpuScanout) {
+                 .scanout_id = ss.scanout_id,
+-                .width = scanout->width,
+-                .height = scanout->height
++                .width = ss.r.width,
++                .height = ss.r.height
+             }
+         };
+-        vg_send_msg(g, &msg, -1);
++        if (!vg_send_msg(g, &msg, -1)) {
++            cmd->error = VIRTIO_GPU_RESP_ERR_UNSPEC;
++            return;
++        }
+     }
++
++    scanout->resource_id = ss.resource_id;
++    scanout->x = ss.r.x;
++    scanout->y = ss.r.y;
++    scanout->width = ss.r.width;
++    scanout->height = ss.r.height;
+ }
+ 
+ static void
+@@ -847,8 +872,12 @@ vg_resource_flush(VuGpu *g,
+                     .height = height,
+                 }
+             };
+-            vg_send_msg(g, &vmsg, -1);
+-            vg_wait_ok(g);
++            if (!vg_send_msg(g, &vmsg, -1) || !vg_wait_ok(g)) {
++                pixman_region_fini(&region);
++                pixman_region_fini(&finalregion);
++                cmd->error = VIRTIO_GPU_RESP_ERR_UNSPEC;
++                break;
++            }
+         } else {
+             size_t bpp =
+                 PIXMAN_FORMAT_BPP(pixman_image_get_format(res->image)) / 8;
+@@ -885,11 +914,16 @@ vg_resource_flush(VuGpu *g,
+                                    0, 0, 0, 0,
+                                    width, height);
+             pixman_image_unref(img);
+-            vg_send_msg(g, msg, -1);
++            if (!vg_send_msg(g, msg, -1)) {
++                cmd->error = VIRTIO_GPU_RESP_ERR_UNSPEC;
++            }
+             g_free(msg);
+         }
+         pixman_region_fini(&region);
+         pixman_region_fini(&finalregion);
++        if (cmd->error) {
++            break;
++        }
+     }
+     pixman_region_fini(&flush_region);
+ }
+@@ -1159,7 +1193,9 @@ set_gpu_protocol_features(VuGpu *g)
+         .request = VHOST_USER_GPU_GET_PROTOCOL_FEATURES,
+     };
+ 
+-    vg_send_msg(g, &msg, -1);
++    if (!vg_send_msg(g, &msg, -1)) {
++        return;
++    }
+     assert(g->wait_in == 0);
+     g->wait_in = g_unix_fd_add(g->sock_fd, G_IO_IN | G_IO_HUP,
+                                protocol_features_cb, g);
+diff --git a/contrib/vhost-user-gpu/virgl.c b/contrib/vhost-user-gpu/virgl.c
+index 3242bf13586d..919a43cb72f7 100644
+--- a/contrib/vhost-user-gpu/virgl.c
++++ b/contrib/vhost-user-gpu/virgl.c
+@@ -120,6 +120,7 @@ virgl_cmd_resource_unref(VuGpu *g,
+                 .size = sizeof(VhostUserGpuDMABUFScanout),
+                 .payload.dmabuf_scanout.scanout_id = i,
+             };
++            /* ignore potential error */
+             vg_send_msg(g, &msg, -1);
+             g->scanout[i].resource_id = 0;
+         }
+@@ -439,7 +440,11 @@ virgl_cmd_set_scanout(VuGpu *g,
+             msg.size = sizeof(VhostUserGpuDMABUFScanout);
+         }
+ 
+-        vg_send_msg(g, &msg, fd);
++        if (!vg_send_msg(g, &msg, fd)) {
++            close(fd);
++            cmd->error = VIRTIO_GPU_RESP_ERR_UNSPEC;
++            return;
++        }
+         close(fd);
+     } else {
+         VhostUserGpuMsg msg = {
+@@ -448,6 +453,7 @@ virgl_cmd_set_scanout(VuGpu *g,
+             .payload.dmabuf_scanout.scanout_id = ss.scanout_id,
+         };
+         g_debug("disable scanout");
++        /* ignore potential error */
+         vg_send_msg(g, &msg, -1);
+     }
+     g->scanout[ss.scanout_id].resource_id = ss.resource_id;
+@@ -480,8 +486,10 @@ virgl_cmd_resource_flush(VuGpu *g,
+             .payload.update.width = rf.r.width,
+             .payload.update.height = rf.r.height
+         };
+-        vg_send_msg(g, &msg, -1);
+-        vg_wait_ok(g);
++        if (!vg_send_msg(g, &msg, -1) || !vg_wait_ok(g)) {
++            cmd->error = VIRTIO_GPU_RESP_ERR_UNSPEC;
++            return;
++        }
+     }
+ }
+ 
+diff --git a/contrib/vhost-user-gpu/vugpu.h b/contrib/vhost-user-gpu/vugpu.h
+index 1c2b0ed4fbe8..bfca1e0484ca 100644
+--- a/contrib/vhost-user-gpu/vugpu.h
++++ b/contrib/vhost-user-gpu/vugpu.h
+@@ -205,9 +205,9 @@ void    vg_cleanup_mapping_iov(VuGpu *g, struct iovec *iov, uint32_t count);
+ void    vg_get_display_info(VuGpu *vg, struct virtio_gpu_ctrl_command *cmd);
+ void    vg_get_edid(VuGpu *vg, struct virtio_gpu_ctrl_command *cmd);
+ 
+-void    vg_wait_ok(VuGpu *g);
++bool    vg_wait_ok(VuGpu *g);
+ 
+-void    vg_send_msg(VuGpu *g, const VhostUserGpuMsg *msg, int fd);
++bool    vg_send_msg(VuGpu *g, const VhostUserGpuMsg *msg, int fd);
+ 
+ bool    vg_recv_msg(VuGpu *g, uint32_t expect_req, uint32_t expect_size,
+                     gpointer payload);
 
 -- 
 2.56.1.663.g77904e546de3
