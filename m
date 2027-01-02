@@ -1,85 +1,85 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F282606A31F
-	for <qemu-devel@archiver.kernel.org>; Sat,  2 Jan 2027 09:37:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 273DA606A31F
+	for <qemu-devel@archiver.kernel.org>; Sat,  2 Jan 2027 09:37:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro-com.20260707.gappssmtp.com header.i=@linaro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=l6LirhSB
+	dkim=pass (2048-bit key) header.d=linaro-com.20260707.gappssmtp.com header.i=@linaro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=kGZ3eLEw
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjvUX-0002YE-6k; Sat, 02 Jan 2027 04:33:37 -0500
+	id 1xjvVQ-0004sp-0M; Sat, 02 Jan 2027 04:34:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.com>)
- id 1xjvUV-0002Xx-R1
- for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:33:35 -0500
-Received: from mail-dy1-x132d.google.com ([2607:f8b0:4864:20::132d])
+ id 1xjvVO-0004sC-SB
+ for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:34:30 -0500
+Received: from mail-dl1-x1234.google.com ([2607:f8b0:4864:20::1234])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.com>)
- id 1xjvUT-0002mG-RC
- for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:33:35 -0500
-Received: by mail-dy1-x132d.google.com with SMTP id
- 5a478bee46e88-38acbc73b74so8894173eec.0
- for <qemu-devel@nongnu.org>; Sat, 02 Jan 2027 01:33:33 -0800 (PST)
+ id 1xjvVN-00020l-7D
+ for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:34:30 -0500
+Received: by mail-dl1-x1234.google.com with SMTP id
+ a92af1059eb24-1b5ffcf1681so12366150c88.1
+ for <qemu-devel@nongnu.org>; Sat, 02 Jan 2027 01:34:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro-com.20260707.gappssmtp.com; s=20260707; t=1798882412; x=1799487212;
+ d=linaro-com.20260707.gappssmtp.com; s=20260707; t=1798882468; x=1799487268;
  darn=nongnu.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=IENiB7FQZId94/3XVPUgIhVVI14ZwItMhak/eIydKmM=;
- b=l6LirhSB+uXLF80HFDw/C4QC2WY3a927IrsudK2Tii4bXjmpVsVKIEQfcP9G9ppTdP
- LbHyWgsg7uNAzu8tgSgNKU6AtHbIzvDqkibuahsYiuNatuilfQseFO6PSh1OCtmwb2vz
- qiW6uONRFooP24BBTrJ6JaIFXHMDR7XRWj7YSCvbAPZE8XDPb1duPl/7ahT1lWt8ojix
- EkpJRPWuk8BI4qLFnhg2oxNSX9SCd+W+yRTj3NgM0EnUprz1UsxFwxRpWbHd240JL1Di
- PTygST00wogPbUQQ78ElTwiKSqFdRkZsLTIKQtEJkWyX5M20pOe0xQr13Lp0u3HJQ895
- QbcQ==
+ bh=c6b/NPHhgst35ub1Jpi+VhriiFGNNh4Stg/aZ2o2ej0=;
+ b=kGZ3eLEwnpG/IzCvCHV7CLHEarhgRrdDwoBG8gqwgdalnW81mVtjhwQ/lek6ynwqKd
+ Z/CExF6VHgzXBiRL0EmWhgOLS0Ju01ADuG1nfSPSZXKqt2RrL37xkl/Rk0KTw59yNCdL
+ yE5yAeBTg7RK7EoZCZM30UR7c/bFZ0CUHZ4yg0rljaLmfItZW6b2aO030nthGFuRHZAl
+ zJ2FsFutMKg+YoN139Fqt9r5+Sxa+cVf+RZ1CU9D+0LCK4wgVNRYlH+EExcxtI4VP4gb
+ bWPsjZ5F80xwtjLjldJReZ6jwfz4XfLRP8b1L/rymduupjzEbIunSJoYrX9e2bahyhhb
+ IFWg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798882412; x=1799487212;
+ d=1e100.net; s=20260707; t=1798882468; x=1799487268;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=IENiB7FQZId94/3XVPUgIhVVI14ZwItMhak/eIydKmM=;
- b=kJ/mc40/+G/P6UrqDfBrx6pvxjo6p+Jrfv8CwYVfSOvXSU50NncpQdd0ePe+AhL75Z
- ubrDnDHRaOj8RazoHS+8jJHqC0GQRBcPX8Y9OZ2QD5RliIEct+TB8WQJuElBTRtMrVoQ
- jSTbLz1WmHk8hpOv8XJc0RjM7UFvZqnZ/U6S/UrZg9VsgDeDpMuvZ1N8+hiZUH9syQmV
- qZRoBEzWonUvz9W1y0SnYB/hv6fiPc0B39NpZ3ISlMqDf6HTPjz9W+ZIMem/sLRzLbV2
- ezy3u0oTVkG45KdhQQkHUcSNi3hLwLiFuhymvEcFptXBe3UELW+Z2Y1/TB+jr5cKAv5J
- XMtw==
-X-Gm-Message-State: AB4q+uHl5RuI3gILvUMbPPP3pcXc+oVXf6EFYig3mD5OUlEZvLu2T/8d
- bV2RINs5RatskNMG19pPlOKF46tDy+0KCnqqedSVKM4/HUiscoS87s8BHblKJfiuC9Mrp/mD08t
- URl1l3BQ=
-X-Gm-Gg: AZFdTZfsnFFEGksQ3ux+fOuiAaUyzg5bEZqyNFuzZ45gdBSFzTXYty4ieJugsX25oa/
- 7sn9R92X4SCn2w+SkJfC1Sqd7vMQ4fK7zRySezdY47k3ogOd7RREiqFVitF1Xpo+jhz8zmG6O6z
- W47dupoAZlLE4uq0HLtPDFjZDwSnO9RZ4aQH+qVvmmLpgDaKpWgJgRl+/T7Ya66vL+MnQITjboO
- u65/LF4H9iVDSKI/rGFPUm4gg3sEMhBYdapk/yzULzH5BNeHh6NJGIrfzVB+6sDGTh8cgxe++jG
- o5X5OCtVLpd1pHx8Kd+TCnku0ZSm57D/AkinESVUx34e35BjeD1yIMt1ZTqKNO4sSBMwY1PYGyY
- kf4eYj/oQpk/29iY+cG7s/tQF65GZczJHGDtLdL//fwXbfgaPSHF2CApOcZMir5Gz+IKOMBp7QY
- ydGsbR+TbdwT6I/+EbhsTMyOm4tSLSIcdxONvcpwXAlkwtbrZBfC5TFeKUkYv53uQbWmG0mQb+i
- +mwC2kcCuPGzrMU3FtjME7EkndiiHxfPQ9EnbzYix6gBtHoVT9rEmPpoS/impzHbzzp6yZMnTOT
- xUF4+7Uh2Fja8UWe6HaTMUW+4JYXM27VYMVDSG5MIrq4XXE+LGrIyvw=
-X-Received: by 2002:a05:7300:a202:b0:38a:c2d4:6025 with SMTP id
- 5a478bee46e88-38ad4a71408mr37300260eec.7.1798882411917; 
- Sat, 02 Jan 2027 01:33:31 -0800 (PST)
+ bh=c6b/NPHhgst35ub1Jpi+VhriiFGNNh4Stg/aZ2o2ej0=;
+ b=pIsvZUO/hLuz+sbTyKcGNHrF1JSRFeq4elyUPdY8Z829hpFCQUBlrs7D4vphws1ujd
+ euLe7+wuFYKNvzj3H2SC+0vFZ1k6DbY7PCkuB/t7t6cszwiKhZX5ZzqrYBEsP60Vi5y6
+ I/M4RtYvU0RcTY8kTeqZlKJdFrZdknS2deSrl+Ihkt7RN9WWwG/AJBd4a72FTer+1T2Q
+ XM9XAfTl/b1H4uNoqwVE9atQWlPN0bOdr1ZDWh4Wbr189E9SOz+sBChvdAxpdWYSe6ks
+ zs1qkpAcq7831Ps0w3KNAl6MyPAJe0+Pcc//cS0wuj2XnlvTKcoq0/Wx3MCy6+PK2kTs
+ bDUw==
+X-Gm-Message-State: AB4q+uE62q7v+YAG1ZdCSknMORt5r3s44/yMD21mT8HEdY0/kZfNjV8i
+ fix5oluR4Ej0UqGMnEIkgVmhv/NJEDbqoTK1OyauKK+IaJAb0YRv6pJBMXADOC29Ns22hlvTZU5
+ xyGiu9Mk=
+X-Gm-Gg: AZFdTZcmdFn1nET2Y+cOoYd52dmL9golxcVg7gJ+s/faA+aa7PfuWKw/RUKw6V71PWa
+ WpL2YIDtUVCWsgq5E/p3B/F+q7zxkpC2FUYvd4lts3tiEb5/toT58XtGFcsaylGgkQYTR4g8nBa
+ XkFvILCkUKjiQjcn+h3TK3Hu28UqR/aKRZAl15gre1na1181HkO3/MKJWYmkcUQo4EG81U0thp4
+ Dw5h5Q+gIXKUA9ll/MMn7B87Ga23TCKQ0P001PHW4MhcTC0dcnXwASw9KA81tz2wkrpidVySyhS
+ FWA5W+M0i+xH88h/Qz3/DNEjzuxAIaxKSpELntEN1ytkCsucnJoGElViitywXlP8bq+GPWxH1Qn
+ PjLAINMzbVBFZ33yi+ebgVBApiRrUwb2n7Jo8TzmWjdfe+zeFmq5YdWZ2gnd0y4AUXRApkCpvb+
+ /B/oWPsUkqoDnPQ6VxDFdFwyxAo/MNwJKhfFanvp5uEcMNibwdJOfBqKirjM6PBCVlfXNYW/cDl
+ XEG98zLI+S4YWNi3Ft0/A53DBRyVQ5DqE2TVUqALiQVGVFQzQJI8CKh1f9Bu+nq5O/57Dt4gppC
+ p0RZ0uwdNOTb1ZPMDznAlBWhGUj+J8veb4ZvEJ/WFRSK98IoQ36vimc=
+X-Received: by 2002:a05:701a:694c:20b0:1b7:7b48:31b6 with SMTP id
+ a92af1059eb24-1c9ba356197mr33090758c88.31.1798882467661; 
+ Sat, 02 Jan 2027 01:34:27 -0800 (PST)
 Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1c15f8c886csm132350355c88.10.2027.01.02.01.33.30
+ a92af1059eb24-1c15f8c886csm132350355c88.10.2027.01.02.01.34.25
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 02 Jan 2027 01:33:31 -0800 (PST)
+ Sat, 02 Jan 2027 01:34:27 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.com>
 To: qemu-devel@nongnu.org
 Cc: Richard Henderson <richard.henderson@linaro.org>
-Subject: [PATCH v4 12/88] accel/tcg: Rewrite address_space_translate_for_tcg
-Date: Sat,  2 Jan 2027 20:31:43 +1100
-Message-ID: <20270102093259.2313570-13-richard.henderson@linaro.com>
+Subject: [PATCH v4 38/88] target/sparc: Use phys_addr_from_full
+Date: Sat,  2 Jan 2027 20:32:09 +1100
+Message-ID: <20270102093259.2313570-39-richard.henderson@linaro.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20270102093259.2313570-1-richard.henderson@linaro.com>
 References: <20270102093259.2313570-1-richard.henderson@linaro.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::132d;
- envelope-from=richard.henderson@linaro.com; helo=mail-dy1-x132d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1234;
+ envelope-from=richard.henderson@linaro.com; helo=mail-dl1-x1234.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -106,223 +106,44 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Richard Henderson <richard.henderson@linaro.org>
 
-Rename from address_space_translate_for_iotlb.
-Pass in start/last instead of addr/len.
-Pass in AddressSpace instaed of asidx.
-Return NULL if start/last cannot be satisfied with
-a single MemoryRegionSection.
-
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- include/accel/tcg/iommu.h | 12 ++---
- accel/tcg/cputlb.c        | 20 ++++----
- system/physmem.c          | 99 ++++++++++++++++++++++++---------------
- 3 files changed, 78 insertions(+), 53 deletions(-)
+ target/sparc/mmu_helper.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/include/accel/tcg/iommu.h b/include/accel/tcg/iommu.h
-index a4032a292e..96509cebd2 100644
---- a/include/accel/tcg/iommu.h
-+++ b/include/accel/tcg/iommu.h
-@@ -21,13 +21,11 @@
- void tcg_iommu_init_notifier_list(CPUState *cpu);
- void tcg_iommu_free_notifier_list(CPUState *cpu);
- 
--MemoryRegionSection *address_space_translate_for_iotlb(CPUState *cpu,
--                                                       int asidx,
--                                                       hwaddr addr,
--                                                       hwaddr *xlat,
--                                                       hwaddr *plen,
--                                                       MemTxAttrs attrs,
--                                                       int *prot);
-+MemoryRegionSection *address_space_translate_for_tcg(CPUState *cpu,
-+                                                     AddressSpace *as,
-+                                                     hwaddr start, hwaddr last,
-+                                                     MemTxAttrs attrs,
-+                                                     hwaddr *xlat, int *prot);
- 
- #endif
- 
-diff --git a/accel/tcg/cputlb.c b/accel/tcg/cputlb.c
-index a669ae6487..4ad4397be8 100644
---- a/accel/tcg/cputlb.c
-+++ b/accel/tcg/cputlb.c
-@@ -1009,27 +1009,29 @@ void tlb_set_page_full(CPUState *cpu, int mmu_idx,
-     unsigned int index, read_flags, write_flags;
-     uintptr_t addend;
-     CPUTLBEntry *te, tn;
--    hwaddr iotlb, xlat, sz, paddr_page;
-+    hwaddr iotlb, xlat, paddr_page;
-     vaddr addr_page;
-     int asidx, wp_flags, prot;
-     bool is_ram, is_romd;
- 
-     assert_cpu_is_self_or_stopped(cpu);
- 
--    if (full->lg_page_size <= TARGET_PAGE_BITS) {
--        sz = TARGET_PAGE_SIZE;
--    } else {
--        sz = (hwaddr)1 << full->lg_page_size;
--        tlb_add_large_page(cpu, mmu_idx, addr, sz);
-+    if (full->lg_page_size > TARGET_PAGE_BITS) {
-+        tlb_add_large_page(cpu, mmu_idx, addr, (hwaddr)1 << full->lg_page_size);
+diff --git a/target/sparc/mmu_helper.c b/target/sparc/mmu_helper.c
+index 07ba25dfce..2c6fdbb913 100644
+--- a/target/sparc/mmu_helper.c
++++ b/target/sparc/mmu_helper.c
+@@ -236,7 +236,7 @@ bool sparc_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+         qemu_log_mask(CPU_LOG_MMU,
+                       "Translate at %" VADDR_PRIx " -> "
+                       HWADDR_FMT_plx ", vaddr " TARGET_FMT_lx "\n",
+-                      address, full.phys_addr, vaddr);
++                      address, phys_addr_from_full(&full, address), vaddr);
+         tlb_set_page_full(cs, mmu_idx, vaddr, &full);
+         return true;
      }
-     addr_page = addr & TARGET_PAGE_MASK;
-     paddr_page = full->phys_addr & TARGET_PAGE_MASK;
+@@ -788,7 +788,9 @@ bool sparc_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+     error_code = get_physical_address(env, &full, &access_index,
+                                       address, access_type, mmu_idx);
+     if (likely(error_code == 0)) {
+-        trace_mmu_helper_mmu_fault(address, full.phys_addr, mmu_idx, env->tl,
++        trace_mmu_helper_mmu_fault(address,
++                                   phys_addr_from_full(&full, address),
++                                   mmu_idx, env->tl,
+                                    env->dmmu.mmu_primary_context,
+                                    env->dmmu.mmu_secondary_context);
+         tlb_set_page_full(cs, mmu_idx, address, &full);
+@@ -898,7 +900,7 @@ static int cpu_sparc_get_phys_page(CPUSPARCState *env, hwaddr *phys,
  
-     prot = full->prot;
-     asidx = cpu_asidx_from_attrs(cpu, full->attrs);
--    section = address_space_translate_for_iotlb(cpu, asidx, paddr_page,
--                                                &xlat, &sz, full->attrs, &prot);
--    assert(sz >= TARGET_PAGE_SIZE);
-+    section = address_space_translate_for_tcg(cpu,
-+                                              cpu_get_address_space(cpu, asidx),
-+                                              paddr_page,
-+                                              paddr_page + TARGET_PAGE_SIZE - 1,
-+                                              full->attrs, &xlat, &prot);
-+
-+    /* We're asking for one TARGET_PAGE, which should always be available. */
-+    assert(section != NULL);
- 
-     read_flags = full->tlb_fill_flags;
-     if (full->lg_page_size < TARGET_PAGE_BITS) {
-diff --git a/system/physmem.c b/system/physmem.c
-index a7300bb9d9..0720ec5b17 100644
---- a/system/physmem.c
-+++ b/system/physmem.c
-@@ -680,71 +680,96 @@ void tcg_iommu_init_notifier_list(CPUState *cpu)
- }
- 
- /* Called from RCU critical section */
--MemoryRegionSection *
--address_space_translate_for_iotlb(CPUState *cpu, int asidx, hwaddr orig_addr,
--                                  hwaddr *xlat, hwaddr *plen,
--                                  MemTxAttrs attrs, int *prot)
-+MemoryRegionSection *address_space_translate_for_tcg(CPUState *cpu,
-+                                                     AddressSpace *as,
-+                                                     hwaddr start, hwaddr last,
-+                                                     MemTxAttrs attrs,
-+                                                     hwaddr *xlat, int *prot)
- {
-+    AddressSpaceDispatch *d = address_space_to_dispatch(as);
-+    hwaddr section_ofs, region_ofs = start;
-     MemoryRegionSection *section;
--    IOMMUMemoryRegion *iommu_mr;
--    IOMMUMemoryRegionClass *imrc;
--    IOMMUTLBEntry iotlb;
--    int iommu_idx;
--    hwaddr addr = orig_addr;
--    AddressSpaceDispatch *d = address_space_to_dispatch(cpu->cpu_ases[asidx].as);
-+    bool multiple_pages = (start ^ last) & TARGET_PAGE_MASK;
- 
-+    if (multiple_pages) {
-+        /* Multiple target pages */
-+        FlatView *view = address_space_to_flatview(as);
-+        AddrRange range = { int128_make64(start), int128_one() };
-+        FlatRange *fr = flatview_lookup(view, range);
-+
-+        if (!fr) {
-+            /* Unassigned memory */
-+            return NULL;
-+        }
-+
-+        if (int128_le(int128_add(fr->addr.start, fr->addr.size),
-+                      int128_make64(last))) {
-+            /* No one mapping covers the entire request. */
-+            return NULL;
-+        }
-+
-+        /* Fall through to find the MemoryRegionSection */
-+    }
-+
-+    /* Resolve all iommu. */
-     for (;;) {
--        section = address_space_translate_internal(d, addr, &addr, plen, false);
-+        section = address_space_lookup_region(d, region_ofs, false);
-+        section_ofs = region_ofs - section->offset_within_address_space;
-+        region_ofs = section_ofs + section->offset_within_region;
- 
--        iommu_mr = memory_region_get_iommu(section->mr);
-+        IOMMUMemoryRegion *iommu_mr = memory_region_get_iommu(section->mr);
-         if (!iommu_mr) {
-             break;
-         }
-+        /*
-+         * TODO: Pass the entire range to imrc->translate.
-+         * Until then, translation can only handle single pages.
-+         */
-+        if (multiple_pages) {
-+            return NULL;
-+        }
- 
--        imrc = memory_region_get_iommu_class_nocheck(iommu_mr);
-+        IOMMUMemoryRegionClass *imrc =
-+            memory_region_get_iommu_class_nocheck(iommu_mr);
- 
--        iommu_idx = imrc->attrs_to_index(iommu_mr, attrs);
-+        int iommu_idx = imrc->attrs_to_index(iommu_mr, attrs);
-         tcg_register_iommu_notifier(cpu, iommu_mr, iommu_idx);
--        /* We need all the permissions, so pass IOMMU_NONE so the IOMMU
-+
-+        /*
-+         * We need all the permissions, so pass IOMMU_NONE so the IOMMU
-          * doesn't short-cut its translation table walk.
-          */
--        iotlb = imrc->translate(iommu_mr, addr, IOMMU_NONE, iommu_idx);
--        addr = ((iotlb.translated_addr & ~iotlb.addr_mask)
--                | (addr & iotlb.addr_mask));
--        /* Update the caller's prot bits to remove permissions the IOMMU
-+        IOMMUTLBEntry iotlb =
-+            imrc->translate(iommu_mr, region_ofs, IOMMU_NONE, iommu_idx);
-+
-+        region_ofs = ((iotlb.translated_addr & ~iotlb.addr_mask) |
-+                      (region_ofs & iotlb.addr_mask));
-+
-+        /*
-+         * Update the caller's prot bits to remove permissions the IOMMU
-          * is giving us a failure response for. If we get down to no
-          * permissions left at all we can give up now.
-          */
-+        int prot_mask = -1;
-         if (!(iotlb.perm & IOMMU_RO)) {
--            *prot &= ~(PAGE_READ | PAGE_EXEC);
-+            prot_mask &= ~(PAGE_READ | PAGE_EXEC);
-         }
-         if (!(iotlb.perm & IOMMU_WO)) {
--            *prot &= ~PAGE_WRITE;
-+            prot_mask &= ~PAGE_WRITE;
-         }
-+        *prot &= prot_mask;
- 
-         if (!*prot) {
--            goto translate_fail;
-+            /* translation failure */
-+            *xlat = start;
-+            return &d->map.sections[PHYS_SECTION_UNASSIGNED];
-         }
- 
-         d = flatview_to_dispatch(address_space_to_flatview(iotlb.target_as));
+     ret = get_physical_address(env, &full, &access_index, addr, rw, mmu_idx);
+     if (ret == 0) {
+-        *phys = full.phys_addr;
++        *phys = phys_addr_from_full(&full, addr);
      }
- 
--    assert(!memory_region_is_iommu(section->mr));
--    *xlat = addr;
-+    *xlat = region_ofs;
-     return section;
--
--translate_fail:
--    /*
--     * We should be given a page-aligned address -- certainly
--     * tlb_set_page_with_attrs() does so.  The page offset of xlat
--     * is used to index sections[], and PHYS_SECTION_UNASSIGNED = 0.
--     * The page portion of xlat will be logged by memory_region_access_valid()
--     * when this memory access is rejected, so use the original untranslated
--     * physical address.
--     */
--    assert((orig_addr & ~TARGET_PAGE_MASK) == 0);
--    *xlat = orig_addr;
--    return &d->map.sections[PHYS_SECTION_UNASSIGNED];
+     return ret;
  }
- 
- #endif /* CONFIG_TCG */
 -- 
 2.53.0
 
