@@ -1,85 +1,85 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 842C4606A31F
-	for <qemu-devel@archiver.kernel.org>; Sat,  2 Jan 2027 09:34:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B62A4606A31F
+	for <qemu-devel@archiver.kernel.org>; Sat,  2 Jan 2027 09:34:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro-com.20260707.gappssmtp.com header.i=@linaro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=sLmwSoWc
+	dkim=pass (2048-bit key) header.d=linaro-com.20260707.gappssmtp.com header.i=@linaro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=WuBKpwQp
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjvUb-0002ZC-9z; Sat, 02 Jan 2027 04:33:41 -0500
+	id 1xjvUs-0002od-Ce; Sat, 02 Jan 2027 04:33:58 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.com>)
- id 1xjvUZ-0002Yy-NB
- for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:33:39 -0500
-Received: from mail-dl1-x122f.google.com ([2607:f8b0:4864:20::122f])
+ id 1xjvUq-0002iV-Az
+ for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:33:56 -0500
+Received: from mail-dl1-x1230.google.com ([2607:f8b0:4864:20::1230])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.com>)
- id 1xjvUX-0003P3-PX
- for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:33:39 -0500
-Received: by mail-dl1-x122f.google.com with SMTP id
- a92af1059eb24-1e1a25c75d3so2840615c88.1
- for <qemu-devel@nongnu.org>; Sat, 02 Jan 2027 01:33:37 -0800 (PST)
+ id 1xjvUo-0005lI-P7
+ for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:33:56 -0500
+Received: by mail-dl1-x1230.google.com with SMTP id
+ a92af1059eb24-1d6231bbce7so1186980c88.0
+ for <qemu-devel@nongnu.org>; Sat, 02 Jan 2027 01:33:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro-com.20260707.gappssmtp.com; s=20260707; t=1798882416; x=1799487216;
+ d=linaro-com.20260707.gappssmtp.com; s=20260707; t=1798882433; x=1799487233;
  darn=nongnu.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ymLECzkMtx8Ea2EM6QLKMksPxT/9q0bx8qzROqgoyRw=;
- b=sLmwSoWc/EW7KxKCSflwE7ji11APD8r6UJ9+M4oA1NIHkwBFhGjsRDsTYoKl9vwxR1
- vfb43lLmzcG5xNvqz03R7cfWhI//QJwHy4LEVVEDUReMbnp+WY17iQJ6cmCy4FdcZYWb
- Yypm0XkYYpeelXQJuBpz0MwFQ3NRPq+37Wntm09SQlbUMy/5TY+n14WstvVGqGGIoqvs
- GONnKVxWtORnAWjMNvkEgnCft/u6vyrWvIf1eQDjMOQUDQUavrRpn9q5hZRMOBP9OhLe
- s42aEXNcoMp87Bdjmk/cKjMfFq4ETlmv/S8H3cNzLWeWmtG7udoznf7oqF9/LnteprqW
- r36w==
+ bh=ek0rIMWKkHGO4iBwqPbfzbwqDieiqVDbCCAHgn9vDiY=;
+ b=WuBKpwQpibphROQCJvKbYnR4cqZdTjGQQf124XRVB71lf+2k6zh4jaMyH0UvMRl7V2
+ 8aa4bfR0J9EXwS0ssPlfGtjQiy2EV/j7w8XAyjQ75Dj7CHRjIv47dtMz0WXH7FrHobA5
+ 6nBYuVEMWQsJm4VTn4cukDpW4/0d1ClPxf/AQmmRwMLQ6hK96BX35mNcLIlMr9D5IOEE
+ tnNyZLo6dPJ43YQMU2wLvnkRLnci6yNglbVp+gZwjZCvkAwTB9F1FYDZykDJ+DG/cRBq
+ lwUtx2p4ZcEdn6ZA/9+kCTI3RV3fc58spB/21djvf3G8zy2ELT6G6msIe6A7E4rHHJ+X
+ ejKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798882416; x=1799487216;
+ d=1e100.net; s=20260707; t=1798882433; x=1799487233;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=ymLECzkMtx8Ea2EM6QLKMksPxT/9q0bx8qzROqgoyRw=;
- b=12f7MnpDBP8bnRqNa8hZNq9VFSgWuN6/EkMU/Zy0nfLhu56U0p7RZguH2d4tE6lnp2
- gAEZRniYsFQixhjZWycmViLUVPBC+kewXAdiOusoSDilHwVL6IaLH60bB3gfM24O9c/w
- Tf5MOj+CIPMog3g/YQ3vQO1Pa4QrCkuqNfyLugcdXOeecrFw1rhkueyzo579eqShfhlA
- q7CAcYRIyGEqxS8e9Zar/Z65NVwpwX9Ubd/wLVeRyCfdfo2cj165He8mlF+Y4SlV6F07
- o/fHFdam1IVRPYyKdoPqzVvwVeSM/iio/3w0VAYJGBmLJSdu+pXK4i2SbOpqE5cgSLRE
- nynw==
-X-Gm-Message-State: AB4q+uGoakBTwZ+bDXhDOuYpTYL+wcznfW//Q5A6QwXT3R7Dnv+SwLsB
- 1YC1b6QIYKBROD9U9JXU3oC09I70kAvGP3uXrgApMZUm0g9zrLKNeJpi2tLTCJUQ0CUxQdFhUxE
- XloWiwXs=
-X-Gm-Gg: AZFdTZfUGf7xr8Dc+KbIhgmOT9/H0ITRZWtMcQPJwjdmk7easlw9IKYVjJJi1W9ExA/
- /oGFi/gTeR6iuMs5gDRQUOMrVE4A+sB3NVy/ASbozOp9iBNTuNloFJpE3NhbgYDlhzqh/nJI26x
- ny8B9vBD/APWlLe7Z2ZQFa2w9iyXoJ29RMoDKU6lpTzZzOY/XdOqSVaVp82BHVQ80RlWdoPHJMI
- 2iPoEAA8fGqTJbh3RGiyQMK1UFWaw8DDnfIssRYzIzEVdUexyoxu+2GRhN2P2RSvU2TWqzxVqQ2
- 5Wid+oogSyJK5AEellIcsRMNkh8Qj2pSmX9w50cL+kSvbR+cSyOiCQ4okGMPvqS7+8ggulXhX7O
- rxX872YMqxXNfmIdwXgRUDWrhGKXXE/1kSuR0JNaDvMZwQq7RgY3YNcK/Fk1t0FKO56Lif2tibb
- x5aTcYqxFh+v0YVgT4z+tem+7U3bbAnC01+gnqRof527IFCmDFCDPHGdvheuknWmSpMT2mQz8yn
- IbP+cyqvmamWDwfm5GEJ9WdWrgwYRjwIjRuMpIZoYdn+qn1ylBm0HbUK5xqI7zZLyNBusOQFA38
- lY+C079zH27O0+FDCg/vNMAvQhFw/ReXV51b/gnSKqZ7/2mEl3Gij3w=
-X-Received: by 2002:a05:701a:cb91:20b0:1c6:77d1:15c3 with SMTP id
- a92af1059eb24-1c9b6883ee1mr31346170c88.6.1798882416108; 
- Sat, 02 Jan 2027 01:33:36 -0800 (PST)
+ bh=ek0rIMWKkHGO4iBwqPbfzbwqDieiqVDbCCAHgn9vDiY=;
+ b=zXTpR5JZvBRqh38/eMmmZ8A4WRceIy1S/iolht+/BgfuFi4xCNxkVMX5SD1rSY4gBY
+ KC3pKTjw5H1SQj3TRUG0IlPUeJ9O5ofeAznTNIyWxKDedWdXr9TTViuFFzVYFOoiB7Je
+ WvaHCKttJjqvG/bDShk7F2rcFe/DjsBazdUSvu+2QSbGs24vkLWBH5UncMnSuf0tFODG
+ EYs5pigjGbi8N4YsIkUhnf583blWVseF3m2CpaG3EtleVujUd3rct3ukVktPsEWKt7Ao
+ 2FH8dBo4K1NgP0rweOawwRkjqwysoiP5CDsdHcche0X8jJuKBH/B4xWQy918styMMmQE
+ pTqA==
+X-Gm-Message-State: AB4q+uGBOrWfVn0F2OWg5r3IqfOZetDxUGVY99UtmKh27zyF/cRM/gx1
+ lWr4mC7OEQQgkfiuIQ/Q4p0SmgXYegUj4bfAW5yEzAOq3wyqdGmajQYC0AvSjYVFxf8BYb8ZWRU
+ XetP+bXM=
+X-Gm-Gg: AZFdTZc4kyWmKo8isol1QZjQ4JVzcOz9bFSthbsTOGh9v6uIYUuifMOiWhujLli3UoM
+ ENkp5dDtYmg9FLbwymgJ/xPiPx87OINoKBPkSTz0ja1Edsog7sXvHdIBEHvNsQakF4R1QFZ7FCD
+ 2P4A6kMFXdrR8+WC0QMLNlrH5szgaDJeOGk9aFJkLcxXOnu8/zqk9FbM4orIkp/o8eH0GlayG/R
+ 5jpWqkfepYoe8YNeXWAmGQGgG3+oCbzwmdhtVia/mJSHLW97OyFV/KZzik1oTn3wBycCQD7qDiP
+ hFiImGUawhZ5MXfhlKma7VoH5M+9UqtnXctUvwTUgdma+3RJQ9w0c7zSFAhgP9+YDM66cbFS1kH
+ /7F4ToCCsz7ADxKbBYi8gIrXlpJDlbfnuzCCoju2NVcY8DJXrxHYcqk09laakxrsjlrDiQJZ0JA
+ RzYJc94u10Q7lqmgcDqsH1F+cZATy7DRtvVMl/aYEvElXQFDCeQRpyWa6QbSmfuaWjx1wrUbXwz
+ Vu319eceTXTa5cn01gOTySuUuu/gvF84uc6rITVKNYdplFRasd9BpSlLgsmM2bbCdIEEqdCO51r
+ mS6m2DD8Spm1WBdZxvqUHgwwVi9Pv12AWWzig6DlwdDFD8xrPAtan6s=
+X-Received: by 2002:a05:701a:cc8b:20b0:1b6:2db5:7882 with SMTP id
+ a92af1059eb24-1c9b74152abmr34498886c88.9.1798882433212; 
+ Sat, 02 Jan 2027 01:33:53 -0800 (PST)
 Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1c15f8c886csm132350355c88.10.2027.01.02.01.33.34
+ a92af1059eb24-1c15f8c886csm132350355c88.10.2027.01.02.01.33.51
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 02 Jan 2027 01:33:35 -0800 (PST)
+ Sat, 02 Jan 2027 01:33:52 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.com>
 To: qemu-devel@nongnu.org
 Cc: Richard Henderson <richard.henderson@linaro.org>
-Subject: [PATCH v4 14/88] accel/tcg: Pass TLBLookupOutput to do_st*_mmio_leN
-Date: Sat,  2 Jan 2027 20:31:45 +1100
-Message-ID: <20270102093259.2313570-15-richard.henderson@linaro.com>
+Subject: [PATCH v4 22/88] accel/tcg: Split out tlbfast_mmu_flush_locked
+Date: Sat,  2 Jan 2027 20:31:53 +1100
+Message-ID: <20270102093259.2313570-23-richard.henderson@linaro.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20270102093259.2313570-1-richard.henderson@linaro.com>
 References: <20270102093259.2313570-1-richard.henderson@linaro.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::122f;
- envelope-from=richard.henderson@linaro.com; helo=mail-dl1-x122f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1230;
+ envelope-from=richard.henderson@linaro.com; helo=mail-dl1-x1230.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -106,123 +106,60 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Richard Henderson <richard.henderson@linaro.org>
 
+Use it in tlb_mmu_init, where the interval tree is already zeroed.
+Move interval tree freeing to tlb_flush_one_mmuidx_locked.
+Remove tlb_mmu_flush_locked.
+
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- accel/tcg/cputlb.c | 28 ++++++++++++++--------------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+ accel/tcg/cputlb.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/accel/tcg/cputlb.c b/accel/tcg/cputlb.c
-index 4b1f815e1d..a0290ef5b6 100644
+index 1e2a69f2ff..096bb2d132 100644
 --- a/accel/tcg/cputlb.c
 +++ b/accel/tcg/cputlb.c
-@@ -2451,7 +2451,7 @@ static uint64_t int_st_mmio_leN(CPUState *cpu, CPUTLBEntryFull *full,
-     return val_le;
+@@ -275,7 +275,7 @@ static CPUTLBEntryFull *itree_lookup_addr(CPUTLBDesc *desc, vaddr addr)
+     return itree_lookup_range(desc, addr, addr);
  }
  
--static uint64_t do_st_mmio_leN(CPUState *cpu, CPUTLBEntryFull *full,
-+static uint64_t do_st_mmio_leN(CPUState *cpu, TLBLookupOutput *o,
-                                uint64_t val_le, vaddr addr, int size,
-                                int mmu_idx, uintptr_t ra)
+-static void tlb_mmu_flush_locked(CPUTLBDesc *desc, CPUTLBDescFast *fast)
++static void tlbfast_mmu_flush_locked(CPUTLBDesc *desc, CPUTLBDescFast *fast)
  {
-@@ -2461,15 +2461,15 @@ static uint64_t do_st_mmio_leN(CPUState *cpu, CPUTLBEntryFull *full,
- 
-     tcg_debug_assert(size > 0 && size <= 8);
- 
--    section = io_prepare(&mr_offset, cpu, full, addr, ra);
-+    section = io_prepare(&mr_offset, cpu, o->full, addr, ra);
-     mr = section->mr;
- 
-     BQL_LOCK_GUARD();
--    return int_st_mmio_leN(cpu, full, val_le, addr, size, mmu_idx,
-+    return int_st_mmio_leN(cpu, o->full, val_le, addr, size, mmu_idx,
-                            ra, mr, mr_offset);
+     desc->n_used_entries = 0;
+     desc->large_page_addr = -1;
+@@ -287,8 +287,6 @@ static void tlb_mmu_flush_locked(CPUTLBDesc *desc, CPUTLBDescFast *fast)
+     for (size_t i = 0, n = CPU_VTLB_SIZE; i < n; ++i) {
+         desc->vtable[i] = EMPTY_FASTTLB;
+     }
+-    interval_tree_free_nodes(&desc->iroot, offsetof(CPUTLBEntryFull, itree));
+-    memset(&desc->froot, 0, sizeof(desc->froot));
  }
  
--static uint64_t do_st16_mmio_leN(CPUState *cpu, CPUTLBEntryFull *full,
-+static uint64_t do_st16_mmio_leN(CPUState *cpu, TLBLookupOutput *o,
-                                  Int128 val_le, vaddr addr, int size,
-                                  int mmu_idx, uintptr_t ra)
- {
-@@ -2479,13 +2479,13 @@ static uint64_t do_st16_mmio_leN(CPUState *cpu, CPUTLBEntryFull *full,
+ static void tlb_flush_one_mmuidx_locked(CPUState *cpu, int mmu_idx,
+@@ -298,7 +296,10 @@ static void tlb_flush_one_mmuidx_locked(CPUState *cpu, int mmu_idx,
+     CPUTLBDescFast *fast = cpu_tlb_fast(cpu, mmu_idx);
  
-     tcg_debug_assert(size > 8 && size <= 16);
- 
--    section = io_prepare(&mr_offset, cpu, full, addr, ra);
-+    section = io_prepare(&mr_offset, cpu, o->full, addr, ra);
-     mr = section->mr;
- 
-     BQL_LOCK_GUARD();
--    int_st_mmio_leN(cpu, full, int128_getlo(val_le), addr, 8,
-+    int_st_mmio_leN(cpu, o->full, int128_getlo(val_le), addr, 8,
-                     mmu_idx, ra, mr, mr_offset);
--    return int_st_mmio_leN(cpu, full, int128_gethi(val_le), addr + 8,
-+    return int_st_mmio_leN(cpu, o->full, int128_gethi(val_le), addr + 8,
-                            size - 8, mmu_idx, ra, mr, mr_offset + 8);
+     tlb_mmu_resize_locked(desc, fast, now);
+-    tlb_mmu_flush_locked(desc, fast);
++    tlbfast_mmu_flush_locked(desc, fast);
++
++    interval_tree_free_nodes(&desc->iroot, offsetof(CPUTLBEntryFull, itree));
++    memset(&desc->froot, 0, sizeof(desc->froot));
  }
  
-@@ -2500,7 +2500,7 @@ static uint64_t do_st_leN(CPUState *cpu, MMULookupPageData *p,
-     unsigned tmp, half_size;
+ static void tlb_mmu_init(CPUTLBDesc *desc, CPUTLBDescFast *fast, int64_t now)
+@@ -310,9 +311,9 @@ static void tlb_mmu_init(CPUTLBDesc *desc, CPUTLBDescFast *fast, int64_t now)
+     fast->mask = (n_entries - 1) << CPU_TLB_ENTRY_BITS;
+     fast->table = g_new(CPUTLBEntry, n_entries);
+     desc->fulltlb = g_new(CPUTLBEntryFull, n_entries);
++    tlbfast_mmu_flush_locked(desc, fast);
+     memset(&desc->iroot, 0, sizeof(desc->iroot));
+     memset(&desc->froot, 0, sizeof(desc->froot));
+-    tlb_mmu_flush_locked(desc, fast);
+ }
  
-     if (unlikely(p->o.flags & TLB_MMIO)) {
--        return do_st_mmio_leN(cpu, p->o.full, val_le, p->addr,
-+        return do_st_mmio_leN(cpu, &p->o, val_le, p->addr,
-                               p->size, mmu_idx, ra);
-     } else if (unlikely(p->o.flags & TLB_DISCARD_WRITE)) {
-         return val_le >> (p->size * 8);
-@@ -2548,7 +2548,7 @@ static uint64_t do_st16_leN(CPUState *cpu, MMULookupPageData *p,
-     MemOp atom;
- 
-     if (unlikely(p->o.flags & TLB_MMIO)) {
--        return do_st16_mmio_leN(cpu, p->o.full, val_le, p->addr,
-+        return do_st16_mmio_leN(cpu, &p->o, val_le, p->addr,
-                                 size, mmu_idx, ra);
-     } else if (unlikely(p->o.flags & TLB_DISCARD_WRITE)) {
-         return int128_gethi(val_le) >> ((size - 8) * 8);
-@@ -2593,7 +2593,7 @@ static void do_st_1(CPUState *cpu, MMULookupPageData *p, uint8_t val,
-                     int mmu_idx, uintptr_t ra)
- {
-     if (unlikely(p->o.flags & TLB_MMIO)) {
--        do_st_mmio_leN(cpu, p->o.full, val, p->addr, 1, mmu_idx, ra);
-+        do_st_mmio_leN(cpu, &p->o, val, p->addr, 1, mmu_idx, ra);
-     } else if (unlikely(p->o.flags & TLB_DISCARD_WRITE)) {
-         /* nothing */
-     } else {
-@@ -2608,7 +2608,7 @@ static void do_st_2(CPUState *cpu, MMULookupPageData *p, uint16_t val,
-         if ((memop & MO_BSWAP) != MO_LE) {
-             val = bswap16(val);
-         }
--        do_st_mmio_leN(cpu, p->o.full, val, p->addr, 2, mmu_idx, ra);
-+        do_st_mmio_leN(cpu, &p->o, val, p->addr, 2, mmu_idx, ra);
-     } else if (unlikely(p->o.flags & TLB_DISCARD_WRITE)) {
-         /* nothing */
-     } else {
-@@ -2627,7 +2627,7 @@ static void do_st_4(CPUState *cpu, MMULookupPageData *p, uint32_t val,
-         if ((memop & MO_BSWAP) != MO_LE) {
-             val = bswap32(val);
-         }
--        do_st_mmio_leN(cpu, p->o.full, val, p->addr, 4, mmu_idx, ra);
-+        do_st_mmio_leN(cpu, &p->o, val, p->addr, 4, mmu_idx, ra);
-     } else if (unlikely(p->o.flags & TLB_DISCARD_WRITE)) {
-         /* nothing */
-     } else {
-@@ -2646,7 +2646,7 @@ static void do_st_8(CPUState *cpu, MMULookupPageData *p, uint64_t val,
-         if ((memop & MO_BSWAP) != MO_LE) {
-             val = bswap64(val);
-         }
--        do_st_mmio_leN(cpu, p->o.full, val, p->addr, 8, mmu_idx, ra);
-+        do_st_mmio_leN(cpu, &p->o, val, p->addr, 8, mmu_idx, ra);
-     } else if (unlikely(p->o.flags & TLB_DISCARD_WRITE)) {
-         /* nothing */
-     } else {
-@@ -2751,7 +2751,7 @@ static void do_st16_mmu(CPUState *cpu, vaddr addr, Int128 val,
-             if ((l.memop & MO_BSWAP) != MO_LE) {
-                 val = bswap128(val);
-             }
--            do_st16_mmio_leN(cpu, l.page[0].o.full, val, addr,
-+            do_st16_mmio_leN(cpu, &l.page[0].o, val, addr,
-                              16, l.mmu_idx, ra);
-         } else if (unlikely(l.page[0].o.flags & TLB_DISCARD_WRITE)) {
-             /* nothing */
+ static inline void tlb_n_used_entries_inc(CPUState *cpu, uintptr_t mmu_idx)
 -- 
 2.53.0
 
