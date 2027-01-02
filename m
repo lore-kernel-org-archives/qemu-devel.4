@@ -1,86 +1,85 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDF52606A31F
-	for <qemu-devel@archiver.kernel.org>; Sat,  2 Jan 2027 09:42:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 027DE606A31F
+	for <qemu-devel@archiver.kernel.org>; Sat,  2 Jan 2027 09:42:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro-com.20260707.gappssmtp.com header.i=@linaro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cVfqLQC9
+	dkim=pass (2048-bit key) header.d=linaro-com.20260707.gappssmtp.com header.i=@linaro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ioCXdMXQ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjvZk-0000bE-Mf; Sat, 02 Jan 2027 04:39:00 -0500
+	id 1xjvZp-0000zw-Fl; Sat, 02 Jan 2027 04:39:05 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.com>)
- id 1xjvYt-0007vg-VK
- for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:38:08 -0500
-Received: from mail-dy1-x1331.google.com ([2607:f8b0:4864:20::1331])
+ id 1xjvZ1-00086h-V3
+ for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:38:16 -0500
+Received: from mail-dy1-x132a.google.com ([2607:f8b0:4864:20::132a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.com>)
- id 1xjvYs-0008VH-8Y
- for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:38:07 -0500
-Received: by mail-dy1-x1331.google.com with SMTP id
- 5a478bee46e88-386bd881d39so701241eec.1
- for <qemu-devel@nongnu.org>; Sat, 02 Jan 2027 01:38:05 -0800 (PST)
+ id 1xjvYy-00013d-Sy
+ for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:38:15 -0500
+Received: by mail-dy1-x132a.google.com with SMTP id
+ 5a478bee46e88-38ab58f2d41so21710088eec.0
+ for <qemu-devel@nongnu.org>; Sat, 02 Jan 2027 01:38:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro-com.20260707.gappssmtp.com; s=20260707; t=1798882685; x=1799487485;
+ d=linaro-com.20260707.gappssmtp.com; s=20260707; t=1798882691; x=1799487491;
  darn=nongnu.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=YTWHjxKHmp8a4udPvl2Dpndg3KmypTmmQjxrHkc8/KI=;
- b=cVfqLQC9eSFzDuzHj6I4WB3y7U1OjOBtwVc6oIdvROm1Bq3R5zoCa2FxxoXybTTXK6
- AlBSMkYdwqEhNgNmzZ+ee/+lYqAFO/3Yt7pJEZJSwFdqlNlhQTBVrcKxAc+8OmNz1nwS
- Asn6LGRVNsbyJqz/8vYplOcsSiK1LupxWew+juQzLb47KdiEcUTyIp4ZiEM1OzDYPWor
- JwKrWSHYNAJS0lHfEELq8d0ICgjIoLMNmduPMKBHRyBI9IG540XMiV6n1f1p7SkTbv5L
- VAMuOQrBWipqMMytOtJVDvC0vzE4Lm4LrkCyNO5kQITaJWHSy4k85nkO8YadkVQJokl9
- fiuA==
+ bh=xTKAtFV3IelfZCz5E/MqnI909wojSDWDYsib1qmuUNQ=;
+ b=ioCXdMXQ+1rgO7VqH04N34bI7mZilYx0WuyeqBagHrMmYYWwa17+u0e0IqSH/4vBIq
+ qu0cdR/ulbVR8OmrsAuoiaZQMVV8AjNECzLt9w69larc1Z2hVO/LaKVSPBDiEFgyUJdc
+ PzZsofuXQsd91FMzTluL20t7bm5rxVB4SxA8/M0+3z3ZJiNpe3rknUM6HEarLPEZtS7B
+ YnhEG2q5eLNqoRbQdgG8mZ9x/UI2zB4S3kJgU7iYAJRbLgjz3/PZd8HTmdPr/NgvwSGj
+ Q1fTwK61e6J4bNF7wCFlUI2haF3r0JALovrsyBin/iWgK3tpOOd/wsW8kZmtVE4uEOyf
+ 8J2w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798882685; x=1799487485;
+ d=1e100.net; s=20260707; t=1798882691; x=1799487491;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=YTWHjxKHmp8a4udPvl2Dpndg3KmypTmmQjxrHkc8/KI=;
- b=0iDtNnUZkwQ+CItsxy0HP+HTERBrmHoNUFRwKxu6XvgEAHucTxkFnp+9dDtb/ZM5ED
- OSW6zQ+84gCy3xMJBOTcHGnLap3KvHsIg9uEuPzxa/SUIT1saASblqnPeYdjgV6DGnpd
- BGn7oI9ziiNWRLixLn/BLu/d8iGuA9BMYliyWCxjjqR8PRpgSNpWMeiCeDeJsZD+9DKq
- h6IzXFc98RBEELVdykST3ALFT3VVggMLYTrm15gRQYFEwxcLdYDli+Zis+BXIjSadhXZ
- QcW3d1pPGOUUSNC9YeDzX9LMitcwyf71FpkTP35BITtIgpchJ8cON3yjD8fGtT4R48C1
- pgpg==
-X-Gm-Message-State: AB4q+uHGRQtFDteL6+02ZDzDVd/g8WIBtnKwYxZ7fe25BenEo08R82Xh
- KspFm1B+nWbOtHcZhP8Jjsdg2opGqO10wYggKbygz1dWY5ntzj5jpgE232P8zh8wZZvJYEjmBil
- 1ILHLNNw=
-X-Gm-Gg: AZFdTZcVlHTLlpTfenHk4CqaznQoOH7y0PBSOdmbjy2/Dry1p7DxeqMhwAH8JU6O8Q+
- 5E9KvMKuqeVsfX+xetNQZx0LlRqxXdI+2XKFevvGuDqu/9t5zK5/hD72iCIWERqtCvON5+6NXGO
- ANB0VB/iHp2HursxREs8ksMNU7x7mss0HRZvhRMyxT52Qgxk8FSJAdYeUotMVxj+dVOqz1GzfDy
- 0x/JxjCPV0XmoPB23f0Yp2A1TffNHiIGim1ydZoatpHZIqfVRhlfBONod6BrqGT1jGQlOI8mDLM
- +5utuBv/LfpTgokwcgxybkjjyxCLMoBkcFOmjewavH9Qxhj2r/M4LfoNrtogCVXVbzZDkS1N/lu
- 3fA33HI/Oh1H+B+Jh8RDI5QcL5gXrRU0zThm+jG1iNwjJjYfl2SivyBrIS4wHP10OzZU5BGR9vw
- GGi+Brsqx6hIB2iSYLN/AvlUNxpwDzIM749ZDcb2vcJaRDIaQnIHnioYK/OvS/j2sWL0rkT9I6z
- /tdcx07qAkgj5ZxALl/nYm6mTibYYQjWTkAlNxbAf899UIqQk90ismXqCEd2MICiOo5fp1xPFJx
- 5BOezsgo9KoY25X7uDUpFjQDAMquvgT9Gzk/pu0GDt92aqoSI8CcdrimwFeugEcNmVHe80NMB1Q
- c
-X-Received: by 2002:a05:7300:df02:b0:38a:b414:e20a with SMTP id
- 5a478bee46e88-38b278d04fbmr51650107eec.22.1798882684726; 
- Sat, 02 Jan 2027 01:38:04 -0800 (PST)
+ bh=xTKAtFV3IelfZCz5E/MqnI909wojSDWDYsib1qmuUNQ=;
+ b=0yobCUcurZ8KWgGVw+KCQG+vZRZd76/Dfa1kemFkk+rGiE3nF5Iqz+UgNnzI8Ezy9Z
+ 7Qh1zyPCQgSL/PmnjY6fxD4401aFgxjTHNnR1bDmjUrKv5dsixrgLHxqSLnPJpdDDCVI
+ ni8FrrOmPb0hgFWgnOuXzwwJwTnDrT6PUfWhBGZ/h25+hwRM38/XGmtAAtInAjQ3ZvC6
+ ksnb6yNu4msQfGFTsmMz/63kHUFt8wPmmQDMV7HcZqpWw/k/YwuZd//48JaiGf7etETD
+ teGqnUgr+94L9gCwEQa3UEdlw2V95m7utC+BZKhLCdeRIj7wGMKseLwXbUwvKIx7vHoM
+ eDsg==
+X-Gm-Message-State: AB4q+uHyfWw90MbwGGtEsPwyEX5dJxKIyZlcERzJq+im73RZxZ9Ua32I
+ DaPc719VOBtqy+m7NXTU89JxU6piny8o63aM09cNOHbG12CQCTnwlHkQJbYb0Ii9BhzIgdra2DV
+ Zn2yN9tY=
+X-Gm-Gg: AZFdTZcB9/oqnq/Z5PPTTGbxCrvCB0iGe0sakYbrkTYCxHH05amjJRe83jn6+epP6vU
+ 3w2rV5fPv1J8w0d8u/yppsOP9sVLB7hrZ7oE1mS2WzFhGd2jeFUxW3fOcIG05u1mwxtJme6M1CG
+ Ty24YqFio8SYa6he596EBxs3e9Yy7qvmi+73ir2fj+dIeckqhkXp5yYJ/Qg/bHG1z8FUKpwONDT
+ dYdgDkIOT50qJZjGrnT25clHNSwQtzTv7pwq+Bv2MVZuyNZ//h3ZPQWuIgkTJ5Ny0COl3baI2as
+ Dpcu+CsXwILQvK1yYwdxXp4NMWjBCC3oW52+RdNJ1SCCvYEO9Gi9+FP8K9Jbb1SWUfJV5lTImCW
+ hex3nS4UyGNZwsAgh4EN9q+n4qHYYksxSFfUvYQJ7u9KULRxBhDUti29VUcZtYsUfgB6BlUEXVW
+ JNLLGodbNEwGCSdhsVi3QcZnt7XizGNyWIQyKWxDJjUOYcEnzRTQCfxLQYtf5tHbyRmXewKKQAl
+ LnbsKXSDdc9LeGrmQzKUT6Jg12/F2sb7BwHvImfzgQ5uM30zduZNDOVBIgizNfR9M/N6Q6X9Efd
+ uOYiQfza0N+Q0kb0YFVfbl01G36WFXZmyRsgT352JwrSqA0btRcAv7c=
+X-Received: by 2002:a05:7300:541:b0:38a:b962:e631 with SMTP id
+ 5a478bee46e88-38b2796e5c4mr49225507eec.28.1798882691276; 
+ Sat, 02 Jan 2027 01:38:11 -0800 (PST)
 Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38d1d542840sm86998274eec.20.2027.01.02.01.38.03
+ 5a478bee46e88-38d1d542840sm86998274eec.20.2027.01.02.01.38.09
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 02 Jan 2027 01:38:04 -0800 (PST)
+ Sat, 02 Jan 2027 01:38:11 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.com>
 To: qemu-devel@nongnu.org
 Cc: Richard Henderson <richard.henderson@linaro.org>
-Subject: [PATCH v4 54/88] target/m68k: Convert to TCGCPUOps.tlb_fill_align
-Date: Sat,  2 Jan 2027 20:32:25 +1100
-Message-ID: <20270102093259.2313570-55-richard.henderson@linaro.com>
+Subject: [PATCH v4 57/88] target/mips: Convert to TCGCPUOps.tlb_fill_align
+Date: Sat,  2 Jan 2027 20:32:28 +1100
+Message-ID: <20270102093259.2313570-58-richard.henderson@linaro.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20270102093259.2313570-1-richard.henderson@linaro.com>
 References: <20270102093259.2313570-1-richard.henderson@linaro.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1331;
- envelope-from=richard.henderson@linaro.com; helo=mail-dy1-x1331.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::132a;
+ envelope-from=richard.henderson@linaro.com; helo=mail-dy1-x132a.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -109,105 +108,104 @@ From: Richard Henderson <richard.henderson@linaro.org>
 
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- target/m68k/cpu.h    |  6 +++---
- target/m68k/cpu.c    |  2 +-
- target/m68k/helper.c | 38 ++++++++++++++++++++++++++++----------
- 3 files changed, 32 insertions(+), 14 deletions(-)
+ target/mips/tcg/tcg-internal.h      |  6 +++---
+ target/mips/cpu.c                   |  2 +-
+ target/mips/tcg/system/tlb_helper.c | 32 +++++++++++++++++++++--------
+ 3 files changed, 27 insertions(+), 13 deletions(-)
 
-diff --git a/target/m68k/cpu.h b/target/m68k/cpu.h
-index 5adca8ed49..781006f5a5 100644
---- a/target/m68k/cpu.h
-+++ b/target/m68k/cpu.h
-@@ -588,10 +588,10 @@ enum {
- #define MMU_KERNEL_IDX 0
- #define MMU_USER_IDX 1
+diff --git a/target/mips/tcg/tcg-internal.h b/target/mips/tcg/tcg-internal.h
+index e055040b09..17d0416b59 100644
+--- a/target/mips/tcg/tcg-internal.h
++++ b/target/mips/tcg/tcg-internal.h
+@@ -61,9 +61,9 @@ void mips_cpu_do_transaction_failed(CPUState *cs, hwaddr physaddr,
+                                     MemTxResult response, uintptr_t retaddr);
+ void cpu_mips_tlb_flush(CPUMIPSState *env);
  
--bool m68k_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+-bool mips_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
 -                       MMUAccessType access_type, int mmu_idx,
 -                       bool probe, uintptr_t retaddr);
- #ifndef CONFIG_USER_ONLY
-+bool m68k_cpu_tlb_fill_align(CPUState *cs, CPUTLBEntryFull *out, vaddr addr,
++bool mips_cpu_tlb_fill_align(CPUState *cs, CPUTLBEntryFull *out, vaddr address,
 +                             MMUAccessType access_type, int mmu_idx,
 +                             MemOp memop, int size, bool probe, uintptr_t ra);
- void m68k_cpu_transaction_failed(CPUState *cs, hwaddr physaddr, vaddr addr,
-                                  unsigned size, MMUAccessType access_type,
-                                  int mmu_idx, MemTxAttrs attrs,
-diff --git a/target/m68k/cpu.c b/target/m68k/cpu.c
-index 13f616d369..fa42284f42 100644
---- a/target/m68k/cpu.c
-+++ b/target/m68k/cpu.c
-@@ -707,7 +707,7 @@ static const TCGCPUOps m68k_tcg_ops = {
-     .mmu_index = m68k_cpu_mmu_index,
  
- #ifndef CONFIG_USER_ONLY
--    .tlb_fill = m68k_cpu_tlb_fill,
-+    .tlb_fill_align = m68k_cpu_tlb_fill_align,
-     .pointer_wrap = cpu_pointer_wrap_uint32,
-     .cpu_exec_interrupt = m68k_cpu_exec_interrupt,
+ void mips_semihosting(CPUMIPSState *env);
+ 
+diff --git a/target/mips/cpu.c b/target/mips/cpu.c
+index 534e6c13d2..8406f9d9d0 100644
+--- a/target/mips/cpu.c
++++ b/target/mips/cpu.c
+@@ -716,7 +716,7 @@ static const TCGCPUOps mips_tcg_ops = {
+     .mmu_index = mips_cpu_mmu_index,
+ 
+ #if !defined(CONFIG_USER_ONLY)
+-    .tlb_fill = mips_cpu_tlb_fill,
++    .tlb_fill_align = mips_cpu_tlb_fill_align,
+     .pointer_wrap = mips_pointer_wrap,
+     .cpu_exec_interrupt = mips_cpu_exec_interrupt,
      .cpu_exec_reset = cpu_reset,
-diff --git a/target/m68k/helper.c b/target/m68k/helper.c
-index c30854a674..2d6954b201 100644
---- a/target/m68k/helper.c
-+++ b/target/m68k/helper.c
-@@ -962,9 +962,10 @@ void m68k_set_irq_level(M68kCPU *cpu, int level, uint8_t vector)
-     }
+diff --git a/target/mips/tcg/system/tlb_helper.c b/target/mips/tcg/system/tlb_helper.c
+index 976226a548..c4d8ece43b 100644
+--- a/target/mips/tcg/system/tlb_helper.c
++++ b/target/mips/tcg/system/tlb_helper.c
+@@ -907,15 +907,31 @@ refill:
  }
+ #endif
  
--bool m68k_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
--                       MMUAccessType qemu_access_type, int mmu_idx,
+-bool mips_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+-                       MMUAccessType access_type, int mmu_idx,
 -                       bool probe, uintptr_t retaddr)
-+bool m68k_cpu_tlb_fill_align(CPUState *cs, CPUTLBEntryFull *out,
-+                             vaddr address, MMUAccessType qemu_access_type,
-+                             int mmu_idx, MemOp memop, int size,
++bool mips_cpu_tlb_fill_align(CPUState *cs, CPUTLBEntryFull *out, vaddr address,
++                             MMUAccessType access_type, int mmu_idx,
++                             MemOp memop, int size,
 +                             bool probe, uintptr_t retaddr)
  {
-     CPUM68KState *env = cpu_env(cs);
+     CPUMIPSState *env = cpu_env(cs);
      hwaddr physical;
-@@ -974,11 +975,17 @@ bool m68k_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
-     target_ulong page_size;
+     int prot;
+     int ret = TLBRET_BADADDR;
  
-     if ((env->mmu.tcr & M68K_TCR_ENABLED) == 0) {
--        /* MMU disabled */
--        tlb_set_page(cs, address & TARGET_PAGE_MASK,
--                     address & TARGET_PAGE_MASK,
--                     PAGE_READ | PAGE_WRITE | PAGE_EXEC,
--                     mmu_idx, TARGET_PAGE_SIZE);
-+        /* MMU disabled -- set identity map */
-+        *out = (CPUTLBEntryFull){
-+            .itree.start = 0,
-+            .itree.last = UINT32_MAX,
-+            .ftree.start = 0,
-+            .ftree.last = UINT32_MAX,
-+            .phys_addr = 0,
-+            .prot = PAGE_READ | PAGE_WRITE | PAGE_EXEC,
-+            .lg_page_size = 32,
-+            .attrs = MEMTXATTRS_UNSPECIFIED,
-+        };
-         return true;
-     }
- 
-@@ -997,8 +1004,19 @@ bool m68k_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
-     ret = get_physical_address(env, &physical, &prot,
-                                address, access_type, &page_size);
-     if (likely(ret == 0)) {
--        tlb_set_page(cs, address & TARGET_PAGE_MASK,
--                     physical & TARGET_PAGE_MASK, prot, mmu_idx, page_size);
-+        vaddr start = address & ~(page_size - 1);
-+        vaddr last = address | (page_size - 1);
++    if (address & ((1 << memop_alignment_bits(memop)) - 1)) {
++        if (probe) {
++            return false;
++        }
++        mips_cpu_do_unaligned_access(cs, address, access_type,
++                                     mmu_idx, retaddr);
++    }
 +
-+        *out = (CPUTLBEntryFull){
-+            .itree.start = start,
-+            .itree.last = last,
-+            .ftree.start = start,
-+            .ftree.last = last,
-+            .phys_addr = physical & ~(page_size - 1),
-+            .prot = prot,
-+            .lg_page_size = ctz32(page_size),
-+            .attrs = MEMTXATTRS_UNSPECIFIED,
-+        };
++    /* TODO: fill in the result properly for huge pages. */
++    memset(out, 0, sizeof(*out));
++    out->itree.start = address;
++    out->itree.last = address;
++    out->lg_page_size = TARGET_PAGE_BITS;
++    out->attrs = MEMTXATTRS_UNSPECIFIED;
++
+     /* data access */
+     /* XXX: put correct access by using cpu_restore_state() correctly */
+     ret = get_physical_address(env, &physical, &prot, address,
+@@ -933,9 +949,8 @@ bool mips_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+         break;
+     }
+     if (ret == TLBRET_MATCH) {
+-        tlb_set_page(cs, address & TARGET_PAGE_MASK,
+-                     physical & TARGET_PAGE_MASK, prot,
+-                     mmu_idx, TARGET_PAGE_SIZE);
++        out->phys_addr = physical;
++        out->prot = prot;
          return true;
      }
- 
+ #if !defined(TARGET_MIPS64)
+@@ -951,9 +966,8 @@ bool mips_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+             ret = get_physical_address(env, &physical, &prot, address,
+                                        access_type, mmu_idx);
+             if (ret == TLBRET_MATCH) {
+-                tlb_set_page(cs, address & TARGET_PAGE_MASK,
+-                             physical & TARGET_PAGE_MASK, prot,
+-                             mmu_idx, TARGET_PAGE_SIZE);
++                out->phys_addr = physical;
++                out->prot = prot;
+                 return true;
+             }
+         }
 -- 
 2.53.0
 
