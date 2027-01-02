@@ -1,83 +1,85 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4009B606A683
-	for <qemu-devel@archiver.kernel.org>; Sat,  2 Jan 2027 09:33:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 842C4606A31F
+	for <qemu-devel@archiver.kernel.org>; Sat,  2 Jan 2027 09:34:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro-com.20260707.gappssmtp.com header.i=@linaro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nxo1PmDB
+	dkim=pass (2048-bit key) header.d=linaro-com.20260707.gappssmtp.com header.i=@linaro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=sLmwSoWc
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjvUC-0002RU-GW; Sat, 02 Jan 2027 04:33:16 -0500
+	id 1xjvUb-0002ZC-9z; Sat, 02 Jan 2027 04:33:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.com>)
- id 1xjvU6-0002Qb-BS
- for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:33:10 -0500
-Received: from mail-dy1-x1336.google.com ([2607:f8b0:4864:20::1336])
+ id 1xjvUZ-0002Yy-NB
+ for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:33:39 -0500
+Received: from mail-dl1-x122f.google.com ([2607:f8b0:4864:20::122f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.com>)
- id 1xjvU3-0008W1-7S
- for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:33:09 -0500
-Received: by mail-dy1-x1336.google.com with SMTP id
- 5a478bee46e88-38af265f23cso20633844eec.1
- for <qemu-devel@nongnu.org>; Sat, 02 Jan 2027 01:33:06 -0800 (PST)
+ id 1xjvUX-0003P3-PX
+ for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:33:39 -0500
+Received: by mail-dl1-x122f.google.com with SMTP id
+ a92af1059eb24-1e1a25c75d3so2840615c88.1
+ for <qemu-devel@nongnu.org>; Sat, 02 Jan 2027 01:33:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro-com.20260707.gappssmtp.com; s=20260707; t=1798882385; x=1799487185;
+ d=linaro-com.20260707.gappssmtp.com; s=20260707; t=1798882416; x=1799487216;
  darn=nongnu.org; 
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=+ki4FtGZ/MYPVWcWLwKIVq0XenJhX8agTgvaL7YQKzI=;
- b=nxo1PmDBD6geABUTPMrZ4epjwuDFbmqkBy9zpvbpw0/NgFSFOSXEzE9IBkPalQETbB
- zb9TkimF9YoURzf95UqPwvgzd7EWulhRwTFiKbVhha335ZlnDdIhNIJLH0UqnlJDXQ1r
- GoHNJOh8i1psgzveipsQbTPqBTQ4ik+SIo+SbCByc/F5OAkcgVQ0lVwPdn7ig9dD2666
- 9BEW1/zqkHIUw70E1+XCZrPnPQaHMpeWOv+o+M0U73a91orz/Rsa+fpU9GradVMAykPG
- PVur2liNstQcW8XnTC9zw76Owy51tZ1EJ9/JJEqImgT8IqCybJVQlRr3COqjZ3C1Y6IK
- QdVA==
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=ymLECzkMtx8Ea2EM6QLKMksPxT/9q0bx8qzROqgoyRw=;
+ b=sLmwSoWc/EW7KxKCSflwE7ji11APD8r6UJ9+M4oA1NIHkwBFhGjsRDsTYoKl9vwxR1
+ vfb43lLmzcG5xNvqz03R7cfWhI//QJwHy4LEVVEDUReMbnp+WY17iQJ6cmCy4FdcZYWb
+ Yypm0XkYYpeelXQJuBpz0MwFQ3NRPq+37Wntm09SQlbUMy/5TY+n14WstvVGqGGIoqvs
+ GONnKVxWtORnAWjMNvkEgnCft/u6vyrWvIf1eQDjMOQUDQUavrRpn9q5hZRMOBP9OhLe
+ s42aEXNcoMp87Bdjmk/cKjMfFq4ETlmv/S8H3cNzLWeWmtG7udoznf7oqF9/LnteprqW
+ r36w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798882385; x=1799487185;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=+ki4FtGZ/MYPVWcWLwKIVq0XenJhX8agTgvaL7YQKzI=;
- b=aRhX1zeEl8NGrULnbLzvTiJJE7wkfEsK5silwI2/xjao5N+eRhimFuDwTdxDzZznXE
- F572Eg+Dg8SRxryFDXELItuYC2EVinDtQ0pJRExWJVF4cOViONyhBm/OPiJkebvOlWZq
- ksbN9Kh5H9wl7Zlj35Pf0cuCjYypVdQF9UMoBz5cYqyVlWlMxjJ/Yrypvl+OrIfKYuEF
- pZBVjEEccTMXsm10TiLmTGE5bV1ycmyWjBm7inE1zZ34v5oQ33DXXGbzKly3hxi2A0qM
- rzdw7jzr42BRJ8OlQN70cGhMQlNRslSDS2IEq3tHLH5hy3I7nMuKQ7fWUwXgp96szXDP
- clbQ==
-X-Gm-Message-State: AB4q+uH/3X3mPUt55eT3taOhSQKLK8U3GIsnVGs0+nAPvQAGy6U8mBHC
- sCyTnInNxixbziotbVeefLu3UxVZ1+brrx42upl2QabfeaTNFvyj988R78EXCk9tOEiYrVFPAMK
- tFpVq/Ts=
-X-Gm-Gg: AZFdTZda8FFq+yd4iiEisfy/iaL8zXQJYuII6ncCC6i5arOQsk4n955X5/6eKxC5zft
- XCMtNwq+LQowVqEwRjnAtRU9klgjWHlSeAhE+AxJVOnIZTVQsKCjXdg6WnGUrq+9qIwxCddsYMT
- 9KUWNXcX2VGuh5eWasYqPATsRXCYkmJCHDIcVXsAWcrpzJDRKm//lVrvBuuJDFXyP5SCYX4szpQ
- iD8oy4H3a+72XeJcm1FmpiaPWOO0RoZGI0bJFXWg8G8B9XTZ/Ag8xG51ysQQLSEP4VOtu/87nY4
- EiHWb9+1sXgTO3A9DXJwVD3ilrYm5aPsvK6doRxw8XMfII1abH3vCuSfI+jje+M4v1qskYkJ6MQ
- N18n+LYeVtR2ODDWeUbZqZIfpg03Up+0wBbBp7l9C7mgWtl5wWD4+JlxfuGuWKJKY4/HDb2Jwec
- JZHWe1qOdD/dslxppxW3WA9Sx4iJ/djD6vuC8lKXvYL7F9spnfvJ9lebvwMnbLpIvV2oliFfwea
- Mbi2o2RUhUWYV2eUh93VBXpL9YOxatVRxEMpJcOKcpOrr0TpwTmTHttvaRgEfB3SyiNT54a5w2b
- L28KVcDapp6ZZFORLaKAcWWXS1VSShrjXzrfWcAdGbje0tCk2cK8d8s=
-X-Received: by 2002:a05:701a:cb8d:10b0:1c4:2ae0:8ee8 with SMTP id
- a92af1059eb24-1c9b94df814mr33537460c88.26.1798882384851; 
- Sat, 02 Jan 2027 01:33:04 -0800 (PST)
+ d=1e100.net; s=20260707; t=1798882416; x=1799487216;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=ymLECzkMtx8Ea2EM6QLKMksPxT/9q0bx8qzROqgoyRw=;
+ b=12f7MnpDBP8bnRqNa8hZNq9VFSgWuN6/EkMU/Zy0nfLhu56U0p7RZguH2d4tE6lnp2
+ gAEZRniYsFQixhjZWycmViLUVPBC+kewXAdiOusoSDilHwVL6IaLH60bB3gfM24O9c/w
+ Tf5MOj+CIPMog3g/YQ3vQO1Pa4QrCkuqNfyLugcdXOeecrFw1rhkueyzo579eqShfhlA
+ q7CAcYRIyGEqxS8e9Zar/Z65NVwpwX9Ubd/wLVeRyCfdfo2cj165He8mlF+Y4SlV6F07
+ o/fHFdam1IVRPYyKdoPqzVvwVeSM/iio/3w0VAYJGBmLJSdu+pXK4i2SbOpqE5cgSLRE
+ nynw==
+X-Gm-Message-State: AB4q+uGoakBTwZ+bDXhDOuYpTYL+wcznfW//Q5A6QwXT3R7Dnv+SwLsB
+ 1YC1b6QIYKBROD9U9JXU3oC09I70kAvGP3uXrgApMZUm0g9zrLKNeJpi2tLTCJUQ0CUxQdFhUxE
+ XloWiwXs=
+X-Gm-Gg: AZFdTZfUGf7xr8Dc+KbIhgmOT9/H0ITRZWtMcQPJwjdmk7easlw9IKYVjJJi1W9ExA/
+ /oGFi/gTeR6iuMs5gDRQUOMrVE4A+sB3NVy/ASbozOp9iBNTuNloFJpE3NhbgYDlhzqh/nJI26x
+ ny8B9vBD/APWlLe7Z2ZQFa2w9iyXoJ29RMoDKU6lpTzZzOY/XdOqSVaVp82BHVQ80RlWdoPHJMI
+ 2iPoEAA8fGqTJbh3RGiyQMK1UFWaw8DDnfIssRYzIzEVdUexyoxu+2GRhN2P2RSvU2TWqzxVqQ2
+ 5Wid+oogSyJK5AEellIcsRMNkh8Qj2pSmX9w50cL+kSvbR+cSyOiCQ4okGMPvqS7+8ggulXhX7O
+ rxX872YMqxXNfmIdwXgRUDWrhGKXXE/1kSuR0JNaDvMZwQq7RgY3YNcK/Fk1t0FKO56Lif2tibb
+ x5aTcYqxFh+v0YVgT4z+tem+7U3bbAnC01+gnqRof527IFCmDFCDPHGdvheuknWmSpMT2mQz8yn
+ IbP+cyqvmamWDwfm5GEJ9WdWrgwYRjwIjRuMpIZoYdn+qn1ylBm0HbUK5xqI7zZLyNBusOQFA38
+ lY+C079zH27O0+FDCg/vNMAvQhFw/ReXV51b/gnSKqZ7/2mEl3Gij3w=
+X-Received: by 2002:a05:701a:cb91:20b0:1c6:77d1:15c3 with SMTP id
+ a92af1059eb24-1c9b6883ee1mr31346170c88.6.1798882416108; 
+ Sat, 02 Jan 2027 01:33:36 -0800 (PST)
 Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1c15f8c886csm132350355c88.10.2027.01.02.01.33.03
+ a92af1059eb24-1c15f8c886csm132350355c88.10.2027.01.02.01.33.34
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 02 Jan 2027 01:33:04 -0800 (PST)
+ Sat, 02 Jan 2027 01:33:35 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.com>
 To: qemu-devel@nongnu.org
 Cc: Richard Henderson <richard.henderson@linaro.org>
-Subject: [PATCH v4 00/88] accel/tcg: Convert victim tlb to IntervalTree
-Date: Sat,  2 Jan 2027 20:31:31 +1100
-Message-ID: <20270102093259.2313570-1-richard.henderson@linaro.com>
+Subject: [PATCH v4 14/88] accel/tcg: Pass TLBLookupOutput to do_st*_mmio_leN
+Date: Sat,  2 Jan 2027 20:31:45 +1100
+Message-ID: <20270102093259.2313570-15-richard.henderson@linaro.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20270102093259.2313570-1-richard.henderson@linaro.com>
+References: <20270102093259.2313570-1-richard.henderson@linaro.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1336;
- envelope-from=richard.henderson@linaro.com; helo=mail-dy1-x1336.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::122f;
+ envelope-from=richard.henderson@linaro.com; helo=mail-dl1-x122f.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -95,229 +97,132 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Richard Henderson <richard.henderson@linaro.org>
 
-This is the first part of a plan with multiple goals:
-  
-  - Fewer guest page table walks
-  - Better support for large pages
-  - Softmmu for user-only
-  
-Here, the first two: each active cached tlb page is linked into
-an interval tree, not limited to the 8 entry victim tlb and allow
-the target tlb_fill_align hook to return arbitrary regions.
+Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
+---
+ accel/tcg/cputlb.c | 28 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-Changes for v4 are too many to mention, but the major new feature
-is proper support for large pages and arbitrary MPU regions.
-Convert target/arm as an example of both.
-
-I've run two of Pierrick's benchmarks from v3:
-
-Benchmark 1: ./run.sh ~/qemu/bld-pub/qemu-system-aarch64
-  Time (mean ± σ):     10.549 s ±  0.309 s    [User: 10.143 s, System: 0.169 s]
-  Range (min … max):   10.065 s … 10.831 s    10 runs
+diff --git a/accel/tcg/cputlb.c b/accel/tcg/cputlb.c
+index 4b1f815e1d..a0290ef5b6 100644
+--- a/accel/tcg/cputlb.c
++++ b/accel/tcg/cputlb.c
+@@ -2451,7 +2451,7 @@ static uint64_t int_st_mmio_leN(CPUState *cpu, CPUTLBEntryFull *full,
+     return val_le;
+ }
  
-Benchmark 2: ./run.sh ~/qemu/bld-r/qemu-system-aarch64
-  Time (mean ± σ):     10.620 s ±  0.050 s    [User: 10.235 s, System: 0.165 s]
-  Range (min … max):   10.518 s … 10.685 s    10 runs
+-static uint64_t do_st_mmio_leN(CPUState *cpu, CPUTLBEntryFull *full,
++static uint64_t do_st_mmio_leN(CPUState *cpu, TLBLookupOutput *o,
+                                uint64_t val_le, vaddr addr, int size,
+                                int mmu_idx, uintptr_t ra)
+ {
+@@ -2461,15 +2461,15 @@ static uint64_t do_st_mmio_leN(CPUState *cpu, CPUTLBEntryFull *full,
  
-Summary
-  ./run.sh ~/qemu/bld-pub/qemu-system-aarch64 ran
-    1.01 ± 0.03 times faster than ./run.sh ~/qemu/bld-r/qemu-system-aarch64
-
-Benchmark 1: ./run.sh ~/qemu/bld-pub/qemu-system-x86_64
-  Time (mean ± σ):      6.312 s ±  0.258 s    [User: 5.897 s, System: 0.128 s]
-  Range (min … max):    5.972 s …  6.678 s    10 runs
+     tcg_debug_assert(size > 0 && size <= 8);
  
-Benchmark 2: ./run.sh ~/qemu/bld-r/qemu-system-x86_64
-  Time (mean ± σ):      7.071 s ±  0.086 s    [User: 6.769 s, System: 0.121 s]
-  Range (min … max):    6.954 s …  7.255 s    10 runs
+-    section = io_prepare(&mr_offset, cpu, full, addr, ra);
++    section = io_prepare(&mr_offset, cpu, o->full, addr, ra);
+     mr = section->mr;
  
-Summary
-  ./run.sh ~/qemu/bld-pub/qemu-system-x86_64 ran
-    1.12 ± 0.05 times faster than ./run.sh ~/qemu/bld-r/qemu-system-x86_64
-
-That's a 12% hit for x86_64 and a 1% hit for aarch64.
-Both better and worse that Pierrick's 8% and 5% respectively.
-I hope the 8% vs 12% thing is my hardware vs his.
-I hope the 5% vs 1% thing is the use of large pages.  :-)
-
-
-r~
-
-
-Murat Seker (1):
-  accel/tcg: Skip clean MMU modes when resetting TLB dirty flags
-
-Richard Henderson (87):
-  accel/tcg: Skip clean MMU modes when setting TLB dirty flags
-  accel/tcg: Skip clean MMU modes when flushing tlb entries
-  util/interval-tree: Introduce interval_tree_free_nodes
-  accel/tcg: Fix flags usage in mmu_lookup1, atomic_mmu_lookup
-  accel/tcg: Move slow_flags to CPUTLBEntry
-  accel/tcg: Introduce EMPTY_FASTTLB
-  accel/tcg: Split out tlbfast_{index,entry}
-  accel/tcg: Introduce tlb_lookup
-  accel/tcg: Partially unify MMULookupPageData and TLBLookupOutput
-  system/memory: Export flatview_lookup to memory-internal.h
-  accel/tcg: Rewrite address_space_translate_for_tcg
-  accel/tcg: Pass TLBLookupOutput to do_ld*_mmio_beN
-  accel/tcg: Pass TLBLookupOutput to do_st*_mmio_leN
-  accel/tcg: Adjust io_prepare api
-  accel/tcg: Add mr and xlat to TLBLookupOutput
-  accel/tcg: Add IntervalTreeRoot to CPUTLBDesc
-  accel/tcg: Populate IntervalTree in tlb_set_page_full
-  accel/tcg: Rework tlbdesc_flush_vtlb_page_mask_locked
-  accel/tcg: Implement tlb_flush_page* with tlb_flush_range*
-  accel/tcg: Pass start/last/mask to tlb_flush_range_locked
-  accel/tcg: Split out tlbfast_mmu_flush_locked
-  accel/tcg: Merge tlb_flush_range_locked into the only caller
-  accel/tcg: Use identity mask flushing with target_long_bits
-  accel/tcg: Use the interval tree for tlb flushing
-  accel/tcg: Drop CPUTLBDesc.large_page_{addr,mask}
-  accel/tcg: Move CPUTLBEntry fill to tlb_lookup
-  accel/tcg: Link CPUTLBEntryFull to CPUTLBEntry
-  accel/tcg: Simplify tlb_mmu_resize_locked
-  accel/tcg: Drop return value from mmu_lookup1
-  accel/tcg: Use interval tree in tlb_lookup
-  accel/tcg: Remove the victim tlb
-  accel/tcg: Remove tlb_n_used_entries_inc
-  include/exec/tlb-common: Move CPUTLBEntryFull from hw/core/cpu.h
-  accel/tcg: Introduce phys_addr_from_full
-  target/arm: Use phys_addr_from_full
-  target/mips: Use phys_addr_from_full
-  target/sparc: Use phys_addr_from_full
-  accel/tcg: Add mr + xlat_offset to CPUTLBEntry
-  accel/tcg: Move watchpoint/notdirty handling to probe_access_internal
-  accel/tcg: Pass xlat_offset to notdirty_write
-  accel/tcg: Add tracepoint for tlb_set_page_full
-  accel/tcg: Add tracepoint for tlb entry install
-  accel/tcg: Add tracepoints for tlb_reset_dirty
-  accel/tcg: Add tracepoint for tlb_set_dirty
-  system: Merge tlb_reset_dirty_range_all into caller
-  accel/tcg: Drop addr argument to tlb_set_page_full
-  accel/tcg: Allow arbtrary bounds in CPUTLBEntryFull
-  target/alpha: Convert to TCGCPUOps.tlb_fill_align
-  target/avr: Convert to TCGCPUOps.tlb_fill_align
-  target/hexagon: Convert to TCGCPUOps.tlb_fill_align
-  target/i386: Convert to TCGCPUOps.tlb_fill_align
-  target/loongarch: Convert to TCGCPUOps.tlb_fill_align
-  target/m68k: Convert to TCGCPUOps.tlb_fill_align
-  target/m68k: Do not call tlb_set_page in helper_ptest
-  target/microblaze: Convert to TCGCPUOps.tlb_fill_align
-  target/mips: Convert to TCGCPUOps.tlb_fill_align
-  target/openrisc: Convert to TCGCPUOps.tlb_fill_align
-  target/ppc: Convert to TCGCPUOps.tlb_fill_align
-  target/riscv: Convert to TCGCPUOps.tlb_fill_align
-  target/rx: Convert to TCGCPUOps.tlb_fill_align
-  target/s390x: Convert to TCGCPUOps.tlb_fill_align
-  target/sh4: Convert to TCGCPUOps.tlb_fill_align
-  target/sparc: Convert to TCGCPUOps.tlb_fill_align
-  target/tricore: Drop stub get_physical_address
-  target/tricore: Convert to TCGCPUOps.tlb_fill_align
-  target/xtensa: Convert to TCGCPUOps.tlb_fill_align
-  accel/tcg: Drop TCGCPUOps.tlb_fill
-  accel/tcg: Unexport tlb_set_page*
-  accel/tcg: Merge tlb_fill_align into callers
-  accel/tcg: Merge tlb_set_page_full into tlb_lookup
-  accel/tcg: Ensure the tlb lookup result matches the address
-  accel/tcg: Grab the tlb_lock once in tlb_lookup
-  tests/tcg/aarch64/system: Use volatile in gpc-test.c
-  target/arm: Fix GPT_NonSecureOnly test
-  target/arm: Flush tlb in gpccr_write
-  target/arm: Tidy gpcbw_write
-  target/arm: Return lg2 page size from arm_granule_protection_check
-  target/arm: Limit get_phys_addr result to GPC region
-  target/arm: Provide full space from get_phys_addr_disabled
-  target/arm: Provide exact page bounds from get_phys_addr_lpae
-  target/arm: Provide exact page bounds from get_phys_addr_v5
-  target/arm: Provide exact page bounds from get_phys_addr_v6
-  target/arm: Provide exact page bounds from get_phys_addr_twostage
-  target/arm: Provide exact region bounds from get_phys_addr_pmsav5
-  target/arm: Provide exact region bounds from
-    get_phys_addr_pmsav7_default
-  target/arm: Provide exact region bounds from get_phys_addr_pmsav7
-  target/arm: Provide exact region bounds from pmsav8_mpu_lookup
-
- include/accel/tcg/cpu-ops.h          |   24 +-
- include/accel/tcg/iommu.h            |   12 +-
- include/exec/cputlb.h                |   60 -
- include/exec/tlb-common.h            |  111 +-
- include/hw/core/cpu.h                |   85 +-
- include/qemu/interval-tree.h         |   11 +
- system/memory-internal.h             |   23 +
- target/alpha/cpu.h                   |    6 +-
- target/arm/cpu.h                     |   12 +-
- target/avr/cpu.h                     |    6 +-
- target/i386/tcg/helper-tcg.h         |    6 +-
- target/loongarch/tcg/tcg_loongarch.h |    7 +-
- target/m68k/cpu.h                    |    6 +-
- target/microblaze/cpu.h              |    7 +-
- target/mips/tcg/tcg-internal.h       |    6 +-
- target/or1k/cpu.h                    |    7 +-
- target/ppc/internal.h                |    7 +-
- target/riscv/cpu.h                   |    7 +-
- target/s390x/s390x-internal.h        |    7 +-
- target/sh4/cpu.h                     |    7 +-
- target/sparc/cpu.h                   |    7 +-
- target/tricore/cpu.h                 |    7 +-
- target/xtensa/cpu.h                  |    7 +-
- accel/tcg/cputlb.c                   | 1801 +++++++++++---------------
- common-user/selfmap.c                |   13 +-
- system/memory.c                      |   25 +-
- system/physmem.c                     |  135 +-
- target/alpha/cpu.c                   |    2 +-
- target/alpha/helper.c                |  154 ++-
- target/arm/helper.c                  |    6 +-
- target/arm/ptw.c                     |  709 +++++-----
- target/arm/tcg/cpregs-at.c           |    7 +-
- target/arm/tcg/m_helper.c            |   12 +-
- target/arm/tcg/mte_helper.c          |    2 +-
- target/avr/cpu.c                     |    2 +-
- target/avr/helper.c                  |   46 +-
- target/hexagon/cpu.c                 |   54 +-
- target/hppa/mem_helper.c             |   19 +-
- target/i386/tcg/system/excp_helper.c |   31 +-
- target/i386/tcg/tcg-cpu.c            |    2 +-
- target/loongarch/tcg/tcg_cpu.c       |    2 +-
- target/loongarch/tcg/tlb_helper.c    |   20 +-
- target/m68k/cpu.c                    |    2 +-
- target/m68k/helper.c                 |   48 +-
- target/microblaze/cpu.c              |    2 +-
- target/microblaze/helper.c           |   36 +-
- target/mips/cpu.c                    |    2 +-
- target/mips/tcg/ldst_helper.c        |    2 +-
- target/mips/tcg/system/tlb_helper.c  |   32 +-
- target/or1k/cpu.c                    |    2 +-
- target/or1k/mmu.c                    |   50 +-
- target/ppc/cpu_init.c                |    2 +-
- target/ppc/mmu_helper.c              |   25 +-
- target/riscv/tcg/cpu_helper.c        |   26 +-
- target/riscv/tcg/tcg-cpu.c           |    2 +-
- target/rx/cpu.c                      |   24 +-
- target/s390x/cpu.c                   |    4 +-
- target/s390x/tcg/excp_helper.c       |   27 +-
- target/sh4/cpu.c                     |    2 +-
- target/sh4/helper.c                  |   28 +-
- target/sparc/cpu.c                   |    2 +-
- target/sparc/mmu_helper.c            |   56 +-
- target/tricore/cpu.c                 |    2 +-
- target/tricore/helper.c              |   86 +-
- target/xtensa/cpu.c                  |    2 +-
- target/xtensa/helper.c               |   32 +-
- tests/tcg/aarch64/system/gpc-test.c  |    6 +-
- util/interval-tree.c                 |   20 +
- accel/tcg/trace-events               |    5 +
- tests/tcg/aarch64/system/meson.build |    2 +-
- 70 files changed, 2040 insertions(+), 1969 deletions(-)
-
+     BQL_LOCK_GUARD();
+-    return int_st_mmio_leN(cpu, full, val_le, addr, size, mmu_idx,
++    return int_st_mmio_leN(cpu, o->full, val_le, addr, size, mmu_idx,
+                            ra, mr, mr_offset);
+ }
+ 
+-static uint64_t do_st16_mmio_leN(CPUState *cpu, CPUTLBEntryFull *full,
++static uint64_t do_st16_mmio_leN(CPUState *cpu, TLBLookupOutput *o,
+                                  Int128 val_le, vaddr addr, int size,
+                                  int mmu_idx, uintptr_t ra)
+ {
+@@ -2479,13 +2479,13 @@ static uint64_t do_st16_mmio_leN(CPUState *cpu, CPUTLBEntryFull *full,
+ 
+     tcg_debug_assert(size > 8 && size <= 16);
+ 
+-    section = io_prepare(&mr_offset, cpu, full, addr, ra);
++    section = io_prepare(&mr_offset, cpu, o->full, addr, ra);
+     mr = section->mr;
+ 
+     BQL_LOCK_GUARD();
+-    int_st_mmio_leN(cpu, full, int128_getlo(val_le), addr, 8,
++    int_st_mmio_leN(cpu, o->full, int128_getlo(val_le), addr, 8,
+                     mmu_idx, ra, mr, mr_offset);
+-    return int_st_mmio_leN(cpu, full, int128_gethi(val_le), addr + 8,
++    return int_st_mmio_leN(cpu, o->full, int128_gethi(val_le), addr + 8,
+                            size - 8, mmu_idx, ra, mr, mr_offset + 8);
+ }
+ 
+@@ -2500,7 +2500,7 @@ static uint64_t do_st_leN(CPUState *cpu, MMULookupPageData *p,
+     unsigned tmp, half_size;
+ 
+     if (unlikely(p->o.flags & TLB_MMIO)) {
+-        return do_st_mmio_leN(cpu, p->o.full, val_le, p->addr,
++        return do_st_mmio_leN(cpu, &p->o, val_le, p->addr,
+                               p->size, mmu_idx, ra);
+     } else if (unlikely(p->o.flags & TLB_DISCARD_WRITE)) {
+         return val_le >> (p->size * 8);
+@@ -2548,7 +2548,7 @@ static uint64_t do_st16_leN(CPUState *cpu, MMULookupPageData *p,
+     MemOp atom;
+ 
+     if (unlikely(p->o.flags & TLB_MMIO)) {
+-        return do_st16_mmio_leN(cpu, p->o.full, val_le, p->addr,
++        return do_st16_mmio_leN(cpu, &p->o, val_le, p->addr,
+                                 size, mmu_idx, ra);
+     } else if (unlikely(p->o.flags & TLB_DISCARD_WRITE)) {
+         return int128_gethi(val_le) >> ((size - 8) * 8);
+@@ -2593,7 +2593,7 @@ static void do_st_1(CPUState *cpu, MMULookupPageData *p, uint8_t val,
+                     int mmu_idx, uintptr_t ra)
+ {
+     if (unlikely(p->o.flags & TLB_MMIO)) {
+-        do_st_mmio_leN(cpu, p->o.full, val, p->addr, 1, mmu_idx, ra);
++        do_st_mmio_leN(cpu, &p->o, val, p->addr, 1, mmu_idx, ra);
+     } else if (unlikely(p->o.flags & TLB_DISCARD_WRITE)) {
+         /* nothing */
+     } else {
+@@ -2608,7 +2608,7 @@ static void do_st_2(CPUState *cpu, MMULookupPageData *p, uint16_t val,
+         if ((memop & MO_BSWAP) != MO_LE) {
+             val = bswap16(val);
+         }
+-        do_st_mmio_leN(cpu, p->o.full, val, p->addr, 2, mmu_idx, ra);
++        do_st_mmio_leN(cpu, &p->o, val, p->addr, 2, mmu_idx, ra);
+     } else if (unlikely(p->o.flags & TLB_DISCARD_WRITE)) {
+         /* nothing */
+     } else {
+@@ -2627,7 +2627,7 @@ static void do_st_4(CPUState *cpu, MMULookupPageData *p, uint32_t val,
+         if ((memop & MO_BSWAP) != MO_LE) {
+             val = bswap32(val);
+         }
+-        do_st_mmio_leN(cpu, p->o.full, val, p->addr, 4, mmu_idx, ra);
++        do_st_mmio_leN(cpu, &p->o, val, p->addr, 4, mmu_idx, ra);
+     } else if (unlikely(p->o.flags & TLB_DISCARD_WRITE)) {
+         /* nothing */
+     } else {
+@@ -2646,7 +2646,7 @@ static void do_st_8(CPUState *cpu, MMULookupPageData *p, uint64_t val,
+         if ((memop & MO_BSWAP) != MO_LE) {
+             val = bswap64(val);
+         }
+-        do_st_mmio_leN(cpu, p->o.full, val, p->addr, 8, mmu_idx, ra);
++        do_st_mmio_leN(cpu, &p->o, val, p->addr, 8, mmu_idx, ra);
+     } else if (unlikely(p->o.flags & TLB_DISCARD_WRITE)) {
+         /* nothing */
+     } else {
+@@ -2751,7 +2751,7 @@ static void do_st16_mmu(CPUState *cpu, vaddr addr, Int128 val,
+             if ((l.memop & MO_BSWAP) != MO_LE) {
+                 val = bswap128(val);
+             }
+-            do_st16_mmio_leN(cpu, l.page[0].o.full, val, addr,
++            do_st16_mmio_leN(cpu, &l.page[0].o, val, addr,
+                              16, l.mmu_idx, ra);
+         } else if (unlikely(l.page[0].o.flags & TLB_DISCARD_WRITE)) {
+             /* nothing */
 -- 
 2.53.0
 
