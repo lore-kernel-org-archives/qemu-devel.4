@@ -1,86 +1,86 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72BC2606A684
-	for <qemu-devel@archiver.kernel.org>; Sat,  2 Jan 2027 09:45:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BE30606A684
+	for <qemu-devel@archiver.kernel.org>; Sat,  2 Jan 2027 09:45:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro-com.20260707.gappssmtp.com header.i=@linaro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=EVKsFCri
+	dkim=pass (2048-bit key) header.d=linaro-com.20260707.gappssmtp.com header.i=@linaro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=AjkRqRmg
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjvaK-0002F1-DG; Sat, 02 Jan 2027 04:39:38 -0500
+	id 1xjvcy-0008Dj-Pf; Sat, 02 Jan 2027 04:42:20 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.com>)
- id 1xjvZK-0008PY-3W
- for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:38:37 -0500
-Received: from mail-dy1-x1333.google.com ([2607:f8b0:4864:20::1333])
+ id 1xjvco-00084l-Ha
+ for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:42:11 -0500
+Received: from mail-dy1-x132a.google.com ([2607:f8b0:4864:20::132a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.com>)
- id 1xjvZI-0003VM-8o
- for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:38:33 -0500
-Received: by mail-dy1-x1333.google.com with SMTP id
- 5a478bee46e88-38a3a7cb097so17295733eec.0
- for <qemu-devel@nongnu.org>; Sat, 02 Jan 2027 01:38:29 -0800 (PST)
+ id 1xjvcm-0007ax-Ow
+ for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:42:10 -0500
+Received: by mail-dy1-x132a.google.com with SMTP id
+ 5a478bee46e88-38ab58f2d41so21714090eec.0
+ for <qemu-devel@nongnu.org>; Sat, 02 Jan 2027 01:42:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro-com.20260707.gappssmtp.com; s=20260707; t=1798882708; x=1799487508;
+ d=linaro-com.20260707.gappssmtp.com; s=20260707; t=1798882926; x=1799487726;
  darn=nongnu.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=CbzPYhcQOEx7xvPTbnGGTxqzqZ3G0fc3Y97Nfx96qg8=;
- b=EVKsFCri70aNKWewj6wHjkJte5ybtI9E5Hhs/25AamnwlyQxapb7o9LdpGKQNx/EhZ
- huk1FTLqniTIyT2UK65r7P3UthZ7pz+w1s3mr0baMJhPeCiRiSLa//5oFkcAg9CIkcbD
- 9SBKLyiweeYlvrrYGe5tfX/ihWAtdm9CiqTY6BManPMCEHLnQ/lvvoMK2+FO9mAmZg3z
- RS3ESqY/jdBnlhhwagrLEJGL7Rd8RDqkpfKcUaAMivELFJUDt2FhdXUdQ/BAZN2Uq2ep
- kwlhgggHR24Cfzaex21tQZGgb/QGjAh/wlanLQf3ItrsKSIcex6K8lDvoYHAbe3uKM3U
- 5G3g==
+ bh=NMhdjdZFzqwXrqAg0nfb7fF/mYwvxoXPmXzC7vDYXYA=;
+ b=AjkRqRmg+AcBLd0BTJsi5fL5HeqKxS8R++TzIkf1+HgCLHIzMtTt2zn3CcbVYultBo
+ ofZ42VfkqyvAr4wJQjevdF2z4oUiFtx8/I6vavLyJVkxJpfWunxdocIr+o8qpddhxcWG
+ rA6evLmrP901PCeS6IGK2JQMk2M1zKEI5GQE3wDTtTreuZj5LRCKCul5F5x0IbOwyhNb
+ TQWePie3lIcn0EHz67WW6RFXoHL1sKKW1HPOZYfukl0NQFcA25LdQErgCZxlTO+sMFCM
+ fE0BNrThNuW/DGOlQ9neoJbIQJhozlAyHjVVBEf8aejdcOIqajOjRG6SMWPpuuFKQ+LS
+ 4EaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798882708; x=1799487508;
+ d=1e100.net; s=20260707; t=1798882926; x=1799487726;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=CbzPYhcQOEx7xvPTbnGGTxqzqZ3G0fc3Y97Nfx96qg8=;
- b=0VlJT3dgp6AMO5E5Tzz3AvWs4h88YFrpXlPrbfiornE2EqrLcv3HP9CRkwpJftQscd
- YFSRYQObdukgZDBpvJVWiHs7LyOJNWvAx3vw/TYTK8vPZioCImhCYuNg97e5YZKsy5wq
- Ih1VGC6hzrJnX7YGrnwkmqSQr3cevVyiibmfHOMwVKfjnuU5Md9kQq8xzCs+pbS45/B6
- IJjTp+44P/aNRDoEqOYBdrpBHuexO3ru5k9nT+RyHRMyYTZpEhRRSaGSAvnvasfQKESh
- O+4Xlul+h++17BqTtg5R2ky5gd7A2/4/aubnixMrOTRbe7UXaCfYt5MuwzxE85nAwmKg
- /rgQ==
-X-Gm-Message-State: AB4q+uHagkyRCfY+NEa53O68H5mIoBf5SnGc7wOPMmdsltAMTYZTlR3l
- Gy0OToEfYzKij/SotrWh4WfbIHk8u+DSy8Y5+6bCrrcrUgzy+UCnbkEcvEzMNwg5MkYW4RVqCyj
- RrYYEQ+4=
-X-Gm-Gg: AZFdTZdJEmrArMb30AQtcDQXqO75gQ0cIj/nQTM7pRZHigJMLeZoyWct2MvRaRp/+2O
- rp3UE5WYDkNkRH+YBidRRmoS4qWgNq2ShWQRg1wGVB2wJbmFegeJWHBx/lqpxYrXFSFC2LHLW3v
- z8qrl2px5Uqa8suVEi9EFn5c7kRhtXolkk8qMkc0IyDsRJs3feymLj43yuwMvEHkXVKvz7m9Eh1
- 3OQaJ/wtmV7ZIwfSM9NGn4tF1/YmeNBholwmXmJoH9L8mjVfNRhYzEDi4tWq16AXY7D1sD7g67g
- a2g4JCnMV0lHTFaoDlsxjdjZ91JQbNZURAlI3ggtBwUXWHiCMFx1t9uzRUVJxonqVt8aFxGdTxB
- rj+Kr5Xad3nueQ92WIR9AhQvZKb3QrnTPXIyZEXtGj92bOcLsgFWhQtcE1goKBhPrXZ4YI4JEP0
- G9c2M4BxdEblbQC5g4xfwywOA0Z+vLhgkV4mlT8xeqT7+c7lJ7a3+NaMk2j1FSTb+vGXmSvtcJV
- tZVMpHj0LARpRrFRNoUUL6MjbijnHlXMXTCq31QmEa5lf1ePiaGmnnV5BoW+id+Ov6AtfDrq49M
- YfCCC0O6OIapbDvP6kzpvex4lffdg7LaIxx4YfDjULrGUfa5rRkPebfMg+Bn3rgpqJwQ6QQde0z
- f
-X-Received: by 2002:a05:7300:7256:b0:387:4e5c:397d with SMTP id
- 5a478bee46e88-38b2787b77dmr50429403eec.11.1798882708283; 
- Sat, 02 Jan 2027 01:38:28 -0800 (PST)
+ bh=NMhdjdZFzqwXrqAg0nfb7fF/mYwvxoXPmXzC7vDYXYA=;
+ b=jjEnT9orXyvtZhmUPPw2Me/peji77BpPOeotebJUu87bKlQM8/C9M9WRjLXu0iWaTx
+ dmAhunUHs81LANmx5ihFa9lyeifbPcTW7pRFDKurmSkyCuztFxEqsdL0oWrafbx3BX8s
+ 0USsCf8whAoizDDNcCU3+GPo5Rt5NJ2/nJldQ2Cd++HgeIFYdWjTCN+3+zsjzoiEBpsO
+ MxFgWdbPxlJ2UQSvgh+fleVtTRZqrRaIa4YzJrEqlS4IeGTAGr0NU5Dt3KUQUvEvhIJU
+ 65p6KCThiwVtbfR5vBiWKOCwS0lzbv8qhR0hTiC0HjjTGzQvA+h60PAyISoJC3po/pFp
+ gscA==
+X-Gm-Message-State: AB4q+uE+yU2tWm5MkQd+9+GU2PJGalcavVFnUzNQfAMV+ZY/AHqgTgdS
+ aFtb7JtttrgeVYeSoLSNVEZlSrscB1ccVgUPeG0M8t66ArCTsiFbEWMcekt3V9Yt7xq9BfD7vl/
+ 9TyjrED0=
+X-Gm-Gg: AZFdTZcWFSjEqcvYXiLcxvA7sWyRyzb1deFJIYDydOHPz7hJc3gyAdqVaEgj9MF86IY
+ o71TcCwx1hy0fC6I/Gz/jAJSJ8m5uIfDBKWFod9aeuReEpkb3wTEo6TGQGBvO9tKrcXF94hlud5
+ lB7ur1CO9OhMf8U+l09gA2ig4I6Qnw7Er0e+gj05lSGAoSeMPuABEt9Aysi2gk8wlw3DZiaJVv8
+ 2aRz+qnAf08o1OYFIOW4EzRMqRiCqJMl1dlFmBOsBA2cacrDtXKw8rSxqmqEtJG1ZzN/QQiT/73
+ s8x8VTFJYjNEvNnxZLpjb+0X47ucHfihWz1AlUaqZ7vx9zsD0yXSDFlM3xnXbLgWP0KvH+jOfWl
+ lFMMJpT0Xo0c4NShg10mZ6gBF1SC18Q/iN9rqb46vFO4i+yqQ8AUOLGy/w0RIciZ8HmkkaRxrW1
+ y9e4926yQlzdMGq8qLwd0KB+CKVrkeuvbpWhqlKSapXZpXZuGTaW3AQgvYPTB5zrafh7p3NfqLv
+ jmC0q4dSHegYRY0Q1i1jE5jyQsAxq+DHV+262Zupt1WCtV2nAaVkiQK4UgKrELVZkqjq5AodM9w
+ Z8716GCi7zMh8NDZqx7cbYPXkDXx2diNfYiXqjQ2f2332xn8idq6WfU=
+X-Received: by 2002:a05:693c:2d92:b0:38d:67fe:f53f with SMTP id
+ 5a478bee46e88-38d67fef864mr19222340eec.25.1798882926353; 
+ Sat, 02 Jan 2027 01:42:06 -0800 (PST)
 Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38d1d542840sm86998274eec.20.2027.01.02.01.38.26
+ 5a478bee46e88-38d0f373596sm112030427eec.16.2027.01.02.01.42.04
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 02 Jan 2027 01:38:28 -0800 (PST)
+ Sat, 02 Jan 2027 01:42:06 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.com>
 To: qemu-devel@nongnu.org
 Cc: Richard Henderson <richard.henderson@linaro.org>
-Subject: [PATCH v4 65/88] target/tricore: Drop stub get_physical_address
-Date: Sat,  2 Jan 2027 20:32:36 +1100
-Message-ID: <20270102093259.2313570-66-richard.henderson@linaro.com>
+Subject: [PATCH v4 81/88] target/arm: Provide exact page bounds from
+ get_phys_addr_lpae
+Date: Sat,  2 Jan 2027 20:32:52 +1100
+Message-ID: <20270102093259.2313570-82-richard.henderson@linaro.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20270102093259.2313570-1-richard.henderson@linaro.com>
 References: <20270102093259.2313570-1-richard.henderson@linaro.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1333;
- envelope-from=richard.henderson@linaro.com; helo=mail-dy1-x1333.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::132a;
+ envelope-from=richard.henderson@linaro.com; helo=mail-dy1-x132a.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -107,110 +107,72 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Richard Henderson <richard.henderson@linaro.org>
 
-Drop the pretense at address translation.
-
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- target/tricore/helper.c | 73 +++++------------------------------------
- 1 file changed, 9 insertions(+), 64 deletions(-)
+ target/arm/ptw.c | 36 ++++++++++++++++++------------------
+ 1 file changed, 18 insertions(+), 18 deletions(-)
 
-diff --git a/target/tricore/helper.c b/target/tricore/helper.c
-index 9cc80b14c8..a9537ce201 100644
---- a/target/tricore/helper.c
-+++ b/target/tricore/helper.c
-@@ -27,83 +27,28 @@
- #include "fpu/softfloat-helpers.h"
- #include "qemu/qemu-print.h"
+diff --git a/target/arm/ptw.c b/target/arm/ptw.c
+index 4deb974b9e..8916d4997e 100644
+--- a/target/arm/ptw.c
++++ b/target/arm/ptw.c
+@@ -1963,7 +1963,7 @@ static bool get_phys_addr_lpae(CPUARMState *env, S1Translate *ptw,
+     int32_t stride;
+     int addrsize, inputsize, outputsize;
+     uint64_t tcr = regime_tcr(env, mmu_idx);
+-    int ap, prot;
++    int ap, prot, lg_page_size;
+     uint32_t el = regime_el(mmu_idx);
+     uint64_t descaddrmask;
+     bool aarch64 = arm_el_is_aa64(env, el);
+@@ -2247,21 +2247,6 @@ static bool get_phys_addr_lpae(CPUARMState *env, S1Translate *ptw,
+         goto next_level;
+     }
  
--enum {
--    TLBRET_DIRTY = -4,
--    TLBRET_INVALID = -3,
--    TLBRET_NOMATCH = -2,
--    TLBRET_BADADDR = -1,
--    TLBRET_MATCH = 0
--};
+-    /*
+-     * Block entry at level 1 or 2, or page entry at level 3.
+-     * These are basically the same thing, although the number
+-     * of bits we pull in from the vaddr varies. Note that although
+-     * descaddrmask masks enough of the low bits of the descriptor
+-     * to give a correct page or table address, the address field
+-     * in a block descriptor is smaller; so we need to explicitly
+-     * clear the lower bits here before ORing in the low vaddr bits.
+-     *
+-     * Afterward, descaddr is the final physical address.
+-     */
+-    page_size = (1ULL << ((stride * (4 - level)) + 3));
+-    descaddr &= ~(hwaddr)(page_size - 1);
+-    descaddr |= (address & (page_size - 1));
 -
--static int get_physical_address(CPUTriCoreState *env, hwaddr *physical,
--                                int *prot, vaddr address,
--                                MMUAccessType access_type, int mmu_idx)
--{
--    int ret = TLBRET_MATCH;
--
--    *physical = address & 0xFFFFFFFF;
--    *prot = PAGE_READ | PAGE_WRITE | PAGE_EXEC;
--
--    return ret;
--}
--
- bool tricore_cpu_translate_for_debug(CPUState *cs, vaddr addr,
-                                      TranslateForDebugResult *result)
- {
--    TriCoreCPU *cpu = TRICORE_CPU(cs);
--    hwaddr phys_addr;
--    int prot;
--    int mmu_idx = cpu_mmu_index(cs, false);
--
--    if (get_physical_address(&cpu->env, &phys_addr, &prot, addr,
--                             MMU_DATA_LOAD, mmu_idx)) {
--        return false;
--    }
--
-+    /* Return the identity map */
-     *result = (TranslateForDebugResult) {
--        .physaddr = phys_addr,
--        .lg_page_size = TARGET_PAGE_BITS,
-+        .physaddr = addr,
-+        .lg_page_size = 32,
-         .attrs.debug = 1,
-     };
+     if (likely(!ptw->in_debug)) {
+         /* Check descriptor AF bit */
+         if (!(descriptor & (1 << 10)) && !param.ha) {
+@@ -2552,8 +2537,23 @@ static bool get_phys_addr_lpae(CPUARMState *env, S1Translate *ptw,
+         result->cacheattrs.shareability = extract32(attrs, 8, 2);
+     }
+ 
+-    result->f.phys_addr = descaddr;
+-    result->f.lg_page_size = ctz64(page_size);
++    /*
++     * Block entry at level 1 or 2, or page entry at level 3.
++     * These are basically the same thing, although the number
++     * of bits we pull in from the vaddr varies. Note that although
++     * descaddrmask masks enough of the low bits of the descriptor
++     * to give a correct page or table address, the address field
++     * in a block descriptor is smaller; so we need to explicitly
++     * clear the lower bits here.
++     * Afterward, descaddr is the final physical address.
++     */
++    lg_page_size = (stride * (4 - level)) + 3;
++    page_size = 1ULL << lg_page_size;
++
++    result->f.ftree.start = result->f.itree.start = address & ~(page_size - 1);
++    result->f.ftree.last = result->f.itree.last = address | (page_size - 1);
++    result->f.phys_addr = descaddr & ~(page_size - 1);
++    result->f.lg_page_size = lg_page_size;
      return true;
- }
  
--/* TODO: Add exception support */
--static void raise_mmu_exception(CPUTriCoreState *env, vaddr address,
--                                int rw, int tlb_error)
--{
--}
--
- bool tricore_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
-                           MMUAccessType rw, int mmu_idx,
-                           bool probe, uintptr_t retaddr)
- {
--    CPUTriCoreState *env = cpu_env(cs);
--    hwaddr physical;
--    int prot;
--    int ret = 0;
--
--    rw &= 1;
--    ret = get_physical_address(env, &physical, &prot,
--                               address, rw, mmu_idx);
--
--    qemu_log_mask(CPU_LOG_MMU, "%s address=0x%" VADDR_PRIx " ret %d physical "
--                  HWADDR_FMT_plx " prot %d\n",
--                  __func__, address, ret, physical, prot);
--
--    if (ret == TLBRET_MATCH) {
--        tlb_set_page(cs, address & TARGET_PAGE_MASK,
--                     physical & TARGET_PAGE_MASK, prot | PAGE_EXEC,
--                     mmu_idx, TARGET_PAGE_SIZE);
--        return true;
--    } else {
--        assert(ret < 0);
--        if (probe) {
--            return false;
--        }
--        raise_mmu_exception(env, address, rw, ret);
--        cpu_loop_exit_restore(cs, retaddr);
--    }
-+    /* Install the identity map */
-+    tlb_set_page(cs, address & TARGET_PAGE_MASK,
-+                 address & TARGET_PAGE_MASK,
-+                 PAGE_READ | PAGE_WRITE | PAGE_EXEC,
-+                 mmu_idx, TARGET_PAGE_SIZE);
-+    return true;
- }
- 
- void fpu_set_state(CPUTriCoreState *env)
+  do_translation_fault:
 -- 
 2.53.0
 
