@@ -1,86 +1,87 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C73606A683
-	for <qemu-devel@archiver.kernel.org>; Sat,  2 Jan 2027 09:42:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19009606A31F
+	for <qemu-devel@archiver.kernel.org>; Sat,  2 Jan 2027 09:42:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro-com.20260707.gappssmtp.com header.i=@linaro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=SGwLcLqU
+	dkim=pass (2048-bit key) header.d=linaro-com.20260707.gappssmtp.com header.i=@linaro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ElrV76wn
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjvZm-0000iR-9h; Sat, 02 Jan 2027 04:39:02 -0500
+	id 1xjvaw-00045d-II; Sat, 02 Jan 2027 04:40:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.com>)
- id 1xjvZI-0008PP-Hw
- for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:38:35 -0500
-Received: from mail-dy1-x132e.google.com ([2607:f8b0:4864:20::132e])
+ id 1xjvZk-0000bR-D3
+ for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:39:00 -0500
+Received: from mail-dl1-x1236.google.com ([2607:f8b0:4864:20::1236])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.com>)
- id 1xjvZD-0003D2-Qt
- for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:38:30 -0500
-Received: by mail-dy1-x132e.google.com with SMTP id
- 5a478bee46e88-387486ad5abso17668557eec.0
- for <qemu-devel@nongnu.org>; Sat, 02 Jan 2027 01:38:27 -0800 (PST)
+ id 1xjvZi-0007Er-Ag
+ for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:39:00 -0500
+Received: by mail-dl1-x1236.google.com with SMTP id
+ a92af1059eb24-15ea896ddc8so11128029c88.0
+ for <qemu-devel@nongnu.org>; Sat, 02 Jan 2027 01:38:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro-com.20260707.gappssmtp.com; s=20260707; t=1798882706; x=1799487506;
+ d=linaro-com.20260707.gappssmtp.com; s=20260707; t=1798882737; x=1799487537;
  darn=nongnu.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Y9KPejcJc2u3hHI2Dx1AynLWEYVe8IiLfCrbmEjEqGY=;
- b=SGwLcLqUHRBH8/6fsIxSTcna6moGTJI+NcXlW+Ttx04feTZd+/y1MJDOguxQGj6NoK
- Imq1cpQVKRNzq1+1t7xmqTTkjYzNiStDfQU9Wf3ezoUzMFW/ZIE37ZRZ1UFA1Oco+vPU
- kLVjvPm/TH/713qsLgBFJtQO3MJVBQg+0xN45SJ18Akxi4xGLQhs5BeBCur7lEP/h/Ml
- hG5MjwsnIGJd/aqM94Fe2+WT0WwT0ZYpBbrB+mAYC6RVmKL+PHVXrVaHmPsTpcpw32pE
- VN5DRV3aMclSbGJ89+Qo+sgOl5eO7oezYi84Uao5ESSfykhbnPlBd2mBsUORnYmYNSdn
- 8Dzg==
+ bh=O+ioZ01Py57q/HXE6ak9HKlv6D22fHk2glpBSoKOKNQ=;
+ b=ElrV76wnmg4sFa6DmFbk42/+hx4mozvWtGAUnQ9jdvwddnvaTfUqNhibduKvizXPqu
+ dplVdn58+AsdsYIprAJcTc1N7ATCso3Ly2sXMBFulFx3iZRqMZ0FYZguYV0h9iFySbhq
+ XjeKw8VqfbjrLReG7zL3AjKFY3kUvnKeYesIPfCNgqK0otcyjdccERFQDWq9vEhXio9w
+ iS3v1aUw1p/Isu0+/Ak09qBppSNee04BWyQ/IHpMOGA6bEBH0DPJAdscV5CVGdEbb3K0
+ jVy7o0qJkTpiD2WggSIc70owVlgG6PJx02Lifm+71adZhvmouqyCiWuqO2+Rbc7Nn0hQ
+ N94Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798882706; x=1799487506;
+ d=1e100.net; s=20260707; t=1798882737; x=1799487537;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Y9KPejcJc2u3hHI2Dx1AynLWEYVe8IiLfCrbmEjEqGY=;
- b=mkU9zWNpH+dX4c6qsrx4McJlmQNwVQfq3lnWLnshk8HzqiOHO7HQAOfZN92oTKgsZl
- exhWHM1ipHpBwXtSAepfFlMQYxYqq2Hbkq07281dMiEzom6BSRqEOzZF0xq5QVdFSI3s
- pMMJU+WbDVZpALDyNC7RJKflTcoqzWERbZRHIamIG3PcUBt5S7cwaK/lgr8+6XMXRzMI
- 8rR2zFxLTXglDgPAMXgL+3IR0c40876geiCft3CSXsxLHuuIKCQSW+wAjI0bTueThwxo
- GJY34D9Z7G/N2Wbagt2iQpI46iWRua0GQgLVUY1yTubLzA+mvscO/bGkd/GdfSVwM2+F
- Op1A==
-X-Gm-Message-State: AB4q+uHuQaoCCqHkHIajRPBoRO3tfL/OoBOWxYjSIHdqdDSNfLFB91d9
- VrlNoKZxWmVt6V1mof905t1D89LRqJ2oHIs8l09rg42eBSePZ1KJOmSgG0oflABomtz2CHPJv41
- jol3WBGU=
-X-Gm-Gg: AZFdTZfc8oqdVHYps/EvlOvI1wkUiRzTkAWZEzgAFEzlyvcqeAIaJcaGzv8LTWsc32n
- u1A2aWa+Jl1J+7d2p+myQ59jhUo+3PGPIf5vV0pCXqBdoUfC7qDmI35cDbg3n8/Kr/cHBLqK5ga
- F585XqdTa2wH89/kkxijmyh3IWJciZ6ttXNb1FAfxJwo4EpYJK5Olg7q7UNeGiGg7ErhI7p4t0g
- LMG2PiXShthzYwU5LcLuEP8xwHpsm14tKr+W0bYKstUTtZ7qmXwUNfJYzah41IgtPMh4zXMhEQd
- QNopgeTEWAYkHASBCHgcVPpPOBx4E6AM+omPSca6Ov1sQN7teCnO1SHrhAkNhPI5UeQs8mGw/yd
- AdGMabibA7EUQz8OPxlJzZ6dvnBsbVsQvqdHjwgbhVvCZGWv25QnCBjhYXDYOUlO2gdxTdmSdVM
- S6LbBetdbv99i+kPmFMLdaw7jBYV76xmlsNqg6F72tcUmAvnj5U39DlMlVLpL2pkzJ4MyHTAS+8
- scDpyp0FVwMXwtGZ78hzzubOhF3ny8o3RN+riLwztnsF180J1V2ZNqHz/RmWtNkNCxvQC1hjNOv
- Oc2TlCGwSs8WjNxj3GD9mKyRhxDvNCdVwBH+inrf56ohmfnvURLCzVbY2gFIH36I4IsydJr7URh
- z
-X-Received: by 2002:a05:693c:8806:10b0:38d:6618:3a with SMTP id
- 5a478bee46e88-38d661800a0mr14378033eec.13.1798882706198; 
- Sat, 02 Jan 2027 01:38:26 -0800 (PST)
+ bh=O+ioZ01Py57q/HXE6ak9HKlv6D22fHk2glpBSoKOKNQ=;
+ b=o1Lme6Q4ZZCWxZalAm1TJ0r6dewW+alTJ0b29peSHROZoPjm0zUZQV6Dt20RQVSMjM
+ 1EaaEgWZnbwwDDjSlE+9l024by5+CY1dccdrs3HdwjcnmdjzIEnkJ+/xIVFwHnQOlhHJ
+ HrNFIaDjHUoSl7hanycOVwjBiyy/50KUNnu0aAhj1lfv6iJ5PHfPqNvZ/xODjeXweIbI
+ LzO5wKk/xRaE+iDviKo3zDtSZGuloGwDmjN8jvo/n8D6WBL8Ts7sPYK/uHmnn9Z6uxAG
+ yFvn15SumDTqYCnBh1ICdxkAAOJYQdM5iAU5M9zioJLK9qDk5rk8o9hWU0yxGHkB7RjG
+ vI+g==
+X-Gm-Message-State: AB4q+uEECkUgLU1geqGagxPkCQ7j0UFgPNZLB+YatLhl7w7M/j9qkcZC
+ 0B4WOQ1FAMLGm0M+0UhSx7db0wsW71Y4HWaSQEEhF9P8ePGY3aPhvBgSxyONtpGQCnm8ayerEyL
+ jcK2T+dU=
+X-Gm-Gg: AZFdTZfWY7v+Io+3DbzGZ9c2aPSupz63ns7QHxRt7ocInkjl8+jpK9Y+0txQyDtVZqK
+ CfrK2rDJ1xLz8zCBJQ/qCFkWeQTB5889RF3/gcjqz75ttoMBa5tBjm/jO38SwN15myoFxmwfVkA
+ 6ghLDcXPNttLii+/cfv70+s6Msm+2+FGSg2El+bO2TGmepLdIMwqKDDvsAJwxOe5Vc6PbFVNBYQ
+ uuVCrt3hO4RiAj25UytXN9cvsQCmYXEOOQLVnDatU1eFwC98+zN3H7aD9PcJmSrj+/jaTVZpfrQ
+ LcfXA8ArauaxHyDePPQ8fIPWYcC13UpDIQ/gFWA0G9ae2y1j7E8cHnnksjE32wv3g51FGUVWJNs
+ dIw3tkXecMbjoATkfXPbVKydi6YpyQStv8Gd1Eqo1VORnUKUivEntTNQ29MeTfG4mYtgbZCrLR5
+ 3Vj3bU5bs3dmMO2LCclyiAps7KK1butT3Dw2zZJlwX25bp3uoPVvcx2Zo091stAF+ht1sjZW+Cr
+ BA/cvzmPUxd2lvyjNYQ1r+1vSr8iEMG+zQVxSigQXzeWVh+Xxgm4MYw1OOScacV9MU523bW999G
+ ptAO5hnykIvYHAEFI9gmWC30IX+cd4MYZPNmKGcbbMtXxJdnaApV+EmjvJoCpwKcCSXEZD1IBcF
+ Y
+X-Received: by 2002:a05:7300:5b88:b0:387:4c40:b7a0 with SMTP id
+ 5a478bee46e88-38b182a9d4amr46754377eec.14.1798882736611; 
+ Sat, 02 Jan 2027 01:38:56 -0800 (PST)
 Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38d1d542840sm86998274eec.20.2027.01.02.01.38.24
+ 5a478bee46e88-38d1d542840sm86998274eec.20.2027.01.02.01.38.54
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 02 Jan 2027 01:38:25 -0800 (PST)
+ Sat, 02 Jan 2027 01:38:56 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.com>
 To: qemu-devel@nongnu.org
 Cc: Richard Henderson <richard.henderson@linaro.org>
-Subject: [PATCH v4 64/88] target/sparc: Convert to TCGCPUOps.tlb_fill_align
-Date: Sat,  2 Jan 2027 20:32:35 +1100
-Message-ID: <20270102093259.2313570-65-richard.henderson@linaro.com>
+Subject: [PATCH v4 78/88] target/arm: Return lg2 page size from
+ arm_granule_protection_check
+Date: Sat,  2 Jan 2027 20:32:49 +1100
+Message-ID: <20270102093259.2313570-79-richard.henderson@linaro.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20270102093259.2313570-1-richard.henderson@linaro.com>
 References: <20270102093259.2313570-1-richard.henderson@linaro.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::132e;
- envelope-from=richard.henderson@linaro.com; helo=mail-dy1-x132e.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1236;
+ envelope-from=richard.henderson@linaro.com; helo=mail-dl1-x1236.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -107,154 +108,148 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Richard Henderson <richard.henderson@linaro.org>
 
+Prepare to limit the returned page size in get_phys_addr_gpc.
+So far, the return value is zero/non-zero in the same cases.
+
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
 ---
- target/sparc/cpu.h        |  7 +++--
- target/sparc/cpu.c        |  2 +-
- target/sparc/mmu_helper.c | 58 ++++++++++++++++++++++++---------------
- 3 files changed, 41 insertions(+), 26 deletions(-)
+ target/arm/cpu.h | 12 ++++++------
+ target/arm/ptw.c | 40 +++++++++++++++++++++++-----------------
+ 2 files changed, 29 insertions(+), 23 deletions(-)
 
-diff --git a/target/sparc/cpu.h b/target/sparc/cpu.h
-index 4ac6e95307..f18ca40d06 100644
---- a/target/sparc/cpu.h
-+++ b/target/sparc/cpu.h
-@@ -597,9 +597,10 @@ G_NORETURN void cpu_raise_exception_ra(CPUSPARCState *, int, uintptr_t);
- /* cpu_init.c */
- void cpu_sparc_set_id(CPUSPARCState *env, unsigned int cpu);
- /* mmu_helper.c */
--bool sparc_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
--                        MMUAccessType access_type, int mmu_idx,
--                        bool probe, uintptr_t retaddr);
-+bool sparc_cpu_tlb_fill_align(CPUState *cs, CPUTLBEntryFull *out,
-+                              vaddr addr, MMUAccessType access_type,
-+                              int mmu_idx, MemOp memop, int size,
-+                              bool probe, uintptr_t retaddr);
- target_ulong mmu_probe(CPUSPARCState *env, target_ulong address, int mmulev);
- void dump_mmu(CPUSPARCState *env);
+diff --git a/target/arm/cpu.h b/target/arm/cpu.h
+index 779f5122ca..e06e18fe77 100644
+--- a/target/arm/cpu.h
++++ b/target/arm/cpu.h
+@@ -1302,13 +1302,13 @@ typedef struct ARMGranuleProtectionConfig {
+  * If a fault is detected, @fi is set accordingly.
+  * See GranuleProtectionCheck() in A-profile manual.
+  *
+- * Returns: true if access is authorized, else false.
++ * Returns: lg2(page_size) if access is authorized, else 0.
+  */
+-bool arm_granule_protection_check(ARMGranuleProtectionConfig config,
+-                                  uint64_t paddress,
+-                                  ARMSecuritySpace pspace,
+-                                  ARMSecuritySpace ss,
+-                                  ARMMMUFaultInfo *fi);
++unsigned arm_granule_protection_check(ARMGranuleProtectionConfig config,
++                                      uint64_t paddress,
++                                      ARMSecuritySpace pspace,
++                                      ARMSecuritySpace ss,
++                                      ARMMMUFaultInfo *fi);
+ #endif /* !CONFIG_USER_ONLY */
  
-diff --git a/target/sparc/cpu.c b/target/sparc/cpu.c
-index 36c3dd6942..a42fbac2b8 100644
---- a/target/sparc/cpu.c
-+++ b/target/sparc/cpu.c
-@@ -1076,7 +1076,7 @@ static const TCGCPUOps sparc_tcg_ops = {
-     .mmu_index = sparc_cpu_mmu_index,
- 
- #ifndef CONFIG_USER_ONLY
--    .tlb_fill = sparc_cpu_tlb_fill,
-+    .tlb_fill_align = sparc_cpu_tlb_fill_align,
-     .pointer_wrap = sparc_pointer_wrap,
-     .cpu_exec_interrupt = sparc_cpu_exec_interrupt,
-     .cpu_exec_reset = cpu_reset,
-diff --git a/target/sparc/mmu_helper.c b/target/sparc/mmu_helper.c
-index 7f15a28584..78a7821155 100644
---- a/target/sparc/mmu_helper.c
-+++ b/target/sparc/mmu_helper.c
-@@ -211,12 +211,12 @@ static int get_physical_address(CPUSPARCState *env, CPUTLBEntryFull *full,
+ int arm_cpu_gdb_read_register(CPUState *cpu, GByteArray *buf, int reg);
+diff --git a/target/arm/ptw.c b/target/arm/ptw.c
+index 00d1e85d91..8c6e43b0a8 100644
+--- a/target/arm/ptw.c
++++ b/target/arm/ptw.c
+@@ -332,11 +332,11 @@ static bool regime_translation_disabled(CPUARMState *env, ARMMMUIdx mmu_idx,
+     return (regime_sctlr(env, mmu_idx) & SCTLR_M) == 0;
  }
  
- /* Perform address translation */
--bool sparc_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
--                        MMUAccessType access_type, int mmu_idx,
--                        bool probe, uintptr_t retaddr)
-+bool sparc_cpu_tlb_fill_align(CPUState *cs, CPUTLBEntryFull *out,
-+                              vaddr address, MMUAccessType access_type,
-+                              int mmu_idx, MemOp memop, int size,
-+                              bool probe, uintptr_t retaddr)
+-bool arm_granule_protection_check(ARMGranuleProtectionConfig config,
+-                                  uint64_t paddress,
+-                                  ARMSecuritySpace pspace,
+-                                  ARMSecuritySpace ss,
+-                                  ARMMMUFaultInfo *fi)
++unsigned arm_granule_protection_check(ARMGranuleProtectionConfig config,
++                                      uint64_t paddress,
++                                      ARMSecuritySpace pspace,
++                                      ARMSecuritySpace ss,
++                                      ARMMMUFaultInfo *fi)
  {
-     CPUSPARCState *env = cpu_env(cs);
--    CPUTLBEntryFull full = {};
-     target_ulong vaddr;
-     int error_code = 0, access_index;
- 
-@@ -228,19 +228,25 @@ bool sparc_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+     MemTxAttrs attrs = {
+         .secure = true,
+@@ -490,7 +490,12 @@ bool arm_granule_protection_check(ARMGranuleProtectionConfig config,
       */
-     assert(!probe);
- 
--    address &= TARGET_PAGE_MASK;
--    full.itree.start = address;
--    full.itree.last = address;
-+    if (address & ((1 << memop_alignment_bits(memop)) - 1)) {
-+        sparc_cpu_do_unaligned_access(cs, address, access_type,
-+                                      mmu_idx, retaddr);
-+    }
- 
--    error_code = get_physical_address(env, &full, &access_index,
-+    memset(out, 0, sizeof(*out));
-+    address &= TARGET_PAGE_MASK;
-+    out->itree.start = address;
-+    out->itree.last = address;
-+    out->attrs = MEMTXATTRS_UNSPECIFIED;
-+
-+    error_code = get_physical_address(env, out, &access_index,
-                                       address, access_type, mmu_idx);
-     vaddr = address;
-     if (likely(error_code == 0)) {
-         qemu_log_mask(CPU_LOG_MMU,
-                       "Translate at %" VADDR_PRIx " -> "
-                       HWADDR_FMT_plx ", vaddr " TARGET_FMT_lx "\n",
--                      address, phys_addr_from_full(&full, address), vaddr);
--        tlb_set_page_full(cs, mmu_idx, &full);
-+                      address, phys_addr_from_full(out, address), vaddr);
-         return true;
+     if (paddress & ~pps_mask) {
+         if (pspace == ARMSS_NonSecure || FIELD_EX64(gpccr, GPCCR, APPSAA)) {
+-            return true;
++            /*
++             * PPS is aligned, so any given block outside of PPS that
++             * does not overlap is similarly sized.  This is sufficient
++             * for the caller's usage, being larger than most page sizes.
++             */
++            return pps;
+         }
+         goto fault_fail;
+     }
+@@ -505,7 +510,7 @@ bool arm_granule_protection_check(ARMGranuleProtectionConfig config,
+      */
+     if (FIELD_EX64(gpccr, GPCCR, GPCBW)) {
+         if ((paddress & bw_mask) == bw_addr) {
+-            return true;
++            return bw_size_field + BW_SIZE_SHIFT;
+         }
      }
  
-@@ -255,8 +261,7 @@ bool sparc_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
-            permissions. If no mapping is available, redirect accesses to
-            neverland. Fake/overridden mappings will be flushed when
-            switching to normal mode. */
--        full.prot = PAGE_READ | PAGE_WRITE | PAGE_EXEC;
--        tlb_set_page_full(cs, mmu_idx, &full);
-+        out->prot = PAGE_READ | PAGE_WRITE | PAGE_EXEC;
-         return true;
-     } else {
-         if (access_type == MMU_INST_FETCH) {
-@@ -779,27 +784,36 @@ static int get_physical_address(CPUSPARCState *env, CPUTLBEntryFull *full,
+@@ -537,6 +542,7 @@ bool arm_granule_protection_check(ARMGranuleProtectionConfig config,
+         if (entry >> 8) {
+             goto fault_walk; /* RES0 bits not 0 */
+         }
++        pgs = l0gptsz;
+         gpi = extract32(entry, 4, 4);
+         goto found;
+     case 3: /* table descriptor */
+@@ -566,14 +572,14 @@ bool arm_granule_protection_check(ARMGranuleProtectionConfig config,
+             goto fault_walk; /* RES0 bits not 0 */
+         }
+         /*
+-         * Because the softmmu tlb only works on units of TARGET_PAGE_SIZE,
+-         * and because we cannot invalidate by pa, and thus will always
+-         * flush entire tlbs, we don't actually care about the range here
+-         * and can simply extract the GPI as the result.
++         * Extract and decode CONTIG
++         * 0: reserved, 1: 2MB (21), 2: 32MB (25), 3: 512MB (29)
+          */
+-        if (extract32(entry, 8, 2) == 0) {
+-            goto fault_walk; /* reserved contig */
++        pgs = extract32(entry, 8, 2);
++        if (pgs == 0) {
++            goto fault_walk;
+         }
++        pgs = 21 + (pgs - 1) * 4;
+         gpi = extract32(entry, 4, 4);
+         break;
+     default:
+@@ -587,7 +593,7 @@ bool arm_granule_protection_check(ARMGranuleProtectionConfig config,
+     case 0b0000: /* no access */
+         break;
+     case 0b1111: /* all access */
+-        return true;
++        return pgs;
+     case 0b0100: /* system agent only */
+         if (FIELD_EX64(gpccr, GPCCR, SA) == 0) {
+             goto fault_walk;
+@@ -617,7 +623,7 @@ bool arm_granule_protection_check(ARMGranuleProtectionConfig config,
+     case 0b1010: /* root */
+     case 0b1011: /* realm */
+         if (pspace == (gpi & 3)) {
+-            return true;
++            return pgs;
+         }
+         break;
+     case 0b1101: /* non-secure only */
+@@ -627,7 +633,7 @@ bool arm_granule_protection_check(ARMGranuleProtectionConfig config,
+         }
+         if (pspace == ARMSS_NonSecure &&
+             (ss == ARMSS_NonSecure || ss == ARMSS_Root)) {
+-            return true;
++            return pgs;
+         }
+         break;
+     default:
+@@ -649,7 +655,7 @@ bool arm_granule_protection_check(ARMGranuleProtectionConfig config,
+     fi->level = level;
+     fi->paddr = paddress;
+     fi->paddr_space = pspace;
+-    return false;
++    return 0;
  }
  
- /* Perform address translation */
--bool sparc_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
--                        MMUAccessType access_type, int mmu_idx,
--                        bool probe, uintptr_t retaddr)
-+bool sparc_cpu_tlb_fill_align(CPUState *cs, CPUTLBEntryFull *out,
-+                              vaddr address, MMUAccessType access_type,
-+                              int mmu_idx, MemOp memop, int size,
-+                              bool probe, uintptr_t retaddr)
- {
-     CPUSPARCState *env = cpu_env(cs);
--    CPUTLBEntryFull full = {};
-     int error_code = 0, access_index;
- 
--    address &= TARGET_PAGE_MASK;
--    full.itree.start = address;
--    full.itree.last = address;
-+    if (address & ((1 << memop_alignment_bits(memop)) - 1)) {
-+        if (probe) {
-+            return false;
-+        }
-+        sparc_cpu_do_unaligned_access(cs, address, access_type,
-+                                      mmu_idx, retaddr);
-+    }
- 
--    error_code = get_physical_address(env, &full, &access_index,
-+    memset(out, 0, sizeof(*out));
-+    address &= TARGET_PAGE_MASK;
-+    out->itree.start = address;
-+    out->itree.last = address;
-+    out->attrs = MEMTXATTRS_UNSPECIFIED;
-+
-+    error_code = get_physical_address(env, out, &access_index,
-                                       address, access_type, mmu_idx);
-     if (likely(error_code == 0)) {
-         trace_mmu_helper_mmu_fault(address,
--                                   phys_addr_from_full(&full, address),
-+                                   phys_addr_from_full(out, address),
-                                    mmu_idx, env->tl,
-                                    env->dmmu.mmu_primary_context,
-                                    env->dmmu.mmu_secondary_context);
--        tlb_set_page_full(cs, mmu_idx, &full);
-         return true;
-     }
-     if (probe) {
+ static bool S1_attrs_are_device(uint8_t attrs)
 -- 
 2.53.0
 
