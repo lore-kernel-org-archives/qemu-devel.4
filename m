@@ -1,65 +1,91 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2DDD606A31F
-	for <qemu-devel@archiver.kernel.org>; Sat,  2 Jan 2027 08:40:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 245FD606A31F
+	for <qemu-devel@archiver.kernel.org>; Sat,  2 Jan 2027 09:33:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rsg.ci.i.u-tokyo.ac.jp header.i=@rsg.ci.i.u-tokyo.ac.jp header.a=rsa-sha256 header.s=rs20250326 header.b=kUQg6zwd
+	dkim=pass (2048-bit key, unprotected) header.d=linaro-com.20260707.gappssmtp.com header.i=@linaro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TRqsotVa
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xjueT-0004OQ-FC; Sat, 02 Jan 2027 03:39:50 -0500
+	id 1xjvUJ-0002TH-5C; Sat, 02 Jan 2027 04:33:24 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <odaki@rsg.ci.i.u-tokyo.ac.jp>)
- id 1xjue6-0004J1-NZ
- for qemu-devel@nongnu.org; Sat, 02 Jan 2027 03:39:32 -0500
-Received: from www3579.sakura.ne.jp ([49.212.243.89])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <odaki@rsg.ci.i.u-tokyo.ac.jp>)
- id 1xjue3-0006Wu-B0
- for qemu-devel@nongnu.org; Sat, 02 Jan 2027 03:39:25 -0500
-Received: from [192.168.10.153] (p865013-ipoe.ipoe.ocn.ne.jp [153.242.222.12])
- (authenticated bits=0)
- by www3579.sakura.ne.jp (8.16.1/8.16.1) with ESMTPSA id 7028dFYP094471
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO);
- Sat, 2 Jan 2027 17:39:15 +0900 (JST)
- (envelope-from odaki@rsg.ci.i.u-tokyo.ac.jp)
-DKIM-Signature: a=rsa-sha256; bh=UXszRGPxvh5qnasgNBdyD3tGPAw5QDTDpHWTZlPd7Xw=; 
- c=relaxed/relaxed; d=rsg.ci.i.u-tokyo.ac.jp;
- h=From:Message-ID:To:Subject:Date;
- s=rs20250326; t=1798879155; v=1;
- b=kUQg6zwdLjkjhC3p3nEcojav358/BvlCn56Xu9Ns5rjMd+EAPSMGFSIRIjsFDWtY
- C1oPkpNVR1Jg6ZmxwmgD0PSCIcosSAAblISUyE8eCRGMvNMxpMnjg9u61MKAqMgw
- uP8M39L40irXWrVRxiFZodecxV7yv262k8dVnhFSNfK4kDkl9O9mXSGlXqrwO1wB
- jj8Nmyjoxbb3HgRMKfmXST+n6x1ioUhaN4OrRzyubFhDMUiFIcB7Yt63avMfxzcR
- /o8tPbIMXsi49uTFRRrx6e9ofCYbGq/t8L4N8s/r5QVH2/x4LI2WGraWcEx2qa05
- U+MjYRkVT1kgcbqBf8mi/Q==
-Message-ID: <1a0c90b6-0c7f-49da-a728-0bf88bebc4c3@rsg.ci.i.u-tokyo.ac.jp>
-Date: Sat, 2 Jan 2027 17:39:15 +0900
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.com>)
+ id 1xjvUA-0002RQ-Vj
+ for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:33:16 -0500
+Received: from mail-dl1-x1229.google.com ([2607:f8b0:4864:20::1229])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.com>)
+ id 1xjvU9-0000j9-BQ
+ for qemu-devel@nongnu.org; Sat, 02 Jan 2027 04:33:14 -0500
+Received: by mail-dl1-x1229.google.com with SMTP id
+ a92af1059eb24-1b5ffcf1681so12365607c88.1
+ for <qemu-devel@nongnu.org>; Sat, 02 Jan 2027 01:33:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro-com.20260707.gappssmtp.com; s=20260707; t=1798882392; x=1799487192;
+ darn=nongnu.org; 
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=Vneh2uZqjn5zHdgVUaN5Rg53DLsiIUFHp997cZEK7v8=;
+ b=TRqsotVa80b/Tmu5Fg/RwU7vTE71PgeiX/zq90aNZWeb1NtbL8m20g9HSEIGVHqK7T
+ 16lfmgA3TXCboPrCBfcPqXJb9TqVIvYWsp2YY0SFdlmdg7fbkrOnmgF+VNdDc4MKAwii
+ UR2TjdEscRuVyuHka4n1OYprOhqk3kA2+aL3mzixkU10Da6zg0JnoD0d1nBQN6etzQFs
+ PeOXCsvDEJ4ehitX5WwwpFo6tCZiMC04gGp7l6lNJEFXouG3H07xWb5qLuqzqvR+EuYZ
+ QLMq+nKDK0443KDdLO4gVags4b2ezhlpAvPPhjWEkQXinwHIjZXkysuGPWclv39RakJU
+ 4wiA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798882392; x=1799487192;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Vneh2uZqjn5zHdgVUaN5Rg53DLsiIUFHp997cZEK7v8=;
+ b=e18pK9okREAeiNdQECxQTFvlyJ+WCXN90GFuiBcrxYlmb0JHyctdQ3ReAub3hcVrMy
+ DxGyVCBtnWf1XKwhXq36NFoTL3SHDMwskavZJucmDOMbg2cR5H+d4jMEn0l6OqqY/sh/
+ Y5TX+4R0srOpU8HOlpE69Ln0v6dY5t3nQ7ODlYft4Xy+q28c/XBseLpY11Bfrnu0VEnp
+ THTMlncAOO57HhtRq1jzMBVfHB8pvGNciHzDXj8nEzowcxg5jqq5iLccIqXOc0ELDQV4
+ MphKcjh64d/HnQZagLz4+XBI+C/qxfvgEsDV+Yrp/q1jHUhjUWIes+VIhMonQ5khmwx6
+ em2g==
+X-Gm-Message-State: AB4q+uGMDZt5EB1s7XRNanw+P9NbzeUcClPyb0lLmrYXMR1O4b051aHA
+ LNOykWxNgFC7Oij2E+ixG9itnTod0/MQJI+YvZExlMxL4cdG/yQ1al/7s1Z/rkGDi2jCNRENKgi
+ r23rNhMo=
+X-Gm-Gg: AZFdTZfPKZSezVMB1kp+TdPJo1XeX+GgSKKKfQc962K3jWiJgW84wt19evP+0GIKBY6
+ J8cz5SIWHbTIj5FNJefQVerxyA3Un+tfPy8U8jCKMueSx8cQEY0HHDWbfVgd7YLjKvTEg/bQu3U
+ bOLKzDvIcZAAdml1YKeV9663HskTn/N6KAbNLqvul7wAZjNj05xf2G3e/M13BV3f83bJEH87IIi
+ 2qSihRBk//WBfXdO/tx3FXN3qrLJPIb9+s+tPa9nyaPUgDa6BM9hpmEvaSihU7FZoFc6NtB1b0e
+ UA8BS6kcCerVgMWV6yzlCveRAtUzPw9zeksn7o1wewnE/MIM0S5aB+S24pdhHc12p1SM7XQFCrT
+ i8diG2vw29XSEI4XCEJdjE0/+9i/KcCjttPboIXXQtasiStrIOIKBzUm3ni846L5F6QCuVWu0gV
+ pUIbis8qDzmuhg0nRiOTi3Nb+ool1FRvDJdx5QS+t0Rg7tmyVKWebJ6+XhJZ92yY/B3EHMIPfSB
+ c8Bud0ZrGEmpiI9WTvj8Mjx5dv+thPO0MkvHBLxSTRp9lD/qtDJcykfsnL6wN2JZ3TVfN9tvnex
+ xYXsRMpw6Gud7gCF6J5JLjA4ZpXO0zNKHlBph8wWthm56XdXDdCddB4=
+X-Received: by 2002:a05:7023:a4b:20b0:1bc:fe0f:9699 with SMTP id
+ a92af1059eb24-1c9b98bd903mr32904746c88.23.1798882391725; 
+ Sat, 02 Jan 2027 01:33:11 -0800 (PST)
+Received: from stoup ([180.233.125.199]) by smtp.gmail.com with ESMTPSA id
+ a92af1059eb24-1c15f8c886csm132350355c88.10.2027.01.02.01.33.10
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 02 Jan 2027 01:33:11 -0800 (PST)
+From: Richard Henderson <richard.henderson@linaro.com>
+To: qemu-devel@nongnu.org
+Cc: Richard Henderson <richard.henderson@linaro.org>
+Subject: [PATCH v4 03/88] accel/tcg: Skip clean MMU modes when flushing tlb
+ entries
+Date: Sat,  2 Jan 2027 20:31:34 +1100
+Message-ID: <20270102093259.2313570-4-richard.henderson@linaro.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20270102093259.2313570-1-richard.henderson@linaro.com>
+References: <20270102093259.2313570-1-richard.henderson@linaro.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 23/26] hw/display/vhost-user-gpu: resize the console
- on dmabuf scanout
-To: =?UTF-8?Q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>,
- qemu-devel@nongnu.org
-Cc: Dmitry R <rdmitry@taktcycles.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
- Stefano Garzarella <sgarzare@redhat.com>
-References: <20270102-issue-4848-v10-0-17d52b982b55@redhat.com>
- <20270102-issue-4848-v10-23-17d52b982b55@redhat.com>
-Content-Language: en-US
-From: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
-In-Reply-To: <20270102-issue-4848-v10-23-17d52b982b55@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=49.212.243.89;
- envelope-from=odaki@rsg.ci.i.u-tokyo.ac.jp; helo=www3579.sakura.ne.jp
-X-Spam_score_int: -19
-X-Spam_score: -2.0
-X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1229;
+ envelope-from=richard.henderson@linaro.com; helo=mail-dl1-x1229.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -72,100 +98,72 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2027/01/02 16:05, Marc-André Lureau wrote:
-> The frontend installs the backend dmabuf with
-> qemu_console_gl_scanout_dmabuf() and never resizes the console, unlike
-> the in-process virgl/udmabuf paths. The console surface, and with it the
-> UI window and, through the UI, the EDID preferred mode reported to the
-> guest, stay at the initial size, so the guest display is scaled.
-> 
-> Resize the console to the scanout first, and release the previous dmabuf
-> only after the new one is installed, as virtio_gpu_update_dmabuf() does.
-> The scanout size was already checked, which bounds the surface the resize
-> allocates.
-> 
-> Fixes: 267f664658fe ("hw/display: add vhost-user-vga & gpu-pci")
-> Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
-> ---
->   hw/display/vhost-user-gpu.c | 20 ++++++++++++--------
->   1 file changed, 12 insertions(+), 8 deletions(-)
-> 
-> diff --git a/hw/display/vhost-user-gpu.c b/hw/display/vhost-user-gpu.c
-> index 93107c94d30a..27f6f1e0a772 100644
-> --- a/hw/display/vhost-user-gpu.c
-> +++ b/hw/display/vhost-user-gpu.c
-> @@ -320,7 +320,7 @@ vhost_user_gpu_handle_display(VhostUserGPU *g, VhostUserGpuMsg *msg)
->           uint32_t offset = 0;
->           uint32_t stride = m->fd_stride;
->           uint64_t modifier = DRM_FORMAT_MOD_INVALID;
-> -        QemuDmaBuf *dmabuf;
-> +        QemuDmaBuf *old, *dmabuf;
->   
->           if (m->scanout_id >= g->parent_obj.conf.max_outputs) {
->               error_report("invalid scanout: %d", m->scanout_id);
-> @@ -347,17 +347,15 @@ vhost_user_gpu_handle_display(VhostUserGPU *g, VhostUserGpuMsg *msg)
->           g->parent_obj.enable = 1;
->           s = &g->parent_obj.scanout[m->scanout_id];
->           con = s->con;
-> -        dmabuf = g->dmabuf[m->scanout_id];
-> -
-> -        if (dmabuf) {
-> -            qemu_console_gl_release_dmabuf(con, dmabuf);
-> -            g_clear_pointer(&dmabuf, qemu_dmabuf_free);
-> -        }
-> +        old = g->dmabuf[m->scanout_id];
->   
->           if (fd == -1) {
-> +            if (old) {
-> +                qemu_console_gl_release_dmabuf(con, old);
-> +                g_clear_pointer(&g->dmabuf[m->scanout_id], qemu_dmabuf_free);
-> +            }
->               vhost_user_gpu_clear_scanout_ds(s);
->               qemu_console_gl_scanout_disable(con);
-> -            g->dmabuf[m->scanout_id] = NULL;
->               break;
->           }
->   
-> @@ -375,8 +373,14 @@ vhost_user_gpu_handle_display(VhostUserGPU *g, VhostUserGpuMsg *msg)
->                                    &fd, 1, false, m->fd_flags &
->                                    VIRTIO_GPU_RESOURCE_FLAG_Y_0_TOP);
->   
-> +        qemu_console_resize(con, m->width, m->height);
->           qemu_console_gl_scanout_dmabuf(con, dmabuf);
->           g->dmabuf[m->scanout_id] = dmabuf;
-> +
-> +        if (old) {
-> +            qemu_console_gl_release_dmabuf(con, old);
-> +            qemu_dmabuf_free(old);
-> +        }
+From: Richard Henderson <richard.henderson@linaro.org>
 
-This new ordering regresses egl-headless:
+Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
+---
+ accel/tcg/cputlb.c | 24 +++++++++++++-----------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
 
-1. qemu_console_gl_scanout_dmabuf() sets the new scanout.
-2. egl_scanout_dmabuf() fails to import the DMA-BUF and keeps the old
-    scanout.
-3. qemu_console_gl_release_dmabuf() skips
-    qemu_console_gl_scanout_disable() because the new scanout is already
-    set.
-4. egl-headless keeps using the old scanout.
-
-Calling qemu_console_gl_release_dmabuf() before 
-qemu_console_gl_scanout_dmabuf() is safer.
-
-Regards,
-Akihiko Odaki
-
->           break;
->       }
->       case VHOST_USER_GPU_DMABUF_UPDATE: {
-> 
+diff --git a/accel/tcg/cputlb.c b/accel/tcg/cputlb.c
+index 76f719bbec..0f4d6188d1 100644
+--- a/accel/tcg/cputlb.c
++++ b/accel/tcg/cputlb.c
+@@ -501,16 +501,17 @@ static void tlb_flush_page_by_mmuidx_async_0(CPUState *cpu,
+                                              vaddr addr,
+                                              MMUIdxMap idxmap)
+ {
+-    int mmu_idx;
+     bool flush_all = false;
+ 
+     assert_cpu_is_self_or_stopped(cpu);
+ 
+     qemu_spin_lock(&cpu->neg.tlb.c.lock);
+-    for (mmu_idx = 0; mmu_idx < NB_MMU_MODES; mmu_idx++) {
+-        if ((idxmap >> mmu_idx) & 1) {
+-            flush_all |= tlb_flush_page_locked(cpu, mmu_idx, addr);
+-        }
++    /*
++     * An mmu_idx that is clean in c.dirty has been flushed and holds no
++     * entries, so only the dirty ones need scanning.
++     */
++    for (MMUIdxMap w = idxmap & cpu->neg.tlb.c.dirty; w != 0; w &= w - 1) {
++        flush_all |= tlb_flush_page_locked(cpu, ctz32(w), addr);
+     }
+     qemu_spin_unlock(&cpu->neg.tlb.c.lock);
+ 
+@@ -686,16 +687,17 @@ static void tlb_flush_range_by_mmuidx_async_0(CPUState *cpu,
+                                               TLBFlushRangeData d)
+ {
+     bool flush_all = false;
+-    int mmu_idx;
+ 
+     assert_cpu_is_self_or_stopped(cpu);
+ 
+     qemu_spin_lock(&cpu->neg.tlb.c.lock);
+-    for (mmu_idx = 0; mmu_idx < NB_MMU_MODES; mmu_idx++) {
+-        if ((d.idxmap >> mmu_idx) & 1) {
+-            flush_all |= tlb_flush_range_locked(cpu, mmu_idx, d.addr,
+-                                                d.len, d.bits);
+-        }
++    /*
++     * An mmu_idx that is clean in c.dirty has been flushed and holds no
++     * entries, so only the dirty ones need scanning.
++     */
++    for (MMUIdxMap w = d.idxmap & cpu->neg.tlb.c.dirty; w != 0; w &= w - 1) {
++        flush_all |= tlb_flush_range_locked(cpu, ctz32(w), d.addr,
++                                            d.len, d.bits);
+     }
+     qemu_spin_unlock(&cpu->neg.tlb.c.lock);
+ 
+-- 
+2.53.0
 
 
